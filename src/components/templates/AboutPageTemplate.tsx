@@ -3,8 +3,8 @@
  */
 
 import type { ReactElement } from "react";
-import { AboutPageBody } from "../organisms/shared/AboutPageBody";
 import { PageHero } from "../organisms/shared/PageHero";
+import { ProseSection } from "../organisms/shared/ProseSection";
 
 /**
  * Arranges the about page hero and articles.
@@ -21,7 +21,7 @@ export function AboutPageTemplate(props: {
       <PageHero eyebrow={props.hero.eyebrow} title={props.hero.title}>
         {props.hero.lead}
       </PageHero>
-      <AboutPageBody sections={props.sections} />
+      <ProseSection sections={props.sections} />
     </>
   );
 }

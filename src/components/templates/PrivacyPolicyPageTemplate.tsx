@@ -4,7 +4,7 @@
 
 import type { ReactElement } from "react";
 import { PageHero } from "../organisms/shared/PageHero";
-import { PrivacyPolicyPageBody } from "../organisms/shared/PrivacyPolicyPageBody";
+import { ProseSection } from "../organisms/shared/ProseSection";
 
 /**
  * Arranges the privacy policy hero and body copy.
@@ -21,7 +21,7 @@ export function PrivacyPolicyPageTemplate(props: {
       <PageHero eyebrow={props.hero.eyebrow} title={props.hero.title}>
         {props.hero.lead}
       </PageHero>
-      <PrivacyPolicyPageBody paragraphs={props.paragraphs} />
+      <ProseSection paragraphs={props.paragraphs} />
     </>
   );
 }
