@@ -3,13 +3,13 @@
  */
 
 import type { ReactElement } from "react";
-import { FinalCta } from "../organisms/shared/FinalCta";
 import { Hero } from "../organisms/home/Hero";
 import { ProcessSection } from "../organisms/home/ProcessSection";
 import { ProjectGallery } from "../organisms/home/ProjectGallery";
-import { ServicesGrid } from "../organisms/services/ServicesGrid";
 import { Testimonials } from "../organisms/home/Testimonials";
 import { TrustStrip } from "../organisms/home/TrustStrip";
+import { ServicesGrid } from "../organisms/services/ServicesGrid";
+import { CtaBanner } from "../organisms/shared/CtaBanner";
 
 /**
  * Arranges the home page sections (shell is in the layout).
@@ -93,7 +93,7 @@ export function HomeTemplate(props: {
       <TrustStrip {...props.trust} />
       <ServicesGrid variant="home" {...props.services} />
       <ProcessSection {...props.process} />
-      <FinalCta {...props.finalCta} />
+      <CtaBanner variant="section" id="kontakti-cta" {...props.finalCta} />
       <ProjectGallery {...props.projects} />
       <Testimonials {...props.testimonials} />
     </>
