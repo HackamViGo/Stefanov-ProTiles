@@ -6,7 +6,6 @@ import { readContentJson } from "../shared/readContentJson";
 import { assembleHomePageViewModel } from "./assembleHomePageViewModel";
 import {
   parseHomeData,
-  parseNavigationData,
   parseProjectsData,
   parseServicesData,
   parseTestimonialsData,
@@ -15,16 +14,14 @@ import {
 
 /**
  * Builds the home page view model from Data files.
- * {@link readContentJson} {@link parseNavigationData} {@link parseTrustData}
+ * {@link readContentJson} {@link parseTrustData}
  * {@link parseServicesData} {@link parseProjectsData} {@link parseTestimonialsData}
  * {@link parseHomeData} {@link assembleHomePageViewModel}
  *
- * @param currentPath - Active route for navigation highlighting.
- * @returns View model for the home template.
+ * @returns View model for the home template body.
  */
-export function loadHomePage(currentPath: string) {
+export function loadHomePage() {
   const content = {
-    navigation: parseNavigationData(readContentJson("content/navigation.json")),
     trust: parseTrustData(readContentJson("content/trust-points.json")),
     services: parseServicesData(readContentJson("content/services.json")),
     projects: parseProjectsData(readContentJson("content/projects.json")),
@@ -33,5 +30,5 @@ export function loadHomePage(currentPath: string) {
     ),
     home: parseHomeData(readContentJson("content/home.json")),
   };
-  return assembleHomePageViewModel(currentPath, content);
+  return assembleHomePageViewModel(content);
 }

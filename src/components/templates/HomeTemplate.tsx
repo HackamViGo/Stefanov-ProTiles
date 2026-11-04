@@ -8,24 +8,16 @@ import { Hero } from "../organisms/Hero";
 import { ProcessSection } from "../organisms/ProcessSection";
 import { ProjectGallery } from "../organisms/ProjectGallery";
 import { ServicesGrid } from "../organisms/ServicesGrid";
-import { SiteFooter } from "../organisms/SiteFooter";
-import { SiteHeader } from "../organisms/SiteHeader";
 import { Testimonials } from "../organisms/Testimonials";
 import { TrustStrip } from "../organisms/TrustStrip";
 
 /**
- * Arranges the home page from header to footer.
+ * Arranges the home page sections (shell is in the layout).
  *
  * @param props - Live copy and photos for every section.
- * @returns The home template.
+ * @returns The home template body.
  */
 export function HomeTemplate(props: {
-  header: {
-    links: { href: string; label: string }[];
-    currentPath: string;
-    contactLabel: string;
-    contactHref: string;
-  };
   hero: {
     label: string;
     titleLead: string;
@@ -94,33 +86,16 @@ export function HomeTemplate(props: {
     title: string;
     items: { quote: string; source: string }[];
   };
-  footer: {
-    sentence: string;
-    year: string;
-  };
 }): ReactElement {
   return (
     <>
-      <SiteHeader
-        links={props.header.links}
-        currentPath={props.header.currentPath}
-        contactLabel={props.header.contactLabel}
-        contactHref={props.header.contactHref}
-      />
-      <main id="main">
-        <Hero {...props.hero} />
-        <TrustStrip {...props.trust} />
-        <ServicesGrid {...props.services} />
-        <ProcessSection {...props.process} />
-        <FinalCta {...props.finalCta} />
-        <ProjectGallery {...props.projects} />
-        <Testimonials {...props.testimonials} />
-      </main>
-      <SiteFooter
-        sentence={props.footer.sentence}
-        links={props.header.links}
-        year={props.footer.year}
-      />
+      <Hero {...props.hero} />
+      <TrustStrip {...props.trust} />
+      <ServicesGrid {...props.services} />
+      <ProcessSection {...props.process} />
+      <FinalCta {...props.finalCta} />
+      <ProjectGallery {...props.projects} />
+      <Testimonials {...props.testimonials} />
     </>
   );
 }

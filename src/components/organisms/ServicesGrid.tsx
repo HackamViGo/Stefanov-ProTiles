@@ -5,7 +5,7 @@
 import type { ReactElement } from "react";
 import { Container } from "../atoms/Container";
 import { SectionHeading } from "../atoms/SectionHeading";
-import { ServiceCard } from "../molecules/ServiceCard";
+import { ServiceCardsGrid } from "../molecules/ServiceCard";
 
 /**
  * Renders the services section.
@@ -32,19 +32,7 @@ export function ServicesGrid(props: {
         <SectionHeading eyebrow={props.label} title={props.title}>
           {props.text}
         </SectionHeading>
-        <div className="services-grid">
-          {props.items.map((item, index) => (
-            <ServiceCard
-              key={item.number}
-              href={item.href}
-              index={index}
-              title={item.title}
-              text={item.text}
-              photoSrc={item.photoSrc}
-              photoAlt={item.photoAlt}
-            />
-          ))}
-        </div>
+        <ServiceCardsGrid items={props.items} />
       </Container>
     </section>
   );

@@ -21,5 +21,5 @@ export const metadata: Metadata = {
  */
 export default function DesignPage(): ReactElement {
   if (process.env.NODE_ENV !== "development") notFound();
-  return <HomeTemplate {...loadHomePage("/")} />;
+  return <HomeTemplate {...loadHomePage()} />;
 }

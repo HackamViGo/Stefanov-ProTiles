@@ -16,6 +16,7 @@ export function Button(props: {
   href?: string;
   className?: string;
   isCta?: boolean;
+  type?: "button" | "submit";
 }): ReactElement {
   const variant = props.variant ?? "primary";
   const variantClass =
@@ -38,7 +39,7 @@ export function Button(props: {
     );
   }
   return (
-    <button type="button" className={classes} {...cta}>
+    <button type={props.type ?? "button"} className={classes} {...cta}>
       {props.children}
     </button>
   );

@@ -38,3 +38,38 @@ export function ServiceCard(props: {
     </a>
   );
 }
+
+type ServiceCardItem = {
+  href: string;
+  number: string;
+  title: string;
+  text: string;
+  photoSrc: string;
+  photoAlt: string;
+};
+
+/**
+ * Renders a row of service cards in the site grid layout.
+ *
+ * @param props - Card items with display numbers.
+ * @returns The services grid container.
+ */
+export function ServiceCardsGrid(props: {
+  items: ServiceCardItem[];
+}): ReactElement {
+  return (
+    <div className="services-grid">
+      {props.items.map((item, index) => (
+        <ServiceCard
+          key={item.number}
+          href={item.href}
+          index={index}
+          title={item.title}
+          text={item.text}
+          photoSrc={item.photoSrc}
+          photoAlt={item.photoAlt}
+        />
+      ))}
+    </div>
+  );
+}

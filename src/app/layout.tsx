@@ -1,11 +1,13 @@
 /**
- * @file DESIGN-SYSTEM.md — the document shell, type, and theme boot.
+ * @file ARCHITECTURE.md — the document shell, type, theme boot, and site chrome.
  */
 
 import type { ReactElement, ReactNode } from "react";
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import Script from "next/script";
+import { SiteShellTemplate } from "../components/templates/SiteShellTemplate";
+import { loadSiteChrome } from "../site/marketing/loadSiteChrome";
 import { themeBootScript } from "../theme/themeChoice";
 import "./globals.css";
 
@@ -32,7 +34,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * Wraps every page with the typefaces and the theme boot script.
+ * Wraps every page with fonts, theme boot, header, main, and footer.
+ * {@link loadSiteChrome}
  *
  * @param props - The active page.
  * @returns The document shell.
@@ -40,6 +43,7 @@ export const metadata: Metadata = {
 export default function RootLayout(props: {
   children: ReactNode;
 }): ReactElement {
+  const chrome = loadSiteChrome();
   return (
     <html
       lang="bg"
@@ -54,7 +58,9 @@ export default function RootLayout(props: {
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: themeBootScript }}
         />
-        {props.children}
+        <SiteShellTemplate header={chrome.header} footer={chrome.footer}>
+          {props.children}
+        </SiteShellTemplate>
       </body>
     </html>
   );

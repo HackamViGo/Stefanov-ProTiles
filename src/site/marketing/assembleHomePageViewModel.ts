@@ -3,9 +3,9 @@
  */
 
 import { formatStepNumber } from "../shared/readContentJson";
+import { mapProjectItems, mapServiceItems } from "./mapCatalogItems";
 import type {
   parseHomeData,
-  parseNavigationData,
   parseProjectsData,
   parseServicesData,
   parseTestimonialsData,
@@ -13,7 +13,6 @@ import type {
 } from "./parseHomeData";
 
 type HomeContentBundle = {
-  navigation: ReturnType<typeof parseNavigationData>;
   trust: ReturnType<typeof parseTrustData>;
   services: ReturnType<typeof parseServicesData>;
   projects: ReturnType<typeof parseProjectsData>;
@@ -21,52 +20,15 @@ type HomeContentBundle = {
   home: ReturnType<typeof parseHomeData>;
 };
 
-type ProjectCatalogItem = ReturnType<typeof parseProjectsData>["items"][number];
-type ServiceCatalogItem = ReturnType<typeof parseServicesData>["items"][number];
-
-function mapProjectItems(items: ProjectCatalogItem[]) {
-  return items.map((item, index) => ({
-    href: item.href,
-    number: formatStepNumber(index),
-    title: item.title,
-    text: item.summary,
-    photoSrc: item.photoSrc,
-    photoAlt: item.photoAlt,
-    ...(item.tall === true ? { tall: true as const } : {}),
-  }));
-}
-
-function mapServiceItems(items: ServiceCatalogItem[]) {
-  return items.map((item, index) => ({
-    href: item.href,
-    number: formatStepNumber(index),
-    title: item.title,
-    text: item.summary,
-    photoSrc: item.photoSrc,
-    photoAlt: item.photoAlt,
-  }));
-}
-
 /**
  * Maps parsed Data into the props shape expected by the home template.
- * {@link formatStepNumber}
+ * {@link formatStepNumber} {@link mapServiceItems} {@link mapProjectItems}
  *
- * @param currentPath - Active route for navigation highlighting.
  * @param content - Parsed home-related Data files.
- * @returns View model for the home template.
+ * @returns View model for the home template body.
  */
-export function assembleHomePageViewModel(
-  currentPath: string,
-  content: HomeContentBundle,
-) {
-  const year = new Date().getFullYear();
+export function assembleHomePageViewModel(content: HomeContentBundle) {
   return {
-    header: {
-      links: content.navigation.links,
-      currentPath,
-      contactLabel: content.navigation.contactLabel,
-      contactHref: content.navigation.contactHref,
-    },
     hero: content.home.hero,
     trust: {
       label: content.trust.sectionLabel,
@@ -107,10 +69,6 @@ export function assembleHomePageViewModel(
       label: content.testimonials.sectionLabel,
       title: content.testimonials.title,
       items: content.testimonials.items,
-    },
-    footer: {
-      sentence: content.home.footer.sentence,
-      year: `© ${String(year)} ${content.home.footer.companyName}`,
     },
   };
 }

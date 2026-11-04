@@ -1,0 +1,100 @@
+---
+kind: standard
+id: architecture
+title: "Architecture — Stefanov ProTiles Blueprint"
+status: draft
+created: 2026-11-04
+updated: 2026-11-04
+owner: human
+related:
+  - TREE.md
+  - UI-LOGIC-DATA.md
+  - project.config.json
+  - .dependency-cruiser.mjs
+  - src/app/layout.tsx
+  - src/components/templates/SiteShellTemplate.tsx
+  - src/site/marketing/loadSiteChrome.ts
+---
+
+# Architecture
+
+How the codebase is structured. Visual rules live in `DESIGN-SYSTEM.md`. Folder paths and routes live in `project.config.json` and `TREE.md`.
+
+## Three columns
+
+| Column    | Responsibility                            | Location                                                          |
+| --------- | ----------------------------------------- | ----------------------------------------------------------------- |
+| **UI**    | Layout, components, routes, theme CSS     | `src/app/`, `src/components/`, `src/theme/`, `tailwind.config.ts` |
+| **Logic** | Read Data, validate, calculate, send mail | `src/site/`                                                       |
+| **Data**  | Copy, catalog rows, calculator questions  | `content/`                                                        |
+
+Logic does not import React, Next, or UI modules. UI below the page does not read JSON under `content/`. Enforcement: `project.config.json` (`mayImport`) and `.dependency-cruiser.mjs` (paths from that file).
+
+## UI levels (inside the UI column only)
+
+Atom → molecule → organism → template → **page**.
+
+Import direction is strict: lower levels never import higher levels. A template arranges organisms; it does not call Logic or read Data.
+
+## The page is the seam
+
+Each route’s `page.tsx` (target: ≤60 lines):
+
+1. Calls **Logic** (`loadHomePage`, `loadServicesPage`, `loadPriceListPage`, …).
+2. Renders **UI** (template or organisms) with the returned view model.
+
+Pages may import Logic and templates. They must not import `content/` as a module or embed business rules.
+
+`src/app/api/inquiry/route.ts` is a thin HTTP door: parse request, delegate to `src/site/inquiry/`, return response. No validation rules in the route file.
+
+## Site shell (every route)
+
+Target layout (aligned with production PRO):
+
+- **`SiteHeader`** and **`SiteFooter`** once in `src/app/layout.tsx`, inside `<main id="main">` for page content only between them.
+- **Logic:** `loadSiteChrome()` reads `content/navigation.json` and footer copy (from `content/home.json` or a dedicated site file) and supplies header/footer props.
+- **Header** resolves the active nav link with `usePathname()` (client), not per-page `currentPath` props.
+
+**Transition:** Home chrome now lives in `layout.tsx` via `loadSiteChrome()` and `SiteShell`.
+
+## Hero naming (home vs inner pages)
+
+Two different organisms — names match their CSS and role:
+
+| Name           | CSS          | Route                      | Role                                                                                                                                                                                                   |
+| -------------- | ------------ | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **`Hero`**     | `.hero`      | `/` only                   | Full-bleed marketing block: photo, scrim, split title (`titleLead` + italic `titleItalic`), actions, side chip. Component: `src/components/organisms/Hero.tsx`. Data: `content/home.json` → `hero`.    |
+| **`PageHero`** | `.page-hero` | All other marketing routes | Compact title band: eyebrow, H1, lead via `SectionHeading`. Component: `src/components/organisms/PageHero.tsx` (to add). Copy: per-route entries in Data (e.g. `content/pages.json`), not `home.json`. |
+
+Do not reuse `Hero` on inner pages or `PageHero` on home. PRO uses the same split (`PageHero` vs home marketing hero).
+
+## Logic modules
+
+| Area            | Path                                 | Reads                                              |
+| --------------- | ------------------------------------ | -------------------------------------------------- |
+| Shared JSON IO  | `src/site/shared/readContentJson.ts` | Files under `content/` (fs only)                   |
+| Marketing pages | `src/site/marketing/`                | `home.json`, `navigation.json`, `services.json`, … |
+| Pricing catalog | `src/site/pricing/` (planned)        | `content/pricelist.json` only for tariff rows      |
+| Calculator      | `src/site/calculator/`               | `pricelist.json` + `content/calculator/*.json`     |
+| Inquiry         | `src/site/inquiry/`                  | Messages/config from Data; sends via server        |
+
+**Single price source:** `content/pricelist.json` feeds both the price-list page and the calculator. No second catalog file.
+
+## Data conventions
+
+- Paths and route map: `project.config.json` → `data.*`, `ui.routes`.
+- No duplicate copy in TypeScript under `src/app/` (Bulgarian user strings belong in JSON).
+- `readContentJson` is imported only from `src/site/**`, not from pages or components.
+
+## Config and checks
+
+- **Paths:** `project.config.json` — single source for tooling (`dependency-cruiser`, Stylelint overrides, TSDoc roots).
+- **Boundaries:** `pnpm cruise` / lint pipeline includes dependency-cruiser.
+- **Docs ↔ code:** `@file` in source points at a standard doc; that doc’s `related:` lists the file (see `docs/standards/tsdoc.md`).
+
+## Related documents (not architecture)
+
+- `DESIGN-SYSTEM.md` — look and component inventory.
+- `UI-LOGIC-DATA.md` — narrative on the three columns.
+- `TREE.md` — directory tree and route list.
+- `docs/superpowers/plans/2026-11-04-remaining-routes-from-pro.md` — rollout plan for remaining routes.

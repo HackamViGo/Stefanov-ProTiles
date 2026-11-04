@@ -3,6 +3,7 @@
  */
 "use client";
 
+import { usePathname } from "next/navigation";
 import {
   useCallback,
   useEffect,
@@ -22,23 +23,23 @@ import { useMobileHeaderNav } from "../../theme/useMobileHeaderNav";
  * Renders the site header.
  * {@link useMobileHeaderNav}
  *
- * @param props - Links, the current path, and the contact button.
+ * @param props - Links and the contact button.
  * @returns The header organism.
  */
 export function SiteHeader(props: {
   links: { href: string; label: string }[];
-  currentPath: string;
   contactLabel: string;
   contactHref: string;
 }): ReactElement {
+  const currentPath = usePathname();
   const mobileMenuId = useId();
   const isMobileHeaderNav = useMobileHeaderNav();
   const [menuPath, setMenuPath] = useState<string | null>(null);
-  const mobileOpen = menuPath === props.currentPath;
+  const mobileOpen = menuPath === currentPath;
 
   const toggleMobileMenu = useCallback(() => {
-    setMenuPath(mobileOpen ? null : props.currentPath);
-  }, [mobileOpen, props.currentPath]);
+    setMenuPath(mobileOpen ? null : currentPath);
+  }, [mobileOpen, currentPath]);
 
   const closeMobile = useCallback(() => {
     setMenuPath(null);
@@ -94,8 +95,8 @@ export function SiteHeader(props: {
               href={link.href}
               current={
                 link.href === "/"
-                  ? props.currentPath === "/"
-                  : props.currentPath.startsWith(link.href)
+                  ? currentPath === "/"
+                  : currentPath.startsWith(link.href)
               }
             >
               {link.label}
@@ -142,8 +143,8 @@ export function SiteHeader(props: {
                 href={link.href}
                 current={
                   link.href === "/"
-                    ? props.currentPath === "/"
-                    : props.currentPath.startsWith(link.href)
+                    ? currentPath === "/"
+                    : currentPath.startsWith(link.href)
                 }
                 onNavigate={closeMobile}
               >

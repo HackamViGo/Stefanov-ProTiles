@@ -18,5 +18,5 @@ export const metadata: Metadata = {
  * @returns The filled home template.
  */
 export default function HomePage(): ReactElement {
-  return <HomeTemplate {...loadHomePage("/")} />;
+  return <HomeTemplate {...loadHomePage()} />;
 }
