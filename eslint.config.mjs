@@ -2,6 +2,155 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 import eslintConfigPrettier from "eslint-config-prettier";
 
+// ── Architecture rules ──────────────────────────────────
+const SEV = "warn"; // Phase 6 → "error"
+
+const FS = [
+  "fs",
+  "fs/promises",
+  "node:fs",
+  "node:fs/promises",
+  "path",
+  "node:path",
+];
+const M = "**/molecules/**";
+const O = "**/organisms/**";
+const T = "**/templates/**";
+const A = "**/app/**";
+
+// Atom and template have no local state
+const noState = {
+  name: "react",
+  importNames: [
+    "useState",
+    "useReducer",
+    "useEffect",
+    "useLayoutEffect",
+    "useContext",
+  ],
+  message:
+    "Atom and template have no state. Make it a molecule/organism or a hook.",
+};
+
+const restrict = (files, forbidden, extraPaths = []) => ({
+  files,
+  rules: {
+    "no-restricted-imports": [
+      SEV,
+      {
+        paths: [
+          ...FS.map((name) => ({
+            name,
+            message:
+              "Files are read only in src/site/shared/readContentJson.ts",
+          })),
+          ...extraPaths,
+        ],
+        patterns: [
+          {
+            group: forbidden,
+            message:
+              "Forbidden import direction (see refactor/01-plan-struktura.md).",
+          },
+        ],
+      },
+    ],
+  },
+});
+
+const size = (files, max) => ({
+  files,
+  rules: {
+    "max-lines": [SEV, { max, skipBlankLines: true, skipComments: true }],
+  },
+});
+
+const architectureRules = [
+  // Direction inside UI
+  restrict(["src/components/atoms/**/*.{ts,tsx}"], [M, O, T, A], [noState]),
+  restrict(["src/components/molecules/**/*.{ts,tsx}"], [O, T, A]),
+  restrict(["src/components/organisms/**/*.{ts,tsx}"], [T, A]),
+  restrict(["src/components/templates/**/*.{ts,tsx}"], [A], [noState]),
+
+  // Size: “atom more complex than organism” shows as a warning
+  size(["src/components/atoms/**/*.{ts,tsx}"], 60),
+  size(["src/components/molecules/**/*.{ts,tsx}"], 100),
+  size(["src/components/organisms/**/*.{ts,tsx}"], 160),
+  size(["src/components/templates/**/*.{ts,tsx}"], 80),
+
+  // Copy and complexity in UI
+  {
+    files: ["src/components/**/*.{ts,tsx}"],
+    rules: {
+      complexity: [SEV, 10],
+      "no-restricted-syntax": [
+        SEV,
+        {
+          selector: "JSXText[value=/[А-Яа-я]/]",
+          message:
+            "Bulgarian text does not belong in the component. It lives in content/*.json.",
+        },
+        {
+          selector: "Literal[value=/[А-Яа-я]/]",
+          message:
+            "Bulgarian text does not belong in the component. It lives in content/*.json.",
+        },
+      ],
+    },
+  },
+
+  // Page / layout: templates only
+  {
+    files: ["src/app/**/{page,layout}.tsx"],
+    rules: {
+      "no-restricted-imports": [
+        SEV,
+        {
+          patterns: [
+            {
+              group: ["**/atoms/**", "**/molecules/**", "**/organisms/**"],
+              message: "Page/layout calls only Template + loader.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  // Logic: no React and no UI
+  {
+    files: ["src/site/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        SEV,
+        {
+          paths: [
+            "react",
+            "react-dom",
+            "next/link",
+            "next/image",
+            "next/navigation",
+          ].map((name) => ({
+            name,
+            message: "The Logic layer is plain TypeScript, without React.",
+          })),
+          patterns: [
+            {
+              group: [
+                "**/components/**",
+                "**/hooks/**",
+                "**/theme/**",
+                "**/app/**",
+              ],
+              message: "Logic does not know about UI.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+];
+
 export default defineConfig([
   ...tseslint.configs.strictTypeChecked.map((config) => ({
     ...config,
@@ -60,6 +209,7 @@ export default defineConfig([
     rules: { "max-depth": ["error", 3], "max-nested-callbacks": ["error", 4] },
   },
   eslintConfigPrettier,
+  ...architectureRules,
   globalIgnores([
     ".next/**",
     "node_modules/**",

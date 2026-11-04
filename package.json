@@ -10,8 +10,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "arch": "depcruise src --config .dependency-cruiser.cjs",
+    "check": "npm run typecheck && npm run lint && npm run arch && npm run build",
     "cruise": "depcruise . --config .dependency-cruiser.mjs --output-type err",
-    "lint": "eslint . --max-warnings 0 && stylelint \"src/**/*.css\" --allow-empty-input --max-warnings 0 && tsc --noEmit --pretty false && knip && jscpd --config .jscpd.json && depcruise . --config .dependency-cruiser.mjs --output-type err && node scripts/check-tsdoc.ts",
+    "lint:gate": "eslint . --max-warnings 0 && stylelint \"src/**/*.css\" --allow-empty-input --max-warnings 0 && tsc --noEmit --pretty false && knip && jscpd --config .jscpd.json && depcruise . --config .dependency-cruiser.mjs --output-type err && node scripts/check-tsdoc.ts",
     "lint:eslint": "eslint . --max-warnings 0",
     "lint:style": "stylelint \"src/**/*.css\" --allow-empty-input --max-warnings 0",
     "lint:types": "tsc --noEmit --pretty false",
