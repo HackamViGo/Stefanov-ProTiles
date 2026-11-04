@@ -7,6 +7,7 @@ alwaysApply: true
 
 - DATA: `content/*.json`: text, numbers, URLs only. No logic.
 - LOGIC: `src/site/**`: reads JSON, validates, returns ready props. Plain TypeScript, no React.
+- CONTRACTS: `src/contracts/**`: shared view-model types (and pure session helpers with no I/O). No imports from components, site, app, or hooks.
 - UI: `src/components/**` + `src/hooks/**` + `src/theme/**` (CSS only).
 - PAGE: `src/app/**/page.tsx`: calls a loader and passes the result to a Template. Nothing else.
 
@@ -15,7 +16,8 @@ alwaysApply: true
 page → template → organism → molecule → atom.
 Atom does not import components. Molecule uses only atoms. Organism: atoms + molecules.
 Template: atoms + molecules + organisms. No state and no real copy.
-UI never imports from `src/site`. Logic never imports from UI.
+UI never imports from `src/site` (including types — use `src/contracts`). Logic never imports from UI.
+`src/theme/` has no `.ts` / `.tsx` files. Client behavior lives in `src/hooks/`.
 
 # Which level is the new component?
 
@@ -24,6 +26,10 @@ UI never imports from `src/site`. Logic never imports from UI.
 3. A whole self-contained block (may have state) → organisms/<where-used>/
 4. Arranges organisms without real copy → templates/
 5. Template + data → app/<route>/page.tsx
+
+# Calculator
+
+`/calculator` uses `loadCalculatorPage` + `CalculatorPageTemplate` + calculator organisms/molecules/hooks. Copy lives under `content/calculator*` / `content/calculator/`.
 
 # Forbidden
 
