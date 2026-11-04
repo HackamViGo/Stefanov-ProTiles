@@ -3,46 +3,17 @@
  */
 "use client";
 
-import { useState, type FormEvent, type ReactElement } from "react";
-import { Button } from "../atoms/Button";
-
-type InquiryLabels = {
-  nameLabel: string;
-  phoneLabel: string;
-  emailLabel: string;
-  serviceLabel: string;
-  locationLabel: string;
-  messageLabel: string;
-  consentLabel: string;
-  submitLabel: string;
-  successMessage: string;
-  notConfiguredMessage: string;
-  requiredError: string;
-  consentError: string;
-};
-
-function formEntryString(value: FormDataEntryValue | null): string {
-  return typeof value === "string" ? value : "";
-}
-
-function readInquiryFormData(form: HTMLFormElement) {
-  const data = new FormData(form);
-  return {
-    name: formEntryString(data.get("name")),
-    phone: formEntryString(data.get("phone")),
-    email: formEntryString(data.get("email")),
-    serviceCategory: formEntryString(data.get("serviceCategory")),
-    location: formEntryString(data.get("location")),
-    message: formEntryString(data.get("message")),
-    consent: data.get("consent") === "on",
-    companyWebsite: formEntryString(data.get("companyWebsite")),
-  };
-}
+import type { FormEvent, ReactElement } from "react";
+import { Button } from "../../atoms/Button";
+import {
+  useInquiryForm,
+  type InquiryFormLabels,
+} from "../../../hooks/useInquiryForm";
 
 function fieldErrorMessage(
   fieldErrors: Record<string, string>,
   name: string,
-  labels: InquiryLabels,
+  labels: InquiryFormLabels,
 ): string | undefined {
   if (fieldErrors[name] !== "required") return undefined;
   return name === "consent" ? labels.consentError : labels.requiredError;
@@ -56,7 +27,7 @@ function fieldErrorMessage(
  */
 function InquiryFormFields(props: {
   serviceCategories: { value: string; label: string }[];
-  labels: InquiryLabels;
+  labels: InquiryFormLabels;
   fieldErrors: Record<string, string>;
 }): ReactElement {
   return (
@@ -156,58 +127,19 @@ function InquiryFormFields(props: {
  * Renders the inquiry form.
  *
  * @param props - Labels and service category options from Data.
- * @returns The inquiry form molecule.
+ * @returns The inquiry form organism.
  */
 export function InquiryForm(props: {
   serviceCategories: { value: string; label: string }[];
-  labels: InquiryLabels;
+  labels: InquiryFormLabels;
 }): ReactElement {
-  const [submitting, setSubmitting] = useState(false);
-  const [success, setSuccess] = useState<string | null>(null);
-  const [formError, setFormError] = useState<string | null>(null);
-  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-
-  async function handleSubmit(
-    event: FormEvent<HTMLFormElement>,
-  ): Promise<void> {
-    event.preventDefault();
-    setSubmitting(true);
-    setFormError(null);
-    setSuccess(null);
-    setFieldErrors({});
-    const form = event.currentTarget;
-    try {
-      const response = await fetch("/api/inquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(readInquiryFormData(form)),
-      });
-      const json = (await response.json()) as {
-        message?: string;
-        fieldErrors?: Record<string, string>;
-      };
-      if (response.status === 503 && json.message === "not_configured") {
-        setFormError(props.labels.notConfiguredMessage);
-        return;
-      }
-      if (!response.ok) {
-        setFieldErrors(json.fieldErrors ?? {});
-        setFormError(props.labels.requiredError);
-        return;
-      }
-      setSuccess(props.labels.successMessage);
-      form.reset();
-    } catch {
-      setFormError(props.labels.requiredError);
-    } finally {
-      setSubmitting(false);
-    }
-  }
+  const { submitting, success, formError, fieldErrors, handleSubmit } =
+    useInquiryForm(props.labels);
 
   return (
     <form
       className="inquiry-form"
-      onSubmit={(event) => {
+      onSubmit={(event: FormEvent<HTMLFormElement>) => {
         void handleSubmit(event);
       }}
       noValidate

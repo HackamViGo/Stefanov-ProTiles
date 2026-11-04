@@ -5,7 +5,7 @@
 import type { ReactElement } from "react";
 import { Container } from "../../atoms/Container";
 import { ContactDetails } from "../../molecules/ContactDetails";
-import { InquiryForm } from "../../molecules/InquiryForm";
+import { InquiryForm } from "../contacts/InquiryForm";
 
 /**
  * Renders the contact layout section.
