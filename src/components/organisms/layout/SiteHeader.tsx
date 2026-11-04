@@ -15,7 +15,7 @@ import { Button } from "../../atoms/Button";
 import { Container } from "../../atoms/Container";
 import { SkipLink } from "../../atoms/SkipLink";
 import { BrandLockup } from "../../molecules/BrandLockup";
-import { NavLink } from "../../molecules/NavLink";
+import { NavLink } from "../../atoms/NavLink";
 import { ThemeMenu } from "../../molecules/ThemeMenu";
 import { useMobileHeaderNav } from "../../../hooks/useMobileHeaderNav";
 
@@ -93,7 +93,7 @@ export function SiteHeader(props: {
             <NavLink
               key={link.href}
               href={link.href}
-              current={
+              active={
                 link.href === "/"
                   ? currentPath === "/"
                   : currentPath.startsWith(link.href)
@@ -141,7 +141,7 @@ export function SiteHeader(props: {
               <NavLink
                 key={link.href}
                 href={link.href}
-                current={
+                active={
                   link.href === "/"
                     ? currentPath === "/"
                     : currentPath.startsWith(link.href)
