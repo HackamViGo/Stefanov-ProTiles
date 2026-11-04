@@ -3,9 +3,8 @@
  */
 
 import type { ReactElement } from "react";
-import { Container } from "../atoms/Container";
-import { Panel } from "../atoms/Panel";
 import { PriceCatalogSection } from "../organisms/pricing/PriceCatalogSection";
+import { PriceListSiliconePanel } from "../organisms/pricing/PriceListSiliconePanel";
 import { CtaBanner } from "../organisms/shared/CtaBanner";
 import { PageHero } from "../organisms/shared/PageHero";
 
@@ -28,9 +27,6 @@ type PriceListBlock =
 
 /**
  * Arranges the price-list hero, note, catalog sections, and CTAs.
- *
- * @param props - View model from Logic.
- * @returns The price-list page template.
  */
 export function PriceListPageTemplate(props: {
   hero: { eyebrow: string; title: string; lead: string };
@@ -43,9 +39,9 @@ export function PriceListPageTemplate(props: {
       <PageHero eyebrow={props.hero.eyebrow} title={props.hero.title}>
         {props.hero.lead}
       </PageHero>
+      <PriceListSiliconePanel note={props.siliconeNote} />
       <section className="section">
-        <Container>
-          <Panel>{props.siliconeNote}</Panel>
+        <div className="container">
           <div className="price-catalog">
             {props.blocks.map((block, index) =>
               block.kind === "section" ? (
@@ -68,7 +64,7 @@ export function PriceListPageTemplate(props: {
               ),
             )}
           </div>
-        </Container>
+        </div>
       </section>
     </>
   );

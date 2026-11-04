@@ -3,13 +3,11 @@
  */
 
 import type { ReactElement } from "react";
-import type { ThemeChoice } from "../../hooks/useThemeChoice";
+
+type ThemeChoice = "light" | "dark" | "system";
 
 /**
  * Renders the icon for one theme choice.
- *
- * @param props - Theme mode to illustrate.
- * @returns The theme icon.
  */
 export function ThemeMenuIcon(props: { mode: ThemeChoice }): ReactElement {
   if (props.mode === "light") {

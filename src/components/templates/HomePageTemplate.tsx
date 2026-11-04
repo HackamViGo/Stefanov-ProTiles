@@ -10,7 +10,7 @@ import { Testimonials } from "../organisms/home/Testimonials";
 import { TrustStrip } from "../organisms/home/TrustStrip";
 import { ServicesGrid } from "../organisms/services/ServicesGrid";
 import { CtaBanner } from "../organisms/shared/CtaBanner";
-import type { HomePageTemplateProps } from "./homePageTemplateTypes";
+import type { HomePageTemplateProps } from "../organisms/home/HomePageTemplateProps";
 
 /**
  * Arranges the home page sections (shell is in the layout).

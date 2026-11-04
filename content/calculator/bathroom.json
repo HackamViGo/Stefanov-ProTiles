@@ -1,0 +1,63 @@
+{
+  "id": "bathroom",
+  "titleBg": "Баня",
+  "descriptionBg": "Пакет за баня с ориентировъчна стойност на труда.",
+  "steps": {
+    "floorBand": {
+      "titleBg": "Колко е площта на пода?",
+      "choices": [
+        {
+          "id": "small",
+          "titleBg": "До 4 m² под",
+          "descriptionBg": "Компактна баня — стандартен пакет."
+        },
+        {
+          "id": "medium",
+          "titleBg": "4–6 m² под",
+          "descriptionBg": "Среден размер — разширен пакет с подготовка и хидроизолация."
+        },
+        {
+          "id": "large",
+          "titleBg": "Над 6 m² под",
+          "descriptionBg": "По-голяма площ — ориентировъчно с оглед и индивидуална оферта."
+        }
+      ]
+    },
+    "tilePackage": {
+      "titleBg": "Какъв тип плочки планирате?",
+      "choices": [
+        {
+          "id": "standard",
+          "titleBg": "Стандартни плочки",
+          "descriptionBg": "Подготовка, хидроизолация, полагане и фуга са в пакета."
+        },
+        {
+          "id": "large_format",
+          "titleBg": "Голям формат (120×240 см)",
+          "descriptionBg": "Изисква индивидуална оферта за полагане."
+        },
+        {
+          "id": "xxl",
+          "titleBg": "XXL плочи",
+          "descriptionBg": "Надстандартен формат — оферта след оглед."
+        },
+        {
+          "id": "epoxy_grout",
+          "titleBg": "Епоксидна фуга",
+          "descriptionBg": "Специална фуга — оферта по проект."
+        }
+      ]
+    },
+    "summary": {
+      "titleBg": "Ориентировъчна оферта",
+      "subtotalLabelBg": "Труд (ориентировъчно)",
+      "contactsHref": "/contacts",
+      "contactsButtonBg": "Изпратете запитване"
+    }
+  },
+  "nav": {
+    "backBg": "Назад",
+    "nextBg": "Напред",
+    "restartBg": "Нова калкулация"
+  }
+}

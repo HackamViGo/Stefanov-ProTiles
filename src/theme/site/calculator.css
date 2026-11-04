@@ -1,0 +1,112 @@
+.calculator-workspace {
+  scroll-margin-top: calc(var(--header-height) + var(--space-2));
+}
+
+.calculator-category-grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (width >= 640px) {
+  .calculator-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.calculator-choice-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.calculator-choice {
+  display: block;
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.calculator-choice:hover {
+  border-color: var(--color-border-strong);
+}
+
+.calculator-choice--selected {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 8%, var(--color-surface-raised));
+}
+
+.calculator-choice--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.calculator-choice__title {
+  display: block;
+  font-weight: 600;
+}
+
+.calculator-choice__description {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.calculator-step-title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.calculator-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.calculator-estimate-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.calculator-estimate-table th,
+.calculator-estimate-table td {
+  padding: var(--space-2) var(--space-1);
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.calculator-estimate-table td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.calculator-estimate-subtotal {
+  margin-top: var(--space-3);
+  font-weight: 600;
+}
+
+.calculator-estimate-note {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.calculator-estimate-flag {
+  margin-top: var(--space-2);
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+}

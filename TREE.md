@@ -10,67 +10,106 @@ related:
   - ARCHITECTURE.md
   - DESIGN-SYSTEM.md
   - docs/standards/naming.md
-  - .dependency-cruiser.cjs
   - .dependency-cruiser.mjs
   - project.config.json
 ---
 
 # Tree
 
-Three columns: **UI** (`src/`), **Logic** (`src/site/`), **Data** (`content/`). Docs live in `docs/`. Scripts live in `scripts/`. Static assets live under `public/`. Screen appearance is in `DESIGN-SYSTEM.md`.
+What **belongs** in each folder — not a live file list. Route paths and JSON paths are canonical in [`project.config.json`](project.config.json).
+
+Three columns: **UI** (`src/`), **Logic** (`src/site/`), **Data** (`content/`). Docs in `docs/`. Scripts in `scripts/`. Static assets in `public/`. Look and feel in `DESIGN-SYSTEM.md`.
 
 The page is the seam. It reads Data, calls Logic, and fills the template. Logic reads Data and does not paint a screen. An atom, molecule, organism, and template do not read Data and do not call Logic.
 
-Each folder lists its own files on the same line. For `public/`, only folders are shown. Excluded: `node_modules/`, `.next/`, `.git/`, coverage/build caches.
+Excluded from this tree: `node_modules/`, `.next/`, `.git/`, coverage and build caches.
 
 ```
 .
-├── content/ — about.json  calculator-page.json  chrome-ui.json  contacts.json  footer.json  home.json  navigation.json  pages.json  pricing-catalog.json  pricing-page.json  privacy-policy.json  projects.json  services.json  testimonials.json  trust-points.json
+├── content/                              Data — Bulgarian copy, numbers, URLs only; no logic
+│   ├── *.json                            one file per page or shared chrome slice (see project.config data.*)
+│   └── calculator/                       one JSON per calculator branch (questions, labels, step copy; not prices)
+│
 ├── src/
-│   ├── app/ — globals.css  layout.tsx  page.tsx
-│   │   ├── about-us/ — page.tsx
-│   │   ├── api/
-│   │   │   └── inquiry/ — route.ts
-│   │   ├── calculator/ — page.tsx
-│   │   ├── contacts/ — page.tsx
-│   │   ├── design/ — page.tsx
-│   │   ├── price-list/ — page.tsx
-│   │   ├── privacy-policy/ — page.tsx
-│   │   ├── projects/ — page.tsx
-│   │   └── services/ — page.tsx
-│   ├── components/
-│   │   ├── atoms/ — Button.tsx  Container.tsx  NavLink.tsx  Panel.tsx  SkipLink.tsx
-│   │   ├── molecules/ — BrandLockup.tsx  ContactDetails.tsx  EmptyState.tsx  SectionHeading.tsx  ServiceCard.tsx  ThemeMenu.tsx  ThemeMenuIcon.tsx
-│   │   ├── organisms/
-│   │   │   ├── contacts/ — InquiryForm.tsx
-│   │   │   ├── home/ — Hero.tsx  ProcessSection.tsx  ProjectGallery.tsx  Testimonials.tsx  TrustStrip.tsx
-│   │   │   ├── layout/ — SiteFooter.tsx  SiteHeader.tsx
-│   │   │   ├── pricing/ — PriceCatalogSection.tsx
-│   │   │   ├── services/ — ServicesGrid.tsx
-│   │   │   └── shared/ — CtaBanner.tsx  PageHero.tsx  ProseSection.tsx
-│   │   └── templates/ — AboutPageTemplate.tsx  CalculatorPageTemplate.tsx  ContactsPageTemplate.tsx  HomePageTemplate.tsx  homePageTemplateTypes.ts  PriceListPageTemplate.tsx  PrivacyPolicyPageTemplate.tsx  ProjectsPageTemplate.tsx  ServicesPageTemplate.tsx  SiteShellTemplate.tsx
-│   ├── hooks/ — useInquiryForm.ts  useMobileHeaderNav.ts  useThemeChoice.ts
-│   ├── site/
-│   │   ├── calculator/ — index.ts  loadCalculatorPage.ts
-│   │   ├── chrome/ — loadSiteChrome.ts  parseNavigation.ts
-│   │   ├── inquiry/ — inquiryTypes.ts  processInquiry.ts  readPublicContact.ts
-│   │   ├── marketing/ — assembleHomePageViewModel.ts  loadAboutPage.ts  loadContactsPage.ts  loadHomePage.ts  loadPrivacyPolicyPage.ts  loadProjectsPage.ts  loadServicesPage.ts  mapCatalogItems.ts  parseHomeData.ts  parsePagesData.ts
-│   │   ├── pricing/ — formatCatalogLaborPrice.ts  listPublicCatalogBySection.ts  loadPriceListPage.ts  loadPricingCatalog.ts  pricingTypes.ts
-│   │   └── shared/ — readContentJson.ts
-│   └── theme/ — tokens.css
-│       ├── site/ — base.css  brand.css  buttons.css  footer.css  header.css  hero.css  inquiry.css  pricing.css  sections.css  theme-menu.css
-│       └── tokens/ — index.css  primitives.css  scale.css  themes.css
+│   ├── app/                              UI — App Router pages (≤60 lines each)
+│   │   ├── layout.tsx                    global shell: header, main#main, footer
+│   │   ├── globals.css                   imports theme layers
+│   │   ├── page.tsx                      home route
+│   │   ├── <route>/page.tsx              one folder per public route from project.config ui.routes
+│   │   ├── design/page.tsx               dev previews only
+│   │   └── api/
+│   │       └── inquiry/route.ts          thin HTTP door → site/inquiry; no rules in the route file
+│   │
+│   ├── components/                       UI — Atomic Design (import direction: page → template → organism → molecule → atom)
+│   │   ├── atoms/                        single elements; no site copy; no imports from other components
+│   │   ├── molecules/                    2–4 atoms, one small job
+│   │   ├── organisms/                    self-contained blocks; optional client state
+│   │   │   ├── layout/                   site header and footer
+│   │   │   ├── home/                     sections used only on /
+│   │   │   ├── shared/                   cross-route sections (e.g. page hero, prose, CTA band)
+│   │   │   ├── <route-or-domain>/        bodies tied to one route or domain (contacts, pricing, calculator, …)
+│   │   └── templates/                    arrange organisms; no business rules; no Bulgarian strings
+│   │
+│   ├── hooks/                            UI — client hooks (forms, theme, nav); may call fetch/API; never read content/ or import site/
+│   │
+│   ├── site/                             Logic — plain TypeScript; no React, Next, or components
+│   │   ├── shared/readContentJson.ts     only module that reads JSON from disk under content/
+│   │   ├── chrome/                       navigation and footer view models for layout
+│   │   ├── marketing/                    load*Page for marketing routes; parsers and mappers for home and inner heroes
+│   │   ├── pricing/                      catalog load/validate, price-list page loader, catalog helpers; inquiry URL helpers when needed
+│   │   ├── calculator/                   flow state machines, estimates, loadCalculatorPage; public barrel export optional
+│   │   └── inquiry/                      validation, types, processInquiry, public contact config
+│   │
+│   └── theme/                            UI — CSS only
+│       ├── tokens.css                    entry re-export
+│       ├── tokens/                       design tokens (primitives, scale, themes)
+│       └── site/                         route and component styles (base, header, hero, buttons, per-feature sheets)
+│
 ├── public/
-│   └── media/
-├── scripts/ — check-tsdoc.ts
+│   └── media/                            images and static files referenced from Data URLs
+│
+├── scripts/                              repo maintenance (lint docs, codegen, checks)
+│
 └── docs/
-    ├── diagrams/
-    ├── plan/ — checklist.md
-    ├── schemas/ — document.schema.yaml  tsdoc-tags.yaml
-    ├── standards/ — decisions.md  error-handling.md  naming.md  runbooks.md  secrets.md  tech-stack.md  testing.md  tsdoc.md
-    ├── superpowers/
-    │   └── plans/ — 2026-11-04-remaining-routes-from-pro.md
-    └── templates/ — decision.md  runbook.md
+    ├── standards/                        architecture and engineering standards
+    ├── schemas/                          doc frontmatter and tooling schemas
+    ├── plan/                             human checklists
+    ├── superpowers/plans/                dated implementation plans
+    ├── templates/                        doc templates
+    └── diagrams/                         optional architecture diagrams
 ```
+
+## UI levels (same column only)
+
+Atom → molecule → organism → template → **page**. Lower levels never import higher levels. Templates do not call Logic or read Data.
+
+## Logic layout (by job)
+
+| Folder        | Holds                                                             |
+| ------------- | ----------------------------------------------------------------- |
+| `shared/`     | JSON IO used by all Logic                                         |
+| `chrome/`     | Header/footer props from navigation + footer Data                 |
+| `marketing/`  | `loadHomePage`, `loadServicesPage`, … and shared parsers          |
+| `pricing/`    | `pricing-catalog.json`, price list page, shared catalog utilities |
+| `calculator/` | Step flow, validation, estimates, calculator page loader          |
+| `inquiry/`    | Inquiry payload rules and sending                                 |
+
+## Data layout (by job)
+
+| Area            | Files                                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------ |
+| Global chrome   | navigation, footer, optional chrome-ui                                                     |
+| Home            | home, trust, testimonials, services/projects slices as needed                              |
+| Inner pages     | pages.json and/or per-route JSON (about, contacts, privacy, pricing-page, calculator-page) |
+| Catalog         | single pricing catalog JSON for list + calculator                                          |
+| Calculator copy | `calculator/<branch>.json` per category                                                    |
+
+Single source for **prices**: pricing catalog JSON. Calculator branch JSON holds questions and labels only.
+
+## Config and enforcement
+
+- Paths and routes: `project.config.json`
+- Import boundaries: `mayImport` in that file + `.dependency-cruiser.mjs`
+- Naming: `docs/standards/naming.md`
 
 Direction inside UI: an atom does not know a molecule. A molecule uses only atoms. An organism uses atoms and molecules. A template arranges organisms. The page fills the template.

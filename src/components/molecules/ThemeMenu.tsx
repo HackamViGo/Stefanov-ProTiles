@@ -16,7 +16,7 @@ import {
   readThemeChoice,
   type ThemeChoice,
 } from "../../hooks/useThemeChoice";
-import { ThemeMenuIcon } from "./ThemeMenuIcon";
+import { ThemeMenuIcon } from "../atoms/ThemeMenuIcon";
 
 /**
  * Renders the theme button and its panel.

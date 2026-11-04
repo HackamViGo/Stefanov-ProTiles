@@ -1,6 +1,32 @@
 {
   "eyebrow": "Калкулатор",
   "title": "Калкулатор",
-  "lead": "Скоро ще можете да изчислите ориентировъчна оферта за вашия обект.",
-  "comingSoon": "Скоро"
+  "lead": "Изберете тип обект и получете ориентировъчна стойност на труда по актуалния тариф.",
+  "categories": [
+    {
+      "id": "bathroom",
+      "titleBg": "Баня",
+      "descriptionBg": "Пакет за баня — готов за калкулация.",
+      "enabled": true
+    },
+    {
+      "id": "interior",
+      "titleBg": "Интериор",
+      "descriptionBg": "Скоро.",
+      "enabled": false
+    },
+    {
+      "id": "exterior",
+      "titleBg": "Екстериор",
+      "descriptionBg": "Скоро.",
+      "enabled": false
+    },
+    {
+      "id": "staircase",
+      "titleBg": "Стълбище",
+      "descriptionBg": "Скоро.",
+      "enabled": false
+    }
+  ],
+  "comingSoonBg": "Скоро"
 }
