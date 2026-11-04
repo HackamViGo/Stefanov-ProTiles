@@ -3,8 +3,9 @@
  */
 
 import type { ReactElement } from "react";
+import { Container } from "../atoms/Container";
+import { EmptyState } from "../molecules/EmptyState";
 import { PageHero } from "../organisms/shared/PageHero";
-import { ProjectsPageBody } from "../organisms/shared/ProjectsPageBody";
 
 /**
  * Arranges the projects page hero and empty note.
@@ -21,7 +22,11 @@ export function ProjectsPageTemplate(props: {
       <PageHero eyebrow={props.hero.eyebrow} title={props.hero.title}>
         {props.hero.lead}
       </PageHero>
-      <ProjectsPageBody emptyMessage={props.emptyMessage} />
+      <section className="section">
+        <Container>
+          <EmptyState>{props.emptyMessage}</EmptyState>
+        </Container>
+      </section>
     </>
   );
 }
