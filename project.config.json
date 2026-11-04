@@ -45,7 +45,8 @@
       "staircase": "content/calculator/staircase.json"
     },
     "pages": "content/pages.json",
-    "about": "content/about.json"
+    "about": "content/about.json",
+    "privacyPolicy": "content/privacy-policy.json"
   },
   "mayImport": {
     "atoms": [
