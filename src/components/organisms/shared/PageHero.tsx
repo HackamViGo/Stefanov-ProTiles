@@ -3,8 +3,8 @@
  */
 
 import type { ReactElement, ReactNode } from "react";
-import { Container } from "../atoms/Container";
-import { SectionHeading } from "../atoms/SectionHeading";
+import { Container } from "../../atoms/Container";
+import { SectionHeading } from "../../atoms/SectionHeading";
 
 /**
  * Renders the shared inner-page hero block.

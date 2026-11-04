@@ -4,8 +4,8 @@
 "use client";
 
 import type { ReactElement } from "react";
-import { Container } from "../atoms/Container";
-import { SectionHeading } from "../atoms/SectionHeading";
+import { Container } from "../../atoms/Container";
+import { SectionHeading } from "../../atoms/SectionHeading";
 
 /**
  * Renders placeholder testimonial cards.

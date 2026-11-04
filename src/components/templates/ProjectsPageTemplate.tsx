@@ -3,8 +3,8 @@
  */
 
 import type { ReactElement } from "react";
-import { PageHero } from "../organisms/PageHero";
-import { ProjectsPageBody } from "../organisms/ProjectsPageBody";
+import { PageHero } from "../organisms/shared/PageHero";
+import { ProjectsPageBody } from "../organisms/shared/ProjectsPageBody";
 
 /**
  * Arranges the projects page hero and empty note.

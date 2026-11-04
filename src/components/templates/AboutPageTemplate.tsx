@@ -3,8 +3,8 @@
  */
 
 import type { ReactElement } from "react";
-import { AboutPageBody } from "../organisms/AboutPageBody";
-import { PageHero } from "../organisms/PageHero";
+import { AboutPageBody } from "../organisms/shared/AboutPageBody";
+import { PageHero } from "../organisms/shared/PageHero";
 
 /**
  * Arranges the about page hero and articles.

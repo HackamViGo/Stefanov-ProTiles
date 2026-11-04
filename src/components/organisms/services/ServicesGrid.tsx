@@ -3,9 +3,9 @@
  */
 
 import type { ReactElement } from "react";
-import { Container } from "../atoms/Container";
-import { SectionHeading } from "../atoms/SectionHeading";
-import { ServiceCardsGrid } from "../molecules/ServiceCard";
+import { Container } from "../../atoms/Container";
+import { SectionHeading } from "../../atoms/SectionHeading";
+import { ServiceCardsGrid } from "../../molecules/ServiceCard";
 
 /**
  * Renders the services section.

@@ -11,13 +11,13 @@ import {
   useState,
   type ReactElement,
 } from "react";
-import { Button } from "../atoms/Button";
-import { Container } from "../atoms/Container";
-import { SkipLink } from "../atoms/SkipLink";
-import { BrandLockup } from "../molecules/BrandLockup";
-import { NavLink } from "../molecules/NavLink";
-import { ThemeMenu } from "../molecules/ThemeMenu";
-import { useMobileHeaderNav } from "../../theme/useMobileHeaderNav";
+import { Button } from "../../atoms/Button";
+import { Container } from "../../atoms/Container";
+import { SkipLink } from "../../atoms/SkipLink";
+import { BrandLockup } from "../../molecules/BrandLockup";
+import { NavLink } from "../../molecules/NavLink";
+import { ThemeMenu } from "../../molecules/ThemeMenu";
+import { useMobileHeaderNav } from "../../../hooks/useMobileHeaderNav";
 
 /**
  * Renders the site header.

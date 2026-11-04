@@ -15,7 +15,7 @@ import {
   applyThemeChoice,
   readThemeChoice,
   type ThemeChoice,
-} from "../../theme/themeChoice";
+} from "../../hooks/useThemeChoice";
 
 const options: { id: ThemeChoice; label: string }[] = [
   { id: "light", label: "Светла" },

@@ -3,8 +3,8 @@
  */
 
 import type { ReactElement } from "react";
-import { Button } from "../atoms/Button";
-import { Container } from "../atoms/Container";
+import { Button } from "../../atoms/Button";
+import { Container } from "../../atoms/Container";
 
 /**
  * Renders the closing call to action.

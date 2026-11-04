@@ -3,8 +3,8 @@
  */
 
 import type { ReactElement } from "react";
-import { ContactsPageBody } from "../organisms/ContactsPageBody";
-import { PageHero } from "../organisms/PageHero";
+import { ContactsPageBody } from "../organisms/shared/ContactsPageBody";
+import { PageHero } from "../organisms/shared/PageHero";
 
 /**
  * Arranges the contacts hero and inquiry section.

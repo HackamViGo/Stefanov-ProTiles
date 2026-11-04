@@ -3,8 +3,8 @@
  */
 
 import type { ReactElement, ReactNode } from "react";
-import { SiteFooter } from "../organisms/SiteFooter";
-import { SiteHeader } from "../organisms/SiteHeader";
+import { SiteFooter } from "../organisms/layout/SiteFooter";
+import { SiteHeader } from "../organisms/layout/SiteHeader";
 
 /**
  * Arranges the site shell around page content.

@@ -3,8 +3,8 @@
  */
 
 import type { ReactElement } from "react";
-import { Container } from "../atoms/Container";
-import { ServiceCardsGrid } from "../molecules/ServiceCard";
+import { Container } from "../../atoms/Container";
+import { ServiceCardsGrid } from "../../molecules/ServiceCard";
 
 /**
  * Renders the services card grid section.

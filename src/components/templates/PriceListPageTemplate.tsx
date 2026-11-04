@@ -3,8 +3,8 @@
  */
 
 import type { ReactElement } from "react";
-import { PageHero } from "../organisms/PageHero";
-import { PriceListPageBody } from "../organisms/PriceListPageBody";
+import { PageHero } from "../organisms/shared/PageHero";
+import { PriceListPageBody } from "../organisms/shared/PriceListPageBody";
 
 /**
  * Arranges the price-list hero and catalog body.

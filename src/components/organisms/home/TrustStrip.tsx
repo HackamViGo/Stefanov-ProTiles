@@ -3,7 +3,7 @@
  */
 
 import type { ReactElement } from "react";
-import { Container } from "../atoms/Container";
+import { Container } from "../../atoms/Container";
 
 /**
  * Renders the trust row.

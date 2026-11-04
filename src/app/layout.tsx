@@ -7,8 +7,8 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import { SiteShellTemplate } from "../components/templates/SiteShellTemplate";
-import { loadSiteChrome } from "../site/marketing/loadSiteChrome";
-import { themeBootScript } from "../theme/themeChoice";
+import { loadSiteChrome } from "../site/chrome/loadSiteChrome";
+import { themeBootScript } from "../hooks/useThemeChoice";
 import "./globals.css";
 
 const inter = Inter({

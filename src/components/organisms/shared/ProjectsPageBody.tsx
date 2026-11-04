@@ -3,8 +3,8 @@
  */
 
 import type { ReactElement } from "react";
-import { Container } from "../atoms/Container";
-import { NotePanel } from "../molecules/NotePanel";
+import { Container } from "../../atoms/Container";
+import { NotePanel } from "../../molecules/NotePanel";
 
 /**
  * Renders the projects empty note section.

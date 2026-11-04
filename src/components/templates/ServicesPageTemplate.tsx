@@ -3,8 +3,8 @@
  */
 
 import type { ReactElement } from "react";
-import { PageHero } from "../organisms/PageHero";
-import { ServicesPageBody } from "../organisms/ServicesPageBody";
+import { PageHero } from "../organisms/shared/PageHero";
+import { ServicesPageBody } from "../organisms/shared/ServicesPageBody";
 
 /**
  * Arranges the services page hero and card grid.

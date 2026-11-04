@@ -3,8 +3,8 @@
  */
 
 import type { ReactElement } from "react";
-import { PageHero } from "../organisms/PageHero";
-import { PrivacyPolicyPageBody } from "../organisms/PrivacyPolicyPageBody";
+import { PageHero } from "../organisms/shared/PageHero";
+import { PrivacyPolicyPageBody } from "../organisms/shared/PrivacyPolicyPageBody";
 
 /**
  * Arranges the privacy policy hero and body copy.

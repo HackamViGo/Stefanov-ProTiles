@@ -3,8 +3,8 @@
  */
 
 import { readContentJson } from "../shared/readContentJson";
-import { formatFooterYear } from "./mapCatalogItems";
-import { parseHomeData, parseNavigationData } from "./parseHomeData";
+import { formatFooterYear } from "../marketing/mapCatalogItems";
+import { parseHomeData, parseNavigationData } from "../marketing/parseHomeData";
 
 /**
  * Loads navigation and footer copy for every route.

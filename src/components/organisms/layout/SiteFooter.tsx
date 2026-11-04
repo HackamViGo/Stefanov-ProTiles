@@ -3,8 +3,8 @@
  */
 
 import type { ReactElement } from "react";
-import { Container } from "../atoms/Container";
-import { BrandLockup } from "../molecules/BrandLockup";
+import { Container } from "../../atoms/Container";
+import { BrandLockup } from "../../molecules/BrandLockup";
 
 /**
  * Renders the site footer.

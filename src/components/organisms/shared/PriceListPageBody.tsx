@@ -3,10 +3,10 @@
  */
 
 import type { ReactElement } from "react";
-import { Container } from "../atoms/Container";
-import { NotePanel } from "../molecules/NotePanel";
-import { PriceCatalogSection } from "../molecules/PriceCatalogSection";
-import { PriceListCta } from "../molecules/PriceListCta";
+import { Container } from "../../atoms/Container";
+import { NotePanel } from "../../molecules/NotePanel";
+import { PriceCatalogSection } from "../../molecules/PriceCatalogSection";
+import { PriceListCta } from "../../molecules/PriceListCta";
 
 /**
  * Renders the silicone note and catalog blocks.

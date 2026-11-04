@@ -3,10 +3,10 @@
  */
 
 import type { ReactElement } from "react";
-import { Container } from "../atoms/Container";
-import { SectionHeading } from "../atoms/SectionHeading";
-import { NotePanel } from "../molecules/NotePanel";
-import { ServiceCard } from "../molecules/ServiceCard";
+import { Container } from "../../atoms/Container";
+import { SectionHeading } from "../../atoms/SectionHeading";
+import { NotePanel } from "../../molecules/NotePanel";
+import { ServiceCard } from "../../molecules/ServiceCard";
 
 /**
  * Renders the project preview.

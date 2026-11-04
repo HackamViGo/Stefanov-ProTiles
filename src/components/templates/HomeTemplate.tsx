@@ -3,13 +3,13 @@
  */
 
 import type { ReactElement } from "react";
-import { FinalCta } from "../organisms/FinalCta";
-import { Hero } from "../organisms/Hero";
-import { ProcessSection } from "../organisms/ProcessSection";
-import { ProjectGallery } from "../organisms/ProjectGallery";
-import { ServicesGrid } from "../organisms/ServicesGrid";
-import { Testimonials } from "../organisms/Testimonials";
-import { TrustStrip } from "../organisms/TrustStrip";
+import { FinalCta } from "../organisms/shared/FinalCta";
+import { Hero } from "../organisms/home/Hero";
+import { ProcessSection } from "../organisms/home/ProcessSection";
+import { ProjectGallery } from "../organisms/home/ProjectGallery";
+import { ServicesGrid } from "../organisms/services/ServicesGrid";
+import { Testimonials } from "../organisms/home/Testimonials";
+import { TrustStrip } from "../organisms/home/TrustStrip";
 
 /**
  * Arranges the home page sections (shell is in the layout).
