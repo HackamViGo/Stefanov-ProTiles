@@ -7,25 +7,45 @@ import { Container } from "../../atoms/Container";
 import { SectionHeading } from "../../molecules/SectionHeading";
 import { ServiceCardsGrid } from "../../molecules/ServiceCard";
 
-/**
- * Renders the services section.
- *
- * @param props - Heading and cards.
- * @returns The services organism.
- */
-export function ServicesGrid(props: {
-  label: string;
+type ServiceItem = {
+  href: string;
+  number: string;
   title: string;
   text: string;
-  items: {
-    href: string;
-    number: string;
-    title: string;
-    text: string;
-    photoSrc: string;
-    photoAlt: string;
-  }[];
-}): ReactElement {
+  photoSrc: string;
+  photoAlt: string;
+};
+
+/**
+ * Renders the services section or the services page card grid.
+ *
+ * @param props - Optional heading (home) or cards-only (services page).
+ * @returns The services organism.
+ */
+export function ServicesGrid(
+  props:
+    | {
+        variant: "home";
+        label: string;
+        title: string;
+        text: string;
+        items: ServiceItem[];
+      }
+    | {
+        variant: "page";
+        items: ServiceItem[];
+      },
+): ReactElement {
+  if (props.variant === "page") {
+    return (
+      <section className="section">
+        <Container>
+          <ServiceCardsGrid items={props.items} />
+        </Container>
+      </section>
+    );
+  }
+
   return (
     <section className="section" id="uslugi">
       <Container>

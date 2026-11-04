@@ -91,7 +91,7 @@ export function HomeTemplate(props: {
     <>
       <Hero {...props.hero} />
       <TrustStrip {...props.trust} />
-      <ServicesGrid {...props.services} />
+      <ServicesGrid variant="home" {...props.services} />
       <ProcessSection {...props.process} />
       <FinalCta {...props.finalCta} />
       <ProjectGallery {...props.projects} />

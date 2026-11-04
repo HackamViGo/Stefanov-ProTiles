@@ -4,7 +4,7 @@
 
 import type { ReactElement } from "react";
 import { PageHero } from "../organisms/shared/PageHero";
-import { ServicesPageBody } from "../organisms/shared/ServicesPageBody";
+import { ServicesGrid } from "../organisms/services/ServicesGrid";
 
 /**
  * Arranges the services page hero and card grid.
@@ -28,7 +28,7 @@ export function ServicesPageTemplate(props: {
       <PageHero eyebrow={props.hero.eyebrow} title={props.hero.title}>
         {props.hero.lead}
       </PageHero>
-      <ServicesPageBody items={props.items} />
+      <ServicesGrid variant="page" items={props.items} />
     </>
   );
 }
