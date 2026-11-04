@@ -7,6 +7,7 @@ created: 2026-11-03
 updated: 2026-11-04
 owner: human
 related:
+  - ARCHITECTURE.md
   - DESIGN-SYSTEM.md
   - docs/standards/naming.md
   - .dependency-cruiser.mjs

@@ -21,9 +21,13 @@ related:
   - src/components/molecules/ThemeMenu.tsx
   - src/components/molecules/ServiceCard.tsx
   - src/components/molecules/NotePanel.tsx
+  - src/components/molecules/ContactDetails.tsx
+  - src/components/molecules/PriceCatalogSection.tsx
+  - src/components/molecules/PriceListCta.tsx
   - src/components/organisms/SiteHeader.tsx
   - src/components/organisms/SiteFooter.tsx
   - src/components/organisms/Hero.tsx
+  - src/components/organisms/PageHero.tsx
   - src/components/organisms/TrustStrip.tsx
   - src/components/organisms/ServicesGrid.tsx
   - src/components/organisms/ProcessSection.tsx
@@ -31,7 +35,6 @@ related:
   - src/components/organisms/ProjectGallery.tsx
   - src/components/organisms/Testimonials.tsx
   - src/components/templates/HomeTemplate.tsx
-  - src/app/layout.tsx
 ---
 
 # Design system

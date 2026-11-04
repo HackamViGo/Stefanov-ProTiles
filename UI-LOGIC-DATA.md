@@ -7,20 +7,61 @@ created: 2026-11-03
 updated: 2026-11-04
 owner: human
 related:
+  - ARCHITECTURE.md
   - DESIGN-SYSTEM.md
   - TREE.md
   - project.config.json
   - .dependency-cruiser.mjs
   - src/app/page.tsx
   - src/app/design/page.tsx
+  - src/app/services/page.tsx
+  - src/app/projects/page.tsx
+  - src/app/about-us/page.tsx
+  - src/app/privacy-policy/page.tsx
+  - src/app/price-list/page.tsx
+  - src/app/contacts/page.tsx
+  - src/app/api/inquiry/route.ts
   - src/site/marketing/loadHomePage.ts
+  - src/site/marketing/loadServicesPage.ts
+  - src/site/marketing/loadProjectsPage.ts
+  - src/site/marketing/loadAboutPage.ts
+  - src/site/marketing/loadPrivacyPolicyPage.ts
+  - src/site/marketing/loadContactsPage.ts
+  - src/site/pricing/loadPriceListPage.ts
+  - src/site/inquiry/processInquiry.ts
+  - src/site/inquiry/inquiryTypes.ts
+  - src/site/inquiry/readPublicContact.ts
+  - src/site/pricing/formatCatalogLaborPrice.ts
+  - src/site/pricing/listPublicCatalogBySection.ts
+  - src/site/pricing/loadPricingCatalog.ts
+  - src/site/pricing/pricingTypes.ts
   - src/site/marketing/assembleHomePageViewModel.ts
+  - src/site/marketing/mapCatalogItems.ts
   - src/site/marketing/parseHomeData.ts
+  - src/site/marketing/parsePagesData.ts
   - src/site/shared/readContentJson.ts
   - src/site/calculator/index.ts
-  - src/site/inquiry/index.ts
+  - src/components/organisms/ServicesPageBody.tsx
+  - src/components/organisms/ProjectsPageBody.tsx
+  - src/components/organisms/AboutPageBody.tsx
+  - src/components/organisms/PrivacyPolicyPageBody.tsx
+  - src/components/templates/ServicesPageTemplate.tsx
+  - src/components/templates/ProjectsPageTemplate.tsx
+  - src/components/templates/AboutPageTemplate.tsx
+  - src/components/templates/PrivacyPolicyPageTemplate.tsx
+  - src/components/templates/PriceListPageTemplate.tsx
+  - src/components/templates/ContactsPageTemplate.tsx
+  - src/components/organisms/PriceListPageBody.tsx
+  - src/components/organisms/ContactsPageBody.tsx
+  - src/components/molecules/InquiryForm.tsx
   - content/home.json
   - content/navigation.json
+  - content/pages.json
+  - content/about.json
+  - content/privacy-policy.json
+  - content/price-list-page.json
+  - content/contacts.json
+  - content/pricelist.json
 ---
 
 # UI, Logic, and Data
