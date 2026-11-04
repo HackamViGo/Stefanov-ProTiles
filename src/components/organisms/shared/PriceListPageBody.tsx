@@ -5,7 +5,7 @@
 import type { ReactElement } from "react";
 import { Container } from "../../atoms/Container";
 import { Panel } from "../../atoms/Panel";
-import { PriceCatalogSection } from "../../molecules/PriceCatalogSection";
+import { PriceCatalogSection } from "../pricing/PriceCatalogSection";
 import { PriceListCta } from "../../molecules/PriceListCta";
 
 /**
