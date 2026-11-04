@@ -1,8 +1,13 @@
 /**
- * @file UI-LOGIC-DATA.md — calculator page layout with hero and workspace slot.
+ * @file UI-LOGIC-DATA.md — calculator page layout with hero and workspace.
  */
 
-import type { ReactElement, ReactNode } from "react";
+import type { ReactElement } from "react";
+import type {
+  CalculatorCatalogSnapshot,
+  FlowChoiceOption,
+} from "../../contracts/calculator/types";
+import { CalculatorWorkspace } from "../organisms/calculator/CalculatorWorkspace";
 import { PageHero } from "../organisms/shared/PageHero";
 
 /**
@@ -10,14 +15,43 @@ import { PageHero } from "../organisms/shared/PageHero";
  */
 export function CalculatorPageTemplate(props: {
   hero: { eyebrow: string; title: string; lead: string };
-  workspace: ReactNode;
+  categories: {
+    id: string;
+    titleBg: string;
+    descriptionBg: string;
+    enabled: boolean;
+  }[];
+  comingSoonBg: string;
+  bathroom: {
+    steps: {
+      floorBand: { titleBg: string; choices: FlowChoiceOption[] };
+      tilePackage: { titleBg: string; choices: FlowChoiceOption[] };
+      summary: {
+        titleBg: string;
+        subtotalLabelBg: string;
+        tableHeaderPositionBg: string;
+        tableHeaderLaborBg: string;
+        quotationNoticeBg: string;
+        estimateLoadingBg: string;
+        contactsHref: string;
+        contactsButtonBg: string;
+      };
+    };
+    nav: { backBg: string; nextBg: string; restartBg: string };
+  };
+  catalog: CalculatorCatalogSnapshot;
 }): ReactElement {
   return (
     <>
       <PageHero eyebrow={props.hero.eyebrow} title={props.hero.title}>
         {props.hero.lead}
       </PageHero>
-      {props.workspace}
+      <CalculatorWorkspace
+        categories={props.categories}
+        comingSoonBg={props.comingSoonBg}
+        bathroom={props.bathroom}
+        catalog={props.catalog}
+      />
     </>
   );
 }

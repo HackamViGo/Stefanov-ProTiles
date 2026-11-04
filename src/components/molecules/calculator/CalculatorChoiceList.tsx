@@ -1,10 +1,10 @@
 /**
- * @file UI-LOGIC-DATA.md — calculator choice list for the client workspace.
+ * @file UI-LOGIC-DATA.md — calculator choice list for the bathroom flow.
  */
 "use client";
 
 import type { ReactElement } from "react";
-import type { FlowChoiceOption } from "../../site/calculator/calculatorTypes";
+import type { FlowChoiceOption } from "../../../contracts/calculator/types";
 
 export function CalculatorChoiceList(props: {
   choices: FlowChoiceOption[];

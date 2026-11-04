@@ -10,7 +10,7 @@ related:
   - ARCHITECTURE.md
   - DESIGN-SYSTEM.md
   - docs/standards/naming.md
-  - .dependency-cruiser.mjs
+  - .dependency-cruiser.cjs
   - project.config.json
 ---
 
@@ -109,7 +109,7 @@ Single source for **prices**: pricing catalog JSON. Calculator branch JSON holds
 ## Config and enforcement
 
 - Paths and routes: `project.config.json`
-- Import boundaries: `mayImport` in that file + `.dependency-cruiser.mjs`
+- Import boundaries: `.dependency-cruiser.cjs` (single config; paths aligned with `project.config.json`)
 - Naming: `docs/standards/naming.md`
 
 Direction inside UI: an atom does not know a molecule. A molecule uses only atoms. An organism uses atoms and molecules. A template arranges organisms. The page fills the template.

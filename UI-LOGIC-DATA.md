@@ -11,7 +11,7 @@ related:
   - DESIGN-SYSTEM.md
   - TREE.md
   - project.config.json
-  - .dependency-cruiser.mjs
+  - .dependency-cruiser.cjs
   - src/app/page.tsx
   - src/app/design/page.tsx
   - src/app/services/page.tsx

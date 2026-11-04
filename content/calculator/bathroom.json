@@ -51,6 +51,10 @@
     "summary": {
       "titleBg": "Ориентировъчна оферта",
       "subtotalLabelBg": "Труд (ориентировъчно)",
+      "tableHeaderPositionBg": "Позиция",
+      "tableHeaderLaborBg": "Труд",
+      "quotationNoticeBg": "Част от позициите изискват оглед или индивидуална оферта.",
+      "estimateLoadingBg": "Изчисляване…",
       "contactsHref": "/contacts",
       "contactsButtonBg": "Изпратете запитване"
     }

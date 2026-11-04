@@ -1,7 +1,21 @@
+/**
+ * @file TREE.md — single import-boundary config (replaces legacy .dependency-cruiser.mjs).
+ * Paths align with project.config.json; extra rules cover app/actions, contracts, and data I/O.
+ */
+
 /** @type {import('dependency-cruiser').IConfiguration} */
 
-// Phase 1: "warn" (report only). Phase 6: change to "error" (block).
 const SEV = "error";
+
+/** App files allowed to call Logic (loaders, API, server actions). */
+const APP_LOGIC_GATE = [
+  "(^|/)page\\.tsx$",
+  "(^|/)layout\\.tsx$",
+  "(^|/)route\\.ts$",
+  "^src/app/api/",
+  "EstimateActions\\.ts$",
+  "actions\\.ts$",
+];
 
 module.exports = {
   forbidden: [
@@ -24,7 +38,8 @@ module.exports = {
           "\\.d\\.ts$",
           "(^|/)tsconfig\\.json$",
           "\\.config\\.(js|cjs|mjs|ts)$",
-          "^src/app/", // Next.js finds page/layout/route itself
+          "^src/app/",
+          "^src/contracts/",
         ],
       },
       to: {},
@@ -41,9 +56,21 @@ module.exports = {
     {
       name: "molecules-no-upward",
       severity: SEV,
-      comment: "A molecule uses only atoms.",
+      comment:
+        "A molecule uses only atoms (and sibling molecules in the same folder).",
       from: { path: "^src/components/molecules" },
       to: { path: "^src/components/(organisms|templates)" },
+    },
+    {
+      name: "molecules-no-cross-folder",
+      severity: SEV,
+      comment:
+        "A molecule does not import molecules from another domain folder.",
+      from: { path: "^src/components/molecules/[^/]+" },
+      to: {
+        path: "^src/components/molecules/",
+        pathNot: "^src/components/molecules/[^/]+/",
+      },
     },
     {
       name: "organisms-no-upward",
@@ -52,22 +79,89 @@ module.exports = {
       from: { path: "^src/components/organisms" },
       to: { path: "^src/components/templates" },
     },
+    {
+      name: "organisms-no-organism",
+      severity: SEV,
+      comment: "An organism uses atoms and molecules, not other organisms.",
+      from: { path: "^src/components/organisms" },
+      to: { path: "^src/components/organisms/" },
+    },
+    {
+      name: "templates-no-atoms-molecules",
+      severity: SEV,
+      comment: "A template arranges organisms only (plus local type modules).",
+      from: { path: "^src/components/templates" },
+      to: { path: "^src/components/(atoms|molecules)" },
+    },
+    {
+      name: "templates-no-template-tsx",
+      severity: SEV,
+      comment: "Templates do not import other template components.",
+      from: { path: "^src/components/templates" },
+      to: { path: "^src/components/templates/.+\\.tsx$" },
+    },
+    {
+      name: "templates-no-organism-type-files",
+      severity: SEV,
+      comment: "Template prop types live under templates/, not organisms/.",
+      from: { path: "^src/components/templates" },
+      to: {
+        path: "^src/components/organisms/.+(Props|Types)\\.ts$",
+      },
+    },
+
+    // ── Contracts (shared types + pure session helpers) ───────
+    {
+      name: "contracts-no-ui",
+      severity: SEV,
+      comment: "Contracts do not import UI or app routes.",
+      from: { path: "^src/contracts" },
+      to: { path: "^src/(components|hooks|theme|app)" },
+    },
+    {
+      name: "contracts-no-logic",
+      severity: SEV,
+      comment: "Contracts do not import Logic (no fs, no loaders).",
+      from: { path: "^src/contracts" },
+      to: { path: "^src/site" },
+    },
 
     // ── UI ↔ Logic ↔ Data ──────────────────────────────────
     {
       name: "ui-no-logic",
       severity: SEV,
-      comment: "UI does not call Logic. Data arrives via props from page.tsx.",
+      comment:
+        "UI does not call Logic. Data arrives via props, contracts, or server actions.",
       from: { path: "^src/(components|hooks)" },
       to: { path: "^src/site", dependencyTypesNot: ["type-only"] },
     },
     {
-      name: "ui-types-from-logic",
-      severity: "warn",
-      comment:
-        "UI takes only TYPES from Logic. Goal: types live in src/contracts.",
-      from: { path: "^src/components" },
+      name: "ui-no-logic-types",
+      severity: SEV,
+      comment: "UI does not take types from Logic — use src/contracts.",
+      from: { path: "^src/(components|hooks)" },
       to: { path: "^src/site", dependencyTypes: ["type-only"] },
+    },
+    {
+      name: "app-no-logic",
+      severity: SEV,
+      comment:
+        "App calls Logic only from page, layout, API routes, and *Actions.ts server modules.",
+      from: {
+        path: "^src/app",
+        pathNot: APP_LOGIC_GATE,
+      },
+      to: { path: "^src/site", dependencyTypesNot: ["type-only"] },
+    },
+    {
+      name: "ui-no-app",
+      severity: SEV,
+      comment: "UI does not import app routes — except server action modules.",
+      from: { path: "^src/(components|hooks)" },
+      to: {
+        path: "^src/app/",
+        pathNot: "(EstimateActions|actions)\\.ts$",
+      },
     },
     {
       name: "logic-no-ui",
@@ -82,7 +176,7 @@ module.exports = {
       comment: "Logic is plain TypeScript, without React or Next UI.",
       from: { path: "^src/site" },
       to: {
-        path: "node_modules/(react|react-dom)/|node_modules/next/(link|image|navigation)",
+        path: "(^|node_modules/)(react|react-dom|next)(/|$)",
       },
     },
     {
@@ -93,10 +187,24 @@ module.exports = {
       to: { dependencyTypes: ["core"], path: "^(node:)?(fs|path)(/|$)" },
     },
     {
+      name: "only-logic-reads-content-json",
+      severity: SEV,
+      comment: "Only Logic may import readContentJson.",
+      from: { pathNot: "^src/site/" },
+      to: { path: "^src/site/shared/readContentJson" },
+    },
+    {
       name: "no-content-json-in-ui",
       severity: SEV,
-      comment: "JSON from content/ is not imported in UI or pages.",
+      comment: "JSON from content/ is not imported in UI, templates, or pages.",
       from: { path: "^src/(components|hooks|app)" },
+      to: { path: "^content/" },
+    },
+    {
+      name: "theme-does-not-read-data",
+      severity: SEV,
+      comment: "Theme is CSS only; it does not import Data.",
+      from: { path: "^src/theme" },
       to: { path: "^content/" },
     },
     {
@@ -106,11 +214,22 @@ module.exports = {
       from: { path: "^src/app/.*(page|layout)\\.tsx$" },
       to: { path: "^src/components/(atoms|molecules|organisms)" },
     },
+    {
+      name: "tailwind-config-ui-only",
+      severity: SEV,
+      comment:
+        "tailwind.config.ts reads tokens only — not components, Logic, or Data.",
+      from: { path: "^tailwind\\.config\\.ts$" },
+      to: {
+        path: "^src/(components|site|app)|^content/",
+      },
+    },
   ],
 
   options: {
+    includeOnly: "^(src/|tailwind\\.config\\.ts$)",
     doNotFollow: { path: "node_modules" },
-    tsPreCompilationDeps: true, // needed to distinguish type-only imports
+    tsPreCompilationDeps: true,
     tsConfig: { fileName: "tsconfig.json" },
     enhancedResolveOptions: {
       exportsFields: ["exports"],

@@ -97,33 +97,33 @@ PRO puts **`Header`** and **`Footer`** in [`src/app/layout.tsx`](src/app/layout.
 
 ```mermaid
 flowchart TB
-  subgraph ui [UI]
-    layout["app/layout.tsx"]
-    header["SiteHeader organism"]
-    main["main#main"]
-    footer["SiteFooter organism"]
-    pageHero["PageHero organism"]
-    pageBody["route-specific sections"]
-    homeHero["Hero organism home only"]
-  end
-  subgraph logic [Logic]
-    loadChrome["loadSiteChrome()"]
-    loadRoute["loadServicesPage() etc."]
-  end
-  subgraph data [Data]
-    nav["navigation.json"]
-    footerCopy["home.json footer or site.json"]
-  end
-  nav --> loadChrome
-  footerCopy --> loadChrome
-  loadChrome --> layout
-  layout --> header
-  layout --> main
-  layout --> footer
-  loadRoute --> pageBody
-  pageHero --> main
-  pageBody --> main
-  homeHero --> main
+    subgraph ui [UI]
+        layout["app/layout.tsx"]
+        header["SiteHeader organism"]
+        main["main#main"]
+        footer["SiteFooter organism"]
+        pageHero["PageHero organism"]
+        pageBody["route-specific sections"]
+        homeHero["Hero organism home only"]
+    end
+    subgraph logic [Logic]
+        loadChrome["loadSiteChrome()"]
+        loadRoute["loadServicesPage() etc."]
+    end
+    subgraph data [Data]
+        nav["navigation.json"]
+        footerCopy["home.json footer or site.json"]
+    end
+    nav --> loadChrome
+    footerCopy --> loadChrome
+    loadChrome --> layout
+    layout --> header
+    layout --> main
+    layout --> footer
+    loadRoute --> pageBody
+    pageHero --> main
+    pageBody --> main
+    homeHero --> main
 ```
 
 | Piece          | Role                                | Where                                  |

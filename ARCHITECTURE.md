@@ -10,7 +10,7 @@ related:
   - TREE.md
   - UI-LOGIC-DATA.md
   - project.config.json
-  - .dependency-cruiser.mjs
+  - .dependency-cruiser.cjs
   - src/app/layout.tsx
   - src/components/templates/SiteShellTemplate.tsx
   - src/site/marketing/loadSiteChrome.ts
@@ -28,7 +28,7 @@ How the codebase is structured. Visual rules live in `DESIGN-SYSTEM.md`. Folder 
 | **Logic** | Read Data, validate, calculate, send mail | `src/site/`                                                       |
 | **Data**  | Copy, catalog rows, calculator questions  | `content/`                                                        |
 
-Logic does not import React, Next, or UI modules. UI below the page does not read JSON under `content/`. Enforcement: `project.config.json` (`mayImport`) and `.dependency-cruiser.mjs` (paths from that file).
+Logic does not import React, Next, or UI modules. UI below the page does not read JSON under `content/`. Enforcement: `.dependency-cruiser.cjs` (single config; paths aligned with `project.config.json`).
 
 ## UI levels (inside the UI column only)
 

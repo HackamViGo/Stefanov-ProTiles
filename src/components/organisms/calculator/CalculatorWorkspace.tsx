@@ -1,27 +1,19 @@
 /**
- * @file UI-LOGIC-DATA.md — client bathroom calculator workspace (imports Logic from app layer).
+ * @file UI-LOGIC-DATA.md — interactive calculator workspace (client organism).
  */
 "use client";
 
 import type { ReactElement } from "react";
-import { useMemo, useState } from "react";
-import {
-  applyBathroomFloorBand,
-  applyBathroomTilePackage,
-  buildBathroomCalculatorInput,
-  createDefaultBathroomAnswers,
-} from "../../site/calculator/buildBathroomInput";
-import { calculateBathroomEstimate } from "../../site/calculator/calculateBathroomEstimate";
 import type {
-  BathroomFlowAnswers,
   CalculatorCatalogSnapshot,
-} from "../../site/calculator/calculatorTypes";
-import { formatPricingEstimateDisplay } from "../../site/calculator/formatEstimateDisplay";
+  FlowChoiceOption,
+} from "../../../contracts/calculator/types";
+import { useBathroomCalculatorWorkspace } from "../../../hooks/useBathroomCalculatorWorkspace";
 import {
   BathroomFloorBandStep,
-  BathroomSummaryStep,
   BathroomTilePackageStep,
-} from "./BathroomCalculatorSteps";
+} from "../../molecules/calculator/BathroomCalculatorSteps";
+import { BathroomSummaryStep } from "../../molecules/calculator/BathroomSummaryStep";
 
 type CalculatorCategory = {
   id: string;
@@ -34,15 +26,19 @@ type BathroomFlowCopy = {
   steps: {
     floorBand: {
       titleBg: string;
-      choices: { id: string; titleBg: string; descriptionBg?: string }[];
+      choices: FlowChoiceOption[];
     };
     tilePackage: {
       titleBg: string;
-      choices: { id: string; titleBg: string; descriptionBg?: string }[];
+      choices: FlowChoiceOption[];
     };
     summary: {
       titleBg: string;
       subtotalLabelBg: string;
+      tableHeaderPositionBg: string;
+      tableHeaderLaborBg: string;
+      quotationNoticeBg: string;
+      estimateLoadingBg: string;
       contactsHref: string;
       contactsButtonBg: string;
     };
@@ -78,7 +74,6 @@ function CalculatorCategoryPicker(props: {
 }
 
 function BathroomStepNav(props: {
-  step: number;
   backLabel: string;
   nextLabel: string;
   onBack: () => void;
@@ -93,7 +88,11 @@ function BathroomStepNav(props: {
       >
         {props.backLabel}
       </button>
-      <button type="button" className="button button--primary" onClick={props.onNext}>
+      <button
+        type="button"
+        className="button button--primary"
+        onClick={props.onNext}
+      >
         {props.nextLabel}
       </button>
     </div>
@@ -101,77 +100,52 @@ function BathroomStepNav(props: {
 }
 
 /**
- * Interactive bathroom calculator: category pick, two steps, estimate summary.
+ * Category picker and bathroom estimate flow.
  */
-export function CalculatorWorkspaceClient(props: {
+export function CalculatorWorkspace(props: {
   categories: CalculatorCategory[];
   comingSoonBg: string;
   bathroom: BathroomFlowCopy;
   catalog: CalculatorCatalogSnapshot;
 }): ReactElement {
-  const [categoryId, setCategoryId] = useState<string | null>(null);
-  const [step, setStep] = useState(1);
-  const [answers, setAnswers] = useState<BathroomFlowAnswers>(() =>
-    createDefaultBathroomAnswers(),
-  );
-
-  const estimateDisplay = useMemo(() => {
-    if (categoryId !== "bathroom" || step < 3) return null;
-    const input = buildBathroomCalculatorInput(answers);
-    const estimate = calculateBathroomEstimate(props.catalog, input);
-    return formatPricingEstimateDisplay(estimate);
-  }, [answers, categoryId, props.catalog, step]);
-
-  function resetBathroomFlow(): void {
-    setStep(1);
-    setAnswers(createDefaultBathroomAnswers());
-  }
-
-  function selectCategory(id: string, enabled: boolean): void {
-    if (!enabled) return;
-    setCategoryId(id);
-    if (id === "bathroom") resetBathroomFlow();
-  }
+  const workspace = useBathroomCalculatorWorkspace(props.catalog);
 
   let body: ReactElement;
 
-  if (categoryId === null) {
+  if (workspace.categoryId === null) {
     body = (
       <CalculatorCategoryPicker
         categories={props.categories}
         comingSoonBg={props.comingSoonBg}
-        onSelect={selectCategory}
+        onSelect={workspace.selectCategory}
       />
     );
-  } else if (categoryId === "bathroom" && step === 1) {
+  } else if (workspace.categoryId === "bathroom" && workspace.step === 1) {
     body = (
       <BathroomFloorBandStep
         titleBg={props.bathroom.steps.floorBand.titleBg}
         choices={props.bathroom.steps.floorBand.choices}
-        selectedId={answers.floorBandId}
-        onSelect={(id) => {
-          setAnswers((current) => applyBathroomFloorBand(current, id));
-        }}
+        selectedId={workspace.answers.floorBandId}
+        onSelect={workspace.applyFloorBand}
       />
     );
-  } else if (categoryId === "bathroom" && step === 2) {
+  } else if (workspace.categoryId === "bathroom" && workspace.step === 2) {
     body = (
       <BathroomTilePackageStep
         titleBg={props.bathroom.steps.tilePackage.titleBg}
         choices={props.bathroom.steps.tilePackage.choices}
-        selectedId={answers.tilePackageNote}
-        onSelect={(id) => {
-          setAnswers((current) => applyBathroomTilePackage(current, id));
-        }}
+        selectedId={workspace.answers.tilePackageNote}
+        onSelect={workspace.applyTilePackage}
       />
     );
-  } else if (categoryId === "bathroom" && step >= 3) {
+  } else if (workspace.categoryId === "bathroom" && workspace.step >= 3) {
     body = (
       <BathroomSummaryStep
         summary={props.bathroom.steps.summary}
-        estimate={estimateDisplay}
+        estimate={workspace.estimateDisplay}
+        estimateLoading={workspace.estimateLoading}
         restartLabel={props.bathroom.nav.restartBg}
-        onRestart={resetBathroomFlow}
+        onRestart={workspace.resetBathroomFlow}
       />
     );
   } else {
@@ -182,17 +156,16 @@ export function CalculatorWorkspaceClient(props: {
     <section id="calculator-workspace" className="section calculator-workspace">
       <div className="container">
         {body}
-        {categoryId === "bathroom" && step <= 2 ? (
+        {workspace.categoryId === "bathroom" && workspace.step <= 2 ? (
           <BathroomStepNav
-            step={step}
             backLabel={props.bathroom.nav.backBg}
             nextLabel={props.bathroom.nav.nextBg}
             onBack={() => {
-              if (step > 1) setStep((value) => value - 1);
-              else setCategoryId(null);
+              if (workspace.step > 1) workspace.setStep((value) => value - 1);
+              else workspace.backToCategories();
             }}
             onNext={() => {
-              setStep((value) => value + 1);
+              workspace.setStep((value) => value + 1);
             }}
           />
         ) : null}

@@ -31,6 +31,10 @@ type BathroomFlowCopy = {
     summary: {
       titleBg: string;
       subtotalLabelBg: string;
+      tableHeaderPositionBg: string;
+      tableHeaderLaborBg: string;
+      quotationNoticeBg: string;
+      estimateLoadingBg: string;
       contactsHref: string;
       contactsButtonBg: string;
     };
