@@ -8,8 +8,8 @@ import type { ReactElement, ReactNode } from "react";
  * Renders a muted note panel.
  *
  * @param props - Note text.
- * @returns The note panel molecule.
+ * @returns The panel atom.
  */
-export function NotePanel(props: { children: ReactNode }): ReactElement {
+export function Panel(props: { children: ReactNode }): ReactElement {
   return <div className="muted-note">{props.children}</div>;
 }

@@ -4,7 +4,7 @@
 
 import type { ReactElement } from "react";
 import { Container } from "../../atoms/Container";
-import { NotePanel } from "../../molecules/NotePanel";
+import { Panel } from "../../atoms/Panel";
 import { PriceCatalogSection } from "../../molecules/PriceCatalogSection";
 import { PriceListCta } from "../../molecules/PriceListCta";
 
@@ -37,7 +37,7 @@ export function PriceListPageBody(props: {
   return (
     <section className="section">
       <Container>
-        <NotePanel>{props.siliconeNote}</NotePanel>
+        <Panel>{props.siliconeNote}</Panel>
         <div className="price-catalog">
           {props.blocks.map((block, index) =>
             block.kind === "section" ? (

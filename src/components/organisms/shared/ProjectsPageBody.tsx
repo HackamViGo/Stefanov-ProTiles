@@ -4,7 +4,7 @@
 
 import type { ReactElement } from "react";
 import { Container } from "../../atoms/Container";
-import { NotePanel } from "../../molecules/NotePanel";
+import { Panel } from "../../atoms/Panel";
 
 /**
  * Renders the projects empty note section.
@@ -18,7 +18,7 @@ export function ProjectsPageBody(props: {
   return (
     <section className="section">
       <Container>
-        <NotePanel>{props.emptyMessage}</NotePanel>
+        <Panel>{props.emptyMessage}</Panel>
       </Container>
     </section>
   );

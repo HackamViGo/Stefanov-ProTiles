@@ -5,7 +5,7 @@
 import type { ReactElement } from "react";
 import { Container } from "../../atoms/Container";
 import { SectionHeading } from "../../molecules/SectionHeading";
-import { NotePanel } from "../../molecules/NotePanel";
+import { Panel } from "../../atoms/Panel";
 import { ServiceCard } from "../../molecules/ServiceCard";
 
 /**
@@ -32,7 +32,7 @@ export function ProjectGallery(props: {
       <Container>
         <SectionHeading eyebrow={props.label} title={props.title} />
         {props.items.length === 0 ? (
-          <NotePanel>{props.empty}</NotePanel>
+          <Panel>{props.empty}</Panel>
         ) : (
           <div className="services-grid">
             {props.items.map((item, index) => (
