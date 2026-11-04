@@ -47,9 +47,5 @@
     "primaryHref": "/calculator",
     "secondaryLabel": "Свържете се с нас ↗",
     "secondaryHref": "/contacts"
-  },
-  "footer": {
-    "sentence": "Професионално полагане на плочки и ремонти във Варна и региона.",
-    "companyName": "Stefanov ProTiles"
   }
 }

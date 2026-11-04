@@ -13,6 +13,7 @@ import { Container } from "../../atoms/Container";
  * @returns The hero organism.
  */
 export function Hero(props: {
+  id: string;
   label: string;
   titleLead: string;
   titleItalic: string;
@@ -26,7 +27,7 @@ export function Hero(props: {
   photoAlt: string;
 }): ReactElement {
   return (
-    <section className="hero" id="nachalo">
+    <section className="hero" id={props.id}>
       <div className="hero__media" aria-hidden="true">
         <img src={props.photoSrc} alt="" className="hero__image" />
         <div className="hero__scrim" />

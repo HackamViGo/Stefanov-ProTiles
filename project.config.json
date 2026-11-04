@@ -33,13 +33,13 @@
     "root": "content",
     "services": "content/services.json",
     "projects": "content/projects.json",
-    "pricelist": "content/pricelist.json",
+    "pricelist": "content/pricing-catalog.json",
     "navigation": "content/navigation.json",
     "home": "content/home.json",
     "pages": "content/pages.json",
     "about": "content/about.json",
     "privacyPolicy": "content/privacy-policy.json",
-    "priceListPage": "content/price-list-page.json",
+    "priceListPage": "content/pricing-page.json",
     "contacts": "content/contacts.json",
     "trust": "content/trust-points.json",
     "testimonials": "content/testimonials.json",
@@ -48,14 +48,36 @@
       "interior": "content/calculator/interior.json",
       "exterior": "content/calculator/exterior.json",
       "staircase": "content/calculator/staircase.json"
-    }
+    },
+    "footer": "content/footer.json"
   },
   "mayImport": {
-    "atoms": ["atoms", "theme"],
-    "molecules": ["atoms", "theme"],
-    "organisms": ["atoms", "molecules", "theme"],
-    "templates": ["organisms", "theme"],
-    "pages": ["pages", "templates", "theme", "logic"],
-    "logic": ["logic", "data"]
+    "atoms": [
+      "atoms",
+      "theme"
+    ],
+    "molecules": [
+      "atoms",
+      "theme"
+    ],
+    "organisms": [
+      "atoms",
+      "molecules",
+      "theme"
+    ],
+    "templates": [
+      "organisms",
+      "theme"
+    ],
+    "pages": [
+      "pages",
+      "templates",
+      "theme",
+      "logic"
+    ],
+    "logic": [
+      "logic",
+      "data"
+    ]
   }
 }

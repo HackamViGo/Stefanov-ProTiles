@@ -29,7 +29,7 @@ type HomeContentBundle = {
  */
 export function assembleHomePageViewModel(content: HomeContentBundle) {
   return {
-    hero: content.home.hero,
+    hero: { ...content.home.hero, id: "nachalo" },
     trust: {
       label: content.trust.sectionLabel,
       points: content.trust.points.map((point, index) => ({
@@ -39,12 +39,14 @@ export function assembleHomePageViewModel(content: HomeContentBundle) {
       })),
     },
     services: {
+      id: "uslugi",
       label: content.services.sectionLabel,
       title: content.services.title,
       text: content.services.lead,
       items: mapServiceItems(content.services.items),
     },
     process: {
+      id: "protses",
       label: content.home.process.label,
       title: content.home.process.title,
       text: content.home.process.text,
@@ -58,7 +60,7 @@ export function assembleHomePageViewModel(content: HomeContentBundle) {
         text: step.text,
       })),
     },
-    finalCta: content.home.finalCta,
+    finalCta: { ...content.home.finalCta, id: "kontakti-cta" },
     projects: {
       label: content.projects.sectionLabel,
       title: content.projects.title,

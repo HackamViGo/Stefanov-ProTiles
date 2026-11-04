@@ -28,7 +28,7 @@ function parsePriceListPageData(raw: unknown): {
   };
 } {
   if (typeof raw !== "object" || raw === null) {
-    throw new Error("price-list-page.json must be a JSON object");
+    throw new Error("pricing-page.json must be a JSON object");
   }
   return raw as {
     siliconeNote: string;
@@ -51,7 +51,7 @@ function parsePriceListPageData(raw: unknown): {
 export function loadPriceListPage() {
   const pages = parsePagesData(readContentJson("content/pages.json"));
   const pageCopy = parsePriceListPageData(
-    readContentJson("content/price-list-page.json"),
+    readContentJson("content/pricing-page.json"),
   );
   const catalog = loadPricingCatalog();
   const sections = listPublicCatalogBySection(catalog);

@@ -2,13 +2,13 @@
  * @file ARCHITECTURE.md — header and footer props for the app shell.
  */
 
-import { readContentJson } from "../shared/readContentJson";
 import { formatFooterYear } from "../marketing/mapCatalogItems";
-import { parseHomeData, parseNavigationData } from "../marketing/parseHomeData";
+import { readContentJson } from "../shared/readContentJson";
+import { parseFooterData, parseNavigationData } from "./parseNavigation";
 
 /**
  * Loads navigation and footer copy for every route.
- * {@link readContentJson} {@link parseNavigationData} {@link parseHomeData}
+ * {@link readContentJson} {@link parseNavigationData} {@link parseFooterData}
  * {@link formatFooterYear}
  *
  * @returns Header and footer props for the site shell.
@@ -17,7 +17,7 @@ export function loadSiteChrome() {
   const navigation = parseNavigationData(
     readContentJson("content/navigation.json"),
   );
-  const home = parseHomeData(readContentJson("content/home.json"));
+  const footer = parseFooterData(readContentJson("content/footer.json"));
   return {
     header: {
       links: navigation.links,
@@ -25,9 +25,9 @@ export function loadSiteChrome() {
       contactHref: navigation.contactHref,
     },
     footer: {
-      sentence: home.footer.sentence,
+      sentence: footer.sentence,
       links: navigation.links,
-      year: formatFooterYear(home.footer.companyName),
+      year: formatFooterYear(footer.companyName),
     },
   };
 }

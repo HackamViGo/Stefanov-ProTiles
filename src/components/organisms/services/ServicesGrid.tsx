@@ -26,6 +26,7 @@ export function ServicesGrid(
   props:
     | {
         variant: "home";
+        id: string;
         label: string;
         title: string;
         text: string;
@@ -47,7 +48,7 @@ export function ServicesGrid(
   }
 
   return (
-    <section className="section" id="uslugi">
+    <section className="section" id={props.id}>
       <Container>
         <SectionHeading eyebrow={props.label} title={props.title}>
           {props.text}

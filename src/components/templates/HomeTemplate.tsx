@@ -19,6 +19,7 @@ import { CtaBanner } from "../organisms/shared/CtaBanner";
  */
 export function HomeTemplate(props: {
   hero: {
+    id: string;
     label: string;
     titleLead: string;
     titleItalic: string;
@@ -36,6 +37,7 @@ export function HomeTemplate(props: {
     points: { number: string; title: string; text: string }[];
   };
   services: {
+    id: string;
     label: string;
     title: string;
     text: string;
@@ -49,6 +51,7 @@ export function HomeTemplate(props: {
     }[];
   };
   process: {
+    id: string;
     label: string;
     title: string;
     text: string;
@@ -59,6 +62,7 @@ export function HomeTemplate(props: {
     steps: { number: string; title: string; text: string }[];
   };
   finalCta: {
+    id: string;
     label: string;
     title: string;
     text: string;
@@ -93,7 +97,7 @@ export function HomeTemplate(props: {
       <TrustStrip {...props.trust} />
       <ServicesGrid variant="home" {...props.services} />
       <ProcessSection {...props.process} />
-      <CtaBanner variant="section" id="kontakti-cta" {...props.finalCta} />
+      <CtaBanner variant="section" {...props.finalCta} />
       <ProjectGallery {...props.projects} />
       <Testimonials {...props.testimonials} />
     </>

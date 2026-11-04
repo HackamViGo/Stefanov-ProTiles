@@ -13,6 +13,7 @@ import { Container } from "../../atoms/Container";
  * @returns The process organism.
  */
 export function ProcessSection(props: {
+  id: string;
   label: string;
   title: string;
   text: string;
@@ -23,7 +24,7 @@ export function ProcessSection(props: {
   moreLabel?: string;
 }): ReactElement {
   return (
-    <section className="section section--dark" id="protses">
+    <section className="section section--dark" id={props.id}>
       <Container className="feature-grid">
         <div>
           <span className="eyebrow eyebrow--light">{props.label}</span>

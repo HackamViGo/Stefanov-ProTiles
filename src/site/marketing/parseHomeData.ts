@@ -2,12 +2,6 @@
  * @file UI-LOGIC-DATA.md — validates home-related Data JSON before mapping.
  */
 
-type NavigationData = {
-  links: { href: string; label: string }[];
-  contactLabel: string;
-  contactHref: string;
-};
-
 type TrustData = {
   sectionLabel: string;
   points: { title: string; text: string }[];
@@ -76,27 +70,12 @@ type HomeData = {
     secondaryLabel: string;
     secondaryHref: string;
   };
-  footer: {
-    sentence: string;
-    companyName: string;
-  };
 };
 
 function assertRecord(value: unknown, label: string): void {
   if (typeof value !== "object" || value === null) {
     throw new Error(`${label} must be a JSON object`);
   }
-}
-
-/**
- * Parses navigation.json after a shape check.
- *
- * @param raw - Parsed navigation.json.
- * @returns Navigation data.
- */
-export function parseNavigationData(raw: unknown): NavigationData {
-  assertRecord(raw, "navigation.json");
-  return raw as NavigationData;
 }
 
 /**
