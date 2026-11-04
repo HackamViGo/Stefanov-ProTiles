@@ -1,0 +1,326 @@
+/* —— Page hero (inner routes; home uses .hero) —— */
+.page-hero {
+  padding-block: clamp(1.45rem, 3.2vw, 2.2rem);
+  scroll-margin-top: var(--header-height);
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface) 70%, var(--color-bg));
+}
+
+.page-hero .section-heading {
+  margin-bottom: 0;
+  max-width: 45rem;
+}
+
+.page-hero .section-heading h1 {
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  margin: 0.5rem 0 0.45rem;
+}
+
+.page-hero .section-heading > p {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  max-width: 42rem;
+}
+
+.section--compact {
+  padding-block: clamp(1.1rem, 2.5vw, 1.75rem);
+}
+
+/* —— Trust strip —— */
+.trust-strip {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  scroll-margin-top: var(--header-height);
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.trust-point {
+  display: flex;
+  gap: 1rem;
+  padding: 2rem 1.25rem;
+  border-right: 1px solid var(--color-border);
+}
+
+.trust-point:first-child {
+  padding-left: 0;
+}
+
+.trust-point:last-child {
+  border-right: 0;
+}
+
+.trust-point > span {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--color-accent-text);
+}
+
+.trust-point strong {
+  font-size: 0.9rem;
+}
+
+.trust-point p {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin: 0.35rem 0 0;
+}
+
+/* —— Sections —— */
+.section {
+  padding-block: var(--section-padding-y);
+  scroll-margin-top: var(--header-height);
+}
+
+.section-heading {
+  margin-bottom: 2.5rem;
+  max-width: 45rem;
+}
+
+.section-heading h1,
+.section-heading h2 {
+  font-size: clamp(2rem, 3.5vw, 3.25rem);
+  margin: 0.75rem 0;
+}
+
+.section-heading > p {
+  color: var(--color-text-muted);
+  line-height: 1.75;
+  max-width: 38rem;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+}
+
+.eyebrow--light {
+  color: var(--color-accent-text);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 18rem;
+  transition:
+    box-shadow var(--transition-base),
+    transform var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.service-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+  border-color: color-mix(
+    in srgb,
+    var(--color-accent) 35%,
+    var(--color-border)
+  );
+}
+
+.service-card__media {
+  position: relative;
+  height: 9rem;
+}
+
+.service-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-card__body {
+  padding: 1.35rem 1.25rem 1.5rem;
+  flex: 1;
+}
+
+.service-card__count {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-accent-text);
+}
+
+.service-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 2.5rem 0 0.5rem;
+}
+
+.service-card__media + .service-card__body h3 {
+  margin-top: 0.75rem;
+}
+
+.service-card p {
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}
+
+.service-card__arrow {
+  position: absolute;
+  right: 1.1rem;
+  top: 1rem;
+  font-size: 1.25rem;
+  color: var(--color-accent-text);
+}
+
+.section--dark {
+  background: var(--color-surface-inverse);
+  color: var(--color-text-on-inverse);
+}
+
+.section--dark .eyebrow--light {
+  color: var(--color-accent);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.feature-grid h2 {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  max-width: 28rem;
+  margin-block: 1rem;
+}
+
+.feature-grid p {
+  line-height: 1.8;
+  color: color-mix(in srgb, var(--color-text-on-inverse) 72%, transparent);
+  max-width: 28rem;
+  margin-bottom: 1.5rem;
+}
+
+.feature-grid__media {
+  position: relative;
+  min-height: 14rem;
+  margin-top: 1.75rem;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid
+    color-mix(in srgb, var(--color-text-on-inverse) 22%, transparent);
+}
+
+.feature-grid__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.steps {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  counter-reset: steps;
+}
+
+.steps li {
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--color-text-on-inverse) 18%, transparent);
+  counter-increment: steps;
+  display: grid;
+  gap: 0.45rem;
+  padding: 1.15rem 0 1.25rem 3.25rem;
+  position: relative;
+}
+
+.steps li::before {
+  content: "0" counter(steps);
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+}
+
+.steps strong {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.steps span {
+  color: color-mix(in srgb, var(--color-text-on-inverse) 70%, transparent);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.cta-panel {
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.cta-panel h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  margin-bottom: 0.5rem;
+}
+
+.cta-panel p {
+  margin-bottom: 0;
+  color: var(--color-text-muted);
+}
+
+.cta-panel__actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0.75rem 1rem;
+}
+
+.cta-panel__actions .button {
+  text-align: center;
+  white-space: normal;
+  line-height: 1.35;
+  min-height: 3rem;
+  height: auto;
+  padding-block: 0.75rem;
+}
+
+.muted-note {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  line-height: 1.8;
+  max-width: 48rem;
+  color: var(--color-text-muted);
+}
+
+.muted-note + .button {
+  margin-top: 1.5rem;
+}

@@ -1,0 +1,42 @@
+/**
+ * Design primitives — shared across resolved light/dark themes.
+ * Semantic mapping lives in themes.css.
+ */
+:root {
+  --primitive-charcoal: #17191c;
+  --primitive-charcoal-light: #212529;
+  --primitive-charcoal-muted: #4a4f55;
+  --primitive-warm-white: #f7f6f3;
+  --primitive-surface-white: #ffffff;
+  --primitive-stone-gray: #8c9296;
+  --primitive-stone-light: #ebe9e4;
+  --primitive-gold-dark: #c6a36a;
+  --primitive-gold-light: #d4b57d;
+  --primitive-gold-light-theme: #b89357;
+  --primitive-gold-gradient-end: #e2c999;
+  --primitive-border-dark: #2a2e33;
+  --primitive-border-light: #e2e0d8;
+
+  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-serif: var(--font-playfair), 'Playfair Display', 'Georgia', serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  --container-max: 1440px;
+  --header-height: 6rem;
+  --section-padding-y: clamp(3.75rem, 6vw, 6rem);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+
+  /* Hero copy always sits on a darkened photo scrim (both resolved themes). */
+  --color-hero-fg: var(--primitive-warm-white);
+  --color-hero-fg-muted: #e8e6e1;
+  --color-hero-eyebrow: var(--primitive-gold-light);
+}

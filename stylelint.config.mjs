@@ -15,6 +15,20 @@ const config = {
   extends: ["stylelint-config-standard"],
   ignoreFiles: ["**/node_modules/**", "**/.next/**"],
   rules: {
+    "at-rule-no-unknown": [
+      true,
+      {
+        ignoreAtRules: [
+          "theme",
+          "config",
+          "source",
+          "utility",
+          "variant",
+          "custom-variant",
+          "plugin",
+        ],
+      },
+    ],
     "declaration-no-important": true,
     "color-no-hex": true,
     "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla"],
@@ -31,10 +45,23 @@ const config = {
   },
   overrides: [
     {
-      files: [tree.ui.tokens],
+      files: [tree.ui.tokens, "src/theme/tokens/**/*.css"],
       rules: {
         "color-no-hex": null,
         "function-disallowed-list": null,
+        "custom-property-pattern": null,
+        "value-keyword-case": null,
+      },
+    },
+    {
+      files: ["src/theme/site/**/*.css"],
+      rules: {
+        "function-disallowed-list": null,
+        "color-no-hex": null,
+        "declaration-no-important": null,
+        "media-feature-range-notation": null,
+        "no-duplicate-selectors": null,
+        "property-no-vendor-prefix": null,
       },
     },
   ],

@@ -1,0 +1,75 @@
+/* —— Buttons —— */
+.button {
+  min-height: 3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  transition:
+    transform var(--transition-base),
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    color var(--transition-base);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button--primary {
+  background: var(--gradient-gold);
+  color: var(--color-text-on-accent);
+  border-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+[data-theme='dark'] .button--primary {
+  color: var(--color-text-on-accent);
+}
+
+[data-theme='light'] .button--primary {
+  color: #ffffff;
+}
+
+.button--primary:hover {
+  filter: brightness(1.05);
+}
+
+.button--secondary {
+  border-color: color-mix(in srgb, var(--color-text) 35%, transparent);
+  color: var(--color-text);
+  background: transparent;
+}
+
+.hero .button--secondary {
+  border-color: color-mix(in srgb, var(--color-hero-fg) 55%, transparent);
+  color: var(--color-hero-fg);
+}
+
+.button--text {
+  min-height: auto;
+  background: transparent;
+  border: none;
+  color: var(--color-accent-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0.25rem 0.5rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.button--text:hover {
+  transform: none;
+  filter: brightness(1.05);
+}
+
+.button--text[aria-disabled='true'],
+.button--text:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+  filter: none;
+}

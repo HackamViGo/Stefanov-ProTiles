@@ -10,21 +10,39 @@ related:
   - TREE.md
   - docs/standards/naming.md
   - stylelint.config.mjs
+  - src/theme/themeChoice.ts
+  - src/theme/useMobileHeaderNav.ts
+  - src/components/atoms/Button.tsx
+  - src/components/atoms/Container.tsx
+  - src/components/atoms/SectionHeading.tsx
+  - src/components/atoms/SkipLink.tsx
+  - src/components/molecules/BrandLockup.tsx
+  - src/components/molecules/NavLink.tsx
+  - src/components/molecules/ThemeMenu.tsx
+  - src/components/molecules/ServiceCard.tsx
+  - src/components/molecules/NotePanel.tsx
+  - src/components/organisms/SiteHeader.tsx
+  - src/components/organisms/SiteFooter.tsx
+  - src/components/organisms/Hero.tsx
+  - src/components/organisms/TrustStrip.tsx
+  - src/components/organisms/ServicesGrid.tsx
+  - src/components/organisms/ProcessSection.tsx
+  - src/components/organisms/FinalCta.tsx
+  - src/components/organisms/ProjectGallery.tsx
+  - src/components/organisms/Testimonials.tsx
+  - src/components/templates/HomeTemplate.tsx
+  - src/app/layout.tsx
 ---
 
 # Design system
 
 The only source for the look of the interface and for the five levels. The folder tree is in `TREE.md`.
 
-A new screen. Code is not copied from the previous project. The interface meets WCAG 2.2 AA.
+**Visual reference:** the live site at [stefanovpro.netlify.app](https://stefanovpro.netlify.app/) and the token/CSS values from `HackamViGo/StefanovPRO`, branch `chore/hooks-config-hardening` (`src/ui/tokens/*.css`, `src/ui/styles/*.css`). Numbers in this document match that production look: spacing, type, controls, breakpoints, and section layout.
 
-## Not yet recorded
+Implementation values live in `src/theme/tokens.css` and Tailwind theme keys. Components must not introduce raw hex, rgb, or ad hoc pixel literals.
 
-The next work. These are notes, not decisions.
-
-1. **ThemeMenu.** It is in molecules for now. It is not approved to stay there. The question was: how is it a molecule if it changes the color of the whole site. The answer waiting for approval: the menu does not paint the pages. It stores `light`, `dark`, or `system`. The colors change through the tokens.
-2. **Where the color and type file lives.** In this document, for now, it is `src/theme/tokens.css` plus `tailwind.config.ts`. It is not approved whether it stays one file or is split. It is also not approved which class name is the only one, so that `bg-anthracite`, `bg-surface`, `shadow-subtle`, and `shadow-card` are not confused.
-3. **The brand.** It is not approved whether the mark and the words beside it are two atoms or one molecule. The look (tiles, "STEFANOV", "ProTiles Varna") stands below as one molecule until something else is said.
+The interface meets WCAG 2.2 AA.
 
 ## Five levels
 
@@ -64,85 +82,49 @@ The full tree, together with Logic and Data, is in `TREE.md`.
 
 Direction inside UI: an atom does not know a molecule, an organism, or a template. A molecule uses only atoms. An organism uses atoms and molecules. A template arranges organisms. The page passes content to a template.
 
-A component has no hex, rgb, or a value in square brackets. The number lives in `src/theme/tokens.css`.
-
 ## Value atoms
 
-Components use the semantic names. A primitive is used only where it is stated explicitly below (footer, text on a photo, text on a gold button in the light theme).
+Components use semantic token names. Primitives appear only where the production site fixes a color outside the theme map (footer, hero scrim copy, primary button text on gold in light mode).
 
 ### Color
 
-| Name               | Value     | Role                                              |
-| ------------------ | --------- | ------------------------------------------------- |
-| `anthracite`       | `#17191C` | Deep background, dark footer, text on light theme |
-| `anthracite-soft`  | `#212529` | Raised surface on the dark theme                  |
-| `anthracite-muted` | `#4A4F55` | Secondary text on the light theme                 |
-| `warm`             | `#F7F6F3` | Light-theme background, text on dark              |
-| `white`            | `#FFFFFF` | Cards on the light theme                          |
-| `stone`            | `#8C9296` | Quiet text                                        |
-| `stone-line`       | `#E2E0D8` | Border on the light theme                         |
-| `gold`             | `#C6A36A` | Champagne gold                                    |
-| `gold-deep`        | `#B89357` | Gold on a light background                        |
-| `gold-soft`        | `#D4B57D` | Gold for text on a photo and on dark              |
-| `gold-bright`      | `#E2C999` | End of the gold gradient                          |
-| `ink-gold`         | `#6D5228` | Gold text on a light surface                      |
-| `line-dark`        | `#2A2E33` | Border on the dark theme                          |
+| Name               | Value     | Role (PRO primitive)                         |
+| ------------------ | --------- | -------------------------------------------- |
+| `anthracite`       | `#17191C` | Charcoal — dark bg, footer, light-theme text |
+| `anthracite-soft`  | `#212529` | Raised surface on dark theme                 |
+| `anthracite-muted` | `#4A4F55` | Secondary text on light theme                |
+| `warm`             | `#F7F6F3` | Warm white — light bg, dark-theme text       |
+| `white`            | `#FFFFFF` | Cards on light theme                         |
+| `stone`            | `#8C9296` | Quiet text                                   |
+| `stone-line`       | `#E2E0D8` | Border on light theme                        |
+| `gold`             | `#C6A36A` | Champagne gold (dark accent)                 |
+| `gold-deep`        | `#B89357` | Gold on light surfaces (`gold-light-theme`)  |
+| `gold-soft`        | `#D4B57D` | Hero eyebrow, footer accent, italic on photo |
+| `gold-bright`      | `#E2C999` | End of dark gold gradient                    |
+| `ink-gold`         | `#6D5228` | Gold text on light surfaces                  |
+| `line-dark`        | `#2A2E33` | Border on dark theme                         |
 
-### Semantic names
+Hero copy (both resolved themes, on the photo scrim): foreground `warm`, muted line `#E8E6E1`, eyebrow `gold-soft`.
 
-Light theme (`data-theme=light`):
+Footer (always): background `anthracite`, text `warm`, quiet `#C5C9CD`, links `#E3E6E9`, accent `gold-soft`.
 
-| Token                | Points at          |
-| -------------------- | ------------------ |
-| `background`         | `warm`             |
-| `surface`            | `white`            |
-| `surface-muted`      | `#F0EEEA`          |
-| `surface-inverse`    | `anthracite`       |
-| `foreground`         | `anthracite`       |
-| `foreground-muted`   | `anthracite-muted` |
-| `foreground-subtle`  | `stone`            |
-| `foreground-inverse` | `warm`             |
-| `on-accent`          | `white`            |
-| `accent`             | `gold-deep`        |
-| `accent-hover`       | `gold`             |
-| `accent-text`        | `ink-gold`         |
-| `line`               | `stone-line`       |
-| `line-strong`        | `#D4D1C7`          |
-| `focus`              | `gold-deep`        |
-| `danger`             | `#B42318`          |
+### Semantic themes
 
-Dark theme (`data-theme=dark`):
+Light (`data-theme=light`): background `warm`, surface `white`, surface-muted `#F0EEEA`, text `anthracite`, muted `anthracite-muted`, accent `gold-deep`, accent-hover `gold`, accent-text `ink-gold`, borders `stone-line` / `#D4D1C7`, header background `white`, header links muted charcoal.
 
-| Token                | Points at         |
-| -------------------- | ----------------- |
-| `background`         | `anthracite`      |
-| `surface`            | `anthracite-soft` |
-| `surface-muted`      | `#1C1F23`         |
-| `surface-inverse`    | `warm`            |
-| `foreground`         | `warm`            |
-| `foreground-muted`   | `stone`           |
-| `foreground-subtle`  | `#6D7378`         |
-| `foreground-inverse` | `anthracite`      |
-| `on-accent`          | `anthracite`      |
-| `accent`             | `gold`            |
-| `accent-hover`       | `gold-soft`       |
-| `accent-text`        | `gold-soft`       |
-| `line`               | `line-dark`       |
-| `line-strong`        | `#3A3F45`         |
-| `focus`              | `gold-soft`       |
-| `danger`             | `#F0A8A0`         |
+Dark (`data-theme=dark`): background `anthracite`, surface `anthracite-soft`, surface-muted `#1C1F23`, text `warm`, accent `gold`, accent-hover `gold-soft`, accent-text `gold-soft`, borders `line-dark` / `#3A3F45`, header background `anthracite`.
 
-Always the same:
+Primary button on light theme: text `#FFFFFF` on `gradient-gold`. On dark: text `anthracite` on gold gradient.
 
-| Place                       | Value                                                                                          |
-| --------------------------- | ---------------------------------------------------------------------------------------------- |
-| Text on the hero            | `warm`, secondary line `#E8E6E1`, label `gold-soft`                                            |
-| Footer                      | background `anthracite`, text `warm`, quiet text `#C5C9CD`, link `#E3E6E9`, accent `gold-soft` |
-| Primary button, light theme | the text on the gold is `white`                                                                |
+Theme choice: `light`, `dark`, `system`. Resolved theme is `data-theme` on `<html>` before first paint.
 
-Choice: `light`, `dark`, `system`. The resolved theme is `data-theme` on the document before the first paint. A component does not ask which theme is on.
+Focus: `2px` ring, `3px` offset, `:focus-visible` only, color `focus` token.
 
-Focus: a 2px ring in `focus`, offset by 3px, only on `:focus-visible`. On the light theme the ring is `gold-deep`.
+Shadows: card `0 4px 24px` (6% light / 25% dark); card hover `0 18px 45px` (10% / 35%); header `0 1px 0` border color.
+
+Gradients: `gradient-gold` 135° — light `gold-deep` → `gold-soft`; dark `gold` → `gold-bright`. `gradient-gold-text` on hero italic `em`. Hero overlay: left-to-right anthracite scrim — light `0.92 → 0.55 → 0.15`; dark `0.96 → 0.78 → 0.25`.
+
+Under `prefers-reduced-motion`: no transition, no hover lift on buttons or cards.
 
 ### Type
 
@@ -153,148 +135,144 @@ Focus: a 2px ring in `focus`, offset by 3px, only on `:focus-visible`. On the li
 
 `font-serif` = Playfair, then Georgia. `font-sans` = Inter, then system-ui.
 
-Headings: `font-serif`, weight 600, `letter-spacing: -0.02em`, `line-height: 1.12`. Body: `font-sans`, 16px, weight 400, `line-height: 1.6`.
+**Global:** body `1rem` (16px), weight 400, line-height **1.6**, `font-sans`. All headings (h1–h3, section titles, page hero, feature block): `font-serif`, weight **600**, letter-spacing **-0.02em**, line-height **1.12**.
 
-| Place                 | Size                                                              |
-| --------------------- | ----------------------------------------------------------------- |
-| Hero H1               | `clamp(2.5rem, 6vw, 4.25rem)`                                     |
-| Section H2            | `clamp(2rem, 3.5vw, 3.25rem)`                                     |
-| Inner page H1         | `clamp(1.75rem, 3.2vw, 2.35rem)`                                  |
-| Card H3               | `1.35rem`                                                         |
-| Label above a heading | 11px, weight 700, uppercase, tracking 0.22em, color `accent-text` |
+**Scale (rem / px):**
 
-### Other values
+| Role                    | Size                             | Line height | Notes                                              |
+| ----------------------- | -------------------------------- | ----------- | -------------------------------------------------- |
+| Body                    | `1rem` / 16px                    | 1.6         | Minimum for inputs (16px)                          |
+| Small UI                | `0.875rem` / 14px                | 1.4–1.625   | Nav links, theme menu options                      |
+| Button label            | `0.8125rem` / 13px               | —           | Weight 700                                         |
+| Card description, steps | `0.8125rem`                      | 1.65        | Service card, process steps                        |
+| Trust body              | `0.8rem`                         | 1.6         | Trust strip                                        |
+| Trust title             | `0.9rem`                         | —           | `strong` in trust point                            |
+| Footer / quiet          | `0.8125rem`                      | 1.75        | Footer copy and nav                                |
+| Copyright               | `0.75rem`                        | —           | Footer year                                        |
+| Eyebrow                 | `0.6875rem` / 11px               | 1           | Weight 700, uppercase, tracking **0.22em**         |
+| Hero chip               | `0.6875rem`                      | 1           | Weight 600, tracking **0.14em**, uppercase         |
+| Hero paragraph          | `1.05rem`                        | **1.75**    | Max width **36rem**, muted hero color, text shadow |
+| Hero H1                 | `clamp(2.5rem, 6vw, 4.25rem)`    | 1.12        | Max width **14ch**; margin **1rem 0 1.25rem**      |
+| Section H2              | `clamp(2rem, 3.5vw, 3.25rem)`    | 1.12        | Section heading block                              |
+| Feature / process H2    | `clamp(1.75rem, 3vw, 2.75rem)`   | 1.12        | Dark inverse section                               |
+| Inner page H1           | `clamp(1.75rem, 3.2vw, 2.35rem)` | 1.12        | Page hero band                                     |
+| Service card H3         | `1.35rem`                        | —           | Serif 600                                          |
+| Card index number       | `1.25rem`                        | —           | Playfair, accent-text                              |
+| Step counter            | `1.15rem`                        | —           | Playfair in list                                   |
+| Brand name              | `1.15rem`                        | —           | Playfair 700, tracking 0.04em                      |
+| Brand tagline           | `0.65rem`                        | —           | Uppercase, tracking 0.25em, weight 600             |
 
-Spacing: `1` = 4px, then 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96.
+Hero italic line: `em` with `gradient-gold-text` (background clip), not flat fill.
 
-| Token           | Value                                             |
-| --------------- | ------------------------------------------------- |
-| `container`     | max 1440px; side inset `clamp(1.5rem, 4vw, 3rem)` |
-| `header`        | `6rem`                                            |
-| `section-y`     | `clamp(3.75rem, 6vw, 6rem)`                       |
-| `radius-sm`     | 4px                                               |
-| `radius-md`     | 8px                                               |
-| `radius-lg`     | 12px                                              |
-| `radius-xl`     | 16px                                              |
-| `radius-full`   | 9999px                                            |
-| `shadow-subtle` | `0 4px 24px`, 6% light / 25% dark                 |
-| `shadow-raised` | `0 18px 45px`, 10% light / 35% dark               |
-| `fast` / `base` | 150ms ease / 200ms ease                           |
+### Spacing and layout
 
-`gradient-gold`: light `gold-deep` → `gold-soft`; dark `gold` → `gold-bright`; 135°. `gradient-hero`: a veil from left to right, anthracite 0.92 → 0.55 → 0.15 on light; 0.96 → 0.78 → 0.25 on dark.
+**Spacing scale:** 4, 8, 12, 16, 24, 32, 48px (`0.25rem` … `3rem`). Also 20, 40, 64, 80, 96px where production CSS uses them (hero actions, section headings).
 
-Under `prefers-reduced-motion` there is no transition and no lift.
+| Token / place                | Value                                                      |
+| ---------------------------- | ---------------------------------------------------------- |
+| Container max                | **1440px**                                                 |
+| Container inset              | **`clamp(1.5rem, 4vw, 3rem)`** each side (not fixed 24px)  |
+| Header height                | **`6rem`** (96px); body `padding-top` matches fixed header |
+| Section vertical             | **`clamp(3.75rem, 6vw, 6rem)`**                            |
+| Page hero band               | **`clamp(1.45rem, 3.2vw, 2.2rem)`** block padding          |
+| Hero block min-height        | **`clamp(32rem, 85vh, 42rem)`**                            |
+| Hero content padding         | **`clamp(4rem, 10vw, 6rem)`** vertical                     |
+| Hero actions                 | gap **0.85rem**, **margin-top 2rem**                       |
+| Section heading margin below | **2.5rem**                                                 |
+| H1 in section heading        | margin **0.75rem 0**                                       |
+| Grid gap (services)          | **1rem**                                                   |
+| Trust cell padding           | **2rem 1.25rem** (first column flush left)                 |
+| Feature grid gap             | **`clamp(2rem, 5vw, 5rem)`**                               |
+| CTA panel padding            | **`clamp(1.75rem, 4vw, 3.5rem)`**; inner flex gap **2rem** |
+| Footer padding               | **3.5rem 0**; grid gap **2.5rem**                          |
+| Radius                       | sm **4**, md **8**, lg **12**, xl **16**, full pill        |
+| Borders                      | **1px** default, **2px** strong / focus ring               |
+
+**Breakpoints (production):**
+
+| Width       | Effect                                                                                                                                                                                             |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **≤749px**  | Trust strip, services, feature grid, footer, CTA stack single column; hero side chip hidden                                                                                                        |
+| **≤1023px** | Mobile nav panel; brand opens menu; tagline hidden; smaller mark; header bar gap **0.5rem**; **ThemeMenu in panel**, not in top bar; contact CTA in bar with **0.85rem** horizontal button padding |
+| **≥1024px** | Desktop nav row; header gap **1.5rem**; nav link gap **`clamp(1rem, 2vw, 2rem)`**                                                                                                                  |
+| **≤1100px** | Services grid **2** columns (from 4)                                                                                                                                                               |
+| **≥960px**  | Reference “desktop” for 3-column marketing grids where used                                                                                                                                        |
+
+Services grid default: **4** columns; trust strip **3** columns with vertical dividers.
+
+### Controls
+
+| Control                   | Production size                                                    |
+| ------------------------- | ------------------------------------------------------------------ |
+| Default button (site CTA) | min-height **3rem** (48px), padding **0.8rem 1.5rem**, pill radius |
+| Touch / icon target       | min **2.75rem** (44px)                                             |
+| Theme menu trigger        | **2.75rem** square, padding **0.45rem**, full radius               |
+| Fields (future forms)     | min **16px** type, touch **44×44px**                               |
+
+Hover on buttons and service cards: **translateY(-2px)** or **(-4px)** on cards unless reduced motion.
 
 ## Component atoms
 
-**Button.** A pill, minimum height 3rem, padding 0.8rem 1.5rem, 13px, weight 700. Hover: 2px up. `primary`: background `gradient-gold`, white text on the light theme. `secondary`: transparent, border about 35% of the text color. `secondary` with `tone="on-photo"`: border and text match the text on the photo. If it has `href`, the same atom is a link.
+**Button.** Pill, **13px** bold, min-height **3rem**, padding **0.8rem 1.5rem**. `primary`: `gradient-gold`; light theme white text. `secondary`: transparent, border ~35% of text; on hero, border ~55% of hero foreground. Hover lift 2px. Link variant uses same visuals.
 
-**IconButton.** Round, at least 2.75rem, background `surface-muted`, border `line`.
+**IconButton.** Round, min **2.75rem**, `surface-muted`, border `line`.
 
-**Icon.** One SVG shape. It has no meaning of its own without a label outside it.
+**Icon.** Single SVG; always paired with visible text or `aria-label` outside.
 
-**Input, Textarea, Select.** Width 100%, padding 0.65rem 0.75rem, border `line`, radius `md`, background `surface`, the body typeface.
+**Input, Textarea, Select.** Full width, border `line`, radius `md`, surface background, 16px minimum on inputs.
 
-**Checkbox.** A square. The label is a separate atom.
+**Eyebrow.** **11px**, weight 700, uppercase, tracking **0.22em**, `accent-text`; on hero `gold-soft`.
 
-**Label.** Text for a control.
+**Container.** `min(var(--container-max), calc(100% - clamp(1.5rem, 4vw, 3rem)))`, centered.
 
-**FieldError.** 0.9rem, color `danger`.
-
-**Eyebrow.** The label above a heading. `tone="on-photo"` makes it `gold-soft`.
-
-**Badge.** A small plaque, radius `full`, text `accent-text`. The text comes from outside.
-
-**Container.** Only the `container` width.
-
-**SkipLink.** Hidden, on focus at the top left, leads to `#main`.
+**SkipLink.** Off-screen until focus; then top-left with surface, border, radius `md`.
 
 ## Molecules
 
-**BrandLockup.** Mark and words together, until item 3 above is decided. The mark is `src/theme/brand.css`. Mark 2.75rem, a 2×2 grid, radius `md`, background `surface-muted`, a thin gold border, `shadow-subtle`. Tiles: gold, quiet, quiet, gold. Name `STEFANOV`, 1.15rem, weight 700, tracking 0.04em. Under it `ProTiles Varna`, about 10px, weight 600, tracking 0.25em, uppercase, `accent-text`. Below 1024px the second line is hidden, the mark is 2.35rem, the name is 1rem. No shadow in the footer. On a phone, in the header, the whole molecule is the button that opens the menu.
+**BrandLockup.** Mark from `src/theme/brand.css`: **2.75rem** grid, padding **0.65rem**, 2×2 tiles, radius `md`, muted surface, gold-tint border, `shadow-subtle` (no shadow in footer). Name **1.15rem** Playfair 700; tagline **0.65rem** uppercase. Below **1024px**: tagline hidden, mark **2.35rem** / padding **0.5rem**, name **1rem** / tracking **0.03em**. Header on small viewports: whole lockup toggles mobile nav.
 
-**NavLink.** 14px, weight 500. Hover: `accent-text`. Current page: weight 600, `aria-current="page"`.
+**NavLink.** **14px**, weight **500**, header link color; hover `accent-text`; current **600** and active foreground, `aria-current="page"`. Mobile panel links **16px**, vertical padding **0.65rem**, bottom border.
 
-**ThemeMenu.** An IconButton and a panel with three rows: Светла, Тъмна, Системна. Panel: background `surface`, radius `lg`, `shadow-raised`. The level is not approved (see above).
+**ThemeMenu.** Trigger as above; panel min-width **11rem**, padding **0.35rem**, radius `lg`, `shadow-raised`, **0.5rem** below trigger; options **14px**, row padding **0.55rem 0.65rem**; selected/hover `surface-muted`, weight **600**. Rows: Светла, Тъмна, Системна with icons.
 
-**FormField.** Label, one control, an optional hint, FieldError.
+**ServiceCard.** Min height **18rem**, radius `lg`, border `line`, photo **9rem** tall, body padding **1.35rem 1.25rem 1.5rem**, arrow top-right **1.25rem**. Hover: raised shadow, **-4px** lift.
 
-**ServiceCard.** A link. Background `surface`, border `line`, radius `lg`, minimum 18rem. Photo 9rem. Number, title, short description, arrow ↗. Hover: `shadow-raised`, 4px up.
+**TrustPoint.** Flex row gap **1rem**; number **1.35rem** serif accent-text; title **0.9rem**; line **0.8rem** muted.
 
-**TrustPoint.** Number, title, one line.
+**StepRow.** Matches production `.steps`: counter **01…** Playfair **1.15rem** gold; title **1rem**; detail **0.8125rem** muted on inverse.
 
-**StepRow.** Number `01`…, title, a quiet line.
-
-**ChoiceCard.** A button-card, radius `md`. The selected one uses `accent-soft` and `line-accent`. Where it belongs is decided with the calculator and the form.
-
-**TestimonialCard.** Surface, border, radius `lg`, no photo. For now the content is a placeholder.
-
-**NotePanel.** Border, radius `lg`, quiet text, maximum 48rem.
-
-**PriceRow.** Code, name, price on the right.
+**NotePanel.** `muted-note`: padding **1.5rem 1.75rem**, radius `lg`, max **48rem**, line-height **1.8**.
 
 ## Organisms
 
-**SiteHeader.** Fixed, height `header`, above the content. BrandLockup, navigation, ThemeMenu, a button to `/contacts`. Below 1024px the navigation and ThemeMenu are in a panel under the bar. The brand opens the panel. Escape, a click outside, and choosing a page close it.
+**SiteHeader.** Fixed, **6rem**, `header` background and bottom border + header shadow. Desktop: BrandLockup, inline nav, ThemeMenu, contact button. Mobile: ThemeMenu **inside** nav panel only; contact CTA stays in bar.
 
-Links: Начало `/`, Услуги `/services`, Проекти `/projects`, Цени `/price-list`, Калкулатор `/calculator`, За нас `/about-us`, Контакти `/contacts`.
+Nav hrefs: Начало `/`, Услуги `/services`, Проекти `/projects`, Цени `/prices` (Blueprint route; live site may use `/price-list`), Калкулатор `/calculator`, За нас `/about-us`, Контакти `/contacts`.
 
-**SiteFooter.** Always anthracite. Three columns: brand and one sentence, navigation, year. Below 750px, one column.
+**SiteFooter.** Always charcoal. Grid **2fr 1fr 1fr**; nav **2** columns of links; copy **0.75rem**.
 
-**Hero.** A photo of the whole block, `gradient-hero`, minimum `clamp(32rem, 85vh, 42rem)`. Slots: label, H1, paragraph, two buttons. The italic in the H1 is solid `gold-soft`. A solid chip at the bottom right, no blur. Below 750px the chip is hidden.
+**Hero.** Full-bleed image, hero overlay gradient, content column. Eyebrow, H1 (optional `em` gradient), paragraph, two buttons, optional bottom-right chip (solid **rgb(23 25 28 / 0.88)**, border, **blur 10px**, hidden **≤749px**).
 
-**PageHero.** A short block with a bottom border. Slots: label, H1, one sentence.
+**PageHero.** Top band with border-bottom and tinted surface mix; eyebrow + clamp H1 + **0.9375rem** subtitle max **42rem**.
 
-**TrustStrip.** Three TrustPoint in a row. Below 750px, one column.
+**TrustStrip.** Three TrustPoints on `surface` with bottom border.
 
-**ServicesGrid.** ServiceCard. Gap 1rem. Columns: 1 below 750px, 2 up to 1100px, 3 from there up.
+**ServicesGrid.** Four cards on wide screens; gap **1rem**; column rules per breakpoints above.
 
-**ProcessSection.** Background `surface-inverse`. Two columns: text and photo, StepRow beside them. Below 750px, one column.
+**ProcessSection.** `surface-inverse`, feature grid: copy + image **min-height 14rem** radius `xl`; step list beside.
 
-**FinalCta.** A panel `surface`, radius `xl`, `shadow-subtle`. Slots: label, H2, paragraph, two buttons. Below 750px the buttons sit below.
+**FinalCta.** `cta-panel`: surface, border, radius `xl`, card shadow; row layout **≥600px** with two **3rem** buttons.
 
-**ProjectGallery.** A masonry of cards in the language of ServiceCard. 1 / 2 / 3 columns at the same breakpoints. An empty list is a NotePanel.
+**ProjectGallery**, **Testimonials**, **PriceCatalog.** Same card language and breakpoints as production site patterns.
 
-**Testimonials.** A carousel of TestimonialCard. Placeholder slides stay visible in production.
+## Templates and pages
 
-**PriceCatalog.** A group title and PriceRow rows.
+Structure unchanged: **HomeTemplate** = header, hero, trust, services, process, final CTA, gallery, testimonials, footer. Inner routes use **PageHero** + one content organism.
 
-## Templates
+Home copy matches [stefanovpro.netlify.app](https://stefanovpro.netlify.app/): H1 «Прецизност във всеки детайл.» (italic segment in gradient), lead paragraph about Varna, «Заяви оглед» + «Виж услугите», chip «ОБЛИЦОВКИ · ДЕТАЙЛИ · ДЪЛГОТРАЙНОСТ», trust trio, four services under «Плочките променят пространството.», process «Работим така, че резултатът да говори сам.», final CTA «Имате идея за нова баня?» with calculator + contact buttons.
 
-Empty slots. No live text.
-
-**HomeTemplate.** Hero, TrustStrip, ServicesGrid, ProcessSection, FinalCta, ProjectGallery, Testimonials.
-
-**InnerTemplate.** PageHero and one section. The slot accepts ServicesGrid, PriceCatalog, ProjectGallery, Testimonials, or NotePanel.
-
-**ContactTemplate.** PageHero and NotePanel, until the form is described.
-
-**CalculatorTemplate.** PageHero and NotePanel, until the calculator is described.
-
-## Pages
-
-Live content. It stays here, not in the template. The quoted lines are the words on the page.
-
-| Page              | Template           | Content                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ----------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`               | HomeTemplate       | Label "STEFANOV PROTILES · ВАРНА". Title "Прецизност във всеки детайл." The italic is solid gold. A short line about Varna. "Заяви оглед" to `/contacts`. "Разгледай проектите" to `/projects`. Chip "ОБЛИЦОВКИ · ДЕТАЙЛИ · ДЪЛГОТРАЙНОСТ". Then trust, six services, four steps. FinalCta: label "ВАШИЯТ СЛЕДВАЩ ПРОЕКТ", title "Имате идея за нова баня?", text "Разкажете ни за помещението и задачата. Ще уточним необходимите стъпки.", "Отвори калкулатора ↗" to `/calculator`, "Свържете се с нас ↗" to `/contacts`. Then a project preview and a carousel of placeholder testimonials |
-| `/services`       | InnerTemplate      | Title "Услуги" and ServicesGrid                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `/projects`       | InnerTemplate      | Title "Реализирани проекти" and ProjectGallery                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `/price-list`     | InnerTemplate      | Title "Цени и оферти", a note, and PriceCatalog                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `/calculator`     | CalculatorTemplate | Title "Калкулатор за труд" and a note. The calculator is built last                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `/about-us`       | InnerTemplate      | A title and prose                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `/contacts`       | ContactTemplate    | Title "Заявете оглед" and a note. The form is built last                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `/privacy-policy` | InnerTemplate      | A title and prose                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-
-## Widths
-
-| Width        | Behavior                                                                                          |
-| ------------ | ------------------------------------------------------------------------------------------------- |
-| below 750px  | trust, services, process, the final panel, and the footer are one column; the hero chip is hidden |
-| below 1024px | the menu is a panel                                                                               |
-| from 1024px  | the menu is in the bar                                                                            |
-| from 1100px  | services and the gallery are three columns                                                        |
+`/design` — dev-only full home preview; 404 in production.
 
 ## Before a new part
 
-Does it already exist. If yes, it is used. If it is the same element in another skin, a new `variant`. If it cannot be split further, an atom. If it is a group of atoms, a molecule. If it is a section, an organism. If it is an arrangement without live text, a template. Live text goes on the page.
+Reuse an existing atom or molecule first. New visuals must map to tokens above. If the production site and this document disagree, **production wins** until this file is updated deliberately.

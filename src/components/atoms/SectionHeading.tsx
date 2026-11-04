@@ -1,0 +1,27 @@
+/**
+ * @file DESIGN-SYSTEM.md — eyebrow plus section title block.
+ */
+
+import type { ReactElement, ReactNode } from "react";
+
+/**
+ * Renders the label, heading, and optional lead sentence.
+ *
+ * @param props - Eyebrow text, title, and children as the lead.
+ * @returns The section heading block.
+ */
+export function SectionHeading(props: {
+  eyebrow: string;
+  title: string;
+  children?: ReactNode;
+  level?: 1 | 2;
+}): ReactElement {
+  const level = props.level ?? 2;
+  return (
+    <div className="section-heading">
+      <span className="eyebrow">{props.eyebrow}</span>
+      {level === 1 ? <h1>{props.title}</h1> : <h2>{props.title}</h2>}
+      {props.children !== undefined ? <p>{props.children}</p> : null}
+    </div>
+  );
+}

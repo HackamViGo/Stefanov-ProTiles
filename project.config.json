@@ -3,7 +3,7 @@
   "ui": {
     "theme": "src/theme",
     "tokens": "src/theme/tokens.css",
-    "brand": "src/theme/brand.css",
+    "brand": "src/theme/site/brand.css",
     "tailwind": "tailwind.config.ts",
     "atoms": "src/components/atoms",
     "molecules": "src/components/molecules",
@@ -18,7 +18,8 @@
       "/calculator": "src/app/calculator/page.tsx",
       "/about-us": "src/app/about-us/page.tsx",
       "/contacts": "src/app/contacts/page.tsx",
-      "/privacy-policy": "src/app/privacy-policy/page.tsx"
+      "/privacy-policy": "src/app/privacy-policy/page.tsx",
+      "/design": "src/app/design/page.tsx"
     },
     "inquiryDoor": "src/app/api/inquiry/route.ts",
     "media": "public/media"
@@ -33,6 +34,10 @@
     "services": "content/services.json",
     "projects": "content/projects.json",
     "pricelist": "content/pricelist.json",
+    "navigation": "content/navigation.json",
+    "home": "content/home.json",
+    "trust": "content/trust-points.json",
+    "testimonials": "content/testimonials.json",
     "calculator": {
       "bathroom": "content/calculator/bathroom.json",
       "interior": "content/calculator/interior.json",
@@ -45,7 +50,7 @@
     "molecules": ["atoms", "theme"],
     "organisms": ["atoms", "molecules", "theme"],
     "templates": ["organisms", "theme"],
-    "pages": ["pages", "templates", "theme", "logic", "data"],
+    "pages": ["pages", "templates", "theme", "logic"],
     "logic": ["logic", "data"]
   }
 }

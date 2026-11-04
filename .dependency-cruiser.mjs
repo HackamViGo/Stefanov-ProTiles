@@ -59,6 +59,57 @@ const config = {
       "Logic reads Data and does not paint a screen.",
     ),
     {
+      name: "page-does-not-read-data",
+      severity: "error",
+      comment:
+        "The page calls Logic and fills the template. It does not import Data files.",
+      from: { path: `^${escapePath(layers.pages)}/` },
+      to: { path: `^${escapePath(layers.data)}/` },
+    },
+    {
+      name: "template-does-not-read-data",
+      severity: "error",
+      comment: "A template arranges organisms. It does not read Data.",
+      from: { path: `^${escapePath(layers.templates)}/` },
+      to: { path: `^${escapePath(layers.data)}/` },
+    },
+    {
+      name: "theme-and-components-do-not-read-data",
+      severity: "error",
+      comment:
+        "UI below the page does not read Data. Only Logic reads JSON under content/.",
+      from: {
+        path: `^${escapePath(tree.src)}/(components|theme)/`,
+      },
+      to: { path: `^${escapePath(layers.data)}/` },
+    },
+    {
+      name: "logic-does-not-import-ui",
+      severity: "error",
+      comment: "Logic does not import components, pages, or theme UI modules.",
+      from: { path: `^${escapePath(layers.logic)}/` },
+      to: {
+        path: `^(${[
+          folder(layers.atoms),
+          folder(layers.molecules),
+          folder(layers.organisms),
+          folder(layers.templates),
+          folder(layers.pages),
+          folder(layers.theme),
+        ].join("|")})`,
+      },
+    },
+    {
+      name: "only-logic-reads-content-json",
+      severity: "error",
+      comment:
+        "JSON under content/ is read only in Logic. UI and pages must not import the content reader.",
+      from: { pathNot: `^${escapePath(layers.logic)}/` },
+      to: {
+        path: `^${escapePath(layers.logic)}/shared/readContentJson`,
+      },
+    },
+    {
       name: "logic-does-not-import-ui-packages",
       severity: "error",
       comment: "Logic does not import React or Next.",

@@ -1,0 +1,77 @@
+/* —— Theme menu —— */
+.theme-menu {
+  position: relative;
+}
+
+.theme-menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.45rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.theme-menu__panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 11rem;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card-hover);
+  z-index: 60;
+}
+
+.theme-menu__option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.65rem;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+
+.theme-menu__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+}
+
+.theme-menu__icon svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.theme-menu__option:hover .theme-menu__icon,
+.theme-menu__option[aria-checked='true'] .theme-menu__icon {
+  color: var(--color-accent-text);
+}
+
+.theme-menu__option:hover,
+.theme-menu__option[aria-checked='true'] {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  font-weight: 600;
+}

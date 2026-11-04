@@ -1,0 +1,54 @@
+/**
+ * @file DESIGN-SYSTEM.md — inverse band with text, a photo, and the steps.
+ */
+
+import type { ReactElement } from "react";
+import { Button } from "../atoms/Button";
+import { Container } from "../atoms/Container";
+
+/**
+ * Renders the process section.
+ *
+ * @param props - Heading, sentence, photo, steps, and optional CTA.
+ * @returns The process organism.
+ */
+export function ProcessSection(props: {
+  label: string;
+  title: string;
+  text: string;
+  photoSrc: string;
+  photoAlt: string;
+  steps: { number: string; title: string; text: string }[];
+  moreHref?: string;
+  moreLabel?: string;
+}): ReactElement {
+  return (
+    <section className="section section--dark" id="protses">
+      <Container className="feature-grid">
+        <div>
+          <span className="eyebrow eyebrow--light">{props.label}</span>
+          <h2>{props.title}</h2>
+          <p>{props.text}</p>
+          {props.moreHref !== undefined && props.moreLabel !== undefined ? (
+            <Button href={props.moreHref}>{props.moreLabel}</Button>
+          ) : null}
+          <div className="feature-grid__media">
+            <img
+              src={props.photoSrc}
+              alt={props.photoAlt}
+              className="feature-grid__image"
+            />
+          </div>
+        </div>
+        <ol className="steps">
+          {props.steps.map((step) => (
+            <li key={step.number}>
+              <strong>{step.title}</strong>
+              <span>{step.text}</span>
+            </li>
+          ))}
+        </ol>
+      </Container>
+    </section>
+  );
+}

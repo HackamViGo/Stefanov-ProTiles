@@ -8,6 +8,8 @@
     "pnpm": ">=12.15.0 <13"
   },
   "scripts": {
+    "dev": "next dev",
+    "build": "next build",
     "cruise": "depcruise . --config .dependency-cruiser.mjs --output-type err",
     "lint": "eslint . --max-warnings 0 && stylelint \"src/**/*.css\" --allow-empty-input --max-warnings 0 && tsc --noEmit --pretty false && knip && jscpd --config .jscpd.json && depcruise . --config .dependency-cruiser.mjs --output-type err && node scripts/check-tsdoc.ts",
     "lint:eslint": "eslint . --max-warnings 0",
@@ -18,7 +20,10 @@
     "check:tsdoc": "node scripts/check-tsdoc.ts"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
     "@types/node": "24.19.2",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
     "dependency-cruiser": "18.7.0",
     "eslint": "10.13.0",
     "eslint-config-prettier": "10.1.8",
@@ -26,8 +31,14 @@
     "knip": "6.42.1",
     "stylelint": "16.26.1",
     "stylelint-config-standard": "36.0.1",
+    "tailwindcss": "4.3.3",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.0",
     "yaml": "2.9.1"
+  },
+  "dependencies": {
+    "next": "16.4.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }

@@ -1,0 +1,54 @@
+/**
+ * @file DESIGN-SYSTEM.md — full-bleed photo, gold italic, two actions, and a chip.
+ */
+
+import type { ReactElement } from "react";
+import { Button } from "../atoms/Button";
+import { Container } from "../atoms/Container";
+
+/**
+ * Renders the home hero.
+ *
+ * @param props - Label, title, sentence, actions, chip, and photo.
+ * @returns The hero organism.
+ */
+export function Hero(props: {
+  label: string;
+  titleLead: string;
+  titleItalic: string;
+  text: string;
+  primaryLabel: string;
+  primaryHref: string;
+  secondaryLabel: string;
+  secondaryHref: string;
+  chip: string;
+  photoSrc: string;
+  photoAlt: string;
+}): ReactElement {
+  return (
+    <section className="hero" id="nachalo">
+      <div className="hero__media" aria-hidden="true">
+        <img src={props.photoSrc} alt="" className="hero__image" />
+        <div className="hero__scrim" />
+      </div>
+      <Container className="hero-content">
+        <span className="eyebrow eyebrow--light">{props.label}</span>
+        <h1>
+          {props.titleLead}
+          <br />
+          <em>{props.titleItalic}</em>
+        </h1>
+        <p>{props.text}</p>
+        <div className="hero-actions">
+          <Button href={props.primaryHref} isCta>
+            {props.primaryLabel}
+          </Button>
+          <Button href={props.secondaryHref} variant="secondary">
+            {props.secondaryLabel}
+          </Button>
+        </div>
+      </Container>
+      <span className="hero-side-note">{props.chip}</span>
+    </section>
+  );
+}

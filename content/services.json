@@ -1,0 +1,39 @@
+{
+  "sectionLabel": "УСЛУГИ",
+  "title": "Плочките променят пространството.",
+  "lead": "От първия оглед до финалната фуга — с внимание към всеки етап.",
+  "items": [
+    {
+      "id": "bathroom",
+      "href": "/services",
+      "title": "Ремонт на бани",
+      "summary": "Подготовка на основата, хидроизолация и прецизно облицоване.",
+      "photoSrc": "/media/service-bathroom-renovation.jpg",
+      "photoAlt": "Баня в ремонт с положени стенни плочки."
+    },
+    {
+      "id": "ceramic",
+      "href": "/services",
+      "title": "Фаянс и теракот",
+      "summary": "Стени и подове с внимание към разкроя и фугите.",
+      "photoSrc": "/media/service-ceramic-tiles.jpg",
+      "photoAlt": "Керамични плочки на стена."
+    },
+    {
+      "id": "porcelain",
+      "href": "/services",
+      "title": "Гранитогрес",
+      "summary": "Полагане на подови и стенни облицовки.",
+      "photoSrc": "/media/service-large-format-porcelain.jpg",
+      "photoAlt": "Голямоформатни порцеланови плочи."
+    },
+    {
+      "id": "terraces",
+      "href": "/services",
+      "title": "Тераси и настилки",
+      "summary": "Облицовки за вътрешни и външни пространства.",
+      "photoSrc": "/media/service-terrace-exterior.jpg",
+      "photoAlt": "Външна тераса с настилка."
+    }
+  ]
+}

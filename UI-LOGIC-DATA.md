@@ -9,6 +9,18 @@ owner: human
 related:
   - DESIGN-SYSTEM.md
   - TREE.md
+  - project.config.json
+  - .dependency-cruiser.mjs
+  - src/app/page.tsx
+  - src/app/design/page.tsx
+  - src/site/marketing/loadHomePage.ts
+  - src/site/marketing/assembleHomePageViewModel.ts
+  - src/site/marketing/parseHomeData.ts
+  - src/site/shared/readContentJson.ts
+  - src/site/calculator/index.ts
+  - src/site/inquiry/index.ts
+  - content/home.json
+  - content/navigation.json
 ---
 
 # UI, Logic, and Data

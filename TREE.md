@@ -48,6 +48,7 @@ The page is the seam. It reads Data, calls Logic, and fills the template. Logic 
 │   │   ├── about-us/page.tsx             /about-us
 │   │   ├── contacts/page.tsx             /contacts
 │   │   ├── privacy-policy/page.tsx       /privacy-policy
+│   │   └── design/page.tsx               /design, dev only
 │   │   └── api/inquiry/route.ts          door to Logic, no rules inside
 │   └── site/                             Logic
 │       ├── calculator/                   totals, steps, flags

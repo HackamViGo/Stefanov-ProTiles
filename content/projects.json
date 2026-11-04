@@ -1,0 +1,41 @@
+{
+  "sectionLabel": "Проекти",
+  "title": "Избрани обекти",
+  "emptyMessage": "Няма качени обекти.",
+  "items": [
+    {
+      "id": "banya",
+      "href": "/projects",
+      "title": "Баня",
+      "summary": "Светла баня с тъмен под.",
+      "photoSrc": "/media/banya.jpeg",
+      "photoAlt": "Готова баня с плочки.",
+      "tall": true
+    },
+    {
+      "id": "interior",
+      "href": "/projects",
+      "title": "Интериор",
+      "summary": "Подова и стенна облицовка.",
+      "photoSrc": "/media/Interior.avif",
+      "photoAlt": "Интериор с положени плочки."
+    },
+    {
+      "id": "exterior",
+      "href": "/projects",
+      "title": "Екстериор",
+      "summary": "Външна площ до къщата.",
+      "photoSrc": "/media/exterior.jpeg",
+      "photoAlt": "Външна настилка.",
+      "tall": true
+    },
+    {
+      "id": "detail",
+      "href": "/projects",
+      "title": "Детайл",
+      "summary": "Ръб, фуга и среща на плоскости.",
+      "photoSrc": "/media/1fbd3525-15a6-4c38-8ec9-fb929175ff00.jpeg",
+      "photoAlt": "Близък кадър на фуга и ръб."
+    }
+  ]
+}
