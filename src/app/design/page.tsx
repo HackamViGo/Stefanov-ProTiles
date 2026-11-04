@@ -5,7 +5,7 @@
 import type { ReactElement } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { HomeTemplate } from "../../components/templates/HomeTemplate";
+import { HomePageTemplate } from "../../components/templates/HomePageTemplate";
 import { loadHomePage } from "../../site/marketing/loadHomePage";
 
 export const metadata: Metadata = {
@@ -21,5 +21,5 @@ export const metadata: Metadata = {
  */
 export default function DesignPage(): ReactElement {
   if (process.env.NODE_ENV !== "development") notFound();
-  return <HomeTemplate {...loadHomePage()} />;
+  return <HomePageTemplate {...loadHomePage()} />;
 }

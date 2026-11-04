@@ -16,7 +16,13 @@ import { PageHero } from "../organisms/shared/PageHero";
  */
 export function ContactsPageTemplate(props: {
   hero: { eyebrow: string; title: string; lead: string };
-  channels: { email: string | null; phone: string | null };
+  channels: {
+    email: string | null;
+    phone: string | null;
+    title: string;
+    phoneLabel: string;
+    emailLabel: string;
+  };
   serviceCategories: { value: string; label: string }[];
   form: {
     nameLabel: string;

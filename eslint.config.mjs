@@ -3,7 +3,7 @@ import tseslint from "typescript-eslint";
 import eslintConfigPrettier from "eslint-config-prettier";
 
 // ── Architecture rules ──────────────────────────────────
-const SEV = "warn"; // Phase 6 → "error"
+const SEV = "error"; // Phase 6 lockdown
 
 const FS = [
   "fs",

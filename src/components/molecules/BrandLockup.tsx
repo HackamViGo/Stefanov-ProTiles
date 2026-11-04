@@ -32,13 +32,18 @@ export function BrandLockup(props: {
   onActivate?: () => void;
   expanded?: boolean;
   controls?: string;
+  openMenuLabel?: string;
+  closeMenuLabel?: string;
   tone?: "default" | "footer";
   className?: string;
 }): ReactElement {
   const rootClass = `brand ${props.tone === "footer" ? "brand--footer" : ""} ${props.className ?? ""}`.trim();
 
   if (props.onActivate !== undefined) {
-    const label = props.expanded === true ? "Затвори меню" : "Отвори меню";
+    const label =
+      props.expanded === true
+        ? (props.closeMenuLabel ?? "Close menu")
+        : (props.openMenuLabel ?? "Open menu");
     return (
       <button
         type="button"

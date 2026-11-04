@@ -6,8 +6,20 @@ import { formatFooterYear } from "../marketing/mapCatalogItems";
 import { readContentJson } from "../shared/readContentJson";
 import { parseFooterData, parseNavigationData } from "./parseNavigation";
 
+type ChromeUiData = {
+  skipToContent: string;
+  mainNavLabel: string;
+  mobileNavLabel: string;
+  footerNavLabel: string;
+  brandOpenMenu: string;
+  brandCloseMenu: string;
+  themeMenuLabel: string;
+  themeChoiceLabel: string;
+  themeOptions: { light: string; dark: string; system: string };
+};
+
 /**
- * Loads navigation and footer copy for every route.
+ * Loads navigation, footer, and chrome UI labels for every route.
  * {@link readContentJson} {@link parseNavigationData} {@link parseFooterData}
  * {@link formatFooterYear}
  *
@@ -18,16 +30,32 @@ export function loadSiteChrome() {
     readContentJson("content/navigation.json"),
   );
   const footer = parseFooterData(readContentJson("content/footer.json"));
+  const ui = readContentJson("content/chrome-ui.json") as ChromeUiData;
   return {
     header: {
       links: navigation.links,
       contactLabel: navigation.contactLabel,
       contactHref: navigation.contactHref,
+      skipToContent: ui.skipToContent,
+      mainNavLabel: ui.mainNavLabel,
+      mobileNavLabel: ui.mobileNavLabel,
+      brandOpenMenu: ui.brandOpenMenu,
+      brandCloseMenu: ui.brandCloseMenu,
+      theme: {
+        menuLabel: ui.themeMenuLabel,
+        choiceLabel: ui.themeChoiceLabel,
+        options: [
+          { id: "light" as const, label: ui.themeOptions.light },
+          { id: "dark" as const, label: ui.themeOptions.dark },
+          { id: "system" as const, label: ui.themeOptions.system },
+        ],
+      },
     },
     footer: {
       sentence: footer.sentence,
       links: navigation.links,
       year: formatFooterYear(footer.companyName),
+      navLabel: ui.footerNavLabel,
     },
   };
 }

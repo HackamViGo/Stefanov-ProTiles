@@ -35,6 +35,7 @@ type PriceListBlock =
 export function PriceListPageTemplate(props: {
   hero: { eyebrow: string; title: string; lead: string };
   siliconeNote: string;
+  tableHeaders: { code: string; description: string; labor: string };
   blocks: PriceListBlock[];
 }): ReactElement {
   return (
@@ -52,6 +53,7 @@ export function PriceListPageTemplate(props: {
                   key={block.section.id}
                   id={block.section.id}
                   labelBg={block.section.labelBg}
+                  headers={props.tableHeaders}
                   items={block.section.items}
                 />
               ) : (

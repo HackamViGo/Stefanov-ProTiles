@@ -7,6 +7,7 @@ import { parsePagesData } from "../marketing/parsePagesData";
 import { readPublicContactInfo } from "../inquiry/readPublicContact";
 
 function parseContactsData(raw: unknown): {
+  details: { title: string; phoneLabel: string; emailLabel: string };
   serviceCategories: { value: string; label: string }[];
   form: {
     nameLabel: string;
@@ -27,6 +28,7 @@ function parseContactsData(raw: unknown): {
     throw new Error("contacts.json must be a JSON object");
   }
   return raw as {
+    details: { title: string; phoneLabel: string; emailLabel: string };
     serviceCategories: { value: string; label: string }[];
     form: {
       nameLabel: string;
@@ -57,7 +59,12 @@ export function loadContactsPage() {
   const channels = readPublicContactInfo();
   return {
     hero: pages.contacts,
-    channels,
+    channels: {
+      ...channels,
+      title: contacts.details.title,
+      phoneLabel: contacts.details.phoneLabel,
+      emailLabel: contacts.details.emailLabel,
+    },
     serviceCategories: contacts.serviceCategories,
     form: contacts.form,
   };

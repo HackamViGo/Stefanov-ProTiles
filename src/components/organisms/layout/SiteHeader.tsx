@@ -13,23 +13,36 @@ import {
 } from "react";
 import { Button } from "../../atoms/Button";
 import { Container } from "../../atoms/Container";
+import { NavLink } from "../../atoms/NavLink";
 import { SkipLink } from "../../atoms/SkipLink";
 import { BrandLockup } from "../../molecules/BrandLockup";
-import { NavLink } from "../../atoms/NavLink";
 import { ThemeMenu } from "../../molecules/ThemeMenu";
 import { useMobileHeaderNav } from "../../../hooks/useMobileHeaderNav";
+import type { ThemeChoice } from "../../../hooks/useThemeChoice";
+
+type HeaderLink = { href: string; label: string };
 
 /**
  * Renders the site header.
  * {@link useMobileHeaderNav}
  *
- * @param props - Links and the contact button.
+ * @param props - Links, contact CTA, and chrome labels from Data.
  * @returns The header organism.
  */
 export function SiteHeader(props: {
-  links: { href: string; label: string }[];
+  links: HeaderLink[];
   contactLabel: string;
   contactHref: string;
+  skipToContent: string;
+  mainNavLabel: string;
+  mobileNavLabel: string;
+  brandOpenMenu: string;
+  brandCloseMenu: string;
+  theme: {
+    menuLabel: string;
+    choiceLabel: string;
+    options: { id: ThemeChoice; label: string }[];
+  };
 }): ReactElement {
   const currentPath = usePathname();
   const mobileMenuId = useId();
@@ -72,9 +85,12 @@ export function SiteHeader(props: {
     };
   }, [mobileOpen, closeMobile, mobileMenuId]);
 
+  const linkIsActive = (href: string): boolean =>
+    href === "/" ? currentPath === "/" : currentPath.startsWith(href);
+
   return (
     <header className="site-header">
-      <SkipLink>Към съдържанието</SkipLink>
+      <SkipLink>{props.skipToContent}</SkipLink>
       <Container className="header-content">
         <BrandLockup
           {...(isMobileHeaderNav
@@ -82,34 +98,26 @@ export function SiteHeader(props: {
                 onActivate: toggleMobileMenu,
                 expanded: mobileOpen,
                 controls: mobileMenuId,
+                openMenuLabel: props.brandOpenMenu,
+                closeMenuLabel: props.brandCloseMenu,
               }
             : { href: "/" })}
         />
-        <nav
-          className="site-nav site-nav--desktop"
-          aria-label="Главна навигация"
-        >
+        <nav className="site-nav site-nav--desktop" aria-label={props.mainNavLabel}>
           {props.links.map((link) => (
-            <NavLink
-              key={link.href}
-              href={link.href}
-              active={
-                link.href === "/"
-                  ? currentPath === "/"
-                  : currentPath.startsWith(link.href)
-              }
-            >
+            <NavLink key={link.href} href={link.href} active={linkIsActive(link.href)}>
               {link.label}
             </NavLink>
           ))}
         </nav>
         <div className="header-actions">
-          <ThemeMenu className="header-actions__theme" />
-          <Button
-            href={props.contactHref}
-            isCta
-            className="header-actions__cta"
-          >
+          <ThemeMenu
+            className="header-actions__theme"
+            menuLabel={props.theme.menuLabel}
+            choiceLabel={props.theme.choiceLabel}
+            options={props.theme.options}
+          />
+          <Button href={props.contactHref} isCta className="header-actions__cta">
             {props.contactLabel}
           </Button>
         </div>
@@ -135,24 +143,25 @@ export function SiteHeader(props: {
         <Container className="mobile-nav-panel__inner">
           <nav
             className="site-nav site-nav--mobile"
-            aria-label="Мобилна навигация"
+            aria-label={props.mobileNavLabel}
           >
             {props.links.map((link) => (
               <NavLink
                 key={link.href}
                 href={link.href}
-                active={
-                  link.href === "/"
-                    ? currentPath === "/"
-                    : currentPath.startsWith(link.href)
-                }
+                active={linkIsActive(link.href)}
                 onNavigate={closeMobile}
               >
                 {link.label}
               </NavLink>
             ))}
           </nav>
-          <ThemeMenu className="mobile-nav-panel__theme" />
+          <ThemeMenu
+            className="mobile-nav-panel__theme"
+            menuLabel={props.theme.menuLabel}
+            choiceLabel={props.theme.choiceLabel}
+            options={props.theme.options}
+          />
         </Container>
       </div>
     </header>

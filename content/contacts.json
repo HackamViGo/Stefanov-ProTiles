@@ -1,4 +1,9 @@
 {
+  "details": {
+    "title": "Директен контакт",
+    "phoneLabel": "Телефон",
+    "emailLabel": "Имейл"
+  },
   "serviceCategories": [
     { "value": "bathroom", "label": "Баня" },
     { "value": "interior", "label": "Интериор / под и стени" },

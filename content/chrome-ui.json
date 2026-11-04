@@ -1,0 +1,15 @@
+{
+  "skipToContent": "Към съдържанието",
+  "mainNavLabel": "Главна навигация",
+  "mobileNavLabel": "Мобилна навигация",
+  "footerNavLabel": "Навигация в долната част",
+  "brandOpenMenu": "Отвори меню",
+  "brandCloseMenu": "Затвори меню",
+  "themeMenuLabel": "Тема",
+  "themeChoiceLabel": "Избор на тема",
+  "themeOptions": {
+    "light": "Светла",
+    "dark": "Тъмна",
+    "system": "Системна"
+  }
+}

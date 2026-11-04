@@ -4,7 +4,7 @@
 
 import type { ReactElement } from "react";
 import type { Metadata } from "next";
-import { HomeTemplate } from "../components/templates/HomeTemplate";
+import { HomePageTemplate } from "../components/templates/HomePageTemplate";
 import { loadHomePage } from "../site/marketing/loadHomePage";
 
 export const metadata: Metadata = {
@@ -18,5 +18,5 @@ export const metadata: Metadata = {
  * @returns The filled home template.
  */
 export default function HomePage(): ReactElement {
-  return <HomeTemplate {...loadHomePage()} />;
+  return <HomePageTemplate {...loadHomePage()} />;
 }

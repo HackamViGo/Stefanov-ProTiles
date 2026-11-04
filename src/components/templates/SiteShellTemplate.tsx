@@ -5,6 +5,7 @@
 import type { ReactElement, ReactNode } from "react";
 import { SiteFooter } from "../organisms/layout/SiteFooter";
 import { SiteHeader } from "../organisms/layout/SiteHeader";
+import type { ThemeChoice } from "../../hooks/useThemeChoice";
 
 /**
  * Arranges the site shell around page content.
@@ -17,27 +18,30 @@ export function SiteShellTemplate(props: {
     links: { href: string; label: string }[];
     contactLabel: string;
     contactHref: string;
+    skipToContent: string;
+    mainNavLabel: string;
+    mobileNavLabel: string;
+    brandOpenMenu: string;
+    brandCloseMenu: string;
+    theme: {
+      menuLabel: string;
+      choiceLabel: string;
+      options: { id: ThemeChoice; label: string }[];
+    };
   };
   footer: {
     sentence: string;
     links: { href: string; label: string }[];
     year: string;
+    navLabel: string;
   };
   children: ReactNode;
 }): ReactElement {
   return (
     <>
-      <SiteHeader
-        links={props.header.links}
-        contactLabel={props.header.contactLabel}
-        contactHref={props.header.contactHref}
-      />
+      <SiteHeader {...props.header} />
       <main id="main">{props.children}</main>
-      <SiteFooter
-        sentence={props.footer.sentence}
-        links={props.footer.links}
-        year={props.footer.year}
-      />
+      <SiteFooter {...props.footer} />
     </>
   );
 }

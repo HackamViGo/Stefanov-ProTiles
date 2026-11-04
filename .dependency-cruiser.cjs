@@ -1,7 +1,7 @@
 /** @type {import('dependency-cruiser').IConfiguration} */
 
 // Phase 1: "warn" (report only). Phase 6: change to "error" (block).
-const SEV = "warn";
+const SEV = "error";
 
 module.exports = {
   forbidden: [

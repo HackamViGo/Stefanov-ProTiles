@@ -20,6 +20,7 @@ type PriceListBlock =
 
 function parsePriceListPageData(raw: unknown): {
   siliconeNote: string;
+  tableHeaders: { code: string; description: string; labor: string };
   calculatorCta: {
     title: string;
     text: string;
@@ -32,6 +33,7 @@ function parsePriceListPageData(raw: unknown): {
   }
   return raw as {
     siliconeNote: string;
+    tableHeaders: { code: string; description: string; labor: string };
     calculatorCta: {
       title: string;
       text: string;
@@ -85,6 +87,7 @@ export function loadPriceListPage() {
       lead: `${hero.lead} (версия ${catalog.tariffVersion}).`,
     },
     siliconeNote: pageCopy.siliconeNote,
+    tableHeaders: pageCopy.tableHeaders,
     blocks,
   };
 }

@@ -9,13 +9,14 @@ import { BrandLockup } from "../../molecules/BrandLockup";
 /**
  * Renders the site footer.
  *
- * @param props - Sentence, links, and year.
+ * @param props - Sentence, links, year, and nav label from Data.
  * @returns The footer organism.
  */
 export function SiteFooter(props: {
   sentence: string;
   links: { href: string; label: string }[];
   year: string;
+  navLabel: string;
 }): ReactElement {
   return (
     <footer className="footer">
@@ -24,7 +25,7 @@ export function SiteFooter(props: {
           <BrandLockup tone="footer" />
           <p>{props.sentence}</p>
         </div>
-        <nav aria-label="Навигация в долната част">
+        <nav aria-label={props.navLabel}>
           {props.links.map((link) => (
             <a href={link.href} key={link.href}>
               {link.label}
