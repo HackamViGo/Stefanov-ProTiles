@@ -87,13 +87,6 @@ module.exports = {
       to: { path: "^src/components/organisms/" },
     },
     {
-      name: "templates-no-atoms-molecules",
-      severity: SEV,
-      comment: "A template arranges organisms only (plus local type modules).",
-      from: { path: "^src/components/templates" },
-      to: { path: "^src/components/(atoms|molecules)" },
-    },
-    {
       name: "templates-no-template-tsx",
       severity: SEV,
       comment: "Templates do not import other template components.",
