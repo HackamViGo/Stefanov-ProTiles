@@ -1,0 +1,229 @@
+.inquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.inquiry-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.inquiry-form__field--checkbox {
+  flex-flow: row wrap;
+  align-items: flex-start;
+  gap: 0.5rem 0.75rem;
+}
+
+.inquiry-form__field--checkbox label {
+  flex: 1;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.inquiry-form__field input[type="text"],
+.inquiry-form__field input[type="email"],
+.inquiry-form__field textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.inquiry-form__field textarea {
+  background: var(--color-textarea-bg);
+  border-color: var(--color-textarea-border);
+}
+
+.inquiry-form__field textarea::placeholder {
+  color: var(--color-textarea-placeholder);
+  opacity: 1;
+}
+
+.inquiry-form__error {
+  color: var(--color-danger, #b42318);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.inquiry-form__success,
+.inquiry-form__notice {
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.inquiry-form__hint {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.inquiry-form__submit {
+  align-self: flex-start;
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .inquiry-form__submit {
+    width: auto;
+    min-width: 12rem;
+  }
+}
+
+.inquiry-form__field-row {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .inquiry-form__field-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.inquiry-form__field input[type="tel"],
+.inquiry-form__field select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.contact-layout {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+  width: 100%;
+}
+
+.contact-layout--form-only {
+  margin-inline: auto;
+  max-width: min(100%, 36rem);
+}
+
+@media (min-width: 768px) {
+  .contact-layout--form-only {
+    max-width: min(100%, 44rem);
+  }
+}
+
+@media (min-width: 960px) {
+  .contact-layout {
+    gap: clamp(2rem, 4vw, 4rem);
+    grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+  }
+
+  .contact-layout--form-only {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: min(100%, 52rem);
+  }
+}
+
+@media (min-width: 1200px) {
+  .contact-layout--form-only {
+    max-width: min(100%, 56rem);
+  }
+}
+
+.contact-details__title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin: 0 0 0.75rem;
+}
+
+.contact-details__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.contact-details__label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.inquiry-photos {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-surface) 92%, var(--color-border));
+}
+
+.inquiry-photos__title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.inquiry-photos__description,
+.inquiry-photos__hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.inquiry-photos__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.inquiry-photos__item {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.inquiry-photos__thumb {
+  width: 4rem;
+  height: 4rem;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.inquiry-photos__name {
+  font-size: 0.85rem;
+  word-break: break-word;
+}
+
+.legal-note {
+  margin-top: 2rem;
+  max-width: 42rem;
+}
+
+.legal-note h2 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.not-found h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin-bottom: 0.75rem;
+}
+
+.not-found p {
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
