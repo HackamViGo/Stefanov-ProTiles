@@ -2,6 +2,7 @@
  * @file UI-LOGIC-DATA.md — services route view model.
  */
 
+import type { ServicesPageViewModel } from "../../contracts/marketingPages";
 import { readContentJson } from "../shared/readContentJson";
 import { mapServiceItems } from "./mapCatalogItems";
 import { parsePagesData } from "./parsePagesData";
@@ -14,7 +15,7 @@ import { parseServicesData } from "./parseHomeData";
  *
  * @returns Page hero and service cards.
  */
-export function loadServicesPage() {
+export function loadServicesPage(): ServicesPageViewModel {
   const pages = parsePagesData(readContentJson("content/pages.json"));
   const services = parseServicesData(readContentJson("content/services.json"));
   return {

@@ -3,44 +3,16 @@
  */
 
 import type { ReactElement } from "react";
-import type {
-  CalculatorCatalogSnapshot,
-  FlowChoiceOption,
-} from "../../contracts/calculator/types";
+import type { CalculatorPageViewModel } from "../../contracts/calculatorPage";
 import { CalculatorWorkspace } from "../organisms/calculator/CalculatorWorkspace";
 import { PageHero } from "../organisms/shared/PageHero";
 
 /**
  * Arranges the calculator hero and interactive workspace below it.
  */
-export function CalculatorPageTemplate(props: {
-  hero: { eyebrow: string; title: string; lead: string };
-  categories: {
-    id: string;
-    titleBg: string;
-    descriptionBg: string;
-    enabled: boolean;
-  }[];
-  comingSoonBg: string;
-  bathroom: {
-    steps: {
-      floorBand: { titleBg: string; choices: FlowChoiceOption[] };
-      tilePackage: { titleBg: string; choices: FlowChoiceOption[] };
-      summary: {
-        titleBg: string;
-        subtotalLabelBg: string;
-        tableHeaderPositionBg: string;
-        tableHeaderLaborBg: string;
-        quotationNoticeBg: string;
-        estimateLoadingBg: string;
-        contactsHref: string;
-        contactsButtonBg: string;
-      };
-    };
-    nav: { backBg: string; nextBg: string; restartBg: string };
-  };
-  catalog: CalculatorCatalogSnapshot;
-}): ReactElement {
+export function CalculatorPageTemplate(
+  props: CalculatorPageViewModel,
+): ReactElement {
   return (
     <>
       <PageHero eyebrow={props.hero.eyebrow} title={props.hero.title}>

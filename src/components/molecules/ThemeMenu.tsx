@@ -14,8 +14,8 @@ import {
 import {
   applyThemeChoice,
   readThemeChoice,
-  type ThemeChoice,
 } from "../../hooks/useThemeChoice";
+import type { ThemeChoice } from "../../contracts/themeChoice";
 import { ThemeMenuIcon } from "../atoms/ThemeMenuIcon";
 
 /**

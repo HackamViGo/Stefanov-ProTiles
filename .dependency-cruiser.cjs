@@ -136,7 +136,7 @@ module.exports = {
       to: { path: "^src/site", dependencyTypesNot: ["type-only"] },
     },
     {
-      name: "ui-no-logic-types",
+      name: "ui-types-from-logic",
       severity: SEV,
       comment: "UI does not take types from Logic — use src/contracts.",
       from: { path: "^src/(components|hooks)" },

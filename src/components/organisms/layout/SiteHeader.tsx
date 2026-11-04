@@ -18,7 +18,7 @@ import { SkipLink } from "../../atoms/SkipLink";
 import { BrandLockup } from "../../molecules/BrandLockup";
 import { ThemeMenu } from "../../molecules/ThemeMenu";
 import { useMobileHeaderNav } from "../../../hooks/useMobileHeaderNav";
-import type { ThemeChoice } from "../../../hooks/useThemeChoice";
+import type { ThemeChoice } from "../../../contracts/themeChoice";
 
 type HeaderLink = { href: string; label: string };
 

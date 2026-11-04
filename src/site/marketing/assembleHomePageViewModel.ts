@@ -2,6 +2,7 @@
  * @file UI-LOGIC-DATA.md — assembles parsed Data into the home view model.
  */
 
+import type { HomePageViewModel } from "../../contracts/homePage";
 import { formatStepNumber } from "../shared/readContentJson";
 import { mapProjectItems, mapServiceItems } from "./mapCatalogItems";
 import type {
@@ -27,7 +28,9 @@ type HomeContentBundle = {
  * @param content - Parsed home-related Data files.
  * @returns View model for the home template body.
  */
-export function assembleHomePageViewModel(content: HomeContentBundle) {
+export function assembleHomePageViewModel(
+  content: HomeContentBundle,
+): HomePageViewModel {
   return {
     hero: { ...content.home.hero, id: "nachalo" },
     trust: {

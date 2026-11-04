@@ -1,8 +1,8 @@
 /**
- * @file DESIGN-SYSTEM.md — prop types for the home page template.
+ * @file UI-LOGIC-DATA.md — home page view model shared by Logic and templates.
  */
 
-export type HomePageTemplateProps = {
+export type HomePageViewModel = {
   hero: {
     id: string;
     label: string;

@@ -2,21 +2,14 @@
  * @file UI-LOGIC-DATA.md — price-list route view model.
  */
 
+import type {
+  PriceListBlockView,
+  PriceListPageViewModel,
+} from "../../contracts/pricingPage";
 import { readContentJson } from "../shared/readContentJson";
 import { parsePagesData } from "../marketing/parsePagesData";
 import { loadPricingCatalog } from "./loadPricingCatalog";
 import { listPublicCatalogBySection } from "./listPublicCatalogBySection";
-import type { PublicCatalogSection } from "./pricingTypes";
-
-type PriceListBlock =
-  | { kind: "section"; section: PublicCatalogSection }
-  | {
-      kind: "calculatorCta";
-      title: string;
-      text: string;
-      buttonLabel: string;
-      buttonHref: string;
-    };
 
 function parsePriceListPageData(raw: unknown): {
   siliconeNote: string;
@@ -50,7 +43,7 @@ function parsePriceListPageData(raw: unknown): {
  *
  * @returns Hero copy, note, tariff version, and catalog blocks.
  */
-export function loadPriceListPage() {
+export function loadPriceListPage(): PriceListPageViewModel {
   const pages = parsePagesData(readContentJson("content/pages.json"));
   const pageCopy = parsePriceListPageData(
     readContentJson("content/pricing-page.json"),
@@ -58,7 +51,7 @@ export function loadPriceListPage() {
   const catalog = loadPricingCatalog();
   const sections = listPublicCatalogBySection(catalog);
 
-  const blocks: PriceListBlock[] = [];
+  const blocks: PriceListBlockView[] = [];
   for (const section of sections) {
     if (section.id === "preparation") {
       blocks.push({

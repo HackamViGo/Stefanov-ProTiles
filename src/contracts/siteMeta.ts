@@ -1,0 +1,18 @@
+/**
+ * @file UI-LOGIC-DATA.md — document titles and site description for metadata.
+ */
+
+export type SiteDocumentTitleKey =
+  | "home"
+  | "services"
+  | "projects"
+  | "about-us"
+  | "privacy-policy"
+  | "price-list"
+  | "contacts"
+  | "calculator";
+
+export type SiteMetaViewModel = {
+  description: string;
+  documentTitles: Record<SiteDocumentTitleKey, string>;
+};

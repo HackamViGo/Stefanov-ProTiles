@@ -2,6 +2,7 @@
  * @file UI-LOGIC-DATA.md — maps Data files to the home template slots.
  */
 
+import type { HomePageViewModel } from "../../contracts/homePage";
 import { readContentJson } from "../shared/readContentJson";
 import { assembleHomePageViewModel } from "./assembleHomePageViewModel";
 import {
@@ -20,7 +21,7 @@ import {
  *
  * @returns View model for the home template body.
  */
-export function loadHomePage() {
+export function loadHomePage(): HomePageViewModel {
   const content = {
     trust: parseTrustData(readContentJson("content/trust-points.json")),
     services: parseServicesData(readContentJson("content/services.json")),

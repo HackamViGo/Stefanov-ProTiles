@@ -2,12 +2,13 @@
  * @file UI-LOGIC-DATA.md — calculator page view model for the route and client workspace.
  */
 
-import { loadPricingCatalog } from "../pricing/loadPricingCatalog";
-import { readContentJson } from "../shared/readContentJson";
+import type { CalculatorPageViewModel } from "../../contracts/calculatorPage";
 import type {
   CalculatorCatalogSnapshot,
   FlowChoiceOption,
-} from "./calculatorTypes";
+} from "../../contracts/calculator/types";
+import { loadPricingCatalog } from "../pricing/loadPricingCatalog";
+import { readContentJson } from "../shared/readContentJson";
 
 type CalculatorCategory = {
   id: string;
@@ -73,13 +74,7 @@ function readCalculatorPageData(): CalculatorPageData {
 /**
  * Loads the calculator page view model including bathroom workspace copy and catalog snapshot.
  */
-export function loadCalculatorPage(): {
-  hero: { eyebrow: string; title: string; lead: string };
-  categories: CalculatorCategory[];
-  comingSoonBg: string;
-  bathroom: BathroomFlowCopy;
-  catalog: CalculatorCatalogSnapshot;
-} {
+export function loadCalculatorPage(): CalculatorPageViewModel {
   const page = readCalculatorPageData();
   const catalog = loadPricingCatalog();
   const snapshot: CalculatorCatalogSnapshot = {

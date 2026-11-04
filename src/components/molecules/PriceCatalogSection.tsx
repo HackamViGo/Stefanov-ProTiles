@@ -6,9 +6,6 @@ import type { ReactElement } from "react";
 
 /**
  * Renders a priced section table.
- *
- * @param props - Section id, label, headers, and rows.
- * @returns The catalog section organism.
  */
 export function PriceCatalogSection(props: {
   id: string;

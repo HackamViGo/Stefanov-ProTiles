@@ -8,6 +8,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import { SiteShellTemplate } from "../components/templates/SiteShellTemplate";
 import { loadSiteChrome } from "../site/chrome/loadSiteChrome";
+import { loadSiteMeta } from "../site/chrome/loadSiteMeta";
 import { themeBootScript } from "../hooks/useThemeChoice";
 import "./globals.css";
 
@@ -25,12 +26,14 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
+const siteMeta = loadSiteMeta();
+
 export const metadata: Metadata = {
   title: {
     default: "Stefanov ProTiles",
     template: "%s · Stefanov ProTiles",
   },
-  description: "Облицовки във Варна и на 20 км около града.",
+  description: siteMeta.description,
 };
 
 /**

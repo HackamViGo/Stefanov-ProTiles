@@ -6,15 +6,15 @@ import type { ReactElement } from "react";
 import type { Metadata } from "next";
 import { CalculatorPageTemplate } from "../../components/templates/CalculatorPageTemplate";
 import { loadCalculatorPage } from "../../site/calculator/loadCalculatorPage";
+import { loadDocumentTitle } from "../../site/chrome/loadSiteMeta";
 
-export const metadata: Metadata = {
-  title: "Калкулатор",
-};
+export function generateMetadata(): Metadata {
+  return { title: loadDocumentTitle("calculator") };
+}
 
 /**
  * Renders the calculator page with server-loaded copy and catalog snapshot.
  */
 export default function CalculatorPage(): ReactElement {
-  const page = loadCalculatorPage();
-  return <CalculatorPageTemplate {...page} />;
+  return <CalculatorPageTemplate {...loadCalculatorPage()} />;
 }

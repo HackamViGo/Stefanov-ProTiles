@@ -3,8 +3,7 @@
  */
 
 import type { ReactElement } from "react";
-
-type ThemeChoice = "light" | "dark" | "system";
+import type { ThemeChoice } from "../../contracts/themeChoice";
 
 /**
  * Renders the icon for one theme choice.

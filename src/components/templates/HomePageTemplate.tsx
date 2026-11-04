@@ -3,6 +3,7 @@
  */
 
 import type { ReactElement } from "react";
+import type { HomePageViewModel } from "../../contracts/homePage";
 import { Hero } from "../organisms/home/Hero";
 import { ProcessSection } from "../organisms/home/ProcessSection";
 import { ProjectGallery } from "../organisms/home/ProjectGallery";
@@ -10,15 +11,11 @@ import { Testimonials } from "../organisms/home/Testimonials";
 import { TrustStrip } from "../organisms/home/TrustStrip";
 import { ServicesGrid } from "../organisms/services/ServicesGrid";
 import { CtaBanner } from "../organisms/shared/CtaBanner";
-import type { HomePageTemplateProps } from "./homePageTemplateTypes";
 
 /**
  * Arranges the home page sections (shell is in the layout).
- *
- * @param props - Live copy and photos for every section.
- * @returns The home template body.
  */
-export function HomePageTemplate(props: HomePageTemplateProps): ReactElement {
+export function HomePageTemplate(props: HomePageViewModel): ReactElement {
   return (
     <>
       <Hero {...props.hero} />

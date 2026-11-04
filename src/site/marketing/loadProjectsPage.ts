@@ -2,6 +2,7 @@
  * @file UI-LOGIC-DATA.md — projects route view model.
  */
 
+import type { ProjectsPageViewModel } from "../../contracts/marketingPages";
 import { readContentJson } from "../shared/readContentJson";
 import { parsePagesData } from "./parsePagesData";
 
@@ -11,7 +12,7 @@ import { parsePagesData } from "./parsePagesData";
  *
  * @returns Page hero and empty-state copy.
  */
-export function loadProjectsPage() {
+export function loadProjectsPage(): ProjectsPageViewModel {
   const pages = parsePagesData(readContentJson("content/pages.json"));
   return {
     hero: {

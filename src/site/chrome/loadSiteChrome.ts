@@ -2,6 +2,7 @@
  * @file ARCHITECTURE.md — header and footer props for the app shell.
  */
 
+import type { SiteChromeViewModel } from "../../contracts/siteChrome";
 import { formatFooterYear } from "../marketing/mapCatalogItems";
 import { readContentJson } from "../shared/readContentJson";
 import { parseFooterData, parseNavigationData } from "./parseNavigation";
@@ -25,7 +26,7 @@ type ChromeUiData = {
  *
  * @returns Header and footer props for the site shell.
  */
-export function loadSiteChrome() {
+export function loadSiteChrome(): SiteChromeViewModel {
   const navigation = parseNavigationData(
     readContentJson("content/navigation.json"),
   );

@@ -2,6 +2,7 @@
  * @file UI-LOGIC-DATA.md — privacy policy route view model.
  */
 
+import type { PrivacyPolicyPageViewModel } from "../../contracts/marketingPages";
 import { readContentJson } from "../shared/readContentJson";
 import { parsePagesData, parsePrivacyPolicyData } from "./parsePagesData";
 
@@ -11,7 +12,7 @@ import { parsePagesData, parsePrivacyPolicyData } from "./parsePagesData";
  *
  * @returns Page hero and policy paragraphs.
  */
-export function loadPrivacyPolicyPage() {
+export function loadPrivacyPolicyPage(): PrivacyPolicyPageViewModel {
   const pages = parsePagesData(readContentJson("content/pages.json"));
   const policy = parsePrivacyPolicyData(
     readContentJson("content/privacy-policy.json"),

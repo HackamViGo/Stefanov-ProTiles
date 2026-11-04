@@ -2,8 +2,9 @@
  * @file DESIGN-SYSTEM.md — stores light, dark, or system and resolves it before paint.
  */
 
-/** The three theme choices. */
-export type ThemeChoice = "light" | "dark" | "system";
+import type { ThemeChoice } from "../contracts/themeChoice";
+
+export type { ThemeChoice };
 
 const storageKey = "stefanov-theme";
 

@@ -5,17 +5,15 @@
 import type { ReactElement } from "react";
 import type { Metadata } from "next";
 import { ProjectsPageTemplate } from "../../components/templates/ProjectsPageTemplate";
+import { loadDocumentTitle } from "../../site/chrome/loadSiteMeta";
 import { loadProjectsPage } from "../../site/marketing/loadProjectsPage";
 
-export const metadata: Metadata = {
-  title: "Проекти",
-};
+export function generateMetadata(): Metadata {
+  return { title: loadDocumentTitle("projects") };
+}
 
 /**
  * Renders the projects page.
- * {@link loadProjectsPage}
- *
- * @returns The filled projects template.
  */
 export default function ProjectsPage(): ReactElement {
   return <ProjectsPageTemplate {...loadProjectsPage()} />;

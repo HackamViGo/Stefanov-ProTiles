@@ -2,6 +2,7 @@
  * @file UI-LOGIC-DATA.md — contacts route view model.
  */
 
+import type { ContactsPageViewModel } from "../../contracts/marketingPages";
 import { readContentJson } from "../shared/readContentJson";
 import { parsePagesData } from "../marketing/parsePagesData";
 import { readPublicContactInfo } from "../inquiry/readPublicContact";
@@ -10,7 +11,7 @@ import { parseContactsJson } from "./contactsPageTypes";
 /**
  * Builds the contacts page view model.
  */
-export function loadContactsPage() {
+export function loadContactsPage(): ContactsPageViewModel {
   const pages = parsePagesData(readContentJson("content/pages.json"));
   const contacts = parseContactsJson(readContentJson("content/contacts.json"));
   const channels = readPublicContactInfo();

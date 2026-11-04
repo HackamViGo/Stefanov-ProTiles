@@ -2,6 +2,7 @@
  * @file UI-LOGIC-DATA.md — about route view model.
  */
 
+import type { AboutPageViewModel } from "../../contracts/marketingPages";
 import { readContentJson } from "../shared/readContentJson";
 import { parseAboutData, parsePagesData } from "./parsePagesData";
 
@@ -11,7 +12,7 @@ import { parseAboutData, parsePagesData } from "./parsePagesData";
  *
  * @returns Page hero and article sections.
  */
-export function loadAboutPage() {
+export function loadAboutPage(): AboutPageViewModel {
   const pages = parsePagesData(readContentJson("content/pages.json"));
   const about = parseAboutData(readContentJson("content/about.json"));
   return {
