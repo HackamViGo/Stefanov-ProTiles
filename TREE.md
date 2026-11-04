@@ -52,12 +52,14 @@ Excluded from this tree: `node_modules/`, `.next/`, `.git/`, coverage and build 
 │   │
 │   ├── hooks/                            UI — client hooks (forms, theme, nav); may call fetch/API; never read content/ or import site/
 │   │
+│   ├── contracts/                        shared view-model types (+ pure session helpers, no I/O); imported by Logic and UI
+│   │
 │   ├── site/                             Logic — plain TypeScript; no React, Next, or components
 │   │   ├── shared/readContentJson.ts     only module that reads JSON from disk under content/
-│   │   ├── chrome/                       navigation and footer view models for layout
+│   │   ├── chrome/                       navigation, footer, and site-meta view models for layout/metadata
 │   │   ├── marketing/                    load*Page for marketing routes; parsers and mappers for home and inner heroes
 │   │   ├── pricing/                      catalog load/validate, price-list page loader, catalog helpers; inquiry URL helpers when needed
-│   │   ├── calculator/                   flow state machines, estimates, loadCalculatorPage; public barrel export optional
+│   │   ├── calculator/                   estimates, loadCalculatorPage; types re-exported from contracts
 │   │   └── inquiry/                      validation, types, processInquiry, public contact config
 │   │
 │   └── theme/                            UI — CSS only
