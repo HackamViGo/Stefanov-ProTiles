@@ -1,0 +1,61 @@
+---
+kind: standard
+id: naming
+title: "Names — files, folders, code"
+status: draft
+created: 2026-11-04
+updated: 2026-11-04
+owner: human
+applies_to: ["**"]
+related:
+  - ../../TREE.md
+  - ../../DESIGN-SYSTEM.md
+---
+
+# Names
+
+How folders, files, and code are named. Where each folder sits is in `TREE.md`. Screen appearance and token names are in `DESIGN-SYSTEM.md`.
+
+Names are English. No spaces, no Cyrillic, no underscores. No abbreviations: not `btn`, not `calc`.
+
+## Folders
+
+kebab-case. Names already given are not renamed: `content`, `src`, `theme`, `components`, `atoms`, `molecules`, `organisms`, `templates`, `app`, `site`, `calculator`, `inquiry`, `docs`, `standards`, `schemas`.
+
+A new folder carries one concept. `utils`, `helpers`, `common`, and `misc` are not used.
+
+## Files
+
+| What             | Form                                                       | Example                                                       |
+| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------- |
+| Component        | PascalCase, one name per file, matches the export          | `src/components/atoms/Button.tsx`                             |
+| Page and route   | kebab-case folder, fixed file name                         | `src/app/price-list/page.tsx`, `src/app/api/inquiry/route.ts` |
+| Logic and script | kebab-case                                                 | `src/site/calculator/total.ts`, `scripts/check-tsdoc.ts`      |
+| Data             | one English name, as in the tree                           | `content/pricelist.json`, `content/calculator/bathroom.json`  |
+| Style and config | as in the tree                                             | `src/theme/tokens.css`, `tailwind.config.ts`                  |
+| Standard         | kebab-case, `id` = the name without `.md`                  | `docs/standards/naming.md`                                    |
+| Schema           | kebab-case, suffix `.schema.yaml` when it is a JSON schema | `docs/schemas/document.schema.yaml`                           |
+| Decision         | `ADR-NNNN-kebab-title.md`                                  | `docs/decisions/ADR-0001-naming.md`                           |
+| Test             | the code file's name plus `.test.ts`, under `tests/`       | `tests/site/calculator/total.test.ts`                         |
+
+`page.tsx`, `route.ts`, `layout.tsx`, `loading.tsx`, `error.tsx`, and `not-found.tsx` are reserved Next names. They have a default export. Every other file has a named export and no default export.
+
+The prices route is `price-list`. The prices file is `pricelist.json`. There is no third spelling.
+
+An `index.ts` that re-exports a folder is not used. The import path shows the level.
+
+## Code
+
+A component is named as in the design system: `Button`, `FieldError`, `BrandLockup`, `PriceRow`. The file, the type, and the export carry that name.
+
+A function is camelCase and starts with a verb. `readPricelist`, `sendInquiry`.
+
+A type and an interface are PascalCase. A prop is camelCase.
+
+A constant is camelCase. It is not written in capitals with underscores.
+
+A JSON key is camelCase. A calculator branch name matches its file: `bathroom`, `interior`, `exterior`, `staircase`.
+
+## Tokens
+
+A color, type, radius, shadow, and spacing name is kebab-case and is recorded in `DESIGN-SYSTEM.md`. The Tailwind class carries the same name. Which of two names remains the only one, when they duplicate, is decided there, not here.

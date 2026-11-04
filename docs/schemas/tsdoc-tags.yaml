@@ -1,0 +1,219 @@
+# TSDoc tag registry — machine-readable tag spec.
+# Human rules: standards/tsdoc.md. Consumed by scripts/check-tsdoc.ts.
+#
+# status values:
+#   required     — must be present in its `applies_to` scope
+#   conditional  — required only when `condition` holds
+#   optional     — allowed, never required
+#   forbidden    — must never appear anywhere in the repo
+#
+# The registry is an allow-list: a tag not listed here is a violation.
+
+version: 1
+
+tags:
+  - tag: "@file"
+    status: required
+    applies_to: file-top
+    condition: "every file under src/**, scripts/**, tests/**"
+    rule: "one line — repo-relative path of the document this file belongs to, plus single-purpose intent. That document's related lists this file; every code path in related has @file back. A one-sided code link is a violation. A related entry that points at another document stays a document-to-document link and is outside this match. Never restates the dir README contract."
+
+  - tag: "@param"
+    status: required
+    applies_to: function
+    condition: "every parameter of a documented function/method"
+
+  - tag: "@returns"
+    status: required
+    applies_to: function
+    condition: "exported functions; may be omitted on void/self-evident returns"
+
+  - tag: "@typeParam"
+    status: conditional
+    applies_to: declaration
+    condition: "required iff the function/type declares generic parameters — one per type param"
+
+  - tag: "@throws"
+    status: conditional
+    applies_to: function
+    condition: "required iff the function can throw — one entry per error type/condition"
+
+  - tag: "@example"
+    status: optional
+    applies_to: function
+    condition: "only for non-obvious usage; kept minimal and runnable"
+
+  - tag: "@see"
+    status: optional
+    applies_to: any
+    condition: "links to ADR/contract/doc that explains WHY"
+
+  - tag: "@deprecated"
+    status: conditional
+    applies_to: any
+    condition: "must name the replacement; absence of a replacement pointer = lint error"
+
+  - tag: "@todo"
+    status: conditional
+    applies_to: any
+    condition: "only with a task/issue reference or owner; bare @todo is a violation"
+
+  - tag: "@platform"
+    status: optional
+    applies_to: function
+    condition: "custom tag — allowed only once declared in tsdoc.json; comma-separated platform ids"
+
+  - tag: "@sideEffect"
+    status: optional
+    applies_to: function
+    condition: "custom tag — allowed only once declared in tsdoc.json; block with a one-line description of the effect (launches Chrome, writes files)"
+
+  - tag: "@sideEffects"
+    status: forbidden
+    applies_to: any
+    reason: "legacy Content_OS spelling — use @sideEffect (singular) instead"
+
+  - tag: "{@link}"
+    status: conditional
+    applies_to: any
+    condition: "required when code calls a symbol defined in another file under src/**, scripts/**, or tests/** — one inline link per such symbol. A same-file call does not need it. A call into node_modules is not this requirement. A URL link stays allowed and is not this requirement."
+
+  - tag: "{@inheritDoc}"
+    status: optional
+    applies_to: any
+    condition: "inline — copy docs from another symbol"
+
+  - tag: "@remarks"
+    status: optional
+    applies_to: any
+    condition: "extra context after the summary line"
+
+  - tag: "@defaultValue"
+    status: optional
+    applies_to: property
+    condition: "only when the default is non-obvious"
+
+  - tag: "@ts-expect-error"
+    status: conditional
+    applies_to: any
+    condition: "allowed only in tests asserting a type error; must carry a reason"
+
+  - tag: "@internal"
+    status: forbidden
+    applies_to: any
+    reason: "visibility is expressed by file layout and exports, not tags"
+
+  - tag: "@public"
+    status: forbidden
+    applies_to: any
+    reason: "TypeScript visibility keywords own this"
+
+  - tag: "@private"
+    status: forbidden
+    applies_to: any
+    reason: "TypeScript visibility keywords own this"
+
+  - tag: "@protected"
+    status: forbidden
+    applies_to: any
+    reason: "TypeScript visibility keywords own this"
+
+  - tag: "@hidden"
+    status: forbidden
+    applies_to: any
+    reason: "doc visibility is a TypeDoc config concern, not a per-symbol tag"
+
+  - tag: "@alpha"
+    status: forbidden
+    applies_to: any
+    reason: "release stage is expressed via status/ADR, not TSDoc"
+
+  - tag: "@beta"
+    status: forbidden
+    applies_to: any
+    reason: "release stage is expressed via status/ADR, not TSDoc"
+
+  - tag: "@ts-ignore"
+    status: forbidden
+    applies_to: any
+    reason: "hard ban — strict TypeScript only"
+
+  - tag: "@ts-nocheck"
+    status: forbidden
+    applies_to: any
+    reason: "hard ban — strict TypeScript only"
+
+  - tag: "@return"
+    status: forbidden
+    applies_to: any
+    reason: "JSDoc legacy — use @returns"
+
+  - tag: "@exception"
+    status: forbidden
+    applies_to: any
+    reason: "JSDoc legacy — use @throws"
+
+  - tag: "@author"
+    status: forbidden
+    applies_to: any
+    reason: "not rendered by TypeDoc; authorship lives in git"
+
+  - tag: "@since"
+    status: forbidden
+    applies_to: any
+    reason: "not standard TSDoc; put in @remarks if needed"
+
+  - tag: "@version"
+    status: forbidden
+    applies_to: any
+    reason: "version lives in package.json"
+
+  - tag: "@typedef"
+    status: forbidden
+    applies_to: any
+    reason: "TypeScript types replace this"
+
+  - tag: "@property"
+    status: forbidden
+    applies_to: any
+    reason: "TypeScript types replace this"
+
+  - tag: "@constructor"
+    status: forbidden
+    applies_to: any
+    reason: "TypeScript constructor keyword replaces this"
+
+duplicate_rules:
+  - tag: "@file"
+    scope: file
+    reason: "a file has one @file"
+  - tag: "@returns"
+    scope: block
+    reason: "a block has one @returns"
+  - tag: "@param"
+    scope: block
+    key: name
+    reason: "one @param per parameter"
+  - tag: "@typeParam"
+    scope: block
+    key: name
+    reason: "one @typeParam per type parameter"
+  - tag: "@throws"
+    scope: block
+    key: type
+    reason: "one @throws per error type"
+  - tag: "{@link}"
+    scope: block
+    key: target
+    reason: "one {@link} per target"
+
+required_scope_rules:
+  every_source_file: "@file pointing at its document; that document's related lists this file"
+  exported_function: "summary + @param per arg + @returns (+ @throws when throwing)"
+  call_to_other_file: "{@link} to each symbol defined in another file that this code calls"
+  exported_type_or_class: "summary line; members documented individually; @typeParam per generic"
+
+writing_rules:
+  - "summary line first, third person, states intent not mechanics"
+  - "document failure modes and side effects, not the happy path only"
+  - "never restate the signature in prose"

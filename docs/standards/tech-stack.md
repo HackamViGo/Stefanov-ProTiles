@@ -1,0 +1,31 @@
+---
+kind: standard
+id: tech-stack
+title: "Tech stack"
+status: draft
+created: 2026-11-04
+updated: 2026-11-04
+owner: human
+applies_to: ["**"]
+---
+
+# Tech stack
+
+The package manager is pnpm.
+
+| Piece        | Pin       |
+| ------------ | --------- |
+| Node         | `24.22.2` |
+| pnpm         | `12.15.0` |
+| Next         | `16.4.2`  |
+| React        | `19.3.1`  |
+| React DOM    | `19.3.1`  |
+| TypeScript   | `6.0.3`   |
+| Tailwind CSS | `4.3.3`   |
+| Zod          | `4.6.7`   |
+| Stylelint    | `16.26.1` |
+| ESLint       | `10.13.0` |
+| Knip         | `6.42.1`  |
+| jscpd        | `5.4.2`   |
+
+`packageManager` is `pnpm@12.15.0`. `engines.node` is `>=24.22.2 <25`. `engines.pnpm` is `>=12.15.0 <13`. `.nvmrc` is `24.22.2`.

@@ -1,0 +1,686 @@
+{
+  "tariffVersion": "2026-rev4",
+  "vatStatus": "unknown",
+  "effectiveFrom": "2026-10-27",
+  "items": [
+    {
+      "code": "B01",
+      "titleBg": "Малка стандартна баня (под ≤4 m²)",
+      "unit": "fixed",
+      "laborPriceKind": "from_price",
+      "visibility": "public",
+      "section": "bathroom",
+      "amountMinor": 125000
+    },
+    {
+      "code": "B06",
+      "titleBg": "Стандартна баня (под >4 и ≤6 m²)",
+      "unit": "fixed",
+      "laborPriceKind": "from_price",
+      "visibility": "public",
+      "section": "bathroom",
+      "amountMinor": 150000
+    },
+    {
+      "code": "B07",
+      "titleBg": "Баня с под >6 m²",
+      "unit": "fixed",
+      "laborPriceKind": "quotation_required",
+      "visibility": "public",
+      "section": "bathroom"
+    },
+    {
+      "code": "B03",
+      "titleBg": "Нестандартни детайли към баня",
+      "unit": "fixed",
+      "laborPriceKind": "quotation_required",
+      "visibility": "public",
+      "section": "bathroom"
+    },
+    {
+      "code": "B04",
+      "titleBg": "Особено скъпи/деликатни плочи",
+      "unit": "fixed",
+      "laborPriceKind": "quotation_required",
+      "visibility": "public",
+      "section": "bathroom"
+    },
+    {
+      "code": "B05",
+      "titleBg": "Нестандартен или силно усложнен обхват",
+      "unit": "fixed",
+      "laborPriceKind": "quotation_required",
+      "visibility": "public",
+      "section": "bathroom"
+    },
+    {
+      "code": "T01",
+      "titleBg": "Фаянс по стени, стандартен формат до 60 см",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "tile",
+      "amountMinor": 3200
+    },
+    {
+      "code": "T02",
+      "titleBg": "Теракот по под, стандартен формат до 60 см",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "tile",
+      "amountMinor": 3200
+    },
+    {
+      "code": "T03",
+      "titleBg": "Гранитогрес до 60×60 см",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "tile",
+      "amountMinor": 3500
+    },
+    {
+      "code": "T04",
+      "titleBg": "Гранитогрес 60×120 см",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "tile",
+      "amountMinor": 4000
+    },
+    {
+      "code": "T05",
+      "titleBg": "Гранитогрес 120×120 см",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "tile",
+      "amountMinor": 4500
+    },
+    {
+      "code": "T06",
+      "titleBg": "Голям формат 120×240/260 см",
+      "unit": "m2",
+      "laborPriceKind": "quotation_required",
+      "visibility": "public",
+      "section": "tile"
+    },
+    {
+      "code": "T07",
+      "titleBg": "XXL плочи над 120×260 см",
+      "unit": "m2",
+      "laborPriceKind": "quotation_required",
+      "visibility": "public",
+      "section": "tile"
+    },
+    {
+      "code": "T08",
+      "titleBg": "Дребен формат до 15×15 см",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "tile",
+      "amountMinor": 4500
+    },
+    {
+      "code": "T09",
+      "titleBg": "Мозайка на мрежа",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "tile",
+      "amountMinor": 5500
+    },
+    {
+      "code": "T10",
+      "titleBg": "Декоративни плочки със сложна геометрия",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "tile",
+      "amountMinor": 4500
+    },
+    {
+      "code": "T11",
+      "titleBg": "Естествен камък",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "tile",
+      "amountMinor": 4500
+    },
+    {
+      "code": "P01",
+      "titleBg": "Проверка и маркиране на равнини/нива",
+      "unit": "m2",
+      "laborPriceKind": "included_in_package",
+      "visibility": "public",
+      "section": "preparation"
+    },
+    {
+      "code": "P02",
+      "titleBg": "Грундиране, еднократно",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "preparation",
+      "amountMinor": 200
+    },
+    {
+      "code": "P03",
+      "titleBg": "Механично почистване/шлайфане на основа",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "preparation",
+      "amountMinor": 500
+    },
+    {
+      "code": "P04",
+      "titleBg": "Локално изкърпване на основа",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "preparation",
+      "amountMinor": 1000
+    },
+    {
+      "code": "P05",
+      "titleBg": "Изправяне на стени с циментова мазилка",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "preparation",
+      "amountMinor": 1500
+    },
+    {
+      "code": "P06",
+      "titleBg": "Изравняване/шпакловка на стени под плочки",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "preparation",
+      "amountMinor": 1000
+    },
+    {
+      "code": "P07",
+      "titleBg": "Циментова подова замазка до 5 см",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "preparation",
+      "amountMinor": 2000
+    },
+    {
+      "code": "P09",
+      "titleBg": "Саморазливна замазка до 5 мм",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "preparation",
+      "amountMinor": 1000
+    },
+    {
+      "code": "P10",
+      "titleBg": "Оформяне на наклон в душ зона",
+      "unit": "m2",
+      "laborPriceKind": "included_in_package",
+      "visibility": "public",
+      "section": "preparation"
+    },
+    {
+      "code": "P11",
+      "titleBg": "Монтаж на влагоустойчива плоскост върху готова конструкция",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "preparation",
+      "amountMinor": 2200
+    },
+    {
+      "code": "P12",
+      "titleBg": "Метална кутия/конструкция и обшивка за WC структура",
+      "unit": "item",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "preparation",
+      "amountMinor": 15000
+    },
+    {
+      "code": "P13",
+      "titleBg": "Цялостна обшивка на баня с конструкция и ГК",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "preparation",
+      "amountMinor": 4000
+    },
+    {
+      "code": "P14",
+      "titleBg": "Окачен таван в баня",
+      "unit": "fixed",
+      "laborPriceKind": "quotation_required",
+      "visibility": "public",
+      "section": "preparation"
+    },
+    {
+      "code": "H01",
+      "titleBg": "Двукомпонентна хидроизолация, 2 ръце",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "waterproofing",
+      "amountMinor": 1400
+    },
+    {
+      "code": "H02",
+      "titleBg": "Хидроизолационна лента по ъгли и връзки",
+      "unit": "linear_m",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "waterproofing",
+      "amountMinor": 500
+    },
+    {
+      "code": "H03",
+      "titleBg": "Маншет за тръба/проход",
+      "unit": "item",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "waterproofing",
+      "amountMinor": 800
+    },
+    {
+      "code": "H04",
+      "titleBg": "Маншет около подов сифон",
+      "unit": "item",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "waterproofing",
+      "amountMinor": 1200
+    },
+    {
+      "code": "H05",
+      "titleBg": "Обработка на труден детайл/преход",
+      "unit": "item",
+      "laborPriceKind": "from_price",
+      "visibility": "public",
+      "section": "waterproofing",
+      "amountMinor": 2000
+    },
+    {
+      "code": "H06",
+      "titleBg": "Хидроизолационна мембрана за тераса/балкон",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "waterproofing",
+      "amountMinor": 2000
+    },
+    {
+      "code": "D01",
+      "titleBg": "Герунг 45°",
+      "unit": "linear_m",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 3500
+    },
+    {
+      "code": "D02",
+      "titleBg": "Герунг XXL/особено твърд гранитогрес",
+      "unit": "linear_m",
+      "laborPriceKind": "from_price",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 5000
+    },
+    {
+      "code": "D03",
+      "titleBg": "Монтаж на завършваща лайсна/профил",
+      "unit": "linear_m",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 1000
+    },
+    {
+      "code": "D04",
+      "titleBg": "Отвор с боркорона за тръба/смесител",
+      "unit": "item",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 1200
+    },
+    {
+      "code": "D05",
+      "titleBg": "Отвор в голям/твърд гранитогрес",
+      "unit": "item",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 1800
+    },
+    {
+      "code": "D06",
+      "titleBg": "Правоъгълен технологичен отвор/розетка",
+      "unit": "item",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 2000
+    },
+    {
+      "code": "D07",
+      "titleBg": "Стандартна ниша с лайсни, без конструкция",
+      "unit": "item",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 10000
+    },
+    {
+      "code": "D08",
+      "titleBg": "Ревизионен отвор, облицован с плочки",
+      "unit": "item",
+      "laborPriceKind": "from_price",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 7500
+    },
+    {
+      "code": "D09",
+      "titleBg": "Обръщане на прозорец/врата с плочки",
+      "unit": "linear_m",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 2800
+    },
+    {
+      "code": "D10",
+      "titleBg": "Изработка и монтаж на рязан цокъл",
+      "unit": "linear_m",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 1400
+    },
+    {
+      "code": "D11",
+      "titleBg": "Монтаж на фабричен цокъл",
+      "unit": "linear_m",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 1000
+    },
+    {
+      "code": "D12",
+      "titleBg": "Монтаж на декоративен фриз/бордюр",
+      "unit": "linear_m",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 1200
+    },
+    {
+      "code": "D13",
+      "titleBg": "Монтаж на стъпало от плочки/гранитогрес с чело",
+      "unit": "linear_m",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 3200
+    },
+    {
+      "code": "D14",
+      "titleBg": "Оформяне на детайл около линеен сифон",
+      "unit": "item",
+      "laborPriceKind": "from_price",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 5500
+    },
+    {
+      "code": "D15",
+      "titleBg": "Облицовка на стандартен праг с плочка",
+      "unit": "item",
+      "laborPriceKind": "from_price",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 3500
+    },
+    {
+      "code": "F01",
+      "titleBg": "Фугиране с циментова фуга",
+      "unit": "m2",
+      "laborPriceKind": "included_in_package",
+      "laborPriceCatalogBg": "включено в цената",
+      "visibility": "public",
+      "section": "grout"
+    },
+    {
+      "code": "F02",
+      "titleBg": "Фугиране с епоксидна/реактивна фуга",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "grout",
+      "amountMinor": 1600
+    },
+    {
+      "code": "F03",
+      "titleBg": "Силикониране на ъгли и санитарни връзки",
+      "unit": "linear_m",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "grout",
+      "amountMinor": 800
+    },
+    {
+      "code": "F04",
+      "titleBg": "Премахване на стар силикон",
+      "unit": "linear_m",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "grout",
+      "amountMinor": 500
+    },
+    {
+      "code": "F05",
+      "titleBg": "Стандартно почистване след фугиране",
+      "unit": "m2",
+      "laborPriceKind": "included_in_package",
+      "visibility": "public",
+      "section": "grout"
+    },
+    {
+      "code": "F07",
+      "titleBg": "Импрегниране на естествен камък",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "grout",
+      "amountMinor": 800
+    },
+    {
+      "code": "E01",
+      "titleBg": "Външно лепене на гранитогрес до 60×60 см",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "exterior",
+      "amountMinor": 4200
+    },
+    {
+      "code": "E02",
+      "titleBg": "Външно лепене на гранитогрес 60×120 см",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "exterior",
+      "amountMinor": 5200
+    },
+    {
+      "code": "E03",
+      "titleBg": "Външни стъпала — нестандартни детайли",
+      "unit": "item",
+      "laborPriceKind": "quotation_required",
+      "visibility": "public",
+      "section": "exterior"
+    },
+    {
+      "code": "E04",
+      "titleBg": "Облицовка на фасаден цокъл",
+      "unit": "m2",
+      "laborPriceKind": "from_price",
+      "visibility": "public",
+      "section": "exterior",
+      "amountMinor": 4500
+    },
+    {
+      "code": "E05",
+      "titleBg": "Работа при силно усложнен достъп/геометрия",
+      "unit": "fixed",
+      "laborPriceKind": "quotation_required",
+      "visibility": "public",
+      "section": "exterior"
+    },
+    {
+      "code": "R01",
+      "titleBg": "Демонтаж на стари стенни плочки",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "demolition",
+      "amountMinor": 1200
+    },
+    {
+      "code": "R02",
+      "titleBg": "Демонтаж на стари подови плочки",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "demolition",
+      "amountMinor": 1400
+    },
+    {
+      "code": "R03",
+      "titleBg": "Къртене на стара замазка до 5 см",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "demolition",
+      "amountMinor": 1800
+    },
+    {
+      "code": "R04",
+      "titleBg": "Събиране и чувалиране на строителен отпадък",
+      "unit": "m2",
+      "laborPriceKind": "from_price",
+      "visibility": "public",
+      "section": "demolition",
+      "amountMinor": 700
+    },
+    {
+      "code": "R05",
+      "titleBg": "Извозване и такси за депо",
+      "unit": "fixed",
+      "laborPriceKind": "quotation_required",
+      "visibility": "public",
+      "section": "demolition"
+    },
+    {
+      "code": "R06",
+      "titleBg": "Подмяна на единична плочка",
+      "unit": "item",
+      "laborPriceKind": "from_price",
+      "visibility": "public",
+      "section": "demolition",
+      "amountMinor": 2500
+    },
+    {
+      "code": "R07",
+      "titleBg": "Локален ремонт на фуги",
+      "unit": "fixed",
+      "laborPriceKind": "quotation_required",
+      "visibility": "public",
+      "section": "demolition"
+    },
+    {
+      "code": "R08",
+      "titleBg": "Корекция на малък облицован детайл",
+      "unit": "fixed",
+      "laborPriceKind": "quotation_required",
+      "visibility": "public",
+      "section": "demolition"
+    },
+    {
+      "code": "D16",
+      "titleBg": "Монтаж на стъпало от естествен камък с чело",
+      "unit": "linear_m",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 4500
+    },
+    {
+      "code": "D17",
+      "titleBg": "Стълбищен равен цокъл, готов нарязан",
+      "unit": "linear_m",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 1000
+    },
+    {
+      "code": "D18",
+      "titleBg": "Стълбищен равен цокъл, с рязане",
+      "unit": "linear_m",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 1500
+    },
+    {
+      "code": "D19",
+      "titleBg": "Стълбищен цокъл с герунг 45°, готов нарязан",
+      "unit": "linear_m",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 2500
+    },
+    {
+      "code": "D20",
+      "titleBg": "Стълбищен цокъл с герунг 45°, с рязане",
+      "unit": "linear_m",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "detail",
+      "amountMinor": 3000
+    },
+    {
+      "code": "E06",
+      "titleBg": "Декинг / Двоен под — плочи върху регулируеми опори",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "exterior",
+      "amountMinor": 3000
+    }
+  ],
+  "pricingRules": {
+    "stairs": {
+      "minimumBillableMetersPerTread": 1,
+      "shapeSurchargePercent": {
+        "straight": 0,
+        "curved": 20,
+        "spiral": 40
+      }
+    }
+  }
+}

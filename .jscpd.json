@@ -1,0 +1,14 @@
+{
+  "threshold": 0,
+  "reporters": ["console"],
+  "exitCode": 1,
+  "ignore": [
+    "**/node_modules/**",
+    "**/docs/**",
+    "**/public/**",
+    "**/content/**"
+  ],
+  "minLines": 8,
+  "minTokens": 70,
+  "pattern": "**/*.{ts,tsx,js,mjs,css}"
+}

@@ -1,0 +1,68 @@
+/* —— Brand —— */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+button.brand.brand--menu-toggle {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.brand__mark {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  padding: 0.65rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+.brand__tile {
+  border-radius: 2px;
+}
+
+.brand__tile--gold {
+  background: var(--color-accent);
+}
+
+.brand__tile--muted {
+  background: color-mix(in srgb, var(--color-text-muted) 55%, transparent);
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.brand__name {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+}
+
+.brand__tagline {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+}
+
+.brand--footer .brand__mark {
+  box-shadow: none;
+}

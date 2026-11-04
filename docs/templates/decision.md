@@ -1,0 +1,25 @@
+---
+kind: decision
+id: decision
+title: "Decision template"
+status: draft
+created: 2026-11-04
+updated: 2026-11-04
+owner: human
+related:
+  - ../standards/decisions.md
+---
+
+# Title
+
+## Context
+
+What forced the decision.
+
+## Decision
+
+What was chosen.
+
+## Consequences
+
+What becomes true, and what is left out.

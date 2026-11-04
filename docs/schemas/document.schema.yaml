@@ -1,0 +1,65 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: Base document frontmatter
+description: >-
+  Shared frontmatter contract for every authored document under docs/.
+  Per-kind schemas are self-contained (no $ref) and must keep these
+  fields in sync. Consumed by scripts/validate-frontmatter.ts as a
+  first-pass shape check only; `additionalProperties: true` here is
+  intentional — closure (unknown-field rejection) is enforced by the
+  per-kind schema selected by `kind`.
+type: object
+required:
+  - kind
+  - id
+  - title
+  - status
+  - created
+  - updated
+properties:
+  kind:
+    type: string
+    enum:
+      - index
+      - standard
+      - architecture
+      - decision
+      - component
+      - contract
+      - command
+      - runbook
+    description: Registered document type. New kinds require a schema + template first.
+  id:
+    type: string
+    pattern: "^[a-z0-9-]+$"
+    description: "kebab-case slug; equals filename without .md (decisions override with ADR-NNNN)"
+  title:
+    type: string
+    minLength: 1
+  status:
+    type: string
+    enum: [draft, active, deprecated]
+  created:
+    type: string
+    format: date
+    pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    description: "YYYY-MM-DD — first authored. Never changes."
+  updated:
+    type: string
+    format: date
+    pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    description: "YYYY-MM-DD — last semantic change. Bumps on meaning changes, not typo fixes. Doc age/staleness is tracked from this."
+  owner:
+    type: string
+    description: "OWNERS.md role or 'human'"
+  related:
+    type: array
+    items:
+      type: string
+    description: >-
+      Relative links. An entry that points at another document is only
+      a document-to-document link and does not use @file. An entry that
+      points at code under src/**, scripts/**, or tests/** must be a
+      file whose @file points at this document, and every such @file
+      appears here. A one-sided code link is a violation. The code rule
+      does not change a link between two documents.
+additionalProperties: true
