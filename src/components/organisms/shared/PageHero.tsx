@@ -4,7 +4,7 @@
 
 import type { ReactElement, ReactNode } from "react";
 import { Container } from "../../atoms/Container";
-import { SectionHeading } from "../../atoms/SectionHeading";
+import { SectionHeading } from "../../molecules/SectionHeading";
 
 /**
  * Renders the shared inner-page hero block.

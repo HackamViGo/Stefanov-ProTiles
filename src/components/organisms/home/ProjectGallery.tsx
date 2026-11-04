@@ -4,7 +4,7 @@
 
 import type { ReactElement } from "react";
 import { Container } from "../../atoms/Container";
-import { SectionHeading } from "../../atoms/SectionHeading";
+import { SectionHeading } from "../../molecules/SectionHeading";
 import { NotePanel } from "../../molecules/NotePanel";
 import { ServiceCard } from "../../molecules/ServiceCard";
 
