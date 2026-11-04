@@ -46,7 +46,8 @@
     },
     "pages": "content/pages.json",
     "about": "content/about.json",
-    "privacyPolicy": "content/privacy-policy.json"
+    "privacyPolicy": "content/privacy-policy.json",
+    "priceListPage": "content/price-list-page.json"
   },
   "mayImport": {
     "atoms": [
