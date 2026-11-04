@@ -44,7 +44,8 @@
       "exterior": "content/calculator/exterior.json",
       "staircase": "content/calculator/staircase.json"
     },
-    "pages": "content/pages.json"
+    "pages": "content/pages.json",
+    "about": "content/about.json"
   },
   "mayImport": {
     "atoms": [
