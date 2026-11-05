@@ -15,7 +15,8 @@
     ],
     "stop": [
       {
-        "command": ".cursor/hooks/agent-stop.sh"
+        "command": ".cursor/hooks/agent-stop.sh",
+        "loop_limit": 1
       }
     ]
   }

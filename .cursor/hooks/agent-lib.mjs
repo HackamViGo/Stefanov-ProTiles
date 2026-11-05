@@ -8,6 +8,58 @@ import path from "node:path";
 export const TASKS_DIR = ".agent/tasks";
 export const LOCK_DIR = path.join(TASKS_DIR, "lock");
 export const ACTIVE_DIR = path.join(TASKS_DIR, "active");
+export const STOP_REMINDER_ONCE_FILE = ".agent/.stop-followup-once.json";
+
+export const STOP_FOLLOWUP_COMMIT_DISCLAIMER =
+  "Важи само ако потребителят не е казал изрично да изчакаш негово съгласие преди commit.";
+
+/**
+ * @param {string[]} activeFiles
+ * @param {string[]} lockStems
+ */
+export function stopReminderStateKey(activeFiles, lockStems) {
+  const actives = [...activeFiles].sort().join(",");
+  const locks = [...lockStems].sort().join(",");
+  return `${actives}::${locks}`;
+}
+
+export function clearStopReminderIfIdle(projectRoot) {
+  const activeDir = path.join(projectRoot, ACTIVE_DIR);
+  const hasActive =
+    fs.existsSync(activeDir) &&
+    fs.readdirSync(activeDir).some((name) => name.endsWith(".json"));
+  const hasLocks = listLockStems(projectRoot).length > 0;
+  if (hasActive || hasLocks) return;
+  const file = path.join(projectRoot, STOP_REMINDER_ONCE_FILE);
+  if (fs.existsSync(file)) fs.unlinkSync(file);
+}
+
+/**
+ * @param {string} stateKey
+ */
+export function stopReminderAlreadySent(projectRoot, stateKey) {
+  const file = path.join(projectRoot, STOP_REMINDER_ONCE_FILE);
+  if (!fs.existsSync(file)) return false;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
+    return parsed.stateKey === stateKey;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * @param {string} stateKey
+ */
+export function markStopReminderSent(projectRoot, stateKey) {
+  const file = path.join(projectRoot, STOP_REMINDER_ONCE_FILE);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(
+    file,
+    JSON.stringify({ stateKey, sentAt: new Date().toISOString() }, null, 2),
+    "utf8",
+  );
+}
 
 export function normalizeRepoPath(raw) {
   if (typeof raw !== "string" || raw.trim() === "") return "";

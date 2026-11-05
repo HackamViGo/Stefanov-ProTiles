@@ -1,41 +1,86 @@
 #!/usr/bin/env node
 /**
- * stop: soft follow-up when active task or lock files remain.
+ * stop: one soft follow-up per stale active/lock state (no repeat loops).
+ * Silent while task status is in_progress with a matching lock.
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import {
   ACTIVE_DIR,
-  LOCK_DIR,
+  STOP_FOLLOWUP_COMMIT_DISCLAIMER,
+  clearStopReminderIfIdle,
   getSingleActiveStem,
   listLockStems,
+  markStopReminderSent,
   readStdinJson,
+  stopReminderAlreadySent,
+  stopReminderStateKey,
 } from "./agent-lib.mjs";
 
 readStdinJson();
 
 const projectRoot = process.cwd();
+clearStopReminderIfIdle(projectRoot);
+
 const activeDir = path.join(projectRoot, ACTIVE_DIR);
 const lockStems = listLockStems(projectRoot);
 const activeStem = getSingleActiveStem(projectRoot);
 
-let activeCount = 0;
-if (fs.existsSync(activeDir)) {
-  activeCount = fs
-    .readdirSync(activeDir)
-    .filter((name) => name.endsWith(".json")).length;
+const activeFiles = fs.existsSync(activeDir)
+  ? fs.readdirSync(activeDir).filter((name) => name.endsWith(".json"))
+  : [];
+
+/** Statuses that mean work is still ongoing — do not nag. */
+const IN_FLIGHT = new Set(["queued", "open", "in_progress", "blocked"]);
+
+/**
+ * @param {string} fileName
+ * @returns {string | null}
+ */
+function readTaskStatus(fileName) {
+  try {
+    const raw = fs.readFileSync(path.join(activeDir, fileName), "utf8");
+    const parsed = JSON.parse(raw);
+    return typeof parsed.status === "string" ? parsed.status : null;
+  } catch {
+    return null;
+  }
 }
 
-if (activeCount === 0 && lockStems.length === 0) {
+const allInFlight =
+  activeFiles.length > 0 &&
+  activeFiles.every((name) => {
+    const status = readTaskStatus(name);
+    return status !== null && IN_FLIGHT.has(status);
+  });
+
+const lockMatchesActive =
+  lockStems.length === 0 ||
+  (activeStem !== null &&
+    lockStems.length === 1 &&
+    lockStems[0] === activeStem);
+
+if (allInFlight && lockMatchesActive && activeFiles.length > 0) {
+  process.stdout.write("{}");
+  process.exit(0);
+}
+
+if (activeFiles.length === 0 && lockStems.length === 0) {
+  process.stdout.write("{}");
+  process.exit(0);
+}
+
+const stateKey = stopReminderStateKey(activeFiles, lockStems);
+if (stopReminderAlreadySent(projectRoot, stateKey)) {
   process.stdout.write("{}");
   process.exit(0);
 }
 
 const parts = [];
-if (activeCount > 0) {
+if (activeFiles.length > 0) {
   parts.push(
-    `You still have ${String(activeCount)} task file(s) in .agent/tasks/active/.`,
+    `You still have ${String(activeFiles.length)} task file(s) in .agent/tasks/active/.`,
   );
 }
 if (lockStems.length > 0) {
@@ -51,6 +96,10 @@ parts.push(
 if (activeStem) {
   parts.push(`Expected cleanup for stem \`${activeStem}\`.`);
 }
+
+parts.push(STOP_FOLLOWUP_COMMIT_DISCLAIMER);
+
+markStopReminderSent(projectRoot, stateKey);
 
 process.stdout.write(
   JSON.stringify({
