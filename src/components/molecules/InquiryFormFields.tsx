@@ -54,7 +54,9 @@ export function InquiryFormFields(props: {
       <div className="inquiry-form__field">
         <label htmlFor="inquiry-service">{labels.serviceLabel}</label>
         <select id="inquiry-service" name="serviceCategory" defaultValue="">
-          <option value="" disabled>—</option>
+          <option value="" disabled>
+            {labels.servicePlaceholder}
+          </option>
           {props.serviceCategories.map((option) => (
             <option key={option.value} value={option.value}>{option.label}</option>
           ))}

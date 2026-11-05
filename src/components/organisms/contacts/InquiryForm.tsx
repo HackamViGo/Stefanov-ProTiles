@@ -42,7 +42,7 @@ export function InquiryForm(props: {
         variant="primary"
         isCta={true}
       >
-        {submitting ? "…" : props.labels.submitLabel}
+        {submitting ? props.labels.submittingLabel : props.labels.submitLabel}
       </Button>
     </form>
   );

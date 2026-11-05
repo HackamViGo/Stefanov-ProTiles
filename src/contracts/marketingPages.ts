@@ -50,6 +50,8 @@ export type ContactsPageViewModel = {
     messageLabel: string;
     consentLabel: string;
     submitLabel: string;
+    submittingLabel: string;
+    servicePlaceholder: string;
     successMessage: string;
     notConfiguredMessage: string;
     requiredError: string;
