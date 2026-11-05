@@ -24,6 +24,8 @@
     "lint:knip": "knip",
     "lint:dup": "jscpd --config .jscpd.json",
     "check:tsdoc": "node scripts/check-tsdoc.ts",
+    "audit:localize": "tsx scripts/audit-localize.ts",
+    "test:audit": "vitest run tests/audit",
     "prepare": "husky"
   },
   "devDependencies": {
@@ -42,6 +44,7 @@
     "stylelint-config-standard": "36.0.1",
     "stylelint-value-no-unknown-custom-properties": "^6.1.1",
     "tailwindcss": "4.3.3",
+    "tsx": "4.20.6",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.0",
     "vitest": "3.2.4",
