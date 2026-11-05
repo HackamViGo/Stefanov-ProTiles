@@ -4,10 +4,8 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type {
-  CalculatorCatalogSnapshot,
-  FlowChoiceOption,
-} from "../../../contracts/calculator/types";
+import type { BathroomFlowCopyViewModel } from "../../../contracts/calculator/bathroomFlowCopy";
+import type { CalculatorCatalogSnapshot } from "../../../contracts/calculator/types";
 import { useBathroomCalculatorWorkspace } from "../../../hooks/useBathroomCalculatorWorkspace";
 import {
   BathroomFloorBandStep,
@@ -20,30 +18,6 @@ type CalculatorCategory = {
   titleBg: string;
   descriptionBg: string;
   enabled: boolean;
-};
-
-type BathroomFlowCopy = {
-  steps: {
-    floorBand: {
-      titleBg: string;
-      choices: FlowChoiceOption[];
-    };
-    tilePackage: {
-      titleBg: string;
-      choices: FlowChoiceOption[];
-    };
-    summary: {
-      titleBg: string;
-      subtotalLabelBg: string;
-      tableHeaderPositionBg: string;
-      tableHeaderLaborBg: string;
-      quotationNoticeBg: string;
-      estimateLoadingBg: string;
-      contactsHref: string;
-      contactsButtonBg: string;
-    };
-  };
-  nav: { backBg: string; nextBg: string; restartBg: string };
 };
 
 function CalculatorCategoryPicker(props: {
@@ -105,10 +79,13 @@ function BathroomStepNav(props: {
 export function CalculatorWorkspace(props: {
   categories: CalculatorCategory[];
   comingSoonBg: string;
-  bathroom: BathroomFlowCopy;
+  bathroom: BathroomFlowCopyViewModel;
   catalog: CalculatorCatalogSnapshot;
 }): ReactElement {
-  const workspace = useBathroomCalculatorWorkspace(props.catalog);
+  const workspace = useBathroomCalculatorWorkspace(
+    props.catalog,
+    props.bathroom,
+  );
 
   let body: ReactElement;
 

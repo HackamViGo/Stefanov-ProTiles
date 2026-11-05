@@ -3,70 +3,39 @@
  */
 
 import type { CalculatorPageViewModel } from "../../contracts/calculatorPage";
-import type {
-  CalculatorCatalogSnapshot,
-  FlowChoiceOption,
-} from "../../contracts/calculator/types";
+import type { CalculatorCatalogSnapshot } from "../../contracts/calculator/types";
+import { assertNonEmptyString } from "../marketing/assertContentStrings";
 import { loadPricingCatalog } from "../pricing/loadPricingCatalog";
 import { readContentJson } from "../shared/readContentJson";
-
-type CalculatorCategory = {
-  id: string;
-  titleBg: string;
-  descriptionBg: string;
-  enabled: boolean;
-};
-
-type BathroomStepCopy = {
-  titleBg: string;
-  choices: FlowChoiceOption[];
-};
-
-type BathroomFlowCopy = {
-  id: string;
-  titleBg: string;
-  descriptionBg: string;
-  steps: {
-    floorBand: BathroomStepCopy;
-    tilePackage: BathroomStepCopy;
-    summary: {
-      titleBg: string;
-      subtotalLabelBg: string;
-      tableHeaderPositionBg: string;
-      tableHeaderLaborBg: string;
-      quotationNoticeBg: string;
-      estimateLoadingBg: string;
-      contactsHref: string;
-      contactsButtonBg: string;
-    };
-  };
-  nav: {
-    backBg: string;
-    nextBg: string;
-    restartBg: string;
-  };
-};
+import { parseBathroomFlow } from "./parseBathroomFlow";
 
 type CalculatorPageData = {
   eyebrow: string;
   title: string;
   lead: string;
-  categories: CalculatorCategory[];
+  categories: CalculatorPageViewModel["categories"];
   comingSoonBg: string;
 };
 
-function readBathroomFlowCopy(): BathroomFlowCopy {
-  const raw = readContentJson("content/calculator/bathroom.json");
-  if (typeof raw !== "object" || raw === null) {
-    throw new Error("calculator/bathroom.json must be a JSON object");
-  }
-  return raw as BathroomFlowCopy;
+function readBathroomFlowCopy(): CalculatorPageViewModel["bathroom"] {
+  return parseBathroomFlow(readContentJson("content/calculator/bathroom.json"));
 }
 
 function readCalculatorPageData(): CalculatorPageData {
   const raw = readContentJson("content/calculator-page.json");
   if (typeof raw !== "object" || raw === null) {
     throw new Error("calculator-page.json must be a JSON object");
+  }
+  const record = raw as Record<string, unknown>;
+  assertNonEmptyString(record["eyebrow"], "calculator-page.json eyebrow");
+  assertNonEmptyString(record["title"], "calculator-page.json title");
+  assertNonEmptyString(record["lead"], "calculator-page.json lead");
+  assertNonEmptyString(
+    record["comingSoonBg"],
+    "calculator-page.json comingSoonBg",
+  );
+  if (!Array.isArray(record["categories"])) {
+    throw new Error("calculator-page.json categories must be an array");
   }
   return raw as CalculatorPageData;
 }

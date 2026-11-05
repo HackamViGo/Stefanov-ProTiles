@@ -2,10 +2,8 @@
  * @file UI-LOGIC-DATA.md — calculator page view model shared by Logic and templates.
  */
 
-import type {
-  CalculatorCatalogSnapshot,
-  FlowChoiceOption,
-} from "./calculator/types";
+import type { BathroomFlowCopyViewModel } from "./calculator/bathroomFlowCopy";
+import type { CalculatorCatalogSnapshot } from "./calculator/types";
 import type { PageHeroViewModel } from "./pageHero";
 
 export type CalculatorPageViewModel = {
@@ -17,22 +15,6 @@ export type CalculatorPageViewModel = {
     enabled: boolean;
   }[];
   comingSoonBg: string;
-  bathroom: {
-    steps: {
-      floorBand: { titleBg: string; choices: FlowChoiceOption[] };
-      tilePackage: { titleBg: string; choices: FlowChoiceOption[] };
-      summary: {
-        titleBg: string;
-        subtotalLabelBg: string;
-        tableHeaderPositionBg: string;
-        tableHeaderLaborBg: string;
-        quotationNoticeBg: string;
-        estimateLoadingBg: string;
-        contactsHref: string;
-        contactsButtonBg: string;
-      };
-    };
-    nav: { backBg: string; nextBg: string; restartBg: string };
-  };
+  bathroom: BathroomFlowCopyViewModel;
   catalog: CalculatorCatalogSnapshot;
 };

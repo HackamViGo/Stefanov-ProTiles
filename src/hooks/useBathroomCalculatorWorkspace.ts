@@ -4,13 +4,13 @@
 "use client";
 
 import { useState } from "react";
-import {
-  applyBathroomFloorBand,
-  applyBathroomTilePackage,
-  createDefaultBathroomAnswers,
-} from "../contracts/calculator/bathroomFlow";
-import type { BathroomFlowAnswers } from "../contracts/calculator/types";
-import type { CalculatorCatalogSnapshot } from "../contracts/calculator/types";
+import { createDefaultBathroomAnswers } from "../contracts/calculator/bathroomFlow";
+import type { BathroomFlowCopyViewModel } from "../contracts/calculator/bathroomFlowCopy";
+import type {
+  BathroomFlowAnswers,
+  CalculatorCatalogSnapshot,
+} from "../contracts/calculator/types";
+import { createBathroomWorkspaceHandlers } from "./bathroomWorkspaceHandlers";
 import { useBathroomEstimateDisplay } from "./useBathroomEstimateDisplay";
 
 /**
@@ -18,6 +18,7 @@ import { useBathroomEstimateDisplay } from "./useBathroomEstimateDisplay";
  */
 export function useBathroomCalculatorWorkspace(
   catalog: CalculatorCatalogSnapshot,
+  bathroom: Pick<BathroomFlowCopyViewModel, "estimate">,
 ): {
   categoryId: string | null;
   step: number;
@@ -38,35 +39,19 @@ export function useBathroomCalculatorWorkspace(
   const [answers, setAnswers] = useState<BathroomFlowAnswers>(() =>
     createDefaultBathroomAnswers(),
   );
-  const { estimateDisplay, estimateLoading } = useBathroomEstimateDisplay(
+  const { estimateDisplay, estimateLoading } = useBathroomEstimateDisplay({
     catalog,
+    estimateCopy: bathroom.estimate,
     categoryId,
     step,
     answers,
-  );
+  });
 
-  function resetBathroomFlow(): void {
-    setStep(1);
-    setAnswers(createDefaultBathroomAnswers());
-  }
-
-  function selectCategory(id: string, enabled: boolean): void {
-    if (!enabled) return;
-    setCategoryId(id);
-    if (id === "bathroom") resetBathroomFlow();
-  }
-
-  function applyFloorBand(id: BathroomFlowAnswers["floorBandId"]): void {
-    setAnswers((current) => applyBathroomFloorBand(current, id));
-  }
-
-  function applyTilePackage(id: BathroomFlowAnswers["tilePackageNote"]): void {
-    setAnswers((current) => applyBathroomTilePackage(current, id));
-  }
-
-  function backToCategories(): void {
-    setCategoryId(null);
-  }
+  const handlers = createBathroomWorkspaceHandlers({
+    setCategoryId,
+    setStep,
+    setAnswers,
+  });
 
   return {
     categoryId,
@@ -74,11 +59,11 @@ export function useBathroomCalculatorWorkspace(
     answers,
     estimateDisplay,
     estimateLoading,
-    selectCategory,
-    resetBathroomFlow,
+    selectCategory: handlers.selectCategory,
+    resetBathroomFlow: handlers.resetBathroomFlow,
     setStep,
-    applyFloorBand,
-    applyTilePackage,
-    backToCategories,
+    applyFloorBand: handlers.applyFloorBand,
+    applyTilePackage: handlers.applyTilePackage,
+    backToCategories: handlers.backToCategories,
   };
 }

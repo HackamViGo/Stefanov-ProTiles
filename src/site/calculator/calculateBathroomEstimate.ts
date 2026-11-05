@@ -2,6 +2,7 @@
  * @file UI-LOGIC-DATA.md — bathroom package estimate from catalog and input.
  */
 
+import type { BathroomEstimateCopy } from "../../contracts/calculator/bathroomFlowCopy";
 import type {
   BathroomCalculatorInput,
   CalculatorCatalogSnapshot,
@@ -19,7 +20,6 @@ import {
 import { selectBathroomPackageCode } from "./selectBathroomPackage";
 
 const SILICONE_CODE = "F03";
-const DEMO_SKIP_LABEL = "Не знам / нужен оглед";
 
 type ExtraSpec = {
   code: string;
@@ -73,12 +73,11 @@ function addQuotationFlagLines(
 
 function appendDemolitionSkipLine(
   skipUnknown: boolean | undefined,
+  labelBg: string,
   lines: PricingEstimate["lineItems"],
 ): void {
   if (!skipUnknown) return;
-  lines.push(
-    contextEstimateLine("DEMO-SKIP-Q", DEMO_SKIP_LABEL, "quotation_required"),
-  );
+  lines.push(contextEstimateLine("DEMO-SKIP-Q", labelBg, "quotation_required"));
 }
 
 /**
@@ -87,6 +86,7 @@ function appendDemolitionSkipLine(
 export function calculateBathroomEstimate(
   catalog: CalculatorCatalogSnapshot,
   input: BathroomCalculatorInput,
+  estimateCopy: BathroomEstimateCopy,
 ): PricingEstimate {
   const packageCode = selectBathroomPackageCode(input.floorAreaM2);
   const packageItem = getCatalogItemOrThrow(catalog, packageCode);
@@ -103,7 +103,11 @@ export function calculateBathroomEstimate(
   lines.push(complimentaryLine(getCatalogItemOrThrow(catalog, SILICONE_CODE)));
 
   addExtraLines(catalog, input, lines);
-  appendDemolitionSkipLine(input.demolitionSkipUnknown, lines);
+  appendDemolitionSkipLine(
+    input.demolitionSkipUnknown,
+    estimateCopy.demolitionSkipLabelBg,
+    lines,
+  );
   addQuotationFlagLines(catalog, input, lines);
 
   const hasQuotationRow =
@@ -124,8 +128,7 @@ export function calculateBathroomEstimate(
       laborSubtotalMinor,
       requiresQuotation: hasQuotationRow,
       packageCode,
-      disclaimerBg:
-        "Ориентировъчна стойност само за труд; финална оферта след оглед.",
+      disclaimerBg: estimateCopy.disclaimerBg,
     },
   };
 }

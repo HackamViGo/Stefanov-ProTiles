@@ -5,6 +5,7 @@
  */
 
 import { buildBathroomCalculatorInput } from "../../contracts/calculator/bathroomFlow";
+import type { BathroomEstimateCopy } from "../../contracts/calculator/bathroomFlowCopy";
 import type {
   BathroomEstimateDisplay,
   BathroomFlowAnswers,
@@ -19,9 +20,10 @@ import { formatPricingEstimateDisplay } from "../../site/calculator/formatEstima
 export async function fetchBathroomEstimateDisplay(
   catalog: CalculatorCatalogSnapshot,
   answers: BathroomFlowAnswers,
+  estimateCopy: BathroomEstimateCopy,
 ): Promise<BathroomEstimateDisplay> {
   await Promise.resolve();
   const input = buildBathroomCalculatorInput(answers);
-  const estimate = calculateBathroomEstimate(catalog, input);
+  const estimate = calculateBathroomEstimate(catalog, input, estimateCopy);
   return formatPricingEstimateDisplay(estimate);
 }
