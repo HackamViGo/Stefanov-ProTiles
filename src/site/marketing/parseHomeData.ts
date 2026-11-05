@@ -151,7 +151,22 @@ export function parseServicesData(raw: unknown): ServicesData {
  */
 export function parseProjectsData(raw: unknown): ProjectsData {
   assertRecord(raw, "projects.json");
-  return raw as ProjectsData;
+  const record = raw as Record<string, unknown>;
+  assertNonEmptyString(record["sectionLabel"], "projects.json sectionLabel");
+  assertNonEmptyString(record["title"], "projects.json title");
+  assertNonEmptyString(record["emptyMessage"], "projects.json emptyMessage");
+  if (!Array.isArray(record["items"])) {
+    throw new Error("projects.json items must be an array");
+  }
+  const items = record["items"].map((entry, index) =>
+    parseCatalogItem(entry, `projects.json items[${String(index)}]`),
+  );
+  return {
+    sectionLabel: record["sectionLabel"],
+    title: record["title"],
+    emptyMessage: record["emptyMessage"],
+    items,
+  };
 }
 
 /**
