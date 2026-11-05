@@ -12,8 +12,16 @@ export type SiteDocumentTitleKey =
   | "contacts"
   | "calculator";
 
+export type SiteBrandLockup = {
+  nameLine: string;
+  tagline: string;
+  ariaPrefix: string;
+};
+
 export type SiteMetaViewModel = {
   siteName: string;
   description: string;
+  titleSeparator: string;
+  brandLockup: SiteBrandLockup;
   documentTitles: Record<SiteDocumentTitleKey, string>;
 };

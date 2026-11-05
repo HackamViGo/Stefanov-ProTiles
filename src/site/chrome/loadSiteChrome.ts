@@ -5,19 +5,9 @@
 import type { SiteChromeViewModel } from "../../contracts/siteChrome";
 import { formatFooterYear } from "../marketing/mapCatalogItems";
 import { readContentJson } from "../shared/readContentJson";
+import { parseChromeUi } from "./parseChromeUi";
 import { parseFooterData, parseNavigationData } from "./parseNavigation";
-
-type ChromeUiData = {
-  skipToContent: string;
-  mainNavLabel: string;
-  mobileNavLabel: string;
-  footerNavLabel: string;
-  brandOpenMenu: string;
-  brandCloseMenu: string;
-  themeMenuLabel: string;
-  themeChoiceLabel: string;
-  themeOptions: { light: string; dark: string; system: string };
-};
+import { parseSiteMeta } from "./parseSiteMeta";
 
 /**
  * Loads navigation, footer, and chrome UI labels for every route.
@@ -31,9 +21,11 @@ export function loadSiteChrome(): SiteChromeViewModel {
     readContentJson("content/navigation.json"),
   );
   const footer = parseFooterData(readContentJson("content/footer.json"));
-  const ui = readContentJson("content/chrome-ui.json") as ChromeUiData;
+  const ui = parseChromeUi(readContentJson("content/chrome-ui.json"));
+  const { brandLockup } = parseSiteMeta(readContentJson("content/site-meta.json"));
   return {
     header: {
+      brandLockup,
       links: navigation.links,
       contactLabel: navigation.contactLabel,
       contactHref: navigation.contactHref,
@@ -53,6 +45,7 @@ export function loadSiteChrome(): SiteChromeViewModel {
       },
     },
     footer: {
+      brandLockup,
       sentence: footer.sentence,
       links: navigation.links,
       year: formatFooterYear(footer.companyName),

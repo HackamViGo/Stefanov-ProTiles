@@ -31,7 +31,7 @@ const siteMeta = loadSiteMeta();
 export const metadata: Metadata = {
   title: {
     default: siteMeta.siteName,
-    template: `%s · ${siteMeta.siteName}`,
+    template: `%s${siteMeta.titleSeparator}${siteMeta.siteName}`,
   },
   description: siteMeta.description,
 };

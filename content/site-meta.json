@@ -1,6 +1,12 @@
 {
   "siteName": "Stefanov ProTiles",
   "description": "Облицовки във Варна и на 20 км около града.",
+  "titleSeparator": " · ",
+  "brandLockup": {
+    "nameLine": "STEFANOV",
+    "tagline": "ProTiles Varna",
+    "ariaPrefix": "STEFANOV ProTiles Varna"
+  },
   "documentTitles": {
     "home": "Начало",
     "services": "Услуги",

@@ -5,6 +5,7 @@
 import Link from "next/link";
 import type { ReactElement } from "react";
 import { Container } from "../../atoms/Container";
+import type { SiteBrandLockup } from "../../../contracts/siteMeta";
 import { BrandLockup } from "../../molecules/BrandLockup";
 
 /**
@@ -14,6 +15,7 @@ import { BrandLockup } from "../../molecules/BrandLockup";
  * @returns The footer organism.
  */
 export function SiteFooter(props: {
+  brandLockup: SiteBrandLockup;
   sentence: string;
   links: { href: string; label: string }[];
   year: string;
@@ -23,7 +25,7 @@ export function SiteFooter(props: {
     <footer className="footer">
       <Container className="footer-grid">
         <div className="footer__about">
-          <BrandLockup tone="footer" />
+          <BrandLockup brand={props.brandLockup} href="/" tone="footer" />
           <p>{props.sentence}</p>
         </div>
         <nav aria-label={props.navLabel}>

@@ -5,6 +5,7 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useId, useState, type ReactElement } from "react";
+import type { SiteBrandLockup } from "../../../contracts/siteMeta";
 import type { ThemeChoice } from "../../../contracts/themeChoice";
 import { useMobileHeaderNav } from "../../../hooks/useMobileHeaderNav";
 import { useMobileNavDismiss } from "../../../hooks/useMobileNavDismiss";
@@ -22,6 +23,7 @@ type HeaderLink = { href: string; label: string };
  * Renders the site header.
  */
 export function SiteHeader(props: {
+  brandLockup: SiteBrandLockup;
   links: HeaderLink[];
   contactLabel: string;
   contactHref: string;
@@ -61,6 +63,7 @@ export function SiteHeader(props: {
       <SkipLink>{props.skipToContent}</SkipLink>
       <Container className="header-content">
         <BrandLockup
+          brand={props.brandLockup}
           {...(isMobileHeaderNav
             ? {
                 onActivate: toggleMobileMenu,

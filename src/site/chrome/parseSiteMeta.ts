@@ -3,6 +3,7 @@
  */
 
 import type {
+  SiteBrandLockup,
   SiteDocumentTitleKey,
   SiteMetaViewModel,
 } from "../../contracts/siteMeta";
@@ -56,9 +57,26 @@ export function parseSiteMeta(raw: unknown): SiteMetaViewModel {
     assertNonEmptyString(titles[key], `documentTitles.${key}`);
   }
 
+  assertNonEmptyString(record["titleSeparator"], "titleSeparator");
+
+  if (typeof record["brandLockup"] !== "object" || record["brandLockup"] === null) {
+    throw new Error("site-meta.json brandLockup must be a JSON object");
+  }
+  const brandRaw = record["brandLockup"] as Record<string, unknown>;
+  assertNonEmptyString(brandRaw["nameLine"], "brandLockup.nameLine");
+  assertNonEmptyString(brandRaw["tagline"], "brandLockup.tagline");
+  assertNonEmptyString(brandRaw["ariaPrefix"], "brandLockup.ariaPrefix");
+  const brandLockup: SiteBrandLockup = {
+    nameLine: brandRaw["nameLine"],
+    tagline: brandRaw["tagline"],
+    ariaPrefix: brandRaw["ariaPrefix"],
+  };
+
   return {
     siteName,
     description,
+    titleSeparator: record["titleSeparator"],
+    brandLockup,
     documentTitles: record["documentTitles"] as Record<
       SiteDocumentTitleKey,
       string
