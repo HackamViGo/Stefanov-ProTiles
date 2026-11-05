@@ -81,21 +81,6 @@ export function parsePagesData(raw: unknown): PagesData {
 }
 
 /**
- * Parses about.json after a shape check.
- *
- * @param raw - Parsed about.json.
- * @returns About page articles.
- */
-export function parseAboutData(raw: unknown): {
-  sections: { id: string; title: string; paragraphs: string[] }[];
-} {
-  assertRecord(raw, "about.json");
-  return raw as {
-    sections: { id: string; title: string; paragraphs: string[] }[];
-  };
-}
-
-/**
  * Parses privacy-policy.json after a shape check.
  *
  * @param raw - Parsed privacy-policy.json.

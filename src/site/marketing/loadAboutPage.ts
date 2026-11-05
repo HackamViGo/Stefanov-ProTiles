@@ -4,7 +4,8 @@
 
 import type { AboutPageViewModel } from "../../contracts/marketingPages";
 import { readContentJson } from "../shared/readContentJson";
-import { parseAboutData, parsePagesData } from "./parsePagesData";
+import { parseAboutData } from "./parseAboutData";
+import { parsePagesData } from "./parsePagesData";
 
 /**
  * Builds the about page view model.
