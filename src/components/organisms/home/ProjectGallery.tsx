@@ -30,7 +30,11 @@ export function ProjectGallery(props: {
   return (
     <section className="section" aria-labelledby="projects-heading">
       <Container>
-        <SectionHeading eyebrow={props.label} title={props.title} />
+        <SectionHeading
+          eyebrow={props.label}
+          title={props.title}
+          titleId="projects-heading"
+        />
         {props.items.length === 0 ? (
           <Panel>{props.empty}</Panel>
         ) : (

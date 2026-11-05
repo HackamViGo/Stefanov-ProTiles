@@ -21,7 +21,11 @@ export function Testimonials(props: {
   return (
     <section className="section" aria-labelledby="testimonials-heading">
       <Container>
-        <SectionHeading eyebrow={props.label} title={props.title} />
+        <SectionHeading
+          eyebrow={props.label}
+          title={props.title}
+          titleId="testimonials-heading"
+        />
         <div className="services-grid">
           {props.items.map((item) => (
             <article key={item.source} className="muted-note">

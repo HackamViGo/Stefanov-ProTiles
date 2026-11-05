@@ -88,7 +88,10 @@ export function scanContentArchitecture(repoRoot: string): AuditFinding[] {
 
   const brandPath = join(srcRoot, "components/molecules/BrandLockup.tsx");
   const brandSource = readFileSync(brandPath, "utf8");
-  if (brandSource.includes("STEFANOV") || brandSource.includes("ProTiles Varna")) {
+  if (
+    brandSource.includes("STEFANOV") ||
+    brandSource.includes("ProTiles Varna")
+  ) {
     pushFinding(
       repoRoot,
       findings,
@@ -98,7 +101,10 @@ export function scanContentArchitecture(repoRoot: string): AuditFinding[] {
       "Brand lockup copy must come from site-meta/chrome loader props",
     );
   }
-  if (brandSource.includes('"Open menu"') || brandSource.includes('"Close menu"')) {
+  if (
+    brandSource.includes('"Open menu"') ||
+    brandSource.includes('"Close menu"')
+  ) {
     pushFinding(
       repoRoot,
       findings,
@@ -133,7 +139,11 @@ export function scanContentArchitecture(repoRoot: string): AuditFinding[] {
     const absolute = join(srcRoot, sectionFile);
     const source = readFileSync(absolute, "utf8");
     const labelledBy = source.match(/aria-labelledby="([^"]+)"/);
-    if (labelledBy !== null && !source.includes(`id="${labelledBy[1] ?? ""}"`)) {
+    const headingId = labelledBy?.[1] ?? "";
+    const hasHeadingId =
+      source.includes(`id="${headingId}"`) ||
+      source.includes(`titleId="${headingId}"`);
+    if (labelledBy !== null && !hasHeadingId) {
       pushFinding(
         repoRoot,
         findings,
@@ -145,7 +155,10 @@ export function scanContentArchitecture(repoRoot: string): AuditFinding[] {
     }
   }
 
-  const inquiryFormPath = join(srcRoot, "components/organisms/contacts/InquiryForm.tsx");
+  const inquiryFormPath = join(
+    srcRoot,
+    "components/organisms/contacts/InquiryForm.tsx",
+  );
   const inquiryFormSource = readFileSync(inquiryFormPath, "utf8");
   if (inquiryFormSource.includes('"…"')) {
     pushFinding(
@@ -213,7 +226,10 @@ export function scanContentArchitecture(repoRoot: string): AuditFinding[] {
       "site-meta.json must define titleSeparator for layout metadata template",
     );
   }
-  if (typeof siteMeta["brandLockup"] !== "object" || siteMeta["brandLockup"] === null) {
+  if (
+    typeof siteMeta["brandLockup"] !== "object" ||
+    siteMeta["brandLockup"] === null
+  ) {
     pushFinding(
       repoRoot,
       findings,

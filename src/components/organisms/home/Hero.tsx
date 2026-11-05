@@ -28,8 +28,12 @@ export function Hero(props: {
 }): ReactElement {
   return (
     <section className="hero" id={props.id}>
-      <div className="hero__media" aria-hidden="true">
-        <img src={props.photoSrc} alt="" className="hero__image" />
+      <div className="hero__media">
+        <img
+          src={props.photoSrc}
+          alt={props.photoAlt}
+          className="hero__image"
+        />
         <div className="hero__scrim" />
       </div>
       <Container className="hero-content">
