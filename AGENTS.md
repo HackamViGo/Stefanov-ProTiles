@@ -2,6 +2,7 @@
 
 ## Images
 
-- **Used by the product** (referenced from code or `content/*.json`): keep under `public/`.
-- **Working / scratch images** (screenshots, comparisons, exports not wired into the app): put under `.tmp/` only.
-- When the related work is finished, **delete** those `.tmp/` images. Do not leave unused image scratch in the repo or commit it.
+- **Product images** (for the site, under `public/`): keep there. Do **not** delete or move anything in `public/` unless the user explicitly asks.
+- **Scratch images** (screenshots, QA comparisons, temporary exports): only under `.tmp/`.
+- When the related scratch work is finished, delete those `.tmp/` files. Do not commit scratch images.
+- “Not yet referenced in code” does **not** mean an image in `public/` is disposable.
