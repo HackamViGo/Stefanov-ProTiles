@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — reads and validates content/pricing-catalog.json.
+ * @file UI-LOGIC-DATA.md — reads and validates content/list-of-prices.json.
  */
 
 import { readContentJson } from "../shared/readContentJson";
@@ -10,12 +10,12 @@ import type { PricingCatalog } from "./pricingTypes";
  * {@link readContentJson}
  *
  * @returns Parsed pricing catalog.
- * @throws {Error} When pricing-catalog.json is missing required fields.
+ * @throws {Error} When list-of-prices.json is missing required fields.
  */
 export function loadPricingCatalog(): PricingCatalog {
-  const raw = readContentJson("content/pricing-catalog.json");
+  const raw = readContentJson("content/list-of-prices.json");
   if (typeof raw !== "object" || raw === null || !("items" in raw)) {
-    throw new Error("pricing-catalog.json must contain items");
+    throw new Error("list-of-prices.json must contain items");
   }
   return raw as PricingCatalog;
 }

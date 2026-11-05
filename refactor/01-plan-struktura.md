@@ -5,10 +5,10 @@
 ```
 content/                           ← DATA (само текст, числа, URL)
 ├── navigation.json
-├── footer.json                    ← НОВ (излиза от home.json)
-├── home.json, trust-points.json, services.json, projects.json, testimonials.json
-├── pages.json, about.json, privacy-policy.json, contacts.json
-├── pricing-catalog.json           ← бивш pricelist.json
+├── footer.json                    ← НОВ (излиза от home-hero.json)
+├── home-hero.json, trust-points.json, services.json, projects.json, testimonials.json
+├── page-hero.json, about.json, privacy-policy.json, contacts.json
+├── list-of-prices.json            ← бивш pricelist.json / pricing-catalog.json
 ├── pricing-page.json              ← бивш price-list-page.json
 └── calculator/                    ← още празна
 

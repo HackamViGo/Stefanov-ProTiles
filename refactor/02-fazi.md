@@ -52,8 +52,8 @@
 
 ## Фаза 5. Чистене на Data и Logic
 
-1. `footer.json` (излиза от `home.json`).
-2. Преименуване: `pricelist.json` → `pricing-catalog.json`, `price-list-page.json` → `pricing-page.json`.
+1. `footer.json` (излиза от home hero данните).
+2. Преименуване: `pricelist.json` → `list-of-prices.json`, `price-list-page.json` → `pricing-page.json`; `pages.json` → `page-hero.json`; `home.json` → `home-hero.json`.
 3. `parseNavigation` отделно от `parseHomeData`.
 4. Id-тата на секциите стават prop от view model-а.
 5. Калкулатор: стъб страница (`CalculatorPageTemplate` + `loadCalculatorPage`, „Скоро“), освен ако потребителят каже друго.

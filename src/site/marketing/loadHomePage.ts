@@ -29,7 +29,7 @@ export function loadHomePage(): HomePageViewModel {
     testimonials: parseTestimonialsData(
       readContentJson("content/testimonials.json"),
     ),
-    home: parseHomeData(readContentJson("content/home.json")),
+    home: parseHomeData(readContentJson("content/home-hero.json")),
   };
   return assembleHomePageViewModel(content);
 }

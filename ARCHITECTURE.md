@@ -52,7 +52,7 @@ Pages may import Logic and templates. They must not import `content/` as a modul
 Target layout (aligned with production PRO):
 
 - **`SiteHeader`** and **`SiteFooter`** once in `src/app/layout.tsx`, inside `<main id="main">` for page content only between them.
-- **Logic:** `loadSiteChrome()` reads `content/navigation.json` and footer copy (from `content/home.json` or a dedicated site file) and supplies header/footer props.
+- **Logic:** `loadSiteChrome()` reads `content/navigation.json` and footer copy (from `content/home-hero.json` or a dedicated site file) and supplies header/footer props.
 - **Header** resolves the active nav link with `usePathname()` (client), not per-page `currentPath` props.
 
 **Transition:** Home chrome now lives in `layout.tsx` via `loadSiteChrome()` and `SiteShell`.
@@ -61,22 +61,22 @@ Target layout (aligned with production PRO):
 
 Two different organisms — names match their CSS and role:
 
-| Name           | CSS          | Route                      | Role                                                                                                                                                                                                   |
-| -------------- | ------------ | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **`Hero`**     | `.hero`      | `/` only                   | Full-bleed marketing block: photo, scrim, split title (`titleLead` + italic `titleItalic`), actions, side chip. Component: `src/components/organisms/Hero.tsx`. Data: `content/home.json` → `hero`.    |
-| **`PageHero`** | `.page-hero` | All other marketing routes | Compact title band: eyebrow, H1, lead via `SectionHeading`. Component: `src/components/organisms/PageHero.tsx` (to add). Copy: per-route entries in Data (e.g. `content/pages.json`), not `home.json`. |
+| Name           | CSS          | Route                      | Role                                                                                                                                                                                                            |
+| -------------- | ------------ | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`Hero`**     | `.hero`      | `/` only                   | Full-bleed marketing block: photo, scrim, split title (`titleLead` + italic `titleItalic`), actions, side chip. Component: `src/components/organisms/Hero.tsx`. Data: `content/home-hero.json` → `hero`.        |
+| **`PageHero`** | `.page-hero` | All other marketing routes | Compact title band: eyebrow, H1, lead via `SectionHeading`. Component: `src/components/organisms/PageHero.tsx` (to add). Copy: per-route entries in Data (e.g. `content/page-hero.json`), not `home-hero.json`. |
 
 Do not reuse `Hero` on inner pages or `PageHero` on home. PRO uses the same split (`PageHero` vs home marketing hero).
 
 ## Logic modules
 
-| Area            | Path                                 | Reads                                              |
-| --------------- | ------------------------------------ | -------------------------------------------------- |
-| Shared JSON IO  | `src/site/shared/readContentJson.ts` | Files under `content/` (fs only)                   |
-| Marketing pages | `src/site/marketing/`                | `home.json`, `navigation.json`, `services.json`, … |
-| Pricing catalog | `src/site/pricing/` (planned)        | `content/pricelist.json` only for tariff rows      |
-| Calculator      | `src/site/calculator/`               | `pricelist.json` + `content/calculator/*.json`     |
-| Inquiry         | `src/site/inquiry/`                  | Messages/config from Data; sends via server        |
+| Area            | Path                                 | Reads                                                   |
+| --------------- | ------------------------------------ | ------------------------------------------------------- |
+| Shared JSON IO  | `src/site/shared/readContentJson.ts` | Files under `content/` (fs only)                        |
+| Marketing pages | `src/site/marketing/`                | `home-hero.json`, `navigation.json`, `services.json`, … |
+| Pricing catalog | `src/site/pricing/` (planned)        | `content/pricelist.json` only for tariff rows           |
+| Calculator      | `src/site/calculator/`               | `pricelist.json` + `content/calculator/*.json`          |
+| Inquiry         | `src/site/inquiry/`                  | Messages/config from Data; sends via server             |
 
 **Single price source:** `content/pricelist.json` feeds both the price-list page and the calculator. No second catalog file.
 

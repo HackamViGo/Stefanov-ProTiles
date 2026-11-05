@@ -7,7 +7,7 @@ const PREFIX_SCOPES: { prefix: string; scope: string }[] = [
   { prefix: "src/components/organisms/home/", scope: "home" },
   { prefix: "src/site/marketing/loadHomePage.ts", scope: "home" },
   { prefix: "src/site/marketing/assembleHomePageViewModel.ts", scope: "home" },
-  { prefix: "content/home.json", scope: "home" },
+  { prefix: "content/home-hero.json", scope: "home" },
   { prefix: "src/app/services/", scope: "services" },
   { prefix: "src/components/organisms/services/", scope: "services" },
   { prefix: "src/site/marketing/loadServicesPage.ts", scope: "services" },
@@ -19,6 +19,7 @@ const PREFIX_SCOPES: { prefix: string; scope: string }[] = [
   { prefix: "src/app/price-list/", scope: "price-list" },
   { prefix: "src/components/organisms/pricing/", scope: "price-list" },
   { prefix: "src/site/pricing/", scope: "price-list" },
+  { prefix: "content/list-of-prices.json", scope: "price-list" },
   { prefix: "content/pricing-", scope: "price-list" },
   { prefix: "content/pricing-display-labels.json", scope: "price-list" },
   { prefix: "content/pricing/", scope: "price-list" },
@@ -29,20 +30,32 @@ const PREFIX_SCOPES: { prefix: string; scope: string }[] = [
   { prefix: "src/site/calculator/", scope: "calculator" },
   { prefix: "content/calculator", scope: "calculator" },
   { prefix: "src/app/about-us/", scope: "about-us" },
-  { prefix: "src/components/templates/AboutPageTemplate.tsx", scope: "about-us" },
+  {
+    prefix: "src/components/templates/AboutPageTemplate.tsx",
+    scope: "about-us",
+  },
   { prefix: "src/site/marketing/loadAboutPage.ts", scope: "about-us" },
   { prefix: "src/site/marketing/parseAboutData.ts", scope: "about-us" },
   { prefix: "content/about.json", scope: "about-us" },
   { prefix: "src/app/contacts/", scope: "contacts" },
   { prefix: "src/components/organisms/contacts/", scope: "contacts" },
-  { prefix: "src/components/molecules/InquiryFormFields.tsx", scope: "contacts" },
+  {
+    prefix: "src/components/molecules/InquiryFormFields.tsx",
+    scope: "contacts",
+  },
   { prefix: "src/site/marketing/loadContactsPage.ts", scope: "contacts" },
   { prefix: "src/site/marketing/contactsPageTypes.ts", scope: "contacts" },
   { prefix: "src/hooks/useInquiryForm.ts", scope: "contacts" },
   { prefix: "content/contacts.json", scope: "contacts" },
   { prefix: "src/app/privacy-policy/", scope: "privacy-policy" },
-  { prefix: "src/site/marketing/loadPrivacyPolicyPage.ts", scope: "privacy-policy" },
-  { prefix: "src/site/marketing/parsePrivacyPolicyData.ts", scope: "privacy-policy" },
+  {
+    prefix: "src/site/marketing/loadPrivacyPolicyPage.ts",
+    scope: "privacy-policy",
+  },
+  {
+    prefix: "src/site/marketing/parsePrivacyPolicyData.ts",
+    scope: "privacy-policy",
+  },
   { prefix: "content/privacy-policy.json", scope: "privacy-policy" },
   { prefix: "src/app/layout.tsx", scope: "shell" },
   { prefix: "src/components/molecules/BrandLockup.tsx", scope: "shell" },
@@ -71,7 +84,7 @@ export function scopesForPath(repoRelativePath: string): string[] {
   }
 
   if (
-    normalized === "content/pages.json" ||
+    normalized === "content/page-hero.json" ||
     normalized.includes("parsePagesData")
   ) {
     matched.push("shared");

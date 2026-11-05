@@ -54,9 +54,9 @@ related:
   - src/components/organisms/PriceListPageBody.tsx
   - src/components/organisms/ContactsPageBody.tsx
   - src/components/molecules/InquiryForm.tsx
-  - content/home.json
+  - content/home-hero.json
   - content/navigation.json
-  - content/pages.json
+  - content/page-hero.json
   - content/about.json
   - content/privacy-policy.json
   - content/price-list-page.json

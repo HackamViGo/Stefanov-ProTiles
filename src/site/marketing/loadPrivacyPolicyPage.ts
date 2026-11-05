@@ -14,7 +14,7 @@ import { parsePagesData } from "./parsePagesData";
  * @returns Page hero and policy paragraphs.
  */
 export function loadPrivacyPolicyPage(): PrivacyPolicyPageViewModel {
-  const pages = parsePagesData(readContentJson("content/pages.json"));
+  const pages = parsePagesData(readContentJson("content/page-hero.json"));
   const policy = parsePrivacyPolicyData(
     readContentJson("content/privacy-policy.json"),
   );

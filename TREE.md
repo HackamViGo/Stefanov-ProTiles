@@ -87,24 +87,24 @@ Atom → molecule → organism → template → **page**. Lower levels never imp
 
 ## Logic layout (by job)
 
-| Folder        | Holds                                                             |
-| ------------- | ----------------------------------------------------------------- |
-| `shared/`     | JSON IO used by all Logic                                         |
-| `chrome/`     | Header/footer props from navigation + footer Data                 |
-| `marketing/`  | `loadHomePage`, `loadServicesPage`, … and shared parsers          |
-| `pricing/`    | `pricing-catalog.json`, price list page, shared catalog utilities |
-| `calculator/` | Step flow, validation, estimates, calculator page loader          |
-| `inquiry/`    | Inquiry payload rules and sending                                 |
+| Folder        | Holds                                                            |
+| ------------- | ---------------------------------------------------------------- |
+| `shared/`     | JSON IO used by all Logic                                        |
+| `chrome/`     | Header/footer props from navigation + footer Data                |
+| `marketing/`  | `loadHomePage`, `loadServicesPage`, … and shared parsers         |
+| `pricing/`    | `list-of-prices.json`, price list page, shared catalog utilities |
+| `calculator/` | Step flow, validation, estimates, calculator page loader         |
+| `inquiry/`    | Inquiry payload rules and sending                                |
 
 ## Data layout (by job)
 
-| Area            | Files                                                                                      |
-| --------------- | ------------------------------------------------------------------------------------------ |
-| Global chrome   | navigation, footer, optional chrome-ui                                                     |
-| Home            | home, trust, testimonials, services/projects slices as needed                              |
-| Inner pages     | pages.json and/or per-route JSON (about, contacts, privacy, pricing-page, calculator-page) |
-| Catalog         | single pricing catalog JSON for list + calculator                                          |
-| Calculator copy | `calculator/<branch>.json` per category                                                    |
+| Area            | Files                                                                                          |
+| --------------- | ---------------------------------------------------------------------------------------------- |
+| Global chrome   | navigation, footer, optional chrome-ui                                                         |
+| Home            | home, trust, testimonials, services/projects slices as needed                                  |
+| Inner pages     | page-hero.json and/or per-route JSON (about, contacts, privacy, pricing-page, calculator-page) |
+| Catalog         | single pricing catalog JSON for list + calculator                                              |
+| Calculator copy | `calculator/<branch>.json` per category                                                        |
 
 Single source for **prices**: pricing catalog JSON. Calculator branch JSON holds questions and labels only.
 

@@ -11,7 +11,7 @@ Phases 0–6 from the earlier atomic refactor on `main` were already complete:
 - No `*PageBody*`, no `FinalCta` / `PriceListCta` / `NotePanel`
 - `HomeTemplate` → `HomePageTemplate`
 - Hooks in `src/hooks/`; theme CSS-only
-- Footer in `content/footer.json`; pricing files renamed to `pricing-catalog.json` / `pricing-page.json`
+- Footer in `content/footer.json`; catalog in `content/list-of-prices.json`; page heroes in `content/page-hero.json`; home sections in `content/home-hero.json`; price list UI copy in `pricing-page.json`
 - Section ids from view models
 - SEV=`error` in ESLint and dependency-cruiser
 - `/design` kept as development-only (`notFound()` when `NODE_ENV !== "development"`)

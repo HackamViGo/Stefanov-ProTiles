@@ -28,8 +28,14 @@ function parsePriceListPageData(raw: unknown): {
     throw new Error("pricing-page.json must be a JSON object");
   }
   const record = raw as Record<string, unknown>;
-  assertNonEmptyString(record["heroLeadTariffPattern"], "pricing-page.json heroLeadTariffPattern");
-  assertNonEmptyString(record["siliconeNote"], "pricing-page.json siliconeNote");
+  assertNonEmptyString(
+    record["heroLeadTariffPattern"],
+    "pricing-page.json heroLeadTariffPattern",
+  );
+  assertNonEmptyString(
+    record["siliconeNote"],
+    "pricing-page.json siliconeNote",
+  );
   return raw as {
     heroLeadTariffPattern: string;
     siliconeNote: string;
@@ -61,7 +67,7 @@ function formatHeroLeadWithTariff(
  * @returns Hero copy, note, tariff version, and catalog blocks.
  */
 export function loadPriceListPage(): PriceListPageViewModel {
-  const pages = parsePagesData(readContentJson("content/pages.json"));
+  const pages = parsePagesData(readContentJson("content/page-hero.json"));
   const pageCopy = parsePriceListPageData(
     readContentJson("content/pricing-page.json"),
   );

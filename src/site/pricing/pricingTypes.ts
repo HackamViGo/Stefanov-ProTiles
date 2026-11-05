@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — pricing catalog types aligned with content/pricing-catalog.json.
+ * @file UI-LOGIC-DATA.md — pricing catalog types aligned with content/list-of-prices.json.
  */
 
 type CatalogUnit = "m2" | "linear_m" | "item" | "fixed" | "percent";
@@ -12,7 +12,7 @@ type LaborPriceKind =
   | "included_in_package";
 
 /**
- * One row from content/pricing-catalog.json after shape validation.
+ * One row from content/list-of-prices.json after shape validation.
  */
 export type CatalogItem = {
   /** Stable catalog code. */

@@ -38,7 +38,7 @@
 
 ```
 content/
-  pages.json                    # shared inner-page heroes + notes (or split per route)
+  page-hero.json                # shared inner-page heroes + notes (or split per route)
   about.json
   contacts.json
   price-list-page.json          # hero, silicone note, CTA copy
@@ -112,7 +112,7 @@ flowchart TB
     end
     subgraph data [Data]
         nav["navigation.json"]
-        footerCopy["home.json footer or site.json"]
+        footerCopy["home-hero.json footer or site.json"]
     end
     nav --> loadChrome
     footerCopy --> loadChrome
@@ -135,7 +135,7 @@ flowchart TB
 
 **Data | Logic | UI**
 
-- **Data:** `content/navigation.json` + footer fields (from `content/home.json` today, or `content/site.json` later).
+- **Data:** `content/navigation.json` + footer fields in `content/footer.json` (home marketing copy in `content/home-hero.json`).
 - **Logic:** `loadSiteChrome()` returns `{ header: { links, contactLabel, contactHref }, footer: { sentence, links, year } }` — same shape `HomeTemplate` uses today for those slots.
 - **UI:** Layout is a server component that calls `loadSiteChrome()` and renders header/footer organisms. Refactor **`SiteHeader`** to derive `currentPath` with `usePathname()` so inner pages do not duplicate chrome loading.
 
@@ -180,7 +180,7 @@ flowchart TB
 
 ### Task 1.1: Data
 
-- [ ] Add `content/pages.json` (or per-file) with hero eyebrow/title/lead for: services, projects, about-us, privacy-policy.
+- [ ] Add `content/page-hero.json` (or per-file) with hero eyebrow/title/lead for: services, projects, about-us, privacy-policy.
 - [ ] Extend `content/projects.json` if needed for empty-state message (already partially used on home).
 - [ ] Add `content/about.json` with article bodies matching PRO `za-nas/page.tsx`.
 - [ ] Register paths in `project.config.json` and `UI-LOGIC-DATA.md` related.

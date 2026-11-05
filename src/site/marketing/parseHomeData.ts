@@ -181,12 +181,12 @@ export function parseTestimonialsData(raw: unknown): TestimonialsData {
 }
 
 /**
- * Parses home.json after a shape check.
+ * Parses home-hero.json after a shape check.
  *
- * @param raw - Parsed home.json.
+ * @param raw - Parsed home-hero.json.
  * @returns Home page copy.
  */
 export function parseHomeData(raw: unknown): HomeData {
-  assertRecord(raw, "home.json");
+  assertRecord(raw, "home-hero.json");
   return raw as HomeData;
 }

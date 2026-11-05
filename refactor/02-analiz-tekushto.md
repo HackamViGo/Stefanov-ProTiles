@@ -30,8 +30,8 @@
 | `assembleHomePageViewModel.ts`                                       | Logic знае формата на props на `HomeTemplate` (т.е. зависи от UI)                      | Общи типове в `src/contracts/` (по-късно, не е спешно)                 |
 | `loadSiteChrome.ts` в `marketing/`                                   | Header/footer са за целия сайт, не само маркетингови страници                          | Мести се в `src/site/chrome/`                                          |
 | `parseHomeData.ts`                                                   | Валидира и `navigation`, който не е home                                               | Отделя се `parseNavigation`                                            |
-| `home.json`                                                          | Съдържа footer copy, а футърът е за целия сайт                                         | Нов `content/footer.json`                                              |
-| `pricelist.json` и `price-list-page.json`                            | Почти еднакви имена, лесно се бъркат                                                   | `pricing-catalog.json` и `pricing-page.json`                           |
+| `home-hero.json` (бивш `home.json`)                                  | Footer copy вече е в `footer.json`                                                     | —                                                                      |
+| `pricelist.json` и `price-list-page.json`                            | Почти еднакви имена, лесно се бъркат                                                   | `list-of-prices.json` и `pricing-page.json`                            |
 | `app/design/page.tsx`                                                | Dev-only страница в production дървото на маршрутите                                   | Изтрий, или остави защитена с `notFound()` извън development           |
 
 ## 3. Основните проблеми (подредени по тежест)
@@ -41,7 +41,7 @@
 3. **Дублиране:** `ServicesGrid` ≈ `ServicesPageBody`; `FinalCta` ≈ `PriceListCta`; `AboutPageBody` ≈ `PrivacyPolicyPageBody`.
 4. **Логика в CSS папката** (`theme/*.ts`).
 5. **`organisms/` е плоска папка от 17 файла** от три различни рода (layout, секции на home, страничен код). Не се намира бързо.
-6. **Данните не са чисти** (footer copy в `home.json`, объркващи имена, смесена валидация).
+6. **Данните не са чисти** (исторически footer copy в home; объркващи имена — частично оправени с `page-hero.json`, `home-hero.json`, `list-of-prices.json`).
 7. **Logic зависи от UI типове** (нарушена посока).
 8. **Нищо не пази правилата.** Без инструмент, който да вика, когато агентът (или ти) наруши посоката на импортите, мармаладът се връща за седмица.
 9. **`/calculator` е 404**, а менюто и CTA сочат към него.

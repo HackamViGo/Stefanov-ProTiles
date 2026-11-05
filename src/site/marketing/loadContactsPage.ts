@@ -12,7 +12,7 @@ import { parseContactsJson } from "./contactsPageTypes";
  * Builds the contacts page view model.
  */
 export function loadContactsPage(): ContactsPageViewModel {
-  const pages = parsePagesData(readContentJson("content/pages.json"));
+  const pages = parsePagesData(readContentJson("content/page-hero.json"));
   const contacts = parseContactsJson(readContentJson("content/contacts.json"));
   const channels = readPublicContactInfo();
   return {

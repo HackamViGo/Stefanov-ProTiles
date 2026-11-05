@@ -13,7 +13,7 @@ import { parsePagesData } from "./parsePagesData";
  * @returns Page hero and empty-state copy.
  */
 export function loadProjectsPage(): ProjectsPageViewModel {
-  const pages = parsePagesData(readContentJson("content/pages.json"));
+  const pages = parsePagesData(readContentJson("content/page-hero.json"));
   return {
     hero: {
       eyebrow: pages.projects.eyebrow,

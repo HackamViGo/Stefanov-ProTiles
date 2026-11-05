@@ -128,7 +128,7 @@ export function scanContentArchitecture(repoRoot: string): AuditFinding[] {
       "ui.heroPhotoAlt",
       heroPath,
       lineIndexOf(heroSource, 'alt=""'),
-      "Hero must apply photoAlt from content/home.json to the image alt attribute",
+      "Hero must apply photoAlt from content/home-hero.json to the image alt attribute",
     );
   }
 

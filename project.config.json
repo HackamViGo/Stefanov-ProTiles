@@ -33,10 +33,10 @@
     "root": "content",
     "services": "content/services.json",
     "projects": "content/projects.json",
-    "pricelist": "content/pricing-catalog.json",
+    "pricelist": "content/list-of-prices.json",
     "navigation": "content/navigation.json",
-    "home": "content/home.json",
-    "pages": "content/pages.json",
+    "home": "content/home-hero.json",
+    "pages": "content/page-hero.json",
     "about": "content/about.json",
     "privacyPolicy": "content/privacy-policy.json",
     "priceListPage": "content/pricing-page.json",
@@ -52,32 +52,11 @@
     "footer": "content/footer.json"
   },
   "mayImport": {
-    "atoms": [
-      "atoms",
-      "theme"
-    ],
-    "molecules": [
-      "atoms",
-      "theme"
-    ],
-    "organisms": [
-      "atoms",
-      "molecules",
-      "theme"
-    ],
-    "templates": [
-      "organisms",
-      "theme"
-    ],
-    "pages": [
-      "pages",
-      "templates",
-      "theme",
-      "logic"
-    ],
-    "logic": [
-      "logic",
-      "data"
-    ]
+    "atoms": ["atoms", "theme"],
+    "molecules": ["atoms", "theme"],
+    "organisms": ["atoms", "molecules", "theme"],
+    "templates": ["organisms", "theme"],
+    "pages": ["pages", "templates", "theme", "logic"],
+    "logic": ["logic", "data"]
   }
 }

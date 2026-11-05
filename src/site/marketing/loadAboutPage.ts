@@ -14,7 +14,7 @@ import { parsePagesData } from "./parsePagesData";
  * @returns Page hero and article sections.
  */
 export function loadAboutPage(): AboutPageViewModel {
-  const pages = parsePagesData(readContentJson("content/pages.json"));
+  const pages = parsePagesData(readContentJson("content/page-hero.json"));
   const about = parseAboutData(readContentJson("content/about.json"));
   return {
     hero: pages["about-us"],

@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — validates inner-page hero copy from pages.json.
+ * @file UI-LOGIC-DATA.md — validates inner-page hero copy from page-hero.json.
  */
 
 import { assertNonEmptyString } from "./assertContentStrings";
@@ -45,19 +45,25 @@ function parsePageHeroBlock(raw: unknown, path: string): PageHeroCopy {
 }
 
 /**
- * Parses pages.json after a shape check.
+ * Parses page-hero.json after a shape check.
  *
- * @param raw - Parsed pages.json.
+ * @param raw - Parsed page-hero.json.
  * @returns Route hero copy keyed by route id.
  */
 export function parsePagesData(raw: unknown): PagesData {
-  assertRecord(raw, "pages.json");
+  assertRecord(raw, "page-hero.json");
   const record = raw as Record<string, unknown>;
-  const services = parsePageHeroBlock(record["services"], "pages.json services");
-  const projectsHero = parsePageHeroBlock(record["projects"], "pages.json projects");
+  const services = parsePageHeroBlock(
+    record["services"],
+    "page-hero.json services",
+  );
+  const projectsHero = parsePageHeroBlock(
+    record["projects"],
+    "page-hero.json projects",
+  );
   assertNonEmptyString(
     projectsHero.emptyMessage,
-    "pages.json projects.emptyMessage",
+    "page-hero.json projects.emptyMessage",
   );
   return {
     services,
@@ -67,16 +73,18 @@ export function parsePagesData(raw: unknown): PagesData {
       lead: projectsHero.lead,
       emptyMessage: projectsHero.emptyMessage,
     },
-    "about-us": parsePageHeroBlock(record["about-us"], "pages.json about-us"),
+    "about-us": parsePageHeroBlock(
+      record["about-us"],
+      "page-hero.json about-us",
+    ),
     "privacy-policy": parsePageHeroBlock(
       record["privacy-policy"],
-      "pages.json privacy-policy",
+      "page-hero.json privacy-policy",
     ),
     "price-list": parsePageHeroBlock(
       record["price-list"],
-      "pages.json price-list",
+      "page-hero.json price-list",
     ),
-    contacts: parsePageHeroBlock(record["contacts"], "pages.json contacts"),
+    contacts: parsePageHeroBlock(record["contacts"], "page-hero.json contacts"),
   };
 }
-
