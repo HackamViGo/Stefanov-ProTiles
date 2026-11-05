@@ -17,8 +17,8 @@
   --primitive-border-dark: #2a2e33;
   --primitive-border-light: #e2e0d8;
 
-  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
-  --font-serif: var(--font-playfair), 'Playfair Display', 'Georgia', serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", "Georgia", serif;
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -37,6 +37,6 @@
 
   /* Hero copy always sits on a darkened photo scrim (both resolved themes). */
   --color-hero-fg: var(--primitive-warm-white);
-  --color-hero-fg-muted: #e8e6e1;
+  --color-hero-fg-muted: var(--primitive-stone-light);
   --color-hero-eyebrow: var(--primitive-gold-light);
 }

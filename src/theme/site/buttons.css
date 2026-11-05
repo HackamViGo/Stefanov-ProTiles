@@ -27,14 +27,6 @@
   border-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
 }
 
-[data-theme='dark'] .button--primary {
-  color: var(--color-text-on-accent);
-}
-
-[data-theme='light'] .button--primary {
-  color: #ffffff;
-}
-
 .button--primary:hover {
   filter: brightness(1.05);
 }
@@ -67,7 +59,7 @@
   filter: brightness(1.05);
 }
 
-.button--text[aria-disabled='true'],
+.button--text[aria-disabled="true"],
 .button--text:disabled {
   opacity: 0.46;
   cursor: not-allowed;

@@ -1,11 +1,11 @@
 /* —— Footer —— */
 .footer {
-  --footer-text: var(--primitive-warm-white);
-  --footer-text-muted: #c5c9cd;
-  --footer-link: #e3e6e9;
-  --footer-accent: var(--primitive-gold-light);
+  --footer-text: var(--color-footer-text);
+  --footer-text-muted: var(--color-footer-text-muted);
+  --footer-link: var(--color-footer-link);
+  --footer-accent: var(--color-footer-accent);
 
-  background: var(--primitive-charcoal);
+  background: var(--color-footer-bg);
   color: var(--footer-text);
   padding: 3.5rem 0;
   margin-top: auto;

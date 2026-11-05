@@ -1,64 +1,13 @@
 /**
- * Shared design scale. Imported through the tokens cascade layer in globals.css.
- * Update approved values here; existing font/radius aliases remain in primitives.css.
+ * Shared design scale — only steps referenced from site CSS.
+ * Imported through the tokens cascade in globals.css.
  */
 :root {
-  /* Type scale */
-  --text-xs: 0.75rem;
   --text-sm: 0.875rem;
-  --text-md: 1rem;
   --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
 
-  --leading-tight: 1.12;
-  --leading-snug: 1.35;
-  --leading-normal: 1.6;
-
-  --weight-medium: 500;
-  --weight-semibold: 600;
-  --weight-bold: 700;
-
-  /* Uppercase labels, eyebrows, table headers */
-  --tracking-caps: 0.12em;
-
-  /* Spacing */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-
-  /* Controls & touch */
-  --control-h-sm: 2.75rem;
-  --control-h-md: 3rem;
-  --control-h-lg: 3.5rem;
-  --touch-min: 2.75rem;
-  --opacity-disabled: 0.46;
-
-  /* Icons */
-  --icon-sm: 1.25rem;
-  --icon-md: 1.5rem;
-
-  /* auto-fill card grids; 12rem matches inquiry field min on narrow viewports */
-  --card-min: 12rem;
-
-  /* Borders */
-  --border-width: 1px;
-  --border-width-strong: 2px;
-
-  /* Motion (semantic transitions stay on --transition-* in primitives) */
-  --duration-fast: 150ms;
-  --duration-base: 200ms;
-  --duration-expand: 240ms;
-  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
-
-  /* Stacking: match the legacy header (50) and theme menu (60). */
-  --z-sticky: 50;
-  --z-dropdown: 60;
-  --z-modal: 110;
-
-  --grid-gap: 0.75rem;
 }
