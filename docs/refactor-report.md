@@ -19,11 +19,11 @@ Phases 0–6 from the earlier atomic refactor on `main` were already complete:
 
 ## 2. Done on this branch (by commit)
 
-| Commit | Change |
-| --- | --- |
-| `a0a9fc1` | Moved calculator UI out of `app/` into molecules/organisms/hooks; introduced `src/contracts/calculator/*` and server action door |
+| Commit    | Change                                                                                                                                                                                                                       |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `a0a9fc1` | Moved calculator UI out of `app/` into molecules/organisms/hooks; introduced `src/contracts/calculator/*` and server action door                                                                                             |
 | `bd4528b` | Page view models in `src/contracts/`; document titles via `content/site-meta.json`; `PriceCatalogSection` → molecule + `PriceCatalogBlocks`; renamed rule to `ui-types-from-logic`; removed legacy `.dependency-cruiser.mjs` |
-| `0313dd6` | Husky pre-commit (`typecheck && lint && arch`); `.cursor/rules/architecture.mdc` updated for contracts/hooks/calculator |
+| `0313dd6` | Husky pre-commit (`typecheck && lint && arch`); `.cursor/rules/architecture.mdc` updated for contracts/hooks/calculator                                                                                                      |
 
 ## 3. Decisions taken without asking
 

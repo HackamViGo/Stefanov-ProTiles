@@ -13,6 +13,7 @@ export type SiteDocumentTitleKey =
   | "calculator";
 
 export type SiteMetaViewModel = {
+  siteName: string;
   description: string;
   documentTitles: Record<SiteDocumentTitleKey, string>;
 };

@@ -4,30 +4,22 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useState,
-  type ReactElement,
-} from "react";
+import { useCallback, useId, useState, type ReactElement } from "react";
+import type { ThemeChoice } from "../../../contracts/themeChoice";
+import { useMobileHeaderNav } from "../../../hooks/useMobileHeaderNav";
+import { useMobileNavDismiss } from "../../../hooks/useMobileNavDismiss";
+import { useThemeDocumentSync } from "../../../hooks/useThemeDocumentSync";
 import { Button } from "../../atoms/Button";
 import { Container } from "../../atoms/Container";
 import { NavLink } from "../../atoms/NavLink";
 import { SkipLink } from "../../atoms/SkipLink";
 import { BrandLockup } from "../../molecules/BrandLockup";
 import { ThemeMenu } from "../../molecules/ThemeMenu";
-import { useMobileHeaderNav } from "../../../hooks/useMobileHeaderNav";
-import type { ThemeChoice } from "../../../contracts/themeChoice";
 
 type HeaderLink = { href: string; label: string };
 
 /**
  * Renders the site header.
- * {@link useMobileHeaderNav}
- *
- * @param props - Links, contact CTA, and chrome labels from Data.
- * @returns The header organism.
  */
 export function SiteHeader(props: {
   links: HeaderLink[];
@@ -58,32 +50,8 @@ export function SiteHeader(props: {
     setMenuPath(null);
   }, []);
 
-  useEffect(() => {
-    if (!mobileOpen) return undefined;
-    const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === "Escape") closeMobile();
-    };
-    const onPointerDown = (event: PointerEvent): void => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-      const panel = document.getElementById(mobileMenuId);
-      if (
-        panel?.contains(target) ||
-        target.closest(".brand--menu-toggle") !== null
-      ) {
-        return;
-      }
-      closeMobile();
-    };
-    document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onPointerDown, true);
-    document.body.classList.add("mobile-nav-open");
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown, true);
-      document.body.classList.remove("mobile-nav-open");
-    };
-  }, [mobileOpen, closeMobile, mobileMenuId]);
+  useMobileNavDismiss(mobileOpen, mobileMenuId, closeMobile);
+  useThemeDocumentSync();
 
   const linkIsActive = (href: string): boolean =>
     href === "/" ? currentPath === "/" : currentPath.startsWith(href);
@@ -103,9 +71,16 @@ export function SiteHeader(props: {
               }
             : { href: "/" })}
         />
-        <nav className="site-nav site-nav--desktop" aria-label={props.mainNavLabel}>
+        <nav
+          className="site-nav site-nav--desktop"
+          aria-label={props.mainNavLabel}
+        >
           {props.links.map((link) => (
-            <NavLink key={link.href} href={link.href} active={linkIsActive(link.href)}>
+            <NavLink
+              key={link.href}
+              href={link.href}
+              active={linkIsActive(link.href)}
+            >
               {link.label}
             </NavLink>
           ))}
@@ -117,7 +92,11 @@ export function SiteHeader(props: {
             choiceLabel={props.theme.choiceLabel}
             options={props.theme.options}
           />
-          <Button href={props.contactHref} isCta className="header-actions__cta">
+          <Button
+            href={props.contactHref}
+            isCta
+            className="header-actions__cta"
+          >
             {props.contactLabel}
           </Button>
         </div>

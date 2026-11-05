@@ -30,8 +30,8 @@ const siteMeta = loadSiteMeta();
 
 export const metadata: Metadata = {
   title: {
-    default: "Stefanov ProTiles",
-    template: "%s · Stefanov ProTiles",
+    default: siteMeta.siteName,
+    template: `%s · ${siteMeta.siteName}`,
   },
   description: siteMeta.description,
 };
@@ -51,8 +51,6 @@ export default function RootLayout(props: {
     <html
       lang="bg"
       className={`${inter.variable} ${playfair.variable}`}
-      data-theme="light"
-      data-theme-choice="system"
       suppressHydrationWarning
     >
       <body>

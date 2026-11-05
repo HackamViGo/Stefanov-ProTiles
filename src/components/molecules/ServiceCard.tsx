@@ -2,13 +2,11 @@
  * @file DESIGN-SYSTEM.md — a linked card with a photo, a number, a title, and a short line.
  */
 
+import Link from "next/link";
 import type { ReactElement } from "react";
 
 /**
  * Renders one service or project card.
- *
- * @param props - Path, index, title, text, and photo.
- * @returns The card molecule.
  */
 export function ServiceCard(props: {
   href: string;
@@ -19,7 +17,7 @@ export function ServiceCard(props: {
   photoAlt: string;
 }): ReactElement {
   return (
-    <a className="service-card" href={props.href}>
+    <Link className="service-card" href={props.href}>
       <div className="service-card__media">
         <img
           src={props.photoSrc}
@@ -35,7 +33,7 @@ export function ServiceCard(props: {
           ↗
         </span>
       </div>
-    </a>
+    </Link>
   );
 }
 

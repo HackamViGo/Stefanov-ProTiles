@@ -2,6 +2,7 @@
  * @file DESIGN-SYSTEM.md — mark and words together.
  */
 
+import Link from "next/link";
 import type { ReactElement } from "react";
 
 function BrandMarkup(): ReactElement {
@@ -37,7 +38,8 @@ export function BrandLockup(props: {
   tone?: "default" | "footer";
   className?: string;
 }): ReactElement {
-  const rootClass = `brand ${props.tone === "footer" ? "brand--footer" : ""} ${props.className ?? ""}`.trim();
+  const rootClass =
+    `brand ${props.tone === "footer" ? "brand--footer" : ""} ${props.className ?? ""}`.trim();
 
   if (props.onActivate !== undefined) {
     const label =
@@ -59,8 +61,8 @@ export function BrandLockup(props: {
   }
 
   return (
-    <a href={props.href ?? "/"} className={rootClass}>
+    <Link href={props.href ?? "/"} className={rootClass}>
       <BrandMarkup />
-    </a>
+    </Link>
   );
 }

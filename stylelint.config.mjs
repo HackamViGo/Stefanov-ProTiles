@@ -1,18 +1,28 @@
 /**
  * @file DESIGN-SYSTEM.md — rejects hex and rgb outside src/theme/tokens.css.
  * Extends stylelint-config-standard. declaration-no-important stays on.
- * Selector and notation rules that fight the token file are off.
+ * Unknown CSS custom properties fail the build (csstools plugin).
  */
 
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
 
+const root = path.dirname(fileURLToPath(import.meta.url));
 const tree = JSON.parse(
   readFileSync(new URL("./project.config.json", import.meta.url), "utf8"),
 );
 
+const tokenPropertyFiles = [
+  path.join(root, "src/theme/tokens/primitives.css"),
+  path.join(root, "src/theme/tokens/scale.css"),
+  path.join(root, "src/theme/tokens/themes.css"),
+];
+
 /** @type {import('stylelint').Config} */
 const config = {
   extends: ["stylelint-config-standard"],
+  plugins: ["stylelint-value-no-unknown-custom-properties"],
   ignoreFiles: ["**/node_modules/**", "**/.next/**"],
   rules: {
     "at-rule-no-unknown": [
@@ -42,6 +52,10 @@ const config = {
     "color-function-notation": null,
     "custom-property-empty-line-before": null,
     "rule-empty-line-before": null,
+    "csstools/value-no-unknown-custom-properties": [
+      true,
+      { importFrom: tokenPropertyFiles },
+    ],
   },
   overrides: [
     {
@@ -51,6 +65,7 @@ const config = {
         "function-disallowed-list": null,
         "custom-property-pattern": null,
         "value-keyword-case": null,
+        "csstools/value-no-unknown-custom-properties": null,
       },
     },
     {

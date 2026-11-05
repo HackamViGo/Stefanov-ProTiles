@@ -2,6 +2,7 @@
  * @file DESIGN-SYSTEM.md — anthracite footer with the brand, navigation, and the year.
  */
 
+import Link from "next/link";
 import type { ReactElement } from "react";
 import { Container } from "../../atoms/Container";
 import { BrandLockup } from "../../molecules/BrandLockup";
@@ -27,9 +28,9 @@ export function SiteFooter(props: {
         </div>
         <nav aria-label={props.navLabel}>
           {props.links.map((link) => (
-            <a href={link.href} key={link.href}>
+            <Link href={link.href} key={link.href}>
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <p className="footer__copy">{props.year}</p>

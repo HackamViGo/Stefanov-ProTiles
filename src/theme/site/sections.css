@@ -23,10 +23,6 @@
   max-width: 42rem;
 }
 
-.section--compact {
-  padding-block: clamp(1.1rem, 2.5vw, 1.75rem);
-}
-
 /* —— Trust strip —— */
 .trust-strip {
   border-bottom: 1px solid var(--color-border);

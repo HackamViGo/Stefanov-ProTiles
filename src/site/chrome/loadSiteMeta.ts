@@ -2,6 +2,7 @@
  * @file ARCHITECTURE.md — document titles and description from content/site-meta.json.
  */
 
+import { parseSiteMeta } from "./parseSiteMeta";
 import { readContentJson } from "../shared/readContentJson";
 import type {
   SiteDocumentTitleKey,
@@ -12,11 +13,7 @@ import type {
  * Loads site-wide metadata copy.
  */
 export function loadSiteMeta(): SiteMetaViewModel {
-  const raw = readContentJson("content/site-meta.json");
-  if (typeof raw !== "object" || raw === null) {
-    throw new Error("site-meta.json must be a JSON object");
-  }
-  return raw as SiteMetaViewModel;
+  return parseSiteMeta(readContentJson("content/site-meta.json"));
 }
 
 /**

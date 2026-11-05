@@ -27,7 +27,8 @@ export function readThemeChoice(): ThemeChoice {
  */
 export function applyThemeChoice(choice: ThemeChoice): void {
   const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const resolved = choice === "system" ? (systemDark ? "dark" : "light") : choice;
+  const resolved =
+    choice === "system" ? (systemDark ? "dark" : "light") : choice;
   document.documentElement.dataset["theme"] = resolved;
   document.documentElement.dataset["themeChoice"] = choice;
   window.localStorage.setItem(storageKey, choice);

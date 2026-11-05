@@ -6,6 +6,7 @@ alwaysApply: true
 # Layers
 
 - DATA: `content/*.json`: text, numbers, URLs only. No logic.
+- **`content/site-meta.json`** (layout SEO): required non-empty strings — `siteName`, `description`, and every `documentTitles` key in `SiteDocumentTitleKey`. Parsed in `parseSiteMeta`; do not hardcode site name or default `<title>` copy in `layout.tsx`.
 - LOGIC: `src/site/**`: reads JSON, validates, returns ready props. Plain TypeScript, no React.
 - CONTRACTS: `src/contracts/**`: shared view-model types (and pure session helpers with no I/O). No imports from components, site, app, or hooks.
 - UI: `src/components/**` + `src/hooks/**` + `src/theme/**` (CSS only).
