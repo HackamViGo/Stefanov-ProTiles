@@ -5,7 +5,10 @@
 import type { PrivacyPolicyPageViewModel } from "../../contracts/marketingPages";
 import { assertNonEmptyString } from "./assertContentStrings";
 
-function assertRecord(value: unknown, label: string): asserts value is Record<string, unknown> {
+function assertRecord(
+  value: unknown,
+  label: string,
+): asserts value is Record<string, unknown> {
   if (typeof value !== "object" || value === null) {
     throw new Error(`${label} must be a JSON object`);
   }
@@ -26,10 +29,15 @@ export function parsePrivacyPolicyData(
     throw new Error("privacy-policy.json paragraphs must be an array");
   }
   if (paragraphsRaw.length === 0) {
-    throw new Error("privacy-policy.json paragraphs must contain at least one entry");
+    throw new Error(
+      "privacy-policy.json paragraphs must contain at least one entry",
+    );
   }
   const paragraphs = paragraphsRaw.map((entry, index) => {
-    assertNonEmptyString(entry, `privacy-policy.json paragraphs[${String(index)}]`);
+    assertNonEmptyString(
+      entry,
+      `privacy-policy.json paragraphs[${String(index)}]`,
+    );
     return entry;
   });
   return { paragraphs };

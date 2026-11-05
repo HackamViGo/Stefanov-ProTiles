@@ -13,7 +13,10 @@ function assertNonEmptyString(
   }
 }
 
-function assertRecord(value: unknown, label: string): asserts value is Record<string, unknown> {
+function assertRecord(
+  value: unknown,
+  label: string,
+): asserts value is Record<string, unknown> {
   if (typeof value !== "object" || value === null) {
     throw new Error(`${label} must be a JSON object`);
   }

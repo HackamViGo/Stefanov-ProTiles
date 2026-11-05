@@ -59,7 +59,10 @@ export function parseSiteMeta(raw: unknown): SiteMetaViewModel {
 
   assertNonEmptyString(record["titleSeparator"], "titleSeparator");
 
-  if (typeof record["brandLockup"] !== "object" || record["brandLockup"] === null) {
+  if (
+    typeof record["brandLockup"] !== "object" ||
+    record["brandLockup"] === null
+  ) {
     throw new Error("site-meta.json brandLockup must be a JSON object");
   }
   const brandRaw = record["brandLockup"] as Record<string, unknown>;

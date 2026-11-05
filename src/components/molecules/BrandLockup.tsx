@@ -49,7 +49,9 @@ type BrandLockupMenuProps = BrandLockupBaseProps & {
  * @param props - Link path, menu button behavior, footer tone, and extra classes.
  * @returns The brand molecule.
  */
-export function BrandLockup(props: BrandLockupLinkProps | BrandLockupMenuProps): ReactElement {
+export function BrandLockup(
+  props: BrandLockupLinkProps | BrandLockupMenuProps,
+): ReactElement {
   const rootClass =
     `brand ${props.tone === "footer" ? "brand--footer" : ""} ${props.className ?? ""}`.trim();
 

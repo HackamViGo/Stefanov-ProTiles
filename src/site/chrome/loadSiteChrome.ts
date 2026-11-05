@@ -22,7 +22,9 @@ export function loadSiteChrome(): SiteChromeViewModel {
   );
   const footer = parseFooterData(readContentJson("content/footer.json"));
   const ui = parseChromeUi(readContentJson("content/chrome-ui.json"));
-  const { brandLockup } = parseSiteMeta(readContentJson("content/site-meta.json"));
+  const { brandLockup } = parseSiteMeta(
+    readContentJson("content/site-meta.json"),
+  );
   return {
     header: {
       brandLockup,
