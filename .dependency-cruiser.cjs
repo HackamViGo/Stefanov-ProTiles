@@ -66,10 +66,10 @@ module.exports = {
       severity: SEV,
       comment:
         "A molecule does not import molecules from another domain folder.",
-      from: { path: "^src/components/molecules/[^/]+" },
+      from: { path: "^src/components/molecules/([^/]+)/" },
       to: {
-        path: "^src/components/molecules/",
-        pathNot: "^src/components/molecules/[^/]+/",
+        path: "^src/components/molecules/([^/]+)/",
+        pathNot: "^src/components/molecules/$1/",
       },
     },
     {
