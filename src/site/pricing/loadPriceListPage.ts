@@ -8,10 +8,13 @@ import type {
 } from "../../contracts/pricingPage";
 import { readContentJson } from "../shared/readContentJson";
 import { parsePagesData } from "../marketing/parsePagesData";
+import { assertNonEmptyString } from "../marketing/assertContentStrings";
 import { loadPricingCatalog } from "./loadPricingCatalog";
+import { loadPricingDisplayLabels } from "./loadPricingDisplayLabels";
 import { listPublicCatalogBySection } from "./listPublicCatalogBySection";
 
 function parsePriceListPageData(raw: unknown): {
+  heroLeadTariffPattern: string;
   siliconeNote: string;
   tableHeaders: { code: string; description: string; labor: string };
   calculatorCta: {
@@ -24,7 +27,11 @@ function parsePriceListPageData(raw: unknown): {
   if (typeof raw !== "object" || raw === null) {
     throw new Error("pricing-page.json must be a JSON object");
   }
+  const record = raw as Record<string, unknown>;
+  assertNonEmptyString(record["heroLeadTariffPattern"], "pricing-page.json heroLeadTariffPattern");
+  assertNonEmptyString(record["siliconeNote"], "pricing-page.json siliconeNote");
   return raw as {
+    heroLeadTariffPattern: string;
     siliconeNote: string;
     tableHeaders: { code: string; description: string; labor: string };
     calculatorCta: {
@@ -34,6 +41,16 @@ function parsePriceListPageData(raw: unknown): {
       buttonHref: string;
     };
   };
+}
+
+function formatHeroLeadWithTariff(
+  pattern: string,
+  lead: string,
+  tariffVersion: string,
+): string {
+  return pattern
+    .replace("{lead}", lead)
+    .replace("{tariffVersion}", tariffVersion);
 }
 
 /**
@@ -49,7 +66,8 @@ export function loadPriceListPage(): PriceListPageViewModel {
     readContentJson("content/pricing-page.json"),
   );
   const catalog = loadPricingCatalog();
-  const sections = listPublicCatalogBySection(catalog);
+  const displayLabels = loadPricingDisplayLabels();
+  const sections = listPublicCatalogBySection(catalog, displayLabels);
 
   const blocks: PriceListBlockView[] = [];
   for (const section of sections) {
@@ -77,7 +95,11 @@ export function loadPriceListPage(): PriceListPageViewModel {
     hero: {
       eyebrow: hero.eyebrow,
       title: hero.title,
-      lead: `${hero.lead} (версия ${catalog.tariffVersion}).`,
+      lead: formatHeroLeadWithTariff(
+        pageCopy.heroLeadTariffPattern,
+        hero.lead,
+        catalog.tariffVersion,
+      ),
     },
     siliconeNote: pageCopy.siliconeNote,
     tableHeaders: pageCopy.tableHeaders,

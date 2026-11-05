@@ -3,15 +3,13 @@
  */
 
 import { formatCatalogLaborPrice } from "./formatCatalogLaborPrice";
+import type { PricingDisplayLabels } from "./pricingDisplayLabels";
 import type {
   PricingCatalog,
   PricingSectionId,
   PublicCatalogSection,
 } from "./pricingTypes";
-import {
-  PRICING_SECTION_LABELS_BG,
-  PRICING_SECTION_ORDER,
-} from "./pricingTypes";
+import { PRICING_SECTION_ORDER } from "./pricingTypes";
 
 /**
  * Lists public catalog items grouped for the price-list page.
@@ -22,6 +20,7 @@ import {
  */
 export function listPublicCatalogBySection(
   catalog: PricingCatalog,
+  labels: PricingDisplayLabels,
 ): PublicCatalogSection[] {
   const publicItems = catalog.items.filter(
     (item) => item.visibility === "public",
@@ -44,11 +43,11 @@ export function listPublicCatalogBySection(
     return [
       {
         id,
-        labelBg: PRICING_SECTION_LABELS_BG[id],
+        labelBg: labels.sectionLabels[id],
         items: items.map((item) => ({
           code: item.code,
           titleBg: item.titleBg,
-          priceLabel: formatCatalogLaborPrice(item),
+          priceLabel: formatCatalogLaborPrice(item, labels),
         })),
       },
     ];

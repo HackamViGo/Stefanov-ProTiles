@@ -2,6 +2,7 @@
  * @file UI-LOGIC-DATA.md — formats calculator estimates for display.
  */
 
+import { loadPricingDisplayLabels } from "../pricing/loadPricingDisplayLabels";
 import type { EstimateLineItem, PricingEstimate } from "./calculatorTypes";
 import { lineSubtotalMinor } from "./estimateLineItems";
 
@@ -27,6 +28,7 @@ export function formatEstimateLineDisplay(line: EstimateLineItem): {
   labelBg: string;
   priceLabel: string;
 } {
+  const labels = loadPricingDisplayLabels().estimate;
   const pricing = line.laborPricing;
   switch (pricing.kind) {
     case "priced":
@@ -36,33 +38,33 @@ export function formatEstimateLineDisplay(line: EstimateLineItem): {
         labelBg: line.labelBg,
         priceLabel:
           pricing.kind === "from_price"
-            ? `от ${formatMinorEur(pricing.total.amountMinor)}`
+            ? `${labels.prefixFrom}${formatMinorEur(pricing.total.amountMinor)}`
             : formatMinorEur(pricing.total.amountMinor),
       };
     case "complimentary_labor":
       return {
         code: line.code,
         labelBg: line.labelBg,
-        priceLabel: "подарък (труд)",
+        priceLabel: labels.complimentaryLabor,
       };
     case "included_in_package":
       return {
         code: line.code,
         labelBg: line.labelBg,
-        priceLabel: "включено в пакета",
+        priceLabel: labels.includedInPackage,
       };
     case "inspection_required":
       return {
         code: line.code,
         labelBg: line.labelBg,
-        priceLabel: "след оглед",
+        priceLabel: labels.inspectionRequired,
       };
     case "quotation_required":
     default:
       return {
         code: line.code,
         labelBg: line.labelBg,
-        priceLabel: "след оглед / оферта",
+        priceLabel: labels.quotationRequired,
       };
   }
 }

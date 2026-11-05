@@ -1,4 +1,5 @@
 {
+  "heroLeadTariffPattern": "{lead} (версия {tariffVersion}).",
   "siliconeNote": "В пакетите за баня трудът за силикониране (F03) е безплатен; материалът за силикон не е включен.",
   "tableHeaders": {
     "code": "Код",

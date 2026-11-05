@@ -60,18 +60,6 @@ export const PRICING_SECTION_ORDER = [
  */
 export type PricingSectionId = (typeof PRICING_SECTION_ORDER)[number];
 
-/** Bulgarian headings keyed by section id. */
-export const PRICING_SECTION_LABELS_BG: Record<PricingSectionId, string> = {
-  bathroom: "Пакети за баня",
-  tile: "Полагане на плочки",
-  preparation: "Подготовка и изравняване",
-  waterproofing: "Хидроизолация",
-  detail: "Детайли и обработки",
-  grout: "Фугиране и силикон",
-  exterior: "Външни площи",
-  demolition: "Демонтаж и къртене",
-};
-
 /**
  * One rendered section on the price-list page.
  */

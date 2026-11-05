@@ -20,6 +20,7 @@ const PREFIX_SCOPES: { prefix: string; scope: string }[] = [
   { prefix: "src/components/organisms/pricing/", scope: "price-list" },
   { prefix: "src/site/pricing/", scope: "price-list" },
   { prefix: "content/pricing-", scope: "price-list" },
+  { prefix: "content/pricing-display-labels.json", scope: "price-list" },
   { prefix: "content/pricing/", scope: "price-list" },
   { prefix: "src/app/calculator/", scope: "calculator" },
   { prefix: "src/components/organisms/calculator/", scope: "calculator" },
