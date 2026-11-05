@@ -4,7 +4,8 @@
 
 import type { PrivacyPolicyPageViewModel } from "../../contracts/marketingPages";
 import { readContentJson } from "../shared/readContentJson";
-import { parsePagesData, parsePrivacyPolicyData } from "./parsePagesData";
+import { parsePrivacyPolicyData } from "./parsePrivacyPolicyData";
+import { parsePagesData } from "./parsePagesData";
 
 /**
  * Builds the privacy policy page view model.

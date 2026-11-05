@@ -80,13 +80,3 @@ export function parsePagesData(raw: unknown): PagesData {
   };
 }
 
-/**
- * Parses privacy-policy.json after a shape check.
- *
- * @param raw - Parsed privacy-policy.json.
- * @returns Policy paragraphs.
- */
-export function parsePrivacyPolicyData(raw: unknown): { paragraphs: string[] } {
-  assertRecord(raw, "privacy-policy.json");
-  return raw as { paragraphs: string[] };
-}
