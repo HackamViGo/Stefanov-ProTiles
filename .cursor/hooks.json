@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": ".cursor/hooks/agent-session-start.sh"
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": ".cursor/hooks/agent-pre-tool-use.sh",
+        "matcher": "Write|StrReplace|Delete|ApplyPatch|EditNotebook|Edit",
+        "failClosed": false
+      }
+    ],
+    "stop": [
+      {
+        "command": ".cursor/hooks/agent-stop.sh"
+      }
+    ]
+  }
+}
