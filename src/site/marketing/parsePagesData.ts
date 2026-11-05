@@ -2,6 +2,8 @@
  * @file UI-LOGIC-DATA.md — validates inner-page hero copy from pages.json.
  */
 
+import { assertNonEmptyString } from "./assertContentStrings";
+
 type PageHeroCopy = {
   eyebrow: string;
   title: string;
@@ -24,6 +26,24 @@ function assertRecord(value: unknown, label: string): void {
   }
 }
 
+function parsePageHeroBlock(raw: unknown, path: string): PageHeroCopy {
+  assertRecord(raw, path);
+  const record = raw as Record<string, unknown>;
+  assertNonEmptyString(record["eyebrow"], `${path}.eyebrow`);
+  assertNonEmptyString(record["title"], `${path}.title`);
+  assertNonEmptyString(record["lead"], `${path}.lead`);
+  const hero: PageHeroCopy = {
+    eyebrow: record["eyebrow"],
+    title: record["title"],
+    lead: record["lead"],
+  };
+  if (record["emptyMessage"] !== undefined) {
+    assertNonEmptyString(record["emptyMessage"], `${path}.emptyMessage`);
+    hero.emptyMessage = record["emptyMessage"];
+  }
+  return hero;
+}
+
 /**
  * Parses pages.json after a shape check.
  *
@@ -32,7 +52,32 @@ function assertRecord(value: unknown, label: string): void {
  */
 export function parsePagesData(raw: unknown): PagesData {
   assertRecord(raw, "pages.json");
-  return raw as PagesData;
+  const record = raw as Record<string, unknown>;
+  const services = parsePageHeroBlock(record["services"], "pages.json services");
+  const projectsHero = parsePageHeroBlock(record["projects"], "pages.json projects");
+  assertNonEmptyString(
+    projectsHero.emptyMessage,
+    "pages.json projects.emptyMessage",
+  );
+  return {
+    services,
+    projects: {
+      eyebrow: projectsHero.eyebrow,
+      title: projectsHero.title,
+      lead: projectsHero.lead,
+      emptyMessage: projectsHero.emptyMessage,
+    },
+    "about-us": parsePageHeroBlock(record["about-us"], "pages.json about-us"),
+    "privacy-policy": parsePageHeroBlock(
+      record["privacy-policy"],
+      "pages.json privacy-policy",
+    ),
+    "price-list": parsePageHeroBlock(
+      record["price-list"],
+      "pages.json price-list",
+    ),
+    contacts: parsePageHeroBlock(record["contacts"], "pages.json contacts"),
+  };
 }
 
 /**

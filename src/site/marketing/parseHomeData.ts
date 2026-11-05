@@ -2,6 +2,8 @@
  * @file UI-LOGIC-DATA.md — validates home-related Data JSON before mapping.
  */
 
+import { assertNonEmptyString } from "./assertContentStrings";
+
 type TrustData = {
   sectionLabel: string;
   points: { title: string; text: string }[];
@@ -95,9 +97,50 @@ export function parseTrustData(raw: unknown): TrustData {
  * @param raw - Parsed services.json.
  * @returns Services grid data.
  */
+function parseCatalogItem(raw: unknown, path: string): CatalogItem {
+  assertRecord(raw, path);
+  const record = raw as Record<string, unknown>;
+  assertNonEmptyString(record["id"], `${path}.id`);
+  assertNonEmptyString(record["href"], `${path}.href`);
+  assertNonEmptyString(record["title"], `${path}.title`);
+  assertNonEmptyString(record["summary"], `${path}.summary`);
+  assertNonEmptyString(record["photoSrc"], `${path}.photoSrc`);
+  assertNonEmptyString(record["photoAlt"], `${path}.photoAlt`);
+  const item: CatalogItem = {
+    id: record["id"],
+    href: record["href"],
+    title: record["title"],
+    summary: record["summary"],
+    photoSrc: record["photoSrc"],
+    photoAlt: record["photoAlt"],
+  };
+  if (record["tall"] !== undefined && typeof record["tall"] !== "boolean") {
+    throw new Error(`${path}.tall must be a boolean when present`);
+  }
+  if (record["tall"] === true) {
+    item.tall = true;
+  }
+  return item;
+}
+
 export function parseServicesData(raw: unknown): ServicesData {
   assertRecord(raw, "services.json");
-  return raw as ServicesData;
+  const record = raw as Record<string, unknown>;
+  assertNonEmptyString(record["sectionLabel"], "services.json sectionLabel");
+  assertNonEmptyString(record["title"], "services.json title");
+  assertNonEmptyString(record["lead"], "services.json lead");
+  if (!Array.isArray(record["items"])) {
+    throw new Error("services.json items must be an array");
+  }
+  const items = record["items"].map((entry, index) =>
+    parseCatalogItem(entry, `services.json items[${String(index)}]`),
+  );
+  return {
+    sectionLabel: record["sectionLabel"],
+    title: record["title"],
+    lead: record["lead"],
+    items,
+  };
 }
 
 /**
