@@ -50,7 +50,7 @@ const restrict = (files, forbidden, extraPaths = []) => ({
           {
             group: forbidden,
             message:
-              "Forbidden import direction (see refactor/01-plan-struktura.md).",
+              "Forbidden import direction (see .cursor/rules/architecture.mdc).",
           },
         ],
       },

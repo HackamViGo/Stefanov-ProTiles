@@ -10,6 +10,8 @@ related:
   - ARCHITECTURE.md
   - DESIGN-SYSTEM.md
   - docs/standards/naming.md
+  - docs/schemas/document.schema.yaml
+  - scripts/validate-frontmatter.ts
   - .dependency-cruiser.cjs
   - project.config.json
 ---
@@ -70,7 +72,7 @@ Excluded from this tree: `node_modules/`, `.next/`, `.git/`, coverage and build 
 ├── public/
 │   └── media/                            images and static files referenced from Data URLs
 │
-├── scripts/                              repo maintenance (lint docs, codegen, checks)
+├── scripts/                              repo maintenance (frontmatter gate, checks, audits)
 │
 └── docs/
     ├── standards/                        architecture and engineering standards

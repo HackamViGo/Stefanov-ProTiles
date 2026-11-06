@@ -4,13 +4,12 @@ Source of truth for CSS custom properties. Site styles under `src/theme/site/` m
 
 ## Files
 
-| File             | Role                                           |
-| ---------------- | ---------------------------------------------- | ---------------------- |
-| `primitives.css` | Tier 1 raw palette + layout/radius/font stacks |
-| `scale.css`      | Spacing / type steps used by site CSS          |
-| `themes.css`     | Tier 2 semantic tokens for `[data-theme=light  | dark]` (incl. hero fg) |
-| `index.css`      | Imports the three files above                  |
-| `GAPS.md`        | Audit gap log / cleared checklist              |
+| File             | Role                                                             |
+| ---------------- | ---------------------------------------------------------------- |
+| `primitives.css` | Tier 1 raw palette + layout/radius/font stacks                   |
+| `scale.css`      | Spacing / type steps used by site CSS                            |
+| `themes.css`     | Tier 2 semantic tokens for light and dark themes (incl. hero fg) |
+| `index.css`      | Imports the three files above                                    |
 
 Gate: `npm run audit:design-tokens` → `scripts/css-audit/` (also vitest `tests/audit`).
 

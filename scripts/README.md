@@ -24,4 +24,4 @@ Standalone TSDoc coverage check used by `npm run check:tsdoc` / `lint:gate`. Not
 
 ### `validate-frontmatter.ts` (root)
 
-Requires `document.schema.yaml` frontmatter on every repo `.md` except `AGENTS.md`. Run via `npm run check:frontmatter`.
+Requires `document.schema.yaml` frontmatter on every repo `.md` except `AGENTS.md`, `README.md`, `.cursor/**`, and `.artefacts/**`. Run via `npm run check:frontmatter`.

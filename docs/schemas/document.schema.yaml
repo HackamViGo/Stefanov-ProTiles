@@ -1,8 +1,9 @@
 $schema: "https://json-schema.org/draft/2020-12/schema"
 title: Base document frontmatter
 description: >-
-  Shared frontmatter contract for every authored document under docs/.
-  Per-kind schemas are self-contained (no $ref) and must keep these
+  Shared frontmatter contract for every Markdown file in the repo except
+  AGENTS.md, any README.md, anything under .cursor/, and anything under .artefacts/. Per-kind schemas
+  and must keep these
   fields in sync. Consumed by scripts/validate-frontmatter.ts as a
   first-pass shape check only; `additionalProperties: true` here is
   intentional — closure (unknown-field rejection) is enforced by the

@@ -42,6 +42,6 @@ npm run test:audit
 2. Implement detection in the matching `scan*.ts` (detection only).
 3. Keep partitions: do not flag the same literal under two rules.
 4. Confirm RED with a known bad case, then fix CSS until GREEN.
-5. Update `src/theme/tokens/GAPS.md` if the gap catalogue changes.
+5. Keep `src/theme/tokens/README.md` in sync if token catalogue semantics change.
 
-Related docs: `src/theme/tokens/README.md`, `src/theme/tokens/GAPS.md`.
+Related docs: `src/theme/tokens/README.md`.

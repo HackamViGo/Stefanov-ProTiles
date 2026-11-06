@@ -1,3 +1,17 @@
+---
+kind: standard
+id: 2026-11-04-remaining-routes-from-pro
+title: "Remaining marketing routes — PRO to Blueprint implementation plan"
+status: in_progress
+created: 2026-11-04
+updated: 2026-11-06
+owner: human
+related:
+  - ARCHITECTURE.md
+  - UI-LOGIC-DATA.md
+  - docs/plan/checklist.md
+---
+
 # Remaining marketing routes (PRO hooks → Blueprint) Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
@@ -9,6 +23,20 @@
 **Shared chrome (like PRO `layout.tsx`):** `SiteHeader` + `<main id="main">` + `SiteFooter` live once in the app shell, not inside every template. **`PageHero`** is a separate organism used on inner routes only (home keeps the full-bleed **`Hero`**). Navigation/footer copy comes from Logic via `loadSiteChrome()`; header resolves active link with `usePathname()` (PRO pattern) so pages do not pass `currentPath` for the bar.
 
 **Tech Stack:** Next.js App Router, existing PRO site CSS in `src/theme/site/`, JSON under `content/`, Logic under `src/site/`, `readContentJson` + parsers, `pnpm lint` (eslint, stylelint, tsc, knip, jscpd, depcruise, check-tsdoc).
+
+## Progress snapshot (2026-11-06)
+
+| Phase / track                   | Status      | Notes                                                                                                                                                                                                                  |
+| ------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **0** Chrome + PageHero         | Mostly done | `loadSiteChrome` → `src/site/chrome/`; layout shell; `SiteHeader` + `usePathname`; home template without chrome; `PageHero` at `organisms/shared/`; `.page-hero` lives in `sections.css` (no separate `page-hero.css`) |
+| **1** Marketing pages           | **Done**    | `/services`, `/projects`, `/about-us`, `/privacy-policy` + loaders; heroes in `page-hero.json`                                                                                                                         |
+| **2** Price list                | **Done**    | Catalog `content/list-of-prices.json`; page copy `pricing-page.json`; pricing logic + UI                                                                                                                               |
+| **3** Contacts + inquiry        | **Done**    | `contacts.json`, `src/site/inquiry/*`, form UI, `api/inquiry/route.ts` — **no** `inquiry-url.ts` handoff yet                                                                                                           |
+| **4** Calculator                | **Partial** | Bathroom only (`bathroom.json`, estimate + UI); other categories + individual estimate + inquiry link **open**                                                                                                         |
+| **5** Cross-cutting             | Open        | No `src/site/seo/`; `/design` is home preview only; TREE/DESIGN-SYSTEM sync partial                                                                                                                                    |
+| **Content localize** (parallel) | **Done**    | `pnpm audit:localize` + `pnpm test:audit` green; shell copy in `site-meta.json` + `chrome-ui.json`                                                                                                                     |
+
+**Naming drift vs this doc body:** use `list-of-prices.json` (not `pricelist.json`), `pricing-page.json` (not `price-list-page.json`), `loadSiteChrome` under `src/site/chrome/`.
 
 ## Global Constraints
 
@@ -22,17 +50,17 @@
 
 ## PRO → Blueprint route map
 
-| PRO (hooks)       | Blueprint route   | PRO page role                          | Complexity      |
-| ----------------- | ----------------- | -------------------------------------- | --------------- |
-| `/` (home)        | `/`               | Marketing sections                     | **Done**        |
-| `uslugi`          | `/services`       | PageHero + services grid               | Low             |
-| `proekti`         | `/projects`       | PageHero + empty note                  | Low             |
-| `ceni`            | `/price-list`     | PageHero + catalog + mid/bottom CTA    | Medium          |
-| `za-nas`          | `/about-us`       | PageHero + articles                    | Low             |
-| `kontakti`        | `/contacts`       | PageHero + contact + inquiry form      | High            |
-| `kalkulator`      | `/calculator`     | PageHero + multi-step client workspace | Very high       |
-| —                 | `/privacy-policy` | Legal copy (TREE; no PRO page yet)     | Low             |
-| `design-system/*` | `/design`         | Dev previews only                      | Home only today |
+| PRO (hooks)       | Blueprint route   | PRO page role                          | Status                 |
+| ----------------- | ----------------- | -------------------------------------- | ---------------------- |
+| `/` (home)        | `/`               | Marketing sections                     | **Done**               |
+| `uslugi`          | `/services`       | PageHero + services grid               | **Done**               |
+| `proekti`         | `/projects`       | PageHero + empty note                  | **Done**               |
+| `ceni`            | `/price-list`     | PageHero + catalog + mid/bottom CTA    | **Done**               |
+| `za-nas`          | `/about-us`       | PageHero + articles                    | **Done**               |
+| `kontakti`        | `/contacts`       | PageHero + contact + inquiry form      | **Done**               |
+| `kalkulator`      | `/calculator`     | PageHero + multi-step client workspace | **Partial** (bathroom) |
+| —                 | `/privacy-policy` | Legal copy (TREE; no PRO page yet)     | **Done**               |
+| `design-system/*` | `/design`         | Dev previews only                      | **Partial** (home)     |
 
 ## Target file layout (incremental)
 
@@ -149,26 +177,26 @@ flowchart TB
 
 ### Task 0.1: `loadSiteChrome()` + layout shell
 
-- [ ] Add [`src/site/marketing/loadSiteChrome.ts`](src/site/marketing/loadSiteChrome.ts): read `navigation.json` + footer copy; reuse parsers from home where possible.
-- [ ] Update [`src/app/layout.tsx`](src/app/layout.tsx): skip link, `SiteHeader`, `<main id="main">{children}</main>`, `SiteFooter` (match PRO structure).
-- [ ] Refactor [`SiteHeader`](src/components/organisms/SiteHeader.tsx): `usePathname()` for active nav (drop required `currentPath` prop or make optional).
-- [ ] Refactor [`HomeTemplate`](src/components/templates/HomeTemplate.tsx) + [`loadHomePage`](src/site/marketing/loadHomePage.ts): remove header/footer from view model and template.
+- [x] Add [`src/site/chrome/loadSiteChrome.ts`](src/site/chrome/loadSiteChrome.ts): read `navigation.json` + footer copy; reuse parsers from home where possible.
+- [x] Update [`src/app/layout.tsx`](src/app/layout.tsx): skip link, `SiteHeader`, `<main id="main">{children}</main>`, `SiteFooter` (match PRO structure).
+- [x] Refactor [`SiteHeader`](src/components/organisms/layout/SiteHeader.tsx): `usePathname()` for active nav (drop required `currentPath` prop or make optional).
+- [x] Refactor [`HomeTemplate`](src/components/templates/HomePageTemplate.tsx) + [`loadHomePage`](src/site/marketing/loadHomePage.ts): remove header/footer from view model and template.
 - [ ] Register files in `UI-LOGIC-DATA.md` / TSDoc related.
 
 **Verify:** Home and `/design` still correct; depcruise — layout may import Logic; templates still do not.
 
 ### Task 0.2: PageHero organism + CSS
 
-- [ ] Copy `.page-hero` rules from PRO `sections.css` into `src/theme/site/page-hero.css`; import from `globals.css`.
-- [ ] Add `PageHero` organism: `section.page-hero` + `Container` + existing `SectionHeading` (same as PRO).
+- [x] Copy `.page-hero` rules from PRO `sections.css` — **implemented in** [`src/theme/site/sections.css`](src/theme/site/sections.css) (no standalone `page-hero.css`).
+- [x] Add `PageHero` organism: `section.page-hero` + `Container` + existing `SectionHeading` (same as PRO).
 - [ ] Document in `DESIGN-SYSTEM.md` related list; TSDoc `@file` back-links.
 
 **Verify:** `pnpm lint`; use PageHero on one stub inner route or `/design/services` preview.
 
 ### Task 0.3: Inner page pattern (document in plan)
 
-- [ ] Standard shape: `export default function XPage() { const body = loadXPage(); return (<> <PageHero ... /> {sections} </>); }` — chrome not repeated.
-- [ ] Remove obsolete Phase 0.2 text about per-page chrome loading.
+- [x] Standard shape: `export default function XPage() { const body = loadXPage(); return (<> <PageHero ... /> {sections} </>); }` — chrome not repeated.
+- [x] Remove obsolete Phase 0.2 text about per-page chrome loading.
 
 **Verify:** No duplicate header/footer in any template except optional dev previews.
 
@@ -180,31 +208,31 @@ flowchart TB
 
 ### Task 1.1: Data
 
-- [ ] Add `content/page-hero.json` (or per-file) with hero eyebrow/title/lead for: services, projects, about-us, privacy-policy.
-- [ ] Extend `content/projects.json` if needed for empty-state message (already partially used on home).
-- [ ] Add `content/about.json` with article bodies matching PRO `za-nas/page.tsx`.
-- [ ] Register paths in `project.config.json` and `UI-LOGIC-DATA.md` related.
+- [x] Add `content/page-hero.json` (or per-file) with hero eyebrow/title/lead for: services, projects, about-us, privacy-policy.
+- [x] Extend `content/projects.json` if needed for empty-state message (already partially used on home).
+- [x] Add `content/about.json` with article bodies matching PRO `za-nas/page.tsx`.
+- [x] Register paths in `project.config.json` and `UI-LOGIC-DATA.md` related.
 
 ### Task 1.2: Logic loaders
 
-- [ ] `loadServicesPage()` — `services.json` + hero copy; map to grid items (reuse mapping helpers from `assembleHomePageViewModel` / extract `mapCatalogItems` to shared marketing helper to avoid duplication; jscpd-friendly).
-- [ ] `loadProjectsPage()` — projects + empty note.
-- [ ] `loadAboutPage()` — about articles + optional legal note block.
+- [x] `loadServicesPage()` — `services.json` + hero copy; map to grid items (reuse mapping helpers from `assembleHomePageViewModel` / extract `mapCatalogItems` to shared marketing helper to avoid duplication; jscpd-friendly).
+- [x] `loadProjectsPage()` — projects + empty note.
+- [x] `loadAboutPage()` — about articles + optional legal note block.
 
 **Verify:** unit-free; `pnpm lint` + depcruise; no UI imports in `src/site/marketing/*`.
 
 ### Task 1.3: UI + pages
 
-- [ ] `src/app/services/page.tsx`: metadata + `<PageHero />` + `<ServicesGrid />` or grid-only section (PRO uses grid without duplicate home heading — use hero copy from Data, not home section labels).
-- [ ] `src/app/projects/page.tsx`: PageHero + `NotePanel`.
-- [ ] `src/app/about-us/page.tsx`: PageHero + semantic articles (`.legal-note` styles from PRO).
-- [ ] `src/app/privacy-policy/page.tsx`: PageHero + prose from Data.
+- [x] `src/app/services/page.tsx`: metadata + `<PageHero />` + `<ServicesGrid />` or grid-only section (PRO uses grid without duplicate home heading — use hero copy from Data, not home section labels).
+- [x] `src/app/projects/page.tsx`: PageHero + `NotePanel`.
+- [x] `src/app/about-us/page.tsx`: PageHero + semantic articles (`.legal-note` styles from PRO).
+- [x] `src/app/privacy-policy/page.tsx`: PageHero + prose from Data.
 
 **Verify:** Side-by-side with PRO Netlify; `pnpm lint`.
 
 ### Task 1.4: Commit
 
-- [ ] One commit: “Add services, projects, about, privacy routes via content and site/marketing loaders.”
+- [x] One commit: “Add services, projects, about, privacy routes via content and site/marketing loaders.”
 
 ---
 
@@ -214,21 +242,21 @@ flowchart TB
 
 ### Task 2.1: Pricing Logic (no React)
 
-- [ ] Create `src/site/pricing/` modules that read **`content/pricelist.json`** (already aligned with PRO catalog schema: `tariffVersion`, `items[]`, `section`, `visibility`, `laborPriceKind`, `amountMinor`).
-- [ ] Port behavior: `listPublicCatalogBySection`, `formatCatalogLaborPrice`, section order/labels BG — from PRO `catalog-sections.ts` + `format-display.ts`, adapted to Blueprint types and `readContentJson`.
-- [ ] `loadPriceListPage()` returns `{ hero, siliconeNote, sections, tariffVersion, calculatorCta }`.
+- [x] Create `src/site/pricing/` modules that read **`content/list-of-prices.json`** (PRO catalog schema: `tariffVersion`, `items[]`, `section`, `visibility`, `laborPriceKind`, `amountMinor`).
+- [x] Port behavior: `listPublicCatalogBySection`, `formatCatalogLaborPrice`, section order/labels BG — from PRO `catalog-sections.ts` + `format-display.ts`, adapted to Blueprint types and `readContentJson`.
+- [x] `loadPriceListPage()` returns `{ hero, siliconeNote, sections, tariffVersion, calculatorCta }`.
 
 ### Task 2.2: UI
 
-- [ ] Port PRO markup/CSS: `.price-catalog`, `.price-catalog-cta`, `PriceCatalogSection` organism.
-- [ ] Insert mid-list CTA after `preparation` section (same as PRO `flatMap` behavior).
-- [ ] `src/app/price-list/page.tsx`: `loadPriceListPage()` + render.
+- [x] Port PRO markup/CSS: `.price-catalog`, `.price-catalog-cta`, `PriceCatalogSection` organism.
+- [x] Insert mid-list CTA after `preparation` section (same as PRO `flatMap` behavior).
+- [x] `src/app/price-list/page.tsx`: `loadPriceListPage()` + render.
 
 **Verify:** Tariff version in hero matches JSON; public-only rows; calculator CTA links to `/calculator`; depcruise + lint.
 
 ### Task 2.3: Commit
 
-- [ ] “Add price list page with catalog logic over content/pricelist.json.”
+- [x] “Add price list page with catalog logic over content/list-of-prices.json.”
 
 ---
 
@@ -238,24 +266,24 @@ flowchart TB
 
 ### Task 3.1: Data
 
-- [ ] `content/contacts.json` — hero, form labels, validation messages (mirror PRO `@features/inquiry/messages` where user-facing), public email/phone placeholders.
+- [x] `content/contacts.json` — hero, form labels, validation messages (mirror PRO `@features/inquiry/messages` where user-facing), public email/phone placeholders.
 
 ### Task 3.2: Inquiry Logic
 
-- [ ] Port `src/site/inquiry/`: validation schema, `processInquiry` (email formatting, attachment verification) from PRO `features/inquiry/*` — **no React**.
+- [x] Port `src/site/inquiry/`: validation schema, `processInquiry` (email formatting, attachment verification) from PRO `features/inquiry/*` — **no React**.
 - [ ] Optional: calculation attachment parsing lives in `src/site/pricing/inquiry-url.ts` (PRO `inquiry-url.ts`) for post-calculator handoff.
 
 ### Task 3.3: UI
 
-- [ ] Client organisms: `ContactDetails`, `InquiryForm` using PRO classes (`.contact-layout`, form controls). Atoms/molecules for inputs — prefer PRO control CSS ported to `src/theme/site/forms.css` before importing huge PRO control tree.
-- [ ] `src/app/contacts/page.tsx`: server loader + client form island.
-- [ ] `src/app/api/inquiry/route.ts`: parse request → call `processInquiry` only.
+- [x] Client organisms: `ContactDetails`, `InquiryForm` using PRO classes (`.contact-layout`, form controls). Atoms/molecules for inputs — prefer PRO control CSS ported to `src/theme/site/forms.css` before importing huge PRO control tree.
+- [x] `src/app/contacts/page.tsx`: server loader + client form island.
+- [x] `src/app/api/inquiry/route.ts`: parse request → call `processInquiry` only.
 
 **Verify:** depcruise — Logic no React; API route no business rules inline; lint.
 
 ### Task 3.4: Commit
 
-- [ ] “Add contacts page and inquiry API wired to site/inquiry logic.”
+- [x] “Add contacts page and inquiry API wired to site/inquiry logic.”
 
 ---
 
@@ -267,19 +295,21 @@ PRO bundles **~80+ files** under `src/app/kalkulator` and `src/features/pricing/
 
 ### Task 4.1: Data foundation
 
-- [ ] Author `content/calculator/bathroom.json`, `interior.json`, `exterior.json`, `staircase.json` (step titles, help text, flags — not prices; prices stay in `pricelist.json`).
+- [x] Author `content/calculator/bathroom.json` (step titles, help text, flags — not prices; prices stay in `list-of-prices.json`).
+- [ ] Author `interior.json`, `exterior.json`, `staircase.json`.
 - [ ] Document schema in `UI-LOGIC-DATA.md`.
 
 ### Task 4.2: Core calculator Logic (tests first if adding vitest later; until then lint + manual)
 
-- [ ] Port estimate engines: `calculateBathroomEstimate`, `calculateIndividualEstimate`, `calculatePricingEstimate` into `src/site/calculator/` using catalog loader from Phase 2.
-- [ ] Port flow state machines from `calculator-flow/*` (step navigation, validation) — pure functions, no DOM.
-- [ ] Export narrow public API: e.g. `createCalculatorSession()`, `applyStep()`, `getEstimateSummary()`.
+- [x] Port estimate engines: `calculateBathroomEstimate` into `src/site/calculator/` using catalog loader from Phase 2.
+- [ ] Port `calculateIndividualEstimate`, `calculatePricingEstimate`.
+- [x] Port bathroom flow (`parseBathroomFlow`, step navigation, validation) — pure functions, no DOM.
+- [ ] Export narrow public API: e.g. `createCalculatorSession()`, `applyStep()`, `getEstimateSummary()` (optional consolidation).
 
 ### Task 4.3: Calculator UI (client)
 
-- [ ] Port PRO workspace shell: `CalculatorWorkspace`, category picker, step panels — as organisms under `src/components/organisms/calculator/*` + hooks under `src/theme/` or colocated `*.client.tsx` (hooks are UI; rules stay in Logic).
-- [ ] `src/app/calculator/page.tsx`: build static option lists via Logic (`getBathroomExtraFields(catalog)`) then pass props to `<PricingCalculatorClient />`.
+- [x] Port PRO workspace shell: `CalculatorWorkspace`, category picker, bathroom step panels — organisms + hooks (other categories disabled until Data exists).
+- [x] `src/app/calculator/page.tsx`: loader + client workspace.
 
 ### Task 4.4: Inquiry handoff
 
@@ -289,7 +319,7 @@ PRO bundles **~80+ files** under `src/app/kalkulator` and `src/features/pricing/
 
 ### Task 4.5: Commits
 
-- [ ] One commit per category or per layer (logic vs UI) to keep review small.
+- [x] Bathroom MVP commits on branch (logic + UI); remaining categories **open**.
 
 ---
 
@@ -312,10 +342,11 @@ PRO bundles **~80+ files** under `src/app/kalkulator` and `src/features/pricing/
 
 ## Testing checklist (every phase)
 
-- [ ] `pnpm lint` green.
-- [ ] `pnpm cruise` — no page→data, no UI→readContentJson, no logic→components.
+- [x] `npm run check` / `pnpm lint` green on branch (last verified 2026-11-06).
+- [x] `pnpm audit:localize` + `pnpm test:audit` green (content architecture).
+- [ ] `pnpm cruise` — re-run before merge if config changed.
 - [ ] Visual spot-check against [stefanovpro.netlify.app](https://stefanovpro.netlify.app/) for the route in scope.
-- [ ] No new copy duplicated in TS under `src/app/` (grep for Cyrillic strings in `src/app` except metadata titles if unavoidable — prefer JSON).
+- [x] No user copy duplicated in TS under `src/app/` (audit enforces; metadata from `site-meta.json`).
 
 ## Risk notes
 

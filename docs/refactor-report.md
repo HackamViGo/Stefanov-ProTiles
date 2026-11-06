@@ -1,3 +1,17 @@
+---
+kind: standard
+id: refactor-report
+title: "Atomic structure refactor — final report"
+status: active
+created: 2026-11-05
+updated: 2026-11-05
+owner: human
+related:
+  - ARCHITECTURE.md
+  - UI-LOGIC-DATA.md
+  - TREE.md
+---
+
 # Atomic structure refactor — final report
 
 Branch: `refactor/atomic-structure`  
@@ -33,11 +47,11 @@ Phases 0–6 from the earlier atomic refactor on `main` were already complete:
 - **`CtaBanner`:** section variant only (home). Panel CTA folded into catalog blocks.
 - **`src/contracts`:** types for all page view models; pure bathroom flow helpers stay under `contracts/calculator/` so hooks and server actions share them without UI↔Logic type imports.
 - **`ServicesGrid`:** kept `home` / `page` variants (2 variants, not bloated).
-- **`refactor/` prompt pack:** left untracked (reference only; not part of the app).
+- **Refactor prompt pack:** archived under `.artefacts/archive/` (gitignored; reference only; not part of the app).
 
 ## 4. Unfinished / none
 
-Nothing required by the goal checklist remains open. Working tree has only untracked `refactor/` docs.
+Nothing required by the goal checklist remains open. Historical refactor docs live in `.artefacts/archive/` (local only).
 
 ## 5. Manual checks for a human
 
