@@ -16,11 +16,22 @@ import {
   stopReminderStateKey,
   tryClaimStopReminderSend,
 } from "./agent-lib.mjs";
+import { formatPackageScriptFailureStopMessage } from "./agent-package-scripts.mjs";
 
 readStdinJson();
 
 const projectRoot = process.cwd();
 clearStopReminderIfIdle(projectRoot);
+
+const scriptFailureMessage = formatPackageScriptFailureStopMessage(projectRoot);
+if (scriptFailureMessage) {
+  process.stdout.write(
+    JSON.stringify({
+      followup_message: scriptFailureMessage,
+    }),
+  );
+  process.exit(0);
+}
 
 const activeDir = path.join(projectRoot, ACTIVE_DIR);
 const lockStems = listLockStems(projectRoot);

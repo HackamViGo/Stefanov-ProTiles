@@ -13,10 +13,22 @@
         "failClosed": true
       }
     ],
+    "postToolUse": [
+      {
+        "command": ".cursor/hooks/agent-shell-scripts-track.sh",
+        "matcher": "Shell"
+      }
+    ],
+    "postToolUseFailure": [
+      {
+        "command": ".cursor/hooks/agent-shell-scripts-track.sh",
+        "matcher": "Shell"
+      }
+    ],
     "stop": [
       {
         "command": ".cursor/hooks/agent-stop.sh",
-        "loop_limit": 1
+        "loop_limit": 5
       }
     ]
   }
