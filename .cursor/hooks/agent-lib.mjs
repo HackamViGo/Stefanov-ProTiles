@@ -61,6 +61,64 @@ export function markStopReminderSent(projectRoot, stateKey) {
   );
 }
 
+const STOP_REMINDER_LOCK_FILE = `${STOP_REMINDER_ONCE_FILE}.lock`;
+const STOP_REMINDER_LOCK_STALE_MS = 30_000;
+
+function removeStopReminderLock(projectRoot) {
+  const lockFile = path.join(projectRoot, STOP_REMINDER_LOCK_FILE);
+  if (!fs.existsSync(lockFile)) return;
+  try {
+    const stat = fs.statSync(lockFile);
+    if (Date.now() - stat.mtimeMs > STOP_REMINDER_LOCK_STALE_MS) {
+      fs.unlinkSync(lockFile);
+    }
+  } catch {
+    /* ignore */
+  }
+}
+
+/**
+ * Atomically decide whether this process should emit the stop follow-up.
+ * Serializes concurrent stop hooks via an exclusive lock file.
+ *
+ * @returns {boolean}
+ */
+export function tryClaimStopReminderSend(projectRoot, stateKey) {
+  removeStopReminderLock(projectRoot);
+  const lockFile = path.join(projectRoot, STOP_REMINDER_LOCK_FILE);
+  fs.mkdirSync(path.dirname(lockFile), { recursive: true });
+
+  let lockFd;
+  try {
+    lockFd = fs.openSync(lockFile, "wx");
+  } catch (err) {
+    if (
+      err &&
+      typeof err === "object" &&
+      "code" in err &&
+      err.code === "EEXIST"
+    ) {
+      return false;
+    }
+    throw err;
+  }
+
+  try {
+    if (stopReminderAlreadySent(projectRoot, stateKey)) {
+      return false;
+    }
+    markStopReminderSent(projectRoot, stateKey);
+    return true;
+  } finally {
+    fs.closeSync(lockFd);
+    try {
+      fs.unlinkSync(lockFile);
+    } catch {
+      /* ignore */
+    }
+  }
+}
+
 export function normalizeRepoPath(raw) {
   if (typeof raw !== "string" || raw.trim() === "") return "";
   return raw.replace(/\\/g, "/").replace(/^\.\//, "");

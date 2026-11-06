@@ -12,10 +12,9 @@ import {
   clearStopReminderIfIdle,
   getSingleActiveStem,
   listLockStems,
-  markStopReminderSent,
   readStdinJson,
-  stopReminderAlreadySent,
   stopReminderStateKey,
+  tryClaimStopReminderSend,
 } from "./agent-lib.mjs";
 
 readStdinJson();
@@ -72,7 +71,7 @@ if (activeFiles.length === 0 && lockStems.length === 0) {
 }
 
 const stateKey = stopReminderStateKey(activeFiles, lockStems);
-if (stopReminderAlreadySent(projectRoot, stateKey)) {
+if (!tryClaimStopReminderSend(projectRoot, stateKey)) {
   process.stdout.write("{}");
   process.exit(0);
 }
@@ -98,8 +97,6 @@ if (activeStem) {
 }
 
 parts.push(STOP_FOLLOWUP_COMMIT_DISCLAIMER);
-
-markStopReminderSent(projectRoot, stateKey);
 
 process.stdout.write(
   JSON.stringify({
