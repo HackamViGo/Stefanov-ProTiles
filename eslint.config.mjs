@@ -72,7 +72,7 @@ const architectureRules = [
   restrict(["src/components/organisms/**/*.{ts,tsx}"], [T, A]),
   restrict(["src/components/templates/**/*.{ts,tsx}"], [A], [noState]),
 
-  // Size: “atom more complex than organism” shows as a warning
+  // Size limits (max-lines) use the same severity as the rest of the architecture block.
   size(["src/components/atoms/**/*.{ts,tsx}"], 60),
   size(["src/components/molecules/**/*.{ts,tsx}"], 100),
   size(["src/components/organisms/**/*.{ts,tsx}"], 160),
@@ -171,7 +171,7 @@ export default defineConfig([
       "@typescript-eslint/consistent-type-imports": "error",
       "@typescript-eslint/no-unnecessary-type-assertion": "error",
       "@typescript-eslint/no-non-null-assertion": "error",
-      "no-console": ["error", { allow: ["warn", "error"] }],
+      "no-console": ["error", { allow: ["error"] }],
     },
   },
   {
@@ -211,6 +211,7 @@ export default defineConfig([
   eslintConfigPrettier,
   ...architectureRules,
   globalIgnores([
+    ".cursor/**",
     ".next/**",
     "node_modules/**",
     "public/**",

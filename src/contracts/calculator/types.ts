@@ -10,19 +10,16 @@ export type MoneyMinor = {
   amountMinor: number;
 };
 
-/** Unit for a quantity on an estimate line. */
-export type EstimateQuantityUnit = "m2" | "linear_m" | "item" | "fixed";
-
 /** Numeric quantity with a billing unit. */
 export type EstimateLineQuantity = {
   /** Quantity value. */
   value: number;
   /** Unit for the quantity. */
-  unit: EstimateQuantityUnit;
+  unit: "m2" | "linear_m" | "item" | "fixed";
 };
 
 /** How labor is priced on one estimate line. */
-export type EstimateLinePricing =
+type EstimateLinePricing =
   | { kind: "priced"; total: MoneyMinor }
   | { kind: "from_price"; total: MoneyMinor }
   | { kind: "quotation_required" }
@@ -93,24 +90,14 @@ export type PricingEstimate = {
   };
 };
 
-/** Floor area band id in the bathroom wizard. */
-export type BathroomFloorBandId = "small" | "medium" | "large";
-
-/** Tile package option id in the bathroom wizard. */
-export type BathroomTilePackageId =
-  | "standard"
-  | "large_format"
-  | "xxl"
-  | "epoxy_grout";
-
 /** User selections across bathroom wizard steps. */
 export type BathroomFlowAnswers = {
   /** Selected floor band. */
-  floorBandId: BathroomFloorBandId;
+  floorBandId: "small" | "medium" | "large";
   /** Synced floor area in square meters. */
   floorAreaM2: number;
   /** Selected tile package. */
-  tilePackageNote: BathroomTilePackageId;
+  tilePackageNote: "standard" | "large_format" | "xxl" | "epoxy_grout";
   /** Manual quotation flags from the flow. */
   quotationFlags: QuotationFlagCode[];
 };

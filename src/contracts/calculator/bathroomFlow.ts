@@ -30,7 +30,7 @@ const TILE_PACKAGE_FLAGS: Record<
  * @param bandId - Selected small, medium, or large band.
  * @returns Floor area in square meters for the band.
  */
-export function bathroomFloorAreaFromBand(
+function bathroomFloorAreaFromBand(
   bandId: BathroomFlowAnswers["floorBandId"],
 ): number {
   return FLOOR_BAND_AREA[bandId];

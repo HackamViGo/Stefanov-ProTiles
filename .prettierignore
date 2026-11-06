@@ -10,4 +10,5 @@ pnpm-lock.yaml
 # Large or generated trees
 public
 .tmp
+.cursor
 .agent

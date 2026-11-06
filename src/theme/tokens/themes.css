@@ -82,20 +82,6 @@
   --color-footer-text-muted: var(--primitive-charcoal-muted);
   --color-footer-link: var(--primitive-charcoal-muted);
   --color-footer-accent: var(--primitive-gold-light-theme);
-
-  /* Hero copy sits on a darkened photo scrim (same in both themes). */
-  --color-hero-fg: var(--primitive-warm-white);
-  --color-hero-fg-muted: var(--primitive-stone-light);
-  --color-hero-eyebrow: var(--primitive-gold-light);
-  --color-hero-side-note-bg: color-mix(
-    in srgb,
-    var(--primitive-charcoal) 88%,
-    transparent
-  );
-  --shadow-hero-text: 0 1px 3px
-    color-mix(in srgb, var(--primitive-black) 45%, transparent);
-  --shadow-hero-side-note: 0 4px 20px
-    color-mix(in srgb, var(--primitive-black) 35%, transparent);
 }
 
 [data-theme="dark"] {
@@ -182,7 +168,11 @@
   --color-footer-text-muted: var(--primitive-footer-text-muted);
   --color-footer-link: var(--primitive-stone-light);
   --color-footer-accent: var(--primitive-gold-light);
+}
 
+/* Hero copy sits on a darkened photo scrim (same token values in both themes). */
+[data-theme="light"],
+[data-theme="dark"] {
   --color-hero-fg: var(--primitive-warm-white);
   --color-hero-fg-muted: var(--primitive-stone-light);
   --color-hero-eyebrow: var(--primitive-gold-light);

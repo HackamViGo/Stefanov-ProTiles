@@ -55,4 +55,4 @@ if (unused.length > 0) {
   process.exit(1);
 }
 
-console.log("check-css-unused: no unused site selectors");
+process.stdout.write("check-css-unused: no unused site selectors\n");

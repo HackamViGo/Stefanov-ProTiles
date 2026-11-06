@@ -3,7 +3,7 @@
  */
 
 /** Registered rule ids emitted by the design-token scanner. */
-export type DesignTokenRuleId =
+type DesignTokenRuleId =
   | "unused-token"
   | "near-dupe-color"
   | "site-reads-primitive"

@@ -1,5 +1,9 @@
 # Agent rules
 
+## Folder `README.md`
+
+Before you create, edit, or delete files in a directory, check whether that directory contains a `README.md`. If it does, **read it first** — it defines local conventions, mandatory workflows, or exclusions (for example `.scratch/README.md`, `content/` trees, or feature folders). Do not skip this step even if the task seems small.
+
 ## Images
 
 - **Product images** (for the site, under `public/`): keep there. Do **not** delete or move anything in `public/` unless the user explicitly asks.

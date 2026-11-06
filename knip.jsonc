@@ -3,5 +3,5 @@
   "entry": ["scripts/*.ts", "src/app/**/*.{ts,tsx}"],
   "project": ["scripts/**/*.ts", "src/**/*.{ts,tsx}", "src/**/*.css"],
   "treatConfigHintsAsErrors": true,
-  "ignore": ["src/site/calculator/**"],
+  "ignore": [],
 }

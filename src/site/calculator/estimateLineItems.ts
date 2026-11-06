@@ -119,7 +119,7 @@ export function pricedFromCatalog(
  * @param line - Estimate line to inspect.
  * @returns True for priced and from-price labor rows.
  */
-export function lineContributesToSubtotal(line: EstimateLineItem): boolean {
+function lineContributesToSubtotal(line: EstimateLineItem): boolean {
   const kind = line.laborPricing.kind;
   return kind === "priced" || kind === "from_price";
 }

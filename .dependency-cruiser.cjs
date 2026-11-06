@@ -29,7 +29,7 @@ module.exports = {
     },
     {
       name: "no-orphans",
-      severity: "warn",
+      severity: SEV,
       comment: "File nobody uses: dead code or a duplicate.",
       from: {
         orphan: true,

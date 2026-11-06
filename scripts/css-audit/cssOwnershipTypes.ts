@@ -3,7 +3,7 @@
  */
 
 /** Registered rule ids for the CSS file-ownership scanner. */
-export type CssOwnershipRuleId = "footer-hosts-foreign-media";
+type CssOwnershipRuleId = "footer-hosts-foreign-media";
 
 /** One CSS ownership audit hit with file location and message. */
 export type CssOwnershipFinding = {

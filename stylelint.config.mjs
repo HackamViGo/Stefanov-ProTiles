@@ -21,9 +21,10 @@ const tokenPropertyFiles = [
 
 /** @type {import('stylelint').Config} */
 const config = {
+  defaultSeverity: "error",
   extends: ["stylelint-config-standard"],
   plugins: ["stylelint-value-no-unknown-custom-properties"],
-  ignoreFiles: ["**/node_modules/**", "**/.next/**"],
+  ignoreFiles: ["**/node_modules/**", "**/.next/**", "**/.cursor/**"],
   rules: {
     "at-rule-no-unknown": [
       true,

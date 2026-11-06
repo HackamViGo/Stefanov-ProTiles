@@ -42,5 +42,5 @@ UI never imports from `src/site` (including types — use `src/contracts`). Logi
 
 # Before you finish
 
-Run `npm run check`. If arch/lint warns, fix it; do not silence the rule.
+Run `npm run check` before finishing work: `check:light` (lint, CSS, tsc, knip, jscpd, depcruise, tsdoc) then `build` (`rm -rf .next` + `next build`). Husky: `pre-commit` runs `check:light`; `pre-push` runs `build` only. If arch/lint warns, fix it; do not silence the rule.
 New route = `app/x/page.tsx` + `XPageTemplate` + `loadXPage` + `content/x.json`.

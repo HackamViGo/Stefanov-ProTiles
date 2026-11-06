@@ -362,6 +362,25 @@ const THEME_ATTR = /\[data-theme\b/g;
 const SEMANTIC_NAME = /^--(color|shadow|gradient)-/;
 
 /**
+ * Iterates non-comment lines in each site CSS file (shared by site-line scanners).
+ */
+function forEachSiteCssLine(
+  siteFiles: string[],
+  rootDir: string,
+  visit: (ctx: { file: string; lineText: string; line: number }) => void,
+): void {
+  for (const absolutePath of siteFiles) {
+    const text = readFileSync(absolutePath, "utf8");
+    const file = rel(rootDir, absolutePath);
+    const lines = text.split("\n");
+    lines.forEach((lineText, index) => {
+      if (lineText.trim().startsWith("/*")) return;
+      visit({ file, lineText, line: index + 1 });
+    });
+  }
+}
+
+/**
  * Site CSS must not embed rgb()/rgba() — route through semantic tokens.
  * Does not scan themes.css (charcoal/black clones have dedicated rules).
  */
@@ -370,24 +389,18 @@ function findSiteRgbLiterals(
   rootDir: string,
 ): DesignTokenFinding[] {
   const findings: DesignTokenFinding[] = [];
-  for (const absolutePath of siteFiles) {
-    const text = readFileSync(absolutePath, "utf8");
-    const file = rel(rootDir, absolutePath);
-    const lines = text.split("\n");
-    lines.forEach((lineText, index) => {
-      if (lineText.trim().startsWith("/*")) return;
-      RGB_CALL.lastIndex = 0;
-      let m: RegExpExecArray | null;
-      while ((m = RGB_CALL.exec(lineText)) !== null) {
-        findings.push({
-          ruleId: "site-rgb-literal",
-          file,
-          line: index + 1,
-          message: `site CSS contains ${m[0]}…) — use a semantic token`,
-        });
-      }
-    });
-  }
+  forEachSiteCssLine(siteFiles, rootDir, ({ file, lineText, line }) => {
+    RGB_CALL.lastIndex = 0;
+    let m: RegExpExecArray | null;
+    while ((m = RGB_CALL.exec(lineText)) !== null) {
+      findings.push({
+        ruleId: "site-rgb-literal",
+        file,
+        line,
+        message: `site CSS contains ${m[0]}…) — use a semantic token`,
+      });
+    }
+  });
   return findings;
 }
 
@@ -399,22 +412,17 @@ function findSiteThemeSelectors(
   rootDir: string,
 ): DesignTokenFinding[] {
   const findings: DesignTokenFinding[] = [];
-  for (const absolutePath of siteFiles) {
-    const text = readFileSync(absolutePath, "utf8");
-    const file = rel(rootDir, absolutePath);
-    const lines = text.split("\n");
-    lines.forEach((lineText, index) => {
-      THEME_ATTR.lastIndex = 0;
-      if (!THEME_ATTR.test(lineText)) return;
-      findings.push({
-        ruleId: "site-theme-selector",
-        file,
-        line: index + 1,
-        message:
-          "site CSS uses [data-theme=…] — express theme differences via tokens in themes.css",
-      });
+  forEachSiteCssLine(siteFiles, rootDir, ({ file, lineText, line }) => {
+    THEME_ATTR.lastIndex = 0;
+    if (!THEME_ATTR.test(lineText)) return;
+    findings.push({
+      ruleId: "site-theme-selector",
+      file,
+      line,
+      message:
+        "site CSS uses [data-theme=…] — express theme differences via tokens in themes.css",
     });
-  }
+  });
   return findings;
 }
 

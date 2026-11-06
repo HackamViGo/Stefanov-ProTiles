@@ -4,29 +4,26 @@
 
 import type { PageHeroViewModel } from "./pageHero";
 
-/** One catalog row on the price-list page. */
-export type PriceListCatalogItemView = {
-  /** Stable catalog code. */
-  code: string;
-  /** Bulgarian service title. */
-  titleBg: string;
-  /** Formatted labor price label. */
-  priceLabel: string;
-};
-
-/** One priced section block. */
-export type PriceListSectionView = {
-  /** Section id. */
-  id: string;
-  /** Section heading in Bulgarian. */
-  labelBg: string;
-  /** Rows in the section table. */
-  items: PriceListCatalogItemView[];
-};
-
 /** Either a catalog section or a calculator call-to-action block. */
 export type PriceListBlockView =
-  | { kind: "section"; section: PriceListSectionView }
+  | {
+      kind: "section";
+      section: {
+        /** Section id. */
+        id: string;
+        /** Section heading in Bulgarian. */
+        labelBg: string;
+        /** Rows in the section table. */
+        items: {
+          /** Stable catalog code. */
+          code: string;
+          /** Bulgarian service title. */
+          titleBg: string;
+          /** Formatted labor price label. */
+          priceLabel: string;
+        }[];
+      };
+    }
   | {
       kind: "calculatorCta";
       title: string;
