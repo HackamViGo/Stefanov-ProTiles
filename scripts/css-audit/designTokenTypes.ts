@@ -8,7 +8,21 @@ export type DesignTokenRuleId =
   | "site-reads-primitive"
   | "site-hex-literal"
   | "site-var-fallback-hex"
-  | "duplicate-hex-literal";
+  | "duplicate-hex-literal"
+  /** Raw rgb()/rgba() in site/*.css (not themes). */
+  | "site-rgb-literal"
+  /** rgb(23 25 28 / …) charcoal channel clone in themes.css only. */
+  | "theme-charcoal-rgb"
+  /** rgb(0 0 0 / …) in themes.css only (site blacks → site-rgb-literal). */
+  | "theme-black-rgb"
+  /** Semantic token in themes.css whose value is a bare #hex. */
+  | "semantic-raw-hex"
+  /** --color-* / --shadow-* / --gradient-* defined in primitives.css. */
+  | "primitive-hosts-semantic"
+  /** [data-theme=…] selector in site CSS. */
+  | "site-theme-selector"
+  /** --color-footer-bg stays charcoal in both themes. */
+  | "footer-always-dark";
 
 export type DesignTokenFinding = {
   ruleId: DesignTokenRuleId;
@@ -30,7 +44,7 @@ export function formatDesignTokenFindings(
     return "No design-token findings.";
   }
 
-  const byRule = new Map<DesignTokenRuleId, DesignTokenFinding[]>();
+  const byRule = new Map<string, DesignTokenFinding[]>();
   for (const finding of findings) {
     const list = byRule.get(finding.ruleId) ?? [];
     list.push(finding);

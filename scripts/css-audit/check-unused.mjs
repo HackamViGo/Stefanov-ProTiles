@@ -8,7 +8,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PurgeCSS } from "purgecss";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const root = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../..",
+);
 const siteCssDir = path.join(root, "src/theme/site");
 
 const cssFiles = readdirSync(siteCssDir)

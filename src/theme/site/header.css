@@ -68,7 +68,7 @@
   margin: 0;
   padding: 0;
   border: none;
-  background: rgb(23 25 28 / 0.42);
+  background: var(--color-nav-backdrop);
   cursor: default;
 }
 
@@ -109,4 +109,34 @@
 .mobile-nav-panel__theme .theme-menu__panel {
   left: 0;
   right: auto;
+}
+
+@media (max-width: 1023px) {
+  .header-content {
+    gap: 0.5rem;
+  }
+
+  /* Theme stays in the mobile nav panel; frees horizontal space in the bar. */
+  .header-actions__theme {
+    display: none;
+  }
+
+  .header-actions__cta {
+    display: inline-flex;
+  }
+
+  .header-actions__cta .button {
+    padding-inline: 0.85rem;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-nav--desktop {
+    display: flex;
+  }
+
+  .header-actions__cta {
+    display: inline-flex;
+  }
 }

@@ -3,7 +3,7 @@
 
   --color-bg: var(--primitive-warm-white);
   --color-surface: var(--primitive-surface-white);
-  --color-surface-muted: #f0eeea;
+  --color-surface-muted: var(--primitive-stone-light);
   --color-surface-inverse: var(--primitive-charcoal);
 
   --color-text: var(--primitive-charcoal);
@@ -12,11 +12,11 @@
   --color-text-on-accent: var(--primitive-surface-white);
 
   --color-accent: var(--primitive-gold-light-theme);
-  --color-accent-muted: #8c6d38;
-  --color-accent-text: #6d5228;
+  --color-accent-muted: var(--primitive-gold-muted-light);
+  --color-accent-text: var(--primitive-gold-text-light);
 
   --color-border: var(--primitive-border-light);
-  --color-border-strong: #d4d1c7;
+  --color-border-strong: var(--primitive-border-strong-light);
 
   --color-field: var(--color-surface);
   --color-textarea-bg: var(--color-field);
@@ -32,7 +32,7 @@
     var(--color-accent) 9%,
     var(--color-surface)
   );
-  --color-danger: #b42318;
+  --color-danger: var(--primitive-danger-light);
   --shadow-control-selected: 0 0 0 1px
     color-mix(in srgb, var(--color-accent) 30%, transparent);
 
@@ -40,6 +40,11 @@
   --color-header-border: var(--primitive-border-light);
   --color-header-link: var(--primitive-charcoal-muted);
   --color-header-link-active: var(--primitive-charcoal);
+  --color-nav-backdrop: color-mix(
+    in srgb,
+    var(--primitive-charcoal) 42%,
+    transparent
+  );
 
   --gradient-gold: linear-gradient(
     135deg,
@@ -53,13 +58,15 @@
   );
   --gradient-hero-overlay: linear-gradient(
     90deg,
-    rgb(23 25 28 / 0.92) 0%,
-    rgb(23 25 28 / 0.55) 55%,
-    rgb(23 25 28 / 0.15) 100%
+    color-mix(in srgb, var(--primitive-charcoal) 92%, transparent) 0%,
+    color-mix(in srgb, var(--primitive-charcoal) 55%, transparent) 55%,
+    color-mix(in srgb, var(--primitive-charcoal) 15%, transparent) 100%
   );
 
-  --shadow-card: 0 4px 24px rgb(23 25 28 / 0.06);
-  --shadow-card-hover: 0 18px 45px rgb(23 25 28 / 0.1);
+  --shadow-card: 0 4px 24px
+    color-mix(in srgb, var(--primitive-charcoal) 6%, transparent);
+  --shadow-card-hover: 0 18px 45px
+    color-mix(in srgb, var(--primitive-charcoal) 10%, transparent);
   --shadow-header: 0 1px 0 var(--color-header-border);
 
   --color-selection-bg: var(--primitive-gold-light-theme);
@@ -70,12 +77,25 @@
   --scrollbar-thumb: var(--color-border-strong);
   --scrollbar-thumb-hover: var(--primitive-gold-light-theme);
 
-  /* Always-dark brand footer (same in both themes). */
-  --color-footer-bg: var(--primitive-charcoal);
-  --color-footer-text: var(--primitive-warm-white);
-  --color-footer-text-muted: #c5c9cd;
-  --color-footer-link: #e3e6e9;
-  --color-footer-accent: var(--primitive-gold-light);
+  --color-footer-bg: var(--primitive-surface-white);
+  --color-footer-text: var(--primitive-charcoal);
+  --color-footer-text-muted: var(--primitive-charcoal-muted);
+  --color-footer-link: var(--primitive-charcoal-muted);
+  --color-footer-accent: var(--primitive-gold-light-theme);
+
+  /* Hero copy sits on a darkened photo scrim (same in both themes). */
+  --color-hero-fg: var(--primitive-warm-white);
+  --color-hero-fg-muted: var(--primitive-stone-light);
+  --color-hero-eyebrow: var(--primitive-gold-light);
+  --color-hero-side-note-bg: color-mix(
+    in srgb,
+    var(--primitive-charcoal) 88%,
+    transparent
+  );
+  --shadow-hero-text: 0 1px 3px
+    color-mix(in srgb, var(--primitive-black) 45%, transparent);
+  --shadow-hero-side-note: 0 4px 20px
+    color-mix(in srgb, var(--primitive-black) 35%, transparent);
 }
 
 [data-theme="dark"] {
@@ -92,18 +112,16 @@
   --color-text-on-accent: var(--primitive-charcoal);
 
   --color-accent: var(--primitive-gold-dark);
-  --color-accent-muted: #a8864f;
+  --color-accent-muted: var(--primitive-gold-muted-dark);
   --color-accent-text: var(--primitive-gold-light);
 
   --color-border: var(--primitive-border-dark);
-  --color-border-strong: #3a3f45;
+  --color-border-strong: var(--primitive-border-strong-dark);
 
   --color-field: var(--color-surface);
-
-  /* A distinct input surface and clearly bounded field in dark mode. */
-  --color-textarea-bg: #30363b;
+  --color-textarea-bg: var(--primitive-textarea-bg-dark);
   --color-textarea-border: var(--color-accent-muted);
-  --color-textarea-placeholder: var(--color-footer-text-muted);
+  --color-textarea-placeholder: var(--color-text-muted);
   --color-control-selected: color-mix(
     in srgb,
     var(--color-accent) 10%,
@@ -114,7 +132,7 @@
     var(--color-accent) 9%,
     var(--color-surface)
   );
-  --color-danger: #ff9d94;
+  --color-danger: var(--primitive-danger-dark);
   --shadow-control-selected: 0 0 0 1px
     color-mix(in srgb, var(--color-accent) 30%, transparent);
 
@@ -122,6 +140,11 @@
   --color-header-border: var(--primitive-border-dark);
   --color-header-link: var(--primitive-stone-gray);
   --color-header-link-active: var(--primitive-warm-white);
+  --color-nav-backdrop: color-mix(
+    in srgb,
+    var(--primitive-charcoal) 42%,
+    transparent
+  );
 
   --gradient-gold: linear-gradient(
     135deg,
@@ -135,13 +158,15 @@
   );
   --gradient-hero-overlay: linear-gradient(
     90deg,
-    rgb(23 25 28 / 0.96) 0%,
-    rgb(23 25 28 / 0.78) 40%,
-    rgb(23 25 28 / 0.25) 80%
+    color-mix(in srgb, var(--primitive-charcoal) 96%, transparent) 0%,
+    color-mix(in srgb, var(--primitive-charcoal) 78%, transparent) 40%,
+    color-mix(in srgb, var(--primitive-charcoal) 25%, transparent) 80%
   );
 
-  --shadow-card: 0 4px 24px rgb(0 0 0 / 0.25);
-  --shadow-card-hover: 0 18px 45px rgb(0 0 0 / 0.35);
+  --shadow-card: 0 4px 24px
+    color-mix(in srgb, var(--primitive-black) 25%, transparent);
+  --shadow-card-hover: 0 18px 45px
+    color-mix(in srgb, var(--primitive-black) 35%, transparent);
   --shadow-header: 0 1px 0 var(--color-header-border);
 
   --color-selection-bg: var(--primitive-gold-dark);
@@ -152,10 +177,22 @@
   --scrollbar-thumb: var(--primitive-border-dark);
   --scrollbar-thumb-hover: var(--primitive-gold-dark);
 
-  /* Always-dark brand footer (same in both themes). */
   --color-footer-bg: var(--primitive-charcoal);
   --color-footer-text: var(--primitive-warm-white);
-  --color-footer-text-muted: #c5c9cd;
-  --color-footer-link: #e3e6e9;
+  --color-footer-text-muted: var(--primitive-footer-text-muted);
+  --color-footer-link: var(--primitive-stone-light);
   --color-footer-accent: var(--primitive-gold-light);
+
+  --color-hero-fg: var(--primitive-warm-white);
+  --color-hero-fg-muted: var(--primitive-stone-light);
+  --color-hero-eyebrow: var(--primitive-gold-light);
+  --color-hero-side-note-bg: color-mix(
+    in srgb,
+    var(--primitive-charcoal) 88%,
+    transparent
+  );
+  --shadow-hero-text: 0 1px 3px
+    color-mix(in srgb, var(--primitive-black) 45%, transparent);
+  --shadow-hero-side-note: 0 4px 20px
+    color-mix(in srgb, var(--primitive-black) 35%, transparent);
 }

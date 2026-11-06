@@ -75,9 +75,18 @@ textarea::placeholder {
   opacity: 1;
 }
 
-[data-theme="dark"] textarea:focus-visible {
+textarea:focus-visible {
   border-color: var(--color-focus);
   box-shadow: 0 0 0 1px var(--color-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
 }
 
 h1,

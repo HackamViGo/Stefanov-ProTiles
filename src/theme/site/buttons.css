@@ -65,3 +65,9 @@
   cursor: not-allowed;
   filter: none;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .button:hover {
+    transform: none;
+  }
+}

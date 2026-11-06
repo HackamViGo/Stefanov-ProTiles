@@ -2,12 +2,14 @@
  * @file docs/standards/testing.md — CLI to localize content-architecture violations by page scope.
  */
 
-import { formatFindingsByScope } from "./audit/formatFindings";
-import { scanContentArchitecture } from "./audit/scanContentArchitecture";
-import { smokeSiteLoaders } from "./audit/smokeSiteLoaders";
+import { formatFindingsByScope } from "./formatFindings";
+import { scanContentArchitecture } from "./scanContentArchitecture";
+import { smokeSiteLoaders } from "./smokeSiteLoaders";
 
 const repoRoot = process.cwd();
-const scopeFilter = process.argv.find((arg) => arg.startsWith("--scope="))?.split("=")[1];
+const scopeFilter = process.argv
+  .find((arg) => arg.startsWith("--scope="))
+  ?.split("=")[1];
 
 try {
   smokeSiteLoaders();

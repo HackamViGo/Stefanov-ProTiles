@@ -4,14 +4,15 @@ Source of truth for CSS custom properties. Site styles under `src/theme/site/` m
 
 ## Files
 
-| File | Role |
-|------|------|
-| `primitives.css` | Tier 1 raw palette + layout/radius/font stacks + shared hero fg |
-| `scale.css` | Spacing / type steps used by site CSS |
-| `themes.css` | Tier 2 semantic tokens for `[data-theme=light|dark]` |
-| `index.css` | Imports the three files above |
+| File             | Role                                           |
+| ---------------- | ---------------------------------------------- | ---------------------- |
+| `primitives.css` | Tier 1 raw palette + layout/radius/font stacks |
+| `scale.css`      | Spacing / type steps used by site CSS          |
+| `themes.css`     | Tier 2 semantic tokens for `[data-theme=light  | dark]` (incl. hero fg) |
+| `index.css`      | Imports the three files above                  |
+| `GAPS.md`        | Audit gap log / cleared checklist              |
 
-Gate: `npx vitest run tests/audit/designTokens.test.ts` (via `scripts/audit/scanDesignTokens.ts`).
+Gate: `npm run audit:design-tokens` → `scripts/css-audit/` (also vitest `tests/audit`).
 
 ## How to change a colour
 
@@ -23,19 +24,19 @@ Gate: `npx vitest run tests/audit/designTokens.test.ts` (via `scripts/audit/scan
 
 ## Site CSS → UI owners
 
-| Site CSS | Primary TS/TSX |
-|----------|----------------|
-| `site/base.css` | `src/app/layout.tsx`, `atoms/Container`, `atoms/SkipLink`, `atoms/Button`, `atoms/NavLink`, `molecules/SectionHeading`, `molecules/InquiryFormFields`, `organisms/... (global)` |
-| `site/brand.css` | `molecules/BrandLockup.tsx` |
-| `site/header.css` | `organisms/layout/SiteHeader.tsx`, `atoms/NavLink.tsx` |
-| `site/theme-menu.css` | `molecules/ThemeMenu.tsx` |
-| `site/buttons.css` | `atoms/Button.tsx (+ any Button consumer)` |
-| `site/hero.css` | `organisms/home/Hero.tsx` |
-| `site/sections.css` | PageHero, TrustStrip, SectionHeading, ServiceCard, ProcessSection, CtaBanner, Panel, ProjectGallery, Testimonials, ServicesGrid, CalculatorWorkspace, ContactsPageLayout, PriceListSiliconePanel, ProjectsEmptySection, ProseSection, PriceCatalogBlocks |
-| `site/footer.css` | `organisms/layout/SiteFooter.tsx`, BrandLockup (footer) |
-| `site/pricing.css` | `molecules/PriceCatalogSection.tsx`, `organisms/pricing/PriceCatalogBlocks.tsx` |
-| `site/inquiry.css` | `organisms/contacts/InquiryForm.tsx`, InquiryFormFields, ContactDetails |
-| `site/calculator.css` | `organisms/calculator/CalculatorWorkspace.tsx`, CalculatorChoiceList, BathroomCalculatorSteps, BathroomSummaryStep |
+| Site CSS              | Primary TS/TSX                                                                                                                                                                                                                                           |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `site/base.css`       | `src/app/layout.tsx`, `atoms/Container`, `atoms/SkipLink`, `atoms/Button`, `atoms/NavLink`, `molecules/SectionHeading`, `molecules/InquiryFormFields`, `organisms/... (global)`                                                                          |
+| `site/brand.css`      | `molecules/BrandLockup.tsx`                                                                                                                                                                                                                              |
+| `site/header.css`     | `organisms/layout/SiteHeader.tsx`, `atoms/NavLink.tsx`                                                                                                                                                                                                   |
+| `site/theme-menu.css` | `molecules/ThemeMenu.tsx`                                                                                                                                                                                                                                |
+| `site/buttons.css`    | `atoms/Button.tsx (+ any Button consumer)`                                                                                                                                                                                                               |
+| `site/hero.css`       | `organisms/home/Hero.tsx`                                                                                                                                                                                                                                |
+| `site/sections.css`   | PageHero, TrustStrip, SectionHeading, ServiceCard, ProcessSection, CtaBanner, Panel, ProjectGallery, Testimonials, ServicesGrid, CalculatorWorkspace, ContactsPageLayout, PriceListSiliconePanel, ProjectsEmptySection, ProseSection, PriceCatalogBlocks |
+| `site/footer.css`     | `organisms/layout/SiteFooter.tsx`, BrandLockup (footer)                                                                                                                                                                                                  |
+| `site/pricing.css`    | `molecules/PriceCatalogSection.tsx`, `organisms/pricing/PriceCatalogBlocks.tsx`                                                                                                                                                                          |
+| `site/inquiry.css`    | `organisms/contacts/InquiryForm.tsx`, InquiryFormFields, ContactDetails                                                                                                                                                                                  |
+| `site/calculator.css` | `organisms/calculator/CalculatorWorkspace.tsx`, CalculatorChoiceList, BathroomCalculatorSteps, BathroomSummaryStep                                                                                                                                       |
 
 ## Token catalogue
 
@@ -88,10 +89,10 @@ For each token: where it is **defined**, and which **site CSS** files call `var(
 
 - **Defined in:** `src/theme/tokens/themes.css`
 - **Value (sample):** `color-mix(
-    in srgb,
-    var(--color-accent) 9%,
-    var(--color-surface)
-  )`
+  in srgb,
+  var(--color-accent) 9%,
+  var(--color-surface)
+)`
 - **Used in site CSS:** `calculator.css`
 - **UI surfaces:** organisms/calculator/CalculatorWorkspace.tsx, CalculatorChoiceList, BathroomCalculatorSteps, BathroomSummaryStep
 
@@ -99,10 +100,10 @@ For each token: where it is **defined**, and which **site CSS** files call `var(
 
 - **Defined in:** `src/theme/tokens/themes.css`
 - **Value (sample):** `color-mix(
-    in srgb,
-    var(--color-accent) 24%,
-    var(--color-surface)
-  `
+  in srgb,
+  var(--color-accent) 24%,
+  var(--color-surface)
+`
 - **Used in site CSS:** `calculator.css`
 - **UI surfaces:** organisms/calculator/CalculatorWorkspace.tsx, CalculatorChoiceList, BathroomCalculatorSteps, BathroomSummaryStep
 
@@ -347,25 +348,25 @@ For each token: where it is **defined**, and which **site CSS** files call `var(
 
 ### `--footer-accent`
 
-- **Defined in:** *(component-scoped or external)*
+- **Defined in:** _(component-scoped or external)_
 - **Used in site CSS:** `footer.css`
 - **UI surfaces:** organisms/layout/SiteFooter.tsx, BrandLockup (footer)
 
 ### `--footer-link`
 
-- **Defined in:** *(component-scoped or external)*
+- **Defined in:** _(component-scoped or external)_
 - **Used in site CSS:** `footer.css`
 - **UI surfaces:** organisms/layout/SiteFooter.tsx, BrandLockup (footer)
 
 ### `--footer-text`
 
-- **Defined in:** *(component-scoped or external)*
+- **Defined in:** _(component-scoped or external)_
 - **Used in site CSS:** `footer.css`
 - **UI surfaces:** organisms/layout/SiteFooter.tsx, BrandLockup (footer)
 
 ### `--footer-text-muted`
 
-- **Defined in:** *(component-scoped or external)*
+- **Defined in:** _(component-scoped or external)_
 - **Used in site CSS:** `footer.css`
 - **UI surfaces:** organisms/layout/SiteFooter.tsx, BrandLockup (footer)
 
@@ -373,9 +374,9 @@ For each token: where it is **defined**, and which **site CSS** files call `var(
 
 - **Defined in:** `src/theme/tokens/themes.css`
 - **Value (sample):** `linear-gradient(
-    135deg,
-    var(--primitive-gold-light-theme) 0%,
-    var(-`
+135deg,
+var(--primitive-gold-light-theme) 0%,
+var(-`
 - **Used in site CSS:** `buttons.css`
 - **UI surfaces:** atoms/Button.tsx (+ any Button consumer)
 
@@ -383,9 +384,9 @@ For each token: where it is **defined**, and which **site CSS** files call `var(
 
 - **Defined in:** `src/theme/tokens/themes.css`
 - **Value (sample):** `linear-gradient(
-    135deg,
-    var(--primitive-gold-light-theme) 0%,
-    var(-`
+135deg,
+var(--primitive-gold-light-theme) 0%,
+var(-`
 - **Used in site CSS:** `hero.css`
 - **UI surfaces:** organisms/home/Hero.tsx
 
@@ -393,9 +394,9 @@ For each token: where it is **defined**, and which **site CSS** files call `var(
 
 - **Defined in:** `src/theme/tokens/themes.css`
 - **Value (sample):** `linear-gradient(
-    90deg,
-    rgb(23 25 28 / 0.92) 0%,
-    rgb(23 25 28 / 0.55`
+90deg,
+rgb(23 25 28 / 0.92) 0%,
+rgb(23 25 28 / 0.55`
 - **Used in site CSS:** `hero.css`
 - **UI surfaces:** organisms/home/Hero.tsx
 
@@ -408,7 +409,7 @@ For each token: where it is **defined**, and which **site CSS** files call `var(
 
 ### `--primit`
 
-- **Defined in:** *(component-scoped or external)*
+- **Defined in:** _(component-scoped or external)_
 - **Also:** (alias in themes.css)
 
 ### `--primitive-border-dark`
@@ -451,7 +452,7 @@ For each token: where it is **defined**, and which **site CSS** files call `var(
 
 - **Defined in:** `src/theme/tokens/primitives.css`
 - **Value (sample):** `#e2c999`
-- **Used in site CSS:** *(none — alias-only or unused)*
+- **Used in site CSS:** _(none — alias-only or unused)_
 
 ### `--primitive-gold-light`
 
@@ -570,7 +571,7 @@ For each token: where it is **defined**, and which **site CSS** files call `var(
 
 - **Defined in:** `src/theme/tokens/themes.css`
 - **Value (sample):** `0 0 0 1px
-    color-mix(in srgb, var(--color-accent) 30%, transparent)`
+color-mix(in srgb, var(--color-accent) 30%, transparent)`
 - **Used in site CSS:** `calculator.css`
 - **UI surfaces:** organisms/calculator/CalculatorWorkspace.tsx, CalculatorChoiceList, BathroomCalculatorSteps, BathroomSummaryStep
 
@@ -636,4 +637,3 @@ For each token: where it is **defined**, and which **site CSS** files call `var(
 - **Value (sample):** `150ms ease`
 - **Used in site CSS:** `header.css`
 - **UI surfaces:** organisms/layout/SiteHeader.tsx, atoms/NavLink.tsx
-

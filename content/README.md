@@ -125,4 +125,4 @@ Phone/email values come from env via `readPublicContactInfo()`, not from this JS
 | `loadPrivacyPolicyPage`    | `page-hero.json`, `privacy-policy.json`                                                      |
 | `loadContactsPage`         | `page-hero.json`, `contacts.json`                                                            |
 
-Smoke coverage: `scripts/audit/smokeSiteLoaders.ts` runs the page loaders above in CI-style checks together with `pnpm test:audit`.
+Smoke coverage: `scripts/content-audit/smokeSiteLoaders.ts` runs the page loaders above in CI-style checks together with `pnpm test:audit`.

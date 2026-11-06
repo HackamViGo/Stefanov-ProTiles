@@ -1,6 +1,6 @@
 /**
  * @file Detect-only design-token audit (unused, near-dupes, site tier leaks).
- * Never writes CSS. Used by tests/audit/designTokens.test.ts.
+ * Never writes CSS. Used by tests/audit/designTokens.test.ts and run-design-tokens.ts.
  */
 
 import { readFileSync, readdirSync } from "node:fs";
@@ -55,10 +55,19 @@ export function scanDesignTokens(
   ];
   const usages = collectUsages(usageFiles, rootDir);
 
+  const themesFile = path.join(tokensDir, "themes.css");
+
   const findings: DesignTokenFinding[] = [];
   findings.push(...findUnusedTokens(defs, usages));
   findings.push(...findNearDupesAndDuplicateLiterals(defs));
   findings.push(...findSiteTierLeaks(siteFiles, rootDir));
+  findings.push(...findSiteRgbLiterals(siteFiles, rootDir));
+  findings.push(...findSiteThemeSelectors(siteFiles, rootDir));
+  findings.push(...findThemeCharcoalRgb(themesFile, rootDir));
+  findings.push(...findThemeBlackRgb(themesFile, rootDir));
+  findings.push(...findSemanticRawHex(defs));
+  findings.push(...findPrimitiveHostsSemantic(defs));
+  findings.push(...findFooterAlwaysDark(defs));
 
   return findings.sort(
     (a, b) =>
@@ -345,4 +354,179 @@ function findSiteTierLeaks(
   }
 
   return findings;
+}
+
+const RGB_CALL = /rgba?\(/gi;
+const CHARCOAL_RGB = /rgb\(\s*23\s+25\s+28(?:\s*\/\s*[\d.]+)?\s*\)/g;
+const BLACK_RGB = /rgb\(\s*0\s+0\s+0(?:\s*\/\s*[\d.]+)?\s*\)/g;
+const THEME_ATTR = /\[data-theme\b/g;
+const SEMANTIC_NAME = /^--(color|shadow|gradient)-/;
+
+/**
+ * Site CSS must not embed rgb()/rgba() — route through semantic tokens.
+ * Does not scan themes.css (charcoal/black clones have dedicated rules).
+ */
+function findSiteRgbLiterals(
+  siteFiles: string[],
+  rootDir: string,
+): DesignTokenFinding[] {
+  const findings: DesignTokenFinding[] = [];
+  for (const absolutePath of siteFiles) {
+    const text = readFileSync(absolutePath, "utf8");
+    const file = rel(rootDir, absolutePath);
+    const lines = text.split("\n");
+    lines.forEach((lineText, index) => {
+      if (lineText.trim().startsWith("/*")) return;
+      RGB_CALL.lastIndex = 0;
+      let m: RegExpExecArray | null;
+      while ((m = RGB_CALL.exec(lineText)) !== null) {
+        findings.push({
+          ruleId: "site-rgb-literal",
+          file,
+          line: index + 1,
+          message: `site CSS contains ${m[0]}…) — use a semantic token`,
+        });
+      }
+    });
+  }
+  return findings;
+}
+
+/**
+ * Site CSS must not branch on [data-theme=…]; switch values in themes.css.
+ */
+function findSiteThemeSelectors(
+  siteFiles: string[],
+  rootDir: string,
+): DesignTokenFinding[] {
+  const findings: DesignTokenFinding[] = [];
+  for (const absolutePath of siteFiles) {
+    const text = readFileSync(absolutePath, "utf8");
+    const file = rel(rootDir, absolutePath);
+    const lines = text.split("\n");
+    lines.forEach((lineText, index) => {
+      THEME_ATTR.lastIndex = 0;
+      if (!THEME_ATTR.test(lineText)) return;
+      findings.push({
+        ruleId: "site-theme-selector",
+        file,
+        line: index + 1,
+        message:
+          "site CSS uses [data-theme=…] — express theme differences via tokens in themes.css",
+      });
+    });
+  }
+  return findings;
+}
+
+function findRgbMatchesInFile(
+  absolutePath: string,
+  rootDir: string,
+  pattern: RegExp,
+  ruleId: "theme-charcoal-rgb" | "theme-black-rgb",
+  label: string,
+): DesignTokenFinding[] {
+  const text = readFileSync(absolutePath, "utf8");
+  const file = rel(rootDir, absolutePath);
+  const findings: DesignTokenFinding[] = [];
+  const lines = text.split("\n");
+  lines.forEach((lineText, index) => {
+    pattern.lastIndex = 0;
+    let m: RegExpExecArray | null;
+    while ((m = pattern.exec(lineText)) !== null) {
+      findings.push({
+        ruleId,
+        file,
+        line: index + 1,
+        message: `${label}: ${m[0]} — derive from a primitive via color-mix/var()`,
+      });
+    }
+  });
+  return findings;
+}
+
+/** Charcoal channel clones in themes.css only (site charcoal → site-rgb-literal). */
+function findThemeCharcoalRgb(
+  themesFile: string,
+  rootDir: string,
+): DesignTokenFinding[] {
+  return findRgbMatchesInFile(
+    themesFile,
+    rootDir,
+    CHARCOAL_RGB,
+    "theme-charcoal-rgb",
+    "charcoal rgb clone in themes.css",
+  );
+}
+
+/** Black rgb() in themes.css only (site black → site-rgb-literal). */
+function findThemeBlackRgb(
+  themesFile: string,
+  rootDir: string,
+): DesignTokenFinding[] {
+  return findRgbMatchesInFile(
+    themesFile,
+    rootDir,
+    BLACK_RGB,
+    "theme-black-rgb",
+    "black rgb() in themes.css",
+  );
+}
+
+/** Bare #hex values on semantic tokens in themes.css. */
+function findSemanticRawHex(defs: TokenDef[]): DesignTokenFinding[] {
+  const findings: DesignTokenFinding[] = [];
+  for (const def of defs) {
+    if (!def.file.endsWith("tokens/themes.css")) continue;
+    if (!parseHex(def.raw)) continue;
+    findings.push({
+      ruleId: "semantic-raw-hex",
+      file: def.file,
+      line: def.line,
+      message: `${def.name}: ${def.raw.trim()} — move literal to primitives.css and alias with var(--primitive-*)`,
+    });
+  }
+  return findings;
+}
+
+/** Semantic --color/--shadow/--gradient names must not live in primitives.css. */
+function findPrimitiveHostsSemantic(defs: TokenDef[]): DesignTokenFinding[] {
+  const findings: DesignTokenFinding[] = [];
+  for (const def of defs) {
+    if (!def.file.endsWith("tokens/primitives.css")) continue;
+    if (!SEMANTIC_NAME.test(def.name)) continue;
+    findings.push({
+      ruleId: "primitive-hosts-semantic",
+      file: def.file,
+      line: def.line,
+      message: `${def.name} is semantic but defined in primitives.css — move to themes.css`,
+    });
+  }
+  return findings;
+}
+
+/**
+ * Footer bg is charcoal in both themes (always-dark exception).
+ * One finding only — not per footer text token.
+ */
+function findFooterAlwaysDark(defs: TokenDef[]): DesignTokenFinding[] {
+  const footerBgs = defs.filter((d) => d.name === "--color-footer-bg");
+  const light = footerBgs.find((d) => d.scope.includes('data-theme="light"'));
+  const dark = footerBgs.find((d) => d.scope.includes('data-theme="dark"'));
+  if (!light || !dark) return [];
+
+  const sameCharcoal =
+    light.raw.includes("primitive-charcoal") &&
+    dark.raw.includes("primitive-charcoal");
+  if (!sameCharcoal) return [];
+
+  return [
+    {
+      ruleId: "footer-always-dark",
+      file: dark.file,
+      line: dark.line,
+      message:
+        "--color-footer-bg is charcoal in both themes (always-dark); diverges from --color-surface-inverse in dark",
+    },
+  ];
 }

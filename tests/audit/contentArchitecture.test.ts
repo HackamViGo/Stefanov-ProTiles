@@ -3,9 +3,9 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { formatFindingsByScope } from "../../scripts/audit/formatFindings";
-import { scanContentArchitecture } from "../../scripts/audit/scanContentArchitecture";
-import { smokeSiteLoaders } from "../../scripts/audit/smokeSiteLoaders";
+import { formatFindingsByScope } from "../../scripts/content-audit/formatFindings";
+import { scanContentArchitecture } from "../../scripts/content-audit/scanContentArchitecture";
+import { smokeSiteLoaders } from "../../scripts/content-audit/smokeSiteLoaders";
 
 describe("site loader smoke", () => {
   it("loads every page and chrome view model from content/", () => {

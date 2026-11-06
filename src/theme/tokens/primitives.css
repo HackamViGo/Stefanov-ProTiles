@@ -3,6 +3,7 @@
  * Semantic mapping lives in themes.css.
  */
 :root {
+  --primitive-black: #000000;
   --primitive-charcoal: #17191c;
   --primitive-charcoal-light: #212529;
   --primitive-charcoal-muted: #4a4f55;
@@ -14,8 +15,17 @@
   --primitive-gold-light: #d4b57d;
   --primitive-gold-light-theme: #b89357;
   --primitive-gold-gradient-end: #e2c999;
+  --primitive-gold-muted-light: #8c6d38;
+  --primitive-gold-text-light: #6d5228;
+  --primitive-gold-muted-dark: #a8864f;
   --primitive-border-dark: #2a2e33;
   --primitive-border-light: #e2e0d8;
+  --primitive-border-strong-light: #d4d1c7;
+  --primitive-border-strong-dark: #3a3f45;
+  --primitive-danger-light: #b42318;
+  --primitive-danger-dark: #ff9d94;
+  --primitive-textarea-bg-dark: #30363b;
+  --primitive-footer-text-muted: #c5c9cd;
 
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-serif: var(--font-playfair), "Playfair Display", "Georgia", serif;
@@ -34,9 +44,4 @@
 
   --transition-fast: 150ms ease;
   --transition-base: 200ms ease;
-
-  /* Hero copy always sits on a darkened photo scrim (both resolved themes). */
-  --color-hero-fg: var(--primitive-warm-white);
-  --color-hero-fg-muted: var(--primitive-stone-light);
-  --color-hero-eyebrow: var(--primitive-gold-light);
 }

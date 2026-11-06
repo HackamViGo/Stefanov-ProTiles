@@ -66,3 +66,26 @@ button.brand.brand--menu-toggle {
 .brand--footer .brand__mark {
   box-shadow: none;
 }
+
+@media (max-width: 1023px) {
+  .brand {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .brand__tagline {
+    display: none;
+  }
+
+  .brand__name {
+    font-size: 1rem;
+    letter-spacing: 0.03em;
+  }
+
+  .brand__mark {
+    width: 2.35rem;
+    height: 2.35rem;
+    padding: 0.5rem;
+    flex-shrink: 0;
+  }
+}

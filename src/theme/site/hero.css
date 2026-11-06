@@ -57,7 +57,7 @@
   line-height: 1.75;
   max-width: 36rem;
   color: var(--color-hero-fg-muted);
-  text-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+  text-shadow: var(--shadow-hero-text);
 }
 
 .hero .eyebrow--light {
@@ -84,10 +84,16 @@
   white-space: nowrap;
   text-align: right;
   color: var(--color-hero-fg);
-  background: rgb(23 25 28 / 0.88);
+  background: var(--color-hero-side-note-bg);
   border: 1px solid
     color-mix(in srgb, var(--color-hero-eyebrow) 50%, transparent);
   border-radius: var(--radius-md);
-  box-shadow: 0 4px 20px rgb(0 0 0 / 0.35);
+  box-shadow: var(--shadow-hero-side-note);
   backdrop-filter: blur(10px);
+}
+
+@media (max-width: 750px) {
+  .hero-side-note {
+    display: none;
+  }
 }
