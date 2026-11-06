@@ -33,7 +33,6 @@ type ParsedTag = {
 type Context = "file" | "function" | "property" | "declaration";
 
 const registry = loadRegistry();
-const customTags = loadCustomTags();
 
 const treeSrc = readSrcRoot();
 const sourceRoots = [treeSrc, "scripts", "tests"];
@@ -85,15 +84,6 @@ function loadRegistry(): {
   const tags = new Map<string, TagSpec>();
   for (const tag of parsed.tags) tags.set(tag.tag, tag);
   return { tags, duplicates: parsed.duplicate_rules ?? [] };
-}
-
-function loadCustomTags(): Set<string> {
-  const file = path.join(root, "tsdoc.json");
-  if (!fs.existsSync(file)) return new Set();
-  const parsed = JSON.parse(fs.readFileSync(file, "utf8")) as {
-    tagDefinitions?: { tagName: string }[];
-  };
-  return new Set((parsed.tagDefinitions ?? []).map((item) => item.tagName));
 }
 
 function walk(dir: string): string[] {
@@ -422,12 +412,6 @@ function checkTagList(
     if (!scopeAllows(spec.applies_to, context)) {
       fail(file, index, text, `${tag.name} is not allowed on ${context}`);
     }
-    if (
-      (tag.name === "@platform" || tag.name === "@sideEffect") &&
-      !customTags.has(tag.name)
-    ) {
-      fail(file, index, text, `${tag.name} is not declared in tsdoc.json`);
-    }
     if (tag.name === "@deprecated" && !tag.body.includes("{@link")) {
       fail(
         file,
@@ -447,13 +431,8 @@ function checkTagList(
     }
     if (tag.name === "@throws" && tag.body.trim() === "")
       fail(file, index, text, "@throws must name the error");
-    if (tag.name === "@sideEffect" && tag.body.trim() === "") {
-      fail(file, index, text, "@sideEffect must describe the effect");
-    }
     if (
-      (tag.name === "@example" ||
-        tag.name === "@see" ||
-        tag.name === "@platform") &&
+      (tag.name === "@example" || tag.name === "@see") &&
       tag.body.trim() === ""
     ) {
       fail(file, index, text, `${tag.name} must not be empty`);

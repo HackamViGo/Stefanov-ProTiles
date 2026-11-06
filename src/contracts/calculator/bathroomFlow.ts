@@ -25,7 +25,7 @@ const TILE_PACKAGE_FLAGS: Record<
 };
 
 /**
- * Returns representative floor area for a band (matches PRO calculator bands).
+ * Returns representative floor area for a band (calculator floor-area bands).
  */
 export function bathroomFloorAreaFromBand(
   bandId: BathroomFlowAnswers["floorBandId"],

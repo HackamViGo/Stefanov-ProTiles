@@ -22,7 +22,6 @@ The package manager is pnpm.
 | React DOM    | `19.3.1`  |
 | TypeScript   | `6.0.3`   |
 | Tailwind CSS | `4.3.3`   |
-| Zod          | `4.6.7`   |
 | Stylelint    | `16.26.1` |
 | ESLint       | `10.13.0` |
 | Knip         | `6.42.1`  |

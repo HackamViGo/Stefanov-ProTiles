@@ -58,21 +58,6 @@ tags:
     applies_to: any
     condition: "only with a task/issue reference or owner; bare @todo is a violation"
 
-  - tag: "@platform"
-    status: optional
-    applies_to: function
-    condition: "custom tag — allowed only once declared in tsdoc.json; comma-separated platform ids"
-
-  - tag: "@sideEffect"
-    status: optional
-    applies_to: function
-    condition: "custom tag — allowed only once declared in tsdoc.json; block with a one-line description of the effect (launches Chrome, writes files)"
-
-  - tag: "@sideEffects"
-    status: forbidden
-    applies_to: any
-    reason: "legacy Content_OS spelling — use @sideEffect (singular) instead"
-
   - tag: "{@link}"
     status: conditional
     applies_to: any

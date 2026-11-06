@@ -4,15 +4,13 @@ id: tsdoc
 title: TSDoc comment standard
 status: draft
 created: 2026-09-27
-updated: 2026-11-04
-owner: builder
+updated: 2026-11-06
+owner: human
 applies_to: ["src/**", "scripts/**", "tests/**"]
 related:
   [
     "../schemas/tsdoc-tags.yaml",
-    "engineering.md",
     "error-handling.md",
-    "../decisions/ADR-0021-documentation-system.md",
     "../../scripts/check-tsdoc.ts",
   ]
 ---
@@ -84,70 +82,49 @@ the registry wins and this file is updated.
     `@throws`), `@author`, `@since`, `@version`, `@typedef`, `@property`,
     `@constructor` — TypeScript types and `package.json` cover these.
 
-### Custom tags
-
-17. `@platform`, `@sideEffect` are allowed but only after they are
-    declared in `tsdoc.json` (custom-tag declaration). Undeclared
-    custom tags are violations. `@sideEffect` carries a one-line
-    description of the effect; the Content_OS spelling `@sideEffects`
-    is forbidden. (`@group`/`@category` were considered and dropped —
-    zero usage in either reference project.)
-
 ### Writing
 
-18. Summary line first — third person, states intent not mechanics.
-19. Document failure modes and side effects, not only the happy path.
-20. Never restate the signature in prose.
+17. Summary line first — third person, states intent not mechanics.
+18. Document failure modes and side effects, not only the happy path.
+19. Never restate the signature in prose.
 
 ## Minimum viable documentation
 
 ```typescript
-/** Launches Chrome with the given platform config and returns the process. */
-export async function launchChrome(config: PlatformConfig): Promise<ChromeProcess> { ... }
+/** Loads the price list view model from content JSON. */
+export async function loadPriceListPage(): Promise<PriceListPageViewModel> { ... }
 ```
 
 ## Full example
 
 ````typescript
 /**
- * Downloads the last generated image from the page.
+ * Validates an inquiry payload and sends email when configured.
  *
- * @remarks
- * Clicks the last download button matching the platform's selector.
- * Retries up to 3 times with hover-before-click to handle platforms
- * that hide download buttons until hover.
- *
- * @param page - Connected Playwright page.
- * @param savedPath - Absolute path where the image will be saved.
- * @param selector - CSS selector for the download button.
- * @returns `true` if download succeeded, `false` if all retries failed.
- * @throws {TimeoutError} If the download button never becomes visible.
+ * @param payload - Raw form fields from the API route.
+ * @returns Outcome with field errors or success flag.
+ * @throws {InquiryValidationError} When required fields fail schema rules.
  *
  * @example
  * ```ts
- * const ok = await downloadImage(page, "/output/gemini/name/01.png", SELECTOR);
- * if (!ok) logger.warn("Download failed — image generated but not saved");
+ * const result = await processInquiry(payload);
+ * if (!result.ok) return Response.json({ fieldErrors: result.fieldErrors }, { status: 400 });
  * ```
- *
- * @sideEffect Writes the image file and clicks DOM buttons.
- * @platform gemini,qwen,grok,arena
  */
 ````
 
 ## Enforcement
 
 - `scripts/check-tsdoc.ts` consumes `docs/schemas/tsdoc-tags.yaml` and
-  fails the verify gate (ADR-0021) on: missing required tags, forbidden
-  tags, unregistered tags, `@deprecated`/`@todo`/`@ts-expect-error`
-  without their required content, a missing `{@link}` for a call to a
-  symbol in another file, and a one-sided `@file` / `related:` code
-  link. A `related:` link between two documents is not part of this
-  check.
-- Prose quality (rules 18–20) is enforced by review, not tooling.
+  fails on: missing required tags, forbidden tags, unregistered tags,
+  `@deprecated`/`@todo`/`@ts-expect-error` without their required content,
+  a missing `{@link}` for a call to a symbol in another file, and a
+  one-sided `@file` / `related:` code link. A `related:` link between two
+  documents is not part of this check.
+- Prose quality (rules 17–19) is enforced by review, not tooling.
 
 ## Related
 
 - `tsdoc-tags.yaml` — machine-readable tag registry (source of truth
   for the tag allow-list).
-- `engineering.md` — strict-TypeScript norms behind the hard bans.
 - `error-handling.md` — error taxonomy that `@throws` entries document.

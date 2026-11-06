@@ -49,7 +49,7 @@ Pages may import Logic and templates. They must not import `content/` as a modul
 
 ## Site shell (every route)
 
-Target layout (aligned with production PRO):
+Target layout:
 
 - **`SiteHeader`** and **`SiteFooter`** once in `src/app/layout.tsx`, inside `<main id="main">` for page content only between them.
 - **Logic:** `loadSiteChrome()` reads `content/navigation.json` and footer copy (from `content/home-hero.json` or a dedicated site file) and supplies header/footer props.
@@ -66,7 +66,7 @@ Two different organisms — names match their CSS and role:
 | **`Hero`**     | `.hero`      | `/` only                   | Full-bleed marketing block: photo, scrim, split title (`titleLead` + italic `titleItalic`), actions, side chip. Component: `src/components/organisms/Hero.tsx`. Data: `content/home-hero.json` → `hero`.        |
 | **`PageHero`** | `.page-hero` | All other marketing routes | Compact title band: eyebrow, H1, lead via `SectionHeading`. Component: `src/components/organisms/PageHero.tsx` (to add). Copy: per-route entries in Data (e.g. `content/page-hero.json`), not `home-hero.json`. |
 
-Do not reuse `Hero` on inner pages or `PageHero` on home. PRO uses the same split (`PageHero` vs home marketing hero).
+Do not reuse `Hero` on inner pages or `PageHero` on home. Keep the two organisms separate by route.
 
 ## Logic modules
 
@@ -74,11 +74,11 @@ Do not reuse `Hero` on inner pages or `PageHero` on home. PRO uses the same spli
 | --------------- | ------------------------------------ | ------------------------------------------------------- |
 | Shared JSON IO  | `src/site/shared/readContentJson.ts` | Files under `content/` (fs only)                        |
 | Marketing pages | `src/site/marketing/`                | `home-hero.json`, `navigation.json`, `services.json`, … |
-| Pricing catalog | `src/site/pricing/` (planned)        | `content/pricelist.json` only for tariff rows           |
-| Calculator      | `src/site/calculator/`               | `pricelist.json` + `content/calculator/*.json`          |
+| Pricing catalog | `src/site/pricing/`                  | `content/list-of-prices.json` for tariff rows           |
+| Calculator      | `src/site/calculator/`               | `list-of-prices.json` + `content/calculator/*.json`     |
 | Inquiry         | `src/site/inquiry/`                  | Messages/config from Data; sends via server             |
 
-**Single price source:** `content/pricelist.json` feeds both the price-list page and the calculator. No second catalog file.
+**Single price source:** `content/list-of-prices.json` feeds both the price-list page and the calculator. No second catalog file.
 
 ## Data conventions
 
@@ -97,4 +97,4 @@ Do not reuse `Hero` on inner pages or `PageHero` on home. PRO uses the same spli
 - `DESIGN-SYSTEM.md` — look and component inventory.
 - `UI-LOGIC-DATA.md` — narrative on the three columns.
 - `TREE.md` — directory tree and route list.
-- `docs/superpowers/plans/2026-11-04-remaining-routes-from-pro.md` — rollout plan for remaining routes.
+- `docs/superpowers/plans/2026-11-04-remaining-marketing-routes.md` — rollout plan for remaining routes.

@@ -32,7 +32,7 @@ export function assembleHomePageViewModel(
   content: HomeContentBundle,
 ): HomePageViewModel {
   return {
-    hero: { ...content.home.hero, id: "nachalo" },
+    hero: { ...content.home.hero, id: "home" },
     trust: {
       label: content.trust.sectionLabel,
       points: content.trust.points.map((point, index) => ({
@@ -42,14 +42,14 @@ export function assembleHomePageViewModel(
       })),
     },
     services: {
-      id: "uslugi",
+      id: "services",
       label: content.services.sectionLabel,
       title: content.services.title,
       text: content.services.lead,
       items: mapServiceItems(content.services.items),
     },
     process: {
-      id: "protses",
+      id: "process",
       label: content.home.process.label,
       title: content.home.process.title,
       text: content.home.process.text,
@@ -63,7 +63,7 @@ export function assembleHomePageViewModel(
         text: step.text,
       })),
     },
-    finalCta: { ...content.home.finalCta, id: "kontakti-cta" },
+    finalCta: { ...content.home.finalCta, id: "contacts-cta" },
     projects: {
       label: content.projects.sectionLabel,
       title: content.projects.title,

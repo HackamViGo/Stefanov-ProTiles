@@ -19,7 +19,7 @@ A star marks a recommendation brought with the question. A star is not a decisio
 - **A1** Placeholder project photos are in `public/media`. Original photos come after the look and the behavior are ready.
 - **A2** No before/after pairs were in the source. The same `public/media` files are the placeholders.
 - **A3** The mark is `src/theme/brand.css`.
-- **A4** A. The full price list is `content/pricelist.json`.
+- **A4** A. The full price list is `content/list-of-prices.json`.
 - **A6** A. EUR only.
 - **A7** A. Prices include VAT.
 - **A8** A. The price is labor.
@@ -38,7 +38,7 @@ A star marks a recommendation brought with the question. A star is not a decisio
 - **A9 Facts.** Deferred until the site is ready. Years of experience, Germany (where, how long), standards (DIN 18352?), certificates.
 - **D2 Domain.** Chosen when the project is deployed on Vercel.
 - **D4** Dev, preview, and prod come after D2.
-- **D6** Screenshots with Playwright come when the UI is ready.
+- **D6** Route screenshots in the browser come when the UI is ready.
 
 ## B. Calculator
 
