@@ -217,6 +217,8 @@ export function allowPreToolUse() {
 }
 
 /**
+ * Writes deny JSON to stdout then exits the process — callers never return (exit code 2).
+ *
  * @param {string} agentMessage
  * @param {string} [userMessage]
  * @returns {never}

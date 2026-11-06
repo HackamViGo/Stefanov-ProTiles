@@ -2,7 +2,11 @@
 /**
  * preToolUse: deny edits to paths listed in another task's lock file.
  * Allows edits under .agent/ and paths locked only by the sole active task stem.
- * Runs for all tools (no matcher); non-edit tools exit early when no path is extracted.
+ * Runs for all tools (no matcher in hooks.json); non-edit tools exit early when no path is extracted.
+ *
+ * Control flow: deny never runs after allow in the same invocation — `evaluateEditLock` only
+ * returns decisions; `finishDeny` calls `denyPreToolUse` which `process.exit(2)` (see agent-lib).
+ * The try/catch path only calls `finishDeny`, so there is no unreachable code after deny.
  */
 
 import {
@@ -56,6 +60,8 @@ function finishAllow() {
 }
 
 /**
+ * Wraps deny so the type checker sees termination (actual exit is inside denyPreToolUse).
+ *
  * @param {string} agentMessage
  * @param {string} [userMessage]
  * @returns {never}

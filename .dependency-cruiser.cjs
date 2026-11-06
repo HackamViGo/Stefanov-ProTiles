@@ -61,11 +61,15 @@ module.exports = {
       from: { path: "^src/components/molecules" },
       to: { path: "^src/components/(organisms|templates)" },
     },
+    // Same-domain folder is one segment under molecules/ (e.g. calculator/). The rule uses
+    // dependency-cruiser group matching: captures in from.path are substituted into to.path
+    // and to.pathNot ($1 = that folder name). This is not a JavaScript RegExp backreference;
+    // see matchers.mjs replaceGroupPlaceholders in dependency-cruiser.
     {
       name: "molecules-no-cross-folder",
       severity: SEV,
       comment:
-        "A molecule does not import molecules from another domain folder. pathNot $1 = capture from from.path (dependency-cruiser group matching, not a regex backreference).",
+        "A molecule does not import molecules from another domain folder. $1 in to.path/to.pathNot is filled from the from.path capture group (see dependency-cruiser group matching; not JavaScript RegExp \\1).",
       from: { path: "^src/components/molecules/([^/]+)/" },
       to: {
         path: "^src/components/molecules/([^/]+)/",

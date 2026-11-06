@@ -120,6 +120,8 @@ if (activeStem) {
 
 parts.push(STOP_FOLLOWUP_COMMIT_DISCLAIMER);
 
+// Cursor expects hook stdout then a clean exit; exit(0) matches other hooks here and
+// avoids relying on implicit Node exit code when the event loop is empty.
 process.stdout.write(
   JSON.stringify({
     followup_message: parts.join(" "),
