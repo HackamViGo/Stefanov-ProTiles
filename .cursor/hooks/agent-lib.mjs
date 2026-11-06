@@ -219,6 +219,7 @@ export function allowPreToolUse() {
 /**
  * @param {string} agentMessage
  * @param {string} [userMessage]
+ * @returns {never}
  */
 export function denyPreToolUse(agentMessage, userMessage) {
   const payload = {

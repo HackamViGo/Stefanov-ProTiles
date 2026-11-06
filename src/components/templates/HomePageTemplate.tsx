@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — arranges the home organisms. Slots are filled by the page.
+ * @file arranges the home organisms. Slots are filled by the page.
  */
 
 import type { ReactElement } from "react";
@@ -14,6 +14,8 @@ import { CtaBanner } from "../organisms/shared/CtaBanner";
 
 /**
  * Arranges the home page sections (shell is in the layout).
+ *
+ * @param props - Home page view model from Logic.
  */
 export function HomePageTemplate(props: HomePageViewModel): ReactElement {
   return (

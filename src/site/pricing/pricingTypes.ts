@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — pricing catalog types aligned with content/list-of-prices.json.
+ * @file pricing catalog types aligned with content/list-of-prices.json.
  */
 
 type CatalogUnit = "m2" | "linear_m" | "item" | "fixed" | "percent";

@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — empty-state note for list pages.
+ * @file empty-state note for list pages.
  */
 
 import type { ReactElement, ReactNode } from "react";

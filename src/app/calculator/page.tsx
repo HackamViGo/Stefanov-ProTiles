@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — calculator route.
+ * @file calculator route.
  */
 
 import type { ReactElement } from "react";
@@ -8,6 +8,7 @@ import { CalculatorPageTemplate } from "../../components/templates/CalculatorPag
 import { loadCalculatorPage } from "../../site/calculator/loadCalculatorPage";
 import { loadDocumentTitle } from "../../site/chrome/loadSiteMeta";
 
+/** Supplies the document title for the calculator page in site chrome. */
 export function generateMetadata(): Metadata {
   return { title: loadDocumentTitle("calculator") };
 }

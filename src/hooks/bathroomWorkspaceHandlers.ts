@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — pure handlers for bathroom calculator workspace state.
+ * @file pure handlers for bathroom calculator workspace state.
  */
 
 import {
@@ -21,6 +21,9 @@ type BathroomWorkspaceSetters = {
 
 /**
  * Creates category and step handlers for the bathroom calculator workspace.
+ *
+ * @param setters - React state setters for category, step, and answers.
+ * @returns Handlers wired to the bathroom flow steps.
  */
 export function createBathroomWorkspaceHandlers(
   setters: BathroomWorkspaceSetters,

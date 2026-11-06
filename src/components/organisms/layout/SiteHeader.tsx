@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — fixed bar with the brand, navigation, theme, and a contact button.
+ * @file fixed bar with the brand, navigation, theme, and a contact button.
  */
 "use client";
 
@@ -21,6 +21,8 @@ type HeaderLink = { href: string; label: string };
 
 /**
  * Renders the site header.
+ *
+ * @param props - Brand lockup, nav links, contact CTA, skip link, and theme menu labels.
  */
 export function SiteHeader(props: {
   brandLockup: SiteBrandLockup;

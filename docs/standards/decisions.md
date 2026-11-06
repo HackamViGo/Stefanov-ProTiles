@@ -9,6 +9,7 @@ owner: human
 applies_to: ["docs/decisions/**"]
 related:
   - ../templates/decision.md
+  - ../schemas/decision.schema.yaml
   - naming.md
 ---
 
@@ -16,6 +17,6 @@ related:
 
 A decision that is expensive to change later is an ADR. A decision that is cheap to change stays in the design system or the relevant standard. Button color and the number of cards in a grid are cheap. They are not ADRs.
 
-An ADR uses `docs/templates/decision.md`. The file name is `ADR-NNNN-kebab-title.md`. `id` is `ADR-NNNN`. The name rule is in `naming.md`.
+An ADR uses `docs/templates/decision.md` and `docs/schemas/decision.schema.yaml`. The file name is `ADR-NNNN-kebab-title.md`. `id` is `ADR-NNNN`. The name rule is in `naming.md`.
 
 No ADR is written yet.

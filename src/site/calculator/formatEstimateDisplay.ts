@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — formats calculator estimates for display.
+ * @file formats calculator estimates for display.
  */
 
 import { loadPricingDisplayLabels } from "../pricing/loadPricingDisplayLabels";
@@ -15,6 +15,9 @@ const eurFormatter = new Intl.NumberFormat("bg-BG", {
 
 /**
  * Formats minor currency units as EUR.
+ *
+ * @param amountMinor - Amount in minor currency units (cents).
+ * @returns Locale-formatted EUR string.
  */
 export function formatMinorEur(amountMinor: number): string {
   return eurFormatter.format(amountMinor / 100);
@@ -22,6 +25,9 @@ export function formatMinorEur(amountMinor: number): string {
 
 /**
  * Formats one estimate line for the summary table.
+ *
+ * @param line - Estimate line with labor pricing kind.
+ * @returns Code, label, and display price label for the row.
  */
 export function formatEstimateLineDisplay(line: EstimateLineItem): {
   code: string;
@@ -71,6 +77,9 @@ export function formatEstimateLineDisplay(line: EstimateLineItem): {
 
 /**
  * Builds display rows and subtotal label for a pricing estimate.
+ *
+ * @param estimate - Pricing estimate with line items and summary.
+ * @returns Table rows, formatted subtotal, quotation flag, and disclaimer.
  */
 export function formatPricingEstimateDisplay(estimate: PricingEstimate): {
   lines: { code: string; labelBg: string; priceLabel: string }[];
@@ -88,6 +97,9 @@ export function formatPricingEstimateDisplay(estimate: PricingEstimate): {
 
 /**
  * Returns labor subtotal in minor units (for tests and diagnostics).
+ *
+ * @param estimate - Pricing estimate whose lines are summed.
+ * @returns Total priced labor in minor currency units.
  */
 export function estimateLaborSubtotalMinor(estimate: PricingEstimate): number {
   return estimate.lineItems.reduce(

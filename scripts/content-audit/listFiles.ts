@@ -1,5 +1,5 @@
 /**
- * @file docs/standards/testing.md — walk repo trees for audit scanners.
+ * @file walk repo trees for audit scanners.
  */
 
 import { readdirSync, statSync } from "node:fs";

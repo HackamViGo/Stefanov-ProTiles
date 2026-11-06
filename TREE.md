@@ -9,7 +9,9 @@ owner: human
 related:
   - ARCHITECTURE.md
   - DESIGN-SYSTEM.md
+  - UI-LOGIC-DATA.md
   - docs/standards/naming.md
+  - docs/standards/secrets.md
   - docs/schemas/document.schema.yaml
   - scripts/validate-frontmatter.ts
   - .dependency-cruiser.cjs

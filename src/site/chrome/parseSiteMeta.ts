@@ -1,5 +1,5 @@
 /**
- * @file ARCHITECTURE.md — validates site-meta.json before layout metadata uses it.
+ * @file validates site-meta.json before layout metadata uses it.
  */
 
 import type {
@@ -33,6 +33,7 @@ function assertNonEmptyString(
  *
  * @param raw - Parsed site-meta.json.
  * @returns Site-wide metadata copy for document titles and SEO.
+ * @throws {Error} When required fields are missing or invalid.
  */
 export function parseSiteMeta(raw: unknown): SiteMetaViewModel {
   if (typeof raw !== "object" || raw === null) {

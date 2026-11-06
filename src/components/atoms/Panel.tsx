@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — quiet bordered note.
+ * @file quiet bordered note.
  */
 
 import type { ReactElement, ReactNode } from "react";

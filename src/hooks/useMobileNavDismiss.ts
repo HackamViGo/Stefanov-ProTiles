@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — closes the mobile nav on Escape or outside pointer.
+ * @file closes the mobile nav on Escape or outside pointer.
  */
 "use client";
 
@@ -7,6 +7,10 @@ import { useEffect } from "react";
 
 /**
  * While the mobile menu is open, Escape and outside clicks call onClose.
+ *
+ * @param open - Whether the mobile navigation panel is visible.
+ * @param menuId - DOM id of the panel element for hit testing.
+ * @param onClose - Callback invoked when the menu should close.
  */
 export function useMobileNavDismiss(
   open: boolean,

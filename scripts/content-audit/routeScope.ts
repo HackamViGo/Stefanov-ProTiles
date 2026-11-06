@@ -1,5 +1,5 @@
 /**
- * @file docs/standards/testing.md — map files to page phases for localize output.
+ * @file map files to page phases for localize output.
  */
 
 const PREFIX_SCOPES: { prefix: string; scope: string }[] = [

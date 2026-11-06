@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — contacts route view model.
+ * @file contacts route view model.
  */
 
 import type { ContactsPageViewModel } from "../../contracts/marketingPages";
@@ -10,6 +10,8 @@ import { parseContactsJson } from "./contactsPageTypes";
 
 /**
  * Builds the contacts page view model.
+ *
+ * @returns Hero, channels, service categories, and form copy.
  */
 export function loadContactsPage(): ContactsPageViewModel {
   const pages = parsePagesData(readContentJson("content/page-hero.json"));

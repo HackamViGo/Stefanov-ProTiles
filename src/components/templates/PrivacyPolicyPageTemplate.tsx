@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — privacy policy page layout.
+ * @file privacy policy page layout.
  */
 
 import type { ReactElement } from "react";
@@ -9,6 +9,8 @@ import { ProseSection } from "../organisms/shared/ProseSection";
 
 /**
  * Arranges the privacy policy hero and body copy.
+ *
+ * @param props - Privacy policy page view model from Logic.
  */
 export function PrivacyPolicyPageTemplate(
   props: PrivacyPolicyPageViewModel,

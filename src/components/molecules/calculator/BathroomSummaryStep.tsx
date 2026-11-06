@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — bathroom calculator summary step.
+ * @file bathroom calculator summary step.
  */
 "use client";
 
@@ -17,6 +17,11 @@ type BathroomSummaryCopy = {
   contactsButtonBg: string;
 };
 
+/**
+ * Renders the bathroom estimate summary with restart and contact actions.
+ *
+ * @param props - Summary copy, estimate data, loading flag, restart label, and restart handler.
+ */
 export function BathroomSummaryStep(props: {
   summary: BathroomSummaryCopy;
   estimate: BathroomEstimateDisplay | null;

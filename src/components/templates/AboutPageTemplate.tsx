@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — about page layout.
+ * @file about page layout.
  */
 
 import type { ReactElement } from "react";
@@ -9,6 +9,8 @@ import { ProseSection } from "../organisms/shared/ProseSection";
 
 /**
  * Arranges the about page hero and articles.
+ *
+ * @param props - About page view model from Logic.
  */
 export function AboutPageTemplate(props: AboutPageViewModel): ReactElement {
   return (

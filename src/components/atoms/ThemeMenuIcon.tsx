@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — icons for the three theme choices.
+ * @file icons for the three theme choices.
  */
 
 import type { ReactElement } from "react";
@@ -7,6 +7,8 @@ import type { ThemeChoice } from "../../contracts/themeChoice";
 
 /**
  * Renders the icon for one theme choice.
+ *
+ * @param props - Theme mode whose glyph to display.
  */
 export function ThemeMenuIcon(props: { mode: ThemeChoice }): ReactElement {
   if (props.mode === "light") {

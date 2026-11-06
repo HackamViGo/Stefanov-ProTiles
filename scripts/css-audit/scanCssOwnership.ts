@@ -1,6 +1,5 @@
 /**
- * @file Detect-only CSS file-ownership audit.
- * Partitioned from color/token rules — no overlapping findings.
+ * @file scans site CSS for selectors hosted in the wrong file.
  */
 
 import { readFileSync } from "node:fs";

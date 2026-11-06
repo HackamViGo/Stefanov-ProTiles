@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — loads shared pricing display copy from Data.
+ * @file loads shared pricing display copy from Data.
  */
 
 import { readContentJson } from "../shared/readContentJson";
@@ -10,6 +10,9 @@ let cached: PricingDisplayLabels | undefined;
 
 /**
  * Returns validated pricing display labels (cached after first read).
+ * Uses {@link readContentJson} and {@link parsePricingDisplayLabels}.
+ *
+ * @returns Labels from content/pricing-display-labels.json.
  */
 export function loadPricingDisplayLabels(): PricingDisplayLabels {
   if (cached === undefined) {

@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — inquiry API door.
+ * @file inquiry API door.
  */
 
 import { NextResponse } from "next/server";

@@ -1,6 +1,5 @@
 /**
- * @file Fail CI when site CSS selectors are unused in src/ TSX/TS.
- * Uses PurgeCSS rejected list (Context7 /fullhuman/purgecss).
+ * @file fails CI when site CSS selectors are unused in src TS/TSX.
  */
 
 import { readdirSync } from "node:fs";

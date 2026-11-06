@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — bathroom package estimate from catalog and input.
+ * @file bathroom package estimate from catalog and input.
  */
 
 import type { BathroomEstimateCopy } from "../../contracts/calculator/bathroomFlowCopy";
@@ -82,6 +82,11 @@ function appendDemolitionSkipLine(
 
 /**
  * Computes a bathroom package estimate using the shared pricing catalog.
+ *
+ * @param catalog - Tariff snapshot with catalog rows for line pricing.
+ * @param input - Bathroom calculator answers and optional extras.
+ * @param estimateCopy - Display labels for context-only estimate rows.
+ * @returns Priced line items and summary flags for the bathroom package.
  */
 export function calculateBathroomEstimate(
   catalog: CalculatorCatalogSnapshot,

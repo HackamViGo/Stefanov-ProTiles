@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — anthracite footer with the brand, navigation, and the year.
+ * @file anthracite footer with the brand, navigation, and the year.
  */
 
 import Link from "next/link";

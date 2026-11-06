@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — pure bathroom flow answer mapping (no catalog, no I/O).
+ * @file pure bathroom flow answer mapping (no catalog, no I/O).
  */
 
 import type {
@@ -25,7 +25,10 @@ const TILE_PACKAGE_FLAGS: Record<
 };
 
 /**
- * Returns representative floor area for a band (calculator floor-area bands).
+ * Maps a floor-area band id to its representative square meters.
+ *
+ * @param bandId - Selected small, medium, or large band.
+ * @returns Floor area in square meters for the band.
  */
 export function bathroomFloorAreaFromBand(
   bandId: BathroomFlowAnswers["floorBandId"],
@@ -44,6 +47,9 @@ function buildQuotationFlags(
 
 /**
  * Builds calculator input from bathroom flow answers.
+ *
+ * @param answers - Current bathroom wizard selections.
+ * @returns Input payload for the bathroom package estimator.
  */
 export function buildBathroomCalculatorInput(
   answers: BathroomFlowAnswers,
@@ -58,6 +64,10 @@ export function buildBathroomCalculatorInput(
 
 /**
  * Applies a floor band choice and syncs floor area.
+ *
+ * @param current - Answers before the band change.
+ * @param bandId - New floor band id.
+ * @returns Updated answers with band and synced area.
  */
 export function applyBathroomFloorBand(
   current: BathroomFlowAnswers,
@@ -72,6 +82,10 @@ export function applyBathroomFloorBand(
 
 /**
  * Applies a tile package choice.
+ *
+ * @param current - Answers before the package change.
+ * @param tilePackageNote - New tile package id.
+ * @returns Updated answers with the new package note.
  */
 export function applyBathroomTilePackage(
   current: BathroomFlowAnswers,
@@ -82,6 +96,8 @@ export function applyBathroomTilePackage(
 
 /**
  * Default answers for a new bathroom flow session.
+ *
+ * @returns Initial medium-band answers with standard tile package.
  */
 export function createDefaultBathroomAnswers(): BathroomFlowAnswers {
   const floorBandId = "medium";

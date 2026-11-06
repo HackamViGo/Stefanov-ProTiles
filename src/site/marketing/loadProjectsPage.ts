@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — projects route view model.
+ * @file projects route view model.
  */
 
 import type { ProjectsPageViewModel } from "../../contracts/marketingPages";

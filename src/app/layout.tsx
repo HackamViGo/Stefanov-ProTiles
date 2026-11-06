@@ -1,5 +1,5 @@
 /**
- * @file ARCHITECTURE.md — the document shell, type, theme boot, and site chrome.
+ * @file the document shell, type, theme boot, and site chrome.
  */
 
 import type { ReactElement, ReactNode } from "react";

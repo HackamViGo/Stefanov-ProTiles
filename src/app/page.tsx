@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — home route: reads Data through Logic, fills the template.
+ * @file home route: reads Data through Logic, fills the template.
  */
 
 import type { ReactElement } from "react";
@@ -8,6 +8,7 @@ import { HomePageTemplate } from "../components/templates/HomePageTemplate";
 import { loadDocumentTitle } from "../site/chrome/loadSiteMeta";
 import { loadHomePage } from "../site/marketing/loadHomePage";
 
+/** Supplies the document title for the public home page in site chrome. */
 export function generateMetadata(): Metadata {
   return { title: loadDocumentTitle("home") };
 }

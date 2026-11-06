@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — a masonry of project cards, or a note when the list is empty.
+ * @file a masonry of project cards, or a note when the list is empty.
  */
 
 import type { ReactElement } from "react";

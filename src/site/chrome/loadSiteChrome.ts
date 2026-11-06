@@ -1,5 +1,5 @@
 /**
- * @file ARCHITECTURE.md — header and footer props for the app shell.
+ * @file header and footer props for the app shell.
  */
 
 import type { SiteChromeViewModel } from "../../contracts/siteChrome";

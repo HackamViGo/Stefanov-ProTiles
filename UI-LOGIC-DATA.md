@@ -10,6 +10,9 @@ related:
   - ARCHITECTURE.md
   - DESIGN-SYSTEM.md
   - TREE.md
+  - docs/standards/error-handling.md
+  - docs/standards/secrets.md
+  - docs/superpowers/plans/2026-11-04-remaining-marketing-routes.md
   - project.config.json
   - .dependency-cruiser.cjs
   - src/app/page.tsx

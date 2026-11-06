@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — price-list page layout.
+ * @file price-list page layout.
  */
 
 import type { ReactElement } from "react";
@@ -10,6 +10,8 @@ import { PageHero } from "../organisms/shared/PageHero";
 
 /**
  * Arranges the price-list hero, note, and catalog blocks.
+ *
+ * @param props - Price-list page view model from Logic.
  */
 export function PriceListPageTemplate(
   props: PriceListPageViewModel,

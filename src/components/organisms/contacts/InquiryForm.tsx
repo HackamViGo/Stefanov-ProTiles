@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — client inquiry form posting to the API door.
+ * @file client inquiry form posting to the API door.
  */
 "use client";
 
@@ -13,6 +13,8 @@ import { InquiryFormFields } from "../../molecules/InquiryFormFields";
 
 /**
  * Renders the inquiry form.
+ *
+ * @param props - Service categories and field labels from Logic.
  */
 export function InquiryForm(props: {
   serviceCategories: { value: string; label: string }[];

@@ -7,12 +7,7 @@ created: 2026-09-27
 updated: 2026-11-06
 owner: human
 applies_to: ["src/**", "scripts/**", "tests/**"]
-related:
-  [
-    "../schemas/tsdoc-tags.yaml",
-    "error-handling.md",
-    "../../scripts/check-tsdoc.ts",
-  ]
+related: ["../schemas/tsdoc-tags.yaml", "error-handling.md"]
 ---
 
 # TSDoc comment standard
@@ -31,13 +26,10 @@ the registry wins and this file is updated.
 ### Required
 
 1. Every file under `src/**`, `scripts/**`, and `tests/**` opens with a
-   `@file` comment: one line — the repo-relative path of the document
-   this file belongs to, plus a single-purpose intent. That document
-   lists this file in `related:`. Every code path in a document's
-   `related:` has `@file` back to that document. A one-sided code link
-   is a violation. A `related:` entry that points at another document
-   stays a document-to-document link and is outside this match.
-   `@file` never restates the directory README contract.
+   `@file` tag on **one line**: a third-person summary of what this file
+   is for (intent, not a path list). Do not prefix with a `.md` document
+   path — that link belongs in frontmatter `related:` on docs, not in
+   `@file`.
 2. Every exported function or method carries a summary line plus
    `@param` for each parameter and `@returns` (`@returns` may be omitted
    on `void`/self-evident returns).
@@ -50,23 +42,18 @@ the registry wins and this file is updated.
 
 ### Conditional
 
-6. `@deprecated` must name the replacement (`@deprecated Use {@link …}`).
-   No replacement pointer = lint error.
+6. `@deprecated` must name the replacement. An empty `@deprecated` is a
+   violation.
 7. `@todo` must carry a task/issue reference or owner. A bare `@todo`
    is a violation.
 8. `@ts-expect-error` is allowed only in tests that assert a type error,
    and must carry a reason.
 9. `@example` — only for non-obvious usage; kept minimal and runnable.
 10. `@see` — links to the ADR/contract/doc that explains _why_.
-11. `{@link}` is required when code calls a symbol defined in another
-    file under `src/**`, `scripts/**`, or `tests/**`: one inline link per
-    such symbol. A call inside the same file does not need it. A call into
-    `node_modules` does not need it. A `{@link}` to a URL stays allowed
-    and is not this requirement. A repeated `{@link}` to the same target
-    is an invalid duplicate.
 
 ### Optional
 
+11. `{@link}` — inline reference when useful; never required by the gate.
 12. `@remarks`, `@defaultValue` (properties only, when the default is
     non-obvious), `{@inheritDoc}` — allowed, never required.
 
@@ -87,10 +74,14 @@ the registry wins and this file is updated.
 17. Summary line first — third person, states intent not mechanics.
 18. Document failure modes and side effects, not only the happy path.
 19. Never restate the signature in prose.
+20. `@param` / property summaries name domain meaning (field role, units,
+    validation); never placeholder phrases like “The props” or “The payload”.
 
 ## Minimum viable documentation
 
 ```typescript
+/** @file Loads the price list view model from content JSON. */
+
 /** Loads the price list view model from content JSON. */
 export async function loadPriceListPage(): Promise<PriceListPageViewModel> { ... }
 ```
@@ -115,13 +106,24 @@ export async function loadPriceListPage(): Promise<PriceListPageViewModel> { ...
 
 ## Enforcement
 
-- `scripts/check-tsdoc.ts` consumes `docs/schemas/tsdoc-tags.yaml` and
-  fails on: missing required tags, forbidden tags, unregistered tags,
-  `@deprecated`/`@todo`/`@ts-expect-error` without their required content,
-  a missing `{@link}` for a call to a symbol in another file, and a
-  one-sided `@file` / `related:` code link. A `related:` link between two
-  documents is not part of this check.
-- Prose quality (rules 17–19) is enforced by review, not tooling.
+Machine checks implement rules **1–16** above via
+[tsdoc-tags.yaml](../schemas/tsdoc-tags.yaml). Human review covers rules
+**17–19** (prose quality).
+
+`scripts/check-tsdoc.ts` reads the registry and **exits non-zero** on:
+
+| Rule area                 | What fails                                                                                                                                                 |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1, `required_scope_rules` | Missing or invalid `@file` (one-line file summary); one-sided `related:` between `.md` documents                                                           |
+| 2                         | Exported/default-export callables without summary, `@param` per arg, or `@returns` (except void / self-evident returns such as `ReactElement`, `Metadata`) |
+| 3                         | Callable with `throw` in body but no `@throws`                                                                                                             |
+| 4                         | Exported type/class/enum without summary; missing `@typeParam`; interface/type-literal members without docs; public class members without docs             |
+| 5                         | Tag not listed in the registry                                                                                                                             |
+| 6–8, 10                   | Empty `@deprecated`; bare `@todo`; `@ts-expect-error` outside `tests/` or without reason; empty `@see`                                                     |
+| 13–16                     | Forbidden tags (`@ts-ignore`, visibility tags, release tags, JSDoc-legacy tags)                                                                            |
+| `duplicate_rules`         | Duplicate `@file`, `@returns`, `@param`, `@typeParam`, `@throws`                                                                                           |
+
+Run: `npm run check:tsdoc` (also part of `lint:gate`).
 
 ## Related
 

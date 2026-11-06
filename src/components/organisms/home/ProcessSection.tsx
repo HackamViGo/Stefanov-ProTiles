@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — inverse band with text, a photo, and the steps.
+ * @file inverse band with text, a photo, and the steps.
  */
 
 import type { ReactElement } from "react";

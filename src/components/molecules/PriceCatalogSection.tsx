@@ -1,11 +1,13 @@
 /**
- * @file DESIGN-SYSTEM.md — one public section of the price catalog.
+ * @file one public section of the price catalog.
  */
 
 import type { ReactElement } from "react";
 
 /**
  * Renders a priced section table.
+ *
+ * @param props - Section id, heading, column headers, and priced line items.
  */
 export function PriceCatalogSection(props: {
   id: string;

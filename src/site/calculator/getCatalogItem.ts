@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — catalog row lookup for calculator estimates.
+ * @file catalog row lookup for calculator estimates.
  */
 
 import type {
@@ -9,6 +9,11 @@ import type {
 
 /**
  * Finds a catalog row by code or throws when missing.
+ *
+ * @param catalog - Tariff snapshot to search.
+ * @param code - Catalog item code.
+ * @returns Matching catalog row.
+ * @throws {Error} When no row exists for the code.
  */
 export function getCatalogItemOrThrow(
   catalog: CalculatorCatalogSnapshot,

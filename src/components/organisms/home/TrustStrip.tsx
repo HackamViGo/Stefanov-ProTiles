@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — three trust points in a row.
+ * @file three trust points in a row.
  */
 
 import type { ReactElement } from "react";

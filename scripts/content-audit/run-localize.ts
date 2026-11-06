@@ -1,5 +1,5 @@
 /**
- * @file docs/standards/testing.md — CLI to localize content-architecture violations by page scope.
+ * @file CLI to localize content-architecture violations by page scope.
  */
 
 import { formatFindingsByScope } from "./formatFindings";

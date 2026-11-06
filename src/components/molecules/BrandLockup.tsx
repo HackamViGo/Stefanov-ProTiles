@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — mark and words together.
+ * @file mark and words together.
  */
 
 import Link from "next/link";

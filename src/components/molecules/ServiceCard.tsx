@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — a linked card with a photo, a number, a title, and a short line.
+ * @file a linked card with a photo, a number, a title, and a short line.
  */
 
 import Link from "next/link";
@@ -7,6 +7,8 @@ import type { ReactElement } from "react";
 
 /**
  * Renders one service or project card.
+ *
+ * @param props - Link target, display index, title, text, and photo metadata.
  */
 export function ServiceCard(props: {
   href: string;

@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — hidden until focus, then leads to main.
+ * @file hidden until focus, then leads to main.
  */
 
 import type { ReactElement, ReactNode } from "react";

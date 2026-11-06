@@ -4,12 +4,14 @@ id: naming
 title: "Names — files, folders, code"
 status: draft
 created: 2026-11-04
-updated: 2026-11-04
+updated: 2026-11-06
 owner: human
 applies_to: ["**"]
 related:
   - ../../TREE.md
   - ../../DESIGN-SYSTEM.md
+  - decisions.md
+  - testing.md
 ---
 
 # Names
@@ -26,17 +28,24 @@ A new folder carries one concept. `utils`, `helpers`, `common`, and `misc` are n
 
 ## Files
 
-| What             | Form                                                       | Example                                                       |
-| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------- |
-| Component        | PascalCase, one name per file, matches the export          | `src/components/atoms/Button.tsx`                             |
-| Page and route   | kebab-case folder, fixed file name                         | `src/app/price-list/page.tsx`, `src/app/api/inquiry/route.ts` |
-| Logic and script | kebab-case                                                 | `src/site/calculator/total.ts`, `scripts/check-tsdoc.ts`      |
-| Data             | one English name, as in the tree                           | `content/pricelist.json`, `content/calculator/bathroom.json`  |
-| Style and config | as in the tree                                             | `src/theme/tokens.css`, `tailwind.config.ts`                  |
-| Standard         | kebab-case, `id` = the name without `.md`                  | `docs/standards/naming.md`                                    |
-| Schema           | kebab-case, suffix `.schema.yaml` when it is a JSON schema | `docs/schemas/document.schema.yaml`                           |
-| Decision         | `ADR-NNNN-kebab-title.md`                                  | `docs/decisions/ADR-0001-naming.md`                           |
-| Test             | the code file's name plus `.test.ts`, under `tests/`       | `tests/site/calculator/total.test.ts`                         |
+| What             | Form                                                       | Example                                                                  |
+| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Component        | PascalCase, one name per file, matches the export          | `src/components/atoms/Button.tsx`                                        |
+| Page and route   | kebab-case folder, fixed file name                         | `src/app/price-list/page.tsx`, `src/app/api/inquiry/route.ts`            |
+| Logic and script | kebab-case                                                 | `src/site/calculator/total.ts`, `scripts/check-tsdoc.ts`                 |
+| Data             | one English name, as in the tree                           | `content/pricelist.json`, `content/calculator/bathroom.json`             |
+| Style and config | as in the tree                                             | `src/theme/tokens.css`, `tailwind.config.ts`                             |
+| Standard         | kebab-case, `id` = the name without `.md`                  | `docs/standards/naming.md`                                               |
+| Schema           | kebab-case, suffix `.schema.yaml` when it is a JSON schema | `docs/schemas/document.schema.yaml`, `docs/schemas/decision.schema.yaml` |
+| Doc template     | kebab-case, name matches registered `kind`                 | `docs/templates/decision.md`                                             |
+| Decision         | `ADR-NNNN-kebab-title.md`                                  | `docs/decisions/ADR-0001-naming.md`                                      |
+| Test             | the code file's name plus `.test.ts`, under `tests/`       | `tests/site/calculator/total.test.ts`                                    |
+
+Every repo `.md` file (except exemptions in `document.schema.yaml`) carries YAML frontmatter that satisfies `docs/schemas/document.schema.yaml`.
+
+A document type that people fill from a template is a pair: `docs/templates/<kind>.md` and `docs/schemas/<kind>.schema.yaml`. The per-kind schema is stricter (fixed `kind`, no unknown frontmatter keys). Example: ADRs use `decision.md` and `decision.schema.yaml` (see `decisions.md`).
+
+The TSDoc standard pairs `docs/standards/tsdoc.md` with `docs/schemas/tsdoc-tags.yaml` for code comments (`check-tsdoc.ts`), not frontmatter on `.md` files.
 
 `page.tsx`, `route.ts`, `layout.tsx`, `loading.tsx`, `error.tsx`, and `not-found.tsx` are reserved Next names. They have a default export. Every other file has a named export and no default export.
 

@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — pill button, or the same atom as a link when it has a path.
+ * @file pill button, or the same atom as a link when it has a path.
  */
 
 import Link from "next/link";
@@ -11,6 +11,8 @@ function isAppPath(href: string): boolean {
 
 /**
  * Renders the primary, secondary, or text pill from the site stylesheet.
+ *
+ * @param props - Child label, variant, optional href, class name, CTA flag, and button type.
  */
 export function Button(props: {
   children: ReactNode;

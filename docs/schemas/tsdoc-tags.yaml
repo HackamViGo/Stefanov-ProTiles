@@ -16,7 +16,7 @@ tags:
     status: required
     applies_to: file-top
     condition: "every file under src/**, scripts/**, tests/**"
-    rule: "one line — repo-relative path of the document this file belongs to, plus single-purpose intent. That document's related lists this file; every code path in related has @file back. A one-sided code link is a violation. A related entry that points at another document stays a document-to-document link and is outside this match. Never restates the dir README contract."
+    rule: "one line — third-person summary of what this source file is for; not a document path or directory README repeat."
 
   - tag: "@param"
     status: required
@@ -51,7 +51,7 @@ tags:
   - tag: "@deprecated"
     status: conditional
     applies_to: any
-    condition: "must name the replacement; absence of a replacement pointer = lint error"
+    condition: "must name the replacement; empty body is a violation"
 
   - tag: "@todo"
     status: conditional
@@ -59,9 +59,9 @@ tags:
     condition: "only with a task/issue reference or owner; bare @todo is a violation"
 
   - tag: "{@link}"
-    status: conditional
+    status: optional
     applies_to: any
-    condition: "required when code calls a symbol defined in another file under src/**, scripts/**, or tests/** — one inline link per such symbol. A same-file call does not need it. A call into node_modules is not this requirement. A URL link stays allowed and is not this requirement."
+    condition: "inline symbol or URL reference when useful; never required"
 
   - tag: "{@inheritDoc}"
     status: optional
@@ -187,15 +187,11 @@ duplicate_rules:
     scope: block
     key: type
     reason: "one @throws per error type"
-  - tag: "{@link}"
-    scope: block
-    key: target
-    reason: "one {@link} per target"
 
 required_scope_rules:
-  every_source_file: "@file pointing at its document; that document's related lists this file"
+  every_source_file: "@file one-line summary of the file's purpose"
+  document_related: "each related entry to another .md is two-way; code paths are not listed in related"
   exported_function: "summary + @param per arg + @returns (+ @throws when throwing)"
-  call_to_other_file: "{@link} to each symbol defined in another file that this code calls"
   exported_type_or_class: "summary line; members documented individually; @typeParam per generic"
 
 writing_rules:

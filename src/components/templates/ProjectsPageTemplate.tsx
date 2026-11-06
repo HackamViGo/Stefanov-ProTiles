@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — projects page layout.
+ * @file projects page layout.
  */
 
 import type { ReactElement } from "react";
@@ -9,6 +9,8 @@ import { ProjectsEmptySection } from "../organisms/projects/ProjectsEmptySection
 
 /**
  * Arranges the projects page hero and empty note.
+ *
+ * @param props - Projects page view model from Logic.
  */
 export function ProjectsPageTemplate(
   props: ProjectsPageViewModel,

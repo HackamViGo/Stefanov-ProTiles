@@ -1,8 +1,10 @@
 /**
- * @file UI-LOGIC-DATA.md — home page view model shared by Logic and templates.
+ * @file home page view model shared by Logic and templates.
  */
 
+/** Props for the home route template. */
 export type HomePageViewModel = {
+  /** Hero section copy and imagery. */
   hero: {
     id: string;
     label: string;
@@ -17,10 +19,12 @@ export type HomePageViewModel = {
     photoSrc: string;
     photoAlt: string;
   };
+  /** Trust strip with numbered points. */
   trust: {
     label: string;
     points: { number: string; title: string; text: string }[];
   };
+  /** Services preview section. */
   services: {
     id: string;
     label: string;
@@ -35,6 +39,7 @@ export type HomePageViewModel = {
       photoAlt: string;
     }[];
   };
+  /** Process section with steps. */
   process: {
     id: string;
     label: string;
@@ -46,6 +51,7 @@ export type HomePageViewModel = {
     moreLabel?: string;
     steps: { number: string; title: string; text: string }[];
   };
+  /** Bottom call-to-action block. */
   finalCta: {
     id: string;
     label: string;
@@ -56,6 +62,7 @@ export type HomePageViewModel = {
     secondaryLabel: string;
     secondaryHref: string;
   };
+  /** Featured projects grid. */
   projects: {
     label: string;
     title: string;
@@ -70,6 +77,7 @@ export type HomePageViewModel = {
       tall?: boolean;
     }[];
   };
+  /** Testimonials carousel section. */
   testimonials: {
     label: string;
     title: string;

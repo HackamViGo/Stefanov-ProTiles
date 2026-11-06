@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — validates content/about.json.
+ * @file validates content/about.json.
  */
 
 import type { AboutPageViewModel } from "../../contracts/marketingPages";
@@ -41,6 +41,7 @@ function parseSection(
  *
  * @param raw - Parsed about.json.
  * @returns About page article sections.
+ * @throws {Error} When sections or required fields are invalid.
  */
 export function parseAboutData(raw: unknown): Pick<AboutPageViewModel, "sections"> {
   assertRecord(raw, "about.json");

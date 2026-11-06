@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — re-applies stored theme after App Router navigations.
+ * @file re-applies stored theme after App Router navigations.
  */
 "use client";
 

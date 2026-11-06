@@ -2,12 +2,13 @@ $schema: "https://json-schema.org/draft/2020-12/schema"
 title: Base document frontmatter
 description: >-
   Shared frontmatter contract for every Markdown file in the repo except
-  AGENTS.md, any README.md, anything under .cursor/, and anything under .artefacts/. Per-kind schemas
-  and must keep these
-  fields in sync. Consumed by scripts/validate-frontmatter.ts as a
-  first-pass shape check only; `additionalProperties: true` here is
-  intentional — closure (unknown-field rejection) is enforced by the
-  per-kind schema selected by `kind`.
+  AGENTS.md, any README.md, anything under .cursor/, and anything under .artefacts/.
+  Required fields here apply to all such files. A document type that authors fill
+  from docs/templates/<kind>.md also has docs/schemas/<kind>.schema.yaml; that
+  per-kind schema fixes `kind`, keeps these fields in sync, and sets
+  additionalProperties: false. Consumed by scripts/validate-frontmatter.ts.
+  `additionalProperties: true` on this base schema applies only when no per-kind
+  schema is registered for the file's `kind`.
 type: object
 required:
   - kind
@@ -28,7 +29,9 @@ properties:
       - contract
       - command
       - runbook
-    description: Registered document type. New kinds require a schema + template first.
+    description: >-
+      Registered document type. A templated kind is registered only as a pair:
+      docs/templates/<kind>.md and docs/schemas/<kind>.schema.yaml.
   id:
     type: string
     pattern: "^[a-z0-9-]+$"
@@ -57,10 +60,8 @@ properties:
     items:
       type: string
     description: >-
-      Relative links. An entry that points at another document is only
-      a document-to-document link and does not use @file. An entry that
-      points at code under src/**, scripts/**, or tests/** must be a
-      file whose @file points at this document, and every such @file
-      appears here. A one-sided code link is a violation. The code rule
-      does not change a link between two documents.
+      Relative links to other documents only. Each entry that resolves to
+      another `.md` file must be listed back on that document too; a
+      one-sided document link is a violation. Do not list code paths here —
+      code points at its document with `@file` instead.
 additionalProperties: true

@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — assembles parsed Data into the home view model.
+ * @file assembles parsed Data into the home view model.
  */
 
 import type { HomePageViewModel } from "../../contracts/homePage";

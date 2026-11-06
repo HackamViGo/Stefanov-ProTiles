@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — contacts page layout.
+ * @file contacts page layout.
  */
 
 import type { ReactElement } from "react";
@@ -10,6 +10,8 @@ import { PageHero } from "../organisms/shared/PageHero";
 
 /**
  * Arranges the contacts hero with channels and the inquiry form.
+ *
+ * @param props - Contacts page view model from Logic.
  */
 export function ContactsPageTemplate(
   props: ContactsPageViewModel,

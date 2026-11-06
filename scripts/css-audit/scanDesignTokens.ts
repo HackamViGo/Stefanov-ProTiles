@@ -1,6 +1,5 @@
 /**
- * @file Detect-only design-token audit (unused, near-dupes, site tier leaks).
- * Never writes CSS. Used by tests/audit/designTokens.test.ts and run-design-tokens.ts.
+ * @file scans theme tokens and site CSS for architecture violations.
  */
 
 import { readFileSync, readdirSync } from "node:fs";

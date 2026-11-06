@@ -1,5 +1,5 @@
 /**
- * @file docs/standards/testing.md — smoke-call all page and chrome loaders.
+ * @file smoke-call all page and chrome loaders.
  */
 
 import { loadCalculatorPage } from "../../src/site/calculator/loadCalculatorPage";
@@ -30,6 +30,8 @@ const LOADERS: LoaderCall[] = [
 
 /**
  * Invokes every public loader; throws the first error with loader name attached.
+ *
+ * @throws {Error} When a loader throws or returns invalid data.
  */
 export function smokeSiteLoaders(): void {
   for (const loader of LOADERS) {

@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — interactive calculator workspace (client organism).
+ * @file interactive calculator workspace (client organism).
  */
 "use client";
 
@@ -75,6 +75,8 @@ function BathroomStepNav(props: {
 
 /**
  * Category picker and bathroom estimate flow.
+ *
+ * @param props - Categories, coming-soon copy, bathroom flow copy, and catalog snapshot.
  */
 export function CalculatorWorkspace(props: {
   categories: CalculatorCategory[];

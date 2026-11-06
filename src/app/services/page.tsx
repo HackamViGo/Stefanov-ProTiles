@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — services route.
+ * @file services route.
  */
 
 import type { ReactElement } from "react";
@@ -8,6 +8,7 @@ import { ServicesPageTemplate } from "../../components/templates/ServicesPageTem
 import { loadDocumentTitle } from "../../site/chrome/loadSiteMeta";
 import { loadServicesPage } from "../../site/marketing/loadServicesPage";
 
+/** Supplies the document title for the services page in site chrome. */
 export function generateMetadata(): Metadata {
   return { title: loadDocumentTitle("services") };
 }

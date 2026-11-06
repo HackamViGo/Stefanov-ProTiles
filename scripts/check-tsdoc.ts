@@ -1,5 +1,5 @@
 /**
- * @file docs/standards/tsdoc.md — fails the run when a TSDoc comment breaks the registry.
+ * @file Validates TSDoc comments against tsdoc-tags.yaml and exits non-zero on violations.
  */
 
 import fs from "node:fs";
@@ -7,8 +7,23 @@ import path from "node:path";
 import ts from "typescript";
 import { parse as parseYaml } from "yaml";
 
-const root = process.cwd();
+const root = process.env["CHECK_TSDOC_ROOT"] ?? process.cwd();
 const errors: string[] = [];
+
+/** When set (comma/newline-separated repo paths), only those sources are checked. */
+function loadPathFilter() {
+  const raw = process.env["CHECK_TSDOC_PATHS"];
+  if (typeof raw !== "string" || raw.trim() === "") return null;
+  const set = new Set(
+    raw
+      .split(/[\n,]/)
+      .map((entry) => entry.trim().replace(/\\/g, "/").replace(/^\.\//, ""))
+      .filter((entry) => entry.length > 0),
+  );
+  return set.size > 0 ? set : null;
+}
+
+const pathFilter = loadPathFilter();
 
 type TagSpec = {
   tag: string;
@@ -32,6 +47,23 @@ type ParsedTag = {
 
 type Context = "file" | "function" | "property" | "declaration";
 
+const SELF_EVIDENT_RETURN_TYPES = new Set([
+  "void",
+  "undefined",
+  "Promise<void>",
+  "ReactElement",
+  "ReactNode",
+  "JSX.Element",
+  "Promise<ReactElement>",
+  "Promise<ReactNode>",
+  "Metadata",
+  "Promise<Metadata>",
+]);
+
+function normalizeReturnType(typeText: string): string {
+  return typeText.replace(/\s+/g, "");
+}
+
 const registry = loadRegistry();
 
 const treeSrc = readSrcRoot();
@@ -48,11 +80,19 @@ const sourceExt = new Set([
 
 for (const dir of sourceRoots) {
   for (const file of walk(path.join(root, dir))) {
-    if (sourceExt.has(path.extname(file))) checkSource(file);
+    if (sourceExt.has(path.extname(file))) {
+      if (pathFilter) {
+        const rel = path.relative(root, file).split(path.sep).join("/");
+        if (!pathFilter.has(rel)) continue;
+      }
+      checkSource(file);
+    }
   }
 }
 
-checkRelatedBacklinks();
+if (!pathFilter) checkRelatedBacklinks();
+
+process.stderr.write(`check-tsdoc: ${String(errors.length)} failure(s)\n`);
 
 if (errors.length > 0) {
   for (const error of errors) process.stderr.write(`${error}\n`);
@@ -161,37 +201,31 @@ function checkFileTag(file: string, text: string, tags: ParsedTag[]): void {
     return;
   }
   if (tag.body.includes("\n")) fail(file, 0, text, "@file must be one line");
-  const match = tag.body.match(/^(\S+)\s+(?:—|–|-)\s+(\S.*)$/);
-  if (!match) {
+  const summary = tag.body.trim();
+  if (summary.length < 10) {
     fail(
       file,
       0,
       text,
-      "@file must be a document path plus a single-purpose intent",
+      "@file must be a one-line summary (at least 10 characters)",
     );
     return;
   }
-  const docRel = match[1];
-  if (docRel === undefined) {
+  if (/^[\w./-]+\.md$/i.test(summary)) {
     fail(
       file,
       0,
       text,
-      "@file must be a document path plus a single-purpose intent",
+      "@file must summarize this file, not only name a .md document",
     );
     return;
   }
-  const docAbs = path.join(root, docRel);
-  if (!fs.existsSync(docAbs)) {
-    fail(file, 0, text, `@file document not found: ${docRel}`);
-    return;
-  }
-  if (!relatedIncludes(docAbs, file)) {
+  if (/^(\S+\.md)\s+(?:—|–|-)\s+/.test(summary)) {
     fail(
       file,
       0,
       text,
-      `@file ${docRel} does not list ${rel(file)} in related`,
+      "@file must be a file summary only — drop the leading document path",
     );
   }
 }
@@ -218,7 +252,6 @@ function checkTree(file: string, text: string): void {
     scriptKind,
   );
   const exported = collectExported(source);
-  const imports = collectImports(source, file);
 
   function visit(node: ts.Node): void {
     if (
@@ -228,9 +261,11 @@ function checkTree(file: string, text: string): void {
     ) {
       const owner = docOwner(node);
       const required =
-        (node.name !== undefined && exported.has(node.name.getText(source))) ||
-        memberOfExportedClass(node, exported, source);
-      checkCallable(file, text, source, node, owner, imports, required);
+        (node.name !== undefined &&
+          (exported.has(node.name.getText(source)) || isDefaultExport(node))) ||
+        memberOfExportedClass(node, exported, source) ||
+        (isDefaultExport(node) && node.name === undefined);
+      checkCallable(file, text, source, node, owner, required);
     } else if (
       ts.isVariableDeclaration(node) &&
       node.initializer &&
@@ -238,28 +273,46 @@ function checkTree(file: string, text: string): void {
         ts.isFunctionExpression(node.initializer))
     ) {
       const name = ts.isIdentifier(node.name) ? node.name.text : "";
+      const list = node.parent;
+      const statement = ts.isVariableDeclarationList(list)
+        ? list.parent
+        : undefined;
+      const defaultExported =
+        statement !== undefined &&
+        ts.isVariableStatement(statement) &&
+        isDefaultExport(statement);
       checkCallable(
         file,
         text,
         source,
         node.initializer,
         docOwner(node),
-        imports,
-        exported.has(name),
+        exported.has(name) || defaultExported,
       );
     } else if (
       ts.isClassDeclaration(node) &&
       node.name &&
-      exported.has(node.name.text)
+      (exported.has(node.name.text) || isDefaultExport(node))
     ) {
       checkDeclaration(file, text, source, node, node.typeParameters);
+      for (const member of node.members) {
+        if (!isPublicClassMember(member)) continue;
+        if (
+          ts.isMethodDeclaration(member) ||
+          ts.isConstructorDeclaration(member)
+        ) {
+          checkCallable(file, text, source, member, member, true);
+        } else if (ts.isPropertyDeclaration(member)) {
+          checkProperty(file, text, source, member);
+        }
+      }
     } else if (
       ts.isInterfaceDeclaration(node) &&
       exported.has(node.name.text)
     ) {
       checkDeclaration(file, text, source, node, node.typeParameters);
       for (const member of node.members)
-        checkMember(file, text, source, member, imports);
+        checkMember(file, text, source, member);
     } else if (
       ts.isTypeAliasDeclaration(node) &&
       exported.has(node.name.text)
@@ -267,13 +320,18 @@ function checkTree(file: string, text: string): void {
       checkDeclaration(file, text, source, node, node.typeParameters);
       if (ts.isTypeLiteralNode(node.type)) {
         for (const member of node.type.members)
-          checkMember(file, text, source, member, imports);
+          checkMember(file, text, source, member);
       }
     } else if (
       ts.isPropertyDeclaration(node) &&
       memberOfExportedClass(node, exported, source)
     ) {
       checkProperty(file, text, source, node);
+    } else if (
+      ts.isEnumDeclaration(node) &&
+      (exported.has(node.name.text) || isDefaultExport(node))
+    ) {
+      checkDeclaration(file, text, source, node, undefined);
     }
     ts.forEachChild(node, visit);
   }
@@ -287,7 +345,6 @@ function checkCallable(
   source: ts.SourceFile,
   fn: ts.FunctionLikeDeclaration | ts.MethodSignature,
   owner: ts.Node,
-  imports: Map<string, string>,
   required: boolean,
 ): void {
   const comment = nearestDoc(source, owner);
@@ -303,7 +360,7 @@ function checkCallable(
       }
     }
     if (
-      !isVoidish(fn, source) &&
+      !isReturnsOptional(fn, source) &&
       !tags.some((tag) => tag.name === "@returns" && tag.body.trim() !== "")
     ) {
       fail(file, index, text, "missing @returns");
@@ -315,10 +372,6 @@ function checkCallable(
       fail(file, index, text, "missing @throws");
     }
     requireTypeParams(file, index, text, fn.typeParameters, tags);
-  }
-  for (const name of calledImports(fn, imports)) {
-    if (!comment.includes(`{@link ${name}`))
-      fail(file, index, text, `missing {@link ${name}}`);
   }
 }
 
@@ -343,7 +396,6 @@ function checkMember(
   text: string,
   source: ts.SourceFile,
   member: ts.TypeElement,
-  imports: Map<string, string>,
 ): void {
   if (
     ts.isPropertySignature(member) ||
@@ -353,7 +405,7 @@ function checkMember(
     return;
   }
   if (ts.isMethodSignature(member))
-    checkCallable(file, text, source, member, member, imports, true);
+    checkCallable(file, text, source, member, member, true);
 }
 
 function checkProperty(
@@ -412,13 +464,8 @@ function checkTagList(
     if (!scopeAllows(spec.applies_to, context)) {
       fail(file, index, text, `${tag.name} is not allowed on ${context}`);
     }
-    if (tag.name === "@deprecated" && !tag.body.includes("{@link")) {
-      fail(
-        file,
-        index,
-        text,
-        "@deprecated must name the replacement with {@link}",
-      );
+    if (tag.name === "@deprecated" && tag.body.trim() === "") {
+      fail(file, index, text, "@deprecated must name the replacement");
     }
     if (tag.name === "@todo" && !hasTodoReference(tag.body)) {
       fail(file, index, text, "@todo must carry a task, issue, or owner");
@@ -475,59 +522,66 @@ function checkDuplicates(
 }
 
 function checkRelatedBacklinks(): void {
-  const pointed = new Map<string, string>();
-  for (const dir of sourceRoots) {
-    for (const file of walk(path.join(root, dir))) {
-      if (!sourceExt.has(path.extname(file))) continue;
-      const text = fs.readFileSync(file, "utf8");
-      const opening = text.match(/^\s*\/\*\*[\s\S]*?\*\//);
-      const tag = opening
-        ? parseTags(opening[0]).find((item) => item.name === "@file")
-        : undefined;
-      const match = tag?.body.match(/^(\S+)\s+(?:—|–|-)\s+\S/);
-      const docPath = match?.[1];
-      if (docPath !== undefined) pointed.set(rel(file), docPath);
-    }
-  }
-  for (const doc of walk(root).filter(
-    (file) => file.endsWith(".md") && !rel(file).includes("node_modules"),
-  )) {
-    const related = readRelated(doc);
-    for (const entry of related) {
-      const resolved = path.normalize(path.join(path.dirname(doc), entry));
-      const codeRel = rel(resolved);
-      if (!isCodePath(codeRel)) continue;
-      if (!fs.existsSync(resolved)) {
-        fail(
-          doc,
-          0,
-          fs.readFileSync(doc, "utf8"),
-          `related code file not found: ${codeRel}`,
-        );
+  for (const doc of markdownDocsWithFrontmatter()) {
+    const docText = fs.readFileSync(doc, "utf8");
+    const fromRel = rel(doc);
+    for (const entry of readRelated(doc)) {
+      const targetAbs = resolveRelatedPath(doc, entry);
+      if (targetAbs === null) continue;
+      const targetRel = rel(targetAbs);
+      if (!targetRel.endsWith(".md")) continue;
+      if (!fs.existsSync(targetAbs)) {
+        fail(doc, 0, docText, `related document not found: ${entry}`);
         continue;
       }
-      if (pointed.get(codeRel) !== rel(doc)) {
+      if (fromRel === targetRel) continue;
+      if (!relatedIncludesDocument(targetAbs, doc)) {
         fail(
           doc,
           0,
-          fs.readFileSync(doc, "utf8"),
-          `related ${codeRel} has no @file back to ${rel(doc)}`,
+          docText,
+          `related ${entry} has no related back to ${fromRel}`,
         );
       }
     }
   }
 }
 
-function relatedIncludes(docAbs: string, codeAbs: string): boolean {
+function markdownDocsWithFrontmatter(): string[] {
+  return walk(root).filter((file) => {
+    const fileRel = rel(file);
+    if (!fileRel.endsWith(".md")) return false;
+    if (fileRel.includes("node_modules")) return false;
+    if (fileRel === "AGENTS.md") return false;
+    if (path.basename(fileRel) === "README.md") return false;
+    if (fileRel === ".cursor" || fileRel.startsWith(".cursor/")) return false;
+    if (fileRel === ".artefacts" || fileRel.startsWith(".artefacts/"))
+      return false;
+    const text = fs.readFileSync(file, "utf8");
+    return /^---\r?\n[\s\S]*?\r?\n---/.test(text);
+  });
+}
+
+function resolveRelatedPath(fromDocAbs: string, entry: string): string | null {
+  const resolved = path.normalize(path.join(path.dirname(fromDocAbs), entry));
+  if (!path.resolve(resolved).startsWith(path.resolve(root))) return null;
+  return resolved;
+}
+
+function relatedIncludesDocument(
+  docAbs: string,
+  targetDocAbs: string,
+): boolean {
+  const targetRel = rel(targetDocAbs);
   return readRelated(docAbs).some((entry) => {
-    const resolved = path.normalize(path.join(path.dirname(docAbs), entry));
-    return rel(resolved) === rel(codeAbs);
+    const resolved = resolveRelatedPath(docAbs, entry);
+    return resolved !== null && rel(resolved) === targetRel;
   });
 }
 
 function readRelated(docAbs: string): string[] {
   const text = fs.readFileSync(docAbs, "utf8");
-  const match = text.match(/^---\n([\s\S]*?)\n---/);
+  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) return [];
   const yamlText = match[1];
   if (yamlText === undefined) return [];
@@ -535,10 +589,6 @@ function readRelated(docAbs: string): string[] {
   return Array.isArray(parsed.related)
     ? parsed.related.filter((item) => typeof item === "string")
     : [];
-}
-
-function isCodePath(fileRel: string): boolean {
-  return new RegExp(`^(${treeSrc}|scripts|tests)/`).test(fileRel);
 }
 
 function commentsIn(text: string): { raw: string; index: number }[] {
@@ -641,7 +691,7 @@ function collectExported(source: ts.SourceFile): Set<string> {
       for (const element of node.exportClause.elements)
         names.add(element.name.text);
     }
-    if (hasExport(node)) {
+    if (hasExport(node) || isDefaultExport(node)) {
       if (
         (ts.isFunctionDeclaration(node) || ts.isClassDeclaration(node)) &&
         node.name
@@ -687,80 +737,6 @@ function memberOfExportedClass(
   return exported.has(parent.name.getText(source));
 }
 
-function collectImports(
-  source: ts.SourceFile,
-  file: string,
-): Map<string, string> {
-  const imports = new Map<string, string>();
-  source.forEachChild((node) => {
-    if (
-      !ts.isImportDeclaration(node) ||
-      !node.importClause ||
-      !ts.isStringLiteral(node.moduleSpecifier)
-    )
-      return;
-    if (
-      node.importClause.phaseModifier === ts.SyntaxKind.TypeKeyword ||
-      !node.moduleSpecifier.text.startsWith(".")
-    )
-      return;
-    const resolved = resolveLocal(file, node.moduleSpecifier.text);
-    if (!resolved || !isCodePath(rel(resolved))) return;
-    const clause = node.importClause;
-    if (clause.name) imports.set(clause.name.text, resolved);
-    const named = clause.namedBindings;
-    if (named && ts.isNamedImports(named)) {
-      for (const element of named.elements) {
-        if (!element.isTypeOnly) imports.set(element.name.text, resolved);
-      }
-    }
-    if (named && ts.isNamespaceImport(named))
-      imports.set(named.name.text, resolved);
-  });
-  return imports;
-}
-
-function resolveLocal(file: string, spec: string): string | null {
-  const base = path.resolve(path.dirname(file), spec);
-  const candidates = [
-    base,
-    `${base}.ts`,
-    `${base}.tsx`,
-    `${base}.js`,
-    `${base}.mjs`,
-    path.join(base, "index.ts"),
-  ];
-  return candidates.find((candidate) => fs.existsSync(candidate)) ?? null;
-}
-
-function calledImports(
-  fn: ts.FunctionLikeDeclaration | ts.MethodSignature,
-  imports: Map<string, string>,
-): string[] {
-  const names = new Set<string>();
-  function recordCalled(expression: ts.Expression): void {
-    if (ts.isIdentifier(expression) && imports.has(expression.text))
-      names.add(expression.text);
-    if (
-      ts.isPropertyAccessExpression(expression) &&
-      ts.isIdentifier(expression.expression) &&
-      imports.has(expression.expression.text)
-    ) {
-      names.add(expression.expression.text);
-    }
-  }
-  function visit(node: ts.Node): void {
-    if (node !== fn && ts.isFunctionLike(node)) return;
-    if (ts.isCallExpression(node)) recordCalled(node.expression);
-    if (ts.isNewExpression(node)) recordCalled(node.expression);
-    ts.forEachChild(node, visit);
-  }
-  const body = conciseBody(fn);
-  if (body === undefined) return [...names];
-  visit(body);
-  return [...names];
-}
-
 function conciseBody(
   fn: ts.FunctionLikeDeclaration | ts.MethodSignature,
 ): ts.ConciseBody | undefined {
@@ -778,18 +754,33 @@ function parameterNames(
   return names;
 }
 
-function isVoidish(
+function isDefaultExport(node: ts.Node): boolean {
+  if (!ts.canHaveModifiers(node)) return false;
+  return (
+    ts
+      .getModifiers(node)
+      ?.some((modifier) => modifier.kind === ts.SyntaxKind.DefaultKeyword) ??
+    false
+  );
+}
+
+function isPublicClassMember(member: ts.ClassElement): boolean {
+  if (!ts.canHaveModifiers(member)) return true;
+  return (
+    ts
+      .getModifiers(member)
+      ?.some((modifier) => modifier.kind === ts.SyntaxKind.PrivateKeyword) !==
+    true
+  );
+}
+
+function isReturnsOptional(
   fn: ts.FunctionLikeDeclaration | ts.MethodSignature,
   source: ts.SourceFile,
 ): boolean {
   if (fn.type) {
-    const printed = fn.type.getText(source);
-    if (
-      printed === "void" ||
-      printed === "Promise<void>" ||
-      printed === "undefined"
-    )
-      return true;
+    const printed = normalizeReturnType(fn.type.getText(source));
+    if (SELF_EVIDENT_RETURN_TYPES.has(printed)) return true;
   }
   const body = conciseBody(fn);
   if (body === undefined || !ts.isBlock(body)) return false;

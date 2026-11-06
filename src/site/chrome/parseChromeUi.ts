@@ -1,5 +1,5 @@
 /**
- * @file ARCHITECTURE.md — validates content/chrome-ui.json for the site shell.
+ * @file validates content/chrome-ui.json for the site shell.
  */
 
 import type { SiteChromeViewModel } from "../../contracts/siteChrome";

@@ -1,5 +1,5 @@
 /**
- * @file TREE.md — fails when a project .md file lacks valid document frontmatter.
+ * @file fails when a project .md file lacks valid document frontmatter.
  */
 
 import fs from "node:fs";

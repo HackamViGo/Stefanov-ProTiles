@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — a carousel of testimonial cards.
+ * @file a carousel of testimonial cards.
  */
 "use client";
 

@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — calculator page view model for the route and client workspace.
+ * @file calculator page view model for the route and client workspace.
  */
 
 import type { CalculatorPageViewModel } from "../../contracts/calculatorPage";
@@ -42,6 +42,8 @@ function readCalculatorPageData(): CalculatorPageData {
 
 /**
  * Loads the calculator page view model including bathroom workspace copy and catalog snapshot.
+ *
+ * @returns Hero copy, categories, bathroom flow, and catalog snapshot.
  */
 export function loadCalculatorPage(): CalculatorPageViewModel {
   const page = readCalculatorPageData();

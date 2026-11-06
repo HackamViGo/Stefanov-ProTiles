@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — direct phone and email sidebar.
+ * @file direct phone and email sidebar.
  */
 
 import type { ReactElement } from "react";

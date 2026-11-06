@@ -10,9 +10,9 @@ related:
   - TREE.md
   - ARCHITECTURE.md
   - UI-LOGIC-DATA.md
+  - docs/standards/naming.md
   - project.config.json
   - stylelint.config.mjs
-  - src/theme/tokens/README.md
   - src/app/globals.css
   - src/app/layout.tsx
   - src/hooks/useThemeChoice.ts

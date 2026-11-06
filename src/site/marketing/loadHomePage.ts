@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — maps Data files to the home template slots.
+ * @file maps Data files to the home template slots.
  */
 
 import type { HomePageViewModel } from "../../contracts/homePage";

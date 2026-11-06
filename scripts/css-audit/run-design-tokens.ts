@@ -1,8 +1,5 @@
 /**
- * @file CLI: design-token + CSS ownership audits (partitioned, no double-count).
- *
- * Color/token findings → scanDesignTokens
- * File ownership → scanCssOwnership
+ * @file CLI entry for design-token and CSS ownership audits.
  */
 
 import { formatCssOwnershipFindings } from "./cssOwnershipTypes";

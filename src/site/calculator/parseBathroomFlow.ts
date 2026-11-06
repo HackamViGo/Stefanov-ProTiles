@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — validates content/calculator/bathroom.json.
+ * @file validates content/calculator/bathroom.json.
  */
 
 import type { BathroomFlowCopyViewModel } from "../../contracts/calculator/bathroomFlowCopy";

@@ -1,5 +1,5 @@
 /**
- * @file CSS ownership gate — must stay empty findings.
+ * @file vitest gate that CSS ownership findings stay empty.
  */
 
 import { describe, expect, it } from "vitest";

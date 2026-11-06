@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — formats catalog labor prices for display.
+ * @file formats catalog labor prices for display.
  */
 
 import type { PricingDisplayLabels } from "./pricingDisplayLabels";

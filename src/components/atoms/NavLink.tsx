@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — a navigation link.
+ * @file a navigation link.
  */
 
 import Link from "next/link";
@@ -7,6 +7,8 @@ import type { ReactElement, ReactNode } from "react";
 
 /**
  * Renders one navigation link.
+ *
+ * @param props - Target href, active state, link text, and optional navigate handler.
  */
 export function NavLink(props: {
   href: string;

@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — calculator page layout with hero and workspace.
+ * @file calculator page layout with hero and workspace.
  */
 
 import type { ReactElement } from "react";
@@ -9,6 +9,8 @@ import { PageHero } from "../organisms/shared/PageHero";
 
 /**
  * Arranges the calculator hero and interactive workspace below it.
+ *
+ * @param props - Calculator page view model from Logic.
  */
 export function CalculatorPageTemplate(
   props: CalculatorPageViewModel,

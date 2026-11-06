@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — reads a JSON file from the Data column.
+ * @file reads a JSON file from the Data column.
  */
 
 import { readFileSync } from "node:fs";

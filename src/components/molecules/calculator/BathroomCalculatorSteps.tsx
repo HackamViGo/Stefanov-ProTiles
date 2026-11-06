@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — bathroom calculator choice steps.
+ * @file bathroom calculator choice steps.
  */
 "use client";
 
@@ -10,6 +10,11 @@ import type {
 } from "../../../contracts/calculator/types";
 import { CalculatorChoiceList } from "./CalculatorChoiceList";
 
+/**
+ * Renders the bathroom floor-band choice step.
+ *
+ * @param props - Step title, floor-band options, current selection, and select handler.
+ */
 export function BathroomFloorBandStep(props: {
   titleBg: string;
   choices: FlowChoiceOption[];
@@ -30,6 +35,11 @@ export function BathroomFloorBandStep(props: {
   );
 }
 
+/**
+ * Renders the bathroom tile-package choice step.
+ *
+ * @param props - Step title, package options, current selection, and select handler.
+ */
 export function BathroomTilePackageStep(props: {
   titleBg: string;
   choices: FlowChoiceOption[];

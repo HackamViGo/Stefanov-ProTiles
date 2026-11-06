@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — validates and accepts inquiry submissions.
+ * @file validates and accepts inquiry submissions.
  */
 
 import type { InquiryPayload, InquiryProcessResult } from "./inquiryTypes";

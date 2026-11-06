@@ -1,14 +1,14 @@
 /**
- * @file UI-LOGIC-DATA.md — view model for pricing-display-labels.json.
+ * @file view model for pricing-display-labels.json.
  */
 
 import type { PricingSectionId } from "./pricingTypes";
 
+/** Localized strings for catalog rows, estimates, and section headings. */
 export type PricingDisplayLabels = {
-  units: Record<
-    "m2" | "linear_m" | "item" | "fixed" | "percent",
-    string
-  >;
+  /** Unit suffix labels keyed by pricing unit id. */
+  units: Record<"m2" | "linear_m" | "item" | "fixed" | "percent", string>;
+  /** Copy used when rendering the public price list. */
   catalog: {
     prefixFrom: string;
     suffixLabor: string;
@@ -19,6 +19,7 @@ export type PricingDisplayLabels = {
     missingPrice: string;
     perUnitSeparator: string;
   };
+  /** Copy used when rendering calculator estimates. */
   estimate: {
     prefixFrom: string;
     complimentaryLabor: string;
@@ -26,5 +27,6 @@ export type PricingDisplayLabels = {
     inspectionRequired: string;
     quotationRequired: string;
   };
+  /** Section heading per {@link PricingSectionId}. */
   sectionLabels: Record<PricingSectionId, string>;
 };

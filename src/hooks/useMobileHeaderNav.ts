@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — matches desktop nav breakpoint in site/header.css.
+ * @file matches desktop nav breakpoint in site/header.css.
  */
 "use client";
 

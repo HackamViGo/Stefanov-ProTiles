@@ -1,0 +1,42 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: Decision (ADR) document frontmatter
+description: >-
+  Per-kind frontmatter for `kind: decision`. Paired with
+  docs/templates/decision.md. Keep base fields in sync with
+  document.schema.yaml. Consumed by scripts/validate-frontmatter.ts when
+  `kind` is decision.
+type: object
+required:
+  - kind
+  - id
+  - title
+  - status
+  - created
+  - updated
+properties:
+  kind:
+    type: string
+    const: decision
+  id:
+    type: string
+    pattern: "^ADR-[0-9]{4}$"
+    description: "Matches filename prefix; see naming.md"
+  title:
+    type: string
+    minLength: 1
+  status:
+    type: string
+    enum: [draft, active, deprecated]
+  created:
+    type: string
+    pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+  updated:
+    type: string
+    pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+  owner:
+    type: string
+  related:
+    type: array
+    items:
+      type: string
+additionalProperties: false

@@ -1,5 +1,5 @@
 /**
- * @file Design-token architecture gate — must stay empty findings.
+ * @file vitest gate that design-token findings stay empty.
  */
 
 import { describe, expect, it } from "vitest";

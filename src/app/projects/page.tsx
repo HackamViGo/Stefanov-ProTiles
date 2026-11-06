@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — projects route.
+ * @file projects route.
  */
 
 import type { ReactElement } from "react";
@@ -8,6 +8,7 @@ import { ProjectsPageTemplate } from "../../components/templates/ProjectsPageTem
 import { loadDocumentTitle } from "../../site/chrome/loadSiteMeta";
 import { loadProjectsPage } from "../../site/marketing/loadProjectsPage";
 
+/** Supplies the document title for the projects page in site chrome. */
 export function generateMetadata(): Metadata {
   return { title: loadDocumentTitle("projects") };
 }

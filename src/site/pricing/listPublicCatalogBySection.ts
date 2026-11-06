@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — groups public catalog rows by section.
+ * @file groups public catalog rows by section.
  */
 
 import { formatCatalogLaborPrice } from "./formatCatalogLaborPrice";
@@ -16,6 +16,7 @@ import { PRICING_SECTION_ORDER } from "./pricingTypes";
  * {@link formatCatalogLaborPrice} {@link PRICING_SECTION_ORDER}
  *
  * @param catalog - Parsed pricing catalog.
+ * @param labels - Display copy from {@link loadPricingDisplayLabels}.
  * @returns Ordered public sections with formatted price labels.
  */
 export function listPublicCatalogBySection(

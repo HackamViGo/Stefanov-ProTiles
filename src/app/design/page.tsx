@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — dev-only preview of the home page.
+ * @file dev-only preview of the home page.
  */
 
 import type { ReactElement } from "react";
@@ -9,6 +9,7 @@ import { HomePageTemplate } from "../../components/templates/HomePageTemplate";
 import { loadDocumentTitle } from "../../site/chrome/loadSiteMeta";
 import { loadHomePage } from "../../site/marketing/loadHomePage";
 
+/** Supplies noindex metadata and the home document title for the dev preview route. */
 export function generateMetadata(): Metadata {
   return {
     title: loadDocumentTitle("home"),

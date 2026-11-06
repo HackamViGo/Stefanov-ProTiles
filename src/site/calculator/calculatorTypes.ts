@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — calculator types (canonical definitions in contracts).
+ * @file calculator types (canonical definitions in contracts).
  */
 
 export type {

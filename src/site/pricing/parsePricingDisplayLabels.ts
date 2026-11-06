@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — validates content/pricing-display-labels.json.
+ * @file validates content/pricing-display-labels.json.
  */
 
 import { assertNonEmptyString } from "../marketing/assertContentStrings";
@@ -27,12 +27,23 @@ const ESTIMATE_KEYS = [
   "quotationRequired",
 ] as const;
 
-function assertRecord(value: unknown, label: string): asserts value is Record<string, unknown> {
+function assertRecord(
+  value: unknown,
+  label: string,
+): asserts value is Record<string, unknown> {
   if (typeof value !== "object" || value === null) {
     throw new Error(`${label} must be a JSON object`);
   }
 }
 
+/**
+ * Validates a string map under {@link assertNonEmptyString}.
+ *
+ * @param raw - Object subtree from pricing-display-labels.json.
+ * @param path - JSON path for error messages.
+ * @param keys - Required string keys.
+ * @returns Map of validated strings.
+ */
 function parseStringMap(
   raw: unknown,
   path: string,
@@ -50,6 +61,7 @@ function parseStringMap(
 
 /**
  * Parses pricing-display-labels.json after required-field checks.
+ * Uses {@link assertNonEmptyString} for every string field.
  *
  * @param raw - Parsed pricing-display-labels.json.
  * @returns Display labels for catalog and estimate formatters.
@@ -58,7 +70,11 @@ export function parsePricingDisplayLabels(raw: unknown): PricingDisplayLabels {
   assertRecord(raw, "pricing-display-labels.json");
   const root = raw;
 
-  const units = parseStringMap(root["units"], "pricing-display-labels.json units", UNIT_KEYS);
+  const units = parseStringMap(
+    root["units"],
+    "pricing-display-labels.json units",
+    UNIT_KEYS,
+  );
   const catalog = parseStringMap(
     root["catalog"],
     "pricing-display-labels.json catalog",
@@ -70,14 +86,20 @@ export function parsePricingDisplayLabels(raw: unknown): PricingDisplayLabels {
     ESTIMATE_KEYS,
   ) as PricingDisplayLabels["estimate"];
 
-  assertRecord(root["sectionLabels"], "pricing-display-labels.json sectionLabels");
+  assertRecord(
+    root["sectionLabels"],
+    "pricing-display-labels.json sectionLabels",
+  );
   const sectionRecord = root["sectionLabels"];
   const sectionLabels = {} as Record<
     (typeof PRICING_SECTION_ORDER)[number],
     string
   >;
   for (const id of PRICING_SECTION_ORDER) {
-    assertNonEmptyString(sectionRecord[id], `pricing-display-labels.json sectionLabels.${id}`);
+    assertNonEmptyString(
+      sectionRecord[id],
+      `pricing-display-labels.json sectionLabels.${id}`,
+    );
     sectionLabels[id] = sectionRecord[id];
   }
 

@@ -1,5 +1,5 @@
 /**
- * @file docs/standards/testing.md — human-readable audit output for CLI and test failures.
+ * @file human-readable audit output for CLI and test failures.
  */
 
 import type { AuditFinding } from "./types";

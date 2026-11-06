@@ -1,5 +1,5 @@
 /**
- * @file ARCHITECTURE.md — document titles and description from content/site-meta.json.
+ * @file document titles and description from content/site-meta.json.
  */
 
 import { parseSiteMeta } from "./parseSiteMeta";
@@ -11,6 +11,8 @@ import type {
 
 /**
  * Loads site-wide metadata copy.
+ *
+ * @returns Parsed site name, SEO description, and document titles.
  */
 export function loadSiteMeta(): SiteMetaViewModel {
   return parseSiteMeta(readContentJson("content/site-meta.json"));
@@ -18,6 +20,9 @@ export function loadSiteMeta(): SiteMetaViewModel {
 
 /**
  * Returns the document title for a known route key.
+ *
+ * @param key - Route key from site-meta documentTitles.
+ * @returns Title string for the route.
  */
 export function loadDocumentTitle(key: SiteDocumentTitleKey): string {
   return loadSiteMeta().documentTitles[key];

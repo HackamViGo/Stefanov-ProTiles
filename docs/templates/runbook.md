@@ -8,6 +8,7 @@ updated: 2026-11-04
 owner: human
 related:
   - ../standards/runbooks.md
+  - ../schemas/runbook.schema.yaml
 ---
 
 # Title

@@ -125,3 +125,4 @@ process.stdout.write(
     followup_message: parts.join(" "),
   }),
 );
+process.exit(0);

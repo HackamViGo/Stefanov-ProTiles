@@ -77,7 +77,15 @@ export function runStopValidationsForEditedFiles(projectRoot) {
 
   for (const script of toRun) {
     const command = `npm run ${script}`;
-    const result = runNpmScript(projectRoot, script);
+    const envExtra =
+      script === "check:tsdoc"
+        ? {
+            CHECK_TSDOC_PATHS: paths
+              .filter((p) => /\.tsx?$/.test(p) && !p.endsWith(".d.ts"))
+              .join(","),
+          }
+        : {};
+    const result = runNpmScript(projectRoot, script, envExtra);
     if (result.exitCode === 0) continue;
 
     recordPackageScriptFailures(
@@ -171,12 +179,13 @@ function writeEditedState(projectRoot, state) {
 /**
  * @param {string} projectRoot
  * @param {string} scriptName
+ * @param {Record<string, string>} [envExtra]
  */
-function runNpmScript(projectRoot, scriptName) {
+function runNpmScript(projectRoot, scriptName, envExtra = {}) {
   const result = spawnSync("npm", ["run", scriptName], {
     cwd: projectRoot,
     encoding: "utf8",
-    env: process.env,
+    env: { ...process.env, ...envExtra },
   });
   const exitCode = result.status ?? 1;
   const output = `${result.stdout ?? ""}${result.stderr ?? ""}`;

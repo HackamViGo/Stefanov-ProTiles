@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — shared call-to-action banner for page sections.
+ * @file shared call-to-action banner for page sections.
  */
 
 import type { ReactElement } from "react";
@@ -8,6 +8,8 @@ import { Container } from "../../atoms/Container";
 
 /**
  * Renders a section CTA with primary and secondary actions.
+ *
+ * @param props - Banner copy, optional anchor id, and primary and secondary action links.
  */
 export function CtaBanner(props: {
   variant: "section";

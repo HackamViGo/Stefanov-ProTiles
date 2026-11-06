@@ -1,8 +1,7 @@
-"use server";
-
 /**
- * @file UI-LOGIC-DATA.md — server door for bathroom estimate Logic (no fs in the client bundle).
+ * @file Exposes a server action that formats bathroom calculator pricing for the summary step.
  */
+"use server";
 
 import { buildBathroomCalculatorInput } from "../../contracts/calculator/bathroomFlow";
 import type { BathroomEstimateCopy } from "../../contracts/calculator/bathroomFlowCopy";
@@ -16,6 +15,11 @@ import { formatPricingEstimateDisplay } from "../../site/calculator/formatEstima
 
 /**
  * Computes formatted estimate rows for the bathroom summary step.
+ *
+ * @param catalog - Pricing catalog snapshot loaded on the calculator page.
+ * @param answers - User selections from the bathroom flow questionnaire.
+ * @param estimateCopy - Localized labels and units for estimate line items.
+ * @returns Display-ready estimate rows for the summary UI.
  */
 export async function fetchBathroomEstimateDisplay(
   catalog: CalculatorCatalogSnapshot,

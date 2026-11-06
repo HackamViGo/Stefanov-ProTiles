@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — contacts page content shape from Data and Logic.
+ * @file contacts page content shape from Data and Logic.
  */
 
 import type { ContactsPageViewModel } from "../../contracts/marketingPages";
@@ -52,6 +52,10 @@ function parseFormCopy(raw: unknown): ContactsPageViewModel["form"] {
 
 /**
  * Parses content/contacts.json.
+ *
+ * @param raw - Parsed contacts.json root object.
+ * @returns Contact details, service categories, and form field copy.
+ * @throws {Error} When required fields or arrays are invalid.
  */
 export function parseContactsJson(raw: unknown): {
   details: { title: string; phoneLabel: string; emailLabel: string };

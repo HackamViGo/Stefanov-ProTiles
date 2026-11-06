@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — inner-page title band (not the home Hero).
+ * @file inner-page title band (not the home Hero).
  */
 
 import type { ReactElement, ReactNode } from "react";

@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — price-list route view model.
+ * @file price-list route view model.
  */
 
 import type {
@@ -13,6 +13,10 @@ import { loadPricingCatalog } from "./loadPricingCatalog";
 import { loadPricingDisplayLabels } from "./loadPricingDisplayLabels";
 import { listPublicCatalogBySection } from "./listPublicCatalogBySection";
 
+/**
+ * Validates pricing-page.json shape for the price-list route.
+ * Uses {@link assertNonEmptyString} for required copy fields.
+ */
 function parsePriceListPageData(raw: unknown): {
   heroLeadTariffPattern: string;
   siliconeNote: string;
@@ -61,8 +65,8 @@ function formatHeroLeadWithTariff(
 
 /**
  * Builds the price-list page view model.
- * {@link readContentJson} {@link parsePagesData} {@link loadPricingCatalog}
- * {@link listPublicCatalogBySection}
+ * Uses {@link readContentJson}, {@link parsePagesData}, {@link loadPricingCatalog},
+ * {@link loadPricingDisplayLabels}, and {@link listPublicCatalogBySection}.
  *
  * @returns Hero copy, note, tariff version, and catalog blocks.
  */

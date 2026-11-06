@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — inquiry payload and result types.
+ * @file inquiry payload and result types.
  */
 
 /**

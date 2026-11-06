@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — inquiry form field groups.
+ * @file inquiry form field groups.
  */
 
 import type { ReactElement } from "react";
@@ -24,6 +24,8 @@ function FieldError(props: {
 
 /**
  * Renders inquiry field groups.
+ *
+ * @param props - Service category options, labels, and validation errors from Logic.
  */
 export function InquiryFormFields(props: {
   serviceCategories: { value: string; label: string }[];

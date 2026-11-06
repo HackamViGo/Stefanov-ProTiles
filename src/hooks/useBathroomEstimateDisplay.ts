@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — loads bathroom estimate display via server action.
+ * @file loads bathroom estimate display via server action.
  */
 "use client";
 
@@ -12,16 +12,25 @@ import type {
   CalculatorCatalogSnapshot,
 } from "../contracts/calculator/types";
 
+/** Inputs for {@link useBathroomEstimateDisplay}. */
 export type BathroomEstimateDisplayParams = {
+  /** Pricing catalog snapshot for the estimate action. */
   catalog: CalculatorCatalogSnapshot;
+  /** Estimate disclaimer and label copy. */
   estimateCopy: BathroomEstimateCopy;
+  /** Selected calculator category id, or null on the picker. */
   categoryId: string | null;
+  /** Current wizard step index. */
   step: number;
+  /** Bathroom flow answers driving the estimate. */
   answers: BathroomFlowAnswers;
 };
 
 /**
  * Fetches estimate display when the bathroom summary step is active.
+ *
+ * @param params - Catalog, copy, category, step, and answers for the fetch.
+ * @returns Loaded estimate rows and loading flag for the summary step.
  */
 export function useBathroomEstimateDisplay(
   params: BathroomEstimateDisplayParams,

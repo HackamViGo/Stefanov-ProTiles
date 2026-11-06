@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — a row of service cards.
+ * @file a row of service cards.
  */
 
 import type { ReactElement } from "react";

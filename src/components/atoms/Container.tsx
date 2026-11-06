@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — the page width and side inset.
+ * @file the page width and side inset.
  */
 
 import type { ReactElement, ReactNode } from "react";

@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — privacy policy route view model.
+ * @file privacy policy route view model.
  */
 
 import type { PrivacyPolicyPageViewModel } from "../../contracts/marketingPages";

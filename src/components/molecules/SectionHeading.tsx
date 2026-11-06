@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — eyebrow plus section title block.
+ * @file eyebrow plus section title block.
  */
 
 import type { ReactElement, ReactNode } from "react";

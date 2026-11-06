@@ -1,5 +1,5 @@
 /**
- * @file docs/standards/testing.md — TDD gate for page-by-page content architecture fixes.
+ * @file TDD gate for page-by-page content architecture fixes.
  */
 
 import { describe, expect, it } from "vitest";

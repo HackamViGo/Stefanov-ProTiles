@@ -65,7 +65,7 @@ module.exports = {
       name: "molecules-no-cross-folder",
       severity: SEV,
       comment:
-        "A molecule does not import molecules from another domain folder.",
+        "A molecule does not import molecules from another domain folder. pathNot $1 = capture from from.path (dependency-cruiser group matching, not a regex backreference).",
       from: { path: "^src/components/molecules/([^/]+)/" },
       to: {
         path: "^src/components/molecules/([^/]+)/",

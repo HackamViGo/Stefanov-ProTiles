@@ -7,9 +7,9 @@ created: 2026-11-05
 updated: 2026-11-05
 owner: human
 related:
-  - ARCHITECTURE.md
-  - UI-LOGIC-DATA.md
-  - TREE.md
+  - ../../ARCHITECTURE.md
+  - ../../UI-LOGIC-DATA.md
+  - ../../TREE.md
 ---
 
 # Atomic structure refactor — final report

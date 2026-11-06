@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — contacts route.
+ * @file contacts route.
  */
 
 import type { ReactElement } from "react";
@@ -8,6 +8,7 @@ import { ContactsPageTemplate } from "../../components/templates/ContactsPageTem
 import { loadDocumentTitle } from "../../site/chrome/loadSiteMeta";
 import { loadContactsPage } from "../../site/marketing/loadContactsPage";
 
+/** Supplies the document title for the contacts page in site chrome. */
 export function generateMetadata(): Metadata {
   return { title: loadDocumentTitle("contacts") };
 }

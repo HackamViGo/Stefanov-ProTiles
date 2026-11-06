@@ -6,6 +6,8 @@ status: draft
 created: 2026-11-04
 updated: 2026-11-04
 owner: human
+related:
+  - ../superpowers/plans/2026-11-04-remaining-marketing-routes.md
 ---
 
 # Open questions

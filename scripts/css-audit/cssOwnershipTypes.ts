@@ -1,13 +1,19 @@
 /**
- * @file Finding types for CSS file-ownership audit (no overlap with token color rules).
+ * @file types and report formatter for the CSS ownership audit.
  */
 
+/** Registered rule ids for the CSS file-ownership scanner. */
 export type CssOwnershipRuleId = "footer-hosts-foreign-media";
 
+/** One CSS ownership audit hit with file location and message. */
 export type CssOwnershipFinding = {
+  /** Rule that fired. */
   ruleId: CssOwnershipRuleId;
+  /** Repo-relative CSS path. */
   file: string;
+  /** 1-based line number. */
   line: number;
+  /** Human-readable detail. */
   message: string;
 };
 

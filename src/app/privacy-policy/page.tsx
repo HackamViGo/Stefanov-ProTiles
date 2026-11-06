@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — privacy policy route.
+ * @file privacy policy route.
  */
 
 import type { ReactElement } from "react";
@@ -8,6 +8,7 @@ import { PrivacyPolicyPageTemplate } from "../../components/templates/PrivacyPol
 import { loadDocumentTitle } from "../../site/chrome/loadSiteMeta";
 import { loadPrivacyPolicyPage } from "../../site/marketing/loadPrivacyPolicyPage";
 
+/** Supplies the document title for the privacy policy page in site chrome. */
 export function generateMetadata(): Metadata {
   return { title: loadDocumentTitle("privacy-policy") };
 }

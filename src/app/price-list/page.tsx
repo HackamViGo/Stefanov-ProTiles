@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — price-list route.
+ * @file price-list route.
  */
 
 import type { ReactElement } from "react";
@@ -8,6 +8,7 @@ import { PriceListPageTemplate } from "../../components/templates/PriceListPageT
 import { loadDocumentTitle } from "../../site/chrome/loadSiteMeta";
 import { loadPriceListPage } from "../../site/pricing/loadPriceListPage";
 
+/** Supplies the document title for the price list page in site chrome. */
 export function generateMetadata(): Metadata {
   return { title: loadDocumentTitle("price-list") };
 }

@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — theme button and the three choices.
+ * @file theme button and the three choices.
  */
 "use client";
 

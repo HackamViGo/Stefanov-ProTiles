@@ -1,7 +1,8 @@
 /**
- * @file Finding types for the design-token architecture audit.
+ * @file types and report formatter for the design-token audit.
  */
 
+/** Registered rule ids emitted by the design-token scanner. */
 export type DesignTokenRuleId =
   | "unused-token"
   | "near-dupe-color"
@@ -24,10 +25,15 @@ export type DesignTokenRuleId =
   /** --color-footer-bg stays charcoal in both themes. */
   | "footer-always-dark";
 
+/** One design-token audit hit with file location and message. */
 export type DesignTokenFinding = {
+  /** Rule that fired. */
   ruleId: DesignTokenRuleId;
+  /** Repo-relative file path. */
   file: string;
+  /** 1-based line number. */
   line: number;
+  /** Human-readable detail. */
   message: string;
 };
 

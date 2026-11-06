@@ -1,5 +1,5 @@
 /**
- * @file docs/standards/testing.md — non-visual content and validation audit rules.
+ * @file non-visual content and validation audit rules.
  */
 
 import { readFileSync } from "node:fs";
@@ -14,6 +14,9 @@ function rel(repoRoot: string, absolutePath: string): string {
   return relative(repoRoot, absolutePath).replace(/\\/g, "/");
 }
 
+/**
+ * Appends one finding with route scopes from {@link scopesForPath}.
+ */
 function pushFinding(
   repoRoot: string,
   bucket: AuditFinding[],
@@ -64,6 +67,7 @@ function lineIndexOf(content: string, needle: string): number {
 
 /**
  * Runs all content-architecture audit rules against the repo.
+ * Walks sources via {@link listFilesUnder}.
  *
  * @param repoRoot - Repository root (process.cwd() in CLI and tests).
  * @returns Findings; empty when the page-by-page fix plan is complete.

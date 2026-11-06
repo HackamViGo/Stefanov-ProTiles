@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — price-list catalog sections and interleaved CTAs.
+ * @file price-list catalog sections and interleaved CTAs.
  */
 
 import type { ReactElement } from "react";
@@ -9,6 +9,8 @@ import { PriceCatalogSection } from "../../molecules/PriceCatalogSection";
 
 /**
  * Renders ordered catalog sections and calculator CTA panels.
+ *
+ * @param props - Table column headers and ordered catalog blocks from Logic.
  */
 export function PriceCatalogBlocks(props: {
   tableHeaders: { code: string; description: string; labor: string };

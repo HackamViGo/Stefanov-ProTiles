@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — prose articles or paragraph blocks for inner pages.
+ * @file prose articles or paragraph blocks for inner pages.
  */
 
 import type { ReactElement } from "react";

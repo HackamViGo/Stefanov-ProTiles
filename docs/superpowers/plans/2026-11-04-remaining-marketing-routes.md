@@ -7,9 +7,9 @@ created: 2026-11-04
 updated: 2026-11-06
 owner: human
 related:
-  - ARCHITECTURE.md
-  - UI-LOGIC-DATA.md
-  - docs/plan/checklist.md
+  - ../../../ARCHITECTURE.md
+  - ../../../UI-LOGIC-DATA.md
+  - ../../plan/checklist.md
 ---
 
 # Remaining marketing routes — implementation plan

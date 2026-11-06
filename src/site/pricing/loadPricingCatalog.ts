@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — reads and validates content/list-of-prices.json.
+ * @file reads and validates content/list-of-prices.json.
  */
 
 import { readContentJson } from "../shared/readContentJson";

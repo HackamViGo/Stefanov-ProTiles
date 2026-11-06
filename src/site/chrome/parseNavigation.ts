@@ -1,5 +1,5 @@
 /**
- * @file ARCHITECTURE.md — validates navigation Data for the site chrome.
+ * @file validates navigation Data for the site chrome.
  */
 
 type NavigationData = {

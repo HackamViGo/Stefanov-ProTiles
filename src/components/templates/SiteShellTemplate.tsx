@@ -1,5 +1,5 @@
 /**
- * @file ARCHITECTURE.md — global header, main slot, and footer.
+ * @file global header, main slot, and footer.
  */
 
 import type { ReactElement, ReactNode } from "react";
@@ -9,6 +9,8 @@ import { SiteHeader } from "../organisms/layout/SiteHeader";
 
 /**
  * Arranges the site shell around page content.
+ *
+ * @param props - Site chrome view model and main content slot.
  */
 export function SiteShellTemplate(
   props: SiteChromeViewModel & { children: ReactNode },

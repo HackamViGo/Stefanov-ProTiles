@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — validates content/privacy-policy.json.
+ * @file validates content/privacy-policy.json.
  */
 
 import type { PrivacyPolicyPageViewModel } from "../../contracts/marketingPages";
@@ -19,6 +19,7 @@ function assertRecord(
  *
  * @param raw - Parsed privacy-policy.json.
  * @returns Policy paragraphs for the privacy page.
+ * @throws {Error} When paragraphs are missing or invalid.
  */
 export function parsePrivacyPolicyData(
   raw: unknown,

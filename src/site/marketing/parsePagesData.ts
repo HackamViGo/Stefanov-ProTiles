@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — validates inner-page hero copy from page-hero.json.
+ * @file validates inner-page hero copy from page-hero.json.
  */
 
 import { assertNonEmptyString } from "./assertContentStrings";

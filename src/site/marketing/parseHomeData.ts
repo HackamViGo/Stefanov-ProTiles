@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — validates home-related Data JSON before mapping.
+ * @file validates home-related Data JSON before mapping.
  */
 
 import { assertNonEmptyString } from "./assertContentStrings";
@@ -123,6 +123,13 @@ function parseCatalogItem(raw: unknown, path: string): CatalogItem {
   return item;
 }
 
+/**
+ * Parses services.json after required-field checks.
+ *
+ * @param raw - Parsed services.json.
+ * @returns Services section label, title, lead, and catalog items.
+ * @throws {Error} When required fields or item rows are invalid.
+ */
 export function parseServicesData(raw: unknown): ServicesData {
   assertRecord(raw, "services.json");
   const record = raw as Record<string, unknown>;
@@ -148,6 +155,7 @@ export function parseServicesData(raw: unknown): ServicesData {
  *
  * @param raw - Parsed projects.json.
  * @returns Project gallery data.
+ * @throws {Error} When required fields or item rows are invalid.
  */
 export function parseProjectsData(raw: unknown): ProjectsData {
   assertRecord(raw, "projects.json");

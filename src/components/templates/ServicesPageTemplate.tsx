@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — services page layout.
+ * @file services page layout.
  */
 
 import type { ReactElement } from "react";
@@ -9,6 +9,8 @@ import { ServicesGrid } from "../organisms/services/ServicesGrid";
 
 /**
  * Arranges the services page hero and card grid.
+ *
+ * @param props - Services page view model from Logic.
  */
 export function ServicesPageTemplate(
   props: ServicesPageViewModel,

@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — maps catalog JSON rows to service card props.
+ * @file maps catalog JSON rows to service card props.
  */
 
 import { formatStepNumber } from "../shared/readContentJson";

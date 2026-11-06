@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — full-bleed photo, gold italic, two actions, and a chip.
+ * @file full-bleed photo, gold italic, two actions, and a chip.
  */
 
 import type { ReactElement } from "react";

@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — public contact channels from environment.
+ * @file public contact channels from environment.
  */
 
 /**

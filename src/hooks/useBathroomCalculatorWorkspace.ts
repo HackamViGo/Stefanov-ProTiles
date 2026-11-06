@@ -1,5 +1,5 @@
 /**
- * @file UI-LOGIC-DATA.md — client state for the bathroom calculator workspace.
+ * @file client state for the bathroom calculator workspace.
  */
 "use client";
 
@@ -15,6 +15,10 @@ import { useBathroomEstimateDisplay } from "./useBathroomEstimateDisplay";
 
 /**
  * Holds bathroom flow UI state and loads estimate display via a server action.
+ *
+ * @param catalog - Pricing catalog snapshot from the page loader.
+ * @param bathroom - Bathroom flow copy including estimate labels.
+ * @returns Workspace state, estimate display, and step handlers.
  */
 export function useBathroomCalculatorWorkspace(
   catalog: CalculatorCatalogSnapshot,

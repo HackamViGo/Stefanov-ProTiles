@@ -8,8 +8,9 @@ updated: 2026-11-04
 owner: human
 related:
   - TREE.md
+  - DESIGN-SYSTEM.md
   - UI-LOGIC-DATA.md
-  - project.config.json
+  - docs/superpowers/plans/2026-11-04-remaining-marketing-routes.md
   - .dependency-cruiser.cjs
   - src/app/layout.tsx
   - src/components/templates/SiteShellTemplate.tsx
