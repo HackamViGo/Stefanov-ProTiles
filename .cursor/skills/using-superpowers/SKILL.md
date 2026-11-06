@@ -21,6 +21,8 @@ This is not negotiable. You cannot rationalize your way out of this.
 
 **Before entering plan mode:** if you haven't already brainstormed, invoke the brainstorming skill first.
 
+**StefanovBlueprint (this repo):** Also invoke **brainstorming** before **UI design**, **visual** exploration, or a written **implementation plan**, when the human asks for that flow **or** the next step is **pre-UI** (layout, look-and-feel, components, tokens, pages, everything about design). After an approved spec, use **`writing-plans`**, then implementation; use **`frontend/`** skills only for agreed UI/token work — not as a substitute for brainstorm + plan.
+
 Then announce "Using [skill] to [purpose]" and follow the skill exactly. If it has a checklist, create a todo per item.
 
 ## Skill Priority

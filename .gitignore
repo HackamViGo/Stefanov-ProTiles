@@ -1,8 +1,12 @@
 node_modules/
 .next/
 tsconfig.tsbuildinfo
-/audit/
 .tmp/
 .agent/
 .scratch/
 .artefacts/
+
+# Cursor IDE: ignore local config, but keep versioned agent skills
+.cursor/*
+!.cursor/skills/
+!.cursor/skills/**

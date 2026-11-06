@@ -5,7 +5,10 @@
 import type { AboutPageViewModel } from "../../contracts/marketingPages";
 import { assertNonEmptyString } from "./assertContentStrings";
 
-function assertRecord(value: unknown, label: string): asserts value is Record<string, unknown> {
+function assertRecord(
+  value: unknown,
+  label: string,
+): asserts value is Record<string, unknown> {
   if (typeof value !== "object" || value === null) {
     throw new Error(`${label} must be a JSON object`);
   }
@@ -43,7 +46,9 @@ function parseSection(
  * @returns About page article sections.
  * @throws {Error} When sections or required fields are invalid.
  */
-export function parseAboutData(raw: unknown): Pick<AboutPageViewModel, "sections"> {
+export function parseAboutData(
+  raw: unknown,
+): Pick<AboutPageViewModel, "sections"> {
   assertRecord(raw, "about.json");
   const sectionsRaw = raw["sections"];
   if (!Array.isArray(sectionsRaw)) {
