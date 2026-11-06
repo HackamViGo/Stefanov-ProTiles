@@ -11,7 +11,7 @@ export const ACTIVE_DIR = path.join(TASKS_DIR, "active");
 export const STOP_REMINDER_ONCE_FILE = ".agent/.stop-followup-once.json";
 
 export const STOP_FOLLOWUP_COMMIT_DISCLAIMER =
-  "Важи само ако потребителят не е казал изрично да изчакаш негово съгласие преди commit.";
+  "Only applies if the user has not explicitly asked you to wait for their consent before committing.";
 
 /**
  * @param {string[]} activeFiles
