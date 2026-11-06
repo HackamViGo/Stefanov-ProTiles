@@ -17,11 +17,22 @@ import {
   tryClaimStopReminderSend,
 } from "./agent-lib.mjs";
 import { formatPackageScriptFailureStopMessage } from "./agent-package-scripts.mjs";
+import { runStopValidationsForEditedFiles } from "./agent-edited-files.mjs";
 
 readStdinJson();
 
 const projectRoot = process.cwd();
 clearStopReminderIfIdle(projectRoot);
+
+const validationMessage = runStopValidationsForEditedFiles(projectRoot);
+if (validationMessage) {
+  process.stdout.write(
+    JSON.stringify({
+      followup_message: validationMessage,
+    }),
+  );
+  process.exit(0);
+}
 
 const scriptFailureMessage = formatPackageScriptFailureStopMessage(projectRoot);
 if (scriptFailureMessage) {

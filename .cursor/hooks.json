@@ -13,22 +13,37 @@
         "failClosed": true
       }
     ],
-    "postToolUse": [
-      {
-        "command": ".cursor/hooks/agent-shell-scripts-track.sh",
-        "matcher": "Shell"
-      }
-    ],
     "postToolUseFailure": [
       {
         "command": ".cursor/hooks/agent-shell-scripts-track.sh",
         "matcher": "Shell"
       }
     ],
+    "afterFileEdit": [
+      {
+        "command": ".cursor/hooks/agent-track-edits.sh"
+      }
+    ],
+    "subagentStop": [
+      {
+        "command": ".cursor/hooks/agent-subagent-stop.sh"
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": ".cursor/hooks/agent-shell-scripts-track.sh",
+        "matcher": "Shell"
+      },
+      {
+        "command": ".cursor/hooks/agent-track-edits.sh",
+        "matcher": "Write|StrReplace|ApplyPatch|EditNotebook|Edit"
+      }
+    ],
     "stop": [
       {
         "command": ".cursor/hooks/agent-stop.sh",
-        "loop_limit": 5
+        "loop_limit": 5,
+        "timeout": 900
       }
     ]
   }
