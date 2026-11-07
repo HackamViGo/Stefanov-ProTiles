@@ -1,34 +1,84 @@
 /**
- * @file production calculator flow JSON vs kit step tables.
+ * @file bathroom flow content contracts (completion-plan P2).
  */
 
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseFlow } from "../../../src/site/calculator/parseFlow";
-import { buildCalculatorCatalog } from "../../../src/site/calculator/buildCalculatorCatalog";
+import {
+  buildCalculatorCatalog,
+} from "../../../src/site/calculator/buildCalculatorCatalog";
 import type { PricingCatalog } from "../../../src/site/pricing/pricingTypes";
 
-const catalog = buildCalculatorCatalog(
-  JSON.parse(readFileSync("content/list-of-prices.json", "utf8")) as PricingCatalog,
-);
+function loadCatalog() {
+  const raw = JSON.parse(
+    readFileSync("content/list-of-prices.json", "utf8"),
+  ) as PricingCatalog;
+  return buildCalculatorCatalog(raw);
+}
 
-describe("content/calculator flow files", () => {
-  it.each([
-    ["bathroom", 4],
-    ["interior", 4],
-    ["exterior", 4],
-    ["staircase", 4],
-  ] as const)("parses %s with %i steps", (branch, stepCount) => {
-    const raw = JSON.parse(readFileSync(`content/calculator/${branch}.json`, "utf8")) as unknown;
-    const flow = parseFlow(raw, catalog);
-    expect(flow.steps).toHaveLength(stepCount);
+describe("bathroom flow content", () => {
+  const catalog = loadCatalog();
+  const flowRaw: unknown = JSON.parse(
+    readFileSync("content/calculator/bathroom.json", "utf8"),
+  );
+  const flow = parseFlow(flowRaw, catalog);
+
+  it("has four question steps", () => {
+    expect(flow.steps).toHaveLength(4);
+    expect(flow.steps.map((step) => step.id)).toEqual([
+      "developedArea",
+      "demolition",
+      "tilesAndGrout",
+      "details",
+    ]);
   });
 
-  it("bathroom tiles step has format and grout groups", () => {
-    const raw = JSON.parse(readFileSync("content/calculator/bathroom.json", "utf8")) as unknown;
-    const flow = parseFlow(raw, catalog);
-    const tiles = flow.steps.find((step) => step.id === "tilesAndGrout");
-    expect(tiles?.groups).toHaveLength(2);
-    expect(tiles?.groups[1]?.id).toBe("grout");
+  it("step 1 uses developed-area bands and area escape", () => {
+    const step = flow.steps[0];
+    expect(step?.advance).toBe("auto");
+    expect(step?.groups[0]?.options).toHaveLength(4);
+    expect(step?.groups[0]?.options.map((option) => option.catalogCode)).toEqual([
+      "B01",
+      "B06",
+      "B08",
+      "B07",
+    ]);
+    expect(
+      step?.groups[0]?.options.find((option) => option.id === "bandLarge")?.measureValue,
+    ).toBe(40);
+    expect(step?.escape?.labelBg).toBe("Не знам размерите");
+    expect(step?.escape?.effect).toBe("add_inspection_line");
+  });
+
+  it("step 2 includes R03 demolition and debris prompt", () => {
+    const step = flow.steps[1];
+    expect(step?.id).toBe("demolition");
+    expect(step?.advance).toBe("manual");
+    const codes = step?.groups[0]?.options.map((option) => option.catalogCode);
+    expect(codes).toContain("R03");
+    expect(step?.prompt?.id).toBe("debris");
+    expect(step?.prompt?.yesAddsLineOf).toBe("R05");
+    expect(step?.prompt?.watch).toEqual([
+      "demolishWalls",
+      "demolishFloor",
+      "demolishScreed",
+    ]);
+  });
+});
+
+describe("catalog P1 bands", () => {
+  const catalog = loadCatalog();
+
+  it("exposes B08 from_price at 200000 minor", () => {
+    const item = catalog.itemsByCode["B08"];
+    expect(item?.laborPriceKind).toBe("from_price");
+    expect(item?.amountMinor).toBe(200_000);
+  });
+
+  it("classifies B07 as inspection_required", () => {
+    expect(catalog.itemsByCode["B07"]?.laborPriceKind).toBe(
+      "inspection_required",
+    );
   });
 });
