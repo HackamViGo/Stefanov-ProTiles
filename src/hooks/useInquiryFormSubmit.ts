@@ -77,8 +77,10 @@ export async function submitInquiryForm(
       return;
     }
     if (!response.ok) {
-      setters.setFieldErrors(response.fieldErrors ?? {});
-      setters.setFormError(labels.requiredError);
+      const fieldErrors = response.fieldErrors ?? {};
+      setters.setFieldErrors(fieldErrors);
+      const hasFieldErrors = Object.keys(fieldErrors).length > 0;
+      setters.setFormError(hasFieldErrors ? null : labels.requiredError);
       return;
     }
     setters.setSuccess(labels.successMessage);
