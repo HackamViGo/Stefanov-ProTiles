@@ -1,0 +1,31 @@
+/**
+ * @file audit gates for local-only paths listed in .gitignore.
+ */
+
+import { execSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+
+/** Repo roots that must stay out of git (see root .gitignore). */
+const LOCAL_ONLY_DIRS = [".agent/", ".cursor/", "calculator-kit/"] as const;
+
+describe("gitignore policy", () => {
+  it("lists local-only trees in .gitignore", () => {
+    const gitignore = readFileSync(".gitignore", "utf8");
+    for (const dir of LOCAL_ONLY_DIRS) {
+      const escaped = dir.replace(/\//g, "\\/");
+      expect(gitignore, `missing ${dir}`).toMatch(
+        new RegExp(`^${escaped}`, "m"),
+      );
+    }
+  });
+
+  it("does not track paths under local-only trees", () => {
+    for (const dir of LOCAL_ONLY_DIRS) {
+      const tracked = execSync(`git ls-files ${dir}`, {
+        encoding: "utf8",
+      }).trim();
+      expect(tracked, `tracked under ${dir}`).toBe("");
+    }
+  });
+});
