@@ -6,6 +6,7 @@ import type { StepDefinition } from "../../contracts/calculator/flow";
 import { assertString, pathAtIndex } from "./parseFlowAssert";
 import { parseGroup } from "./parseFlowGroup";
 import { parseStepEscape } from "./parseFlowEscape";
+import { parseStepPrompt } from "./parseFlowPrompt";
 import { applyOptionalStepFields, readRequiredGroups } from "./parseFlowStepFields";
 
 function assertAutoAdvanceShape(groups: StepDefinition["groups"], path: string): void {
@@ -15,6 +16,63 @@ function assertAutoAdvanceShape(groups: StepDefinition["groups"], path: string):
   const hasQuantity = groups[0].options.some((option) => option.kind === "quantity");
   if (hasQuantity) {
     throw new Error(`${path} auto advance cannot include quantity`);
+  }
+}
+
+function readStepAdvance(
+  record: Record<string, unknown>,
+  path: string,
+): StepDefinition["advance"] {
+  const advance = record["advance"];
+  if (advance !== "auto" && advance !== "manual") {
+    throw new Error(`${path}.advance is invalid`);
+  }
+  return advance;
+}
+
+function parseStepGroups(
+  record: Record<string, unknown>,
+  path: string,
+  advance: StepDefinition["advance"],
+): StepDefinition["groups"] {
+  if (!Array.isArray(record["groups"])) {
+    throw new Error(`${path}.groups must be an array`);
+  }
+  const groups = record["groups"].map((item, index) =>
+    parseGroup(item, pathAtIndex(`${path}.groups`, index), advance),
+  );
+  if (groups.length < 1 || groups.length > 2) {
+    throw new Error(`${path}.groups count must be 1..2`);
+  }
+  return groups;
+}
+
+function assertNextHintWhenRequired(
+  record: Record<string, unknown>,
+  path: string,
+  requiredGroups: StepDefinition["requiredGroups"],
+): void {
+  if (requiredGroups.length === 0) {
+    return;
+  }
+  if (typeof record["nextHintBg"] === "string") {
+    return;
+  }
+  throw new Error(`${path}.nextHintBg required when requiredGroups is set`);
+}
+
+function applyEscapeAndPrompt(
+  step: StepDefinition,
+  record: Record<string, unknown>,
+  path: string,
+): void {
+  const escape = parseStepEscape(record["escape"], path);
+  if (escape !== undefined) {
+    step.escape = escape;
+  }
+  const prompt = parseStepPrompt(record["prompt"], path);
+  if (prompt !== undefined) {
+    step.prompt = prompt;
   }
 }
 
@@ -33,27 +91,10 @@ export function parseStep(raw: unknown, path: string): StepDefinition {
   const record = raw as Record<string, unknown>;
   assertString(record["id"], `${path}.id`);
   assertString(record["questionBg"], `${path}.questionBg`);
-  const advance = record["advance"];
-  if (advance !== "auto" && advance !== "manual") {
-    throw new Error(`${path}.advance is invalid`);
-  }
-  if (!Array.isArray(record["groups"])) {
-    throw new Error(`${path}.groups must be an array`);
-  }
-  const groups = record["groups"].map((item, index) =>
-    parseGroup(
-      item,
-      pathAtIndex(`${path}.groups`, index),
-      advance,
-    ),
-  );
-  if (groups.length < 1 || groups.length > 2) {
-    throw new Error(`${path}.groups count must be 1..2`);
-  }
+  const advance = readStepAdvance(record, path);
+  const groups = parseStepGroups(record, path, advance);
   const requiredGroups = readRequiredGroups(record);
-  if (requiredGroups.length > 0 && typeof record["nextHintBg"] !== "string") {
-    throw new Error(`${path}.nextHintBg required when requiredGroups is set`);
-  }
+  assertNextHintWhenRequired(record, path, requiredGroups);
   if (advance === "auto") {
     assertAutoAdvanceShape(groups, path);
   }
@@ -65,9 +106,6 @@ export function parseStep(raw: unknown, path: string): StepDefinition {
     requiredGroups,
   };
   applyOptionalStepFields(step, record);
-  const escape = parseStepEscape(record["escape"], path);
-  if (escape !== undefined) {
-    step.escape = escape;
-  }
+  applyEscapeAndPrompt(step, record, path);
   return step;
 }
