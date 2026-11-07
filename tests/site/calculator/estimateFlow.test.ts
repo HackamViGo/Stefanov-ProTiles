@@ -48,6 +48,51 @@ describe("estimateFlow bathroom", () => {
     const estimate = estimateFlow(flow, catalog, labels, answers);
     expect(estimate.totalMinor).toBe(125_000);
     expect(estimate.lines.some((line) => line.id === "bandSmall")).toBe(true);
+    const bandLine = estimate.lines.find((line) => line.id === "bandSmall");
+    expect(bandLine?.noteBg).toBe("15 m²");
+  });
+
+  it("exposes band measureValue as area measure", () => {
+    const answers = emptyFlowAnswers();
+    answers.selected["developedBand"] = ["bandMedium"];
+    const estimate = estimateFlow(flow, catalog, labels, answers);
+    expect(estimate.lines.find((line) => line.id === "bandMedium")?.noteBg).toBe(
+      "25 m²",
+    );
+  });
+
+  it("adds debris R05 line after prompt yes", () => {
+    const answers = emptyFlowAnswers();
+    answers.selected["demolitionItems"] = ["demolishWalls"];
+    answers.quantities["demolishWalls"] = 4;
+    answers.prompts["debris"] = "yes";
+    const estimate = estimateFlow(flow, catalog, labels, answers);
+    const debris = estimate.lines.find((line) => line.id === "prompt-debris");
+    expect(debris?.badge).toBe("inspection");
+  });
+
+  it("adds B08 package at 2000 EUR", () => {
+    const answers = emptyFlowAnswers();
+    answers.selected["developedBand"] = ["bandLarge"];
+    const estimate = estimateFlow(flow, catalog, labels, answers);
+    expect(estimate.totalMinor).toBe(200_000);
+  });
+
+  it("adds inspection line for bandOther (B07)", () => {
+    const answers = emptyFlowAnswers();
+    answers.selected["developedBand"] = ["bandOther"];
+    const estimate = estimateFlow(flow, catalog, labels, answers);
+    const line = estimate.lines.find((entry) => entry.id === "bandOther");
+    expect(line?.badge).toBe("inspection");
+    expect(estimate.totalMinor).toBe(0);
+  });
+
+  it("adds inspection escape on developed area unknown", () => {
+    const answers = emptyFlowAnswers();
+    answers.escapes = ["areaUnknown"];
+    const estimate = estimateFlow(flow, catalog, labels, answers);
+    const escapeLine = estimate.lines.find((line) => line.id === "areaUnknown");
+    expect(escapeLine?.badge).toBe("inspection");
   });
 
   it("adds inspection escape line", () => {
