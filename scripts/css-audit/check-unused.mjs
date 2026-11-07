@@ -33,7 +33,7 @@ const results = await new PurgeCSS().purge({
       /^data-theme-choice/,
     ],
     deep: [/^data-theme/, /^\[data-theme/],
-    greedy: [/^button/, /^site-nav/, /^theme-menu/],
+    greedy: [/^button/, /^site-nav/, /^theme-menu/, /^calculator-/],
   },
 });
 
