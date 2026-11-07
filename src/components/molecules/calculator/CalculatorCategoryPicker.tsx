@@ -6,7 +6,7 @@ import type { ReactElement } from "react";
 import type { CalculatorCategoryCard } from "@/contracts/calculatorPage";
 import type { BranchId } from "@/contracts/calculator/flow";
 import { Button } from "../../atoms/Button";
-import { CategoryIcon } from "../../atoms/CategoryIcon";
+import { CategoryIcon } from "./CategoryIcon";
 
 /**
  * Four category cards on the calculator landing step.
