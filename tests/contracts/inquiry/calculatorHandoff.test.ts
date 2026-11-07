@@ -16,6 +16,7 @@ describe("parseCalculatorHandoff", () => {
         selected: {},
         quantities: {},
         escapes: [],
+        prompts: {},
       }),
       calculatorTotal: "от 1 250 €",
     });
