@@ -7,9 +7,9 @@ import type { FlowAnswers } from "../contracts/calculator/answers";
 import type { FlowViewModel } from "../contracts/calculator/viewModels";
 import type { CalculatorWizardStateSetters } from "./calculatorFlowTypes";
 import { useCalculatorAutoAdvance } from "./useCalculatorFlowNavigation";
-import { useCalculatorFlowAnswers } from "./useCalculatorFlowAnswers";
 import { useCalculatorFlowBranchNav } from "./useCalculatorFlowBranchNav";
-import { useCalculatorFlowSelect } from "./useCalculatorFlowSelect";
+import { useCalculatorFlowHandlersSelection } from "./calculatorFlowHandlersSelection";
+import { useCalculatorFlowPrompt } from "./useCalculatorFlowPrompt";
 
 /**
  * Wires selection, quantity, escape, and navigation handlers.
@@ -34,22 +34,29 @@ export function useCalculatorFlowHandlers(input: {
     setIsFinal: input.setIsFinal,
   });
 
-  const { select: applySelection, setQuantity, triggerEscape } =
-    useCalculatorFlowAnswers(
-      input.currentStep,
-      input.setAnswers,
-      input.setQuantityValues,
-    );
+  const prompt = useCalculatorFlowPrompt({
+    stepIndex: input.stepIndex,
+    canGoNext: input.canGoNext,
+    flowDefinition: input.flowDefinition,
+    answers: input.answers,
+    setAnswers: input.setAnswers,
+    setStepIndex: input.setStepIndex,
+    setIsFinal: input.setIsFinal,
+    clearAdvanceTimer,
+  });
 
-  const select = useCalculatorFlowSelect({
+  const selection = useCalculatorFlowHandlersSelection({
     branchId: input.branchId,
     currentStep: input.currentStep,
+    flowDefinition: input.flowDefinition,
     flowDefinitions: input.flowDefinitions,
-    applySelection,
+    setAnswers: input.setAnswers,
+    setQuantityValues: input.setQuantityValues,
+    syncPromptAnswers: prompt.syncPromptAnswers,
     scheduleAutoAdvance,
   });
 
-  const { chooseBranch, back, next, restart } = useCalculatorFlowBranchNav({
+  const nav = useCalculatorFlowBranchNav({
     isFinal: input.isFinal,
     stepIndex: input.stepIndex,
     canGoNext: input.canGoNext,
@@ -61,7 +68,14 @@ export function useCalculatorFlowHandlers(input: {
     setQuantityValues: input.setQuantityValues,
     setIsFinal: input.setIsFinal,
     clearAdvanceTimer,
+    tryAdvance: prompt.tryAdvance,
   });
 
-  return { select, setQuantity, triggerEscape, chooseBranch, back, next, restart };
+  return {
+    ...selection,
+    ...nav,
+    openPrompt: prompt.openPrompt,
+    answerPrompt: prompt.answerPrompt,
+    dismissPrompt: prompt.dismissPrompt,
+  };
 }
