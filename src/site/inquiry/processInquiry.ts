@@ -34,7 +34,6 @@ export function processInquirySubmission(
   if (payload.phone.trim() === "") fieldErrors["phone"] = "required";
   if (payload.email.trim() === "") fieldErrors["email"] = "required";
   if (payload.location.trim() === "") fieldErrors["location"] = "required";
-  if (payload.message.trim() === "") fieldErrors["message"] = "required";
   if (!payload.consent) fieldErrors["consent"] = "required";
   if (Object.keys(fieldErrors).length > 0) {
     return {
@@ -106,10 +105,7 @@ function enrichPayloadWithCalculatorRecompute(payload: InquiryPayload): void {
       );
     }
     payload.message = `${payload.message}\n\n${lines.join("\n")}`;
-    if (
-      result.tampered &&
-      result.totalLabelBg !== undefined
-    ) {
+    if (result.tampered && result.totalLabelBg !== undefined) {
       payload.calculatorClientTotal = result.totalLabelBg;
     }
   } catch {
