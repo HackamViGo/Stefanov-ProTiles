@@ -22,6 +22,12 @@ export type InquiryPayload = {
   consent: boolean;
   /** Honeypot field; must stay empty for real submissions. */
   companyWebsite: string;
+  /** Calculator branch when sent from final screen. */
+  calculatorBranch?: string;
+  /** Serialised FlowAnswers JSON. */
+  calculatorAnswersJson?: string;
+  /** Client-displayed total label. */
+  calculatorClientTotal?: string;
 };
 
 /**
