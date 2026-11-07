@@ -8,7 +8,8 @@ Source of truth for CSS custom properties. Site styles under `src/theme/site/` m
 | ---------------- | ---------------------------------------------------------------- |
 | `primitives.css` | Tier 1 raw palette + layout/radius/font stacks                   |
 | `themes.css`     | Tier 2 semantic tokens for light and dark themes (incl. hero fg) |
-| `index.css`      | Imports `primitives.css` and `themes.css`                        |
+| `scale.css`      | Spacing, text scale, calculator `--offer-width`                    |
+| `index.css`      | Imports `primitives.css`, `scale.css`, and `themes.css`            |
 
 Gate: `pnpm run audit:design-tokens` → `scripts/css-audit/` (also vitest `tests/audit`).
 
@@ -34,6 +35,7 @@ Gate: `pnpm run audit:design-tokens` → `scripts/css-audit/` (also vitest `test
 | `site/footer.css`     | `organisms/layout/SiteFooter.tsx`, BrandLockup (footer)                                                                                                                                                                             |
 | `site/pricing.css`    | `molecules/PriceCatalogSection.tsx`, `organisms/pricing/PriceCatalogBlocks.tsx`                                                                                                                                                     |
 | `site/inquiry.css`    | `organisms/contacts/InquiryForm.tsx`, InquiryFormFields, ContactDetails                                                                                                                                                             |
+| `site/calculator.css` | `atoms/OptionButton.tsx`, `atoms/NumberField.tsx`, `atoms/Badge.tsx`, `atoms/ProgressBar.tsx`, `atoms/CategoryIcon.tsx`                                                                                                            |
 
 ## Token catalogue
 
