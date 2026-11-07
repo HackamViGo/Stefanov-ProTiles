@@ -148,6 +148,7 @@ export function buildFlowViewModel(
         ),
       })),
       ...(step.escape !== undefined ? { escape: step.escape } : {}),
+      ...(step.prompt !== undefined ? { prompt: step.prompt } : {}),
       requiredGroups: step.requiredGroups,
       ...(step.nextHintBg !== undefined ? { nextHintBg: step.nextHintBg } : {}),
       index,
