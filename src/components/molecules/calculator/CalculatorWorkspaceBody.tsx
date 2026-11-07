@@ -8,11 +8,10 @@ import type { FlowAnswers } from "@/contracts/calculator/answers";
 import type { BranchId } from "@/contracts/calculator/flow";
 import type { CalculatorPageViewModel } from "@/contracts/calculatorPage";
 import type { StepScreen } from "@/hooks/calculatorResolveStepScreen";
-import { Button } from "../../atoms/Button";
-import { CalculatorCategoryPicker } from "./CalculatorCategoryPicker";
+import { CalculatorWorkspacePicker } from "./CalculatorWorkspacePicker";
 import { CalculatorStep } from "./CalculatorStep";
 import { OfferPanel } from "./OfferPanel";
-import { FinalOffer } from "./FinalOffer";
+import { CalculatorWorkspaceFinal } from "./calculatorWorkspaceFinal";
 
 /**
  * Presentational workspace column (picker, step, or final).
@@ -51,21 +50,14 @@ export function CalculatorWorkspaceBody(props: {
       }`}
     >
       <div id="calculator-step-live" className="sr-only" aria-live="polite" aria-atomic="true" />
-      {props.activeFlow !== null ? <h1 className="sr-only">{props.activeFlow.titleBg}</h1> : null}
+      {props.activeFlow?.titleBg !== undefined ? (
+        <h1 className="sr-only">{props.activeFlow.titleBg}</h1>
+      ) : null}
       {props.branchId === null ? (
-        <>
-          <CalculatorCategoryPicker
-            labelBg={props.copy.pickerLabelBg}
-            durationBg={props.copy.pickerDurationBg}
-            categories={props.copy.categories}
-            onChoose={props.onChooseBranch}
-          />
-          <p className="calculator-picker__footnote">
-            <Button variant="text" href={props.copy.freeVisitHref}>
-              {props.copy.freeVisitLabelBg}
-            </Button>
-          </p>
-        </>
+        <CalculatorWorkspacePicker
+          copy={props.copy}
+          onChoose={props.onChooseBranch}
+        />
       ) : null}
       {props.stepScreen !== null ? (
         <div className="calculator-layout">
@@ -95,13 +87,15 @@ export function CalculatorWorkspaceBody(props: {
         </div>
       ) : null}
       {props.activeFlow !== null && props.isFinal ? (
-        <FinalOffer
+        <CalculatorWorkspaceFinal
           flow={props.activeFlow}
           estimate={props.estimate}
           badgeLabels={props.displayLabels.badges}
           moreLinesSuffixBg={props.copy.offerMoreLinesSuffixBg}
+          backLabelBg={props.backLabelBg}
           onRestart={props.onRestart}
           onInquiry={props.onInquiry}
+          onBack={props.onBack}
         />
       ) : null}
     </div>
