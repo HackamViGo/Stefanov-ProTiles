@@ -16,6 +16,7 @@ import {
   readPrefersReducedMotion,
 } from "@/hooks/calculatorFlowMotion";
 import { OfferBar } from "../../molecules/calculator/OfferBar";
+import { PromptDialog } from "../../molecules/calculator/PromptDialog";
 import { CalculatorWorkspaceBody } from "../../molecules/calculator/CalculatorWorkspaceBody";
 
 /**
@@ -80,6 +81,14 @@ export function CalculatorWorkspace(
 
   return (
     <>
+      {stepScreen !== null ? (
+        <OfferBar
+          totalLabel={barTotalLabel}
+          jumpLabelBg={props.copy.offerBarJumpLabelBg}
+          hidden={offerPanelInView}
+          onJump={jumpToOffer}
+        />
+      ) : null}
       <CalculatorWorkspaceBody
         copy={props.copy}
         displayLabels={props.displayLabels}
@@ -104,14 +113,11 @@ export function CalculatorWorkspace(
         onInquiry={handleInquiry}
         onOfferShortcut={jumpToOffer}
       />
-      {stepScreen !== null ? (
-        <OfferBar
-          totalLabel={barTotalLabel}
-          jumpLabelBg={props.copy.offerBarJumpLabelBg}
-          hidden={offerPanelInView}
-          onJump={jumpToOffer}
-        />
-      ) : null}
+      <PromptDialog
+        prompt={flow.openPrompt}
+        onAnswer={flow.answerPrompt}
+        onDismiss={flow.dismissPrompt}
+      />
     </>
   );
 }
