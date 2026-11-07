@@ -3,7 +3,12 @@
  */
 
 import type { FlowAnswers } from "./answers";
+import type { CalculatorCatalog } from "./catalog";
 import type { OptionDefinition } from "./flow";
+import {
+  stairTreadBillableLinearMeters,
+  usesStairTreadBilling,
+} from "./estimateFlowStairs";
 import { formatMinorEur } from "./formatMinorEur";
 import type {
   CalculatorCatalogItem,
@@ -17,6 +22,16 @@ type LineDraftInput = {
   id: string;
   labelBg: string;
   noteBg?: string;
+};
+
+/**
+ * Catalog and measures passed into multiplier resolution.
+ */
+export type ResolveMultiplierContext = {
+  /** Pricing catalog for line materialization. */
+  catalog: CalculatorCatalog;
+  /** Named measure values used by quantityFrom. */
+  measures: Record<string, number>;
 };
 
 /**
@@ -50,15 +65,16 @@ function badgeForKind(kind: CatalogLaborPriceKind): CalculatorBadge | undefined 
  * @param option - Flow option definition.
  * @param item - Matching catalog row.
  * @param answers - Wizard quantities and selections.
- * @param measures - Measure fields from earlier steps.
+ * @param ctx - Catalog snapshot and derived measures.
  * @returns Positive multiplier or null when the line cannot count.
  */
 export function resolveMultiplier(
   option: OptionDefinition,
   item: CalculatorCatalogItem,
   answers: FlowAnswers,
-  measures: Record<string, number>,
+  ctx: ResolveMultiplierContext,
 ): number | null {
+  const { catalog, measures } = ctx;
   if (item.unit === "fixed") {
     return 1;
   }
@@ -68,7 +84,21 @@ export function resolveMultiplier(
   }
   if (option.quantityFrom !== undefined) {
     const measure = measures[option.quantityFrom];
-    return measure !== undefined && measure > 0 ? measure : null;
+    if (measure === undefined || measure <= 0) {
+      return null;
+    }
+    if (
+      usesStairTreadBilling(catalog, item, option) &&
+      catalog.stairs !== undefined
+    ) {
+      const billable = stairTreadBillableLinearMeters(
+        measure,
+        measures["treadWidth"],
+        catalog.stairs,
+      );
+      return billable > 0 ? billable : null;
+    }
+    return measure;
   }
   if (!kindCountsInTotal(item.laborPriceKind)) {
     return 1;
