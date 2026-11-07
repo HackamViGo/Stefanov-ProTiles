@@ -4,6 +4,8 @@
 
 import type { FlowAnswers } from "./answers";
 import type { FlowDefinition, OptionDefinition } from "./flow";
+import { promptTriggeredByQuantities } from "./flowPrompt";
+import { appendStairShapeSurchargeLines } from "./estimateFlowStairs";
 import type { CalculatorCatalog } from "./catalog";
 import type { CalculatorDisplayLabels, EstimateLine } from "./estimateFlowTypes";
 import {
@@ -11,6 +13,7 @@ import {
   materializeCatalogLine,
   resolveMultiplier,
 } from "./estimateFlowMaterialize";
+import { collectTilePremiumLines } from "./estimateFlowTilePremium";
 
 /** Inputs for collecting estimate lines across answered steps. */
 export type CollectEstimateLinesInput = {
@@ -34,6 +37,43 @@ type StepCollectContext = Pick<
 > & {
   lines: EstimateLine[];
 };
+
+function pushPromptYesLine(
+  ctx: StepCollectContext & Pick<CollectEstimateLinesInput, "lastStepIndex">,
+  step: FlowDefinition["steps"][number],
+  stepIndex: number,
+): void {
+  const prompt = step.prompt;
+  if (prompt === undefined || stepIndex > ctx.lastStepIndex) {
+    return;
+  }
+  if (ctx.answers.prompts[prompt.id] !== "yes") {
+    return;
+  }
+  if (!promptTriggeredByQuantities(prompt, ctx.answers)) {
+    return;
+  }
+  const item = ctx.catalog.itemsByCode[prompt.yesAddsLineOf];
+  if (item === undefined) {
+    return;
+  }
+  const built = materializeCatalogLine(
+    {
+      id: `prompt-${prompt.id}`,
+      labelBg: item.titleBg,
+    },
+    item,
+    ctx.labels,
+    1,
+  );
+  ctx.lines.push({
+    ...built.line,
+    stepIndex,
+    ...(built.amountMinor !== undefined
+      ? { amountMinor: built.amountMinor }
+      : {}),
+  });
+}
 
 function pushInspectionEscapeLine(
   ctx: Pick<CollectEstimateLinesInput, "answers" | "labels"> & {
@@ -74,15 +114,26 @@ function tryPushCatalogOptionLine(
   if (item === undefined) {
     return;
   }
-  const multiplier = resolveMultiplier(option, item, ctx.answers, ctx.measures);
+  const multiplier = resolveMultiplier(option, item, ctx.answers, {
+    catalog: ctx.catalog,
+    measures: ctx.measures,
+  });
   if (multiplier === null) {
     return;
   }
-  const noteBg = buildQuantityNote(
+  let noteBg = buildQuantityNote(
     item.unit,
     multiplier,
     ctx.labels.units[item.unit],
   );
+  if (
+    noteBg === undefined &&
+    item.unit === "fixed" &&
+    option.measureId !== undefined &&
+    ctx.measures[option.measureId] !== undefined
+  ) {
+    noteBg = `${String(ctx.measures[option.measureId])} ${ctx.labels.units.m2}`;
+  }
   const built = materializeCatalogLine(
     {
       id: option.id,
@@ -146,8 +197,25 @@ export function collectEstimateLines(
       step,
       stepIndex,
     );
+    pushPromptYesLine(
+      { ...ctx, lastStepIndex: input.lastStepIndex },
+      step,
+      stepIndex,
+    );
     pushSelectedCatalogLines(ctx, step, stepIndex);
   }
+
+  for (const premium of collectTilePremiumLines()) {
+    lines.push(premium);
+  }
+
+  appendStairShapeSurchargeLines({
+    lines,
+    flow: input.flow,
+    answers: input.answers,
+    catalog: input.catalog,
+    labels: input.labels,
+  });
 
   lines.sort((left, right) => left.stepIndex - right.stepIndex);
   return lines;
