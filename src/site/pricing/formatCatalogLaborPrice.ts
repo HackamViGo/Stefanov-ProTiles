@@ -53,6 +53,8 @@ export function formatCatalogLaborPrice(
         : catalog.fromOffer;
     case "quotation_required":
       return catalog.quotationRequired;
+    case "inspection_required":
+      return catalog.inspectionRequired;
     case "complimentary_labor":
       return catalog.complimentaryLabor;
     case "included_in_package":
