@@ -104,7 +104,7 @@ export function resolveLastStepIndex(flow: FlowDefinition, answers: FlowAnswers)
  * @param answers - Current answers.
  * @returns Measure id and value, or undefined.
  */
-function measureFromOption(
+function measureFromQuantityOption(
   option: OptionDefinition,
   answers: FlowAnswers,
 ): [measureId: string, value: number] | undefined {
@@ -118,6 +118,48 @@ function measureFromOption(
   return [option.measureId, value];
 }
 
+function measureBlockedByStepEscape(
+  step: FlowDefinition["steps"][number],
+  answers: FlowAnswers,
+): boolean {
+  const escape = step.escape;
+  if (escape === undefined || escape.effect !== "add_inspection_line") {
+    return false;
+  }
+  return answers.escapes.includes(escape.id);
+}
+
+function measureFromSelectedChoice(
+  step: FlowDefinition["steps"][number],
+  group: GroupDefinition,
+  option: OptionDefinition,
+  answers: FlowAnswers,
+): [measureId: string, value: number] | undefined {
+  if (option.measureId === undefined || option.measureValue === undefined) {
+    return undefined;
+  }
+  if (option.kind !== "choice") {
+    return undefined;
+  }
+  const selected = answers.selected[group.id] ?? [];
+  if (!selected.includes(option.id)) {
+    return undefined;
+  }
+  if (measureBlockedByStepEscape(step, answers)) {
+    return undefined;
+  }
+  return [option.measureId, option.measureValue];
+}
+
+function applyMeasureEntry(
+  measures: Record<string, number>,
+  entry: [measureId: string, value: number] | undefined,
+): void {
+  if (entry !== undefined) {
+    measures[entry[0]] = entry[1];
+  }
+}
+
 /**
  * Reads positive measure values keyed by measureId.
  *
@@ -125,25 +167,6 @@ function measureFromOption(
  * @param answers - Current answers.
  * @returns Measure id to positive quantity.
  */
-/**
- * Invokes a visitor for each option in the flow.
- *
- * @param flow - Parsed flow.
- * @param visit - Callback per option.
- */
-function forEachFlowOption(
-  flow: FlowDefinition,
-  visit: (option: OptionDefinition) => void,
-): void {
-  for (const step of flow.steps) {
-    for (const group of step.groups) {
-      for (const option of group.options) {
-        visit(option);
-      }
-    }
-  }
-}
-
 /**
  * Collects measure field values from quantity answers.
  *
@@ -163,11 +186,20 @@ export function buildMeasures(
   answers: FlowAnswers,
 ): Record<string, number> {
   const measures: Record<string, number> = {};
-  forEachFlowOption(flow, (option) => {
-    const entry = measureFromOption(option, answers);
-    if (entry !== undefined) {
-      measures[entry[0]] = entry[1];
+  for (let stepIndex = 0; stepIndex < flow.steps.length; stepIndex += 1) {
+    const step = flow.steps[stepIndex];
+    if (step === undefined) {
+      continue;
     }
-  });
+    for (const group of step.groups) {
+      for (const option of group.options) {
+        applyMeasureEntry(
+          measures,
+          measureFromQuantityOption(option, answers) ??
+            measureFromSelectedChoice(step, group, option, answers),
+        );
+      }
+    }
+  }
   return measures;
 }
