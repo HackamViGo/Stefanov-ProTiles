@@ -1,11 +1,35 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import tseslint from "typescript-eslint";
+/**
+ * @file ESLint flat config: type-checked TypeScript, React/Next/a11y rules for `src/`,
+ * and the architecture boundaries described in ARCHITECTURE.md.
+ */
+
+import js from "@eslint/js";
+import nextPlugin from "@next/eslint-plugin-next";
 import eslintConfigPrettier from "eslint-config-prettier";
+import jsxA11y from "eslint-plugin-jsx-a11y";
+import reactHooks from "eslint-plugin-react-hooks";
+import { defineConfig, globalIgnores } from "eslint/config";
+import globals from "globals";
+import tseslint from "typescript-eslint";
+
+const SEV = "error";
+
+const SRC = ["src/**/*.{ts,tsx}"];
+const TYPED_FILES = [
+  ...SRC,
+  "scripts/**/*.ts",
+  "tests/**/*.{ts,tsx}",
+  "*.config.ts",
+];
 
 // ── Architecture rules ──────────────────────────────────
-const SEV = "error"; // Phase 6 lockdown
+// Flat config REPLACES a rule's options when a later block matches the same file
+// (it does not merge them). Every block therefore builds its full
+// `no-restricted-imports` option set through `imports()`, which always includes
+// the shared base (fs/path ban, no deep relative imports).
 
-const FS = [
+const READ_FILES_ONLY_IN = "src/site/shared/readContentJson.ts";
+const FS_MODULES = [
   "fs",
   "fs/promises",
   "node:fs",
@@ -13,49 +37,92 @@ const FS = [
   "path",
   "node:path",
 ];
-const M = "**/molecules/**";
-const O = "**/organisms/**";
-const T = "**/templates/**";
-const A = "**/app/**";
+const fsPaths = FS_MODULES.map((name) => ({
+  name,
+  message: `Files are read only in ${READ_FILES_ONLY_IN}`,
+}));
 
-// Atom and template have no local state
+/** A directory import (`../molecules`) and everything below it. */
+const level = (name) => [`**/${name}`, `**/${name}/**`];
+const M = level("molecules");
+const O = level("organisms");
+const T = level("templates");
+const A = ["**/app/**"];
+
+const DEEP_RELATIVE = {
+  regex: String.raw`^(\.\./){3,}`,
+  message: 'Use the "@/" alias instead of climbing three or more directories.',
+};
+const UI_NO_LOGIC_OR_DATA = [
+  {
+    group: ["**/site/**"],
+    message:
+      "UI never imports from src/site (including types). Use src/contracts.",
+  },
+  {
+    group: ["**/content/**"],
+    message:
+      "Data (content/*.json) is read by Logic only, never imported by UI.",
+  },
+];
+const NO_CONTENT_IMPORT = UI_NO_LOGIC_OR_DATA.slice(1);
+const NO_UI_IN_LOGIC = {
+  group: ["**/components/**", "**/hooks/**", "**/theme/**", "**/app/**"],
+  message: "Logic does not know about UI.",
+};
+const NO_REACT_IN_LOGIC = [
+  "react",
+  "react-dom",
+  "next/link",
+  "next/image",
+  "next/navigation",
+].map((name) => ({
+  name,
+  message: "The Logic layer is plain TypeScript, without React.",
+}));
+
+/** Atom and template have no local state (named imports only, so no `React.useX`). */
 const noState = {
   name: "react",
   importNames: [
+    "default",
     "useState",
     "useReducer",
     "useEffect",
     "useLayoutEffect",
+    "useInsertionEffect",
     "useContext",
+    "useSyncExternalStore",
+    "useTransition",
+    "useDeferredValue",
+    "useActionState",
+    "useOptimistic",
   ],
   message:
     "Atom and template have no state. Make it a molecule/organism or a hook.",
 };
 
-const restrict = (files, forbidden, extraPaths = []) => ({
+const imports = ({ paths = [], patterns = [], fs = true } = {}) => ({
+  "no-restricted-imports": [
+    SEV,
+    {
+      paths: [...(fs ? fsPaths : []), ...paths],
+      patterns: [DEEP_RELATIVE, ...patterns],
+    },
+  ],
+});
+
+const direction = (group) => ({
+  group,
+  message: "Forbidden import direction (see ARCHITECTURE.md).",
+});
+
+const restrict = (files, forbidden, paths = []) => ({
   files,
-  rules: {
-    "no-restricted-imports": [
-      SEV,
-      {
-        paths: [
-          ...FS.map((name) => ({
-            name,
-            message:
-              "Files are read only in src/site/shared/readContentJson.ts",
-          })),
-          ...extraPaths,
-        ],
-        patterns: [
-          {
-            group: forbidden,
-            message:
-              "Forbidden import direction (see .cursor/rules/architecture.mdc).",
-          },
-        ],
-      },
-    ],
-  },
+  rules: imports({
+    paths,
+    patterns: [...UI_NO_LOGIC_OR_DATA, direction(forbidden)],
+  }),
 });
 
 const size = (files, max) => ({
@@ -65,12 +132,55 @@ const size = (files, max) => ({
   },
 });
 
+const CYRILLIC_MESSAGE =
+  "Bulgarian text does not belong in code. It lives in content/*.json.";
+const CYRILLIC = String.raw`[\u0400-\u04FF]`;
+
 const architectureRules = [
+  // Everywhere in src: base imports and no Bulgarian copy in code
+  {
+    files: SRC,
+    rules: {
+      ...imports(),
+      "no-restricted-syntax": [
+        SEV,
+        {
+          selector: `JSXText[value=/${CYRILLIC}/]`,
+          message: CYRILLIC_MESSAGE,
+        },
+        { selector: `Literal[value=/${CYRILLIC}/]`, message: CYRILLIC_MESSAGE },
+        {
+          selector: `TemplateElement[value.raw=/${CYRILLIC}/]`,
+          message: CYRILLIC_MESSAGE,
+        },
+      ],
+    },
+  },
+
+  // UI (components + hooks): no Logic, no Data, no process.env
+  {
+    files: ["src/components/**/*.{ts,tsx}", "src/hooks/**/*.{ts,tsx}"],
+    rules: {
+      ...imports({ patterns: UI_NO_LOGIC_OR_DATA }),
+      "no-restricted-globals": [
+        SEV,
+        {
+          name: "process",
+          message: "process.env and other Node globals do not belong in UI.",
+        },
+      ],
+    },
+  },
+
   // Direction inside UI
-  restrict(["src/components/atoms/**/*.{ts,tsx}"], [M, O, T, A], [noState]),
-  restrict(["src/components/molecules/**/*.{ts,tsx}"], [O, T, A]),
-  restrict(["src/components/organisms/**/*.{ts,tsx}"], [T, A]),
-  restrict(["src/components/templates/**/*.{ts,tsx}"], [A], [noState]),
+  restrict(
+    ["src/components/atoms/**/*.{ts,tsx}"],
+    [...M, ...O, ...T, ...A],
+    [noState],
+  ),
+  restrict(["src/components/molecules/**/*.{ts,tsx}"], [...O, ...T, ...A]),
+  restrict(["src/components/organisms/**/*.{ts,tsx}"], [...T, ...A]),
+  restrict(["src/components/templates/**/*.{ts,tsx}"], A, [noState]),
 
   // Size limits (max-lines) use the same severity as the rest of the architecture block.
   size(["src/components/atoms/**/*.{ts,tsx}"], 60),
@@ -78,86 +188,90 @@ const architectureRules = [
   size(["src/components/organisms/**/*.{ts,tsx}"], 160),
   size(["src/components/templates/**/*.{ts,tsx}"], 80),
 
-  // Copy and complexity in UI
+  // Complexity in UI
   {
     files: ["src/components/**/*.{ts,tsx}"],
-    rules: {
-      complexity: [SEV, 10],
-      "no-restricted-syntax": [
-        SEV,
-        {
-          selector: "JSXText[value=/[А-Яа-я]/]",
-          message:
-            "Bulgarian text does not belong in the component. It lives in content/*.json.",
-        },
-        {
-          selector: "Literal[value=/[А-Яа-я]/]",
-          message:
-            "Bulgarian text does not belong in the component. It lives in content/*.json.",
-        },
-      ],
-    },
+    rules: { complexity: [SEV, 10] },
   },
 
-  // Page / layout: templates only
+  // App: no Data imports; page / layout: templates only
+  {
+    files: ["src/app/**/*.{ts,tsx}"],
+    rules: imports({ patterns: NO_CONTENT_IMPORT }),
+  },
   {
     files: ["src/app/**/{page,layout}.tsx"],
-    rules: {
-      "no-restricted-imports": [
-        SEV,
+    rules: imports({
+      patterns: [
+        ...NO_CONTENT_IMPORT,
         {
-          patterns: [
-            {
-              group: ["**/atoms/**", "**/molecules/**", "**/organisms/**"],
-              message: "Page/layout calls only Template + loader.",
-            },
+          group: [
+            ...level("atoms"),
+            ...level("molecules"),
+            ...level("organisms"),
           ],
+          message: "Page/layout calls only Template + loader.",
         },
       ],
-    },
+    }),
   },
 
-  // Logic: no React and no UI
+  // Contracts: shared types only
   {
-    files: ["src/site/**/*.{ts,tsx}"],
-    rules: {
-      "no-restricted-imports": [
-        SEV,
+    files: ["src/contracts/**/*.{ts,tsx}"],
+    rules: imports({
+      patterns: [
         {
-          paths: [
-            "react",
-            "react-dom",
-            "next/link",
-            "next/image",
-            "next/navigation",
-          ].map((name) => ({
-            name,
-            message: "The Logic layer is plain TypeScript, without React.",
-          })),
-          patterns: [
-            {
-              group: [
-                "**/components/**",
-                "**/hooks/**",
-                "**/theme/**",
-                "**/app/**",
-              ],
-              message: "Logic does not know about UI.",
-            },
-          ],
+          group: [...NO_UI_IN_LOGIC.group, "**/site/**"],
+          message: "Contracts import no UI, Logic, or app code.",
         },
       ],
-    },
+    }),
+  },
+
+  // Logic: no React and no UI; fs/path only in readContentJson.ts
+  {
+    files: ["src/site/**/*.{ts,tsx}"],
+    rules: imports({ paths: NO_REACT_IN_LOGIC, patterns: [NO_UI_IN_LOGIC] }),
+  },
+  {
+    files: [READ_FILES_ONLY_IN],
+    rules: imports({
+      fs: false,
+      paths: NO_REACT_IN_LOGIC,
+      patterns: [NO_UI_IN_LOGIC],
+    }),
   },
 ];
 
 export default defineConfig([
-  ...tseslint.configs.strictTypeChecked.map((config) => ({
-    ...config,
-    files: ["src/**/*.{ts,tsx}", "scripts/**/*.ts", "tests/**/*.{ts,tsx}"],
-  })),
+  globalIgnores([
+    ".agent/**",
+    ".artefacts/**",
+    ".cursor/**",
+    ".next/**",
+    ".scratch/**",
+    ".tmp/**",
+    "node_modules/**",
+    "public/**",
+    "content/**",
+    "docs/**",
+    "coverage/**",
+    "next-env.d.ts",
+  ]),
+  { linterOptions: { reportUnusedDisableDirectives: "error" } },
+
+  // Baseline for every script, config, and source file
+  { files: ["**/*.{js,mjs,cjs,ts,tsx}"], extends: [js.configs.recommended] },
   {
-    files: ["src/**/*.{ts,tsx}", "scripts/**/*.ts", "tests/**/*.{ts,tsx}"],
+    files: ["**/*.{js,mjs,cjs}"],
+    languageOptions: { globals: globals.node },
+  },
+
+  // Type-checked TypeScript
+  {
+    files: TYPED_FILES,
+    extends: [tseslint.configs.strictTypeChecked],
     languageOptions: {
       parserOptions: {
         projectService: true,
@@ -165,20 +279,24 @@ export default defineConfig([
       },
     },
     rules: {
-      "@typescript-eslint/no-explicit-any": "error",
-      "@typescript-eslint/no-floating-promises": "error",
-      "@typescript-eslint/no-misused-promises": "error",
+      // Not part of strictTypeChecked; the rest of strict is already "error".
       "@typescript-eslint/consistent-type-imports": "error",
-      "@typescript-eslint/no-unnecessary-type-assertion": "error",
-      "@typescript-eslint/no-non-null-assertion": "error",
       "no-console": ["error", { allow: ["error"] }],
     },
   },
+
+  // React, Next.js, and accessibility rules for the app code
   {
-    linterOptions: { reportUnusedDisableDirectives: "error" },
+    files: SRC,
+    extends: [
+      reactHooks.configs.flat["recommended-latest"],
+      nextPlugin.configs["core-web-vitals"],
+      jsxA11y.flatConfigs.recommended,
+    ],
   },
+
   {
-    files: ["src/**/*.{ts,tsx}"],
+    files: SRC,
     ignores: ["**/*.d.ts"],
     rules: {
       "max-lines": [
@@ -208,15 +326,8 @@ export default defineConfig([
     files: ["tests/**/*.{ts,tsx}"],
     rules: { "max-depth": ["error", 3], "max-nested-callbacks": ["error", 4] },
   },
-  eslintConfigPrettier,
   ...architectureRules,
-  globalIgnores([
-    ".cursor/**",
-    ".next/**",
-    "node_modules/**",
-    "public/**",
-    "content/**",
-    "docs/**",
-    "coverage/**",
-  ]),
+
+  // Must stay last: turns off every rule that conflicts with Prettier.
+  eslintConfigPrettier,
 ]);

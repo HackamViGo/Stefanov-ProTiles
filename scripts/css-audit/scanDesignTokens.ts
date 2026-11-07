@@ -32,7 +32,7 @@ export function scanDesignTokens(
   const tokensDir = path.join(themeDir, "tokens");
   const siteDir = path.join(themeDir, "site");
 
-  const tokenFiles = ["primitives.css", "scale.css", "themes.css"].map((name) =>
+  const tokenFiles = ["primitives.css", "themes.css"].map((name) =>
     path.join(tokensDir, name),
   );
   const siteFiles = readdirSync(siteDir)

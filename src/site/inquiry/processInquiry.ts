@@ -38,7 +38,7 @@ export function processInquirySubmission(
     };
   }
 
-  const webhook = env["INQUIRY_WEBHOOK_URL"]?.trim();
+  const webhook = env.INQUIRY_WEBHOOK_URL?.trim();
   if (!webhook) {
     return { ok: false, status: 503, message: "not_configured" };
   }

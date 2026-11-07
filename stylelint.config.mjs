@@ -15,7 +15,6 @@ const tree = JSON.parse(
 
 const tokenPropertyFiles = [
   path.join(root, "src/theme/tokens/primitives.css"),
-  path.join(root, "src/theme/tokens/scale.css"),
   path.join(root, "src/theme/tokens/themes.css"),
 ];
 

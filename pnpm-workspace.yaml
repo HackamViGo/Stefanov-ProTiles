@@ -1,2 +1,8 @@
 allowBuilds:
   esbuild: true
+
+# eslint-plugin-jsx-a11y@6.10.2 declares peer eslint up to ^9 but runs on ESLint 10
+# (verified with rule fixtures, see .tmp/config-audit.md, E4). Revisit when it ships ESLint 10 support.
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-jsx-a11y>eslint: "10"

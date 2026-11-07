@@ -2,6 +2,7 @@
  * @file inverse band with text, a photo, and the steps.
  */
 
+import Image from "next/image";
 import type { ReactElement } from "react";
 import { Button } from "../../atoms/Button";
 import { Container } from "../../atoms/Container";
@@ -34,10 +35,12 @@ export function ProcessSection(props: {
             <Button href={props.moreHref}>{props.moreLabel}</Button>
           ) : null}
           <div className="feature-grid__media">
-            <img
+            <Image
               src={props.photoSrc}
               alt={props.photoAlt}
               className="feature-grid__image"
+              fill
+              sizes="(min-width: 64rem) 50vw, 100vw"
             />
           </div>
         </div>

@@ -6,7 +6,7 @@ import { NextResponse } from "next/server";
 import {
   parseInquiryJson,
   processInquirySubmission,
-} from "../../../site/inquiry/processInquiry";
+} from "@/site/inquiry/processInquiry";
 
 /**
  * Accepts a JSON inquiry submission.

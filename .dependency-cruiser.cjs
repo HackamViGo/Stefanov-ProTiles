@@ -211,20 +211,12 @@ module.exports = {
       from: { path: "^src/app/.*(page|layout)\\.tsx$" },
       to: { path: "^src/components/(atoms|molecules|organisms)" },
     },
-    {
-      name: "tailwind-config-ui-only",
-      severity: SEV,
-      comment:
-        "tailwind.config.ts reads tokens only — not components, Logic, or Data.",
-      from: { path: "^tailwind\\.config\\.ts$" },
-      to: {
-        path: "^src/(components|site|app)|^content/",
-      },
-    },
   ],
 
   options: {
-    includeOnly: "^(src/|tailwind\\.config\\.ts$)",
+    // content/ and the fs/path core modules must stay in the graph, otherwise the
+    // data/IO rules above (only-logic-reads-*, no-content-json-in-ui) can never match.
+    includeOnly: "^(src/|content/|(node:)?(fs|path)(/|$))",
     doNotFollow: { path: "node_modules" },
     tsPreCompilationDeps: true,
     tsConfig: { fileName: "tsconfig.json" },

@@ -22,19 +22,7 @@
   --color-textarea-bg: var(--color-field);
   --color-textarea-border: var(--color-accent-muted);
   --color-textarea-placeholder: var(--color-text-muted);
-  --color-control-selected: color-mix(
-    in srgb,
-    var(--color-accent) 24%,
-    var(--color-surface)
-  );
-  --color-control-hover: color-mix(
-    in srgb,
-    var(--color-accent) 9%,
-    var(--color-surface)
-  );
   --color-danger: var(--primitive-danger-light);
-  --shadow-control-selected: 0 0 0 1px
-    color-mix(in srgb, var(--color-accent) 30%, transparent);
 
   --color-header-bg: var(--primitive-surface-white);
   --color-header-border: var(--primitive-border-light);
@@ -108,19 +96,7 @@
   --color-textarea-bg: var(--primitive-textarea-bg-dark);
   --color-textarea-border: var(--color-accent-muted);
   --color-textarea-placeholder: var(--color-text-muted);
-  --color-control-selected: color-mix(
-    in srgb,
-    var(--color-accent) 10%,
-    var(--color-surface)
-  );
-  --color-control-hover: color-mix(
-    in srgb,
-    var(--color-accent) 9%,
-    var(--color-surface)
-  );
   --color-danger: var(--primitive-danger-dark);
-  --shadow-control-selected: 0 0 0 1px
-    color-mix(in srgb, var(--color-accent) 30%, transparent);
 
   --color-header-bg: var(--primitive-charcoal);
   --color-header-border: var(--primitive-border-dark);

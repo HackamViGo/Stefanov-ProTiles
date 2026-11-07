@@ -5,10 +5,7 @@
 
 import type { FormEvent, ReactElement } from "react";
 import { Button } from "../../atoms/Button";
-import {
-  useInquiryForm,
-  type InquiryFormLabels,
-} from "../../../hooks/useInquiryForm";
+import { useInquiryForm, type InquiryFormLabels } from "@/hooks/useInquiryForm";
 import { InquiryFormFields } from "../../molecules/InquiryFormFields";
 
 /**

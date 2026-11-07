@@ -5,11 +5,11 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useId, useState, type ReactElement } from "react";
-import type { SiteBrandLockup } from "../../../contracts/siteMeta";
-import type { ThemeChoice } from "../../../contracts/themeChoice";
-import { useMobileHeaderNav } from "../../../hooks/useMobileHeaderNav";
-import { useMobileNavDismiss } from "../../../hooks/useMobileNavDismiss";
-import { useThemeDocumentSync } from "../../../hooks/useThemeDocumentSync";
+import type { SiteBrandLockup } from "@/contracts/siteMeta";
+import type { ThemeChoice } from "@/contracts/themeChoice";
+import { useMobileHeaderNav } from "@/hooks/useMobileHeaderNav";
+import { useMobileNavDismiss } from "@/hooks/useMobileNavDismiss";
+import { useThemeDocumentSync } from "@/hooks/useThemeDocumentSync";
 import { Button } from "../../atoms/Button";
 import { Container } from "../../atoms/Container";
 import { NavLink } from "../../atoms/NavLink";

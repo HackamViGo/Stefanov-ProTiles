@@ -2,6 +2,7 @@
  * @file a linked card with a photo, a number, a title, and a short line.
  */
 
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactElement } from "react";
 
@@ -21,10 +22,12 @@ export function ServiceCard(props: {
   return (
     <Link className="service-card" href={props.href}>
       <div className="service-card__media">
-        <img
+        <Image
           src={props.photoSrc}
           alt={props.photoAlt}
           className="service-card__image"
+          fill
+          sizes="(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, 100vw"
         />
       </div>
       <div className="service-card__body">

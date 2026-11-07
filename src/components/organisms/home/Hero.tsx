@@ -2,6 +2,7 @@
  * @file full-bleed photo, gold italic, two actions, and a chip.
  */
 
+import Image from "next/image";
 import type { ReactElement } from "react";
 import { Button } from "../../atoms/Button";
 import { Container } from "../../atoms/Container";
@@ -29,10 +30,13 @@ export function Hero(props: {
   return (
     <section className="hero" id={props.id}>
       <div className="hero__media">
-        <img
+        <Image
           src={props.photoSrc}
           alt={props.photoAlt}
           className="hero__image"
+          fill
+          sizes="100vw"
+          preload
         />
         <div className="hero__scrim" />
       </div>

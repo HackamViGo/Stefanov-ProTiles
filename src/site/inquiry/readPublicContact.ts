@@ -21,7 +21,7 @@ export type PublicContactInfo = {
 export function readPublicContactInfo(
   env: NodeJS.ProcessEnv = process.env,
 ): PublicContactInfo {
-  const email = env["NEXT_PUBLIC_CONTACT_EMAIL"]?.trim() || null;
-  const phone = env["NEXT_PUBLIC_CONTACT_PHONE"]?.trim() || null;
+  const email = env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || null;
+  const phone = env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || null;
   return { email, phone };
 }

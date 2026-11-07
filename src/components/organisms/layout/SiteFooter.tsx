@@ -5,7 +5,7 @@
 import Link from "next/link";
 import type { ReactElement } from "react";
 import { Container } from "../../atoms/Container";
-import type { SiteBrandLockup } from "../../../contracts/siteMeta";
+import type { SiteBrandLockup } from "@/contracts/siteMeta";
 import { BrandLockup } from "../../molecules/BrandLockup";
 
 /**

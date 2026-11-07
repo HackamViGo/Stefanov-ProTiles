@@ -37,6 +37,8 @@ export function ThemeMenu(props: {
   }, []);
 
   useEffect(() => {
+    // localStorage exists only in the browser; reading it during render would break hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time post-mount read of an external store
     setChoice(readThemeChoice());
   }, []);
 
