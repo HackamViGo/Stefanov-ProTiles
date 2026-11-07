@@ -3,7 +3,9 @@
  */
 
 import { useCallback } from "react";
+import type { FlowDefinition } from "../contracts/calculator/flow";
 import type { FlowAnswers } from "../contracts/calculator/answers";
+import { cleanEmptyQuantitySelections } from "../contracts/calculator/cleanEmptyQuantities";
 import { useCalculatorFlowQuantity } from "./useCalculatorFlowQuantity";
 import type { FlowViewModel } from "../contracts/calculator/viewModels";
 
@@ -17,23 +19,29 @@ type CurrentStep = FlowViewModel["steps"][number] | null;
  * @param setQuantityValues - Quantity text field updater.
  * @returns Select, quantity, and escape callbacks.
  */
-export function useCalculatorFlowAnswers(
-  currentStep: CurrentStep,
-  setAnswers: (update: (prev: FlowAnswers) => FlowAnswers) => void,
+type FlowAnswersHookInput = {
+  currentStep: CurrentStep;
+  flowDefinition: FlowDefinition | null;
+  setAnswers: (update: (prev: FlowAnswers) => FlowAnswers) => void;
   setQuantityValues: (
     update: (prev: Record<string, string>) => Record<string, string>,
-  ) => void,
-) {
-  const setQuantity = useCalculatorFlowQuantity(
-    currentStep,
-    setAnswers,
-    setQuantityValues,
-  );
+  ) => void;
+  syncPromptAnswers: (next: FlowAnswers) => FlowAnswers;
+};
+
+/**
+ * Builds selection, quantity, and escape handlers for the wizard.
+ *
+ * @param input - Step context and answer state setters.
+ * @returns Select, quantity, and escape callbacks.
+ */
+export function useCalculatorFlowAnswers(input: FlowAnswersHookInput) {
+  const setQuantity = useCalculatorFlowQuantity(input);
 
   const select = useCallback(
     (groupId: string, optionId: string, exclusive: boolean) => {
-      setAnswers((prev) => {
-        const next = { ...prev, selected: { ...prev.selected } };
+      input.setAnswers((prev) => {
+        let next = { ...prev, selected: { ...prev.selected } };
         const current = [...(next.selected[groupId] ?? [])];
         if (exclusive) {
           next.selected[groupId] = [optionId];
@@ -42,22 +50,30 @@ export function useCalculatorFlowAnswers(
         } else {
           next.selected[groupId] = [...current, optionId];
         }
+        if (input.flowDefinition !== null) {
+          next = cleanEmptyQuantitySelections(
+            input.flowDefinition,
+            next,
+            optionId,
+          );
+        }
+        next = input.syncPromptAnswers(next);
         return next;
       });
     },
-    [setAnswers],
+    [input],
   );
 
   const triggerEscape = useCallback(
     (escapeId: string) => {
-      setAnswers((prev) => {
+      input.setAnswers((prev) => {
         const escapes = prev.escapes.includes(escapeId)
           ? prev.escapes.filter((id) => id !== escapeId)
           : [...prev.escapes, escapeId];
         return { ...prev, escapes };
       });
     },
-    [setAnswers],
+    [input],
   );
 
   return { select, setQuantity, triggerEscape };
