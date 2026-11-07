@@ -11,10 +11,17 @@
     "suffixLabor": " (труд)",
     "fromOffer": "от оферта",
     "quotationRequired": "след оглед / оферта",
+    "inspectionRequired": "след оглед",
     "complimentaryLabor": "подарък (труд)",
     "includedInPackage": "включено в пакета",
     "missingPrice": "—",
     "perUnitSeparator": " / "
+  },
+  "offerBadges": {
+    "inspection": "Оглед",
+    "quotation": "Оферта",
+    "included": "Включено",
+    "gift": "Подарък"
   },
   "sectionLabels": {
     "bathroom": "Пакети за баня",
