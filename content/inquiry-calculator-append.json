@@ -1,0 +1,5 @@
+{
+  "headerLine": "[Калкулатор · {branch} · {tariffVersion}]",
+  "trustedTotalLine": "Доверена сума: {total}",
+  "rejectedClientTotalLine": "Клиентска сума (отхвърлена): {total}"
+}
