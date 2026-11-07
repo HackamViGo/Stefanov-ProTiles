@@ -1,0 +1,40 @@
+{
+  "heroEyebrowBg": "ОРИЕНТИРОВЪЧНО",
+  "heroTitleBg": "Калкулатор за труд",
+  "heroLeadBg": "Изчислете ориентировъчна стойност на труда по вашите отговори. Огледът е безплатен.",
+  "pickerLabelBg": "Изберете категория",
+  "pickerDurationBg": "~2 мин",
+  "offerShortcutLabelBg": "Виж текущата оферта ↓",
+  "offerBarJumpLabelBg": "Към офертата ↑",
+  "offerBarEmptyTotalBg": "Няма избор",
+  "offerMoreLinesSuffixBg": "още",
+  "freeVisitLabelBg": "Не сте сигурни? Заяви оглед (безплатен)",
+  "freeVisitHref": "/contacts",
+  "quantityErrorBg": "Въведете положително число.",
+  "backLabelBg": "Назад",
+  "nextLabelBg": "Продължи",
+  "offerJumpLabelBg": "Виж офертата",
+  "stepProgressAnnounceBg": "Стъпка {current} от {total}",
+  "categories": [
+    {
+      "id": "bathroom",
+      "titleBg": "Баня",
+      "descriptionBg": "Пакети и детайли за баня"
+    },
+    {
+      "id": "interior",
+      "titleBg": "Интериор",
+      "descriptionBg": "Подове и стени вътре"
+    },
+    {
+      "id": "exterior",
+      "titleBg": "Екстериор",
+      "descriptionBg": "Тераси и външни площи"
+    },
+    {
+      "id": "staircase",
+      "titleBg": "Стълбище",
+      "descriptionBg": "Облицовка на стъпала"
+    }
+  ]
+}
