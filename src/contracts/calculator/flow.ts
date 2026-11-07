@@ -34,6 +34,8 @@ export type FinalCopy = {
   restartBg: string;
   /** Eyebrow on question steps. */
   eyebrowBg: string;
+  /** Label-only hint for photos on the final screen (Q21). */
+  photosHintBg: string;
 };
 
 /** Parsed flow from content/calculator/<branch>.json. */
@@ -66,6 +68,28 @@ export type StepDefinition = {
   requiredGroups: string[];
   /** Shown when Next is disabled. */
   nextHintBg?: string;
+  /** Optional modal after Next (e.g. debris haul). */
+  prompt?: PromptDefinition;
+};
+
+/** Shown on Next when `showWhen` matches watched quantities. */
+export type PromptDefinition = {
+  /** Unique prompt id in the flow (e.g. debris). */
+  id: string;
+  /** Dialog title. */
+  titleBg: string;
+  /** Dialog body copy. */
+  bodyBg: string;
+  /** Affirmative button. */
+  yesBg: string;
+  /** Negative button. */
+  noBg: string;
+  /** When to show the dialog. */
+  showWhen: "anyPositiveQuantity";
+  /** Option ids whose quantities trigger the prompt. */
+  watch: string[];
+  /** Catalog line added when the user picks yes. */
+  yesAddsLineOf: string;
 };
 
 /** One group of options within a step. */
@@ -98,6 +122,8 @@ export type OptionDefinition = {
   step?: number;
   /** Named measure id for area-style quantities. */
   measureId?: string;
+  /** Choice-only: fixed measure value when this option is selected. */
+  measureValue?: number;
   /** Measure that multiplies a priced choice or toggle. */
   quantityFrom?: string;
   /** Choice-only: jump to final after this pick. */
