@@ -28,6 +28,7 @@ const INNER_ROUTE_KEYS = [
   "about-us",
   "privacy-policy",
   "price-list",
+  "calculator",
   "contacts",
 ] as const;
 
