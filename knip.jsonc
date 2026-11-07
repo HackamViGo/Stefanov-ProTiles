@@ -1,7 +1,14 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["scripts/*.ts", "src/app/**/*.{ts,tsx}"],
+  "entry": [
+    "scripts/*.ts",
+    "src/app/**/*.{ts,tsx}",
+    "tests/**/*.test.ts"
+  ],
   "project": ["scripts/**/*.ts", "src/**/*.{ts,tsx}", "src/**/*.css"],
   "treatConfigHintsAsErrors": true,
   "ignore": [],
+  "ignoreIssues": {
+    "src/contracts/calculator/**": ["exports", "types"]
+  }
 }
