@@ -21,6 +21,8 @@ export function Button(props: {
   className?: string;
   isCta?: boolean;
   type?: "button" | "submit";
+  onClick?: () => void;
+  disabled?: boolean;
 }): ReactElement {
   const variant = props.variant ?? "primary";
   const variantClass =
@@ -50,7 +52,13 @@ export function Button(props: {
     );
   }
   return (
-    <button type={props.type ?? "button"} className={classes} {...cta}>
+    <button
+      type={props.type ?? "button"}
+      className={classes}
+      onClick={props.onClick}
+      disabled={props.disabled === true}
+      {...cta}
+    >
       {props.children}
     </button>
   );
