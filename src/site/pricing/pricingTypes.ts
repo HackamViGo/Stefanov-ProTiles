@@ -8,6 +8,7 @@ type LaborPriceKind =
   | "priced"
   | "from_price"
   | "quotation_required"
+  | "inspection_required"
   | "complimentary_labor"
   | "included_in_package";
 
