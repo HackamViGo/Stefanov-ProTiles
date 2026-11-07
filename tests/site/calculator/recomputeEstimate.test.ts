@@ -6,15 +6,14 @@ import { describe, expect, it } from "vitest";
 import { recomputeEstimate } from "../../../src/site/calculator/recomputeEstimate";
 import { buildCalculatorCatalog } from "../../../src/site/calculator/buildCalculatorCatalog";
 import { loadPricingCatalog } from "../../../src/site/pricing/loadPricingCatalog";
-import type { FlowAnswers } from "../../../src/contracts/calculator/answers";
+import {
+  emptyFlowAnswers,
+  type FlowAnswers,
+} from "../../../src/contracts/calculator/answers";
 
 describe("recomputeEstimate", () => {
   it("recomputes total from content flow and flags tampered client totals", () => {
-    const answers: FlowAnswers = {
-      selected: {},
-      quantities: {},
-      escapes: [],
-    };
+    const answers: FlowAnswers = emptyFlowAnswers();
     const trusted = recomputeEstimate({
       branchId: "bathroom",
       answers,
@@ -32,13 +31,26 @@ describe("recomputeEstimate", () => {
     expect(tampered.tampered).toBe(true);
   });
 
-  it("loads stair rules from catalog without stair-specific estimate billing (Q17b)", () => {
+  it("recomputes staircase tread billing from content (P13)", () => {
     const catalog = buildCalculatorCatalog(loadPricingCatalog());
     expect(catalog.stairs).toBeDefined();
-    const bathroom = recomputeEstimate({
-      branchId: "bathroom",
-      answers: { selected: {}, quantities: {}, escapes: [] },
+    const answers: FlowAnswers = {
+      selected: {
+        measures: ["treadCount", "treadWidth"],
+        materialType: ["tile"],
+      },
+      quantities: { treadCount: 14, treadWidth: 0.8 },
+      escapes: [],
+      prompts: {},
+    };
+    const result = recomputeEstimate({
+      branchId: "staircase",
+      answers,
     });
-    expect(bathroom.totalMinor).toBe(0);
+    const d13 = catalog.itemsByCode["D13"];
+    const rate = d13?.amountMinor ?? 0;
+    const min = catalog.stairs?.minimumBillableMetersPerTread ?? 1;
+    const billableM = 14 * Math.max(0.8, min);
+    expect(result.totalMinor).toBe(Math.round(billableM * rate));
   });
 });
