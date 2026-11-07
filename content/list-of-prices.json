@@ -1,6 +1,6 @@
 {
   "tariffVersion": "2026-rev4",
-  "vatStatus": "unknown",
+  "vatStatus": "included",
   "effectiveFrom": "2026-10-27",
   "items": [
     {
