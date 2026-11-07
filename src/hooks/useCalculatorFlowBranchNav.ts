@@ -7,7 +7,6 @@ import type { BranchId, FlowDefinition } from "../contracts/calculator/flow";
 import type { FlowAnswers } from "../contracts/calculator/answers";
 import { emptyFlowAnswers } from "../contracts/calculator/answers";
 import type { CalculatorWizardStateSetters } from "./calculatorFlowTypes";
-import { advanceCalculatorStep } from "./useCalculatorFlowNavigation";
 
 function resetWizardProgress(input: CalculatorWizardStateSetters): void {
   input.setStepIndex(() => 0);
@@ -30,6 +29,7 @@ export function useCalculatorFlowBranchNav(
     flowDefinition: FlowDefinition | null;
     answers: FlowAnswers;
     clearAdvanceTimer: () => void;
+    tryAdvance: () => void;
   },
 ) {
   const chooseBranch = useCallback(
@@ -55,16 +55,7 @@ export function useCalculatorFlowBranchNav(
   }, [input]);
 
   const next = useCallback(() => {
-    if (!input.canGoNext || input.flowDefinition === null) {
-      return;
-    }
-    advanceCalculatorStep({
-      flowDefinition: input.flowDefinition,
-      answers: input.answers,
-      stepIndex: input.stepIndex,
-      setIsFinal: input.setIsFinal,
-      setStepIndex: input.setStepIndex,
-    });
+    input.tryAdvance();
   }, [input]);
 
   const restart = useCallback(() => {
