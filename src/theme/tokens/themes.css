@@ -149,6 +149,18 @@
 /* Hero copy sits on a darkened photo scrim (same token values in both themes). */
 [data-theme="light"],
 [data-theme="dark"] {
+  --color-control-hover: color-mix(
+    in srgb,
+    var(--color-accent) 7%,
+    var(--color-surface)
+  );
+  --color-control-selected: color-mix(
+    in srgb,
+    var(--color-accent) 15%,
+    var(--color-surface)
+  );
+  --shadow-control-selected: 0 0 0 1px var(--color-accent);
+
   --color-hero-fg: var(--primitive-warm-white);
   --color-hero-fg-muted: var(--primitive-stone-light);
   --color-hero-eyebrow: var(--primitive-gold-light);
