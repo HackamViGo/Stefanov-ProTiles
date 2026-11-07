@@ -4,6 +4,7 @@
 
 import { assertNonEmptyString } from "../marketing/assertContentStrings";
 import type { PricingDisplayLabels } from "./pricingDisplayLabels";
+import { parsePricingOfferBadges } from "./parsePricingOfferBadges";
 import { PRICING_SECTION_ORDER } from "./pricingTypes";
 
 const UNIT_KEYS = ["m2", "linear_m", "item", "fixed", "percent"] as const;
@@ -13,6 +14,7 @@ const CATALOG_KEYS = [
   "suffixLabor",
   "fromOffer",
   "quotationRequired",
+  "inspectionRequired",
   "complimentaryLabor",
   "includedInPackage",
   "missingPrice",
@@ -90,6 +92,8 @@ export function parsePricingDisplayLabels(raw: unknown): PricingDisplayLabels {
     sectionLabels[id] = sectionRecord[id];
   }
 
+  const offerBadges = parsePricingOfferBadges(root["offerBadges"]);
+
   return {
     units: {
       m2: units["m2"] ?? "",
@@ -100,5 +104,6 @@ export function parsePricingDisplayLabels(raw: unknown): PricingDisplayLabels {
     },
     catalog,
     sectionLabels,
+    offerBadges,
   };
 }
