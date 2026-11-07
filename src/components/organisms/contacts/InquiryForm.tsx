@@ -3,9 +3,11 @@
  */
 "use client";
 
-import type { FormEvent, ReactElement } from "react";
+import type { ReactElement } from "react";
 import { Button } from "../../atoms/Button";
-import { useInquiryForm, type InquiryFormLabels } from "@/hooks/useInquiryForm";
+import { calculatorBranchToServiceCategory } from "@/contracts/inquiry/calculatorHandoff";
+import type { InquiryFormLabels } from "@/contracts/inquiry/inquiryFormLabels";
+import { useInquiryForm } from "@/hooks/useInquiryForm";
 import { InquiryFormFields } from "../../molecules/InquiryFormFields";
 
 /**
@@ -17,21 +19,33 @@ export function InquiryForm(props: {
   serviceCategories: { value: string; label: string }[];
   labels: InquiryFormLabels;
 }): ReactElement {
-  const { submitting, success, formError, fieldErrors, handleSubmit } =
-    useInquiryForm(props.labels);
+  const {
+    submitting,
+    success,
+    formError,
+    fieldErrors,
+    handleSubmit,
+    calculatorHandoff,
+  } = useInquiryForm(props.labels);
+  const defaultServiceCategory =
+    calculatorHandoff !== undefined
+      ? calculatorBranchToServiceCategory(calculatorHandoff.branchId)
+      : undefined;
 
   return (
     <form
       className="inquiry-form"
-      onSubmit={(event: FormEvent<HTMLFormElement>) => {
-        void handleSubmit(event);
-      }}
+      onSubmit={handleSubmit}
       noValidate
     >
       <InquiryFormFields
         serviceCategories={props.serviceCategories}
         labels={props.labels}
         fieldErrors={fieldErrors}
+        {...(defaultServiceCategory !== undefined
+          ? { defaultServiceCategory }
+          : {})}
+        {...(calculatorHandoff !== undefined ? { calculatorHandoff } : {})}
       />
       {formError ? <p className="inquiry-form__error">{formError}</p> : null}
       {success ? <p className="inquiry-form__success">{success}</p> : null}
