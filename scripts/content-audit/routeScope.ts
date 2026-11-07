@@ -23,12 +23,6 @@ const PREFIX_SCOPES: { prefix: string; scope: string }[] = [
   { prefix: "content/pricing-", scope: "price-list" },
   { prefix: "content/pricing-display-labels.json", scope: "price-list" },
   { prefix: "content/pricing/", scope: "price-list" },
-  { prefix: "src/app/calculator/", scope: "calculator" },
-  { prefix: "src/components/organisms/calculator/", scope: "calculator" },
-  { prefix: "src/components/molecules/calculator/", scope: "calculator" },
-  { prefix: "src/hooks/useBathroom", scope: "calculator" },
-  { prefix: "src/site/calculator/", scope: "calculator" },
-  { prefix: "content/calculator", scope: "calculator" },
   { prefix: "src/app/about-us/", scope: "about-us" },
   {
     prefix: "src/components/templates/AboutPageTemplate.tsx",

@@ -19,14 +19,6 @@ export type PricingDisplayLabels = {
     missingPrice: string;
     perUnitSeparator: string;
   };
-  /** Copy used when rendering calculator estimates. */
-  estimate: {
-    prefixFrom: string;
-    complimentaryLabor: string;
-    includedInPackage: string;
-    inspectionRequired: string;
-    quotationRequired: string;
-  };
   /** Section heading per {@link PricingSectionId}. */
   sectionLabels: Record<PricingSectionId, string>;
 };

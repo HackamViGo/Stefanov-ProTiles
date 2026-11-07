@@ -16,13 +16,6 @@
     "missingPrice": "—",
     "perUnitSeparator": " / "
   },
-  "estimate": {
-    "prefixFrom": "от ",
-    "complimentaryLabor": "подарък (труд)",
-    "includedInPackage": "включено в пакета",
-    "inspectionRequired": "след оглед",
-    "quotationRequired": "след оглед / оферта"
-  },
   "sectionLabels": {
     "bathroom": "Пакети за баня",
     "tile": "Полагане на плочки",

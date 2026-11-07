@@ -10,8 +10,7 @@ export type SiteDocumentTitleKey =
   | "about-us"
   | "privacy-policy"
   | "price-list"
-  | "contacts"
-  | "calculator";
+  | "contacts";
 
 /** Brand name and tagline for header and footer lockups. */
 export type SiteBrandLockup = {

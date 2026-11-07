@@ -19,14 +19,6 @@ const CATALOG_KEYS = [
   "perUnitSeparator",
 ] as const;
 
-const ESTIMATE_KEYS = [
-  "prefixFrom",
-  "complimentaryLabor",
-  "includedInPackage",
-  "inspectionRequired",
-  "quotationRequired",
-] as const;
-
 function assertRecord(
   value: unknown,
   label: string,
@@ -64,7 +56,7 @@ function parseStringMap(
  * Uses {@link assertNonEmptyString} for every string field.
  *
  * @param raw - Parsed pricing-display-labels.json.
- * @returns Display labels for catalog and estimate formatters.
+ * @returns Display labels for catalog formatters.
  */
 export function parsePricingDisplayLabels(raw: unknown): PricingDisplayLabels {
   assertRecord(raw, "pricing-display-labels.json");
@@ -80,11 +72,6 @@ export function parsePricingDisplayLabels(raw: unknown): PricingDisplayLabels {
     "pricing-display-labels.json catalog",
     CATALOG_KEYS,
   ) as PricingDisplayLabels["catalog"];
-  const estimate = parseStringMap(
-    root["estimate"],
-    "pricing-display-labels.json estimate",
-    ESTIMATE_KEYS,
-  ) as PricingDisplayLabels["estimate"];
 
   assertRecord(
     root["sectionLabels"],
@@ -112,7 +99,6 @@ export function parsePricingDisplayLabels(raw: unknown): PricingDisplayLabels {
       percent: units["percent"] ?? "",
     },
     catalog,
-    estimate,
     sectionLabels,
   };
 }

@@ -23,11 +23,11 @@ How the codebase is structured. Visual rules live in `DESIGN-SYSTEM.md`. Folder 
 
 ## Three columns
 
-| Column    | Responsibility                            | Location                                                          |
-| --------- | ----------------------------------------- | ----------------------------------------------------------------- |
-| **UI**    | Layout, components, routes, theme CSS     | `src/app/`, `src/components/`, `src/theme/`, `tailwind.config.ts` |
-| **Logic** | Read Data, validate, calculate, send mail | `src/site/`                                                       |
-| **Data**  | Copy, catalog rows, calculator questions  | `content/`                                                        |
+| Column    | Responsibility                            | Location                                    |
+| --------- | ----------------------------------------- | ------------------------------------------- |
+| **UI**    | Layout, components, routes, theme CSS     | `src/app/`, `src/components/`, `src/theme/` |
+| **Logic** | Read Data, validate, calculate, send mail | `src/site/`                                 |
+| **Data**  | Copy, catalog rows                        | `content/`                                  |
 
 Logic does not import React, Next, or UI modules. UI below the page does not read JSON under `content/`. Enforcement: `.dependency-cruiser.cjs` (single config; paths aligned with `project.config.json`).
 
@@ -76,10 +76,9 @@ Do not reuse `Hero` on inner pages or `PageHero` on home. Keep the two organisms
 | Shared JSON IO  | `src/site/shared/readContentJson.ts` | Files under `content/` (fs only)                        |
 | Marketing pages | `src/site/marketing/`                | `home-hero.json`, `navigation.json`, `services.json`, … |
 | Pricing catalog | `src/site/pricing/`                  | `content/list-of-prices.json` for tariff rows           |
-| Calculator      | `src/site/calculator/`               | `list-of-prices.json` + `content/calculator/*.json`     |
 | Inquiry         | `src/site/inquiry/`                  | Messages/config from Data; sends via server             |
 
-**Single price source:** `content/list-of-prices.json` feeds both the price-list page and the calculator. No second catalog file.
+**Single price source:** `content/list-of-prices.json` feeds the public price-list page.
 
 ## Data conventions
 

@@ -22,7 +22,7 @@ Names are English. No spaces, no Cyrillic, no underscores. No abbreviations: not
 
 ## Folders
 
-kebab-case. Names already given are not renamed: `content`, `src`, `theme`, `components`, `atoms`, `molecules`, `organisms`, `templates`, `app`, `site`, `calculator`, `inquiry`, `docs`, `standards`, `schemas`.
+kebab-case. Names already given are not renamed: `content`, `src`, `theme`, `components`, `atoms`, `molecules`, `organisms`, `templates`, `app`, `site`, `inquiry`, `docs`, `standards`, `schemas`.
 
 A new folder carries one concept. `utils`, `helpers`, `common`, and `misc` are not used.
 
@@ -32,14 +32,14 @@ A new folder carries one concept. `utils`, `helpers`, `common`, and `misc` are n
 | ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ |
 | Component        | PascalCase, one name per file, matches the export          | `src/components/atoms/Button.tsx`                                        |
 | Page and route   | kebab-case folder, fixed file name                         | `src/app/price-list/page.tsx`, `src/app/api/inquiry/route.ts`            |
-| Logic and script | kebab-case                                                 | `src/site/calculator/total.ts`, `scripts/check-tsdoc.ts`                 |
-| Data             | one English name, as in the tree                           | `content/pricelist.json`, `content/calculator/bathroom.json`             |
-| Style and config | as in the tree                                             | `src/theme/tokens.css`, `tailwind.config.ts`                             |
+| Logic and script | kebab-case                                                 | `src/site/pricing/loadPriceListPage.ts`, `scripts/check-tsdoc.ts`        |
+| Data             | one English name, as in the tree                           | `content/list-of-prices.json`, `content/pricing-page.json`               |
+| Style and config | as in the tree                                             | `src/theme/tokens.css`                                                   |
 | Standard         | kebab-case, `id` = the name without `.md`                  | `docs/standards/naming.md`                                               |
 | Schema           | kebab-case, suffix `.schema.yaml` when it is a JSON schema | `docs/schemas/document.schema.yaml`, `docs/schemas/decision.schema.yaml` |
 | Doc template     | kebab-case, name matches registered `kind`                 | `docs/templates/decision.md`                                             |
 | Decision         | `ADR-NNNN-kebab-title.md`                                  | `docs/decisions/ADR-0001-naming.md`                                      |
-| Test             | the code file's name plus `.test.ts`, under `tests/`       | `tests/site/calculator/total.test.ts`                                    |
+| Test             | the code file's name plus `.test.ts`, under `tests/`       | `tests/audit/designTokens.test.ts`                                       |
 
 Every repo `.md` file (except exemptions in `document.schema.yaml`) carries YAML frontmatter that satisfies `docs/schemas/document.schema.yaml`.
 
@@ -63,7 +63,7 @@ A type and an interface are PascalCase. A prop is camelCase.
 
 A constant is camelCase. It is not written in capitals with underscores.
 
-A JSON key is camelCase. A calculator branch name matches its file: `bathroom`, `interior`, `exterior`, `staircase`.
+A JSON key is camelCase. A nested Data file name matches its folder (e.g. branch files under a feature folder use the same kebab-case stem as the file).
 
 ## Tokens
 

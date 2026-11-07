@@ -57,25 +57,12 @@ Uses `page-hero.json` → `projects` hero + **`emptyMessage`** only. Gallery car
 
 ## `/price-list`
 
-| File                          | Purpose                                                                                       | Loaded by                    | Surfaces on                                                          |
-| ----------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------- | -------------------------------------------------------------------- |
-| `page-hero.json`              | `price-list` hero                                                                             | `loadPriceListPage()`        | `PageHero`                                                           |
-| `pricing-page.json`           | Hero lead tariff placeholder pattern, silicone note, table headers, calculator CTA block      | `loadPriceListPage()`        | Price list template sections                                         |
-| `list-of-prices.json`         | Tariff metadata + priced line items (`code`, `titleBg`, `section`, amounts, visibility)       | `loadPricingCatalog()`       | `/price-list` tables; `/calculator` estimate engine (shared catalog) |
-| `pricing-display-labels.json` | Formatting labels for units, “from”, quotation rows, estimate table headers, gift labor, etc. | `loadPricingDisplayLabels()` | Catalog formatters; bathroom estimate display                        |
-
----
-
-## `/calculator`
-
-| File                       | Purpose                                                                                             | Loaded by                                                                                                    | Surfaces on                              |
-| -------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
-| `calculator-page.json`     | Page hero + category picker (`categories[]`, `comingSoonBg`)                                        | `loadCalculatorPage()`                                                                                       | `CalculatorPageTemplate` / category grid |
-| `calculator/bathroom.json` | Bathroom flow copy: steps, choices, nav, summary labels, estimate disclaimer / demolition-skip line | `loadCalculatorPage()` → `parseBathroomFlow()`; estimate copy flows to `calculateBathroomEstimate` via hooks | Bathroom wizard UI + summary table       |
-
-Also uses **`list-of-prices.json`** (catalog snapshot on the page VM).
-
-`project.config.json` references future `calculator/interior.json`, `exterior.json`, `staircase.json`; only **`bathroom.json`** exists today. Other categories are disabled in `calculator-page.json`.
+| File                          | Purpose                                                                                 | Loaded by                    | Surfaces on                  |
+| ----------------------------- | --------------------------------------------------------------------------------------- | ---------------------------- | ---------------------------- |
+| `page-hero.json`              | `price-list` hero                                                                       | `loadPriceListPage()`        | `PageHero`                   |
+| `pricing-page.json`           | Hero lead tariff placeholder pattern, silicone note, table headers                      | `loadPriceListPage()`        | Price list template sections |
+| `list-of-prices.json`         | Tariff metadata + priced line items (`code`, `titleBg`, `section`, amounts, visibility) | `loadPricingCatalog()`       | `/price-list` tables         |
+| `pricing-display-labels.json` | Formatting labels for units, “from”, quotation rows, gift labor, etc.                   | `loadPricingDisplayLabels()` | Catalog formatters           |
 
 ---
 
@@ -120,7 +107,6 @@ Phone/email values come from env via `readPublicContactInfo()`, not from this JS
 | `loadPriceListPage`        | `page-hero.json`, `pricing-page.json`, + catalog/labels via pricing modules                  |
 | `loadPricingCatalog`       | `list-of-prices.json`                                                                        |
 | `loadPricingDisplayLabels` | `pricing-display-labels.json`                                                                |
-| `loadCalculatorPage`       | `calculator-page.json`, `calculator/bathroom.json`, + catalog                                |
 | `loadAboutPage`            | `page-hero.json`, `about.json`                                                               |
 | `loadPrivacyPolicyPage`    | `page-hero.json`, `privacy-policy.json`                                                      |
 | `loadContactsPage`         | `page-hero.json`, `contacts.json`                                                            |

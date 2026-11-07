@@ -43,8 +43,8 @@
     "label": "ВАШИЯТ СЛЕДВАЩ ПРОЕКТ",
     "title": "Имате идея за нова баня?",
     "text": "Разкажете ни за помещението и задачата. Ще уточним необходимите стъпки.",
-    "primaryLabel": "Отвори калкулатора",
-    "primaryHref": "/calculator",
+    "primaryLabel": "Виж цените",
+    "primaryHref": "/price-list",
     "secondaryLabel": "Свържете се с нас ↗",
     "secondaryHref": "/contacts"
   }

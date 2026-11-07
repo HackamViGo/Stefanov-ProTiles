@@ -2,7 +2,6 @@
  * @file smoke-call all page and chrome loaders.
  */
 
-import { loadCalculatorPage } from "../../src/site/calculator/loadCalculatorPage";
 import { loadSiteChrome } from "../../src/site/chrome/loadSiteChrome";
 import { loadSiteMeta } from "../../src/site/chrome/loadSiteMeta";
 import { loadAboutPage } from "../../src/site/marketing/loadAboutPage";
@@ -22,7 +21,6 @@ const LOADERS: LoaderCall[] = [
   { name: "loadServicesPage", run: () => loadServicesPage() },
   { name: "loadProjectsPage", run: () => loadProjectsPage() },
   { name: "loadPriceListPage", run: () => loadPriceListPage() },
-  { name: "loadCalculatorPage", run: () => loadCalculatorPage() },
   { name: "loadAboutPage", run: () => loadAboutPage() },
   { name: "loadContactsPage", run: () => loadContactsPage() },
   { name: "loadPrivacyPolicyPage", run: () => loadPrivacyPolicyPage() },
@@ -39,7 +37,7 @@ export function smokeSiteLoaders(): void {
       loader.run();
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      throw new Error(`${loader.name} failed: ${message}`);
+      throw new Error(`${loader.name} failed: ${message}`, { cause: error });
     }
   }
 }

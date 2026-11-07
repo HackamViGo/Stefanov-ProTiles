@@ -44,18 +44,11 @@ A star marks a recommendation brought with the question. A star is not a decisio
 
 ## B. Calculator
 
-Deferred until the other pages are ready.
-
-- **B1** Recommended: a quick mode (m²) and a bathroom mode (dimensions). The other options were not written.
-- **B2 Extra factors.** Demolition, leveling, waterproofing, large format, diagonal laying, tiles to the ceiling, profiles, silicone, haul-away, other.
-- **B3 Minimum order or transport.** A) None. B) A minimum sum. C) A fee outside Varna.
-- **B4** Recommended: on screen, plus print or PDF through print styles. The other options were not written.
-- **B5** Recommended: the state is in the URL, checked with Zod. The other options were not written.
-- **B6** Recommended line: "Indicative price. The final offer follows a site visit."
+**Out of scope (removed).** No `/calculator` route, content, or Logic in the repo. Former checklist items B1–B6 are not planned for this codebase.
 
 ## C. Form, data, GDPR
 
-Deferred until the calculator is ready.
+Ready to implement when contacts and inquiry Logic are prioritized.
 
 - **C1** Fields. Not listed.
 - **C2** Recommended: no photo attachments in the MVP.

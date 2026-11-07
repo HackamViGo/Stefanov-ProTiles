@@ -21,12 +21,6 @@ function parsePriceListPageData(raw: unknown): {
   heroLeadTariffPattern: string;
   siliconeNote: string;
   tableHeaders: { code: string; description: string; labor: string };
-  calculatorCta: {
-    title: string;
-    text: string;
-    buttonLabel: string;
-    buttonHref: string;
-  };
 } {
   if (typeof raw !== "object" || raw === null) {
     throw new Error("pricing-page.json must be a JSON object");
@@ -44,12 +38,6 @@ function parsePriceListPageData(raw: unknown): {
     heroLeadTariffPattern: string;
     siliconeNote: string;
     tableHeaders: { code: string; description: string; labor: string };
-    calculatorCta: {
-      title: string;
-      text: string;
-      buttonLabel: string;
-      buttonHref: string;
-    };
   };
 }
 
@@ -79,26 +67,10 @@ export function loadPriceListPage(): PriceListPageViewModel {
   const displayLabels = loadPricingDisplayLabels();
   const sections = listPublicCatalogBySection(catalog, displayLabels);
 
-  const blocks: PriceListBlockView[] = [];
-  for (const section of sections) {
-    if (section.id === "preparation") {
-      blocks.push({
-        kind: "calculatorCta",
-        title: pageCopy.calculatorCta.title,
-        text: pageCopy.calculatorCta.text,
-        buttonLabel: pageCopy.calculatorCta.buttonLabel,
-        buttonHref: pageCopy.calculatorCta.buttonHref,
-      });
-    }
-    blocks.push({ kind: "section", section });
-  }
-  blocks.push({
-    kind: "calculatorCta",
-    title: pageCopy.calculatorCta.title,
-    text: pageCopy.calculatorCta.text,
-    buttonLabel: pageCopy.calculatorCta.buttonLabel,
-    buttonHref: pageCopy.calculatorCta.buttonHref,
-  });
+  const blocks: PriceListBlockView[] = sections.map((section) => ({
+    kind: "section",
+    section,
+  }));
 
   const hero = pages["price-list"];
   return {

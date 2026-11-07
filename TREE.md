@@ -31,8 +31,7 @@ Excluded from this tree: `node_modules/`, `.next/`, `.git/`, coverage and build 
 ```
 .
 ├── content/                              Data — Bulgarian copy, numbers, URLs only; no logic
-│   ├── *.json                            one file per page or shared chrome slice (see project.config data.*)
-│   └── calculator/                       one JSON per calculator branch (questions, labels, step copy; not prices)
+│   └── *.json                            one file per page or shared chrome slice (see project.config data.*)
 │
 ├── src/
 │   ├── app/                              UI — App Router pages (≤60 lines each)
@@ -51,7 +50,7 @@ Excluded from this tree: `node_modules/`, `.next/`, `.git/`, coverage and build 
 │   │   │   ├── layout/                   site header and footer
 │   │   │   ├── home/                     sections used only on /
 │   │   │   ├── shared/                   cross-route sections (e.g. page hero, prose, CTA band)
-│   │   │   ├── <route-or-domain>/        bodies tied to one route or domain (contacts, pricing, calculator, …)
+│   │   │   ├── <route-or-domain>/        bodies tied to one route or domain (contacts, pricing, …)
 │   │   └── templates/                    arrange organisms; no business rules; no Bulgarian strings
 │   │
 │   ├── hooks/                            UI — client hooks (forms, theme, nav); may call fetch/API; never read content/ or import site/
@@ -62,13 +61,12 @@ Excluded from this tree: `node_modules/`, `.next/`, `.git/`, coverage and build 
 │   │   ├── shared/readContentJson.ts     only module that reads JSON from disk under content/
 │   │   ├── chrome/                       navigation, footer, and site-meta view models for layout/metadata
 │   │   ├── marketing/                    load*Page for marketing routes; parsers and mappers for home and inner heroes
-│   │   ├── pricing/                      catalog load/validate, price-list page loader, catalog helpers; inquiry URL helpers when needed
-│   │   ├── calculator/                   estimates, loadCalculatorPage; types re-exported from contracts
+│   │   ├── pricing/                      catalog load/validate, price-list page loader, catalog helpers
 │   │   └── inquiry/                      validation, types, processInquiry, public contact config
 │   │
 │   └── theme/                            UI — CSS only
 │       ├── tokens.css                    entry re-export
-│       ├── tokens/                       design tokens (primitives, scale, themes)
+│       ├── tokens/                       design tokens (primitives, themes)
 │       └── site/                         route and component styles (base, header, hero, buttons, per-feature sheets)
 │
 ├── public/
@@ -91,26 +89,24 @@ Atom → molecule → organism → template → **page**. Lower levels never imp
 
 ## Logic layout (by job)
 
-| Folder        | Holds                                                            |
-| ------------- | ---------------------------------------------------------------- |
-| `shared/`     | JSON IO used by all Logic                                        |
-| `chrome/`     | Header/footer props from navigation + footer Data                |
-| `marketing/`  | `loadHomePage`, `loadServicesPage`, … and shared parsers         |
-| `pricing/`    | `list-of-prices.json`, price list page, shared catalog utilities |
-| `calculator/` | Step flow, validation, estimates, calculator page loader         |
-| `inquiry/`    | Inquiry payload rules and sending                                |
+| Folder       | Holds                                                            |
+| ------------ | ---------------------------------------------------------------- |
+| `shared/`    | JSON IO used by all Logic                                        |
+| `chrome/`    | Header/footer props from navigation + footer Data                |
+| `marketing/` | `loadHomePage`, `loadServicesPage`, … and shared parsers         |
+| `pricing/`   | `list-of-prices.json`, price list page, shared catalog utilities |
+| `inquiry/`   | Inquiry payload rules and sending                                |
 
 ## Data layout (by job)
 
-| Area            | Files                                                                                          |
-| --------------- | ---------------------------------------------------------------------------------------------- |
-| Global chrome   | navigation, footer, optional chrome-ui                                                         |
-| Home            | home, trust, testimonials, services/projects slices as needed                                  |
-| Inner pages     | page-hero.json and/or per-route JSON (about, contacts, privacy, pricing-page, calculator-page) |
-| Catalog         | single pricing catalog JSON for list + calculator                                              |
-| Calculator copy | `calculator/<branch>.json` per category                                                        |
+| Area          | Files                                                                         |
+| ------------- | ----------------------------------------------------------------------------- |
+| Global chrome | navigation, footer, optional chrome-ui                                        |
+| Home          | home, trust, testimonials, services/projects slices as needed                 |
+| Inner pages   | page-hero.json and/or per-route JSON (about, contacts, privacy, pricing-page) |
+| Catalog       | single pricing catalog JSON (`list-of-prices.json`) for the price-list route  |
 
-Single source for **prices**: pricing catalog JSON. Calculator branch JSON holds questions and labels only.
+Single source for **prices**: pricing catalog JSON.
 
 ## Config and enforcement
 

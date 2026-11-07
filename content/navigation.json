@@ -4,7 +4,6 @@
     { "href": "/services", "label": "Услуги" },
     { "href": "/projects", "label": "Проекти" },
     { "href": "/price-list", "label": "Цени" },
-    { "href": "/calculator", "label": "Калкулатор" },
     { "href": "/about-us", "label": "За нас" },
     { "href": "/contacts", "label": "Контакти" }
   ],

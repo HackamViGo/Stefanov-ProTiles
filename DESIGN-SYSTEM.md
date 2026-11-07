@@ -62,19 +62,19 @@ Chrome is **not** part of `HomePageTemplate` or other route templates.
 2. [`SiteShellTemplate`](src/components/templates/SiteShellTemplate.tsx) renders `SiteHeader`, `<main id="main">`, and `SiteFooter`.
 3. Route `page.tsx` children render **inside** `main` only.
 
-**Home** uses full-bleed [`Hero`](src/components/organisms/home/Hero.tsx). **Inner routes** start with [`PageHero`](src/components/organisms/shared/PageHero.tsx) (eyebrow, H1, lead) unless the route is a special client workspace (calculator).
+**Home** uses full-bleed [`Hero`](src/components/organisms/home/Hero.tsx). **Inner routes** start with [`PageHero`](src/components/organisms/shared/PageHero.tsx) (eyebrow, H1, lead).
 
 Header active link: [`SiteHeader`](src/components/organisms/layout/SiteHeader.tsx) + `usePathname()`. Mobile nav: [`useMobileHeaderNav`](src/hooks/useMobileHeaderNav.ts). A11y labels and theme menu copy: [`content/chrome-ui.json`](content/chrome-ui.json) via `parseChromeUi` / chrome loaders.
 
-Public routes (canonical paths in [`project.config.json`](project.config.json)): `/`, `/services`, `/projects`, `/price-list`, `/calculator`, `/about-us`, `/contacts`, `/privacy-policy`. Dev-only: `/design` (`notFound()` when `NODE_ENV !== "development"`).
+Public routes (canonical paths in [`project.config.json`](project.config.json)): `/`, `/services`, `/projects`, `/price-list`, `/about-us`, `/contacts`, `/privacy-policy`. Dev-only: `/design` (`notFound()` when `NODE_ENV !== "development"`). Unknown paths (e.g. former `/calculator`) return **404**.
 
 ## CSS layers
 
 Import order in `globals.css`:
 
 1. Tailwind (`@import "tailwindcss"`)
-2. `src/theme/tokens.css` → `tokens/index.css` (primitives, scale, themes)
-3. Site sheets: `base`, `brand`, `header`, `theme-menu`, `buttons`, `hero`, `sections`, `footer`, `pricing`, `inquiry`, `calculator`
+2. `src/theme/tokens.css` → `tokens/index.css` (primitives, themes)
+3. Site sheets: `base`, `brand`, `header`, `theme-menu`, `buttons`, `hero`, `sections`, `footer`, `pricing`, `inquiry`
 
 **Rules**
 
@@ -89,7 +89,7 @@ Import order in `globals.css`:
 - Inline boot: `themeBootScript` in layout (avoids flash).
 - Resolved palette: [`src/theme/tokens/themes.css`](src/theme/tokens/themes.css) (`[data-theme="light"]` / `[data-theme="dark"]`).
 
-Semantic groups include: page background/surface, text/muted, accent and accent-text, borders, header and footer chrome, hero foreground on photo scrim, gradients (`--gradient-gold`, `--gradient-gold-text`, `--gradient-hero-overlay`), shadows, focus/selection, form/textarea, calculator control states, danger.
+Semantic groups include: page background/surface, text/muted, accent and accent-text, borders, header and footer chrome, hero foreground on photo scrim, gradients (`--gradient-gold`, `--gradient-gold-text`, `--gradient-hero-overlay`), shadows, focus/selection, form/textarea, danger.
 
 Primitives (palette, radii, container, header height): [`src/theme/tokens/primitives.css`](src/theme/tokens/primitives.css).
 
@@ -108,13 +108,13 @@ Detailed type scale and per-component sizes live in `sections.css`, `hero.css`, 
 
 ### Breakpoints (in site CSS)
 
-| Breakpoint             | Typical effect                                                        |
-| ---------------------- | --------------------------------------------------------------------- |
-| **≤750px**             | Single-column marketing grids, footer stack, hero side note hidden    |
-| **≤1023px**            | Mobile header panel; theme menu in panel; compact brand lockup        |
-| **≥1024px**            | Desktop inline nav                                                    |
-| **≤1100px**            | Services grid drops to 2 columns (from 4)                             |
-| **≥960px / 768px / …** | Contacts and calculator layouts (see `inquiry.css`, `calculator.css`) |
+| Breakpoint             | Typical effect                                                     |
+| ---------------------- | ------------------------------------------------------------------ |
+| **≤750px**             | Single-column marketing grids, footer stack, hero side note hidden |
+| **≤1023px**            | Mobile header panel; theme menu in panel; compact brand lockup     |
+| **≥1024px**            | Desktop inline nav                                                 |
+| **≤1100px**            | Services grid drops to 2 columns (from 4)                          |
+| **≥960px / 768px / …** | Contacts layout (see `inquiry.css`)                                |
 
 ## Atoms
 
@@ -131,19 +131,16 @@ Form controls for contacts use **`InquiryFormFields`** (molecule) + `site/inquir
 
 ## Molecules
 
-| Component                   | File                                               | Notes                                 |
-| --------------------------- | -------------------------------------------------- | ------------------------------------- |
-| **SectionHeading**          | `molecules/SectionHeading.tsx`                     | Eyebrow + title + optional lead       |
-| **BrandLockup**             | `molecules/BrandLockup.tsx`                        | Mark + name/tagline; `site/brand.css` |
-| **ThemeMenu**               | `molecules/ThemeMenu.tsx`                          | Labels from props (chrome-ui JSON)    |
-| **ServiceCard**             | `molecules/ServiceCard.tsx`                        | Service tile with image               |
-| **ContactDetails**          | `molecules/ContactDetails.tsx`                     | Contacts sidebar block                |
-| **InquiryFormFields**       | `molecules/InquiryFormFields.tsx`                  | Named fields for inquiry form         |
-| **PriceCatalogSection**     | `molecules/PriceCatalogSection.tsx`                | One catalog section table             |
-| **EmptyState**              | `molecules/EmptyState.tsx`                         | Generic empty message block           |
-| **CalculatorChoiceList**    | `molecules/calculator/CalculatorChoiceList.tsx`    | Option list for calculator steps      |
-| **BathroomCalculatorSteps** | `molecules/calculator/BathroomCalculatorSteps.tsx` | Bathroom step UI                      |
-| **BathroomSummaryStep**     | `molecules/calculator/BathroomSummaryStep.tsx`     | Estimate summary step                 |
+| Component               | File                                | Notes                                 |
+| ----------------------- | ----------------------------------- | ------------------------------------- |
+| **SectionHeading**      | `molecules/SectionHeading.tsx`      | Eyebrow + title + optional lead       |
+| **BrandLockup**         | `molecules/BrandLockup.tsx`         | Mark + name/tagline; `site/brand.css` |
+| **ThemeMenu**           | `molecules/ThemeMenu.tsx`           | Labels from props (chrome-ui JSON)    |
+| **ServiceCard**         | `molecules/ServiceCard.tsx`         | Service tile with image               |
+| **ContactDetails**      | `molecules/ContactDetails.tsx`      | Contacts sidebar block                |
+| **InquiryFormFields**   | `molecules/InquiryFormFields.tsx`   | Named fields for inquiry form         |
+| **PriceCatalogSection** | `molecules/PriceCatalogSection.tsx` | One catalog section table             |
+| **EmptyState**          | `molecules/EmptyState.tsx`          | Generic empty message block           |
 
 ## Organisms
 
@@ -188,10 +185,10 @@ Grouped by folder under `src/components/organisms/`.
 
 ### `pricing/`
 
-| Component                  | Role                                         |
-| -------------------------- | -------------------------------------------- |
-| **PriceListSiliconePanel** | Silicone note under price-list hero          |
-| **PriceCatalogBlocks**     | Full catalog layout + mid-list CTA insertion |
+| Component                  | Role                                |
+| -------------------------- | ----------------------------------- |
+| **PriceListSiliconePanel** | Silicone note under price-list hero |
+| **PriceCatalogBlocks**     | Full catalog section layout         |
 
 ### `contacts/`
 
@@ -199,12 +196,6 @@ Grouped by folder under `src/components/organisms/`.
 | ---------------------- | ------------------------------------- |
 | **ContactsPageLayout** | Two-column contact layout wrapper     |
 | **InquiryForm**        | Client form posting to `/api/inquiry` |
-
-### `calculator/`
-
-| Component               | Role                                                                             |
-| ----------------------- | -------------------------------------------------------------------------------- |
-| **CalculatorWorkspace** | Client calculator shell (bathroom MVP; other categories when Data + Logic exist) |
 
 ## Templates and pages
 
@@ -220,17 +211,16 @@ Templates arrange organisms only. Each public route’s `page.tsx` calls one Log
 | **PrivacyPolicyPageTemplate** | `/privacy-policy` | PageHero, ProseSection                                                                  |
 | **PriceListPageTemplate**     | `/price-list`     | PageHero, PriceListSiliconePanel, PriceCatalogBlocks                                    |
 | **ContactsPageTemplate**      | `/contacts`       | PageHero, ContactsPageLayout, InquiryForm                                               |
-| **CalculatorPageTemplate**    | `/calculator`     | PageHero, CalculatorWorkspace                                                           |
 
 **`/design`:** renders `HomePageTemplate` with `loadHomePage()` in development only.
 
 ## Client hooks (UI)
 
-| Hook                       | File                              | Role                                                    |
-| -------------------------- | --------------------------------- | ------------------------------------------------------- |
-| **useThemeChoice**         | `src/hooks/useThemeChoice.ts`     | Read/apply theme; boot script export                    |
-| **useMobileHeaderNav**     | `src/hooks/useMobileHeaderNav.ts` | Open/close mobile nav; `body.mobile-nav-open`           |
-| Calculator / inquiry hooks | `src/hooks/`                      | Step state, form submit (see each hook’s `@file` TSDoc) |
+| Hook                      | File                              | Role                                                      |
+| ------------------------- | --------------------------------- | --------------------------------------------------------- |
+| **useThemeChoice**        | `src/hooks/useThemeChoice.ts`     | Read/apply theme; boot script export                      |
+| **useMobileHeaderNav**    | `src/hooks/useMobileHeaderNav.ts` | Open/close mobile nav; `body.mobile-nav-open`             |
+| **useInquiryForm** (etc.) | `src/hooks/`                      | Form submit and client UI (see each hook’s `@file` TSDoc) |
 
 Hooks may call fetch/API; they must not import `src/site/` or read `content/`.
 

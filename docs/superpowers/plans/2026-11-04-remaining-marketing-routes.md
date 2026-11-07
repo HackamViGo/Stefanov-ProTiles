@@ -14,11 +14,13 @@ related:
 
 # Remaining marketing routes — implementation plan
 
+> **Superseded in part (2026-11-07):** Calculator route and stack were removed; treat `/calculator` tasks as cancelled. Other routes in this plan may still apply.
+
 > **For agentic workers:** Use superpowers:subagent-driven-development or executing-plans for task-by-task delivery. Steps use checkbox syntax for tracking.
 
 **Goal:** Finish public marketing routes with **UI | Data | Logic** enforced by `project.config.json` and dependency-cruiser.
 
-**Architecture:** Copy and catalog rows live in `content/*.json`. Pricing, calculator flow, and inquiry processing live in `src/site/*`. Each `page.tsx` (≤60 lines) calls one `load*Page()` (or mounts a client shell + hook) and renders a template or organisms. No duplicate TS content under `src/app/`.
+**Architecture:** Copy and catalog rows live in `content/*.json`. Pricing and inquiry processing live in `src/site/*`. Each `page.tsx` (≤60 lines) calls one `load*Page()` and renders a template or organisms. No duplicate TS content under `src/app/`.
 
 **Shared chrome:** `SiteHeader` + `<main id="main">` + `SiteFooter` once in `layout.tsx`. **`PageHero`** on inner routes; full-bleed **`Hero`** on home only. Chrome copy from `loadSiteChrome()`; active nav via `usePathname()` in the header.
 
@@ -32,7 +34,7 @@ related:
 | **1** Marketing pages           | **Done**    | `/services`, `/projects`, `/about-us`, `/privacy-policy` + loaders; heroes in `page-hero.json`                                                                                     |
 | **2** Price list                | **Done**    | `content/list-of-prices.json`; `pricing-page.json`; pricing logic + UI                                                                                                             |
 | **3** Contacts + inquiry        | **Done**    | `contacts.json`, `src/site/inquiry/*`, form UI, `api/inquiry/route.ts` — no `inquiry-url.ts` handoff yet                                                                           |
-| **4** Calculator                | **Partial** | Bathroom only; other categories + inquiry link **open**                                                                                                                            |
+| **4** Calculator                | **Removed** | Feature dropped; `/calculator` returns 404                                                                                                                                         |
 | **5** Cross-cutting             | Open        | No `src/site/seo/`; `/design` partial; TREE/DESIGN-SYSTEM sync partial                                                                                                             |
 | **Content localize** (parallel) | **Done**    | `pnpm audit:localize` + `pnpm test:audit` green; shell in `site-meta.json` + `chrome-ui.json`                                                                                      |
 
@@ -41,28 +43,26 @@ Canonical names: `list-of-prices.json`, `pricing-page.json`, `loadSiteChrome` un
 ## Global constraints
 
 - Project files in **English**; user-facing copy in **Bulgarian** in JSON.
-- Routes from `project.config.json` (`/services`, `/price-list`, `/calculator`, …).
+- Routes from `project.config.json` (`/services`, `/price-list`, …).
 - Pages import templates/theme/logic — not `content/` modules.
 - Logic reads Data only via `readContentJson` in `src/site/shared/`.
 - UI below page does not import Logic or read Data.
 
 ## Route status
 
-| Route             | Role                              | Status                 |
-| ----------------- | --------------------------------- | ---------------------- |
-| `/`               | Marketing sections                | **Done**               |
-| `/services`       | PageHero + services grid          | **Done**               |
-| `/projects`       | PageHero + empty note             | **Done**               |
-| `/price-list`     | PageHero + catalog + CTAs         | **Done**               |
-| `/about-us`       | PageHero + articles               | **Done**               |
-| `/contacts`       | PageHero + contact + inquiry form | **Done**               |
-| `/calculator`     | PageHero + client workspace       | **Partial** (bathroom) |
-| `/privacy-policy` | Legal copy                        | **Done**               |
-| `/design`         | Dev previews only                 | **Partial** (home)     |
+| Route             | Role                              | Status             |
+| ----------------- | --------------------------------- | ------------------ |
+| `/`               | Marketing sections                | **Done**           |
+| `/services`       | PageHero + services grid          | **Done**           |
+| `/projects`       | PageHero + empty note             | **Done**           |
+| `/price-list`     | PageHero + catalog + CTAs         | **Done**           |
+| `/about-us`       | PageHero + articles               | **Done**           |
+| `/contacts`       | PageHero + contact + inquiry form | **Done**           |
+| `/privacy-policy` | Legal copy                        | **Done**           |
+| `/design`         | Dev previews only                 | **Partial** (home) |
 
 ## Open work (summary)
 
-- **Phase 4:** `interior`, `exterior`, `staircase` JSON; individual/pricing estimates; inquiry URL handoff.
 - **Phase 5:** optional `src/site/seo/`; `/design` subroutes; doc/config sync.
 - Register chrome/PageHero in `UI-LOGIC-DATA.md` and TSDoc backlinks where still missing.
 
@@ -78,13 +78,12 @@ Canonical names: `list-of-prices.json`, `pricing-page.json`, `loadSiteChrome` un
 
 | Risk              | Mitigation                                    |
 | ----------------- | --------------------------------------------- |
-| Calculator size   | One category at a time; Logic before UI       |
 | Page >60 lines    | Templates + single loader return type         |
 | Duplicate mappers | Shared marketing helpers (e.g. service items) |
 
 ## Recommended order
 
-Phase 0 → 1 → 2 → 3 → 4 (bathroom MVP first) → 5.
+Phase 0 → 1 → 2 → 3 → 5 (calculator track removed).
 
 ## Out of scope
 

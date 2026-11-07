@@ -29,7 +29,6 @@ export function formatFindingsByScope(findings: AuditFinding[]): string {
     "services",
     "projects",
     "price-list",
-    "calculator",
     "about-us",
     "contacts",
     "privacy-policy",

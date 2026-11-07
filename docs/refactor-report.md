@@ -14,6 +14,8 @@ related:
 
 # Atomic structure refactor — final report
 
+> **Note (2026-11-07):** Historical commit narrative below. The calculator feature was later removed from the repo; `/calculator` is not a public route.
+
 Branch: `refactor/atomic-structure`  
 Date: 2026-11-05
 

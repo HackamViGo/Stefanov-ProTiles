@@ -43,7 +43,6 @@ related:
   - src/site/marketing/parseHomeData.ts
   - src/site/marketing/parsePagesData.ts
   - src/site/shared/readContentJson.ts
-  - src/site/calculator/index.ts
   - src/components/organisms/ServicesPageBody.tsx
   - src/components/organisms/ProjectsPageBody.tsx
   - src/components/organisms/AboutPageBody.tsx
@@ -73,32 +72,30 @@ How the split is understood. Screen appearance is in `DESIGN-SYSTEM.md`. Folders
 
 ## The three columns
 
-| Column | What it holds                        | Where it lives                                                    |
-| ------ | ------------------------------------ | ----------------------------------------------------------------- |
-| UI     | What is visible and how it assembles | `src/theme/`, `src/components/`, `src/app/`, `tailwind.config.ts` |
-| Logic  | Rules and actions                    | `src/site/calculator/`, `src/site/inquiry/`                       |
-| Data   | Texts, photos, prices, questions     | `content/*.json`                                                  |
+| Column | What it holds                        | Where it lives                                                     |
+| ------ | ------------------------------------ | ------------------------------------------------------------------ |
+| UI     | What is visible and how it assembles | `src/theme/`, `src/components/`, `src/app/`                        |
+| Logic  | Rules and actions                    | `src/site/pricing/`, `src/site/inquiry/`, `src/site/marketing/`, … |
+| Data   | Texts, photos, prices, questions     | `content/*.json`                                                   |
 
 The five levels (atom, molecule, organism, template, page) exist only inside UI.
 
 ## Why Data is separate
 
-Services, projects, prices, and calculator questions change without touching a button, a card, or the header. That is why they are files:
+Services, projects, prices, and page copy change without touching a button, a card, or the header. That is why they are files:
 
 - `content/services.json`
 - `content/projects.json`
-- `content/pricelist.json`
-- `content/calculator/bathroom.json`, `interior.json`, `exterior.json`, `staircase.json`
+- `content/list-of-prices.json`
+- Per-route JSON such as `content/pricing-page.json`, `content/contacts.json`
 
-The price page and the calculator read the same price list. A total is not written inside a component.
+The price-list page reads the catalog through Logic (`src/site/pricing/`). Totals and validation are not written inside a component.
 
 ## Why Logic is not a screen level
 
-`src/site/calculator/` calculates: which step is next, when a site-visit or quote flag is set, and what the indicative total is. This is tested without buttons and without a theme.
-
 `src/site/inquiry/` checks the fields and sends the inquiry. Personal data and mail access live there. They do not enter an atom or a card.
 
-The calculator screen and the form screen stay UI. For now those two pages are placeholders. Their shell is described last.
+The contacts form stays UI; submission rules live in Logic and the `/api/inquiry` route is only a thin door.
 
 `src/app/api/inquiry/route.ts` is a door to Logic. There are no rules inside it.
 
