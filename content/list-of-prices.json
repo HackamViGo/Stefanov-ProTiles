@@ -5,7 +5,7 @@
   "items": [
     {
       "code": "B01",
-      "titleBg": "Малка стандартна баня (под ≤4 m²)",
+      "titleBg": "Малка баня (разгърната площ до 15 m²)",
       "unit": "fixed",
       "laborPriceKind": "from_price",
       "visibility": "public",
@@ -14,7 +14,7 @@
     },
     {
       "code": "B06",
-      "titleBg": "Стандартна баня (под >4 и ≤6 m²)",
+      "titleBg": "Стандартна баня (разгърната площ до 25 m²)",
       "unit": "fixed",
       "laborPriceKind": "from_price",
       "visibility": "public",
@@ -22,10 +22,19 @@
       "amountMinor": 150000
     },
     {
-      "code": "B07",
-      "titleBg": "Баня с под >6 m²",
+      "code": "B08",
+      "titleBg": "Голяма баня (разгърната площ до 40 m²)",
       "unit": "fixed",
-      "laborPriceKind": "quotation_required",
+      "laborPriceKind": "from_price",
+      "visibility": "public",
+      "section": "bathroom",
+      "amountMinor": 200000
+    },
+    {
+      "code": "B07",
+      "titleBg": "Друго размер",
+      "unit": "fixed",
+      "laborPriceKind": "inspection_required",
       "visibility": "public",
       "section": "bathroom"
     },
@@ -33,7 +42,7 @@
       "code": "B03",
       "titleBg": "Нестандартни детайли към баня",
       "unit": "fixed",
-      "laborPriceKind": "quotation_required",
+      "laborPriceKind": "inspection_required",
       "visibility": "public",
       "section": "bathroom"
     },
@@ -49,7 +58,7 @@
       "code": "B05",
       "titleBg": "Нестандартен или силно усложнен обхват",
       "unit": "fixed",
-      "laborPriceKind": "quotation_required",
+      "laborPriceKind": "inspection_required",
       "visibility": "public",
       "section": "bathroom"
     },
@@ -528,7 +537,7 @@
       "code": "E03",
       "titleBg": "Външни стъпала — нестандартни детайли",
       "unit": "item",
-      "laborPriceKind": "quotation_required",
+      "laborPriceKind": "inspection_required",
       "visibility": "public",
       "section": "exterior"
     },
@@ -545,7 +554,7 @@
       "code": "E05",
       "titleBg": "Работа при силно усложнен достъп/геометрия",
       "unit": "fixed",
-      "laborPriceKind": "quotation_required",
+      "laborPriceKind": "inspection_required",
       "visibility": "public",
       "section": "exterior"
     },
@@ -589,7 +598,7 @@
       "code": "R05",
       "titleBg": "Извозване и такси за депо",
       "unit": "fixed",
-      "laborPriceKind": "quotation_required",
+      "laborPriceKind": "inspection_required",
       "visibility": "public",
       "section": "demolition"
     },
@@ -606,7 +615,7 @@
       "code": "R07",
       "titleBg": "Локален ремонт на фуги",
       "unit": "fixed",
-      "laborPriceKind": "quotation_required",
+      "laborPriceKind": "inspection_required",
       "visibility": "public",
       "section": "demolition"
     },
@@ -614,7 +623,7 @@
       "code": "R08",
       "titleBg": "Корекция на малък облицован детайл",
       "unit": "fixed",
-      "laborPriceKind": "quotation_required",
+      "laborPriceKind": "inspection_required",
       "visibility": "public",
       "section": "demolition"
     },
