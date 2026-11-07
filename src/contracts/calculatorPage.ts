@@ -1,0 +1,72 @@
+/**
+ * @file calculator page view model.
+ */
+
+import type { BranchId, FlowDefinition } from "./calculator/flow";
+import type { FlowViewModel } from "./calculator/viewModels";
+import type {
+  CalculatorCatalog,
+  CalculatorDisplayLabels,
+} from "./calculator/catalog";
+
+/** One category on the entry picker. */
+export type CalculatorCategoryCard = {
+  /** Branch id. */
+  id: BranchId;
+  /** Card title. */
+  titleBg: string;
+  /** Short description. */
+  descriptionBg: string;
+};
+
+/** Calculator page copy from content/calculator-page.json. */
+type CalculatorPageCopy = {
+  /** Hero eyebrow. */
+  heroEyebrowBg: string;
+  /** Hero title. */
+  heroTitleBg: string;
+  /** Hero lead. */
+  heroLeadBg: string;
+  /** Picker instruction. */
+  pickerLabelBg: string;
+  /** Picker duration hint (Q18). */
+  pickerDurationBg: string;
+  /** Mobile jump link above the step card (U12). */
+  offerShortcutLabelBg: string;
+  /** Mobile offer bar jump action (Q10). */
+  offerBarJumpLabelBg: string;
+  /** Offer bar label when there is no total yet. */
+  offerBarEmptyTotalBg: string;
+  /** Suffix for collapsed offer lines (“+N …”). */
+  offerMoreLinesSuffixBg: string;
+  /** Free visit link label. */
+  freeVisitLabelBg: string;
+  /** Free visit href. */
+  freeVisitHref: string;
+  /** Quantity validation message. */
+  quantityErrorBg: string;
+  /** Back button label. */
+  backLabelBg: string;
+  /** Next button label. */
+  nextLabelBg: string;
+  /** Mobile offer jump label. */
+  offerJumpLabelBg: string;
+  /** U13 screen-reader step announce with `{current}` and `{total}`. */
+  stepProgressAnnounceBg: string;
+  /** Category cards. */
+  categories: CalculatorCategoryCard[];
+};
+
+/** Loaded calculator page props. */
+export type CalculatorPageViewModel = {
+  /** Page hero and picker copy. */
+  copy: CalculatorPageCopy;
+  /** Flow view models keyed by branch. */
+  flows: Record<BranchId, FlowViewModel>;
+  /** Parsed flows for client estimate. */
+  flowDefinitions: Record<BranchId, FlowDefinition>;
+  /** Catalog snapshot for client estimate. */
+  catalog: CalculatorCatalog;
+  /** Labels for client estimate. */
+  displayLabels: CalculatorDisplayLabels;
+};
