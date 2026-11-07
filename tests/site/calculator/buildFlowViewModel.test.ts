@@ -159,6 +159,7 @@ describe("buildFlowViewModel", () => {
       selected: { g: ["walls", "quote"] },
       quantities: { walls: 4 },
       escapes: [],
+      prompts: {},
     };
     const pricedVm = buildEstimateViewModel(
       flow,
@@ -173,6 +174,7 @@ describe("buildFlowViewModel", () => {
       selected: { g2: ["lateOpt"] },
       quantities: {},
       escapes: ["skip"],
+      prompts: {},
     };
     const skipVm = buildEstimateViewModel(
       flow,
