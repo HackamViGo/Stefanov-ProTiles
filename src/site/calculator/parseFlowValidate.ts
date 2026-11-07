@@ -1,0 +1,131 @@
+/**
+ * @file cross-step validation for parsed calculator flows.
+ */
+
+import type { FlowDefinition, OptionDefinition } from "../../contracts/calculator/flow";
+import type { CalculatorCatalog } from "../../contracts/calculator/catalog";
+
+function validateOptionCatalogCode(
+  option: OptionDefinition,
+  catalog: CalculatorCatalog,
+): void {
+  const code = option.catalogCode;
+  if (code === undefined) {
+    return;
+  }
+  const catalogItem = catalog.itemsByCode[code];
+  if (catalogItem === undefined) {
+    throw new Error(`unknown catalog code ${code}`);
+  }
+  if (option.kind !== "quantity" || option.unit === undefined) {
+    return;
+  }
+  const catalogUnit = catalogItem.unit;
+  if (catalogUnit !== option.unit && catalogUnit !== "fixed") {
+    throw new Error(
+      `unit mismatch for ${code}: ${option.unit} vs ${catalogUnit}`,
+    );
+  }
+}
+
+function registerStepIds(
+  step: FlowDefinition["steps"][number],
+  ids: Set<string>,
+  measureIds: Set<string>,
+): void {
+  if (ids.has(step.id)) {
+    throw new Error(`duplicate step id ${step.id}`);
+  }
+  ids.add(step.id);
+  for (const group of step.groups) {
+    if (ids.has(group.id)) {
+      throw new Error(`duplicate group id ${group.id}`);
+    }
+    ids.add(group.id);
+    if (step.groups.length === 2 && group.titleBg === undefined) {
+      throw new Error(`group ${group.id} needs titleBg on two-group steps`);
+    }
+    for (const option of group.options) {
+      if (ids.has(option.id)) {
+        throw new Error(`duplicate option id ${option.id}`);
+      }
+      ids.add(option.id);
+      if (option.measureId !== undefined) {
+        measureIds.add(option.measureId);
+      }
+    }
+  }
+  const escape = step.escape;
+  if (escape !== undefined) {
+    if (ids.has(escape.id)) {
+      throw new Error(`duplicate escape id ${escape.id}`);
+    }
+    ids.add(escape.id);
+  }
+}
+
+function validateOptionsInSteps(
+  steps: FlowDefinition["steps"],
+  catalog: CalculatorCatalog,
+): Set<string> {
+  const ids = new Set<string>();
+  const measureIds = new Set<string>();
+  for (const step of steps) {
+    registerStepIds(step, ids, measureIds);
+    for (const group of step.groups) {
+      for (const option of group.options) {
+        validateOptionCatalogCode(option, catalog);
+      }
+    }
+  }
+  return measureIds;
+}
+
+function optionQuantityFromInvalid(
+  option: OptionDefinition,
+  measureIds: Set<string>,
+): boolean {
+  const from = option.quantityFrom;
+  return from !== undefined && !measureIds.has(from);
+}
+
+function forEachFlowOption(
+  steps: FlowDefinition["steps"],
+  visit: (option: OptionDefinition) => void,
+): void {
+  for (const step of steps) {
+    for (const group of step.groups) {
+      for (const option of group.options) {
+        visit(option);
+      }
+    }
+  }
+}
+
+function validateQuantityFromRefs(
+  steps: FlowDefinition["steps"],
+  measureIds: Set<string>,
+): void {
+  forEachFlowOption(steps, (option) => {
+    if (!optionQuantityFromInvalid(option, measureIds)) {
+      return;
+    }
+    throw new Error(
+      `quantityFrom ${option.quantityFrom ?? ""} is not defined in an earlier step`,
+    );
+  });
+}
+
+/**
+ * Validates duplicate ids, catalog codes, and quantityFrom references.
+ *
+ * @param steps - Parsed steps.
+ * @param catalog - Catalog snapshot.
+ */
+export function validateFlowSteps(
+  steps: FlowDefinition["steps"],
+  catalog: CalculatorCatalog,
+): void {
+  const measureIds = validateOptionsInSteps(steps, catalog);
+  validateQuantityFromRefs(steps, measureIds);
+}
