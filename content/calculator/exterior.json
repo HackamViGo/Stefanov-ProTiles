@@ -1,0 +1,235 @@
+{
+  "id": "exterior",
+  "titleBg": "Калкулатор — Екстериор",
+  "finalBg": {
+    "titleBg": "Вашата ориентировъчна оферта",
+    "inquiryCtaBg": "Изпрати запитване с тази калкулация",
+    "offerTitleBg": "Обобщение",
+    "emptyOfferBg": "Изберете опции, за да видите цената",
+    "includedGroupBg": "Включено в сумата",
+    "afterVisitGroupBg": "След оглед / оферта",
+    "totalLabelBg": "Ориентировъчен труд",
+    "disclaimerBg": "Само труд · от-цени · финална оферта след безплатен оглед.",
+    "restartBg": "Нова калкулация",
+    "eyebrowBg": "Екстериор"
+  },
+  "steps": [
+    {
+      "id": "materialAndLocation",
+      "questionBg": "Какво се полага и къде?",
+      "hintBg": "Материал и локация — Q12 за пълните списъци.",
+      "advance": "manual",
+      "requiredGroups": ["material", "location"],
+      "nextHintBg": "Изберете материал и локация.",
+      "groups": [
+        {
+          "id": "material",
+          "titleBg": "Материал",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "tiles",
+              "kind": "choice",
+              "titleBg": "Плочки / гранитогрес",
+              "descriptionBg": "Основен път за E01/E02",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "stone",
+              "kind": "choice",
+              "titleBg": "Естествен камък",
+              "catalogCode": "T11",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "raised",
+              "kind": "choice",
+              "titleBg": "Подиум на крепежи",
+              "catalogCode": "E06",
+              "quantityFrom": "area"
+            }
+          ]
+        },
+        {
+          "id": "location",
+          "titleBg": "Къде",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "terrace",
+              "kind": "choice",
+              "titleBg": "Тераса / балкон",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "facade",
+              "kind": "choice",
+              "titleBg": "Фасада / цокъл",
+              "quantityFrom": "area"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "areaAndFormat",
+      "questionBg": "Площ и формат",
+      "hintBg": "Два формата + m² — Q12.",
+      "advance": "manual",
+      "requiredGroups": ["exteriorFormat", "areaMeasure"],
+      "nextHintBg": "Изберете формат и въведете площ.",
+      "groups": [
+        {
+          "id": "exteriorFormat",
+          "titleBg": "Формат",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "formatE01",
+              "kind": "choice",
+              "titleBg": "Външно лепене до 60×60",
+              "catalogCode": "E01",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "formatE02",
+              "kind": "choice",
+              "titleBg": "Външно лепене 60×120",
+              "catalogCode": "E02",
+              "quantityFrom": "area"
+            }
+          ]
+        },
+        {
+          "id": "areaMeasure",
+          "titleBg": "Площ",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "area",
+              "kind": "quantity",
+              "titleBg": "Площ",
+              "unit": "m2",
+              "measureId": "area",
+              "step": 0.1
+            }
+          ]
+        }
+      ],
+      "escape": {
+        "id": "unknownArea",
+        "labelBg": "Не знам площта",
+        "lineLabelBg": "Неизвестна площ — нужен оглед",
+        "effect": "skip_to_final"
+      }
+    },
+    {
+      "id": "baseAndWaterproofing",
+      "questionBg": "Основа, къртене и хидроизолация",
+      "hintBg": "Попъп за отпадъци — Q5.",
+      "advance": "manual",
+      "requiredGroups": [],
+      "groups": [
+        {
+          "id": "baseDemolition",
+          "titleBg": "Основа и къртене",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "demolishWalls",
+              "kind": "quantity",
+              "titleBg": "Демонтаж на стенни плочки",
+              "catalogCode": "R01",
+              "unit": "m2"
+            },
+            {
+              "id": "demolishFloor",
+              "kind": "quantity",
+              "titleBg": "Демонтаж на подови плочки",
+              "catalogCode": "R02",
+              "unit": "m2"
+            },
+            {
+              "id": "demolishScreed",
+              "kind": "quantity",
+              "titleBg": "Къртене на стара замазка",
+              "catalogCode": "R03",
+              "unit": "m2"
+            }
+          ]
+        },
+        {
+          "id": "waterproofing",
+          "titleBg": "Хидроизолация",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "membraneH06",
+              "kind": "toggle",
+              "titleBg": "Мембрана за тераса/балкон",
+              "catalogCode": "H06",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "tapeH02",
+              "kind": "quantity",
+              "titleBg": "Лента по ъгли",
+              "catalogCode": "H02",
+              "unit": "linear_m"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extras",
+      "questionBg": "Допълнителни детайли и условия",
+      "hintBg": "По избор.",
+      "advance": "manual",
+      "requiredGroups": [],
+      "groups": [
+        {
+          "id": "additionalWorks",
+          "titleBg": "Допълнителни",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "plinthE04",
+              "kind": "quantity",
+              "titleBg": "Облицовка на фасаден цокъл",
+              "catalogCode": "E04",
+              "unit": "m2",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "stepsE03",
+              "kind": "toggle",
+              "titleBg": "Външни стъпала — нестандартни",
+              "catalogCode": "E03"
+            }
+          ]
+        },
+        {
+          "id": "specialConditions",
+          "titleBg": "Специални условия",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "difficultAccessE05",
+              "kind": "toggle",
+              "titleBg": "Усложнен достъп/геометрия",
+              "catalogCode": "E05"
+            },
+            {
+              "id": "siliconeF03",
+              "kind": "quantity",
+              "titleBg": "Силикониране",
+              "catalogCode": "F03",
+              "unit": "linear_m"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
