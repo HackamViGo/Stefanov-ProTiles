@@ -11,6 +11,8 @@ export type FlowAnswers = {
   quantities: Record<string, number>;
   /** Triggered escape ids. */
   escapes: string[];
+  /** Answered step prompts (e.g. debris haul). */
+  prompts: Record<string, "yes" | "no">;
 };
 
 /**
@@ -19,5 +21,5 @@ export type FlowAnswers = {
  * @returns Fresh flow answer state.
  */
 export function emptyFlowAnswers(): FlowAnswers {
-  return { selected: {}, quantities: {}, escapes: [] };
+  return { selected: {}, quantities: {}, escapes: [], prompts: {} };
 }
