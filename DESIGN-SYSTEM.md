@@ -4,7 +4,7 @@ id: design-system
 title: "Design system — Stefanov ProTiles Blueprint"
 status: active
 created: 2026-11-03
-updated: 2026-11-06
+updated: 2026-11-07
 owner: human
 related:
   - TREE.md
@@ -24,8 +24,20 @@ related:
   - src/components/organisms/layout/SiteFooter.tsx
   - src/components/organisms/shared/PageHero.tsx
   - src/components/atoms/Button.tsx
+  - src/components/atoms/Badge.tsx
+  - src/components/atoms/CategoryIcon.tsx
   - src/components/atoms/Container.tsx
+  - src/components/atoms/NumberField.tsx
+  - src/components/atoms/OptionButton.tsx
+  - src/components/atoms/ProgressBar.tsx
   - src/components/molecules/SectionHeading.tsx
+  - docs/standards/tsdoc.md
+  - src/app/calculator/page.tsx
+  - src/components/templates/CalculatorPageTemplate.tsx
+  - src/components/organisms/calculator/CalculatorWorkspace.tsx
+  - src/hooks/useCalculatorFlow.ts
+  - src/hooks/useInquiryForm.ts
+  - src/components/molecules/inquiryCalculatorHandoffFields.tsx
 ---
 
 # Design system
@@ -66,7 +78,7 @@ Chrome is **not** part of `HomePageTemplate` or other route templates.
 
 Header active link: [`SiteHeader`](src/components/organisms/layout/SiteHeader.tsx) + `usePathname()`. Mobile nav: [`useMobileHeaderNav`](src/hooks/useMobileHeaderNav.ts). A11y labels and theme menu copy: [`content/chrome-ui.json`](content/chrome-ui.json) via `parseChromeUi` / chrome loaders.
 
-Public routes (canonical paths in [`project.config.json`](project.config.json)): `/`, `/services`, `/projects`, `/price-list`, `/about-us`, `/contacts`, `/privacy-policy`. Dev-only: `/design` (`notFound()` when `NODE_ENV !== "development"`). Unknown paths (e.g. former `/calculator`) return **404**.
+Public routes (canonical paths in [`project.config.json`](project.config.json)): `/`, `/services`, `/projects`, `/price-list`, `/about-us`, `/contacts`, `/calculator`, `/privacy-policy`. Dev-only: `/design` (`notFound()` when `NODE_ENV !== "development"`).
 
 ## CSS layers
 
@@ -74,7 +86,7 @@ Import order in `globals.css`:
 
 1. Tailwind (`@import "tailwindcss"`)
 2. `src/theme/tokens.css` → `tokens/index.css` (primitives, themes)
-3. Site sheets: `base`, `brand`, `header`, `theme-menu`, `buttons`, `hero`, `sections`, `footer`, `pricing`, `inquiry`
+3. Site sheets: `base`, `brand`, `header`, `theme-menu`, `buttons`, `hero`, `sections`, `footer`, `pricing`, `inquiry`, `calculator`
 
 **Rules**
 
@@ -126,6 +138,11 @@ Detailed type scale and per-component sizes live in `sections.css`, `hero.css`, 
 | **SkipLink**      | `atoms/SkipLink.tsx`      | Skip to `#main`; label from chrome UI Data                                 |
 | **Panel**         | `atoms/Panel.tsx`         | Generic surfaced panel                                                     |
 | **ThemeMenuIcon** | `atoms/ThemeMenuIcon.tsx` | Icons for theme menu options                                               |
+| **OptionButton**  | `atoms/OptionButton.tsx`  | Calculator card control; see `site/calculator.css`                         |
+| **NumberField**   | `atoms/NumberField.tsx`   | Calculator quantity input                                                  |
+| **Badge**         | `atoms/Badge.tsx`         | Calculator inspection / quotation / included / gift labels                 |
+| **ProgressBar**   | `atoms/ProgressBar.tsx`   | Calculator step segments                                                   |
+| **CategoryIcon**  | `atoms/CategoryIcon.tsx`  | Calculator branch icon (decorative)                                        |
 
 Form controls for contacts use **`InquiryFormFields`** (molecule) + `site/inquiry.css`; there is no separate Input atom yet.
 
@@ -141,6 +158,8 @@ Form controls for contacts use **`InquiryFormFields`** (molecule) + `site/inquir
 | **InquiryFormFields**   | `molecules/InquiryFormFields.tsx`   | Named fields for inquiry form         |
 | **PriceCatalogSection** | `molecules/PriceCatalogSection.tsx` | One catalog section table             |
 | **EmptyState**          | `molecules/EmptyState.tsx`          | Generic empty message block           |
+| **Calculator** (folder) | `molecules/calculator/*`            | Step, offer panel, option cards; `site/calculator.css` |
+| **InquiryCalculatorHandoffFields** | `molecules/inquiryCalculatorHandoffFields.tsx` | Hidden calculator fields on contacts |
 
 ## Organisms
 
@@ -197,6 +216,12 @@ Grouped by folder under `src/components/organisms/`.
 | **ContactsPageLayout** | Two-column contact layout wrapper     |
 | **InquiryForm**        | Client form posting to `/api/inquiry` |
 
+### `calculator/`
+
+| Component               | Role                                                       |
+| ----------------------- | ---------------------------------------------------------- |
+| **CalculatorWorkspace** | Client wizard shell (picker, steps, final offer, inquiry CTA) |
+
 ## Templates and pages
 
 Templates arrange organisms only. Each public route’s `page.tsx` calls one Logic loader and spreads the result into one template (target ≤60 lines).
@@ -211,6 +236,7 @@ Templates arrange organisms only. Each public route’s `page.tsx` calls one Log
 | **PrivacyPolicyPageTemplate** | `/privacy-policy` | PageHero, ProseSection                                                                  |
 | **PriceListPageTemplate**     | `/price-list`     | PageHero, PriceListSiliconePanel, PriceCatalogBlocks                                    |
 | **ContactsPageTemplate**      | `/contacts`       | PageHero, ContactsPageLayout, InquiryForm                                               |
+| **CalculatorPageTemplate**    | `/calculator`     | PageHero, CalculatorWorkspace                                                           |
 
 **`/design`:** renders `HomePageTemplate` with `loadHomePage()` in development only.
 
@@ -220,7 +246,8 @@ Templates arrange organisms only. Each public route’s `page.tsx` calls one Log
 | ------------------------- | --------------------------------- | --------------------------------------------------------- |
 | **useThemeChoice**        | `src/hooks/useThemeChoice.ts`     | Read/apply theme; boot script export                      |
 | **useMobileHeaderNav**    | `src/hooks/useMobileHeaderNav.ts` | Open/close mobile nav; `body.mobile-nav-open`             |
-| **useInquiryForm** (etc.) | `src/hooks/`                      | Form submit and client UI (see each hook’s `@file` TSDoc) |
+| **useCalculatorFlow**     | `src/hooks/useCalculatorFlow.ts`  | Wizard state, live estimate, navigation                   |
+| **useInquiryForm**        | `src/hooks/useInquiryForm.ts`     | Contacts form + calculator query hand-off                  |
 
 Hooks may call fetch/API; they must not import `src/site/` or read `content/`.
 
