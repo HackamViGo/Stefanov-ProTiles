@@ -4,10 +4,14 @@ id: tsdoc
 title: TSDoc comment standard
 status: draft
 created: 2026-09-27
-updated: 2026-11-06
+updated: 2026-11-07
 owner: human
 applies_to: ["src/**", "scripts/**", "tests/**"]
-related: ["../schemas/tsdoc-tags.yaml", "error-handling.md"]
+related:
+  - "../schemas/tsdoc-tags.yaml"
+  - "error-handling.md"
+  - "../../UI-LOGIC-DATA.md"
+  - "../../DESIGN-SYSTEM.md"
 ---
 
 # TSDoc comment standard
