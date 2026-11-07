@@ -77,8 +77,28 @@ function validateOptionsInSteps(
         validateOptionCatalogCode(option, catalog);
       }
     }
+    validateStepPrompt(step, ids, catalog);
   }
   return measureIds;
+}
+
+function validateStepPrompt(
+  step: FlowDefinition["steps"][number],
+  ids: Set<string>,
+  catalog: CalculatorCatalog,
+): void {
+  const prompt = step.prompt;
+  if (prompt === undefined) {
+    return;
+  }
+  for (const optionId of prompt.watch) {
+    if (!ids.has(optionId)) {
+      throw new Error(`prompt ${prompt.id} watch references unknown option ${optionId}`);
+    }
+  }
+  if (catalog.itemsByCode[prompt.yesAddsLineOf] === undefined) {
+    throw new Error(`prompt ${prompt.id} unknown catalog code ${prompt.yesAddsLineOf}`);
+  }
 }
 
 function optionQuantityFromInvalid(
