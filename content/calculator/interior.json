@@ -1,0 +1,219 @@
+{
+  "id": "interior",
+  "titleBg": "Калкулатор — Интериор",
+  "finalBg": {
+    "titleBg": "Вашата ориентировъчна оферта",
+    "inquiryCtaBg": "Изпрати запитване с тази калкулация",
+    "offerTitleBg": "Обобщение",
+    "emptyOfferBg": "Изберете опции, за да видите цената",
+    "includedGroupBg": "Включено в сумата",
+    "afterVisitGroupBg": "След оглед / оферта",
+    "totalLabelBg": "Ориентировъчен труд",
+    "disclaimerBg": "Само труд · от-цени · финална оферта след безплатен оглед.",
+    "restartBg": "Нова калкулация",
+    "eyebrowBg": "Интериор"
+  },
+  "steps": [
+    {
+      "id": "room",
+      "questionBg": "Кое помещение?",
+      "hintBg": "Изберете, за да продължите.",
+      "advance": "auto",
+      "requiredGroups": [],
+      "groups": [
+        {
+          "id": "roomType",
+          "mode": "exclusive",
+          "options": [
+            { "id": "kitchen", "kind": "choice", "titleBg": "Кухня" },
+            { "id": "living", "kind": "choice", "titleBg": "Хол" },
+            { "id": "bedroom", "kind": "choice", "titleBg": "Спалня" },
+            { "id": "other", "kind": "choice", "titleBg": "Друго" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formatAndArea",
+      "questionBg": "Какъв тип и формат плочки?",
+      "hintBg": "Пълният списък от стария проект — Q12.",
+      "advance": "manual",
+      "requiredGroups": ["tileFormat", "areaMeasure"],
+      "nextHintBg": "Изберете формат и въведете площ.",
+      "groups": [
+        {
+          "id": "tileFormat",
+          "titleBg": "Тип и формат плочки",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "formatT03",
+              "kind": "choice",
+              "titleBg": "Гранитогрес до 60×60",
+              "catalogCode": "T03",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "formatT04",
+              "kind": "choice",
+              "titleBg": "60×120",
+              "catalogCode": "T04",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "formatT05",
+              "kind": "choice",
+              "titleBg": "120×120",
+              "catalogCode": "T05",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "formatT06",
+              "kind": "choice",
+              "titleBg": "Голям формат 120×240/260",
+              "catalogCode": "T06",
+              "quantityFrom": "area"
+            }
+          ]
+        },
+        {
+          "id": "areaMeasure",
+          "titleBg": "Площ",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "area",
+              "kind": "quantity",
+              "titleBg": "Площ",
+              "unit": "m2",
+              "measureId": "area",
+              "step": 0.1
+            }
+          ]
+        }
+      ],
+      "escape": {
+        "id": "unknownArea",
+        "labelBg": "Не знам площта",
+        "lineLabelBg": "Неизвестна площ — нужен оглед",
+        "effect": "skip_to_final"
+      }
+    },
+    {
+      "id": "preparation",
+      "questionBg": "Подготовка и къртене",
+      "hintBg": "По избор. Пълният списък — Q12.",
+      "advance": "manual",
+      "requiredGroups": [],
+      "groups": [
+        {
+          "id": "substrate",
+          "titleBg": "Основа",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "primerP02",
+              "kind": "toggle",
+              "titleBg": "Грундиране",
+              "catalogCode": "P02",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "cleanP03",
+              "kind": "toggle",
+              "titleBg": "Почистване и шлайфане",
+              "catalogCode": "P03",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "patchP04",
+              "kind": "toggle",
+              "titleBg": "Локално изкърпване",
+              "catalogCode": "P04",
+              "quantityFrom": "area"
+            }
+          ]
+        },
+        {
+          "id": "demolition",
+          "titleBg": "Къртене",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "demolishWalls",
+              "kind": "quantity",
+              "titleBg": "Демонтаж на стенни плочки",
+              "catalogCode": "R01",
+              "unit": "m2"
+            },
+            {
+              "id": "demolishFloor",
+              "kind": "quantity",
+              "titleBg": "Демонтаж на подови плочки",
+              "catalogCode": "R02",
+              "unit": "m2"
+            },
+            {
+              "id": "demolishScreed",
+              "kind": "quantity",
+              "titleBg": "Къртене на стара замазка",
+              "catalogCode": "R03",
+              "unit": "m2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extras",
+      "questionBg": "Хидроизолация, детайли и услуги",
+      "hintBg": "По избор. Q12 — допълнителни кандидати.",
+      "advance": "manual",
+      "requiredGroups": [],
+      "groups": [
+        {
+          "id": "waterproofAndGrout",
+          "titleBg": "Хидроизолация и фуга",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "hydroH01",
+              "kind": "toggle",
+              "titleBg": "Хидроизолация 2 ръце",
+              "catalogCode": "H01",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "groutF02",
+              "kind": "toggle",
+              "titleBg": "Епоксидна фуга",
+              "catalogCode": "F02",
+              "quantityFrom": "area"
+            }
+          ]
+        },
+        {
+          "id": "detailsServices",
+          "titleBg": "Детайли и услуги",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "siliconeF03",
+              "kind": "quantity",
+              "titleBg": "Силикониране",
+              "catalogCode": "F03",
+              "unit": "linear_m"
+            },
+            {
+              "id": "mitreD01",
+              "kind": "quantity",
+              "titleBg": "Герунг 45°",
+              "catalogCode": "D01",
+              "unit": "linear_m"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
