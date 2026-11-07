@@ -14,6 +14,7 @@
       "/services": "src/app/services/page.tsx",
       "/projects": "src/app/projects/page.tsx",
       "/price-list": "src/app/price-list/page.tsx",
+      "/calculator": "src/app/calculator/page.tsx",
       "/about-us": "src/app/about-us/page.tsx",
       "/contacts": "src/app/contacts/page.tsx",
       "/privacy-policy": "src/app/privacy-policy/page.tsx",
@@ -38,6 +39,7 @@
     "privacyPolicy": "content/privacy-policy.json",
     "priceListPage": "content/pricing-page.json",
     "contacts": "content/contacts.json",
+    "inquiryCalculatorAppend": "content/inquiry-calculator-append.json",
     "trust": "content/trust-points.json",
     "testimonials": "content/testimonials.json",
     "footer": "content/footer.json"
