@@ -1,0 +1,91 @@
+/**
+ * @file posts inquiry form data to the API.
+ */
+
+import type { FormEvent } from "react";
+import type { InquiryFormLabels } from "@/contracts/inquiry/inquiryFormLabels";
+import { postInquiryJson } from "./inquiryFormPost";
+
+function formEntryString(value: FormDataEntryValue | null): string {
+  return typeof value === "string" ? value : "";
+}
+
+function readInquiryFormData(form: HTMLFormElement) {
+  const data = new FormData(form);
+  return {
+    name: formEntryString(data.get("name")),
+    phone: formEntryString(data.get("phone")),
+    email: formEntryString(data.get("email")),
+    serviceCategory: formEntryString(data.get("serviceCategory")),
+    location: formEntryString(data.get("location")),
+    message: formEntryString(data.get("message")),
+    consent: data.get("consent") === "on",
+    companyWebsite: formEntryString(data.get("companyWebsite")),
+    calculatorBranch: formEntryString(data.get("calculatorBranch")),
+    calculatorAnswersJson: formEntryString(data.get("calculatorAnswersJson")),
+    calculatorClientTotal: formEntryString(data.get("calculatorClientTotal")),
+  };
+}
+
+/**
+ * Validates and posts one inquiry form submission.
+ *
+ * @param event - Native form submit event.
+ * @param labels - User-facing error and success copy.
+ * @param setters - React state updaters for the form organism.
+ */
+export async function submitInquiryForm(
+  event: FormEvent<HTMLFormElement>,
+  labels: InquiryFormLabels,
+  setters: {
+    setSubmitting: (value: boolean) => void;
+    setFormError: (value: string | null) => void;
+    setSuccess: (value: string | null) => void;
+    setFieldErrors: (value: Record<string, string>) => void;
+  },
+): Promise<void> {
+  event.preventDefault();
+  setters.setSubmitting(true);
+  setters.setFormError(null);
+  setters.setSuccess(null);
+  setters.setFieldErrors({});
+  const form = event.currentTarget;
+  try {
+    const formData = readInquiryFormData(form);
+    const body = {
+      name: formData.name,
+      phone: formData.phone,
+      email: formData.email,
+      serviceCategory: formData.serviceCategory,
+      location: formData.location,
+      message: formData.message,
+      consent: formData.consent,
+      companyWebsite: formData.companyWebsite,
+      ...(formData.calculatorBranch !== ""
+        ? { calculatorBranch: formData.calculatorBranch }
+        : {}),
+      ...(formData.calculatorAnswersJson !== ""
+        ? { calculatorAnswersJson: formData.calculatorAnswersJson }
+        : {}),
+      ...(formData.calculatorClientTotal !== ""
+        ? { calculatorClientTotal: formData.calculatorClientTotal }
+        : {}),
+    };
+    const response = await postInquiryJson(body);
+    if (response.status === 503 && response.message === "not_configured") {
+      setters.setFormError(labels.notConfiguredMessage);
+      return;
+    }
+    if (!response.ok) {
+      setters.setFieldErrors(response.fieldErrors ?? {});
+      setters.setFormError(labels.requiredError);
+      return;
+    }
+    setters.setSuccess(labels.successMessage);
+    form.reset();
+  } catch {
+    setters.setFormError(labels.requiredError);
+  } finally {
+    setters.setSubmitting(false);
+  }
+}
