@@ -31,6 +31,12 @@ const PREFIX_SCOPES: { prefix: string; scope: string }[] = [
   { prefix: "src/site/marketing/loadAboutPage.ts", scope: "about-us" },
   { prefix: "src/site/marketing/parseAboutData.ts", scope: "about-us" },
   { prefix: "content/about.json", scope: "about-us" },
+  { prefix: "src/app/calculator/", scope: "calculator" },
+  { prefix: "src/components/organisms/calculator/", scope: "calculator" },
+  { prefix: "src/components/molecules/calculator/", scope: "calculator" },
+  { prefix: "src/site/calculator/", scope: "calculator" },
+  { prefix: "content/calculator/", scope: "calculator" },
+  { prefix: "content/calculator-page.json", scope: "calculator" },
   { prefix: "src/app/contacts/", scope: "contacts" },
   { prefix: "src/components/organisms/contacts/", scope: "contacts" },
   {
