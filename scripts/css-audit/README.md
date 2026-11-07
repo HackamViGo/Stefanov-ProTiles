@@ -19,22 +19,22 @@ Token rules are partitioned so the same issue is never counted twice (e.g. site 
 
 ```bash
 # Full token + ownership gate (must print 0 findings)
-npm run audit:design-tokens
+pnpm run audit:design-tokens
 
 # Unused site CSS selectors
-npm run lint:css-unused
+pnpm run lint:css-unused
 
 # Vitest gates (same scanners, assert empty findings)
-npx vitest run tests/audit/designTokens.test.ts tests/audit/cssOwnership.test.ts
+pnpm exec vitest run tests/audit/designTokens.test.ts tests/audit/cssOwnership.test.ts
 # or
-npm run test:audit
+pnpm run test:audit
 ```
 
 ## When to run
 
 - After any change under `src/theme/tokens/` or `src/theme/site/`
 - Before committing theme/CSS work
-- Not part of `npm run check` today — run explicitly (or via `test:audit`)
+- Not part of `pnpm run check` today — run explicitly (or via `test:audit`)
 
 ## How to extend
 

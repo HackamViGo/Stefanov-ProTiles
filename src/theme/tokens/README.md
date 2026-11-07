@@ -11,7 +11,7 @@ Source of truth for CSS custom properties. Site styles under `src/theme/site/` m
 | `themes.css`     | Tier 2 semantic tokens for light and dark themes (incl. hero fg) |
 | `index.css`      | Imports the three files above                                    |
 
-Gate: `npm run audit:design-tokens` → `scripts/css-audit/` (also vitest `tests/audit`).
+Gate: `pnpm run audit:design-tokens` → `scripts/css-audit/` (also vitest `tests/audit`).
 
 ## How to change a colour
 

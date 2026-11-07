@@ -65,12 +65,12 @@
 }
 
 .theme-menu__option:hover .theme-menu__icon,
-.theme-menu__option[aria-checked='true'] .theme-menu__icon {
+.theme-menu__option[aria-checked="true"] .theme-menu__icon {
   color: var(--color-accent-text);
 }
 
 .theme-menu__option:hover,
-.theme-menu__option[aria-checked='true'] {
+.theme-menu__option[aria-checked="true"] {
   background: var(--color-surface-muted);
   color: var(--color-text);
   font-weight: 600;

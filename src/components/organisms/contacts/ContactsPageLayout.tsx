@@ -25,7 +25,9 @@ export type ContactsPageLayoutProps = {
  *
  * @param props - Channel data and form slot content.
  */
-export function ContactsPageLayout(props: ContactsPageLayoutProps): ReactElement {
+export function ContactsPageLayout(
+  props: ContactsPageLayoutProps,
+): ReactElement {
   const hasChannels = Boolean(props.channels.email || props.channels.phone);
   const layoutClass = hasChannels
     ? "contact-layout"

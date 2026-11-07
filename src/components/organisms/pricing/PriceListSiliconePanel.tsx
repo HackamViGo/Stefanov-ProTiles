@@ -11,9 +11,7 @@ import { Panel } from "../../atoms/Panel";
  *
  * @param props - Silicone note copy from Logic.
  */
-export function PriceListSiliconePanel(props: {
-  note: string;
-}): ReactElement {
+export function PriceListSiliconePanel(props: { note: string }): ReactElement {
   return (
     <section className="section">
       <Container>

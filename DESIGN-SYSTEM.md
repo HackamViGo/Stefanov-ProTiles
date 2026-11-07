@@ -34,7 +34,7 @@ Authoritative description of **how the Blueprint UI looks and is organized today
 
 **Token values and CSS ownership:** `src/theme/tokens/` (primitives, scale, themes) and the mapping tables in [`src/theme/tokens/README.md`](src/theme/tokens/README.md). **Site presentation CSS:** `src/theme/site/*.css`, imported from [`src/app/globals.css`](src/app/globals.css). Components must not introduce raw hex/rgb or ad hoc pixel literals in TSX; style with classes backed by semantic tokens (`--color-*`, `--gradient-*`, etc.).
 
-**Quality gate:** `npm run audit:design-tokens` and `tests/audit/designTokens.test.ts` (unused tokens, tier leaks). Run `npm run check` before merging UI changes.
+**Quality gate:** `pnpm run audit:design-tokens` and `tests/audit/designTokens.test.ts` (unused tokens, tier leaks). Run `pnpm run check` before merging UI changes.
 
 Target: **WCAG 2.2 AA** (focus rings, 16px minimum on form inputs, contrast via semantic tokens).
 
@@ -240,6 +240,6 @@ Hooks may call fetch/API; they must not import `src/site/` or read `content/`.
 2. Reuse an existing atom or molecule before inventing a variant.
 3. Map visuals to semantic tokens; extend `themes.css` / `primitives.css` if a new role is needed, then wire site CSS.
 4. Register new Data paths in `project.config.json` when copy moves to JSON.
-5. Run `npm run check` and design-token audit tests.
+5. Run `pnpm run check` and design-token audit tests.
 
 When this document and the codebase disagree, **the codebase wins** until this file is updated deliberately.

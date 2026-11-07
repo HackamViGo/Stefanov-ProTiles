@@ -15,7 +15,5 @@ export function Container(props: {
   className?: string;
 }): ReactElement {
   const extra = props.className ?? "";
-  return (
-    <div className={`container ${extra}`.trim()}>{props.children}</div>
-  );
+  return <div className={`container ${extra}`.trim()}>{props.children}</div>;
 }

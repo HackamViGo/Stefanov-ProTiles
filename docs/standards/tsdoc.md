@@ -123,7 +123,7 @@ Machine checks implement rules **1–16** above via
 | 13–16                     | Forbidden tags (`@ts-ignore`, visibility tags, release tags, JSDoc-legacy tags)                                                                            |
 | `duplicate_rules`         | Duplicate `@file`, `@returns`, `@param`, `@typeParam`, `@throws`                                                                                           |
 
-Run: `npm run check:tsdoc` (also part of `lint:gate`).
+Run: `pnpm run check:tsdoc` (also part of `lint:gate`).
 
 ## Related
 

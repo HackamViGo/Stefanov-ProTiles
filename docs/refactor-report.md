@@ -72,8 +72,8 @@ Nothing required by the goal checklist remains open. Historical refactor docs li
 
 ## Verification evidence
 
-- `npm run check` — pass (typecheck, lint, arch, build)
-- `npm run arch` — zero violations; `ui-types-from-logic` at `error`; `no-circular` at `error`; `no-orphans` warn with contracts/app excluded as configured
+- `pnpm run check` — pass (typecheck, lint, arch, build)
+- `pnpm run arch` — zero violations; `ui-types-from-logic` at `error`; `no-circular` at `error`; `no-orphans` warn with contracts/app excluded as configured
 - Cyrillic grep on `src/components` + `src/app` — empty
 - No `.ts`/`.tsx` under `src/theme/`
 - Components/hooks do not import `src/site`

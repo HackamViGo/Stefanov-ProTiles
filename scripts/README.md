@@ -12,16 +12,16 @@
 
 ### `css-audit/`
 
-Design-token and site-CSS gates: unused/near-dupe tokens, tier leaks, CSS ownership, unused selectors. Run via `npm run audit:design-tokens` and `npm run lint:css-unused`.
+Design-token and site-CSS gates: unused/near-dupe tokens, tier leaks, CSS ownership, unused selectors. Run via `pnpm run audit:design-tokens` and `pnpm run lint:css-unused`.
 
 ### `content-audit/`
 
-Content-architecture scan and page-loader smoke for `content/` + `src/site`. Run via `npm run audit:localize`.
+Content-architecture scan and page-loader smoke for `content/` + `src/site`. Run via `pnpm run audit:localize`.
 
 ### `check-tsdoc.ts` (root)
 
-Standalone TSDoc coverage check used by `npm run check:tsdoc` / `lint:gate`. Not an audit suite — stays at root until it grows into its own folder.
+Standalone TSDoc coverage check used by `pnpm run check:tsdoc` / `lint:gate`. Not an audit suite — stays at root until it grows into its own folder.
 
 ### `validate-frontmatter.ts` (root)
 
-Requires frontmatter on every repo `.md` except `AGENTS.md`, `README.md`, `.cursor/**`, and `.artefacts/**`: base shape from `document.schema.yaml`, then `docs/schemas/<kind>.schema.yaml` when that kind has a template pair. Run via `npm run check:frontmatter`.
+Requires frontmatter on every repo `.md` except `AGENTS.md`, `README.md`, `.cursor/**`, and `.artefacts/**`: base shape from `document.schema.yaml`, then `docs/schemas/<kind>.schema.yaml` when that kind has a template pair. Run via `pnpm run check:frontmatter`.

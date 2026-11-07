@@ -5,7 +5,10 @@
 import type { ContactsPageViewModel } from "../../contracts/marketingPages";
 import { assertNonEmptyString } from "./assertContentStrings";
 
-function assertRecord(value: unknown, label: string): asserts value is Record<string, unknown> {
+function assertRecord(
+  value: unknown,
+  label: string,
+): asserts value is Record<string, unknown> {
   if (typeof value !== "object" || value === null) {
     throw new Error(`${label} must be a JSON object`);
   }
@@ -67,15 +70,24 @@ export function parseContactsJson(raw: unknown): {
   assertRecord(root["details"], "contacts.json details");
   const detailsRaw = root["details"];
   assertNonEmptyString(detailsRaw["title"], "contacts.json details.title");
-  assertNonEmptyString(detailsRaw["phoneLabel"], "contacts.json details.phoneLabel");
-  assertNonEmptyString(detailsRaw["emailLabel"], "contacts.json details.emailLabel");
+  assertNonEmptyString(
+    detailsRaw["phoneLabel"],
+    "contacts.json details.phoneLabel",
+  );
+  assertNonEmptyString(
+    detailsRaw["emailLabel"],
+    "contacts.json details.emailLabel",
+  );
 
   const categoriesRaw = root["serviceCategories"];
   if (!Array.isArray(categoriesRaw)) {
     throw new Error("contacts.json serviceCategories must be an array");
   }
   const serviceCategories = categoriesRaw.map((entry, index) =>
-    parseServiceCategory(entry, `contacts.json serviceCategories[${String(index)}]`),
+    parseServiceCategory(
+      entry,
+      `contacts.json serviceCategories[${String(index)}]`,
+    ),
   );
 
   return {

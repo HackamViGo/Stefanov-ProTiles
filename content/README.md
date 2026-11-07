@@ -5,7 +5,7 @@ All user-facing copy for the site lives here: Bulgarian text, numbers, URLs, and
 **Rules for editors and agents**
 
 - Change wording here, not in `.tsx` or `src/site/**` string literals.
-- After editing, run `pnpm audit:localize` (optionally `--scope=<route>`) and `npm run check`.
+- After editing, run `pnpm audit:localize` (optionally `--scope=<route>`) and `pnpm run check`.
 - Parsers throw on missing or empty required fields; match existing key shapes when adding fields.
 
 **Registry:** `project.config.json` → `contentPaths` lists the same paths for tooling.

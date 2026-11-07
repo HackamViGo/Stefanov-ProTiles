@@ -22,7 +22,7 @@ related:
 
 **Shared chrome:** `SiteHeader` + `<main id="main">` + `SiteFooter` once in `layout.tsx`. **`PageHero`** on inner routes; full-bleed **`Hero`** on home only. Chrome copy from `loadSiteChrome()`; active nav via `usePathname()` in the header.
 
-**Tech stack:** Next.js App Router, `src/theme/site/`, JSON under `content/`, Logic under `src/site/`, `readContentJson` + parsers, `npm run lint:gate` / `pnpm lint`.
+**Tech stack:** Next.js App Router, `src/theme/site/`, JSON under `content/`, Logic under `src/site/`, `readContentJson` + parsers, `pnpm run lint:gate` / `pnpm lint`.
 
 ## Progress snapshot (2026-11-06)
 
@@ -68,7 +68,7 @@ Canonical names: `list-of-prices.json`, `pricing-page.json`, `loadSiteChrome` un
 
 ## Testing checklist
 
-- [x] `npm run check` green on branch (2026-11-06).
+- [x] `pnpm run check` green on branch (2026-11-06).
 - [x] `pnpm audit:localize` + `pnpm test:audit` green.
 - [ ] `pnpm cruise` before merge if depcruise config changed.
 - [ ] Visual spot-check per route in scope.

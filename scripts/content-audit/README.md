@@ -18,15 +18,15 @@ Detect-only checks for content architecture and page loader smoke. **Never rewri
 
 ```bash
 # Smoke loaders + full content-architecture scan
-npm run audit:localize
+pnpm run audit:localize
 
 # Limit to one page scope (example)
-npx tsx scripts/content-audit/run-localize.ts --scope=home
+pnpm exec tsx scripts/content-audit/run-localize.ts --scope=home
 
 # Vitest gates
-npx vitest run tests/audit/contentArchitecture.test.ts
+pnpm exec vitest run tests/audit/contentArchitecture.test.ts
 # or all audits:
-npm run test:audit
+pnpm run test:audit
 ```
 
 Exit code `1` when findings remain.
@@ -35,7 +35,7 @@ Exit code `1` when findings remain.
 
 - After changing `content/*.json`, `src/site/**` loaders, or page/templates wiring
 - When localizing a route page-by-page
-- Not part of `npm run check` today — run explicitly (or via `test:audit`)
+- Not part of `pnpm run check` today — run explicitly (or via `test:audit`)
 
 ## How to extend
 
