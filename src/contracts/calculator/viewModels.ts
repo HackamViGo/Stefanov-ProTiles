@@ -8,6 +8,7 @@ import type {
   FinalCopy,
   FlowDefinition,
   OptionKind,
+  PromptDefinition,
 } from "./flow";
 
 /** Badge variants on options and offer lines. */
@@ -63,6 +64,8 @@ export type StepViewModel = {
   groups: GroupViewModel[];
   /** Escape control. */
   escape?: EscapeDefinition;
+  /** Optional Next prompt (debris). */
+  prompt?: PromptDefinition;
   /** Required groups for Next. */
   requiredGroups: string[];
   /** Disabled Next hint. */
