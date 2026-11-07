@@ -11,7 +11,8 @@
     "totalLabelBg": "Ориентировъчен труд",
     "disclaimerBg": "Само труд · от-цени · финална оферта след безплатен оглед.",
     "restartBg": "Нова калкулация",
-    "eyebrowBg": "Баня"
+    "eyebrowBg": "Баня",
+    "photosHintBg": "Прикачи снимки на обекта"
   },
   "steps": [
     {
@@ -28,28 +29,47 @@
             {
               "id": "bandSmall",
               "kind": "choice",
-              "titleBg": "Малка баня (демо лента)",
-              "descriptionBg": "Временно: пакет B01 — границите са открит въпрос Q1",
-              "catalogCode": "B01"
+              "titleBg": "Малка",
+              "descriptionBg": "до 15 m²",
+              "catalogCode": "B01",
+              "measureId": "area",
+              "measureValue": 15
             },
             {
               "id": "bandMedium",
               "kind": "choice",
-              "titleBg": "Средна баня (демо лента)",
-              "descriptionBg": "Временно: пакет B06",
-              "catalogCode": "B06"
+              "titleBg": "Стандартна",
+              "descriptionBg": "до 25 m²",
+              "catalogCode": "B06",
+              "measureId": "area",
+              "measureValue": 25
             },
             {
               "id": "bandLarge",
               "kind": "choice",
-              "titleBg": "Голяма баня",
-              "descriptionBg": "Над последната граница — оферта",
+              "titleBg": "Голяма",
+              "descriptionBg": "до 40 m²",
+              "catalogCode": "B08",
+              "measureId": "area",
+              "measureValue": 40
+            },
+            {
+              "id": "bandOther",
+              "kind": "choice",
+              "titleBg": "Друго",
+              "descriptionBg": "Друга площ — по оглед",
               "catalogCode": "B07",
               "routesToFinal": true
             }
           ]
         }
-      ]
+      ],
+      "escape": {
+        "id": "areaUnknown",
+        "labelBg": "Не знам размерите",
+        "lineLabelBg": "Не знам размерите / нужен оглед",
+        "effect": "add_inspection_line"
+      }
     },
     {
       "id": "demolition",
@@ -91,6 +111,16 @@
         "labelBg": "Не знам какво има — ще се уточни на оглед",
         "lineLabelBg": "Не знам / нужен оглед",
         "effect": "add_inspection_line"
+      },
+      "prompt": {
+        "id": "debris",
+        "titleBg": "Да включим ли извозване на отпадъка?",
+        "bodyBg": "При къртене обикновено остава строителен отпадък. При „Да“ добавяме отделна позиция в офертата за извозване и такси за депо — с индивидуална стойност след уточнение.",
+        "yesBg": "Да",
+        "noBg": "Не",
+        "showWhen": "anyPositiveQuantity",
+        "watch": ["demolishWalls", "demolishFloor", "demolishScreed"],
+        "yesAddsLineOf": "R05"
       }
     },
     {
