@@ -18,8 +18,10 @@ export function FinalOffer(props: {
   estimate: EstimateViewModel;
   badgeLabels: CalculatorDisplayLabels["badges"];
   moreLinesSuffixBg: string;
+  backLabelBg: string;
   onRestart: () => void;
   onInquiry: () => void;
+  onBack: () => void;
 }): ReactElement {
   return (
     <div className="calculator-layout calculator-layout--final">
@@ -31,18 +33,28 @@ export function FinalOffer(props: {
           moreLinesSuffixBg={props.moreLinesSuffixBg}
           finalMode
           footerActions={
-            <div className="calculator-offer__actions">
-              <Button variant="primary" isCta type="button" onClick={props.onInquiry}>
-                {props.flow.finalBg.inquiryCtaBg}
-              </Button>
+            <div className="calculator-final__footer">
+              <div className="calculator-offer__actions">
+                <Button variant="primary" isCta type="button" onClick={props.onInquiry}>
+                  {props.flow.finalBg.inquiryCtaBg}
+                </Button>
+              </div>
+              <p className="calculator-final__photos-hint">
+                {props.flow.finalBg.photosHintBg}
+              </p>
+              <div className="calculator-final__back">
+                <Button variant="text" type="button" onClick={props.onBack}>
+                  {props.backLabelBg}
+                </Button>
+              </div>
+              <div className="calculator-final__restart">
+                <Button variant="text" type="button" onClick={props.onRestart}>
+                  {props.flow.finalBg.restartBg}
+                </Button>
+              </div>
             </div>
           }
         />
-        <div className="calculator-final__restart">
-          <Button variant="text" type="button" onClick={props.onRestart}>
-            {props.flow.finalBg.restartBg}
-          </Button>
-        </div>
       </div>
     </div>
   );
