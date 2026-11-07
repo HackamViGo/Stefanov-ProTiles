@@ -16,35 +16,105 @@ function readOptionKind(
   return kind;
 }
 
+const OPTION_UNITS = ["m2", "linear_m", "item"] as const;
+
+type OptionUnit = (typeof OPTION_UNITS)[number];
+
+function isOptionUnit(value: unknown): value is OptionUnit {
+  return OPTION_UNITS.some((unit) => unit === value);
+}
+
+type StringOptionField =
+  | "descriptionBg"
+  | "catalogCode"
+  | "measureId"
+  | "quantityFrom";
+
+type PositiveNumberOptionField = "step" | "measureValue";
+
+function assignStringField(
+  option: OptionDefinition,
+  record: Record<string, unknown>,
+  field: StringOptionField,
+): void {
+  const value = record[field];
+  if (typeof value === "string") {
+    option[field] = value;
+  }
+}
+
+function assignPositiveNumberField(
+  option: OptionDefinition,
+  record: Record<string, unknown>,
+  field: PositiveNumberOptionField,
+): void {
+  const value = record[field];
+  if (typeof value === "number" && value > 0) {
+    option[field] = value;
+  }
+}
+
 function assignOptionalOptionFields(
   option: OptionDefinition,
   record: Record<string, unknown>,
 ): void {
-  if (typeof record["descriptionBg"] === "string") {
-    option.descriptionBg = record["descriptionBg"];
-  }
-  if (typeof record["catalogCode"] === "string") {
-    option.catalogCode = record["catalogCode"];
-  }
-  if (
-    record["unit"] === "m2" ||
-    record["unit"] === "linear_m" ||
-    record["unit"] === "item"
-  ) {
+  assignStringField(option, record, "descriptionBg");
+  assignStringField(option, record, "catalogCode");
+  if (isOptionUnit(record["unit"])) {
     option.unit = record["unit"];
   }
-  if (typeof record["step"] === "number" && record["step"] > 0) {
-    option.step = record["step"];
-  }
-  if (typeof record["measureId"] === "string") {
-    option.measureId = record["measureId"];
-  }
-  if (typeof record["quantityFrom"] === "string") {
-    option.quantityFrom = record["quantityFrom"];
-  }
+  assignPositiveNumberField(option, record, "step");
+  assignStringField(option, record, "measureId");
+  assignPositiveNumberField(option, record, "measureValue");
+  assignStringField(option, record, "quantityFrom");
   if (record["routesToFinal"] === true) {
     option.routesToFinal = true;
   }
+}
+
+function assertQuantityCatalogMeasureExclusivity(
+  option: OptionDefinition,
+  path: string,
+): void {
+  if (option.kind !== "quantity") {
+    return;
+  }
+  if (option.catalogCode === undefined || option.measureId === undefined) {
+    return;
+  }
+  throw new Error(`${path} cannot have both catalogCode and measureId`);
+}
+
+function assertMeasureValueRequiresChoiceMeasure(
+  option: OptionDefinition,
+  path: string,
+): void {
+  if (option.measureValue === undefined) {
+    return;
+  }
+  if (option.kind === "choice" && option.measureId !== undefined) {
+    return;
+  }
+  throw new Error(`${path} measureValue requires choice with measureId`);
+}
+
+function assertChoiceRoutingWhenNoCatalog(
+  option: OptionDefinition,
+  path: string,
+  allowAnswerOnly: boolean,
+): void {
+  if (allowAnswerOnly || option.kind !== "choice") {
+    return;
+  }
+  if (option.routesToFinal === true || option.catalogCode !== undefined) {
+    return;
+  }
+  const hasRouting =
+    option.measureId !== undefined || option.quantityFrom !== undefined;
+  if (hasRouting) {
+    return;
+  }
+  throw new Error(`${path} choice without catalogCode must affect routing`);
 }
 
 function validateOptionRules(
@@ -52,25 +122,9 @@ function validateOptionRules(
   path: string,
   allowAnswerOnly = false,
 ): void {
-  if (
-    option.kind === "quantity" &&
-    option.catalogCode !== undefined &&
-    option.measureId !== undefined
-  ) {
-    throw new Error(`${path} cannot have both catalogCode and measureId`);
-  }
-  if (
-    !allowAnswerOnly &&
-    option.kind === "choice" &&
-    option.routesToFinal !== true &&
-    option.catalogCode === undefined
-  ) {
-    const hasRouting =
-      option.measureId !== undefined || option.quantityFrom !== undefined;
-    if (!hasRouting) {
-      throw new Error(`${path} choice without catalogCode must affect routing`);
-    }
-  }
+  assertQuantityCatalogMeasureExclusivity(option, path);
+  assertMeasureValueRequiresChoiceMeasure(option, path);
+  assertChoiceRoutingWhenNoCatalog(option, path, allowAnswerOnly);
 }
 
 /**
