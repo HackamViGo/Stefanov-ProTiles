@@ -16,6 +16,7 @@ const DOCUMENT_TITLE_KEYS: SiteDocumentTitleKey[] = [
   "privacy-policy",
   "price-list",
   "contacts",
+  "calculator",
 ];
 
 function assertNonEmptyString(
