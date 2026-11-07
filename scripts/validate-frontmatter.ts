@@ -18,6 +18,7 @@ const SKIP_DIRS = new Set([
   /** Scratch / review trees — not project docs; may contain third-party SKILL.md without doc frontmatter. */
   ".tmp",
   ".scratch",
+  "calculator-kit",
 ]);
 
 const REQUIRED = [

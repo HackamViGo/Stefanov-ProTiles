@@ -4,15 +4,16 @@ Detect-only checks for content architecture and page loader smoke. **Never rewri
 
 ## What lives here
 
-| File                         | Role                                                               |
-| ---------------------------- | ------------------------------------------------------------------ |
-| `scanContentArchitecture.ts` | UI / Logic / Data layer violations for page-scoped content         |
-| `formatFindings.ts`          | Pretty-print findings by route scope                               |
-| `smokeSiteLoaders.ts`        | Loads every page + chrome view-model from `content/`               |
-| `routeScope.ts`              | Maps file paths → page scopes                                      |
-| `listFiles.ts`               | Recursive file listing helper                                      |
-| `types.ts`                   | Shared finding types for this audit                                |
-| `run-localize.ts`            | CLI entry — smoke loaders, then content scan (optional `--scope=`) |
+| File                         | Role                                                                  |
+| ---------------------------- | --------------------------------------------------------------------- |
+| `scanContentArchitecture.ts` | UI / Logic / Data layer violations for page-scoped content            |
+| `formatFindings.ts`          | Pretty-print findings by route scope                                  |
+| `smokeSiteLoaders.ts`        | Loads every page + chrome view-model from `content/`                  |
+| `routeScope.ts`              | Maps file paths → page scopes                                         |
+| `listFiles.ts`               | Recursive file listing helper                                         |
+| `types.ts`                   | Shared finding types for this audit                                   |
+| `scanContentReferences.ts`   | Routes, media paths, heroes, titles, and pricing catalog cross-checks |
+| `run-localize.ts`            | CLI entry — smoke loaders, then content scan (optional `--scope=`)    |
 
 ## Commands
 
@@ -25,6 +26,7 @@ pnpm exec tsx scripts/content-audit/run-localize.ts --scope=home
 
 # Vitest gates
 pnpm exec vitest run tests/audit/contentArchitecture.test.ts
+pnpm exec vitest run tests/audit/contentReferences.test.ts
 # or all audits:
 pnpm run test:audit
 ```

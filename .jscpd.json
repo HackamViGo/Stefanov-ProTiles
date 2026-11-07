@@ -7,7 +7,8 @@
     "**/.cursor/**",
     "**/docs/**",
     "**/public/**",
-    "**/content/**"
+    "**/content/**",
+    "**/calculator-kit/**"
   ],
   "minLines": 8,
   "minTokens": 70,

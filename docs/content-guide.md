@@ -1,0 +1,78 @@
+---
+kind: standard
+id: content-guide
+title: "Content editing guide"
+status: draft
+created: 2026-11-07
+updated: 2026-11-07
+owner: human
+applies_to: ["content/**"]
+related:
+  - images-and-media.md
+---
+
+# Content editing guide
+
+For **editors and copywriters**: change site text here, not in `.tsx` files or TypeScript under `src/site/`.
+
+All files in [`content/`](../content/) are **JSON** with Bulgarian user-facing strings, numbers, and paths (for example image URLs). The Logic layer reads them at build/request time, checks required fields, and passes clean props to the UI.
+
+## Rules
+
+1. **Edit JSON only** for wording, links, and media paths.
+2. **Keep the JSON shape** — missing keys or empty required strings cause loaders to throw when the site builds or loads.
+3. After substantive edits, run from the repo root:
+   - `pnpm audit:localize` (optionally `pnpm audit:localize -- --scope=<route>`)
+   - `pnpm run check` (or at least `pnpm dev` and click through the page you changed)
+4. **Phone and email on `/contacts`** come from environment variables ([setup.md](setup.md)), not from JSON. Labels for those fields are in `contacts.json`.
+
+Technical registry for developers: [content/README.md](../content/README.md).
+
+## Site-wide (every page)
+
+| File                                            | What you control                                                                                                                  |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| [`site-meta.json`](../content/site-meta.json)   | Site name, default SEO description, browser title pattern, brand lines in header/footer, short title per page (for the tab title) |
+| [`chrome-ui.json`](../content/chrome-ui.json)   | Skip link, navigation aria labels, mobile menu labels, theme menu (light/dark) copy                                               |
+| [`navigation.json`](../content/navigation.json) | Main menu links and header CTA (label + URL)                                                                                      |
+| [`footer.json`](../content/footer.json)         | Footer blurb and company name (copyright line)                                                                                    |
+
+## Page heroes (inner routes)
+
+[`page-hero.json`](../content/page-hero.json) holds one block per route key: `eyebrow`, `title`, `lead`. Used on `/services`, `/projects`, `/price-list`, `/about-us`, `/privacy-policy`, `/contacts`. The home page hero is **not** here — it lives in `home-hero.json`.
+
+## Home page (`/`)
+
+| File                                                | What you control                                                                                       |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [`home-hero.json`](../content/home-hero.json)       | Large hero, process section, gallery intro, bottom CTA strip (text + button labels/URLs + photo paths) |
+| [`trust-points.json`](../content/trust-points.json) | Short trust bullets                                                                                    |
+| [`services.json`](../content/services.json)         | Service cards (also powers `/services`)                                                                |
+| [`projects.json`](../content/projects.json)         | Project gallery on home (not the empty `/projects` page body)                                          |
+| [`testimonials.json`](../content/testimonials.json) | Quotes on home                                                                                         |
+
+## Other routes (summary)
+
+| Route             | Main content files                                                                                                             |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `/services`       | `page-hero.json` → `services`, plus `services.json`                                                                            |
+| `/projects`       | `page-hero.json` → `projects` (includes `emptyMessage`); gallery cards stay on home via `projects.json`                        |
+| `/price-list`     | `page-hero.json`, `pricing-page.json`, `list-of-prices.json` (tariff rows), `pricing-display-labels.json` (unit/price wording) |
+| `/about-us`       | `page-hero.json`, `about.json` (sections with titles and paragraphs)                                                           |
+| `/privacy-policy` | `page-hero.json`, `privacy-policy.json` (body paragraphs)                                                                      |
+| `/contacts`       | `page-hero.json`, `contacts.json` (labels, service categories, form copy)                                                      |
+
+## Price list specifics
+
+- **`list-of-prices.json`** — catalog codes, Bulgarian titles, section ids, amounts. Do not duplicate this file elsewhere.
+- **`pricing-display-labels.json`** — how prices read on screen (“from”, “per m²”, gift labor, etc.).
+- **`pricing-page.json`** — extra copy on the price-list page (silicone note, table column headers, hero lead pattern).
+
+## Images in JSON
+
+Use paths like `"/media/photo-name.jpg"`. Files must exist under [`public/media/`](../public/media/). See [images-and-media.md](images-and-media.md).
+
+## What editors should not change
+
+- Files under `src/`, `scripts/`, or config — request a developer.
+- [`project.config.json`](../project.config.json) — route and tooling map; updated when routes are added ([runbooks/add-marketing-page.md](runbooks/add-marketing-page.md)).

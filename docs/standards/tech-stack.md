@@ -7,6 +7,8 @@ created: 2026-11-04
 updated: 2026-11-04
 owner: human
 applies_to: ["**"]
+related:
+  - ../setup.md
 ---
 
 # Tech stack

@@ -1,0 +1,45 @@
+# Stefanov ProTiles Blueprint
+
+Marketing site for **Stefanov ProTiles** (tile and finishing services in Varna, Bulgaria). The stack is **Next.js** (App Router), **React**, and **TypeScript**. User-facing copy lives in JSON under `content/`; UI and routing live under `src/`.
+
+This repository is a **blueprint**: strict separation between **Data** (`content/`), **Logic** (`src/site/`), and **UI** (`src/components/`, `src/app/`, `src/theme/`). See [ARCHITECTURE.md](ARCHITECTURE.md) for the full model.
+
+## Quick start
+
+Requirements: **Node** `>=24.22.2 <25` and **pnpm** `>=12.15.0 <13` (see [`.nvmrc`](.nvmrc) and `package.json` `engines`). [docs/setup.md](docs/setup.md) has the full local setup guide.
+
+```bash
+pnpm install
+cp .env.example .env.local   # then fill values (see docs/setup.md)
+pnpm dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). The dev-only design preview is at `/design` (returns 404 in production).
+
+## Main scripts
+
+| Script                             | Purpose                                                                                |
+| ---------------------------------- | -------------------------------------------------------------------------------------- |
+| `pnpm dev`                         | Next.js dev server                                                                     |
+| `pnpm build`                       | Production build (clears `.next` first)                                                |
+| `pnpm run check:light`             | Lint, CSS, TypeScript, knip, jscpd, dependency-cruiser, TSDoc (same as **pre-commit**) |
+| `pnpm run check`                   | `check:light` + `build`                                                                |
+| `pnpm run audit:localize`          | Content audit after JSON copy changes                                                  |
+| `pnpm run format` / `format:check` | Prettier                                                                               |
+| `pnpm cruise`                      | Dependency-cruiser architecture graph                                                  |
+
+Full list: `package.json` → `scripts`.
+
+## Documentation map
+
+| Doc                                            | Audience                         |
+| ---------------------------------------------- | -------------------------------- |
+| [ARCHITECTURE.md](ARCHITECTURE.md)             | Layer model, routes, conventions |
+| [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)           | Components and CSS               |
+| [TREE.md](TREE.md)                             | Folder responsibilities          |
+| [docs/setup.md](docs/setup.md)                 | Local environment                |
+| [docs/content-guide.md](docs/content-guide.md) | Editing site text (no code)      |
+| [docs/contributing.md](docs/contributing.md)   | Commits, checks, new pages       |
+| [docs/](docs/)                                 | Standards, plans, runbooks       |
+
+Product images belong in `public/media/` (see [docs/images-and-media.md](docs/images-and-media.md)). Do not delete or move them without an explicit request.

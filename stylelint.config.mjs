@@ -23,7 +23,12 @@ const config = {
   defaultSeverity: "error",
   extends: ["stylelint-config-standard"],
   plugins: ["stylelint-value-no-unknown-custom-properties"],
-  ignoreFiles: ["**/node_modules/**", "**/.next/**", "**/.cursor/**"],
+  ignoreFiles: [
+    "**/node_modules/**",
+    "**/.next/**",
+    "**/.cursor/**",
+    "calculator-kit/**",
+  ],
   rules: {
     "at-rule-no-unknown": [
       true,

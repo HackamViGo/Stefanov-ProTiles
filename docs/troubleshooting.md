@@ -1,0 +1,79 @@
+---
+kind: standard
+id: troubleshooting
+title: "Troubleshooting"
+status: draft
+created: 2026-11-07
+updated: 2026-11-07
+owner: human
+related:
+  - setup.md
+  - contributing.md
+  - images-and-media.md
+---
+
+# Troubleshooting
+
+## TypeScript: Next.js route types missing
+
+**Symptoms:** Errors about `.next/types` or missing generated types after a fresh clone.
+
+**Fix:** Generate them once:
+
+```bash
+pnpm dev
+```
+
+or
+
+```bash
+pnpm run build
+```
+
+`tsconfig.json` includes `.next/types/**/*.ts` when present. `check:light` runs `rm -rf .next` before `tsc`, so a clean typecheck expects you to have built or dev’d recently, or accept that the first `check:light` after clone recreates `.next` during the same pipeline.
+
+## ESLint fails on a clean clone
+
+**Symptoms:** `eslint` errors immediately after `git clone` before `pnpm install`.
+
+**Fix:**
+
+```bash
+pnpm install
+```
+
+ESLint uses `typescript-eslint` project service and plugins from `node_modules`. The workspace must be installed; use the VS Code ESLint extension with [`eslint.useFlatConfig`](../.vscode/settings.json) enabled.
+
+If the editor still lints the wrong cwd, keep `"eslint.workingDirectories": [{ "mode": "auto" }]` (already in workspace settings).
+
+## pnpm peer warning: `eslint-plugin-jsx-a11y` and ESLint 10
+
+**Symptoms:** Install prints a peer dependency warning: `eslint-plugin-jsx-a11y@6.10.2` expects ESLint ^9 while the repo uses ESLint 10.
+
+**Expected:** This repo allows that mismatch in [`pnpm-workspace.yaml`](../pnpm-workspace.yaml) (`peerDependencyRules.allowedVersions`). The plugin is wired in [`eslint.config.mjs`](../eslint.config.mjs). Revisit when jsx-a11y ships official ESLint 10 support (see comment in `pnpm-workspace.yaml`).
+
+## Inquiry form returns 503
+
+**Cause:** `INQUIRY_WEBHOOK_URL` is unset or empty.
+
+**Fix:** Set it in `.env.local` for dev or in the host’s env for production ([setup.md](setup.md)).
+
+## Loader throws on JSON edit
+
+**Cause:** A content parser rejected a missing or empty field.
+
+**Fix:** Compare your JSON to a sibling route file and [content/README.md](../content/README.md). Run `pnpm audit:localize` and `pnpm dev` to see the stack trace.
+
+## Pre-commit hook is slow
+
+**Cause:** `check:light` runs ESLint, Stylelint, `tsc`, knip, jscpd, depcruise, and TSDoc on every commit.
+
+**Fix:** Run `pnpm run check:light` before committing so the hook is a confirmation. Do not skip hooks with `--no-verify` unless the repo owner explicitly allows it for an emergency.
+
+## `next/image` and external URLs
+
+**Symptoms:** Build error about unconfigured host for an image URL.
+
+**Cause:** Image `src` must be local under `public/` (paths like `/media/...`) unless `images.remotePatterns` is added in `next.config.ts` — **not configured today**.
+
+**Fix:** Put files in `public/media/` and reference `/media/filename` in JSON ([images-and-media.md](images-and-media.md)).

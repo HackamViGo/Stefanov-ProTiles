@@ -9,6 +9,7 @@ owner: human
 related:
   - ../standards/runbooks.md
   - ../schemas/runbook.schema.yaml
+  - ../runbooks/add-marketing-page.md
 ---
 
 # Title

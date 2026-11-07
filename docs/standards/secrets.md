@@ -4,12 +4,14 @@ id: secrets
 title: "Secrets and personal data"
 status: draft
 created: 2026-11-04
-updated: 2026-11-04
+updated: 2026-11-07
 owner: human
 applies_to: ["**"]
 related:
   - ../../UI-LOGIC-DATA.md
   - ../../TREE.md
+  - ../../SECURITY.md
+  - ../setup.md
 ---
 
 # Secrets and personal data

@@ -1,0 +1,53 @@
+---
+kind: standard
+id: deployment
+title: "Build and deployment"
+status: draft
+created: 2026-11-07
+updated: 2026-11-07
+owner: human
+related:
+  - plan/checklist.md
+  - setup.md
+  - contributing.md
+---
+
+# Build and deployment
+
+## What the repository documents
+
+- **Build:** `pnpm run build` runs `rm -rf .next && next build`.
+- **Quality gate before merge (local):** `pnpm run check` = `check:light` + `build` (see [contributing.md](contributing.md) and Husky in [setup.md](setup.md)).
+- **Planned hosting:** [plan/checklist.md](plan/checklist.md) records decision **D1 — hosting on Vercel**. Domain (**D2**) and dev/preview/prod environment layout (**D4**) were still open when that checklist was written.
+
+This file does **not** define a production URL, CI deploy job, or hosting dashboard steps — those are not checked into the repo yet.
+
+## Build artifact (any host)
+
+1. Install dependencies with the pinned pnpm version.
+2. Provide environment variables on the host (same keys as [`.env.example`](../.env.example); names may use the host’s “production env” UI instead of `.env.local`).
+3. Run:
+
+```bash
+pnpm run build
+pnpm start   # if your host runs Node; Vercel typically runs build for you
+```
+
+`next start` is the standard Node production server after `next build` (add a `start` script in `package.json` when you wire deployment — **not present in this blueprint today**).
+
+## Release checklist (generic)
+
+Use this until a host-specific runbook exists:
+
+1. Merge only after `pnpm run check` passes on the release branch.
+2. Set or verify production env vars (`INQUIRY_WEBHOOK_URL`, public contact vars).
+3. Trigger the host’s production deploy from the chosen branch (convention not defined in-repo).
+4. Smoke-test `/`, `/contacts`, and inquiry submission.
+
+## Rollback
+
+**Not documented in this repository.** Define rollback with your host (e.g. Vercel “Redeploy” / instant rollback to a previous deployment) once **D4** is decided and written up here.
+
+## When this doc should grow
+
+After domain and environments are chosen, add: branch → preview → production mapping, secret storage, and a step-by-step rollback section. Follow [templates/runbook.md](templates/runbook.md) and store host-specific steps under `docs/runbooks/`.

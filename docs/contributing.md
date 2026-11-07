@@ -1,0 +1,66 @@
+---
+kind: standard
+id: contributing
+title: "Contributing"
+status: draft
+created: 2026-11-07
+updated: 2026-11-07
+owner: human
+related:
+  - setup.md
+  - deployment.md
+  - troubleshooting.md
+  - runbooks/add-marketing-page.md
+  - ../ARCHITECTURE.md
+---
+
+# Contributing
+
+## Branching
+
+This repository does **not** define a mandatory branch naming scheme or default trunk name in docs. Use a short-lived branch per change; keep `main` deployable.
+
+## Commit messages
+
+Follow short, imperative subjects based on the actual diff. Recent history uses optional type prefixes:
+
+```text
+refactor: remove bathroom calculator route and price-list CTAs
+chore(tooling): expand ESLint flat config and align TypeScript
+fix(hooks): use English for stop-followup commit disclaimer
+```
+
+Convention (optional but consistent with the repo):
+
+- `feat`, `fix`, `refactor`, `chore`, `docs` + optional scope in parentheses.
+- No issue key unless your tracker uses one (`PROJ-123: fix(contacts): …`).
+
+Write commit messages in **English**. User-facing site copy stays in `content/*.json` (Bulgarian).
+
+## Before you merge
+
+Minimum bar enforced locally:
+
+| Stage        | Command                                       |
+| ------------ | --------------------------------------------- |
+| Every commit | `pnpm run check:light` (Husky **pre-commit**) |
+| Push         | `pnpm run build` (Husky **pre-push**)         |
+
+Recommended before merging a feature branch: **`pnpm run check`** (`check:light` + production build).
+
+`check:light` includes ESLint (zero warnings), Stylelint, unused CSS check, TypeScript, knip, jscpd, dependency-cruiser, and TSDoc validation.
+
+## Code structure (developers)
+
+- **New marketing route:** [runbooks/add-marketing-page.md](runbooks/add-marketing-page.md).
+- **Layers and imports:** [ARCHITECTURE.md](../ARCHITECTURE.md), `.cursor/rules/architecture.mdc`, `.dependency-cruiser.cjs`.
+- **Copy:** never hardcode Bulgarian in `.tsx`; use `content/`.
+- **Docs:** non-`README` Markdown under the repo needs YAML frontmatter (see `scripts/validate-frontmatter.ts`).
+
+## Review
+
+Pull request templates and mandatory human review steps are **not** defined in this repository. Treat a green `pnpm run check` and a focused diff as the technical bar; agree on reviewer rules with the repo owner.
+
+## Documentation
+
+When you add operational steps, prefer a `kind: runbook` file under `docs/runbooks/` using [templates/runbook.md](templates/runbook.md).

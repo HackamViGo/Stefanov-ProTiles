@@ -10,6 +10,8 @@ related:
   - TREE.md
   - DESIGN-SYSTEM.md
   - UI-LOGIC-DATA.md
+  - docs/contributing.md
+  - docs/runbooks/add-marketing-page.md
   - docs/superpowers/plans/2026-11-04-remaining-marketing-routes.md
   - .dependency-cruiser.cjs
   - src/app/layout.tsx

@@ -1,0 +1,35 @@
+---
+kind: standard
+id: security
+title: "Security"
+status: draft
+created: 2026-11-07
+updated: 2026-11-07
+owner: human
+related:
+  - docs/standards/secrets.md
+  - docs/setup.md
+---
+
+# Security
+
+## Reporting vulnerabilities
+
+This repository does **not** yet define a dedicated security contact (email, GitHub private advisory policy, or bug bounty). If the repo becomes public, add a reporting channel here and in the hosting provider settings.
+
+Until then, report serious issues to the **repository owner** through your agreed private channel.
+
+## Secrets and personal data
+
+- Do not commit API keys, webhook URLs, or `.env.local`.
+- Policy for secrets and inquiry personal data: [docs/standards/secrets.md](docs/standards/secrets.md).
+- Environment variables: [`.env.example`](.env.example) and [docs/setup.md](docs/setup.md).
+
+## Application surface
+
+- Inquiry submissions go through [`src/app/api/inquiry/route.ts`](src/app/api/inquiry/route.ts) into Logic validation; outbound delivery depends on `INQUIRY_WEBHOOK_URL`.
+- UI must not read `process.env` (enforced by ESLint).
+
+## Dependencies
+
+Run `pnpm install` with the lockfile committed. Review dependency updates before merging; there is no automated Dependabot configuration documented in this repo.
