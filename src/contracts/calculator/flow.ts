@@ -1,0 +1,117 @@
+/**
+ * @file calculator flow definition types for content/calculator/*.json.
+ * @see ../../../../UI-LOGIC-DATA.md
+ */
+
+/** Branch identifiers for the four calculator flows. */
+export type BranchId = "bathroom" | "interior" | "exterior" | "staircase";
+
+/** How an option is presented and answered. */
+export type OptionKind = "choice" | "toggle" | "quantity";
+
+/** Units allowed on quantity options in flows. */
+export type QuantityUnit = "m2" | "linear_m" | "item";
+
+/** Copy on the implicit final screen. */
+export type FinalCopy = {
+  /** Screen title above the offer. */
+  titleBg: string;
+  /** Primary inquiry CTA label. */
+  inquiryCtaBg: string;
+  /** Offer panel heading on question screens. */
+  offerTitleBg: string;
+  /** Empty-offer sentence before any counting line. */
+  emptyOfferBg: string;
+  /** Group heading for lines in the total. */
+  includedGroupBg: string;
+  /** Group heading for inspection and quotation lines. */
+  afterVisitGroupBg: string;
+  /** Total row label prefix. */
+  totalLabelBg: string;
+  /** Single footer disclaimer. */
+  disclaimerBg: string;
+  /** Restart control label. */
+  restartBg: string;
+  /** Eyebrow on question steps. */
+  eyebrowBg: string;
+};
+
+/** Parsed flow from content/calculator/<branch>.json. */
+export type FlowDefinition = {
+  /** Branch id matching the file name. */
+  id: BranchId;
+  /** Hidden page title for accessibility. */
+  titleBg: string;
+  /** Question steps; the final screen is implicit. */
+  steps: StepDefinition[];
+  /** Final screen copy. */
+  finalBg: FinalCopy;
+};
+
+/** One wizard step. */
+export type StepDefinition = {
+  /** Unique step id in the flow. */
+  id: string;
+  /** Step question (h2). */
+  questionBg: string;
+  /** Optional hint under the question. */
+  hintBg?: string;
+  /** Auto-advance after exclusive choice or manual Next. */
+  advance: "auto" | "manual";
+  /** Option groups on this step. */
+  groups: GroupDefinition[];
+  /** Optional escape control. */
+  escape?: EscapeDefinition;
+  /** Group ids that need a selection before Next. */
+  requiredGroups: string[];
+  /** Shown when Next is disabled. */
+  nextHintBg?: string;
+};
+
+/** One group of options within a step. */
+export type GroupDefinition = {
+  /** Unique group id in the flow. */
+  id: string;
+  /** Visible legend when the step has two groups. */
+  titleBg?: string;
+  /** Exclusive or multiple selection. */
+  mode: "exclusive" | "multiple";
+  /** Selectable options. */
+  options: OptionDefinition[];
+};
+
+/** One selectable option. */
+export type OptionDefinition = {
+  /** Unique option id in the flow. */
+  id: string;
+  /** Presentation kind. */
+  kind: OptionKind;
+  /** Card title. */
+  titleBg: string;
+  /** Optional description. */
+  descriptionBg?: string;
+  /** Catalog code when priced or status-only. */
+  catalogCode?: string;
+  /** Quantity unit; required for quantity kind. */
+  unit?: QuantityUnit;
+  /** Input step for quantity fields. */
+  step?: number;
+  /** Named measure id for area-style quantities. */
+  measureId?: string;
+  /** Measure that multiplies a priced choice or toggle. */
+  quantityFrom?: string;
+  /** Choice-only: jump to final after this pick. */
+  routesToFinal?: boolean;
+};
+
+/** Escape control below options. */
+export type EscapeDefinition = {
+  /** Unique escape id in the flow. */
+  id: string;
+  /** Button label. */
+  labelBg: string;
+  /** Offer line label when triggered. */
+  lineLabelBg: string;
+  /** Effect on answers and routing. */
+  effect: "add_inspection_line" | "skip_to_final";
+};
