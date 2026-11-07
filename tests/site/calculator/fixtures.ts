@@ -2,6 +2,7 @@
  * @file shared calculator logic test fixtures.
  */
 
+export { emptyFlowAnswers } from "../../../src/contracts/calculator/answers";
 import type { CalculatorCatalogItem } from "../../../src/contracts/calculator/estimateFlowTypes";
 import type { CalculatorCatalog } from "../../../src/contracts/calculator/catalog";
 import type { FlowDefinition } from "../../../src/contracts/calculator/flow";
@@ -19,6 +20,7 @@ export const stubFinalBg: FlowDefinition["finalBg"] = {
   disclaimerBg: "Дисклеймър",
   restartBg: "Отначало",
   eyebrowBg: "Етикет",
+  photosHintBg: "Прикачи снимки на обекта",
 };
 
 /**
