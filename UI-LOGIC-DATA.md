@@ -4,7 +4,7 @@ id: ui-logic-data
 title: "UI, Logic, and Data — how the split is understood"
 status: draft
 created: 2026-11-03
-updated: 2026-11-04
+updated: 2026-11-07
 owner: human
 related:
   - ARCHITECTURE.md
@@ -12,6 +12,7 @@ related:
   - TREE.md
   - docs/standards/error-handling.md
   - docs/standards/secrets.md
+  - docs/standards/tsdoc.md
   - docs/superpowers/plans/2026-11-04-remaining-marketing-routes.md
   - project.config.json
   - .dependency-cruiser.cjs
@@ -35,6 +36,22 @@ related:
   - src/site/inquiry/inquiryTypes.ts
   - src/site/inquiry/readPublicContact.ts
   - src/site/pricing/formatCatalogLaborPrice.ts
+  - src/contracts/calculator/flow.ts
+  - src/contracts/calculator/answers.ts
+  - src/contracts/calculator/viewModels.ts
+  - src/contracts/calculator/estimateFlow.ts
+  - src/contracts/calculator/catalog.ts
+  - src/contracts/calculator/estimateFlowNavigation.ts
+  - src/contracts/calculator/estimateFlowMaterialize.ts
+  - src/contracts/calculator/estimateFlowCollect.ts
+  - src/contracts/calculator/mapEstimateViewModel.ts
+  - src/contracts/inquiry/calculatorHandoff.ts
+  - src/contracts/inquiry/inquiryFormLabels.ts
+  - src/app/calculator/page.tsx
+  - src/site/calculator/loadCalculatorPage.ts
+  - src/site/calculator/buildFlowViewModel.ts
+  - src/site/calculator/parseFlow.ts
+  - src/site/inquiry/loadInquiryCalculatorAppend.ts
   - src/site/pricing/listPublicCatalogBySection.ts
   - src/site/pricing/loadPricingCatalog.ts
   - src/site/pricing/pricingTypes.ts
@@ -106,3 +123,11 @@ The page is the seam. It reads Data, calls Logic, and fills the template.
 Logic reads Data and does not paint a screen.
 
 An atom, molecule, organism, and template do not read Data and do not call Logic. The button does not know the price. The card does not send email.
+
+## Calculator route and inquiry hand-off
+
+- **Data:** branch flows (`content/calculator-flows/*.json`), catalog, and calculator page copy under `content/` (see `project.config.json`).
+- **Contracts:** `src/contracts/calculator/` hold flow shapes, pure `estimateFlow`, and view-model types; UI imports contracts only, not `src/site/`.
+- **Logic:** `src/site/calculator/` parses flow JSON, builds view models, and loads the page; inquiry append copy lives in `loadInquiryCalculatorAppend.ts`.
+- **Inquiry:** `calculatorHandoff` parses query params on `/contacts`; Logic recomputes estimates server-side on POST and appends trusted lines to the message.
+- **TSDoc:** calculator logic and contract files use `@see` to this document; related paths in frontmatter must stay reciprocal (`docs/standards/tsdoc.md`).
