@@ -1,0 +1,227 @@
+/**
+ * @file Shared fixtures for contracts/calculator tests.
+ */
+
+import type { CalculatorCatalog } from "../../../src/contracts/calculator/catalog";
+import type {
+  CalculatorCatalogItem,
+  CalculatorDisplayLabels,
+} from "../../../src/contracts/calculator/estimateFlowTypes";
+import type {
+  FlowDefinition,
+  PromptDefinition,
+  StepDefinition,
+} from "../../../src/contracts/calculator/flow";
+
+export const contractEstimateLabels: CalculatorDisplayLabels = {
+  units: {
+    m2: "m²",
+    linear_m: "л.м.",
+    item: "бр.",
+    fixed: "фиксирана",
+    percent: "%",
+  },
+  badges: {
+    inspection: "оглед",
+    quotation: "оферта",
+    included: "включено",
+    gift: "подарък",
+  },
+  catalog: {
+    prefixFrom: "от ",
+    suffixLabor: " (труд)",
+    fromOffer: "от оферта",
+    quotationRequired: "след оглед / оферта",
+    inspectionRequired: "оглед",
+    complimentaryLabor: "подарък (труд)",
+    includedInPackage: "включено в пакета",
+    missingPrice: "—",
+    perUnitSeparator: " / ",
+  },
+};
+
+export const contractEmptyFinal: FlowDefinition["finalBg"] = {
+  titleBg: "final title",
+  inquiryCtaBg: "cta",
+  offerTitleBg: "offer",
+  emptyOfferBg: "empty",
+  includedGroupBg: "included",
+  afterVisitGroupBg: "after",
+  totalLabelBg: "total",
+  disclaimerBg: "disc",
+  restartBg: "restart",
+  eyebrowBg: "eyebrow",
+  photosHintBg: "photos",
+};
+
+/**
+ * Builds a minimal catalog map for contract tests.
+ *
+ * @param items - Catalog rows for the test map.
+ * @param tariffVersion - Tariff label stored on the catalog.
+ * @returns Catalog snapshot without stair rules.
+ */
+export function catalogFromItems(
+  items: CalculatorCatalogItem[],
+  tariffVersion = "test",
+): CalculatorCatalog {
+  return {
+    tariffVersion,
+    itemsByCode: Object.fromEntries(items.map((item) => [item.code, item])),
+  };
+}
+
+/**
+ * Builds a bathroom-shaped flow wrapper for estimate tests.
+ *
+ * @param steps - Flow steps under test.
+ * @returns Flow definition with empty final copy.
+ */
+export function makeFlow(steps: FlowDefinition["steps"]): FlowDefinition {
+  return {
+    id: "bathroom",
+    titleBg: "title",
+    steps,
+    finalBg: contractEmptyFinal,
+  };
+}
+
+export const contractDemoCatalog = catalogFromItems([
+  {
+    code: "R01",
+    titleBg: "Wall demolition",
+    unit: "m2",
+    laborPriceKind: "priced",
+    amountMinor: 850,
+  },
+  {
+    code: "B06",
+    titleBg: "Bathroom package",
+    unit: "fixed",
+    laborPriceKind: "from_price",
+    amountMinor: 150_000,
+  },
+  {
+    code: "B07",
+    titleBg: "Large bathroom",
+    unit: "fixed",
+    laborPriceKind: "quotation_required",
+  },
+  {
+    code: "R05",
+    titleBg: "Debris removal",
+    unit: "item",
+    laborPriceKind: "inspection_required",
+  },
+  {
+    code: "GIFT",
+    titleBg: "Silicone labor gift",
+    unit: "fixed",
+    laborPriceKind: "complimentary_labor",
+  },
+  {
+    code: "INCL",
+    titleBg: "Included prep",
+    unit: "fixed",
+    laborPriceKind: "included_in_package",
+  },
+  {
+    code: "T01",
+    titleBg: "Tile lay",
+    unit: "m2",
+    laborPriceKind: "priced",
+    amountMinor: 1800,
+  },
+  {
+    code: "LATE",
+    titleBg: "Late step priced",
+    unit: "fixed",
+    laborPriceKind: "priced",
+    amountMinor: 5000,
+  },
+]);
+
+export const defaultStairBillingRules: NonNullable<
+  CalculatorCatalog["stairs"]
+> = {
+  minimumBillableMetersPerTread: 1,
+  shapeSurchargePercent: { straight: 0, curved: 20, spiral: 40 },
+};
+
+/**
+ * Catalog fixture with P13 stair billing rules attached.
+ *
+ * @param items - Stair-related catalog rows.
+ * @param stairs - Optional P13 billing rules on the catalog.
+ * @returns Catalog snapshot including stairs rules.
+ */
+export function stairCatalog(
+  items: CalculatorCatalogItem[],
+  stairs: CalculatorCatalog["stairs"] = defaultStairBillingRules,
+): CalculatorCatalog {
+  const catalog = catalogFromItems(items, "stairs");
+  catalog.stairs = stairs;
+  return catalog;
+}
+
+/**
+ * Demolition step with a single R01 quantity option.
+ *
+ * @param prompt - When set, attaches a step prompt (e.g. debris line).
+ * @returns Parsed-compatible step definition.
+ */
+export function demolitionWallsQuantityStep(
+  prompt?: PromptDefinition,
+): StepDefinition {
+  return {
+    id: "demolition",
+    questionBg: "q",
+    advance: "manual",
+    requiredGroups: [],
+    groups: [
+      {
+        id: "demolitionItems",
+        mode: "multiple",
+        options: [
+          {
+            id: "demolishWalls",
+            kind: "quantity",
+            catalogCode: "R01",
+            unit: "m2",
+            titleBg: "Walls",
+          },
+        ],
+      },
+    ],
+    ...(prompt ? { prompt } : {}),
+  };
+}
+
+/**
+ * Tile choice step that multiplies catalog T01 by the `area` measure.
+ *
+ * @returns Second-step tile group definition.
+ */
+export function tileChoiceFromAreaStep(): StepDefinition {
+  return {
+    id: "tile",
+    questionBg: "q2",
+    advance: "manual",
+    requiredGroups: [],
+    groups: [
+      {
+        id: "tileGroup",
+        mode: "exclusive",
+        options: [
+          {
+            id: "tile",
+            kind: "choice",
+            catalogCode: "T01",
+            quantityFrom: "area",
+            titleBg: "Tiles",
+          },
+        ],
+      },
+    ],
+  };
+}
