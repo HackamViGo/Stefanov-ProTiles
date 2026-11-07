@@ -2,7 +2,7 @@
  * @file contacts page layout.
  */
 
-import type { ReactElement } from "react";
+import { Suspense, type ReactElement } from "react";
 import type { ContactsPageViewModel } from "../../contracts/marketingPages";
 import { ContactsPageLayout } from "../organisms/contacts/ContactsPageLayout";
 import { InquiryForm } from "../organisms/contacts/InquiryForm";
@@ -24,10 +24,12 @@ export function ContactsPageTemplate(
       <ContactsPageLayout
         channels={props.channels}
         form={
-          <InquiryForm
-            serviceCategories={props.serviceCategories}
-            labels={props.form}
-          />
+          <Suspense fallback={null}>
+            <InquiryForm
+              serviceCategories={props.serviceCategories}
+              labels={props.form}
+            />
+          </Suspense>
         }
       />
     </>
