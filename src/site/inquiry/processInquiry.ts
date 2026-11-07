@@ -2,7 +2,14 @@
  * @file validates and accepts inquiry submissions.
  */
 
+import type { BranchId } from "../../contracts/calculator/flow";
+import type { FlowAnswers } from "../../contracts/calculator/answers";
 import type { InquiryPayload, InquiryProcessResult } from "./inquiryTypes";
+import { recomputeEstimate } from "../calculator/recomputeEstimate";
+import {
+  formatInquiryCalculatorLine,
+  loadInquiryCalculatorAppend,
+} from "./loadInquiryCalculatorAppend";
 
 function jsonString(value: unknown): string {
   return typeof value === "string" ? value : "";
@@ -43,7 +50,71 @@ export function processInquirySubmission(
     return { ok: false, status: 503, message: "not_configured" };
   }
 
+  enrichPayloadWithCalculatorRecompute(payload);
+
   return { ok: true, message: "accepted" };
+}
+
+const BRANCH_IDS: BranchId[] = [
+  "bathroom",
+  "interior",
+  "exterior",
+  "staircase",
+];
+
+function enrichPayloadWithCalculatorRecompute(payload: InquiryPayload): void {
+  const branch = payload.calculatorBranch;
+  const rawAnswers = payload.calculatorAnswersJson;
+  if (branch === undefined || rawAnswers === undefined) {
+    return;
+  }
+  if (!BRANCH_IDS.includes(branch as BranchId)) {
+    return;
+  }
+  try {
+    const answers = JSON.parse(rawAnswers) as FlowAnswers;
+    const result = recomputeEstimate({
+      branchId: branch as BranchId,
+      answers,
+      ...(payload.calculatorClientTotal !== undefined
+        ? { clientTotalLabelBg: payload.calculatorClientTotal }
+        : {}),
+    });
+    const appendCopy = loadInquiryCalculatorAppend();
+    const lines: string[] = [
+      formatInquiryCalculatorLine(appendCopy.headerLine, {
+        branch,
+        tariffVersion: result.tariffVersion,
+      }),
+    ];
+    if (result.totalLabelBg !== undefined) {
+      lines.push(
+        formatInquiryCalculatorLine(appendCopy.trustedTotalLine, {
+          total: result.totalLabelBg,
+        }),
+      );
+    }
+    if (
+      result.tampered &&
+      payload.calculatorClientTotal !== undefined &&
+      result.totalLabelBg !== undefined
+    ) {
+      lines.push(
+        formatInquiryCalculatorLine(appendCopy.rejectedClientTotalLine, {
+          total: payload.calculatorClientTotal,
+        }),
+      );
+    }
+    payload.message = `${payload.message}\n\n${lines.join("\n")}`;
+    if (
+      result.tampered &&
+      result.totalLabelBg !== undefined
+    ) {
+      payload.calculatorClientTotal = result.totalLabelBg;
+    }
+  } catch {
+    return;
+  }
 }
 
 /**
@@ -58,7 +129,7 @@ export function parseInquiryJson(body: unknown): InquiryPayload {
     throw new Error("Invalid inquiry body");
   }
   const value = body as Record<string, unknown>;
-  return {
+  const payload: InquiryPayload = {
     name: jsonString(value["name"]),
     phone: jsonString(value["phone"]),
     email: jsonString(value["email"]),
@@ -68,4 +139,17 @@ export function parseInquiryJson(body: unknown): InquiryPayload {
     consent: value["consent"] === true,
     companyWebsite: jsonString(value["companyWebsite"]),
   };
+  const calculatorBranch = jsonString(value["calculatorBranch"]);
+  const calculatorAnswersJson = jsonString(value["calculatorAnswersJson"]);
+  const calculatorClientTotal = jsonString(value["calculatorClientTotal"]);
+  if (calculatorBranch !== "") {
+    payload.calculatorBranch = calculatorBranch;
+  }
+  if (calculatorAnswersJson !== "") {
+    payload.calculatorAnswersJson = calculatorAnswersJson;
+  }
+  if (calculatorClientTotal !== "") {
+    payload.calculatorClientTotal = calculatorClientTotal;
+  }
+  return payload;
 }
