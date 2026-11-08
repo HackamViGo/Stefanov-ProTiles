@@ -1,8 +1,15 @@
-# Stefanov ProTiles Blueprint
+# Stefanov ProTiles
 
 Marketing site for **Stefanov ProTiles** (tile and finishing services in Varna, Bulgaria). The stack is **Next.js** (App Router), **React**, and **TypeScript**. User-facing copy lives in JSON under `content/`; UI and routing live under `src/`.
 
-This repository is a **blueprint**: strict separation between **Data** (`content/`), **Logic** (`src/site/`), and **UI** (`src/components/`, `src/app/`, `src/theme/`). See [ARCHITECTURE.md](ARCHITECTURE.md) for the full model.
+GitHub: [HackamViGo/Stefanov-ProTiles](https://github.com/HackamViGo/Stefanov-ProTiles). Clone into a folder named **`Stefanov-ProTiles`**:
+
+```bash
+git clone https://github.com/HackamViGo/Stefanov-ProTiles.git Stefanov-ProTiles
+cd Stefanov-ProTiles
+```
+
+Architecture uses strict **Data** (`content/`), **Logic** (`src/site/`), and **UI** (`src/components/`, `src/app/`, `src/theme/`) columns. See [ARCHITECTURE.md](ARCHITECTURE.md). Naming rules: [docs/standards/naming.md](docs/standards/naming.md#repository-identity).
 
 ## Quick start
 

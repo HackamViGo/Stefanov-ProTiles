@@ -1,7 +1,7 @@
 ---
 kind: standard
 id: architecture
-title: "Architecture — Stefanov ProTiles Blueprint"
+title: "Architecture — Stefanov ProTiles"
 status: draft
 created: 2026-11-04
 updated: 2026-11-04

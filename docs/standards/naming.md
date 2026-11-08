@@ -4,7 +4,7 @@ id: naming
 title: "Names — files, folders, code"
 status: draft
 created: 2026-11-04
-updated: 2026-11-06
+updated: 2026-11-08
 owner: human
 applies_to: ["**"]
 related:
@@ -19,6 +19,19 @@ related:
 How folders, files, and code are named. Where each folder sits is in `TREE.md`. Screen appearance and token names are in `DESIGN-SYSTEM.md`.
 
 Names are English. No spaces, no Cyrillic, no underscores. No abbreviations: not `btn`, not `calc`.
+
+## Repository identity
+
+Use the right name in the right layer. Do not rename the public marketing brand to match the GitHub slug.
+
+| Layer | Canonical name | Example |
+| ----- | -------------- | ------- |
+| GitHub repository | `HackamViGo/Stefanov-ProTiles` | `https://github.com/HackamViGo/Stefanov-ProTiles` |
+| Local clone folder | `Stefanov-ProTiles` | `.../Projects/Stefanov-ProTiles` |
+| npm `package.json` `name` | `stefanov-protiles` | lowercase; not the GitHub display casing |
+| Public site / JSON copy | `Stefanov ProTiles` | `content/site-meta.json` → `siteName` |
+
+The old workspace folder name `StefanovBlueprint` is retired and must not appear in new docs or tooling paths.
 
 ## Folders
 

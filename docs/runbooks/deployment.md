@@ -33,7 +33,7 @@ pnpm run build
 pnpm start   # if your host runs Node; Vercel typically runs build for you
 ```
 
-`next start` is the standard Node production server after `next build` (add a `start` script in `package.json` when you wire deployment — **not present in this blueprint today**).
+`next start` is the standard Node production server after `next build` (add a `start` script in `package.json` when you wire deployment — **not present in this repository today**).
 
 ## Release checklist (generic)
 

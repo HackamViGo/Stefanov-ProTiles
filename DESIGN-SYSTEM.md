@@ -1,7 +1,7 @@
 ---
 kind: standard
 id: design-system
-title: "Design system — Stefanov ProTiles Blueprint"
+title: "Design system — Stefanov ProTiles"
 status: active
 created: 2026-11-03
 updated: 2026-11-07
@@ -42,7 +42,7 @@ related:
 
 # Design system
 
-Authoritative description of **how the Blueprint UI looks and is organized today**. Folder rules and the three columns (UI | Logic | Data) live in `TREE.md` and `ARCHITECTURE.md`. **Copy and URLs** live in `content/*.json`; components and templates stay in English and receive props from Logic at the page seam.
+Authoritative description of **how the site UI looks and is organized today**. Folder rules and the three columns (UI | Logic | Data) live in `TREE.md` and `ARCHITECTURE.md`. **Copy and URLs** live in `content/*.json`; components and templates stay in English and receive props from Logic at the page seam.
 
 **Token values and CSS ownership:** `src/theme/tokens/` (primitives, scale, themes) and the mapping tables in [`src/theme/tokens/README.md`](src/theme/tokens/README.md). **Site presentation CSS:** `src/theme/site/*.css`, imported from [`src/app/globals.css`](src/app/globals.css). Components must not introduce raw hex/rgb or ad hoc pixel literals in TSX; style with classes backed by semantic tokens (`--color-*`, `--gradient-*`, etc.).
 
