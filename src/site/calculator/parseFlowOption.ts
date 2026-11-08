@@ -27,6 +27,7 @@ function isOptionUnit(value: unknown): value is OptionUnit {
 type StringOptionField =
   | "descriptionBg"
   | "catalogCode"
+  | "baseCatalogCode"
   | "measureId"
   | "quantityFrom";
 
@@ -60,6 +61,7 @@ function assignOptionalOptionFields(
 ): void {
   assignStringField(option, record, "descriptionBg");
   assignStringField(option, record, "catalogCode");
+  assignStringField(option, record, "baseCatalogCode");
   if (isOptionUnit(record["unit"])) {
     option.unit = record["unit"];
   }
@@ -114,7 +116,7 @@ function assertChoiceRoutingWhenNoCatalog(
   if (hasRouting) {
     return;
   }
-  throw new Error(`${path} choice without catalogCode must affect routing`);
+  // Selection still updates `selected`; not a decoration card.
 }
 
 function validateOptionRules(

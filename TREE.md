@@ -12,6 +12,7 @@ related:
   - UI-LOGIC-DATA.md
   - docs/standards/naming.md
   - docs/standards/secrets.md
+  - docs/plan/refactor-report.md
   - docs/schemas/document.schema.yaml
   - scripts/validate-frontmatter.ts
   - .dependency-cruiser.cjs
@@ -75,9 +76,12 @@ Excluded from this tree: `node_modules/`, `.next/`, `.git/`, coverage and build 
 ├── scripts/                              repo maintenance (frontmatter gate, checks, audits)
 │
 └── docs/
+    ├── guides/                           editor-facing copy, media, SEO
+    ├── runbooks/                         setup, deploy, troubleshoot, procedures
+    ├── reference/                        stable technical references
     ├── standards/                        architecture and engineering standards
     ├── schemas/                          doc frontmatter and tooling schemas
-    ├── plan/                             human checklists
+    ├── plan/                             human checklists and execution plans
     ├── superpowers/plans/                dated implementation plans
     ├── templates/                        doc templates
     └── diagrams/                         optional architecture diagrams

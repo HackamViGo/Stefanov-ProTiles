@@ -2,7 +2,10 @@
  * @file cross-step validation for parsed calculator flows.
  */
 
-import type { FlowDefinition, OptionDefinition } from "../../contracts/calculator/flow";
+import type {
+  FlowDefinition,
+  OptionDefinition,
+} from "../../contracts/calculator/flow";
 import type { CalculatorCatalog } from "../../contracts/calculator/catalog";
 
 function validateOptionCatalogCode(
@@ -16,6 +19,22 @@ function validateOptionCatalogCode(
   const catalogItem = catalog.itemsByCode[code];
   if (catalogItem === undefined) {
     throw new Error(`unknown catalog code ${code}`);
+  }
+  if (option.baseCatalogCode !== undefined) {
+    const base = catalog.itemsByCode[option.baseCatalogCode];
+    if (base === undefined) {
+      throw new Error(`unknown base catalog code ${option.baseCatalogCode}`);
+    }
+    if (base.unit !== catalogItem.unit) {
+      throw new Error(
+        `baseCatalogCode ${option.baseCatalogCode} unit ${base.unit} differs from ${code} unit ${catalogItem.unit}`,
+      );
+    }
+    if (option.quantityFrom === undefined) {
+      throw new Error(
+        `option ${option.id} with baseCatalogCode requires quantityFrom`,
+      );
+    }
   }
   if (option.kind !== "quantity" || option.unit === undefined) {
     return;
@@ -93,11 +112,15 @@ function validateStepPrompt(
   }
   for (const optionId of prompt.watch) {
     if (!ids.has(optionId)) {
-      throw new Error(`prompt ${prompt.id} watch references unknown option ${optionId}`);
+      throw new Error(
+        `prompt ${prompt.id} watch references unknown option ${optionId}`,
+      );
     }
   }
   if (catalog.itemsByCode[prompt.yesAddsLineOf] === undefined) {
-    throw new Error(`prompt ${prompt.id} unknown catalog code ${prompt.yesAddsLineOf}`);
+    throw new Error(
+      `prompt ${prompt.id} unknown catalog code ${prompt.yesAddsLineOf}`,
+    );
   }
 }
 

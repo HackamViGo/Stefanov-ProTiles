@@ -2,13 +2,13 @@
  * @file types for calculator wizard hook props.
  */
 
-import type { BranchId, FlowDefinition } from "../contracts/calculator/flow";
-import type { FlowAnswers } from "../contracts/calculator/answers";
+import type { BranchId, FlowDefinition } from "../../contracts/calculator/flow";
+import type { FlowAnswers } from "../../contracts/calculator/answers";
 import type {
   CalculatorCatalog,
   CalculatorDisplayLabels,
-} from "../contracts/calculator/catalog";
-import type { FlowViewModel } from "../contracts/calculator/viewModels";
+} from "../../contracts/calculator/catalog";
+import type { FlowViewModel } from "../../contracts/calculator/viewModels";
 
 /** React state updaters shared by wizard navigation helpers. */
 export type CalculatorWizardStateSetters = {

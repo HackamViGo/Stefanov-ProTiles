@@ -9,7 +9,7 @@ owner: human
 applies_to: ["public/**", "content/**"]
 related:
   - content-guide.md
-  - troubleshooting.md
+  - ../runbooks/troubleshooting.md
 ---
 
 # Images and media

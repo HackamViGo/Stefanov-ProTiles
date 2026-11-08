@@ -1,6 +1,6 @@
 # Content (DATA layer)
 
-**Editors (non-developers):** start with [docs/content-guide.md](../docs/content-guide.md).
+**Editors (non-developers):** start with [docs/guides/content-guide.md](../docs/guides/content-guide.md).
 
 All user-facing copy for the site lives here: Bulgarian text, numbers, URLs, and media paths. **No logic** — only JSON. Logic in `src/site/**` reads these files via `readContentJson`, validates them in parsers, and passes view models to templates.
 

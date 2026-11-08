@@ -7,14 +7,14 @@ import { useRouter } from "next/navigation";
 import { useCallback, type ReactElement } from "react";
 import type { CalculatorPageViewModel } from "@/contracts/calculatorPage";
 import type { BranchId } from "@/contracts/calculator/flow";
-import { useCalculatorFlow } from "@/hooks/useCalculatorFlow";
-import { useOfferBarPanelInView } from "@/hooks/useOfferBarPanelInView";
-import { resolveStepScreen } from "@/hooks/calculatorResolveStepScreen";
-import { navigateToCalculatorInquiry } from "@/hooks/calculatorInquiryNavigation";
+import { useCalculatorFlow } from "@/hooks/calculator/useCalculatorFlow";
+import { useOfferBarPanelInView } from "@/hooks/calculator/useOfferBarPanelInView";
+import { resolveStepScreen } from "@/hooks/calculator/calculatorResolveStepScreen";
+import { navigateToCalculatorInquiry } from "@/hooks/calculator/calculatorInquiryNavigation";
 import {
   calculatorScrollBehavior,
   readPrefersReducedMotion,
-} from "@/hooks/calculatorFlowMotion";
+} from "@/hooks/calculator/calculatorFlowMotion";
 import { OfferBar } from "../../molecules/calculator/OfferBar";
 import { PromptDialog } from "../../molecules/calculator/PromptDialog";
 import { CalculatorWorkspaceBody } from "../../molecules/calculator/CalculatorWorkspaceBody";
@@ -76,8 +76,7 @@ export function CalculatorWorkspace(
     );
   }, [router, flow.branchId, flow.answers, flow.estimate.totalLabelBg]);
 
-  const activeFlow =
-    flow.branchId !== null ? props.flows[flow.branchId] : null;
+  const activeFlow = flow.branchId !== null ? props.flows[flow.branchId] : null;
 
   return (
     <>
@@ -112,6 +111,7 @@ export function CalculatorWorkspace(
         onRestart={flow.restart}
         onInquiry={handleInquiry}
         onOfferShortcut={jumpToOffer}
+        contactPhone={props.contactPhone}
       />
       <PromptDialog
         prompt={flow.openPrompt}

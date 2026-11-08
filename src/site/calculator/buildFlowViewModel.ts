@@ -8,9 +8,14 @@ import type {
   FlowViewModel,
   OptionViewModel,
 } from "../../contracts/calculator/viewModels";
-import type { CalculatorCatalog, CalculatorDisplayLabels } from "../../contracts/calculator/catalog";
+import type {
+  CalculatorCatalog,
+  CalculatorDisplayLabels,
+} from "../../contracts/calculator/catalog";
 import type { FlowAnswers } from "../../contracts/calculator/answers";
 import { estimateFlow } from "../../contracts/calculator/estimateFlow";
+import { premiumPerM2Minor } from "../../contracts/calculator/estimateFlowTilePremium";
+import { formatMinorEur } from "../../contracts/calculator/formatMinorEur";
 import { mapEstimateViewModel } from "../../contracts/calculator/mapEstimateViewModel";
 import { formatCatalogLaborPrice } from "../pricing/formatCatalogLaborPrice";
 import type { CatalogItem } from "../pricing/pricingTypes";
@@ -47,7 +52,9 @@ function applyCatalogPricing(
     item.laborPriceKind === "inspection_required"
   ) {
     const variant =
-      item.laborPriceKind === "inspection_required" ? "inspection" : "quotation";
+      item.laborPriceKind === "inspection_required"
+        ? "inspection"
+        : "quotation";
     view.badge = variant;
     view.badgeLabelBg =
       variant === "inspection"
@@ -66,6 +73,30 @@ function applyCatalogPricing(
     return;
   }
   view.priceHintBg = formatted;
+}
+
+type PremiumHintInput = {
+  view: OptionViewModel;
+  catalog: CalculatorCatalog;
+  option: FlowDefinition["steps"][number]["groups"][number]["options"][number];
+  item: CatalogItem;
+  calculatorLabels: CalculatorDisplayLabels;
+  pricingLabels: PricingDisplayLabels;
+};
+
+function applyPremiumPriceHint(input: PremiumHintInput): void {
+  const { view, catalog, option, item, calculatorLabels, pricingLabels } =
+    input;
+  const perM2 = premiumPerM2Minor(
+    catalog,
+    option.catalogCode ?? "",
+    option.baseCatalogCode ?? "",
+  );
+  if (perM2 === null) {
+    applyCatalogPricing(view, item, calculatorLabels, pricingLabels);
+    return;
+  }
+  view.priceHintBg = `+${formatMinorEur(perM2)}${pricingLabels.catalog.perUnitSeparator}${calculatorLabels.units.m2}`;
 }
 
 function buildOptionViewModel(
@@ -93,7 +124,23 @@ function buildOptionViewModel(
   }
   if (option.catalogCode !== undefined) {
     const item = catalogItemForCode(catalog, option.catalogCode);
-    if (item !== undefined) {
+    if (item === undefined) {
+      return view;
+    }
+    const isPremiumTile =
+      option.baseCatalogCode !== undefined &&
+      item.unit === "m2" &&
+      item.laborPriceKind === "priced";
+    if (isPremiumTile) {
+      applyPremiumPriceHint({
+        view,
+        catalog,
+        option,
+        item,
+        calculatorLabels,
+        pricingLabels,
+      });
+    } else {
       applyCatalogPricing(view, item, calculatorLabels, pricingLabels);
     }
   }

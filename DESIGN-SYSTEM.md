@@ -35,8 +35,8 @@ related:
   - src/app/calculator/page.tsx
   - src/components/templates/CalculatorPageTemplate.tsx
   - src/components/organisms/calculator/CalculatorWorkspace.tsx
-  - src/hooks/useCalculatorFlow.ts
-  - src/hooks/useInquiryForm.ts
+  - src/hooks/calculator/useCalculatorFlow.ts
+  - src/hooks/inquiry/useInquiryForm.ts
   - src/components/molecules/inquiryCalculatorHandoffFields.tsx
 ---
 
@@ -148,18 +148,18 @@ Form controls for contacts use **`InquiryFormFields`** (molecule) + `site/inquir
 
 ## Molecules
 
-| Component               | File                                | Notes                                 |
-| ----------------------- | ----------------------------------- | ------------------------------------- |
-| **SectionHeading**      | `molecules/SectionHeading.tsx`      | Eyebrow + title + optional lead       |
-| **BrandLockup**         | `molecules/BrandLockup.tsx`         | Mark + name/tagline; `site/brand.css` |
-| **ThemeMenu**           | `molecules/ThemeMenu.tsx`           | Labels from props (chrome-ui JSON)    |
-| **ServiceCard**         | `molecules/ServiceCard.tsx`         | Service tile with image               |
-| **ContactDetails**      | `molecules/ContactDetails.tsx`      | Contacts sidebar block                |
-| **InquiryFormFields**   | `molecules/InquiryFormFields.tsx`   | Named fields for inquiry form         |
-| **PriceCatalogSection** | `molecules/PriceCatalogSection.tsx` | One catalog section table             |
-| **EmptyState**          | `molecules/EmptyState.tsx`          | Generic empty message block           |
-| **Calculator** (folder) | `molecules/calculator/*`            | Step, offer panel, option cards; `site/calculator.css` |
-| **InquiryCalculatorHandoffFields** | `molecules/inquiryCalculatorHandoffFields.tsx` | Hidden calculator fields on contacts |
+| Component                          | File                                           | Notes                                                  |
+| ---------------------------------- | ---------------------------------------------- | ------------------------------------------------------ |
+| **SectionHeading**                 | `molecules/SectionHeading.tsx`                 | Eyebrow + title + optional lead                        |
+| **BrandLockup**                    | `molecules/BrandLockup.tsx`                    | Mark + name/tagline; `site/brand.css`                  |
+| **ThemeMenu**                      | `molecules/ThemeMenu.tsx`                      | Labels from props (chrome-ui JSON)                     |
+| **ServiceCard**                    | `molecules/ServiceCard.tsx`                    | Service tile with image                                |
+| **ContactDetails**                 | `molecules/ContactDetails.tsx`                 | Contacts sidebar block                                 |
+| **InquiryFormFields**              | `molecules/InquiryFormFields.tsx`              | Named fields for inquiry form                          |
+| **PriceCatalogSection**            | `molecules/PriceCatalogSection.tsx`            | One catalog section table                              |
+| **EmptyState**                     | `molecules/EmptyState.tsx`                     | Generic empty message block                            |
+| **Calculator** (folder)            | `molecules/calculator/*`                       | Step, offer panel, option cards; `site/calculator.css` |
+| **InquiryCalculatorHandoffFields** | `molecules/inquiryCalculatorHandoffFields.tsx` | Hidden calculator fields on contacts                   |
 
 ## Organisms
 
@@ -218,8 +218,8 @@ Grouped by folder under `src/components/organisms/`.
 
 ### `calculator/`
 
-| Component               | Role                                                       |
-| ----------------------- | ---------------------------------------------------------- |
+| Component               | Role                                                          |
+| ----------------------- | ------------------------------------------------------------- |
 | **CalculatorWorkspace** | Client wizard shell (picker, steps, final offer, inquiry CTA) |
 
 ## Templates and pages
@@ -242,12 +242,12 @@ Templates arrange organisms only. Each public route’s `page.tsx` calls one Log
 
 ## Client hooks (UI)
 
-| Hook                      | File                              | Role                                                      |
-| ------------------------- | --------------------------------- | --------------------------------------------------------- |
-| **useThemeChoice**        | `src/hooks/useThemeChoice.ts`     | Read/apply theme; boot script export                      |
-| **useMobileHeaderNav**    | `src/hooks/useMobileHeaderNav.ts` | Open/close mobile nav; `body.mobile-nav-open`             |
-| **useCalculatorFlow**     | `src/hooks/useCalculatorFlow.ts`  | Wizard state, live estimate, navigation                   |
-| **useInquiryForm**        | `src/hooks/useInquiryForm.ts`     | Contacts form + calculator query hand-off                  |
+| Hook                   | File                                        | Role                                          |
+| ---------------------- | ------------------------------------------- | --------------------------------------------- |
+| **useThemeChoice**     | `src/hooks/useThemeChoice.ts`               | Read/apply theme; boot script export          |
+| **useMobileHeaderNav** | `src/hooks/useMobileHeaderNav.ts`           | Open/close mobile nav; `body.mobile-nav-open` |
+| **useCalculatorFlow**  | `src/hooks/calculator/useCalculatorFlow.ts` | Wizard state, live estimate, navigation       |
+| **useInquiryForm**     | `src/hooks/inquiry/useInquiryForm.ts`       | Contacts form + calculator query hand-off     |
 
 Hooks may call fetch/API; they must not import `src/site/` or read `content/`.
 

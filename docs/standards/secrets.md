@@ -11,7 +11,7 @@ related:
   - ../../UI-LOGIC-DATA.md
   - ../../TREE.md
   - ../../SECURITY.md
-  - ../setup.md
+  - ../runbooks/setup.md
 ---
 
 # Secrets and personal data

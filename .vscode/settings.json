@@ -59,5 +59,8 @@
   "prettier.documentSelectors": ["**/*.css"],
   "[tailwindcss]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[mermaid]": {
+    "editor.defaultFormatter": "onlyutkarsh.mermaid-diagram-lens"
   }
 }

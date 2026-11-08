@@ -19,6 +19,10 @@ export function FinalOffer(props: {
   badgeLabels: CalculatorDisplayLabels["badges"];
   moreLinesSuffixBg: string;
   backLabelBg: string;
+  photosSendLabelBg: string;
+  channelsDisabled: boolean;
+  channelChooser: ReactElement;
+  onPhotosSend: () => void;
   onRestart: () => void;
   onInquiry: () => void;
   onBack: () => void;
@@ -39,6 +43,15 @@ export function FinalOffer(props: {
                   {props.flow.finalBg.inquiryCtaBg}
                 </Button>
               </div>
+              {props.channelChooser}
+              <Button
+                variant="secondary"
+                type="button"
+                disabled={props.channelsDisabled}
+                onClick={props.onPhotosSend}
+              >
+                {props.photosSendLabelBg}
+              </Button>
               <p className="calculator-final__photos-hint">
                 {props.flow.finalBg.photosHintBg}
               </p>

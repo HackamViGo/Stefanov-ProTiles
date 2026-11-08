@@ -3,9 +3,9 @@
  */
 
 import { useCallback } from "react";
-import type { BranchId, FlowDefinition } from "../contracts/calculator/flow";
-import type { FlowAnswers } from "../contracts/calculator/answers";
-import { emptyFlowAnswers } from "../contracts/calculator/answers";
+import type { BranchId, FlowDefinition } from "../../contracts/calculator/flow";
+import type { FlowAnswers } from "../../contracts/calculator/answers";
+import { emptyFlowAnswers } from "../../contracts/calculator/answers";
 import type { CalculatorWizardStateSetters } from "./calculatorFlowTypes";
 
 function resetWizardProgress(input: CalculatorWizardStateSetters): void {

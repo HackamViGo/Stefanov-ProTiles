@@ -8,12 +8,12 @@ updated: 2026-11-07
 owner: human
 applies_to: ["**"]
 related:
-  - standards/tech-stack.md
-  - standards/secrets.md
-  - contributing.md
+  - ../standards/tech-stack.md
+  - ../standards/secrets.md
+  - ../standards/contributing.md
   - deployment.md
   - troubleshooting.md
-  - ../SECURITY.md
+  - ../../SECURITY.md
 ---
 
 # Local development setup
@@ -84,6 +84,6 @@ To run the same gate manually before opening a PR: `pnpm run check:light` (or `p
 
 ## Common follow-ups
 
-- Content/copy workflow: [content-guide.md](content-guide.md)
+- Content/copy workflow: [content-guide.md](../guides/content-guide.md)
 - Architecture: [ARCHITECTURE.md](../ARCHITECTURE.md)
 - Troubleshooting: [troubleshooting.md](troubleshooting.md)

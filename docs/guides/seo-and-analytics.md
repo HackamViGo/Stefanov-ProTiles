@@ -9,7 +9,7 @@ owner: human
 related:
   - ../content/site-meta.json
   - ../src/app/layout.tsx
-  - plan/checklist.md
+  - ../plan/checklist.md
 ---
 
 # SEO and analytics
@@ -65,4 +65,4 @@ Add these when you target Google indexing and social previews. After implementat
 
 ## Domain and Search Console
 
-Production **domain** (**D2** in [plan/checklist.md](plan/checklist.md)) was still an open decision when the checklist was written. Google Search Console and host-level HTTPS redirects are **out of scope** until domain and deployment are documented in [deployment.md](deployment.md).
+Production **domain** (**D2** in [plan/checklist.md](../plan/checklist.md)) was still an open decision when the checklist was written. Google Search Console and host-level HTTPS redirects are **out of scope** until domain and deployment are documented in [deployment.md](../runbooks/deployment.md).

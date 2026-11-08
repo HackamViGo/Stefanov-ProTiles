@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import type { FlowAnswers } from "../../../src/contracts/calculator/answers";
 import { estimateFlow } from "../../../src/contracts/calculator/estimateFlow";
 import {
+  catalogFromItems,
   contractDemoCatalog as demoCatalog,
   contractEstimateLabels as labels,
   demolitionWallsQuantityStep,
@@ -151,7 +152,10 @@ describe("estimateFlow", () => {
     };
     const result = estimateFlow(flow, demoCatalog, labels, answers);
     expect(result.totalMinor).toBe(0);
-    expect(result.lines.map((line) => line.badge)).toEqual(["gift", "included"]);
+    expect(result.lines.map((line) => line.badge)).toEqual([
+      "gift",
+      "included",
+    ]);
     expect(result.lines.every((line) => line.group === "included")).toBe(true);
   });
 
@@ -368,6 +372,88 @@ describe("estimateFlow", () => {
     const debris = result.lines.find((line) => line.id === "prompt-debris");
     expect(debris?.badge).toBe("inspection");
     expect(result.afterVisitCount).toBeGreaterThanOrEqual(1);
+  });
+
+  it("adds tile premium from baseCatalogCode and band measureValue (P11)", () => {
+    const flow = makeFlow([
+      {
+        id: "band",
+        questionBg: "q",
+        advance: "auto",
+        requiredGroups: [],
+        groups: [
+          {
+            id: "bandChoice",
+            mode: "exclusive",
+            options: [
+              {
+                id: "small",
+                kind: "choice",
+                catalogCode: "B01",
+                titleBg: "Small",
+                measureId: "area",
+                measureValue: 15,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "tiles",
+        questionBg: "q2",
+        advance: "manual",
+        requiredGroups: [],
+        groups: [
+          {
+            id: "tileFormat",
+            mode: "exclusive",
+            options: [
+              {
+                id: "format60",
+                kind: "choice",
+                catalogCode: "T04",
+                baseCatalogCode: "T01",
+                quantityFrom: "area",
+                titleBg: "60×120",
+              },
+            ],
+          },
+        ],
+      },
+    ]);
+    const answers: FlowAnswers = {
+      selected: { bandChoice: ["small"], tileFormat: ["format60"] },
+      quantities: {},
+      escapes: [],
+      prompts: {},
+    };
+    const fullCatalog = catalogFromItems([
+      {
+        code: "B01",
+        titleBg: "Small bath",
+        unit: "fixed",
+        laborPriceKind: "from_price",
+        amountMinor: 125_000,
+      },
+      {
+        code: "T01",
+        titleBg: "Standard",
+        unit: "m2",
+        laborPriceKind: "priced",
+        amountMinor: 3200,
+      },
+      {
+        code: "T04",
+        titleBg: "60×120",
+        unit: "m2",
+        laborPriceKind: "priced",
+        amountMinor: 3500,
+      },
+    ]);
+    const result = estimateFlow(flow, fullCatalog, labels, answers);
+    const premium = result.lines.find((line) => line.id === "format60");
+    expect(premium?.amountMinor).toBe(4500);
+    expect(result.totalMinor).toBe(125_000 + 4500);
   });
 
   it("sets area measure from choice measureValue without quantity field", () => {

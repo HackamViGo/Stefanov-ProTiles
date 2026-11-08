@@ -30,7 +30,9 @@ export function buildCalculatorCatalog(
       titleBg: item.titleBg,
       unit: item.unit,
       laborPriceKind: item.laborPriceKind,
-      ...(item.amountMinor !== undefined ? { amountMinor: item.amountMinor } : {}),
+      ...(item.amountMinor !== undefined
+        ? { amountMinor: item.amountMinor }
+        : {}),
     };
   }
   return {
@@ -45,7 +47,7 @@ export function buildCalculatorCatalog(
 /**
  * Maps pricing display labels to calculator label shape.
  *
- * @param labels - pricing-display-labels.json view model.
+ * @param labels - pricing-display-labels.json view model (`offerBadges` → `badges`).
  * @returns Labels for estimateFlow.
  */
 export function buildCalculatorDisplayLabels(

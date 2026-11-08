@@ -6,11 +6,11 @@ This repository is a **blueprint**: strict separation between **Data** (`content
 
 ## Quick start
 
-Requirements: **Node** `>=24.22.2 <25` and **pnpm** `>=12.15.0 <13` (see [`.nvmrc`](.nvmrc) and `package.json` `engines`). [docs/setup.md](docs/setup.md) has the full local setup guide.
+Requirements: **Node** `>=24.22.2 <25` and **pnpm** `>=12.15.0 <13` (see [`.nvmrc`](.nvmrc) and `package.json` `engines`). [docs/runbooks/setup.md](docs/runbooks/setup.md) has the full local setup guide.
 
 ```bash
 pnpm install
-cp .env.example .env.local   # then fill values (see docs/setup.md)
+cp .env.example .env.local   # then fill values (see docs/runbooks/setup.md)
 pnpm dev
 ```
 
@@ -32,14 +32,14 @@ Full list: `package.json` → `scripts`.
 
 ## Documentation map
 
-| Doc                                            | Audience                         |
-| ---------------------------------------------- | -------------------------------- |
-| [ARCHITECTURE.md](ARCHITECTURE.md)             | Layer model, routes, conventions |
-| [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)           | Components and CSS               |
-| [TREE.md](TREE.md)                             | Folder responsibilities          |
-| [docs/setup.md](docs/setup.md)                 | Local environment                |
-| [docs/content-guide.md](docs/content-guide.md) | Editing site text (no code)      |
-| [docs/contributing.md](docs/contributing.md)   | Commits, checks, new pages       |
-| [docs/](docs/)                                 | Standards, plans, runbooks       |
+| Doc                                                              | Audience                         |
+| ---------------------------------------------------------------- | -------------------------------- |
+| [ARCHITECTURE.md](ARCHITECTURE.md)                               | Layer model, routes, conventions |
+| [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)                             | Components and CSS               |
+| [TREE.md](TREE.md)                                               | Folder responsibilities          |
+| [docs/runbooks/setup.md](docs/runbooks/setup.md)                 | Local environment                |
+| [docs/guides/content-guide.md](docs/guides/content-guide.md)     | Editing site text (no code)      |
+| [docs/standards/contributing.md](docs/standards/contributing.md) | Commits, checks, new pages       |
+| [docs/README.md](docs/README.md)                                 | Doc index by folder              |
 
-Product images belong in `public/media/` (see [docs/images-and-media.md](docs/images-and-media.md)). Do not delete or move them without an explicit request.
+Product images belong in `public/media/` (see [docs/guides/images-and-media.md](docs/guides/images-and-media.md)). Do not delete or move them without an explicit request.

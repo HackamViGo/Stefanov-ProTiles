@@ -3,10 +3,10 @@
  */
 
 import { useCallback } from "react";
-import type { FlowDefinition } from "../contracts/calculator/flow";
-import type { FlowAnswers } from "../contracts/calculator/answers";
-import { cleanEmptyQuantitySelections } from "../contracts/calculator/cleanEmptyQuantities";
-import type { FlowViewModel } from "../contracts/calculator/viewModels";
+import type { FlowDefinition } from "../../contracts/calculator/flow";
+import type { FlowAnswers } from "../../contracts/calculator/answers";
+import { cleanEmptyQuantitySelections } from "../../contracts/calculator/cleanEmptyQuantities";
+import type { FlowViewModel } from "../../contracts/calculator/viewModels";
 import { omitNumberKey, omitStringKey } from "./calculatorFlowRecord";
 
 type CurrentStep = FlowViewModel["steps"][number] | null;
@@ -48,19 +48,12 @@ export function useCalculatorFlowQuantity(
       }
       input.setQuantityValues((prev) => ({ ...prev, [optionId]: value }));
       const parsed = Number.parseFloat(value);
-      if (!Number.isFinite(parsed) || parsed <= 0) {
-        return;
-      }
+      const markSelectedOnly = !Number.isFinite(parsed) || parsed <= 0;
       input.setAnswers((prev) => {
         let next =
           input.flowDefinition !== null
-            ? cleanEmptyQuantitySelections(
-                input.flowDefinition,
-                prev,
-                optionId,
-              )
+            ? cleanEmptyQuantitySelections(input.flowDefinition, prev, optionId)
             : prev;
-        const quantities = { ...next.quantities, [optionId]: parsed };
         const selected = { ...next.selected };
         for (const group of input.currentStep?.groups ?? []) {
           if (group.options.some((row) => row.id === optionId)) {
@@ -69,6 +62,10 @@ export function useCalculatorFlowQuantity(
             selected[group.id] = [...current];
           }
         }
+        if (markSelectedOnly) {
+          return input.syncPromptAnswers({ ...next, selected });
+        }
+        const quantities = { ...next.quantities, [optionId]: parsed };
         next = { ...next, quantities, selected };
         return input.syncPromptAnswers(next);
       });

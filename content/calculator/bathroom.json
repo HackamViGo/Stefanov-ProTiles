@@ -126,7 +126,7 @@
     {
       "id": "tilesAndGrout",
       "questionBg": "Какъв формат плочки ще се полагат?",
-      "hintBg": "Изберете формат. Група фуга — Q2.",
+      "hintBg": "Изберете формат и фуга.",
       "advance": "manual",
       "requiredGroups": ["tileFormat"],
       "nextHintBg": "Изберете формат на плочките, за да продължите.",
@@ -140,8 +140,23 @@
               "id": "formatStandard",
               "kind": "choice",
               "titleBg": "Стандартен формат",
-              "descriptionBg": "Включен в пакета (Q2)",
-              "catalogCode": "F01"
+              "descriptionBg": "До 60 см — включено в пакета"
+            },
+            {
+              "id": "format60x120",
+              "kind": "choice",
+              "titleBg": "Гранитогрес 60×120 см",
+              "catalogCode": "T04",
+              "baseCatalogCode": "T01",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "format120x120",
+              "kind": "choice",
+              "titleBg": "Гранитогрес 120×120 см",
+              "catalogCode": "T05",
+              "baseCatalogCode": "T01",
+              "quantityFrom": "area"
             },
             {
               "id": "formatLarge",
@@ -174,8 +189,9 @@
               "id": "groutEpoxy",
               "kind": "toggle",
               "titleBg": "Епоксидна/реактивна фуга",
-              "descriptionBg": "Площ от лентата — Q2",
-              "catalogCode": "F02"
+              "descriptionBg": "На номиналната площ от лентата",
+              "catalogCode": "F02",
+              "quantityFrom": "area"
             }
           ]
         }

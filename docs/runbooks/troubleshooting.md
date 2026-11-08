@@ -8,8 +8,8 @@ updated: 2026-11-07
 owner: human
 related:
   - setup.md
-  - contributing.md
-  - images-and-media.md
+  - ../standards/contributing.md
+  - ../guides/images-and-media.md
 ---
 
 # Troubleshooting
@@ -76,4 +76,4 @@ If the editor still lints the wrong cwd, keep `"eslint.workingDirectories": [{ "
 
 **Cause:** Image `src` must be local under `public/` (paths like `/media/...`) unless `images.remotePatterns` is added in `next.config.ts` — **not configured today**.
 
-**Fix:** Put files in `public/media/` and reference `/media/filename` in JSON ([images-and-media.md](images-and-media.md)).
+**Fix:** Put files in `public/media/` and reference `/media/filename` in JSON ([images-and-media.md](../guides/images-and-media.md)).

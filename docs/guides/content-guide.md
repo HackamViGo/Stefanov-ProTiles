@@ -24,7 +24,7 @@ All files in [`content/`](../content/) are **JSON** with Bulgarian user-facing s
 3. After substantive edits, run from the repo root:
    - `pnpm audit:localize` (optionally `pnpm audit:localize -- --scope=<route>`)
    - `pnpm run check` (or at least `pnpm dev` and click through the page you changed)
-4. **Phone and email on `/contacts`** come from environment variables ([setup.md](setup.md)), not from JSON. Labels for those fields are in `contacts.json`.
+4. **Phone and email on `/contacts`** come from environment variables ([setup.md](../runbooks/setup.md)), not from JSON. Labels for those fields are in `contacts.json`.
 
 Technical registry for developers: [content/README.md](../content/README.md).
 
@@ -70,7 +70,7 @@ Technical registry for developers: [content/README.md](../content/README.md).
 
 ## Images in JSON
 
-Use paths like `"/media/photo-name.jpg"`. Files must exist under [`public/media/`](../public/media/). See [images-and-media.md](images-and-media.md).
+Use paths like `"/media/photo-name.jpg"`. Files must exist under [`public/media/`](../../public/media/). See [images-and-media.md](images-and-media.md).
 
 ## What editors should not change
 

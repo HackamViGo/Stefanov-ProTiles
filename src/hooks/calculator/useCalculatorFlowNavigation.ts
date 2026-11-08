@@ -3,10 +3,10 @@
  */
 
 import { useCallback, useEffect, useRef } from "react";
-import type { FlowDefinition } from "../contracts/calculator/flow";
-import type { FlowAnswers } from "../contracts/calculator/answers";
-import { skipAfterStepIndex } from "../contracts/calculator/estimateFlowRouting";
-import type { FlowViewModel } from "../contracts/calculator/viewModels";
+import type { FlowDefinition } from "../../contracts/calculator/flow";
+import type { FlowAnswers } from "../../contracts/calculator/answers";
+import { skipAfterStepIndex } from "../../contracts/calculator/estimateFlowRouting";
+import type { FlowViewModel } from "../../contracts/calculator/viewModels";
 import {
   calculatorAutoAdvanceDelayMs,
   readPrefersReducedMotion,

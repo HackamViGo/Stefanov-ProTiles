@@ -28,8 +28,14 @@ export function CalculatorCategoryPicker(props: {
           <Button
             key={category.id}
             variant="secondary"
-            className="calculator-category"
+            className={`calculator-category${
+              category.enabled ? "" : " calculator-category--disabled"
+            }`}
+            disabled={!category.enabled}
             onClick={() => {
+              if (!category.enabled) {
+                return;
+              }
               props.onChoose(category.id);
             }}
           >

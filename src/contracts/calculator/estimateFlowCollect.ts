@@ -7,13 +7,17 @@ import type { FlowDefinition, OptionDefinition } from "./flow";
 import { promptTriggeredByQuantities } from "./flowPrompt";
 import { appendStairShapeSurchargeLines } from "./estimateFlowStairs";
 import type { CalculatorCatalog } from "./catalog";
-import type { CalculatorDisplayLabels, EstimateLine } from "./estimateFlowTypes";
+import type {
+  CalculatorCatalogItem,
+  CalculatorDisplayLabels,
+  EstimateLine,
+} from "./estimateFlowTypes";
 import {
   buildQuantityNote,
   materializeCatalogLine,
   resolveMultiplier,
 } from "./estimateFlowMaterialize";
-import { collectTilePremiumLines } from "./estimateFlowTilePremium";
+import { materializePremiumCatalogLine } from "./estimateFlowTilePremium";
 
 /** Inputs for collecting estimate lines across answered steps. */
 export type CollectEstimateLinesInput = {
@@ -102,25 +106,41 @@ function pushInspectionEscapeLine(
   });
 }
 
-function tryPushCatalogOptionLine(
+function pushAreaMissingInspectionLine(
   ctx: StepCollectContext,
-  option: OptionDefinition | undefined,
+  option: OptionDefinition,
+  item: CalculatorCatalogItem,
   stepIndex: number,
 ): void {
-  if (option === undefined || option.catalogCode === undefined) {
+  if (option.quantityFrom === undefined || item.unit !== "m2") {
     return;
   }
-  const item = ctx.catalog.itemsByCode[option.catalogCode];
-  if (item === undefined) {
+  if (
+    item.laborPriceKind !== "priced" &&
+    item.laborPriceKind !== "from_price"
+  ) {
     return;
   }
-  const multiplier = resolveMultiplier(option, item, ctx.answers, {
-    catalog: ctx.catalog,
-    measures: ctx.measures,
+  ctx.lines.push({
+    id: option.id,
+    labelBg: item.titleBg,
+    badge: "inspection",
+    group: "after",
+    priceLabelBg: ctx.labels.catalog.inspectionRequired,
+    stepIndex,
   });
-  if (multiplier === null) {
-    return;
-  }
+}
+
+type ResolvedCatalogLineInput = {
+  ctx: StepCollectContext;
+  option: OptionDefinition;
+  item: CalculatorCatalogItem;
+  multiplier: number;
+  stepIndex: number;
+};
+
+function pushResolvedCatalogLine(input: ResolvedCatalogLineInput): void {
+  const { ctx, option, item, multiplier, stepIndex } = input;
   let noteBg = buildQuantityNote(
     item.unit,
     multiplier,
@@ -151,6 +171,42 @@ function tryPushCatalogOptionLine(
       ? { amountMinor: built.amountMinor }
       : {}),
   });
+}
+
+function tryPushCatalogOptionLine(
+  ctx: StepCollectContext,
+  option: OptionDefinition | undefined,
+  stepIndex: number,
+): void {
+  if (option === undefined || option.catalogCode === undefined) {
+    return;
+  }
+  const item = ctx.catalog.itemsByCode[option.catalogCode];
+  if (item === undefined) {
+    return;
+  }
+  if (option.baseCatalogCode !== undefined) {
+    const premium = materializePremiumCatalogLine({
+      option,
+      catalog: ctx.catalog,
+      labels: ctx.labels,
+      measures: ctx.measures,
+      stepIndex,
+    });
+    if (premium !== null) {
+      ctx.lines.push(premium);
+    }
+    return;
+  }
+  const multiplier = resolveMultiplier(option, item, ctx.answers, {
+    catalog: ctx.catalog,
+    measures: ctx.measures,
+  });
+  if (multiplier === null) {
+    pushAreaMissingInspectionLine(ctx, option, item, stepIndex);
+    return;
+  }
+  pushResolvedCatalogLine({ ctx, option, item, multiplier, stepIndex });
 }
 
 function pushSelectedCatalogLines(
@@ -203,10 +259,6 @@ export function collectEstimateLines(
       stepIndex,
     );
     pushSelectedCatalogLines(ctx, step, stepIndex);
-  }
-
-  for (const premium of collectTilePremiumLines()) {
-    lines.push(premium);
   }
 
   appendStairShapeSurchargeLines({

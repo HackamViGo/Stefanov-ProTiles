@@ -8,7 +8,7 @@ updated: 2026-11-07
 owner: human
 related:
   - docs/standards/secrets.md
-  - docs/setup.md
+  - docs/runbooks/setup.md
 ---
 
 # Security
@@ -23,7 +23,7 @@ Until then, report serious issues to the **repository owner** through your agree
 
 - Do not commit API keys, webhook URLs, or `.env.local`.
 - Policy for secrets and inquiry personal data: [docs/standards/secrets.md](docs/standards/secrets.md).
-- Environment variables: [`.env.example`](.env.example) and [docs/setup.md](docs/setup.md).
+- Environment variables: [`.env.example`](.env.example) and [docs/runbooks/setup.md](docs/runbooks/setup.md).
 
 ## Application surface
 

@@ -3,13 +3,13 @@
  */
 
 import { useMemo } from "react";
-import type { BranchId, FlowDefinition } from "../contracts/calculator/flow";
-import type { FlowAnswers } from "../contracts/calculator/answers";
+import type { BranchId, FlowDefinition } from "../../contracts/calculator/flow";
+import type { FlowAnswers } from "../../contracts/calculator/answers";
 import type {
   CalculatorCatalog,
   CalculatorDisplayLabels,
-} from "../contracts/calculator/catalog";
-import type { EstimateViewModel, FlowViewModel } from "../contracts/calculator/viewModels";
+} from "../../contracts/calculator/catalog";
+import type { EstimateViewModel, FlowViewModel } from "../../contracts/calculator/viewModels";
 import {
   buildLiveEstimateViewModel,
   emptyEstimateViewModel,

@@ -15,6 +15,14 @@
   "nextLabelBg": "Продължи",
   "offerJumpLabelBg": "Виж офертата",
   "stepProgressAnnounceBg": "Стъпка {current} от {total}",
+  "channelWhatsAppLabelBg": "WhatsApp",
+  "channelViberLabelBg": "Viber",
+  "channelPhoneLabelBg": "Обадете се",
+  "channelCopyConfirmBg": "Обобщението е копирано — поставете го в чата, ако не се е попълнило автоматично.",
+  "channelSummaryHeaderBg": "Калкулатор — {branch}",
+  "channelSummaryTotalBg": "Ориентировъчен труд: {total}",
+  "photosSendLabelBg": "Прикачи снимки (в чат)",
+  "photosChannelExtraLineBg": "Моля, изпратете снимки на обекта в същия чат.",
   "categories": [
     {
       "id": "bathroom",
@@ -24,17 +32,20 @@
     {
       "id": "interior",
       "titleBg": "Интериор",
-      "descriptionBg": "Подове и стени вътре"
+      "descriptionBg": "Подове и стени вътре",
+      "enabled": false
     },
     {
       "id": "exterior",
       "titleBg": "Екстериор",
-      "descriptionBg": "Тераси и външни площи"
+      "descriptionBg": "Тераси и външни площи",
+      "enabled": false
     },
     {
       "id": "staircase",
       "titleBg": "Стълбище",
-      "descriptionBg": "Облицовка на стъпала"
+      "descriptionBg": "Облицовка на стъпала",
+      "enabled": false
     }
   ]
 }

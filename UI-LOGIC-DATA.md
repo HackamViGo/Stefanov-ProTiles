@@ -13,6 +13,9 @@ related:
   - docs/standards/error-handling.md
   - docs/standards/secrets.md
   - docs/standards/tsdoc.md
+  - docs/plan/calculator-completion.md
+  - docs/plan/refactor-report.md
+  - docs/reference/calculator-contact-channels.md
   - docs/superpowers/plans/2026-11-04-remaining-marketing-routes.md
   - project.config.json
   - .dependency-cruiser.cjs

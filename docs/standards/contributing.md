@@ -7,11 +7,11 @@ created: 2026-11-07
 updated: 2026-11-07
 owner: human
 related:
-  - setup.md
-  - deployment.md
-  - troubleshooting.md
-  - runbooks/add-marketing-page.md
-  - ../ARCHITECTURE.md
+  - ../runbooks/setup.md
+  - ../runbooks/deployment.md
+  - ../runbooks/troubleshooting.md
+  - ../runbooks/add-marketing-page.md
+  - ../../ARCHITECTURE.md
 ---
 
 # Contributing

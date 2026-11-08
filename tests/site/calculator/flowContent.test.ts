@@ -5,9 +5,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseFlow } from "../../../src/site/calculator/parseFlow";
-import {
-  buildCalculatorCatalog,
-} from "../../../src/site/calculator/buildCalculatorCatalog";
+import { buildCalculatorCatalog } from "../../../src/site/calculator/buildCalculatorCatalog";
 import type { PricingCatalog } from "../../../src/site/pricing/pricingTypes";
 
 function loadCatalog() {
@@ -38,17 +36,30 @@ describe("bathroom flow content", () => {
     const step = flow.steps[0];
     expect(step?.advance).toBe("auto");
     expect(step?.groups[0]?.options).toHaveLength(4);
-    expect(step?.groups[0]?.options.map((option) => option.catalogCode)).toEqual([
-      "B01",
-      "B06",
-      "B08",
-      "B07",
-    ]);
     expect(
-      step?.groups[0]?.options.find((option) => option.id === "bandLarge")?.measureValue,
+      step?.groups[0]?.options.map((option) => option.catalogCode),
+    ).toEqual(["B01", "B06", "B08", "B07"]);
+    expect(
+      step?.groups[0]?.options.find((option) => option.id === "bandLarge")
+        ?.measureValue,
     ).toBe(40);
     expect(step?.escape?.labelBg).toBe("Не знам размерите");
     expect(step?.escape?.effect).toBe("add_inspection_line");
+  });
+
+  it("catalog T04 is 35 €/m² (Q2a)", () => {
+    expect(catalog.itemsByCode["T04"]?.amountMinor).toBe(3500);
+  });
+
+  it("step 3 wires premium formats and epoxy grout on area", () => {
+    const step = flow.steps[2];
+    const format = step?.groups[0]?.options.find(
+      (o) => o.id === "format60x120",
+    );
+    expect(format?.baseCatalogCode).toBe("T01");
+    expect(format?.quantityFrom).toBe("area");
+    const epoxy = step?.groups[1]?.options.find((o) => o.id === "groutEpoxy");
+    expect(epoxy?.quantityFrom).toBe("area");
   });
 
   it("step 2 includes R03 demolition and debris prompt", () => {

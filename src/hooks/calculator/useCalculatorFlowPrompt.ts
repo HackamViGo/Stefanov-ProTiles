@@ -3,9 +3,9 @@
  */
 
 import { useCallback, useState } from "react";
-import type { FlowDefinition, PromptDefinition } from "../contracts/calculator/flow";
-import type { FlowAnswers } from "../contracts/calculator/answers";
-import { prunePromptAnswers } from "../contracts/calculator/flowPrompt";
+import type { FlowDefinition, PromptDefinition } from "../../contracts/calculator/flow";
+import type { FlowAnswers } from "../../contracts/calculator/answers";
+import { prunePromptAnswers } from "../../contracts/calculator/flowPrompt";
 import {
   advanceAfterPromptAnswer,
   runTryAdvanceWithPrompt,

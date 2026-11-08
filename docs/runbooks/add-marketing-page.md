@@ -8,7 +8,7 @@ updated: 2026-11-07
 owner: human
 related:
   - ../templates/runbook.md
-  - ../contributing.md
+  - ../standards/contributing.md
   - ../../ARCHITECTURE.md
 ---
 

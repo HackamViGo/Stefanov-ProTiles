@@ -13,6 +13,8 @@ import {
   buildCalculatorDisplayLabels,
 } from "./buildCalculatorCatalog";
 import { buildFlowViewModel } from "./buildFlowViewModel";
+import { readPublicContactInfo } from "../inquiry/readPublicContact";
+import { parseCalculatorPageCopy } from "./parseCalculatorPageCopy";
 
 const BRANCHES: BranchId[] = [
   "bathroom",
@@ -20,66 +22,6 @@ const BRANCHES: BranchId[] = [
   "exterior",
   "staircase",
 ];
-
-function parseCalculatorPageCopy(raw: unknown): CalculatorPageViewModel["copy"] {
-  if (typeof raw !== "object" || raw === null) {
-    throw new Error("calculator-page.json must be an object");
-  }
-  const record = raw as Record<string, unknown>;
-  const requireString = (key: string): string => {
-    const value = record[key];
-    if (typeof value !== "string" || value.trim() === "") {
-      throw new Error(`calculator-page.json ${key} must be a non-empty string`);
-    }
-    return value;
-  };
-  if (!Array.isArray(record["categories"])) {
-    throw new Error("calculator-page.json categories must be an array");
-  }
-  const categories = record["categories"].map((item, index) => {
-    if (typeof item !== "object" || item === null) {
-      throw new Error(`categories[${String(index)}] must be an object`);
-    }
-    const row = item as Record<string, unknown>;
-    const id = row["id"];
-    if (typeof id !== "string" || !BRANCHES.includes(id as BranchId)) {
-      throw new Error(`categories[${String(index)}].id is invalid`);
-    }
-    if (typeof row["titleBg"] !== "string" || row["titleBg"].trim() === "") {
-      throw new Error(`categories[${String(index)}].titleBg required`);
-    }
-    if (
-      typeof row["descriptionBg"] !== "string" ||
-      row["descriptionBg"].trim() === ""
-    ) {
-      throw new Error(`categories[${String(index)}].descriptionBg required`);
-    }
-    return {
-      id: id as BranchId,
-      titleBg: row["titleBg"],
-      descriptionBg: row["descriptionBg"],
-    };
-  });
-  return {
-    heroEyebrowBg: requireString("heroEyebrowBg"),
-    heroTitleBg: requireString("heroTitleBg"),
-    heroLeadBg: requireString("heroLeadBg"),
-    pickerLabelBg: requireString("pickerLabelBg"),
-    pickerDurationBg: requireString("pickerDurationBg"),
-    offerShortcutLabelBg: requireString("offerShortcutLabelBg"),
-    offerBarJumpLabelBg: requireString("offerBarJumpLabelBg"),
-    offerBarEmptyTotalBg: requireString("offerBarEmptyTotalBg"),
-    offerMoreLinesSuffixBg: requireString("offerMoreLinesSuffixBg"),
-    freeVisitLabelBg: requireString("freeVisitLabelBg"),
-    freeVisitHref: requireString("freeVisitHref"),
-    quantityErrorBg: requireString("quantityErrorBg"),
-    backLabelBg: requireString("backLabelBg"),
-    nextLabelBg: requireString("nextLabelBg"),
-    offerJumpLabelBg: requireString("offerJumpLabelBg"),
-    stepProgressAnnounceBg: requireString("stepProgressAnnounceBg"),
-    categories,
-  };
-}
 
 /**
  * Loads calculator page view model for the template.
@@ -110,11 +52,13 @@ export function loadCalculatorPage(): CalculatorPageViewModel {
       pricingLabels,
     );
   }
+  const contactPhone = readPublicContactInfo().phone;
   return {
     copy,
     flows,
     flowDefinitions,
     catalog: calculatorCatalog,
     displayLabels: calculatorLabels,
+    contactPhone,
   };
 }

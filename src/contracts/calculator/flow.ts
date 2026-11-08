@@ -126,6 +126,8 @@ export type OptionDefinition = {
   measureValue?: number;
   /** Measure that multiplies a priced choice or toggle. */
   quantityFrom?: string;
+  /** Premium line: (catalogCode rate − base rate) × quantityFrom (P11). */
+  baseCatalogCode?: string;
   /** Choice-only: jump to final after this pick. */
   routesToFinal?: boolean;
 };

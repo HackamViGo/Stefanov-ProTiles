@@ -2,9 +2,9 @@
  * @file event handlers composed on top of wizard core state.
  */
 
-import type { BranchId, FlowDefinition } from "../contracts/calculator/flow";
-import type { FlowAnswers } from "../contracts/calculator/answers";
-import type { FlowViewModel } from "../contracts/calculator/viewModels";
+import type { BranchId, FlowDefinition } from "../../contracts/calculator/flow";
+import type { FlowAnswers } from "../../contracts/calculator/answers";
+import type { FlowViewModel } from "../../contracts/calculator/viewModels";
 import type { CalculatorWizardStateSetters } from "./calculatorFlowTypes";
 import { useCalculatorAutoAdvance } from "./useCalculatorFlowNavigation";
 import { useCalculatorFlowBranchNav } from "./useCalculatorFlowBranchNav";

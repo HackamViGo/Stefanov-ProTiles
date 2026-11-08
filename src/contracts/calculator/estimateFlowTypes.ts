@@ -5,12 +5,7 @@
 import type { CalculatorBadge } from "./viewModels";
 
 /** Billing units in list-of-prices.json. */
-export type CatalogUnit =
-  | "m2"
-  | "linear_m"
-  | "item"
-  | "fixed"
-  | "percent";
+export type CatalogUnit = "m2" | "linear_m" | "item" | "fixed" | "percent";
 
 /** Labor price kinds in the catalog. */
 export type CatalogLaborPriceKind =
@@ -41,7 +36,10 @@ export type CalculatorCatalogItem = {
 export type CalculatorDisplayLabels = {
   /** Unit suffix labels. */
   units: Record<CatalogUnit, string>;
-  /** Badge text for option cards (Bulgarian). */
+  /**
+   * Badge text for option cards (Bulgarian).
+   * Data uses `offerBadges` in pricing-display-labels.json; map via `buildCalculatorDisplayLabels`.
+   */
   badges: Record<CalculatorBadge, string>;
   /** Catalog formatting strings. */
   catalog: {

@@ -1,0 +1,63 @@
+# Documentation index
+
+| Folder                                   | Purpose                                                |
+| ---------------------------------------- | ------------------------------------------------------ |
+| [guides/](guides/)                       | Copy, media, and SEO for editors.                      |
+| [plan/](plan/)                           | Checklists, refactor notes, calculator execution plan. |
+| [reference/](reference/)                 | Stable technical references (no procedures).           |
+| [runbooks/](runbooks/)                   | Setup, deploy, troubleshoot, add routes.               |
+| [schemas/](schemas/)                     | YAML schemas for doc frontmatter and TSDoc tags.       |
+| [standards/](standards/)                 | Engineering rules (naming, tests, contributing).       |
+| [superpowers/plans/](superpowers/plans/) | Dated one-off implementation plans.                    |
+| [templates/](templates/)                 | Frontmatter templates for new docs.                    |
+
+## guides/
+
+- [content-guide.md](guides/content-guide.md) — Edit Bulgarian copy in `content/*.json` only.
+- [images-and-media.md](guides/images-and-media.md) — Paths under `public/media/` and JSON URLs.
+- [seo-and-analytics.md](guides/seo-and-analytics.md) — SEO metadata and analytics hooks.
+
+## plan/
+
+- [checklist.md](plan/checklist.md) — Product/hosting open decisions and decided items.
+- [calculator-completion.md](plan/calculator-completion.md) — Agent task order for `/calculator`.
+- [refactor-report.md](plan/refactor-report.md) — Historical refactor notes.
+
+## reference/
+
+- [calculator-contact-channels.md](reference/calculator-contact-channels.md) — WA/Viber/`tel` URLs for final screen (Q9).
+
+## runbooks/
+
+- [setup.md](runbooks/setup.md) — Node, pnpm, env vars, local dev.
+- [deployment.md](runbooks/deployment.md) — Build artifact and hosting notes.
+- [troubleshooting.md](runbooks/troubleshooting.md) — Common local and CI failures.
+- [add-marketing-page.md](runbooks/add-marketing-page.md) — New route + JSON + loader checklist.
+
+## schemas/
+
+- [document.schema.yaml](schemas/document.schema.yaml) — Required frontmatter on repo `.md` files.
+- [decision.schema.yaml](schemas/decision.schema.yaml) — ADR frontmatter shape.
+- [runbook.schema.yaml](schemas/runbook.schema.yaml) — Runbook frontmatter shape.
+- [tsdoc-tags.yaml](schemas/tsdoc-tags.yaml) — Allowed TSDoc tags in `check-tsdoc`.
+
+## standards/
+
+- [contributing.md](standards/contributing.md) — Branches, commits, `pnpm run check`.
+- [decisions.md](standards/decisions.md) — How ADRs are written and stored.
+- [error-handling.md](standards/error-handling.md) — Errors across loaders and API.
+- [naming.md](standards/naming.md) — Files, folders, and doc IDs.
+- [runbooks.md](standards/runbooks.md) — When to add a runbook vs a guide.
+- [secrets.md](standards/secrets.md) — Env vars and what must not ship in git.
+- [tech-stack.md](standards/tech-stack.md) — Framework and tooling versions.
+- [testing.md](standards/testing.md) — Vitest, audits, and what to run when.
+- [tsdoc.md](standards/tsdoc.md) — `@file` and tag rules for TypeScript.
+
+## superpowers/plans/
+
+- [2026-11-04-remaining-marketing-routes.md](superpowers/plans/2026-11-04-remaining-marketing-routes.md) — Marketing routes plan (partly superseded).
+
+## templates/
+
+- [decision.md](templates/decision.md) — Blank ADR.
+- [runbook.md](templates/runbook.md) — Blank runbook.

@@ -3,8 +3,8 @@
  */
 
 import { useCallback } from "react";
-import type { BranchId, FlowDefinition } from "../contracts/calculator/flow";
-import type { FlowViewModel } from "../contracts/calculator/viewModels";
+import type { BranchId, FlowDefinition } from "../../contracts/calculator/flow";
+import type { FlowViewModel } from "../../contracts/calculator/viewModels";
 
 type CurrentStep = FlowViewModel["steps"][number] | null;
 

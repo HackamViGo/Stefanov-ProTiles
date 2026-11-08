@@ -7,7 +7,7 @@ import type { ReactElement } from "react";
 import { Button } from "../../atoms/Button";
 import { calculatorBranchToServiceCategory } from "@/contracts/inquiry/calculatorHandoff";
 import type { InquiryFormLabels } from "@/contracts/inquiry/inquiryFormLabels";
-import { useInquiryForm } from "@/hooks/useInquiryForm";
+import { useInquiryForm } from "@/hooks/inquiry/useInquiryForm";
 import { InquiryFormFields } from "../../molecules/InquiryFormFields";
 
 /**
@@ -33,11 +33,7 @@ export function InquiryForm(props: {
       : undefined;
 
   return (
-    <form
-      className="inquiry-form"
-      onSubmit={handleSubmit}
-      noValidate
-    >
+    <form className="inquiry-form" onSubmit={handleSubmit} noValidate>
       <InquiryFormFields
         serviceCategories={props.serviceCategories}
         labels={props.labels}

@@ -7,9 +7,9 @@ created: 2026-11-07
 updated: 2026-11-07
 owner: human
 related:
-  - plan/checklist.md
+  - ../plan/checklist.md
   - setup.md
-  - contributing.md
+  - ../standards/contributing.md
 ---
 
 # Build and deployment
@@ -17,8 +17,8 @@ related:
 ## What the repository documents
 
 - **Build:** `pnpm run build` runs `rm -rf .next && next build`.
-- **Quality gate before merge (local):** `pnpm run check` = `check:light` + `build` (see [contributing.md](contributing.md) and Husky in [setup.md](setup.md)).
-- **Planned hosting:** [plan/checklist.md](plan/checklist.md) records decision **D1 — hosting on Vercel**. Domain (**D2**) and dev/preview/prod environment layout (**D4**) were still open when that checklist was written.
+- **Quality gate before merge (local):** `pnpm run check` = `check:light` + `build` (see [contributing.md](../standards/contributing.md) and Husky in [setup.md](setup.md)).
+- **Planned hosting:** [plan/checklist.md](../plan/checklist.md) records decision **D1 — hosting on Vercel**. Domain (**D2**) and dev/preview/prod environment layout (**D4**) were still open when that checklist was written.
 
 This file does **not** define a production URL, CI deploy job, or hosting dashboard steps — those are not checked into the repo yet.
 

@@ -17,6 +17,28 @@ export type CalculatorCategoryCard = {
   titleBg: string;
   /** Short description. */
   descriptionBg: string;
+  /** When false, picker shows a disabled card (stub branch). */
+  enabled: boolean;
+};
+
+/** Final-screen messenger and photos copy. */
+export type CalculatorFinalChannelsCopy = {
+  /** WhatsApp button label. */
+  channelWhatsAppLabelBg: string;
+  /** Viber button label. */
+  channelViberLabelBg: string;
+  /** Phone button label. */
+  channelPhoneLabelBg: string;
+  /** Clipboard fallback message when chat does not prefill. */
+  channelCopyConfirmBg: string;
+  /** Photos hand-off button label. */
+  photosSendLabelBg: string;
+  /** Extra line appended when opening chat for photos. */
+  photosChannelExtraLineBg: string;
+  /** Summary header template with `{branch}` placeholder. */
+  channelSummaryHeaderBg: string;
+  /** Summary total template with `{branch}` and `{total}` placeholders. */
+  channelSummaryTotalBg: string;
 };
 
 /** Calculator page copy from content/calculator-page.json. */
@@ -55,6 +77,8 @@ type CalculatorPageCopy = {
   stepProgressAnnounceBg: string;
   /** Category cards. */
   categories: CalculatorCategoryCard[];
+  /** Direct contact labels and photo hand-off copy. */
+  finalChannels: CalculatorFinalChannelsCopy;
 };
 
 /** Loaded calculator page props. */
@@ -69,4 +93,6 @@ export type CalculatorPageViewModel = {
   catalog: CalculatorCatalog;
   /** Labels for client estimate. */
   displayLabels: CalculatorDisplayLabels;
+  /** Public phone for tel/WA/Viber or null when unset. */
+  contactPhone: string | null;
 };

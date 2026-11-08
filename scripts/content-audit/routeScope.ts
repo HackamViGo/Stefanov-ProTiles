@@ -45,7 +45,7 @@ const PREFIX_SCOPES: { prefix: string; scope: string }[] = [
   },
   { prefix: "src/site/marketing/loadContactsPage.ts", scope: "contacts" },
   { prefix: "src/site/marketing/contactsPageTypes.ts", scope: "contacts" },
-  { prefix: "src/hooks/useInquiryForm.ts", scope: "contacts" },
+  { prefix: "src/hooks/inquiry/useInquiryForm.ts", scope: "contacts" },
   { prefix: "content/contacts.json", scope: "contacts" },
   { prefix: "src/app/privacy-policy/", scope: "privacy-policy" },
   {
