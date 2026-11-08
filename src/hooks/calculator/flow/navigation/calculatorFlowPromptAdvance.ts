@@ -2,12 +2,12 @@
  * @file pure advance after a prompt answer.
  */
 
-import type { FlowDefinition } from "../../contracts/calculator/flow";
-import type { FlowAnswers } from "../../contracts/calculator/answers";
-import type { PromptDefinition } from "../../contracts/calculator/flow";
-import { promptTriggeredByQuantities } from "../../contracts/calculator/flowPrompt";
+import type { FlowDefinition } from "@/contracts/calculator/flow";
+import type { FlowAnswers } from "@/contracts/calculator/answers";
+import type { PromptDefinition } from "@/contracts/calculator/flow";
+import { promptTriggeredByQuantities } from "@/contracts/calculator/flowPrompt";
 import { advanceCalculatorStep } from "./useCalculatorFlowNavigation";
-import type { CalculatorWizardStateSetters } from "./calculatorFlowTypes";
+import type { CalculatorWizardStateSetters } from "../state/calculatorFlowTypes";
 
 /**
  * Whether Next should block on an unanswered prompt.

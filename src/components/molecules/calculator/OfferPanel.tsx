@@ -20,21 +20,27 @@ export function OfferPanel(props: {
   finalMode?: boolean;
   footerActions?: ReactNode;
 }): ReactElement {
-  const included = props.estimate.lines.filter((line) => line.group === "included");
+  const included = props.estimate.lines.filter(
+    (line) => line.group === "included",
+  );
   const after = props.estimate.lines.filter((line) => line.group === "after");
   const hasTotal = props.estimate.totalLabelBg !== undefined;
   const finalMode = props.finalMode === true;
   return (
     <aside
-      className={`calculator-offer${finalMode ? " calculator-offer--final" : ""}`}
+      className={`calculator-offer${finalMode ? "calculator-offer--final" : ""}`}
       id="calculator-offer-summary"
-      aria-labelledby="calculator-offer-heading"
+      {...(finalMode
+        ? { "aria-label": props.estimate.offerTitleBg }
+        : { "aria-labelledby": "calculator-offer-heading" })}
     >
-      <div className="calculator-offer__header">
-        <h2 id="calculator-offer-heading" className="calculator-offer__title">
-          {props.estimate.offerTitleBg}
-        </h2>
-      </div>
+      {finalMode ? null : (
+        <div className="calculator-offer__header">
+          <h2 id="calculator-offer-heading" className="calculator-offer__title">
+            {props.estimate.offerTitleBg}
+          </h2>
+        </div>
+      )}
       <div
         className="calculator-offer__body"
         {...(finalMode ? {} : { tabIndex: 0 })}
@@ -50,7 +56,9 @@ export function OfferPanel(props: {
             showHeading
           />
         ) : (
-          <p className="calculator-offer__empty">{props.estimate.emptyOfferBg}</p>
+          <p className="calculator-offer__empty">
+            {props.estimate.emptyOfferBg}
+          </p>
         )}
         <OfferLineGroup
           groupKey="after"

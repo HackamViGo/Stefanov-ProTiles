@@ -3,10 +3,11 @@
  */
 
 import { useCallback } from "react";
-import type { FlowDefinition } from "../../contracts/calculator/flow";
-import type { FlowAnswers } from "../../contracts/calculator/answers";
-import { cleanEmptyQuantitySelections } from "../../contracts/calculator/cleanEmptyQuantities";
-import type { FlowViewModel } from "../../contracts/calculator/viewModels";
+import type { FlowDefinition } from "@/contracts/calculator/flow";
+import type { FlowAnswers } from "@/contracts/calculator/answers";
+import { cleanEmptyQuantitySelections } from "@/contracts/calculator/cleanEmptyQuantities";
+import { clearsGroupOptionIds } from "@/contracts/calculator/groupSelection";
+import type { FlowViewModel } from "@/contracts/calculator/viewModels";
 import { omitNumberKey, omitStringKey } from "./calculatorFlowRecord";
 
 type CurrentStep = FlowViewModel["steps"][number] | null;
@@ -58,6 +59,17 @@ export function useCalculatorFlowQuantity(
         for (const group of input.currentStep?.groups ?? []) {
           if (group.options.some((row) => row.id === optionId)) {
             const current = new Set(selected[group.id] ?? []);
+            const clearIds =
+              input.flowDefinition !== null && input.currentStep !== null
+                ? clearsGroupOptionIds(
+                    input.flowDefinition,
+                    input.currentStep.index,
+                    group.id,
+                  )
+                : [];
+            for (const clearId of clearIds) {
+              current.delete(clearId);
+            }
             current.add(optionId);
             selected[group.id] = [...current];
           }

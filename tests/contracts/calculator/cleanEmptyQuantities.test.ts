@@ -22,6 +22,7 @@ const flow: FlowDefinition = {
     restartBg: "r",
     eyebrowBg: "b",
     photosHintBg: "p",
+    priorityOfferBg: "priority",
   },
   steps: [
     {

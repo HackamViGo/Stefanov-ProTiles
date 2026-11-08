@@ -5,7 +5,6 @@
 import type { ReactElement, ReactNode } from "react";
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
-import Script from "next/script";
 import { SiteShellTemplate } from "../components/templates/SiteShellTemplate";
 import { loadSiteChrome } from "../site/chrome/loadSiteChrome";
 import { loadSiteMeta } from "../site/chrome/loadSiteMeta";
@@ -54,10 +53,10 @@ export default function RootLayout(props: {
       suppressHydrationWarning
     >
       <body>
-        <Script
+        <script
           id="theme-boot"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: themeBootScript }}
+          suppressHydrationWarning
         />
         <SiteShellTemplate header={chrome.header} footer={chrome.footer}>
           {props.children}

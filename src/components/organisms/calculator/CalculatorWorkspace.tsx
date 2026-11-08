@@ -4,17 +4,18 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, type ReactElement } from "react";
+import { useCallback, useEffect, type ReactElement } from "react";
 import type { CalculatorPageViewModel } from "@/contracts/calculatorPage";
 import type { BranchId } from "@/contracts/calculator/flow";
 import { useCalculatorFlow } from "@/hooks/calculator/useCalculatorFlow";
-import { useOfferBarPanelInView } from "@/hooks/calculator/useOfferBarPanelInView";
-import { resolveStepScreen } from "@/hooks/calculator/calculatorResolveStepScreen";
-import { navigateToCalculatorInquiry } from "@/hooks/calculator/calculatorInquiryNavigation";
+import { useOfferBarPanelInView } from "@/hooks/calculator/workspace/useOfferBarPanelInView";
+import { resolveStepScreen } from "@/hooks/calculator/workspace/calculatorResolveStepScreen";
+import { navigateToCalculatorInquiry } from "@/hooks/calculator/inquiry/calculatorInquiryNavigation";
 import {
   calculatorScrollBehavior,
   readPrefersReducedMotion,
-} from "@/hooks/calculator/calculatorFlowMotion";
+} from "@/hooks/calculator/flow/effects/calculatorFlowMotion";
+import { scrollCalculatorWorkspace } from "@/hooks/calculator/flow/effects/calculatorFlowStepDom";
 import { OfferBar } from "../../molecules/calculator/OfferBar";
 import { PromptDialog } from "../../molecules/calculator/PromptDialog";
 import { CalculatorWorkspaceBody } from "../../molecules/calculator/CalculatorWorkspaceBody";
@@ -32,6 +33,16 @@ export function CalculatorWorkspace(
   },
 ): ReactElement {
   const router = useRouter();
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      scrollCalculatorWorkspace();
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
   const flow = useCalculatorFlow({
     flowDefinitions: props.flowDefinitions,
     flows: props.flows,
@@ -95,6 +106,7 @@ export function CalculatorWorkspace(
         nextLabelBg={props.nextLabelBg}
         branchId={flow.branchId}
         activeFlow={activeFlow}
+        flowDefinition={flow.flowDefinition}
         stepScreen={stepScreen}
         isFinal={flow.isFinal}
         answers={flow.answers}

@@ -51,6 +51,10 @@ describe("bathroom flow content", () => {
     expect(catalog.itemsByCode["T04"]?.amountMinor).toBe(3500);
   });
 
+  it("finalBg includes priority offer copy for skip final screen", () => {
+    expect(flow.finalBg.priorityOfferBg.length).toBeGreaterThan(10);
+  });
+
   it("step 3 wires premium formats and epoxy grout on area", () => {
     const step = flow.steps[2];
     const format = step?.groups[0]?.options.find(
@@ -58,7 +62,15 @@ describe("bathroom flow content", () => {
     );
     expect(format?.baseCatalogCode).toBe("T01");
     expect(format?.quantityFrom).toBe("area");
-    const epoxy = step?.groups[1]?.options.find((o) => o.id === "groutEpoxy");
+    const grout = step?.groups[1];
+    expect(grout?.mode).toBe("exclusive");
+    const cement = grout?.options.find((o) => o.id === "groutCement");
+    expect(cement?.catalogCode).toBeUndefined();
+    expect(cement?.includedInPackage).toBe(true);
+    const tileFormat = step?.groups[0];
+    const standard = tileFormat?.options.find((o) => o.id === "formatStandard");
+    expect(standard?.includedInPackage).toBe(true);
+    const epoxy = grout?.options.find((o) => o.id === "groutEpoxy");
     expect(epoxy?.quantityFrom).toBe("area");
   });
 

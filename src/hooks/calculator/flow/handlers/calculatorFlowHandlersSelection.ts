@@ -2,12 +2,12 @@
  * @file selection handlers for calculator wizard.
  */
 
-import type { FlowAnswers } from "../../contracts/calculator/answers";
-import type { BranchId, FlowDefinition } from "../../contracts/calculator/flow";
-import type { FlowViewModel } from "../../contracts/calculator/viewModels";
-import type { CalculatorWizardStateSetters } from "./calculatorFlowTypes";
-import { useCalculatorFlowAnswers } from "./useCalculatorFlowAnswers";
-import { useCalculatorFlowSelect } from "./useCalculatorFlowSelect";
+import type { FlowAnswers } from "@/contracts/calculator/answers";
+import type { BranchId, FlowDefinition } from "@/contracts/calculator/flow";
+import type { FlowViewModel } from "@/contracts/calculator/viewModels";
+import type { CalculatorWizardStateSetters } from "../state/calculatorFlowTypes";
+import { useCalculatorFlowAnswers } from "../answers/useCalculatorFlowAnswers";
+import { useCalculatorFlowSelect } from "../answers/useCalculatorFlowSelect";
 
 /**
  * Selection, quantity, and escape handlers for the active step.
@@ -29,16 +29,21 @@ export function useCalculatorFlowHandlersSelection(input: {
   scheduleAutoAdvance: (
     definition: FlowDefinition,
     step: FlowViewModel["steps"][number],
+    groupId: string,
+    pickedOptionId: string,
   ) => void;
 }) {
-  const { select: applySelection, setQuantity, triggerEscape } =
-    useCalculatorFlowAnswers({
-      currentStep: input.currentStep,
-      flowDefinition: input.flowDefinition,
-      setAnswers: input.setAnswers,
-      setQuantityValues: input.setQuantityValues,
-      syncPromptAnswers: input.syncPromptAnswers,
-    });
+  const {
+    select: applySelection,
+    setQuantity,
+    triggerEscape,
+  } = useCalculatorFlowAnswers({
+    currentStep: input.currentStep,
+    flowDefinition: input.flowDefinition,
+    setAnswers: input.setAnswers,
+    setQuantityValues: input.setQuantityValues,
+    syncPromptAnswers: input.syncPromptAnswers,
+  });
 
   const select = useCalculatorFlowSelect({
     branchId: input.branchId,

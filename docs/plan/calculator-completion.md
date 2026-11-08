@@ -17,6 +17,10 @@ related:
 
 Execution checklist for agents. **No imports from or paths into `calculator-kit/`** — that folder is local scratch and will be removed; shipped truth is `content/`, `src/`, and this repo’s `docs/`.
 
+## QA / TDD (owner-reported bugs)
+
+Before fixing calculator UX or estimate behavior: add a **failing** test in `tests/site/calculator/bathroomRegression.test.ts` (or extend `tests/contracts/calculator/*` for pure logic). Use `bathroomFlowHarness.ts` for real `bathroom.json` + catalog. Run `pnpm exec vitest run tests/site/calculator tests/contracts/calculator`.
+
 ## Owner decisions (2026-11-08)
 
 | ID       | Decision                                                                                                        |

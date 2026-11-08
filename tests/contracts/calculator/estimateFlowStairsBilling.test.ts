@@ -24,6 +24,7 @@ describe("estimateFlow stair tread billing", () => {
       restartBg: "r",
       eyebrowBg: "b",
       photosHintBg: "p",
+      priorityOfferBg: "priority",
     },
     steps: [
       {

@@ -3,10 +3,10 @@
  */
 
 import { useCallback } from "react";
-import type { BranchId, FlowDefinition } from "../../contracts/calculator/flow";
-import type { FlowAnswers } from "../../contracts/calculator/answers";
-import { emptyFlowAnswers } from "../../contracts/calculator/answers";
-import type { CalculatorWizardStateSetters } from "./calculatorFlowTypes";
+import type { BranchId, FlowDefinition } from "@/contracts/calculator/flow";
+import type { FlowAnswers } from "@/contracts/calculator/answers";
+import { emptyFlowAnswers } from "@/contracts/calculator/answers";
+import type { CalculatorWizardStateSetters } from "../state/calculatorFlowTypes";
 
 function resetWizardProgress(input: CalculatorWizardStateSetters): void {
   input.setStepIndex(() => 0);

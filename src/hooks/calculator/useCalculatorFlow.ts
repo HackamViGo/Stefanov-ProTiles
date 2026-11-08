@@ -3,10 +3,10 @@
  */
 "use client";
 
-import type { UseCalculatorFlowProps } from "./calculatorFlowTypes";
-import { useCalculatorFlowState } from "./useCalculatorFlowState";
+import type { UseCalculatorFlowProps } from "./flow/state/calculatorFlowTypes";
+import { useCalculatorFlowState } from "./flow/state/useCalculatorFlowState";
 
-export type { UseCalculatorFlowProps } from "./calculatorFlowTypes";
+export type { UseCalculatorFlowProps } from "./flow/state/calculatorFlowTypes";
 
 /**
  * Wizard hook for one calculator branch.

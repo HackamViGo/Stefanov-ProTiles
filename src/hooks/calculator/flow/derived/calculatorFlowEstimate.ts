@@ -2,15 +2,15 @@
  * @file maps pure estimate results to calculator UI view models.
  */
 
-import type { FlowDefinition } from "../../contracts/calculator/flow";
-import type { FlowAnswers } from "../../contracts/calculator/answers";
+import type { FlowDefinition } from "@/contracts/calculator/flow";
+import type { FlowAnswers } from "@/contracts/calculator/answers";
 import type {
   CalculatorCatalog,
   CalculatorDisplayLabels,
-} from "../../contracts/calculator/catalog";
-import { estimateFlow } from "../../contracts/calculator/estimateFlow";
-import { mapEstimateViewModel } from "../../contracts/calculator/mapEstimateViewModel";
-import type { EstimateViewModel, FlowViewModel } from "../../contracts/calculator/viewModels";
+} from "@/contracts/calculator/catalog";
+import { estimateFlow } from "@/contracts/calculator/estimateFlow";
+import { mapEstimateViewModel } from "@/contracts/calculator/mapEstimateViewModel";
+import type { EstimateViewModel, FlowViewModel } from "@/contracts/calculator/viewModels";
 
 /**
  * Maps numeric quantities to string values for controlled inputs.

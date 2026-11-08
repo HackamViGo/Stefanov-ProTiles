@@ -92,7 +92,10 @@ describe("buildFlowViewModel", () => {
     expect(byId["inspect"]?.badge).toBe("inspection");
     expect(byId["gift"]?.badge).toBe("gift");
     expect(byId["incl"]?.badge).toBe("included");
-    expect(byId["from"]?.priceHintBg).toContain(pricingLabels.catalog.prefixFrom);
+    expect(byId["incl"]?.badgeLabelBg).toBe(calculatorLabels.badges.included);
+    expect(byId["from"]?.priceHintBg).toContain(
+      pricingLabels.catalog.prefixFrom,
+    );
   });
 
   it("maps estimateFlow line kinds and escape effects through buildEstimateViewModel", () => {
@@ -168,7 +171,9 @@ describe("buildFlowViewModel", () => {
       demoCalculatorLabels,
     );
     expect(pricedVm.totalLabelBg).toBeDefined();
-    expect(pricedVm.lines.some((line) => line.badge === "quotation")).toBe(true);
+    expect(pricedVm.lines.some((line) => line.badge === "quotation")).toBe(
+      true,
+    );
 
     const skipAnswers: FlowAnswers = {
       selected: { g2: ["lateOpt"] },

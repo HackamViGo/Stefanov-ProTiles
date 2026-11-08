@@ -12,7 +12,8 @@
     "disclaimerBg": "Само труд · от-цени · финална оферта след безплатен оглед.",
     "restartBg": "Нова калкулация",
     "eyebrowBg": "Баня",
-    "photosHintBg": "Прикачи снимки на обекта"
+    "photosHintBg": "Прикачи снимки на обекта",
+    "priorityOfferBg": "Приоритетен преглед: Благодарим ви, че отделихте време — заявката ви се разглежда с приоритет."
   },
   "steps": [
     {
@@ -102,6 +103,12 @@
               "titleBg": "Къртене на стара замазка до 5 см",
               "catalogCode": "R03",
               "unit": "m2"
+            },
+            {
+              "id": "demolitionNone",
+              "kind": "choice",
+              "titleBg": "Няма нужда от къртене",
+              "clearsGroup": true
             }
           ]
         }
@@ -140,7 +147,8 @@
               "id": "formatStandard",
               "kind": "choice",
               "titleBg": "Стандартен формат",
-              "descriptionBg": "До 60 см — включено в пакета"
+              "descriptionBg": "До 60 см",
+              "includedInPackage": true
             },
             {
               "id": "format60x120",
@@ -177,17 +185,17 @@
         {
           "id": "grout",
           "titleBg": "Фуга",
-          "mode": "multiple",
+          "mode": "exclusive",
           "options": [
             {
               "id": "groutCement",
-              "kind": "toggle",
+              "kind": "choice",
               "titleBg": "Циментова фуга (стандарт)",
-              "catalogCode": "F01"
+              "includedInPackage": true
             },
             {
               "id": "groutEpoxy",
-              "kind": "toggle",
+              "kind": "choice",
               "titleBg": "Епоксидна/реактивна фуга",
               "descriptionBg": "На номиналната площ от лентата",
               "catalogCode": "F02",

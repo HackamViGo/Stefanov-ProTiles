@@ -7,7 +7,7 @@ import {
   CALCULATOR_AUTO_ADVANCE_MS,
   calculatorAutoAdvanceDelayMs,
   calculatorScrollBehavior,
-} from "@/hooks/calculator/calculatorFlowMotion";
+} from "@/hooks/calculator/flow/effects/calculatorFlowMotion";
 
 describe("calculatorFlowMotion", () => {
   it("uses 300 ms auto-advance when motion is allowed", () => {

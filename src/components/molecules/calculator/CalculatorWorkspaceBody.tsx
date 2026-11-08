@@ -66,18 +66,20 @@ export function CalculatorWorkspaceBody(
           />
         </div>
       ) : null}
-      {props.activeFlow !== null && props.isFinal ? (
+      {props.activeFlow !== null &&
+      props.isFinal &&
+      props.flowDefinition !== null ? (
         <CalculatorWorkspaceFinal
           flow={props.activeFlow}
+          flowDefinition={props.flowDefinition}
+          answers={props.answers}
           estimate={props.estimate}
           badgeLabels={props.displayLabels.badges}
           moreLinesSuffixBg={props.copy.offerMoreLinesSuffixBg}
-          backLabelBg={props.backLabelBg}
           finalChannels={props.copy.finalChannels}
           contactPhone={props.contactPhone}
           onRestart={props.onRestart}
           onInquiry={props.onInquiry}
-          onBack={props.onBack}
         />
       ) : null}
     </div>

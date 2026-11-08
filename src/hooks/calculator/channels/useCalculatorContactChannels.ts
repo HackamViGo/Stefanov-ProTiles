@@ -4,14 +4,14 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
-import { joinCalculatorChannelSummary } from "../../contracts/calculator/calculatorChannelSummary";
+import { joinCalculatorChannelSummary } from "@/contracts/calculator/calculatorChannelSummary";
 import {
   buildTelUrl,
   buildViberChatUrl,
   buildWhatsAppClickUrl,
   digitsForWaMe,
   toE164Phone,
-} from "../../contracts/calculator/contactChannelUrls";
+} from "@/contracts/calculator/contactChannelUrls";
 import { copyCalculatorChannelSummary } from "./calculatorChannelClipboard";
 
 type ChannelInput = {

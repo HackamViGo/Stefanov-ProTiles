@@ -13,7 +13,10 @@ import type { FlowDefinition, GroupDefinition, OptionDefinition } from "./flow";
  * @param matches - Whether the escape is active for current answers.
  * @returns Step index to cap at, or undefined.
  */
-function capIndexWhenEscape(matches: boolean, stepIndex: number): number | undefined {
+function capIndexWhenEscape(
+  matches: boolean,
+  stepIndex: number,
+): number | undefined {
   return matches ? stepIndex : undefined;
 }
 
@@ -25,6 +28,32 @@ function capIndexWhenEscape(matches: boolean, stepIndex: number): number | undef
  * @param stepIndex - Index of the step containing the group.
  * @returns Step index to cap at, or undefined.
  */
+/**
+ * Whether any selected option on the flow requests jump to final.
+ *
+ * @param flow - Branch flow definition.
+ * @param answers - Current wizard answers.
+ * @returns True when `routesToFinal` is active on a selected option.
+ */
+export function selectionRequestsFinal(
+  flow: FlowDefinition,
+  answers: FlowAnswers,
+): boolean {
+  for (let stepIndex = 0; stepIndex < flow.steps.length; stepIndex += 1) {
+    const step = flow.steps[stepIndex];
+    if (step === undefined) {
+      continue;
+    }
+    for (const group of step.groups) {
+      const cap = capIndexFromGroupSelection(group, answers, stepIndex);
+      if (cap !== undefined) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 function capIndexFromGroupSelection(
   group: GroupDefinition,
   answers: FlowAnswers,
@@ -89,7 +118,10 @@ function applyStepCaps(
  * @param answers - Current answers.
  * @returns Inclusive last step index.
  */
-export function resolveLastStepIndex(flow: FlowDefinition, answers: FlowAnswers): number {
+export function resolveLastStepIndex(
+  flow: FlowDefinition,
+  answers: FlowAnswers,
+): number {
   let last = flow.steps.length - 1;
   for (let stepIndex = 0; stepIndex < flow.steps.length; stepIndex += 1) {
     last = applyStepCaps(flow, answers, stepIndex, last);
@@ -202,4 +234,31 @@ export function buildMeasures(
     }
   }
   return measures;
+}
+
+/**
+ * Resolves auto-advance target after an exclusive pick on an auto step.
+ *
+ * @param flow - Branch flow definition.
+ * @param stepIndex - Active step index.
+ * @param groupId - Group that received the pick.
+ * @param pickedOptionId - Option id from the click (not stale React state).
+ * @returns Whether to open final or advance one step.
+ */
+export function resolveAutoStepAdvance(
+  flow: FlowDefinition,
+  stepIndex: number,
+  groupId: string,
+  pickedOptionId: string,
+): "final" | "next" {
+  const step = flow.steps[stepIndex];
+  const group = step?.groups.find((entry) => entry.id === groupId);
+  const option = group?.options.find((entry) => entry.id === pickedOptionId);
+  if (option?.routesToFinal === true) {
+    return "final";
+  }
+  if (stepIndex >= flow.steps.length - 1) {
+    return "final";
+  }
+  return "next";
 }

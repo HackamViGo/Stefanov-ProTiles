@@ -36,6 +36,8 @@ export type FinalCopy = {
   eyebrowBg: string;
   /** Label-only hint for photos on the final screen (Q21). */
   photosHintBg: string;
+  /** Empty-offer message when the flow ends on a routesToFinal skip. */
+  priorityOfferBg: string;
 };
 
 /** Parsed flow from content/calculator/<branch>.json. */
@@ -130,6 +132,10 @@ export type OptionDefinition = {
   baseCatalogCode?: string;
   /** Choice-only: jump to final after this pick. */
   routesToFinal?: boolean;
+  /** When true, selecting clears other options and quantities in the same group. */
+  clearsGroup?: boolean;
+  /** Choice/toggle: show included badge without a separate catalog offer line. */
+  includedInPackage?: boolean;
 };
 
 /** Escape control below options. */

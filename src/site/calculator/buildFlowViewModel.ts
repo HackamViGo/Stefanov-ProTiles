@@ -64,7 +64,7 @@ function applyCatalogPricing(
   }
   if (item.laborPriceKind === "included_in_package") {
     view.badge = "included";
-    view.badgeLabelBg = calculatorLabels.catalog.includedInPackage;
+    view.badgeLabelBg = calculatorLabels.badges.included;
     return;
   }
   if (item.laborPriceKind === "complimentary_labor") {
@@ -121,6 +121,10 @@ function buildOptionViewModel(
   }
   if (option.unit !== undefined) {
     view.unitLabelBg = calculatorLabels.units[option.unit];
+  }
+  if (option.includedInPackage === true) {
+    view.badge = "included";
+    view.badgeLabelBg = calculatorLabels.badges.included;
   }
   if (option.catalogCode !== undefined) {
     const item = catalogItemForCode(catalog, option.catalogCode);

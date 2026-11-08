@@ -2,14 +2,14 @@
  * @file event handlers composed on top of wizard core state.
  */
 
-import type { BranchId, FlowDefinition } from "../../contracts/calculator/flow";
-import type { FlowAnswers } from "../../contracts/calculator/answers";
-import type { FlowViewModel } from "../../contracts/calculator/viewModels";
-import type { CalculatorWizardStateSetters } from "./calculatorFlowTypes";
-import { useCalculatorAutoAdvance } from "./useCalculatorFlowNavigation";
-import { useCalculatorFlowBranchNav } from "./useCalculatorFlowBranchNav";
+import type { BranchId, FlowDefinition } from "@/contracts/calculator/flow";
+import type { FlowAnswers } from "@/contracts/calculator/answers";
+import type { FlowViewModel } from "@/contracts/calculator/viewModels";
+import type { CalculatorWizardStateSetters } from "../state/calculatorFlowTypes";
+import { useCalculatorAutoAdvance } from "../navigation/useCalculatorFlowNavigation";
+import { useCalculatorFlowBranchNav } from "../navigation/useCalculatorFlowBranchNav";
 import { useCalculatorFlowHandlersSelection } from "./calculatorFlowHandlersSelection";
-import { useCalculatorFlowPrompt } from "./useCalculatorFlowPrompt";
+import { useCalculatorFlowPrompt } from "../navigation/useCalculatorFlowPrompt";
 
 /**
  * Wires selection, quantity, escape, and navigation handlers.
@@ -17,18 +17,19 @@ import { useCalculatorFlowPrompt } from "./useCalculatorFlowPrompt";
  * @param input - Wizard state setters and step context.
  * @returns Event handlers for the workspace UI.
  */
-export function useCalculatorFlowHandlers(input: {
-  branchId: BranchId | null;
-  stepIndex: number;
-  isFinal: boolean;
-  canGoNext: boolean;
-  flowDefinition: FlowDefinition | null;
-  currentStep: FlowViewModel["steps"][number] | null;
-  answers: FlowAnswers;
-  flowDefinitions: Record<BranchId, FlowDefinition>;
-} & CalculatorWizardStateSetters) {
+export function useCalculatorFlowHandlers(
+  input: {
+    branchId: BranchId | null;
+    stepIndex: number;
+    isFinal: boolean;
+    canGoNext: boolean;
+    flowDefinition: FlowDefinition | null;
+    currentStep: FlowViewModel["steps"][number] | null;
+    answers: FlowAnswers;
+    flowDefinitions: Record<BranchId, FlowDefinition>;
+  } & CalculatorWizardStateSetters,
+) {
   const { scheduleAutoAdvance, clearAdvanceTimer } = useCalculatorAutoAdvance({
-    answers: input.answers,
     stepIndex: input.stepIndex,
     setStepIndex: input.setStepIndex,
     setIsFinal: input.setIsFinal,

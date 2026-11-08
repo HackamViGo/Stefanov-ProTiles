@@ -72,6 +72,12 @@ function assignOptionalOptionFields(
   if (record["routesToFinal"] === true) {
     option.routesToFinal = true;
   }
+  if (record["clearsGroup"] === true) {
+    option.clearsGroup = true;
+  }
+  if (record["includedInPackage"] === true) {
+    option.includedInPackage = true;
+  }
 }
 
 function assertQuantityCatalogMeasureExclusivity(
@@ -108,7 +114,12 @@ function assertChoiceRoutingWhenNoCatalog(
   if (allowAnswerOnly || option.kind !== "choice") {
     return;
   }
-  if (option.routesToFinal === true || option.catalogCode !== undefined) {
+  if (
+    option.routesToFinal === true ||
+    option.catalogCode !== undefined ||
+    option.clearsGroup === true ||
+    option.includedInPackage === true
+  ) {
     return;
   }
   const hasRouting =
@@ -116,7 +127,7 @@ function assertChoiceRoutingWhenNoCatalog(
   if (hasRouting) {
     return;
   }
-  // Selection still updates `selected`; not a decoration card.
+  throw new Error(`${path} must affect routing, pricing, or package status`);
 }
 
 function validateOptionRules(

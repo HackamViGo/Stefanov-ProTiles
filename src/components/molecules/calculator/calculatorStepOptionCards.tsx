@@ -53,7 +53,11 @@ export function CalculatorStepOptionCards(props: {
               option={option}
               selected={selected}
               onToggle={() => {
-                props.onSelect(props.group.id, option.id, false);
+                props.onSelect(
+                  props.group.id,
+                  option.id,
+                  props.group.mode === "exclusive",
+                );
               }}
             />
           );

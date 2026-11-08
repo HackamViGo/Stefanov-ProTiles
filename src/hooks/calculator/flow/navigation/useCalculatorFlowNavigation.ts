@@ -3,14 +3,18 @@
  */
 
 import { useCallback, useEffect, useRef } from "react";
-import type { FlowDefinition } from "../../contracts/calculator/flow";
-import type { FlowAnswers } from "../../contracts/calculator/answers";
-import { skipAfterStepIndex } from "../../contracts/calculator/estimateFlowRouting";
-import type { FlowViewModel } from "../../contracts/calculator/viewModels";
+import type { FlowDefinition } from "@/contracts/calculator/flow";
+import type { FlowAnswers } from "@/contracts/calculator/answers";
+import {
+  resolveAutoStepAdvance,
+  selectionRequestsFinal,
+} from "@/contracts/calculator/estimateFlowNavigation";
+import { skipAfterStepIndex } from "@/contracts/calculator/estimateFlowRouting";
+import type { FlowViewModel } from "@/contracts/calculator/viewModels";
 import {
   calculatorAutoAdvanceDelayMs,
   readPrefersReducedMotion,
-} from "./calculatorFlowMotion";
+} from "../effects/calculatorFlowMotion";
 
 type CurrentStep = FlowViewModel["steps"][number];
 
@@ -21,12 +25,10 @@ type CurrentStep = FlowViewModel["steps"][number];
  * @returns Auto-advance scheduler and timer cleanup.
  */
 export function useCalculatorAutoAdvance({
-  answers,
   stepIndex,
   setStepIndex,
   setIsFinal,
 }: {
-  answers: FlowAnswers;
   stepIndex: number;
   setStepIndex: (update: (index: number) => number) => void;
   setIsFinal: (value: boolean) => void;
@@ -34,6 +36,8 @@ export function useCalculatorAutoAdvance({
   scheduleAutoAdvance: (
     definition: FlowDefinition,
     step: CurrentStep,
+    groupId: string,
+    pickedOptionId: string,
   ) => void;
   clearAdvanceTimer: () => void;
 } {
@@ -49,7 +53,12 @@ export function useCalculatorAutoAdvance({
   useEffect(() => clearAdvanceTimer, [clearAdvanceTimer]);
 
   const scheduleAutoAdvance = useCallback(
-    (definition: FlowDefinition, step: CurrentStep) => {
+    (
+      definition: FlowDefinition,
+      step: CurrentStep,
+      groupId: string,
+      pickedOptionId: string,
+    ) => {
       if (step.advance !== "auto") {
         return;
       }
@@ -57,21 +66,20 @@ export function useCalculatorAutoAdvance({
       const delay = calculatorAutoAdvanceDelayMs(readPrefersReducedMotion());
       advanceTimer.current = setTimeout(() => {
         advanceTimer.current = null;
-        const group = step.groups[0];
-        const optionId = group ? (answers.selected[group.id]?.[0]) : undefined;
-        const option = group?.options.find((row) => row.id === optionId);
-        if (option?.routesToFinal === true) {
-          setIsFinal(true);
-          return;
-        }
-        if (stepIndex >= definition.steps.length - 1) {
+        const target = resolveAutoStepAdvance(
+          definition,
+          stepIndex,
+          groupId,
+          pickedOptionId,
+        );
+        if (target === "final") {
           setIsFinal(true);
           return;
         }
         setStepIndex((index) => index + 1);
       }, delay);
     },
-    [answers.selected, clearAdvanceTimer, setIsFinal, setStepIndex, stepIndex],
+    [clearAdvanceTimer, setIsFinal, setStepIndex, stepIndex],
   );
 
   return { scheduleAutoAdvance, clearAdvanceTimer };
@@ -89,6 +97,10 @@ export function advanceCalculatorStep(input: {
   setIsFinal: (value: boolean) => void;
   setStepIndex: (update: (index: number) => number) => void;
 }): void {
+  if (selectionRequestsFinal(input.flowDefinition, input.answers)) {
+    input.setIsFinal(true);
+    return;
+  }
   if (skipAfterStepIndex(input.flowDefinition, input.answers) !== undefined) {
     input.setIsFinal(true);
     return;

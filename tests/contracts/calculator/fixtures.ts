@@ -52,6 +52,7 @@ export const contractEmptyFinal: FlowDefinition["finalBg"] = {
   restartBg: "restart",
   eyebrowBg: "eyebrow",
   photosHintBg: "photos",
+  priorityOfferBg: "priority",
 };
 
 /**

@@ -7,9 +7,9 @@ import type {
   FlowViewModel,
 } from "@/contracts/calculator/viewModels";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
-import type { BranchId } from "@/contracts/calculator/flow";
+import type { BranchId, FlowDefinition } from "@/contracts/calculator/flow";
 import type { CalculatorPageViewModel } from "@/contracts/calculatorPage";
-import type { StepScreen } from "@/hooks/calculator/calculatorResolveStepScreen";
+import type { StepScreen } from "@/hooks/calculator/workspace/calculatorResolveStepScreen";
 
 /** Wizard state and callbacks for the workspace column. */
 export type CalculatorWorkspaceBodyProps = {
@@ -25,6 +25,8 @@ export type CalculatorWorkspaceBodyProps = {
   branchId: BranchId | null;
   /** Loaded flow view model for the active branch. */
   activeFlow: FlowViewModel | null;
+  /** Parsed flow for the active branch. */
+  flowDefinition: FlowDefinition | null;
   /** Current step screen, or null on picker or final. */
   stepScreen: StepScreen | null;
   /** Whether the wizard shows the final offer screen. */

@@ -17,7 +17,7 @@ export function PromptDialog(props: {
   prompt: PromptDefinition | null;
   onAnswer: (answer: "yes" | "no") => void;
   onDismiss: () => void;
-}): ReactElement | null {
+}): ReactElement {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
@@ -38,51 +38,48 @@ export function PromptDialog(props: {
     }
   }, [props.prompt]);
 
-  if (props.prompt === null) {
-    return (
-      <dialog ref={dialogRef} className="calculator-prompt" aria-hidden>
-        <div className="calculator-prompt__panel" />
-      </dialog>
-    );
-  }
-
   const { prompt } = props;
 
   return (
     <dialog
       ref={dialogRef}
       className="calculator-prompt"
+      aria-hidden={prompt === null}
       onCancel={(event) => {
         event.preventDefault();
         props.onDismiss();
       }}
     >
-      <div className="calculator-prompt__panel">
-        <h2 ref={titleRef} className="calculator-prompt__title" tabIndex={-1}>
-          {prompt.titleBg}
-        </h2>
-        <p className="calculator-prompt__body">{prompt.bodyBg}</p>
-        <div className="calculator-prompt__actions">
-          <Button
-            variant="primary"
-            type="button"
-            onClick={() => {
-              props.onAnswer("yes");
-            }}
-          >
-            {prompt.yesBg}
-          </Button>
-          <Button
-            variant="secondary"
-            type="button"
-            onClick={() => {
-              props.onAnswer("no");
-            }}
-          >
-            {prompt.noBg}
-          </Button>
+      {prompt !== null ? (
+        <div className="calculator-prompt__panel">
+          <h2 ref={titleRef} className="calculator-prompt__title" tabIndex={-1}>
+            {prompt.titleBg}
+          </h2>
+          <p className="calculator-prompt__body">{prompt.bodyBg}</p>
+          <div className="calculator-prompt__actions">
+            <Button
+              variant="primary"
+              type="button"
+              onClick={() => {
+                props.onAnswer("yes");
+              }}
+            >
+              {prompt.yesBg}
+            </Button>
+            <Button
+              variant="secondary"
+              type="button"
+              onClick={() => {
+                props.onAnswer("no");
+              }}
+            >
+              {prompt.noBg}
+            </Button>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="calculator-prompt__panel" />
+      )}
     </dialog>
   );
 }

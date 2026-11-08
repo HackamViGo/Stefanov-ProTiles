@@ -26,6 +26,7 @@ const FINAL_COPY_KEYS = [
   "restartBg",
   "eyebrowBg",
   "photosHintBg",
+  "priorityOfferBg",
 ] as const;
 
 function parseFinalCopy(
@@ -53,6 +54,7 @@ function parseFinalCopy(
     restartBg: final["restartBg"] as string,
     eyebrowBg: final["eyebrowBg"] as string,
     photosHintBg: final["photosHintBg"] as string,
+    priorityOfferBg: final["priorityOfferBg"] as string,
   };
 }
 

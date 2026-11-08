@@ -4,6 +4,8 @@
 "use client";
 
 import type { ReactElement } from "react";
+import type { FlowAnswers } from "@/contracts/calculator/answers";
+import type { FlowDefinition } from "@/contracts/calculator/flow";
 import type {
   FlowViewModel,
   EstimateViewModel,
@@ -13,7 +15,7 @@ import type {
   CalculatorFinalChannelsCopy,
   CalculatorPageViewModel,
 } from "@/contracts/calculatorPage";
-import { useCalculatorContactChannels } from "@/hooks/calculator/useCalculatorContactChannels";
+import { useCalculatorContactChannels } from "@/hooks/calculator/channels/useCalculatorContactChannels";
 import { ContactChooser } from "./ContactChooser";
 import { FinalOffer } from "./FinalOffer";
 
@@ -24,15 +26,15 @@ import { FinalOffer } from "./FinalOffer";
  */
 export function CalculatorWorkspaceFinal(props: {
   flow: FlowViewModel;
+  flowDefinition: FlowDefinition;
+  answers: FlowAnswers;
   estimate: EstimateViewModel;
   badgeLabels: CalculatorDisplayLabels["badges"];
   moreLinesSuffixBg: string;
-  backLabelBg: string;
   finalChannels: CalculatorFinalChannelsCopy;
   contactPhone: CalculatorPageViewModel["contactPhone"];
   onRestart: () => void;
   onInquiry: () => void;
-  onBack: () => void;
 }): ReactElement {
   const channels = useCalculatorContactChannels({
     phone: props.contactPhone,
@@ -47,10 +49,11 @@ export function CalculatorWorkspaceFinal(props: {
   return (
     <FinalOffer
       flow={props.flow}
+      flowDefinition={props.flowDefinition}
+      answers={props.answers}
       estimate={props.estimate}
       badgeLabels={props.badgeLabels}
       moreLinesSuffixBg={props.moreLinesSuffixBg}
-      backLabelBg={props.backLabelBg}
       photosSendLabelBg={props.finalChannels.photosSendLabelBg}
       channelsDisabled={!channels.canUseChannels}
       channelChooser={
@@ -75,7 +78,6 @@ export function CalculatorWorkspaceFinal(props: {
       }}
       onRestart={props.onRestart}
       onInquiry={props.onInquiry}
-      onBack={props.onBack}
     />
   );
 }

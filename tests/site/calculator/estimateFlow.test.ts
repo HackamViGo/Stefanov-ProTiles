@@ -2,39 +2,13 @@
  * @file estimateFlow pure function tests.
  */
 
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { emptyFlowAnswers } from "../../../src/contracts/calculator/answers";
 import { estimateFlow } from "../../../src/contracts/calculator/estimateFlow";
-import { parseFlow } from "../../../src/site/calculator/parseFlow";
-import {
-  buildCalculatorCatalog,
-  buildCalculatorDisplayLabels,
-} from "../../../src/site/calculator/buildCalculatorCatalog";
-import type { PricingCatalog } from "../../../src/site/pricing/pricingTypes";
-import type { PricingDisplayLabels } from "../../../src/site/pricing/pricingDisplayLabels";
-
-function loadCatalog(): ReturnType<typeof buildCalculatorCatalog> {
-  const raw = JSON.parse(
-    readFileSync("content/list-of-prices.json", "utf8"),
-  ) as PricingCatalog;
-  return buildCalculatorCatalog(raw);
-}
-
-function loadLabels(): ReturnType<typeof buildCalculatorDisplayLabels> {
-  const raw = JSON.parse(
-    readFileSync("content/pricing-display-labels.json", "utf8"),
-  ) as PricingDisplayLabels;
-  return buildCalculatorDisplayLabels(raw);
-}
+import { bathroomAnswers, loadBathroomHarness } from "./bathroomFlowHarness";
 
 describe("estimateFlow bathroom", () => {
-  const catalog = loadCatalog();
-  const labels = loadLabels();
-  const flowRaw: unknown = JSON.parse(
-    readFileSync("content/calculator/bathroom.json", "utf8"),
-  );
-  const flow = parseFlow(flowRaw, catalog);
+  const { flow, catalog, labels } = loadBathroomHarness();
 
   it("starts with no total", () => {
     const estimate = estimateFlow(flow, catalog, labels, emptyFlowAnswers());
@@ -43,7 +17,7 @@ describe("estimateFlow bathroom", () => {
   });
 
   it("adds package line for B01", () => {
-    const answers = emptyFlowAnswers();
+    const answers = bathroomAnswers();
     answers.selected["developedBand"] = ["bandSmall"];
     const estimate = estimateFlow(flow, catalog, labels, answers);
     expect(estimate.totalMinor).toBe(125_000);
@@ -53,16 +27,16 @@ describe("estimateFlow bathroom", () => {
   });
 
   it("exposes band measureValue as area measure", () => {
-    const answers = emptyFlowAnswers();
+    const answers = bathroomAnswers();
     answers.selected["developedBand"] = ["bandMedium"];
     const estimate = estimateFlow(flow, catalog, labels, answers);
-    expect(estimate.lines.find((line) => line.id === "bandMedium")?.noteBg).toBe(
-      "25 m²",
-    );
+    expect(
+      estimate.lines.find((line) => line.id === "bandMedium")?.noteBg,
+    ).toBe("25 m²");
   });
 
   it("adds debris R05 line after prompt yes", () => {
-    const answers = emptyFlowAnswers();
+    const answers = bathroomAnswers();
     answers.selected["demolitionItems"] = ["demolishWalls"];
     answers.quantities["demolishWalls"] = 4;
     answers.prompts["debris"] = "yes";
@@ -72,14 +46,14 @@ describe("estimateFlow bathroom", () => {
   });
 
   it("adds B08 package at 2000 EUR", () => {
-    const answers = emptyFlowAnswers();
+    const answers = bathroomAnswers();
     answers.selected["developedBand"] = ["bandLarge"];
     const estimate = estimateFlow(flow, catalog, labels, answers);
     expect(estimate.totalMinor).toBe(200_000);
   });
 
   it("adds inspection line for bandOther (B07)", () => {
-    const answers = emptyFlowAnswers();
+    const answers = bathroomAnswers();
     answers.selected["developedBand"] = ["bandOther"];
     const estimate = estimateFlow(flow, catalog, labels, answers);
     const line = estimate.lines.find((entry) => entry.id === "bandOther");
@@ -88,7 +62,7 @@ describe("estimateFlow bathroom", () => {
   });
 
   it("adds inspection escape on developed area unknown", () => {
-    const answers = emptyFlowAnswers();
+    const answers = bathroomAnswers();
     answers.escapes = ["areaUnknown"];
     const estimate = estimateFlow(flow, catalog, labels, answers);
     const escapeLine = estimate.lines.find((line) => line.id === "areaUnknown");
@@ -96,10 +70,12 @@ describe("estimateFlow bathroom", () => {
   });
 
   it("adds inspection escape line", () => {
-    const answers = emptyFlowAnswers();
+    const answers = bathroomAnswers();
     answers.escapes = ["demolitionUnknown"];
     const estimate = estimateFlow(flow, catalog, labels, answers);
-    const escapeLine = estimate.lines.find((line) => line.id === "demolitionUnknown");
+    const escapeLine = estimate.lines.find(
+      (line) => line.id === "demolitionUnknown",
+    );
     expect(escapeLine?.badge).toBe("inspection");
     expect(escapeLine?.group).toBe("after");
   });

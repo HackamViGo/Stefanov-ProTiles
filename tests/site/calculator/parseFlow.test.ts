@@ -13,6 +13,37 @@ describe("parseFlow", () => {
     expect(flow.steps).toHaveLength(1);
   });
 
+  it("parses includedInPackage on choice options", () => {
+    const raw = minimalFlowRaw({
+      steps: [
+        {
+          id: "s1",
+          questionBg: "Q",
+          advance: "manual",
+          requiredGroups: [],
+          groups: [
+            {
+              id: "g",
+              mode: "exclusive",
+              options: [
+                {
+                  id: "incl",
+                  kind: "choice",
+                  titleBg: "Included",
+                  includedInPackage: true,
+                },
+                fillerChoice("other", "Other"),
+              ],
+            },
+          ],
+        },
+      ],
+    });
+    const flow = parseFlow(raw, demoCatalog);
+    const option = flow.steps[0]?.groups[0]?.options[0];
+    expect(option?.includedInPackage).toBe(true);
+  });
+
   it("rejects an invalid branch id", () => {
     expect(() =>
       parseFlow(minimalFlowRaw({ id: "kitchen" }), demoCatalog),
@@ -86,7 +117,9 @@ describe("parseFlow", () => {
         },
       ],
     });
-    expect(() => parseFlow(raw, demoCatalog)).toThrow(/unknown catalog code NOPE/);
+    expect(() => parseFlow(raw, demoCatalog)).toThrow(
+      /unknown catalog code NOPE/,
+    );
   });
 
   it("rejects quantity unit mismatch with catalog", () => {
@@ -144,7 +177,9 @@ describe("parseFlow", () => {
         },
       ],
     });
-    expect(() => parseFlow(raw, demoCatalog)).toThrow(/options count must be 2\.\.6/);
+    expect(() => parseFlow(raw, demoCatalog)).toThrow(
+      /options count must be 2\.\.6/,
+    );
   });
 
   it("rejects two groups without titleBg on each group", () => {
@@ -206,7 +241,9 @@ describe("parseFlow", () => {
         },
       ],
     });
-    expect(() => parseFlow(raw, demoCatalog)).toThrow(/auto advance cannot include quantity/);
+    expect(() => parseFlow(raw, demoCatalog)).toThrow(
+      /auto advance cannot include quantity/,
+    );
   });
 
   it("requires nextHintBg when requiredGroups is set", () => {
@@ -261,7 +298,9 @@ describe("parseFlow", () => {
         },
       ],
     });
-    expect(() => parseFlow(raw, demoCatalog)).toThrow(/cannot have both catalogCode and measureId/);
+    expect(() => parseFlow(raw, demoCatalog)).toThrow(
+      /cannot have both catalogCode and measureId/,
+    );
   });
 
   it("rejects quantityFrom pointing at an undefined measureId", () => {
@@ -291,7 +330,9 @@ describe("parseFlow", () => {
         },
       ],
     });
-    expect(() => parseFlow(raw, demoCatalog)).toThrow(/quantityFrom missingMeasure/);
+    expect(() => parseFlow(raw, demoCatalog)).toThrow(
+      /quantityFrom missingMeasure/,
+    );
   });
 
   it("allows a measure-only group with one quantity option", () => {
@@ -344,7 +385,9 @@ describe("parseFlow", () => {
         },
       ],
     });
-    expect(() => parseFlow(raw, demoCatalog)).toThrow(/must affect routing/);
+    expect(() => parseFlow(raw, demoCatalog)).toThrow(
+      /must affect routing, pricing, or package status/,
+    );
   });
 
   it("parses escape effects", () => {

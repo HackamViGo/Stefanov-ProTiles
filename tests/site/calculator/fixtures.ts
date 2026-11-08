@@ -21,6 +21,7 @@ export const stubFinalBg: FlowDefinition["finalBg"] = {
   restartBg: "Отначало",
   eyebrowBg: "Етикет",
   photosHintBg: "Прикачи снимки на обекта",
+  priorityOfferBg: "Приоритетен преглед",
 };
 
 /**
@@ -131,7 +132,8 @@ const stubPricingLabels: PricingDisplayLabels = {
   },
 };
 
-export const demoCalculatorLabels = buildCalculatorDisplayLabels(stubPricingLabels);
+export const demoCalculatorLabels =
+  buildCalculatorDisplayLabels(stubPricingLabels);
 
 type RawFlow = Record<string, unknown>;
 

@@ -5,6 +5,7 @@
 
 import type { FlowAnswers } from "./answers";
 import type { FlowDefinition } from "./flow";
+import { coerceExclusiveGroupSelections } from "./groupSelection";
 import { collectEstimateLines } from "./estimateFlowCollect";
 import { buildMeasures, resolveLastStepIndex } from "./estimateFlowNavigation";
 import { buildEstimateResult } from "./estimateFlowTotals";
@@ -27,13 +28,14 @@ export function estimateFlow(
   labels: CalculatorDisplayLabels,
   answers: FlowAnswers,
 ): Estimate {
-  const measures = buildMeasures(flow, answers);
-  const lastStepIndex = resolveLastStepIndex(flow, answers);
+  const normalized = coerceExclusiveGroupSelections(flow, answers);
+  const measures = buildMeasures(flow, normalized);
+  const lastStepIndex = resolveLastStepIndex(flow, normalized);
   const lines = collectEstimateLines({
     flow,
     catalog,
     labels,
-    answers,
+    answers: normalized,
     measures,
     lastStepIndex,
   });
