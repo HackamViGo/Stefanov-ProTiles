@@ -24,12 +24,12 @@ Names are English. No spaces, no Cyrillic, no underscores. No abbreviations: not
 
 Use the right name in the right layer. Do not rename the public marketing brand to match the GitHub slug.
 
-| Layer | Canonical name | Example |
-| ----- | -------------- | ------- |
-| GitHub repository | `HackamViGo/Stefanov-ProTiles` | `https://github.com/HackamViGo/Stefanov-ProTiles` |
-| Local clone folder | `Stefanov-ProTiles` | `.../Projects/Stefanov-ProTiles` |
-| npm `package.json` `name` | `stefanov-protiles` | lowercase; not the GitHub display casing |
-| Public site / JSON copy | `Stefanov ProTiles` | `content/site-meta.json` → `siteName` |
+| Layer                     | Canonical name                 | Example                                           |
+| ------------------------- | ------------------------------ | ------------------------------------------------- |
+| GitHub repository         | `HackamViGo/Stefanov-ProTiles` | `https://github.com/HackamViGo/Stefanov-ProTiles` |
+| Local clone folder        | `Stefanov-ProTiles`            | `.../Projects/Stefanov-ProTiles`                  |
+| npm `package.json` `name` | `stefanov-protiles`            | lowercase; not the GitHub display casing          |
+| Public site / JSON copy   | `Stefanov ProTiles`            | `content/site-meta.json` → `siteName`             |
 
 The old workspace folder name `StefanovBlueprint` is retired and must not appear in new docs or tooling paths.
 

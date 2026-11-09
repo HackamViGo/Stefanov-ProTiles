@@ -21,7 +21,15 @@
 
 - [checklist.md](plan/checklist.md) — Product/hosting open decisions and decided items.
 - [calculator-completion.md](plan/calculator-completion.md) — Agent task order for `/calculator`.
-- [refactor-report.md](plan/refactor-report.md) — Historical refactor notes.
+- [calculator-shared-stack-optimization-plan.md](plan/calculator-shared-stack-optimization-plan.md) — Deprecated optimization spec (ADR-0001 is policy).
+- [calculator-shared-stack-optimization-checklist.md](plan/calculator-shared-stack-optimization-checklist.md) — Open Phase D/E items.
+- [content-folder-layout-refactor.md](plan/content-folder-layout-refactor.md) — TDD move to `content/site`, `content/home`, `content/calculator/`.
+- Completed plan snapshots: `plan/archive/` (gitignored, local only).
+
+## decisions/
+
+- [ADR-0001-calculator-shared-stack-and-folder-size-limits.md](decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md) — Calculator shared stack and ESLint folder caps.
+- [ADR-0002-content-layer-folder-layout.md](decisions/ADR-0002-content-layer-folder-layout.md) — Content JSON folder layout (`site`, features, routes).
 
 ## reference/
 
@@ -45,6 +53,7 @@
 
 - [contributing.md](standards/contributing.md) — Branches, commits, `pnpm run check`.
 - [decisions.md](standards/decisions.md) — How ADRs are written and stored.
+- [eslint-size-limits.md](standards/eslint-size-limits.md) — File/function line caps (global + calculator).
 - [error-handling.md](standards/error-handling.md) — Errors across loaders and API.
 - [naming.md](standards/naming.md) — Files, folders, and doc IDs.
 - [runbooks.md](standards/runbooks.md) — When to add a runbook vs a guide.

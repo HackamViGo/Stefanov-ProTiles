@@ -12,7 +12,7 @@ related:
   - UI-LOGIC-DATA.md
   - docs/standards/naming.md
   - docs/standards/secrets.md
-  - docs/plan/refactor-report.md
+  - docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - docs/schemas/document.schema.yaml
   - scripts/validate-frontmatter.ts
   - .dependency-cruiser.cjs

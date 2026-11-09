@@ -4,12 +4,16 @@ id: decisions
 title: "Decisions"
 status: draft
 created: 2026-11-04
-updated: 2026-11-04
+updated: 2026-11-09
 owner: human
 applies_to: ["docs/decisions/**"]
 related:
   - ../templates/decision.md
   - ../schemas/decision.schema.yaml
+  - ../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
+  - ../decisions/ADR-0002-content-layer-folder-layout.md
+  - ../plan/content-folder-layout-refactor.md
+  - eslint-size-limits.md
   - naming.md
 ---
 
@@ -19,4 +23,7 @@ A decision that is expensive to change later is an ADR. A decision that is cheap
 
 An ADR uses `docs/templates/decision.md` and `docs/schemas/decision.schema.yaml`. The file name is `ADR-NNNN-kebab-title.md`. `id` is `ADR-NNNN`. The name rule is in `naming.md`.
 
-No ADR is written yet.
+ADR index:
+
+- [ADR-0001-calculator-shared-stack-and-folder-size-limits.md](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md) — shared calculator UI/hooks, folder-scoped ESLint caps (active).
+- [ADR-0002-content-layer-folder-layout.md](../decisions/ADR-0002-content-layer-folder-layout.md) — nine `content/` folders, page ownership, cross-page whitelist (active).

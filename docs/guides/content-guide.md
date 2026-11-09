@@ -8,6 +8,8 @@ updated: 2026-11-07
 owner: human
 applies_to: ["content/**"]
 related:
+  - ../decisions/ADR-0002-content-layer-folder-layout.md
+  - ../plan/content-folder-layout-refactor.md
   - images-and-media.md
 ---
 
@@ -16,6 +18,8 @@ related:
 For **editors and copywriters**: change site text here, not in `.tsx` files or TypeScript under `src/site/`.
 
 All files in [`content/`](../content/) are **JSON** with Bulgarian user-facing strings, numbers, and paths (for example image URLs). The Logic layer reads them at build/request time, checks required fields, and passes clean props to the UI.
+
+Layout: **nine folders** (`site/` + eight main routes) per [ADR-0002](../decisions/ADR-0002-content-layer-folder-layout.md). A page loader must not read another route’s JSON unless the path is listed in [`content/cross-page-whitelist.yaml`](../../content/cross-page-whitelist.yaml) with a short `reason`.
 
 ## Rules
 

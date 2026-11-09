@@ -4,7 +4,7 @@ id: architecture
 title: "Architecture — Stefanov ProTiles"
 status: draft
 created: 2026-11-04
-updated: 2026-11-04
+updated: 2026-11-09
 owner: human
 related:
   - TREE.md
@@ -13,7 +13,8 @@ related:
   - docs/standards/contributing.md
   - docs/runbooks/add-marketing-page.md
   - docs/plan/calculator-completion.md
-  - docs/plan/refactor-report.md
+  - docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
+  - docs/standards/eslint-size-limits.md
   - docs/superpowers/plans/2026-11-04-remaining-marketing-routes.md
   - .dependency-cruiser.cjs
   - src/app/layout.tsx
@@ -83,6 +84,12 @@ Do not reuse `Hero` on inner pages or `PageHero` on home. Keep the two organisms
 | Inquiry         | `src/site/inquiry/`                  | Messages/config from Data; sends via server             |
 
 **Single price source:** `content/list-of-prices.json` feeds the public price-list page.
+
+## Calculator (`/calculator`)
+
+One **client wizard** serves every branch (`bathroom`, `interior`, `exterior`, `staircase`): shared hooks (`src/hooks/calculator/`), molecules/organisms, Logic (`src/site/calculator/`), and estimate rules (`src/contracts/calculator/`). Branch steps and copy live in `content/calculator/*.json`, not in per-branch component folders.
+
+Folder-scoped ESLint size limits for calculator paths are policy [ADR-0001](docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md); numeric caps are in [eslint-size-limits.md](docs/standards/eslint-size-limits.md). Feature completion tasks stay in [calculator-completion.md](docs/plan/calculator-completion.md).
 
 ## Data conventions
 
