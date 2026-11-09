@@ -35,7 +35,7 @@
     "navigation": "content/site/navigation.json",
     "home": "content/home/home-hero.json",
     "pages": "content/site/page-hero.json",
-    "about": "content/about/about.json",
+    "aboutUs": "content/about-us/about-us.json",
     "privacyPolicy": "content/privacy-policy/privacy-policy.json",
     "priceListPage": "content/price-list/pricing-page.json",
     "contacts": "content/contacts/contacts.json",

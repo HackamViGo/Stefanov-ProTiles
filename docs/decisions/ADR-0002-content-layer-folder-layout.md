@@ -19,7 +19,7 @@ related:
 
 All user copy lives under `content/` as JSON. Files today sit mostly in the flat `content/` root, which blurs site chrome, main routes, and features.
 
-We want **nine top-level directories only**: `site/` plus **eight main routes** (`home`, `services`, `projects`, `price-list`, `about`, `privacy-policy`, `contacts`, `calculator`). **Filenames stay descriptive** (`calculator-page.json`, not `main.json`). Loaders change path strings only.
+We want **nine top-level directories only**: `site/` plus **eight main routes** (`home`, `services`, `projects`, `price-list`, `about-us`, `privacy-policy`, `contacts`, `calculator`). **Filenames stay descriptive** (`calculator-page.json`, not `main.json`). Loaders change path strings only.
 
 A file may **belong** to one route folder but be **read** from another loader (e.g. home reads `services/services.json`). That is allowed **only** when registered in `content/cross-page-whitelist.yaml`, with a short reason. A separate ADR per entry is **not** required — only when the exception sets policy beyond one shared JSON.
 
@@ -36,7 +36,7 @@ Under `content/` there are **only**:
 | `services/`       | Data for `/services`                                                                             |
 | `projects/`       | Data for `/projects`                                                                             |
 | `price-list/`     | Data for `/price-list`                                                                           |
-| `about/`          | Data for `/about-us`                                                                             |
+| `about-us/`       | Data for `/about-us`                                                                             |
 | `privacy-policy/` | Data for `/privacy-policy`                                                                       |
 | `contacts/`       | Data for `/contacts`                                                                             |
 | `calculator/`     | Data for `/calculator`                                                                           |
@@ -87,7 +87,7 @@ content/
 ├── services/
 ├── projects/
 ├── price-list/
-├── about/
+├── about-us/
 ├── privacy-policy/
 ├── contacts/
 └── calculator/

@@ -1,18 +1,18 @@
 /**
- * @file about page layout.
+ * @file about-us page layout.
  */
 
 import type { ReactElement } from "react";
-import type { AboutPageViewModel } from "../../contracts/marketingPages";
+import type { AboutUsPageViewModel } from "../../contracts/marketingPages";
 import { PageHero } from "../organisms/shared/PageHero";
 import { ProseSection } from "../organisms/shared/ProseSection";
 
 /**
- * Arranges the about page hero and articles.
+ * Arranges the about-us page hero and articles.
  *
- * @param props - About page view model from Logic.
+ * @param props - About-us page view model from Logic.
  */
-export function AboutPageTemplate(props: AboutPageViewModel): ReactElement {
+export function AboutUsPageTemplate(props: AboutUsPageViewModel): ReactElement {
   return (
     <>
       <PageHero eyebrow={props.hero.eyebrow} title={props.hero.title}>

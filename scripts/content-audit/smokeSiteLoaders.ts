@@ -4,7 +4,7 @@
 
 import { loadSiteChrome } from "../../src/site/chrome/loadSiteChrome";
 import { loadSiteMeta } from "../../src/site/chrome/loadSiteMeta";
-import { loadAboutPage } from "../../src/site/marketing/loadAboutPage";
+import { loadAboutUsPage } from "../../src/site/marketing/loadAboutUsPage";
 import { loadContactsPage } from "../../src/site/marketing/loadContactsPage";
 import { loadHomePage } from "../../src/site/marketing/loadHomePage";
 import { loadPrivacyPolicyPage } from "../../src/site/marketing/loadPrivacyPolicyPage";
@@ -22,7 +22,7 @@ const LOADERS: LoaderCall[] = [
   { name: "loadServicesPage", run: () => loadServicesPage() },
   { name: "loadProjectsPage", run: () => loadProjectsPage() },
   { name: "loadPriceListPage", run: () => loadPriceListPage() },
-  { name: "loadAboutPage", run: () => loadAboutPage() },
+  { name: "loadAboutUsPage", run: () => loadAboutUsPage() },
   { name: "loadContactsPage", run: () => loadContactsPage() },
   { name: "loadPrivacyPolicyPage", run: () => loadPrivacyPolicyPage() },
   { name: "loadCalculatorPage", run: () => loadCalculatorPage() },

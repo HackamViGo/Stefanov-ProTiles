@@ -107,7 +107,7 @@ Atom → molecule → organism → template → **page**. Lower levels never imp
 | ------------- | ----------------------------------------------------------------------------- |
 | Global chrome | navigation, footer, optional chrome-ui                                        |
 | Home          | home, trust, testimonials, services/projects slices as needed                 |
-| Inner pages   | page-hero.json and/or per-route JSON (about, contacts, privacy, pricing-page) |
+| Inner pages   | page-hero.json and/or per-route JSON (about-us, contacts, privacy, pricing-page) |
 | Catalog       | single pricing catalog JSON (`list-of-prices.json`) for the price-list route  |
 
 Single source for **prices**: pricing catalog JSON.

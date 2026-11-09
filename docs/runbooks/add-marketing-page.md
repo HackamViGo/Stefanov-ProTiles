@@ -42,7 +42,7 @@ At minimum for a standard inner page:
 1. Add hero copy under [`content/page-hero.json`](../../content/page-hero.json) (new key matching the route slug, e.g. `"warranty"`).
 2. Add a **`documentTitles`** entry in [`content/site-meta.json`](../../content/site-meta.json) (Bulgarian tab title).
 3. If the page should appear in the header, add a link in [`content/navigation.json`](../../content/navigation.json).
-4. Add route-specific JSON (e.g. `content/warranty.json`) if the body is more than a hero — follow shapes used on similar routes (`about.json`, `privacy-policy.json`).
+4. Add route-specific JSON (e.g. `content/warranty.json`) if the body is more than a hero — follow shapes used on similar routes (`about-us/about-us.json`, `privacy-policy.json`).
 
 Run `pnpm audit:localize -- --scope=<slug>` after JSON edits when possible.
 
@@ -94,4 +94,4 @@ Update [DESIGN-SYSTEM.md](../../DESIGN-SYSTEM.md) / [TREE.md](../../TREE.md) whe
 
 ## Reference implementation
 
-**About us:** `loadAboutPage` + `AboutPageTemplate` + `src/app/about-us/page.tsx` + `page-hero.json` / `about.json`.
+**About us:** `loadAboutUsPage` + `AboutUsPageTemplate` + `AboutUsPageViewModel` + `src/app/about-us/page.tsx` + `page-hero.json` / `about-us/about-us.json`.

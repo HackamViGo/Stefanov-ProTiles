@@ -41,8 +41,8 @@ content/
 │   └── projects.json
 ├── price-list/
 │   └── pricing-page.json
-├── about/
-│   └── about.json
+├── about-us/
+│   └── about-us.json
 ├── privacy-policy/
 │   └── privacy-policy.json
 ├── contacts/

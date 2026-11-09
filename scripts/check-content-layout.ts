@@ -33,7 +33,7 @@ function pageIdForSourceFile(filePath: string): string {
   if (normalized.includes("loadServicesPage")) return "services";
   if (normalized.includes("loadProjectsPage")) return "projects";
   if (normalized.includes("loadPriceListPage")) return "price-list";
-  if (normalized.includes("loadAboutPage")) return "about";
+  if (normalized.includes("loadAboutUsPage")) return "about-us";
   if (normalized.includes("loadPrivacyPolicyPage")) return "privacy-policy";
   if (normalized.includes("loadContactsPage")) return "contacts";
   if (

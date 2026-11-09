@@ -232,7 +232,7 @@ Templates arrange organisms only. Each public route’s `page.tsx` calls one Log
 | **HomePageTemplate**          | `/`               | Hero, TrustStrip, ServicesGrid, ProcessSection, CtaBanner, ProjectGallery, Testimonials |
 | **ServicesPageTemplate**      | `/services`       | PageHero, ServicesGrid                                                                  |
 | **ProjectsPageTemplate**      | `/projects`       | PageHero, ProjectsEmptySection                                                          |
-| **AboutPageTemplate**         | `/about-us`       | PageHero, ProseSection                                                                  |
+| **AboutUsPageTemplate**         | `/about-us`       | PageHero, ProseSection                                                                  |
 | **PrivacyPolicyPageTemplate** | `/privacy-policy` | PageHero, ProseSection                                                                  |
 | **PriceListPageTemplate**     | `/price-list`     | PageHero, PriceListSiliconePanel, PriceCatalogBlocks                                    |
 | **ContactsPageTemplate**      | `/contacts`       | PageHero, ContactsPageLayout, InquiryForm                                               |

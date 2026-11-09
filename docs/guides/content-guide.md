@@ -62,7 +62,7 @@ Technical registry for developers: [content/README.md](../content/README.md).
 | `/services`       | `page-hero.json` → `services`, plus `services.json`                                                                            |
 | `/projects`       | `page-hero.json` → `projects` (includes `emptyMessage`); gallery cards stay on home via `projects.json`                        |
 | `/price-list`     | `page-hero.json`, `pricing-page.json`, `list-of-prices.json` (tariff rows), `pricing-display-labels.json` (unit/price wording) |
-| `/about-us`       | `page-hero.json`, `about.json` (sections with titles and paragraphs)                                                           |
+| `/about-us`       | `page-hero.json`, `about-us/about-us.json` (sections with titles and paragraphs)                                               |
 | `/privacy-policy` | `page-hero.json`, `privacy-policy.json` (body paragraphs)                                                                      |
 | `/contacts`       | `page-hero.json`, `contacts.json` (labels, service categories, form copy)                                                      |
 

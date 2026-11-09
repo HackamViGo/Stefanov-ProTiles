@@ -4,7 +4,7 @@
 
 All user-facing copy for the site lives here: Bulgarian text, numbers, URLs, and media paths. **No logic** — only JSON. Logic in `src/site/**` reads these files via `readContentJson`, validates them in parsers, and passes view models to templates.
 
-**Layout (ADR-0002):** Nine folders — `site/` plus eight routes (`home/`, `services/`, `projects/`, `price-list/`, `about/`, `privacy-policy/`, `contacts/`, `calculator/`). No loose `*.json` at this directory root. Cross-page reads are listed in [`cross-page-whitelist.yaml`](./cross-page-whitelist.yaml).
+**Layout (ADR-0002):** Nine folders — `site/` plus eight routes (`home/`, `services/`, `projects/`, `price-list/`, `about-us/`, `privacy-policy/`, `contacts/`, `calculator/`). No loose `*.json` at this directory root. Cross-page reads are listed in [`cross-page-whitelist.yaml`](./cross-page-whitelist.yaml).
 
 **Rules for editors and agents**
 
@@ -72,11 +72,11 @@ Catalog via `site/list-of-prices.json` and `site/pricing-display-labels.json`.
 
 ---
 
-## `about/`, `privacy-policy/`, `contacts/`
+## `about-us/`, `privacy-policy/`, `contacts/`
 
 | Folder            | File                  | Loader                    |
 | ----------------- | --------------------- | ------------------------- |
-| `about/`          | `about.json`          | `loadAboutPage()`         |
+| `about-us/`       | `about-us.json`       | `loadAboutPage()`         |
 | `privacy-policy/` | `privacy-policy.json` | `loadPrivacyPolicyPage()` |
 | `contacts/`       | `contacts.json`       | `loadContactsPage()`      |
 
@@ -106,7 +106,7 @@ Each uses the matching key in `site/page-hero.json`.
 | `loadPriceListPage`        | `site/page-hero.json`, `price-list/pricing-page.json`, catalog/labels in `site/`         |
 | `loadPricingCatalog`       | `site/list-of-prices.json`                                                               |
 | `loadPricingDisplayLabels` | `site/pricing-display-labels.json`                                                       |
-| `loadAboutPage`            | `site/page-hero.json`, `about/about.json`                                                |
+| `loadAboutPage`            | `site/page-hero.json`, `about-us/about-us.json`                                          |
 | `loadPrivacyPolicyPage`    | `site/page-hero.json`, `privacy-policy/privacy-policy.json`                              |
 | `loadContactsPage`         | `site/page-hero.json`, `contacts/contacts.json`                                          |
 | `loadCalculatorPage`       | `calculator/calculator-page.json`, `calculator/{branch}.json`, `site/` catalog           |

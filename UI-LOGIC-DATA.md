@@ -31,7 +31,7 @@ related:
   - src/site/marketing/loadHomePage.ts
   - src/site/marketing/loadServicesPage.ts
   - src/site/marketing/loadProjectsPage.ts
-  - src/site/marketing/loadAboutPage.ts
+  - src/site/marketing/loadAboutUsPage.ts
   - src/site/marketing/loadPrivacyPolicyPage.ts
   - src/site/marketing/loadContactsPage.ts
   - src/site/pricing/loadPriceListPage.ts
@@ -65,11 +65,10 @@ related:
   - src/site/shared/readContentJson.ts
   - src/components/organisms/ServicesPageBody.tsx
   - src/components/organisms/ProjectsPageBody.tsx
-  - src/components/organisms/AboutPageBody.tsx
   - src/components/organisms/PrivacyPolicyPageBody.tsx
   - src/components/templates/ServicesPageTemplate.tsx
   - src/components/templates/ProjectsPageTemplate.tsx
-  - src/components/templates/AboutPageTemplate.tsx
+  - src/components/templates/AboutUsPageTemplate.tsx
   - src/components/templates/PrivacyPolicyPageTemplate.tsx
   - src/components/templates/PriceListPageTemplate.tsx
   - src/components/templates/ContactsPageTemplate.tsx
@@ -79,7 +78,7 @@ related:
   - content/home-hero.json
   - content/navigation.json
   - content/page-hero.json
-  - content/about.json
+  - content/about-us/about-us.json
   - content/privacy-policy.json
   - content/price-list-page.json
   - content/contacts.json

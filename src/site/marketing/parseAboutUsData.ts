@@ -1,8 +1,8 @@
 /**
- * @file validates content/about.json.
+ * @file validates content/about-us/about-us.json.
  */
 
-import type { AboutPageViewModel } from "../../contracts/marketingPages";
+import type { AboutUsPageViewModel } from "../../contracts/marketingPages";
 import { assertNonEmptyString } from "./assertContentStrings";
 
 function assertRecord(
@@ -17,7 +17,7 @@ function assertRecord(
 function parseSection(
   raw: unknown,
   path: string,
-): AboutPageViewModel["sections"][number] {
+): AboutUsPageViewModel["sections"][number] {
   assertRecord(raw, path);
   const record = raw;
   assertNonEmptyString(record["id"], `${path}.id`);
@@ -40,25 +40,27 @@ function parseSection(
 }
 
 /**
- * Parses about.json after required-field checks.
+ * Parses about-us.json after required-field checks.
  *
- * @param raw - Parsed about.json.
- * @returns About page article sections.
+ * @param raw - Parsed about-us.json.
+ * @returns About-us page article sections.
  * @throws {Error} When sections or required fields are invalid.
  */
-export function parseAboutData(
+export function parseAboutUsData(
   raw: unknown,
-): Pick<AboutPageViewModel, "sections"> {
-  assertRecord(raw, "about.json");
+): Pick<AboutUsPageViewModel, "sections"> {
+  assertRecord(raw, "about-us.json");
   const sectionsRaw = raw["sections"];
   if (!Array.isArray(sectionsRaw)) {
-    throw new Error("about.json sections must be an array");
+    throw new Error("about-us.json sections must be an array");
   }
   if (sectionsRaw.length === 0) {
-    throw new Error("about.json sections must contain at least one section");
+    throw new Error(
+      "about-us.json sections must contain at least one section",
+    );
   }
   const sections = sectionsRaw.map((entry, index) =>
-    parseSection(entry, `about.json sections[${String(index)}]`),
+    parseSection(entry, `about-us.json sections[${String(index)}]`),
   );
   return { sections };
 }

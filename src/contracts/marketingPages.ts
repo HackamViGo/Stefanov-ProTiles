@@ -27,8 +27,8 @@ export type ProjectsPageViewModel = {
   emptyMessage: string;
 };
 
-/** Props for the about route template. */
-export type AboutPageViewModel = {
+/** Props for the about-us route template. */
+export type AboutUsPageViewModel = {
   /** Page hero copy. */
   hero: PageHeroViewModel;
   /** Body sections with paragraphs. */
