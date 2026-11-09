@@ -8,7 +8,7 @@ import type { FlowViewModel } from "@/contracts/calculator/viewModels";
 import type { CalculatorWizardStateSetters } from "../state/calculatorFlowTypes";
 import { useCalculatorAutoAdvance } from "../navigation/useCalculatorFlowNavigation";
 import { useCalculatorFlowBranchNav } from "../navigation/useCalculatorFlowBranchNav";
-import { useCalculatorFlowHandlersSelection } from "./calculatorFlowHandlersSelection";
+import { useCalculatorFlowAnswers } from "../answers/useCalculatorFlowAnswers";
 import { useCalculatorFlowPrompt } from "../navigation/useCalculatorFlowPrompt";
 
 /**
@@ -46,7 +46,7 @@ export function useCalculatorFlowHandlers(
     clearAdvanceTimer,
   });
 
-  const selection = useCalculatorFlowHandlersSelection({
+  const { select, setQuantity, triggerEscape } = useCalculatorFlowAnswers({
     branchId: input.branchId,
     currentStep: input.currentStep,
     flowDefinition: input.flowDefinition,
@@ -73,7 +73,9 @@ export function useCalculatorFlowHandlers(
   });
 
   return {
-    ...selection,
+    select,
+    setQuantity,
+    triggerEscape,
     ...nav,
     openPrompt: prompt.openPrompt,
     answerPrompt: prompt.answerPrompt,

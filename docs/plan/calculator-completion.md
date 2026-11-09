@@ -4,18 +4,29 @@ id: calculator-completion
 title: Calculator — completion plan (agent execution)
 status: active
 created: 2026-11-08
-updated: 2026-11-08
+updated: 2026-11-09
 owner: human
 related:
   - ../reference/calculator-contact-channels.md
   - ../../ARCHITECTURE.md
   - ../../UI-LOGIC-DATA.md
-  - ../../content/calculator-page.json
+  - ../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
+  - calculator-shared-stack-optimization-checklist.md
+  - calculator-shared-stack-optimization-plan.md
+  - content-folder-layout-refactor.md
 ---
 
 # Calculator — completion plan (agent execution)
 
 Execution checklist for agents. **No imports from or paths into `calculator-kit/`** — that folder is local scratch and will be removed; shipped truth is `content/`, `src/`, and this repo’s `docs/`.
+
+## Structural policy (ADR-0001)
+
+- **One shared stack** for all branches — no `src/hooks/calculator/interior/` (or similar per-branch UI trees).
+- **Data-first** — finish a branch in `content/calculator/{branch}.json` + tests before enabling it in the picker.
+- **TS only when needed** — new `site/` / `contracts/` / UI code for a new option **kind** or estimate rule, not for copy-only differences.
+- ESLint folder caps: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md), [eslint-size-limits.md](../standards/eslint-size-limits.md).
+- Optimization execution status: [calculator-shared-stack-optimization-checklist.md](calculator-shared-stack-optimization-checklist.md).
 
 ## QA / TDD (owner-reported bugs)
 

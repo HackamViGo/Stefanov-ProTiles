@@ -188,6 +188,13 @@ const architectureRules = [
   size(["src/components/organisms/**/*.{ts,tsx}"], 160),
   size(["src/components/templates/**/*.{ts,tsx}"], 80),
 
+  // Shared calculator stack (all branches) — folder caps per optimization plan §2.4
+  size(["src/hooks/calculator/**/*.{ts,tsx}"], 105),
+  size(["src/components/molecules/calculator/**/*.{ts,tsx}"], 105),
+  size(["src/components/organisms/calculator/**/*.{ts,tsx}"], 130),
+  size(["src/site/calculator/**/*.ts"], 200),
+  size(["src/contracts/calculator/**/*.ts"], 255),
+
   // Complexity in UI
   {
     files: ["src/components/**/*.{ts,tsx}"],
@@ -329,6 +336,47 @@ export default defineConfig([
     rules: { "max-depth": ["error", 3], "max-nested-callbacks": ["error", 4] },
   },
   ...architectureRules,
+
+  // Calculator stack: per-folder function caps — docs/standards/eslint-size-limits.md, ADR-0001
+  {
+    files: ["src/hooks/calculator/**/*.ts"],
+    rules: {
+      "max-lines-per-function": [
+        "error",
+        { max: 75, skipBlankLines: true, skipComments: true },
+      ],
+    },
+  },
+  {
+    files: ["src/site/calculator/**/*.ts"],
+    rules: {
+      "max-lines-per-function": [
+        "error",
+        { max: 70, skipBlankLines: true, skipComments: true },
+      ],
+    },
+  },
+  {
+    files: ["src/contracts/calculator/**/*.ts"],
+    rules: {
+      "max-lines-per-function": [
+        "error",
+        { max: 80, skipBlankLines: true, skipComments: true },
+      ],
+    },
+  },
+  {
+    files: [
+      "src/components/molecules/calculator/**/*.tsx",
+      "src/components/organisms/calculator/**/*.tsx",
+    ],
+    rules: {
+      "max-lines-per-function": [
+        "error",
+        { max: 130, skipBlankLines: true, skipComments: true },
+      ],
+    },
+  },
 
   // Must stay last: turns off every rule that conflicts with Prettier.
   eslintConfigPrettier,

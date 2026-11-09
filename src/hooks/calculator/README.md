@@ -1,16 +1,30 @@
 # Calculator hooks
 
+@file docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
+
 Client-side wizard for `/calculator`. **Entry:** `useCalculatorFlow.ts` (import this from components).
 
-## Why many files?
+## Layout vs folder limits
 
-One hook per concern (answers, navigation, prompts, estimate, channels) keeps each file under the ESLint line limit and avoids circular imports. Flow JSON differs per branch (`bathroom`, `interior`, …); **shared** hooks live here — not four copies per branch.
+Hooks are grouped by **domain** (answers, navigation, estimate, channels), not by ESLint line count alone. Thin facades and micro-hooks were merged where they only forwarded state (see [ADR-0001](../../../docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md) and [eslint-size-limits.md](../../../docs/standards/eslint-size-limits.md)).
+
+Folder-scoped **file** and **function** caps apply only under calculator paths (other UI stays at default limits):
+
+| Glob                                     | `max-lines` (file) | `max-lines-per-function` |
+| ---------------------------------------- | ------------------ | ------------------------ |
+| `src/hooks/calculator/**`                | 105                | 75 (`.ts` only)          |
+| `src/components/molecules/calculator/**` | 105                | 130 (`.tsx`)             |
+| `src/components/organisms/calculator/**` | 130                | 130 (`.tsx`)             |
+| `src/site/calculator/**`                 | 200                | 70                       |
+| `src/contracts/calculator/**`            | 255                | 80                       |
+
+Flow JSON differs per branch (`bathroom`, `interior`, …); **shared** hooks live here — not four copies per branch.
 
 ## Layout
 
 | Folder             | Role                                                |
 | ------------------ | --------------------------------------------------- |
-| `flow/state/`      | React state, wizard return shape, types             |
+| `flow/state/`      | React state, wizard types                           |
 | `flow/derived/`    | Live estimate, coerced answers, `canGoNext`         |
 | `flow/answers/`    | Selection, quantities, toggles                      |
 | `flow/navigation/` | Next/back, auto-advance, branch pick, prompts       |

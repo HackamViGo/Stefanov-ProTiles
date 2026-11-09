@@ -2,9 +2,10 @@
  * @file derived wizard context from branch and step index.
  */
 
+import { useMemo } from "react";
 import type { BranchId, FlowDefinition } from "@/contracts/calculator/flow";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
-import { useCoercedCalculatorAnswers } from "./useCoercedCalculatorAnswers";
+import { coerceExclusiveGroupSelections } from "@/contracts/calculator/groupSelection";
 import type {
   CalculatorCatalog,
   CalculatorDisplayLabels,
@@ -14,7 +15,6 @@ import type {
   FlowViewModel,
 } from "@/contracts/calculator/viewModels";
 import { useCalculatorFlowLiveEstimate } from "./useCalculatorFlowLiveEstimate";
-import { useCalculatorStepCanGoNext } from "./useCalculatorStepCanGoNext";
 
 /**
  * Resolves flow, step, estimate, and next eligibility for the wizard.
@@ -41,9 +41,12 @@ export function useCalculatorFlowContext(input: {
 } {
   const flowDefinition =
     input.branchId !== null ? input.flowDefinitions[input.branchId] : null;
-  const displayAnswers = useCoercedCalculatorAnswers(
-    flowDefinition,
-    input.answers,
+  const displayAnswers = useMemo(
+    () =>
+      flowDefinition !== null
+        ? coerceExclusiveGroupSelections(flowDefinition, input.answers)
+        : input.answers,
+    [flowDefinition, input.answers],
   );
   const currentFlow =
     input.branchId !== null ? input.flows[input.branchId] : null;
@@ -59,7 +62,14 @@ export function useCalculatorFlowContext(input: {
     displayLabels: input.displayLabels,
     displayAnswers,
   });
-  const canGoNext = useCalculatorStepCanGoNext(currentStep, displayAnswers);
+  const canGoNext = useMemo(() => {
+    if (currentStep === null) {
+      return false;
+    }
+    return currentStep.requiredGroups.every(
+      (groupId) => (displayAnswers.selected[groupId]?.length ?? 0) > 0,
+    );
+  }, [currentStep, displayAnswers.selected]);
 
   return {
     flowDefinition,

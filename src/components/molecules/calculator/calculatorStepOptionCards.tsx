@@ -5,9 +5,8 @@
 import type { ReactElement } from "react";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
 import type { FlowViewModel } from "@/contracts/calculator/viewModels";
-import { ChoiceCard } from "./ChoiceCard";
+import { CalculatorOptionCard } from "./CalculatorOptionCard";
 import { QuantityCard } from "./QuantityCard";
-import { ToggleCard } from "./ToggleCard";
 
 /**
  * Maps one option group to choice, toggle, or quantity cards.
@@ -31,12 +30,13 @@ export function CalculatorStepOptionCards(props: {
         );
         if (option.kind === "choice") {
           return (
-            <ChoiceCard
+            <CalculatorOptionCard
               key={option.id}
               option={option}
               selected={selected}
+              variant="choice"
               mode={props.step.advance === "auto" ? "action" : "radio"}
-              onSelect={() => {
+              onActivate={() => {
                 props.onSelect(
                   props.group.id,
                   option.id,
@@ -48,11 +48,12 @@ export function CalculatorStepOptionCards(props: {
         }
         if (option.kind === "toggle") {
           return (
-            <ToggleCard
+            <CalculatorOptionCard
               key={option.id}
               option={option}
               selected={selected}
-              onToggle={() => {
+              variant="toggle"
+              onActivate={() => {
                 props.onSelect(
                   props.group.id,
                   option.id,

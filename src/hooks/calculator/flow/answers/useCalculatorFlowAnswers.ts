@@ -3,7 +3,7 @@
  */
 
 import { useCallback } from "react";
-import type { FlowDefinition } from "@/contracts/calculator/flow";
+import type { BranchId, FlowDefinition } from "@/contracts/calculator/flow";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
 import { cleanEmptyQuantitySelections } from "@/contracts/calculator/cleanEmptyQuantities";
 import {
@@ -18,13 +18,21 @@ import type { FlowViewModel } from "@/contracts/calculator/viewModels";
 type CurrentStep = FlowViewModel["steps"][number] | null;
 
 type FlowAnswersHookInput = {
+  branchId: BranchId | null;
   currentStep: CurrentStep;
   flowDefinition: FlowDefinition | null;
+  flowDefinitions: Record<BranchId, FlowDefinition>;
   setAnswers: (update: (prev: FlowAnswers) => FlowAnswers) => void;
   setQuantityValues: (
     update: (prev: Record<string, string>) => Record<string, string>,
   ) => void;
   syncPromptAnswers: (next: FlowAnswers) => FlowAnswers;
+  scheduleAutoAdvance: (
+    definition: FlowDefinition,
+    step: FlowViewModel["steps"][number],
+    groupId: string,
+    pickedOptionId: string,
+  ) => void;
 };
 
 /**
@@ -36,7 +44,7 @@ type FlowAnswersHookInput = {
 export function useCalculatorFlowAnswers(input: FlowAnswersHookInput) {
   const setQuantity = useCalculatorFlowQuantity(input);
 
-  const select = useCallback(
+  const applySelection = useCallback(
     (groupId: string, optionId: string, exclusive: boolean) => {
       const stepIndex = input.currentStep?.index;
       const flow = input.flowDefinition;
@@ -73,6 +81,26 @@ export function useCalculatorFlowAnswers(input: FlowAnswersHookInput) {
       });
     },
     [input],
+  );
+
+  const select = useCallback(
+    (groupId: string, optionId: string, exclusive: boolean) => {
+      applySelection(groupId, optionId, exclusive);
+      if (
+        input.currentStep !== null &&
+        exclusive &&
+        input.currentStep.advance === "auto" &&
+        input.branchId !== null
+      ) {
+        input.scheduleAutoAdvance(
+          input.flowDefinitions[input.branchId],
+          input.currentStep,
+          groupId,
+          optionId,
+        );
+      }
+    },
+    [applySelection, input],
   );
 
   const triggerEscape = useCallback(

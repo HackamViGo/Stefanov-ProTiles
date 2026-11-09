@@ -8,7 +8,6 @@ import type { FlowAnswers } from "@/contracts/calculator/answers";
 import { cleanEmptyQuantitySelections } from "@/contracts/calculator/cleanEmptyQuantities";
 import { clearsGroupOptionIds } from "@/contracts/calculator/groupSelection";
 import type { FlowViewModel } from "@/contracts/calculator/viewModels";
-import { omitNumberKey, omitStringKey } from "./calculatorFlowRecord";
 
 type CurrentStep = FlowViewModel["steps"][number] | null;
 
@@ -21,6 +20,32 @@ type QuantityHookInput = {
   ) => void;
   syncPromptAnswers: (next: FlowAnswers) => FlowAnswers;
 };
+
+function omitStringKey(
+  record: Record<string, string>,
+  key: string,
+): Record<string, string> {
+  const next: Record<string, string> = {};
+  for (const [entryKey, value] of Object.entries(record)) {
+    if (entryKey !== key) {
+      next[entryKey] = value;
+    }
+  }
+  return next;
+}
+
+function omitNumberKey(
+  record: Record<string, number>,
+  key: string,
+): Record<string, number> {
+  const next: Record<string, number> = {};
+  for (const [entryKey, value] of Object.entries(record)) {
+    if (entryKey !== key) {
+      next[entryKey] = value;
+    }
+  }
+  return next;
+}
 
 /**
  * Returns a quantity change handler for the active step.

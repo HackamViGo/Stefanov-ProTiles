@@ -1,0 +1,56 @@
+---
+kind: standard
+id: eslint-size-limits
+title: "ESLint file and function size limits"
+status: active
+created: 2026-11-09
+updated: 2026-11-09
+owner: human
+applies_to:
+  - eslint.config.mjs
+  - src/**
+related:
+  - ../../ARCHITECTURE.md
+  - ../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
+  - ../plan/calculator-shared-stack-optimization-checklist.md
+  - ../plan/calculator-shared-stack-optimization-plan.md
+  - decisions.md
+  - testing.md
+---
+
+# ESLint file and function size limits
+
+Enforced in `eslint.config.mjs`. Line counts use ESLint options `skipBlankLines: true` and `skipComments: true` unless noted.
+
+## Global defaults (architecture block)
+
+| Glob                                                                    | `max-lines` (file)                                           |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `src/components/atoms/**`                                               | 60                                                           |
+| `src/components/molecules/**` (non-calculator paths match generic glob) | 100                                                          |
+| `src/components/organisms/**` (non-calculator)                          | 160                                                          |
+| `src/components/templates/**`                                           | 80                                                           |
+| `src/**` (catch-all in typed block)                                     | 300 file; 60 per function (`.ts`); 150 per function (`.tsx`) |
+
+Calculator paths below are **additional** overrides; they do not relax limits outside their globs.
+
+## Calculator stack overrides
+
+| Glob                                     | `max-lines` (file) | `max-lines-per-function` |
+| ---------------------------------------- | ------------------ | ------------------------ |
+| `src/hooks/calculator/**`                | 105                | 75 (`.ts` only)          |
+| `src/components/molecules/calculator/**` | 105                | 130 (`.tsx`)             |
+| `src/components/organisms/calculator/**` | 130                | 130 (`.tsx`)             |
+| `src/site/calculator/**`                 | 200                | 70                       |
+| `src/contracts/calculator/**`            | 255                | 80                       |
+
+Policy authority: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md).
+
+## Auditing and changing caps
+
+1. Measure per-file ESLint line counts for the folder (same options as production config).
+2. Compute p95 and max; apply [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md) derivation (p95 + 10 vs max + 10).
+3. Update this table and `eslint.config.mjs` together; run `pnpm run check:light`.
+4. Re-audit when file count or p95 shifts by more than 15%.
+
+**Do not** raise global molecule/organism caps to fit a single outlier file (YAGNI). Widen only the folder glob that owns the outlier.
