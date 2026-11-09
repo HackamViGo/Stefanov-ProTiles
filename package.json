@@ -34,6 +34,7 @@
     "check:tsdoc": "node scripts/check-tsdoc.ts",
     "test:tsdoc": "vitest run tests/check-tsdoc",
     "check:frontmatter": "tsx scripts/validate-frontmatter.ts",
+    "check:content-layout": "tsx scripts/check-content-layout.ts",
     "audit:localize": "tsx scripts/content-audit/run-localize.ts",
     "audit:design-tokens": "tsx scripts/css-audit/run-design-tokens.ts",
     "test:audit": "vitest run tests/audit",
