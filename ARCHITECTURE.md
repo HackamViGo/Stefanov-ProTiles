@@ -13,6 +13,7 @@ related:
   - docs/standards/contributing.md
   - docs/runbooks/add-marketing-page.md
   - docs/plan/calculator-completion.md
+  - docs/plan/src-layer-layout-refactor.md
   - docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - docs/standards/eslint-size-limits.md
   - docs/superpowers/plans/2026-11-04-remaining-marketing-routes.md

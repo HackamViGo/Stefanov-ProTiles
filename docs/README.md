@@ -23,7 +23,7 @@
 - [calculator-completion.md](plan/calculator-completion.md) — Agent task order for `/calculator`.
 - [calculator-shared-stack-optimization-plan.md](plan/calculator-shared-stack-optimization-plan.md) — Deprecated optimization spec (ADR-0001 is policy).
 - [calculator-shared-stack-optimization-checklist.md](plan/calculator-shared-stack-optimization-checklist.md) — Open Phase D/E items.
-- [content-folder-layout-refactor.md](plan/content-folder-layout-refactor.md) — TDD move to `content/site`, `content/home`, `content/calculator/`.
+- [content-folder-layout-refactor.md](plan/archive/content-folder-layout-refactor.md) — archived; layout enforced via ADR-0002 + `check-content-layout`.
 - Completed plan snapshots: `plan/archive/` (gitignored, local only).
 
 ## decisions/

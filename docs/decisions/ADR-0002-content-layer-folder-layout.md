@@ -8,7 +8,7 @@ updated: 2026-11-09
 owner: human
 related:
   - ../standards/decisions.md
-  - ../plan/content-folder-layout-refactor.md
+  - ../plan/archive/content-folder-layout-refactor.md
   - ../guides/content-guide.md
   - ../../content/cross-page-whitelist.yaml
 ---
@@ -93,4 +93,4 @@ content/
 └── calculator/
 ```
 
-Execution: [content-folder-layout-refactor.md](../plan/content-folder-layout-refactor.md).
+Historical execution log: [content-folder-layout-refactor.md](../plan/archive/content-folder-layout-refactor.md) (archived).

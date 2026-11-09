@@ -9,7 +9,7 @@ owner: human
 applies_to: ["content/**"]
 related:
   - ../decisions/ADR-0002-content-layer-folder-layout.md
-  - ../plan/content-folder-layout-refactor.md
+  - ../plan/archive/content-folder-layout-refactor.md
   - images-and-media.md
 ---
 

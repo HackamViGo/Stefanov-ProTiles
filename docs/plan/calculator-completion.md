@@ -13,7 +13,7 @@ related:
   - ../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - calculator-shared-stack-optimization-checklist.md
   - calculator-shared-stack-optimization-plan.md
-  - content-folder-layout-refactor.md
+  - archive/content-folder-layout-refactor.md
 ---
 
 # Calculator — completion plan (agent execution)
