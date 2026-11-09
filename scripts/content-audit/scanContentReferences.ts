@@ -140,7 +140,7 @@ function collectMediaFindings(root: string): ContentReferenceFinding[] {
 
 function collectPageHeroFindings(root: string): ContentReferenceFinding[] {
   const findings: ContentReferenceFinding[] = [];
-  const raw = loadJson(root, "content/page-hero.json");
+  const raw = loadJson(root, "content/site/page-hero.json");
   if (typeof raw !== "object" || raw === null) {
     return [
       {
@@ -171,7 +171,7 @@ function collectPageHeroFindings(root: string): ContentReferenceFinding[] {
 
 function collectDocumentTitleFindings(root: string): ContentReferenceFinding[] {
   const findings: ContentReferenceFinding[] = [];
-  const raw = loadJson(root, "content/site-meta.json");
+  const raw = loadJson(root, "content/site/site-meta.json");
   if (typeof raw !== "object" || raw === null) {
     return [
       {
@@ -221,10 +221,10 @@ type CatalogRow = {
 
 function collectPricingFindings(root: string): ContentReferenceFinding[] {
   const findings: ContentReferenceFinding[] = [];
-  const catalog = loadJson(root, "content/list-of-prices.json") as {
+  const catalog = loadJson(root, "content/site/list-of-prices.json") as {
     items?: unknown;
   };
-  const labels = loadJson(root, "content/pricing-display-labels.json") as {
+  const labels = loadJson(root, "content/site/pricing-display-labels.json") as {
     units?: Record<string, unknown>;
     sectionLabels?: Record<string, unknown>;
   };

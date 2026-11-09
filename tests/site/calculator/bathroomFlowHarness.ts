@@ -21,7 +21,7 @@ import { loadPricingDisplayLabels } from "../../../src/site/pricing/loadPricingD
 export function loadBathroomHarness() {
   const catalog = buildCalculatorCatalog(
     JSON.parse(
-      readFileSync("content/list-of-prices.json", "utf8"),
+      readFileSync("content/site/list-of-prices.json", "utf8"),
     ) as PricingCatalog,
   );
   const pricingLabels = loadPricingDisplayLabels();

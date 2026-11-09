@@ -10,7 +10,7 @@ import type { PricingCatalog } from "../../../src/site/pricing/pricingTypes";
 
 function loadCatalog() {
   const raw = JSON.parse(
-    readFileSync("content/list-of-prices.json", "utf8"),
+    readFileSync("content/site/list-of-prices.json", "utf8"),
   ) as PricingCatalog;
   return buildCalculatorCatalog(raw);
 }

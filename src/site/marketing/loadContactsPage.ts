@@ -14,8 +14,10 @@ import { parseContactsJson } from "./contactsPageTypes";
  * @returns Hero, channels, service categories, and form copy.
  */
 export function loadContactsPage(): ContactsPageViewModel {
-  const pages = parsePagesData(readContentJson("content/page-hero.json"));
-  const contacts = parseContactsJson(readContentJson("content/contacts.json"));
+  const pages = parsePagesData(readContentJson("content/site/page-hero.json"));
+  const contacts = parseContactsJson(
+    readContentJson("content/contacts/contacts.json"),
+  );
   const channels = readPublicContactInfo();
   return {
     hero: pages.contacts,

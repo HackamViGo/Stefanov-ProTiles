@@ -16,8 +16,10 @@ import { parseServicesData } from "./parseHomeData";
  * @returns Page hero and service cards.
  */
 export function loadServicesPage(): ServicesPageViewModel {
-  const pages = parsePagesData(readContentJson("content/page-hero.json"));
-  const services = parseServicesData(readContentJson("content/services.json"));
+  const pages = parsePagesData(readContentJson("content/site/page-hero.json"));
+  const services = parseServicesData(
+    readContentJson("content/services/services.json"),
+  );
   return {
     hero: pages.services,
     items: mapServiceItems(services.items),

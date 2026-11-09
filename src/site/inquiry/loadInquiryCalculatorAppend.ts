@@ -24,7 +24,10 @@ export type InquiryCalculatorAppendCopy = {
   rejectedClientTotalLine: string;
 };
 
-function fillTemplate(template: string, values: Record<string, string>): string {
+function fillTemplate(
+  template: string,
+  values: Record<string, string>,
+): string {
   return Object.entries(values).reduce(
     (line, [key, value]) => line.replace(`{${key}}`, value),
     template,
@@ -42,7 +45,9 @@ export function loadInquiryCalculatorAppend(): InquiryCalculatorAppendCopy {
   if (cached !== null) {
     return cached;
   }
-  const raw = readContentJson("content/inquiry-calculator-append.json");
+  const raw = readContentJson(
+    "content/calculator/inquiry-calculator-append.json",
+  );
   assertRecord(raw, "inquiry-calculator-append.json");
   const headerLine = raw["headerLine"];
   assertNonEmptyString(headerLine, "inquiry-calculator-append.json headerLine");

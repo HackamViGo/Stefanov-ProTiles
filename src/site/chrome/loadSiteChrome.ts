@@ -18,12 +18,12 @@ import { parseSiteMeta } from "./parseSiteMeta";
  */
 export function loadSiteChrome(): SiteChromeViewModel {
   const navigation = parseNavigationData(
-    readContentJson("content/navigation.json"),
+    readContentJson("content/site/navigation.json"),
   );
-  const footer = parseFooterData(readContentJson("content/footer.json"));
-  const ui = parseChromeUi(readContentJson("content/chrome-ui.json"));
+  const footer = parseFooterData(readContentJson("content/site/footer.json"));
+  const ui = parseChromeUi(readContentJson("content/site/chrome-ui.json"));
   const { brandLockup } = parseSiteMeta(
-    readContentJson("content/site-meta.json"),
+    readContentJson("content/site/site-meta.json"),
   );
   return {
     header: {

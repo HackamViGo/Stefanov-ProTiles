@@ -217,7 +217,7 @@ export function scanContentArchitecture(repoRoot: string): AuditFinding[] {
     );
   }
 
-  const siteMetaPath = join(repoRoot, "content/site-meta.json");
+  const siteMetaPath = join(repoRoot, "content/site/site-meta.json");
   const siteMetaRaw = readFileSync(siteMetaPath, "utf8");
   const siteMeta = JSON.parse(siteMetaRaw) as Record<string, unknown>;
   if (typeof siteMeta["titleSeparator"] !== "string") {

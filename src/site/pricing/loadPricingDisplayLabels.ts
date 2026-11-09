@@ -17,7 +17,7 @@ let cached: PricingDisplayLabels | undefined;
 export function loadPricingDisplayLabels(): PricingDisplayLabels {
   if (cached === undefined) {
     cached = parsePricingDisplayLabels(
-      readContentJson("content/pricing-display-labels.json"),
+      readContentJson("content/site/pricing-display-labels.json"),
     );
   }
   return cached;

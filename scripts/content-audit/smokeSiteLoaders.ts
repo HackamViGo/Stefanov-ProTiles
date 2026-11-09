@@ -10,6 +10,7 @@ import { loadHomePage } from "../../src/site/marketing/loadHomePage";
 import { loadPrivacyPolicyPage } from "../../src/site/marketing/loadPrivacyPolicyPage";
 import { loadProjectsPage } from "../../src/site/marketing/loadProjectsPage";
 import { loadServicesPage } from "../../src/site/marketing/loadServicesPage";
+import { loadCalculatorPage } from "../../src/site/calculator/loadCalculatorPage";
 import { loadPriceListPage } from "../../src/site/pricing/loadPriceListPage";
 
 type LoaderCall = { name: string; run: () => unknown };
@@ -24,6 +25,7 @@ const LOADERS: LoaderCall[] = [
   { name: "loadAboutPage", run: () => loadAboutPage() },
   { name: "loadContactsPage", run: () => loadContactsPage() },
   { name: "loadPrivacyPolicyPage", run: () => loadPrivacyPolicyPage() },
+  { name: "loadCalculatorPage", run: () => loadCalculatorPage() },
 ];
 
 /**

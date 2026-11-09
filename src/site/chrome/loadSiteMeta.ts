@@ -15,7 +15,7 @@ import type {
  * @returns Parsed site name, SEO description, and document titles.
  */
 export function loadSiteMeta(): SiteMetaViewModel {
-  return parseSiteMeta(readContentJson("content/site-meta.json"));
+  return parseSiteMeta(readContentJson("content/site/site-meta.json"));
 }
 
 /**

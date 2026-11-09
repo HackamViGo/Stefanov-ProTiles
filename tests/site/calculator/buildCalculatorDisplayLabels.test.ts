@@ -10,7 +10,7 @@ import { parsePricingDisplayLabels } from "../../../src/site/pricing/parsePricin
 describe("buildCalculatorDisplayLabels", () => {
   it("maps offerBadges from pricing-display-labels.json to badges", () => {
     const raw: unknown = JSON.parse(
-      readFileSync("content/pricing-display-labels.json", "utf8"),
+      readFileSync("content/site/pricing-display-labels.json", "utf8"),
     );
     const pricing = parsePricingDisplayLabels(raw);
     const calculator = buildCalculatorDisplayLabels(pricing);

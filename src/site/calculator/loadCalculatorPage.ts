@@ -16,12 +16,7 @@ import { buildFlowViewModel } from "./buildFlowViewModel";
 import { readPublicContactInfo } from "../inquiry/readPublicContact";
 import { parseCalculatorPageCopy } from "./parseCalculatorPageCopy";
 
-const BRANCHES: BranchId[] = [
-  "bathroom",
-  "interior",
-  "exterior",
-  "staircase",
-];
+const BRANCHES: BranchId[] = ["bathroom", "interior", "exterior", "staircase"];
 
 /**
  * Loads calculator page view model for the template.
@@ -30,17 +25,14 @@ const BRANCHES: BranchId[] = [
  */
 export function loadCalculatorPage(): CalculatorPageViewModel {
   const copy = parseCalculatorPageCopy(
-    readContentJson("content/calculator-page.json"),
+    readContentJson("content/calculator/calculator-page.json"),
   );
   const pricingCatalog = loadPricingCatalog();
   const calculatorCatalog = buildCalculatorCatalog(pricingCatalog);
   const pricingLabels = loadPricingDisplayLabels();
   const calculatorLabels = buildCalculatorDisplayLabels(pricingLabels);
   const flows = {} as Record<BranchId, ReturnType<typeof buildFlowViewModel>>;
-  const flowDefinitions = {} as Record<
-    BranchId,
-    ReturnType<typeof parseFlow>
-  >;
+  const flowDefinitions = {} as Record<BranchId, ReturnType<typeof parseFlow>>;
   for (const branch of BRANCHES) {
     const raw = readContentJson(`content/calculator/${branch}.json`);
     const flow = parseFlow(raw, calculatorCatalog);

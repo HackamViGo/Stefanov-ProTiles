@@ -23,13 +23,17 @@ import {
  */
 export function loadHomePage(): HomePageViewModel {
   const content = {
-    trust: parseTrustData(readContentJson("content/trust-points.json")),
-    services: parseServicesData(readContentJson("content/services.json")),
-    projects: parseProjectsData(readContentJson("content/projects.json")),
-    testimonials: parseTestimonialsData(
-      readContentJson("content/testimonials.json"),
+    trust: parseTrustData(readContentJson("content/home/trust-points.json")),
+    services: parseServicesData(
+      readContentJson("content/services/services.json"),
     ),
-    home: parseHomeData(readContentJson("content/home-hero.json")),
+    projects: parseProjectsData(
+      readContentJson("content/projects/projects.json"),
+    ),
+    testimonials: parseTestimonialsData(
+      readContentJson("content/home/testimonials.json"),
+    ),
+    home: parseHomeData(readContentJson("content/home/home-hero.json")),
   };
   return assembleHomePageViewModel(content);
 }

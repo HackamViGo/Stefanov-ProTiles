@@ -59,9 +59,9 @@ function formatHeroLeadWithTariff(
  * @returns Hero copy, note, tariff version, and catalog blocks.
  */
 export function loadPriceListPage(): PriceListPageViewModel {
-  const pages = parsePagesData(readContentJson("content/page-hero.json"));
+  const pages = parsePagesData(readContentJson("content/site/page-hero.json"));
   const pageCopy = parsePriceListPageData(
-    readContentJson("content/pricing-page.json"),
+    readContentJson("content/price-list/pricing-page.json"),
   );
   const catalog = loadPricingCatalog();
   const displayLabels = loadPricingDisplayLabels();

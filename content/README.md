@@ -4,6 +4,8 @@
 
 All user-facing copy for the site lives here: Bulgarian text, numbers, URLs, and media paths. **No logic** — only JSON. Logic in `src/site/**` reads these files via `readContentJson`, validates them in parsers, and passes view models to templates.
 
+**Layout (ADR-0002):** Nine folders — `site/` plus eight routes (`home/`, `services/`, `projects/`, `price-list/`, `about/`, `privacy-policy/`, `contacts/`, `calculator/`). No loose `*.json` at this directory root. Cross-page reads are listed in [`cross-page-whitelist.yaml`](./cross-page-whitelist.yaml).
+
 **Rules for editors and agents**
 
 - Change wording here, not in `.tsx` or `src/site/**` string literals.
@@ -14,103 +16,99 @@ All user-facing copy for the site lives here: Bulgarian text, numbers, URLs, and
 
 ---
 
-## Shell (every page)
+## `site/` (every page)
 
-| File              | Purpose                                                                                                      | Loaded by                                                                | Surfaces on                                                   |
-| ----------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------- |
-| `site-meta.json`  | Site name, default SEO description, document title separator, brand lockup lines, per-route `<title>` labels | `loadSiteMeta()` → `parseSiteMeta.ts`; brand also via `loadSiteChrome()` | `src/app/layout.tsx` metadata; `BrandLockup` in header/footer |
-| `chrome-ui.json`  | Skip link, nav `aria-label`s, mobile menu open/close labels, theme menu copy                                 | `loadSiteChrome()` → `parseChromeUi.ts`                                  | `SiteHeader`, `SiteFooter`, `ThemeMenu`, `SkipLink`           |
-| `navigation.json` | Primary nav links + header CTA label/href                                                                    | `loadSiteChrome()` → `parseNavigationData()`                             | Header and footer link lists                                  |
-| `footer.json`     | Footer blurb + company name (for copyright year formatting)                                                  | `loadSiteChrome()` → `parseFooterData()`                                 | `SiteFooter`                                                  |
-
----
-
-## Shared across routes
-
-| File             | Purpose                                                                                             | Loaded by                                 | Surfaces on                                                                                                            |
-| ---------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `page-hero.json` | Page hero blocks (`eyebrow`, `title`, `lead`) keyed by route id; `projects` also has `emptyMessage` | `parsePagesData.ts` from multiple loaders | `/services`, `/projects`, `/about-us`, `/privacy-policy`, `/price-list`, `/contacts` heroes (and projects empty state) |
+| File                          | Purpose                                                                                                      | Loaded by                                                                | Surfaces on                                                   |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| `site-meta.json`              | Site name, default SEO description, document title separator, brand lockup lines, per-route `<title>` labels | `loadSiteMeta()` → `parseSiteMeta.ts`; brand also via `loadSiteChrome()` | `src/app/layout.tsx` metadata; `BrandLockup` in header/footer |
+| `chrome-ui.json`              | Skip link, nav `aria-label`s, mobile menu open/close labels, theme menu copy                                 | `loadSiteChrome()` → `parseChromeUi.ts`                                  | `SiteHeader`, `SiteFooter`, `ThemeMenu`, `SkipLink`           |
+| `navigation.json`             | Primary nav links + header CTA label/href                                                                    | `loadSiteChrome()` → `parseNavigationData()`                             | Header and footer link lists                                  |
+| `footer.json`                 | Footer blurb + company name (for copyright year formatting)                                                  | `loadSiteChrome()` → `parseFooterData()`                                 | `SiteFooter`                                                  |
+| `page-hero.json`              | Page hero blocks keyed by route id; `projects` also has `emptyMessage`                                       | `parsePagesData.ts` from multiple loaders                                | Inner marketing routes (not home hero)                        |
+| `list-of-prices.json`         | Tariff catalog                                                                                               | `loadPricingCatalog()`                                                   | `/price-list`, calculator                                     |
+| `pricing-display-labels.json` | Catalog format labels                                                                                        | `loadPricingDisplayLabels()`                                             | Price list + calculator                                       |
 
 ---
 
-## `/` Home
+## `home/` (`/`)
 
-| File                | Purpose                                                                | Loaded by                                                       | Surfaces on                                                 |
-| ------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------- |
-| `home-hero.json`    | Hero, process section, gallery intro, CTA strip                        | `loadHomePage()` → `parseHomeData()`                            | `HomePageTemplate` (Hero, Process, gallery heading, etc.)   |
-| `trust-points.json` | Trust strip items                                                      | `loadHomePage()` → `parseTrustData()`                           | `TrustStrip`                                                |
-| `services.json`     | Service cards for home grid (`items[]` with href, title, text, photos) | `loadHomePage()` + `loadServicesPage()` → `parseServicesData()` | Home `ServicesGrid`; full `/services` catalog               |
-| `projects.json`     | Project gallery cards for home (`items[]`, section labels)             | `loadHomePage()` → `parseProjectsData()`                        | Home `ProjectGallery` (not the `/projects` empty page body) |
-| `testimonials.json` | Testimonial quotes                                                     | `loadHomePage()` → `parseTestimonialsData()`                    | `Testimonials`                                              |
+| File                | Purpose                                         | Loaded by                                    | Surfaces on        |
+| ------------------- | ----------------------------------------------- | -------------------------------------------- | ------------------ |
+| `home-hero.json`    | Hero, process section, gallery intro, CTA strip | `loadHomePage()` → `parseHomeData()`         | `HomePageTemplate` |
+| `trust-points.json` | Trust strip items                               | `loadHomePage()` → `parseTrustData()`        | `TrustStrip`       |
+| `testimonials.json` | Testimonial quotes                              | `loadHomePage()` → `parseTestimonialsData()` | `Testimonials`     |
 
----
-
-## `/services`
-
-Uses `page-hero.json` → `services` hero plus **`services.json`** (same file as home grid).
+Home also reads **`services/services.json`** and **`projects/projects.json`** (whitelisted cross-page).
 
 ---
 
-## `/projects`
+## `services/` (`/services`)
 
-Uses `page-hero.json` → `projects` hero + **`emptyMessage`** only. Gallery cards on home come from **`projects.json`**, not this hero file.
+| File            | Purpose       | Loaded by                                     |
+| --------------- | ------------- | --------------------------------------------- |
+| `services.json` | Service cards | `loadServicesPage()`; home grid via whitelist |
 
----
-
-## `/price-list`
-
-| File                          | Purpose                                                                                 | Loaded by                    | Surfaces on                  |
-| ----------------------------- | --------------------------------------------------------------------------------------- | ---------------------------- | ---------------------------- |
-| `page-hero.json`              | `price-list` hero                                                                       | `loadPriceListPage()`        | `PageHero`                   |
-| `pricing-page.json`           | Hero lead tariff placeholder pattern, silicone note, table headers                      | `loadPriceListPage()`        | Price list template sections |
-| `list-of-prices.json`         | Tariff metadata + priced line items (`code`, `titleBg`, `section`, amounts, visibility) | `loadPricingCatalog()`       | `/price-list` tables         |
-| `pricing-display-labels.json` | Formatting labels for units, “from”, quotation rows, gift labor, etc.                   | `loadPricingDisplayLabels()` | Catalog formatters           |
+Uses `site/page-hero.json` → `services` hero.
 
 ---
 
-## `/about-us`
+## `projects/` (`/projects`)
 
-| File             | Purpose                                                          | Loaded by                              | Surfaces on    |
-| ---------------- | ---------------------------------------------------------------- | -------------------------------------- | -------------- |
-| `page-hero.json` | `about-us` hero                                                  | `loadAboutPage()`                      | `PageHero`     |
-| `about.json`     | Article sections (`sections[]` with `id`, `title`, `paragraphs`) | `loadAboutPage()` → `parseAboutData()` | `ProseSection` |
+| File            | Purpose              | Loaded by                      |
+| --------------- | -------------------- | ------------------------------ |
+| `projects.json` | Gallery cards (home) | `loadHomePage()` via whitelist |
 
----
-
-## `/privacy-policy`
-
-| File                  | Purpose                | Loaded by                                              | Surfaces on    |
-| --------------------- | ---------------------- | ------------------------------------------------------ | -------------- |
-| `page-hero.json`      | `privacy-policy` hero  | `loadPrivacyPolicyPage()`                              | `PageHero`     |
-| `privacy-policy.json` | Body as `paragraphs[]` | `loadPrivacyPolicyPage()` → `parsePrivacyPolicyData()` | `ProseSection` |
+Uses `site/page-hero.json` → `projects` hero + `emptyMessage`.
 
 ---
 
-## `/contacts`
+## `price-list/` (`/price-list`)
 
-| File             | Purpose                                                                                                               | Loaded by                                    | Surfaces on                                          |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ---------------------------------------------------- |
-| `page-hero.json` | `contacts` hero                                                                                                       | `loadContactsPage()`                         | `PageHero`                                           |
-| `contacts.json`  | Contact block labels, `serviceCategories` for select, full inquiry `form` labels (including submitting + placeholder) | `loadContactsPage()` → `parseContactsJson()` | `ContactDetails`, `InquiryForm`, `InquiryFormFields` |
+| File                | Purpose    | Loaded by             |
+| ------------------- | ---------- | --------------------- |
+| `pricing-page.json` | Table copy | `loadPriceListPage()` |
 
-Phone/email values come from env via `readPublicContactInfo()`, not from this JSON.
+Catalog via `site/list-of-prices.json` and `site/pricing-display-labels.json`.
+
+---
+
+## `about/`, `privacy-policy/`, `contacts/`
+
+| Folder            | File                  | Loader                    |
+| ----------------- | --------------------- | ------------------------- |
+| `about/`          | `about.json`          | `loadAboutPage()`         |
+| `privacy-policy/` | `privacy-policy.json` | `loadPrivacyPolicyPage()` |
+| `contacts/`       | `contacts.json`       | `loadContactsPage()`      |
+
+Each uses the matching key in `site/page-hero.json`.
+
+---
+
+## `calculator/` (`/calculator`)
+
+| File                             | Purpose                 |
+| -------------------------------- | ----------------------- |
+| `calculator-page.json`           | Page + channel copy     |
+| `inquiry-calculator-append.json` | Inquiry hand-off        |
+| `bathroom.json`, …               | Branch flow definitions |
 
 ---
 
 ## Quick map: loader → files
 
-| Loader (`src/site/...`)    | Content files                                                                                |
-| -------------------------- | -------------------------------------------------------------------------------------------- |
-| `loadSiteMeta`             | `site-meta.json`                                                                             |
-| `loadSiteChrome`           | `navigation.json`, `footer.json`, `chrome-ui.json`, `site-meta.json` (brand)                 |
-| `loadHomePage`             | `home-hero.json`, `trust-points.json`, `services.json`, `projects.json`, `testimonials.json` |
-| `loadServicesPage`         | `page-hero.json`, `services.json`                                                            |
-| `loadProjectsPage`         | `page-hero.json`                                                                             |
-| `loadPriceListPage`        | `page-hero.json`, `pricing-page.json`, + catalog/labels via pricing modules                  |
-| `loadPricingCatalog`       | `list-of-prices.json`                                                                        |
-| `loadPricingDisplayLabels` | `pricing-display-labels.json`                                                                |
-| `loadAboutPage`            | `page-hero.json`, `about.json`                                                               |
-| `loadPrivacyPolicyPage`    | `page-hero.json`, `privacy-policy.json`                                                      |
-| `loadContactsPage`         | `page-hero.json`, `contacts.json`                                                            |
+| Loader (`src/site/...`)    | Content files                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------- |
+| `loadSiteMeta`             | `site/site-meta.json`                                                                    |
+| `loadSiteChrome`           | `site/navigation.json`, `site/footer.json`, `site/chrome-ui.json`, `site/site-meta.json` |
+| `loadHomePage`             | `home/*`, `services/services.json`, `projects/projects.json` (whitelist)                 |
+| `loadServicesPage`         | `site/page-hero.json`, `services/services.json`                                          |
+| `loadProjectsPage`         | `site/page-hero.json`                                                                    |
+| `loadPriceListPage`        | `site/page-hero.json`, `price-list/pricing-page.json`, catalog/labels in `site/`         |
+| `loadPricingCatalog`       | `site/list-of-prices.json`                                                               |
+| `loadPricingDisplayLabels` | `site/pricing-display-labels.json`                                                       |
+| `loadAboutPage`            | `site/page-hero.json`, `about/about.json`                                                |
+| `loadPrivacyPolicyPage`    | `site/page-hero.json`, `privacy-policy/privacy-policy.json`                              |
+| `loadContactsPage`         | `site/page-hero.json`, `contacts/contacts.json`                                          |
+| `loadCalculatorPage`       | `calculator/calculator-page.json`, `calculator/{branch}.json`, `site/` catalog           |
 
-Smoke coverage: `scripts/content-audit/smokeSiteLoaders.ts` runs the page loaders above in CI-style checks together with `pnpm test:audit`.
+Smoke: `scripts/content-audit/smokeSiteLoaders.ts` + `pnpm test:audit`. Layout gate: `pnpm run check:content-layout`.
