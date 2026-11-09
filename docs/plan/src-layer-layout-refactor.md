@@ -597,12 +597,12 @@ Each phase ends in **one atomic commit** with **`pnpm run check`** green. Any `g
 
 ### Phase 1 — Home route (`app/home/`) + `next.config.ts`
 
-- [ ] `git mv src/app/page.tsx` → `src/app/home/page.tsx`; fix relative imports inside the file.
-- [ ] **Delete** `src/app/design/page.tsx`; remove `ui.routes["/design"]` from `project.config.json` ([Locked decisions](#locked-decisions-do-not-reopen-during-migration)).
-- [ ] Add `rewrites` and `redirects` in `next.config.ts` (see [Home slug and public URL `/`](#home-slug-and-public-url-)).
-- [ ] Update `project.config.json` `ui.routes["/"]` → `src/app/home/page.tsx`.
-- [ ] Smoke: production build, `/` and `/home` behavior.
-- [ ] Stub or implement `scripts/check-app-routes.ts` rules for `home/` (forbid root `page.tsx`; eight slugs + `api` only).
+- [x] `git mv src/app/page.tsx` → `src/app/home/page.tsx`; fix relative imports inside the file.
+- [x] **Delete** `src/app/design/page.tsx`; remove `ui.routes["/design"]` from `project.config.json` ([Locked decisions](#locked-decisions-do-not-reopen-during-migration)).
+- [x] Add `rewrites` and `redirects` in `next.config.ts` (see [Home slug and public URL `/`](#home-slug-and-public-url-)).
+- [x] Update `project.config.json` `ui.routes["/"]` → `src/app/home/page.tsx`.
+- [x] Smoke: production build, `/` and `/home` behavior.
+- [x] Stub or implement `scripts/check-app-routes.ts` rules for `home/` (forbid root `page.tsx`; eight slugs + `api` only).
 
 ### Phase 2 — `ui/CSS/` + path aliases
 

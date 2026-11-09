@@ -20,8 +20,7 @@ related:
   - docs/superpowers/plans/2026-11-04-remaining-marketing-routes.md
   - project.config.json
   - .dependency-cruiser.cjs
-  - src/app/page.tsx
-  - src/app/design/page.tsx
+  - src/app/home/page.tsx
   - src/app/services/page.tsx
   - src/app/projects/page.tsx
   - src/app/about-us/page.tsx

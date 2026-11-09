@@ -3,7 +3,7 @@
  */
 
 const PREFIX_SCOPES: { prefix: string; scope: string }[] = [
-  { prefix: "src/app/page.tsx", scope: "home" },
+  { prefix: "src/app/home/page.tsx", scope: "home" },
   { prefix: "src/components/organisms/home/", scope: "home" },
   { prefix: "src/site/marketing/loadHomePage.ts", scope: "home" },
   { prefix: "src/site/marketing/assembleHomePageViewModel.ts", scope: "home" },

@@ -92,6 +92,11 @@
       "added": "2026-11-09"
     },
     {
+      "path": "tests/gates/homeRewriteContract.test.ts",
+      "sha256": "d45853a79745c3d82e1d13907afc35dc0dfa161e086355cd00caad2a823ef8ee",
+      "added": "2026-11-09"
+    },
+    {
       "path": "tests/gates/logicLayoutContract.test.ts",
       "sha256": "03091b7e099cdf4a8c27f68fbfcb0c2d7c12412f7208335d8f8f65ce256d878d",
       "added": "2026-11-09"
@@ -158,7 +163,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-09T23:48:58.437Z",
-    "reason": "Phase 0 initial registry bootstrap"
+    "approvedAt": "2026-11-09T23:57:33.494Z",
+    "reason": "Phase 1 homeRewriteContract gate"
   }
 }
