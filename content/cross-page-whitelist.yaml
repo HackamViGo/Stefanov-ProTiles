@@ -1,0 +1,20 @@
+# Cross-page content reads (enforced by scripts/check-content-layout.ts when wired).
+# Each JSON under content/{page}/ must be loaded only by that page's loaders unless listed here.
+# Optional `adr`: link only when the exception needs a durable decision record beyond this file (most entries: omit).
+
+entries:
+  - path: services/services.json
+    owner: services
+    also_loaded_by:
+      - home
+    reason: |
+      The home page services grid and `/services` share one catalog file.
+      Data lives under the owning route folder `services/`, not `site/`.
+
+  - path: projects/projects.json
+    owner: projects
+    also_loaded_by:
+      - home
+    reason: |
+      Project gallery cards on `/` reuse `projects.json`.
+      `/projects` uses `site/page-hero.json` for the empty state, not this file.

@@ -44,6 +44,8 @@ const KINDS = new Set([
 const STATUSES = new Set(["draft", "active", "deprecated"]);
 const DATE = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
 const ID = /^[a-z0-9-]+$/;
+/** @see docs/schemas/decision.schema.yaml — `id` is `ADR-NNNN`, not kebab-case. */
+const ADR_ID = /^ADR-[0-9]{4}$/;
 
 let checked = 0;
 
@@ -130,8 +132,17 @@ function validateFile(rel: string, abs: string): void {
   }
 
   const id = record["id"];
-  if (typeof id === "string" && !ID.test(id)) {
-    fail(rel, `invalid id "${id}" (expected kebab-case slug)`);
+  if (typeof id === "string") {
+    const kindForId = record["kind"];
+    const idOk = ID.test(id) || (kindForId === "decision" && ADR_ID.test(id));
+    if (!idOk) {
+      fail(
+        rel,
+        kindForId === "decision"
+          ? `invalid id "${id}" (expected kebab-case slug or ADR-NNNN for kind decision)`
+          : `invalid id "${id}" (expected kebab-case slug)`,
+      );
+    }
   }
 
   const status = record["status"];
