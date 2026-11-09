@@ -4,20 +4,21 @@ id: content-guide
 title: "Content editing guide"
 status: draft
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-11-10
 owner: human
 applies_to: ["content/**"]
 related:
   - ../decisions/ADR-0002-content-layer-folder-layout.md
+  - ../decisions/ADR-0003-src-layer-architecture.md
   - ../plan/archive/content-folder-layout-refactor.md
   - images-and-media.md
 ---
 
 # Content editing guide
 
-For **editors and copywriters**: change site text here, not in `.tsx` files or TypeScript under `src/site/`.
+For **editors and copywriters**: change site text here, not in `.tsx` files or TypeScript under `src/logic/` (pre-migration: `src/site/`).
 
-All files in [`content/`](../content/) are **JSON** with Bulgarian user-facing strings, numbers, and paths (for example image URLs). The Logic layer reads them at build/request time, checks required fields, and passes clean props to the UI.
+All files in [`content/`](../content/) are **JSON** with Bulgarian user-facing strings, numbers, and paths (for example image URLs). The Logic layer (`src/logic/**`) reads them at build/request time, checks required fields, and passes clean props to the UI. See [ADR-0003](../decisions/ADR-0003-src-layer-architecture.md) for how Logic is organized.
 
 Layout: **nine folders** (`site/` + eight main routes) per [ADR-0002](../decisions/ADR-0002-content-layer-folder-layout.md). A page loader must not read another route’s JSON unless the path is listed in [`content/cross-page-whitelist.yaml`](../../content/cross-page-whitelist.yaml) with a short `reason`.
 

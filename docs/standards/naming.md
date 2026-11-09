@@ -4,12 +4,13 @@ id: naming
 title: "Names — files, folders, code"
 status: draft
 created: 2026-11-04
-updated: 2026-11-08
+updated: 2026-11-10
 owner: human
 applies_to: ["**"]
 related:
   - ../../TREE.md
   - ../../DESIGN-SYSTEM.md
+  - ../decisions/ADR-0003-src-layer-architecture.md
   - decisions.md
   - testing.md
 ---
@@ -43,11 +44,11 @@ A new folder carries one concept. `utils`, `helpers`, `common`, and `misc` are n
 
 | What             | Form                                                       | Example                                                                  |
 | ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Component        | PascalCase, one name per file, matches the export          | `src/components/atoms/Button.tsx`                                        |
+| Component        | PascalCase, one name per file, matches the export          | `src/ui/components/atoms/Button.tsx` (pre-migration: `src/components/`)  |
 | Page and route   | kebab-case folder, fixed file name                         | `src/app/price-list/page.tsx`, `src/app/api/inquiry/route.ts`            |
-| Logic and script | kebab-case                                                 | `src/site/pricing/loadPriceListPage.ts`, `scripts/check-tsdoc.ts`        |
-| Data             | one English name, as in the tree                           | `content/list-of-prices.json`, `content/pricing-page.json`               |
-| Style and config | as in the tree                                             | `src/theme/tokens.css`                                                   |
+| Logic and script | kebab-case                                                 | `src/logic/price-list/loadPriceListPage.ts`, `scripts/check-tsdoc.ts`    |
+| Data             | one English name, as in the tree                           | `content/site/list-of-prices.json`, `content/price-list/…`               |
+| Style and config | as in the tree                                             | `src/ui/CSS/tokens.css` (pre-migration: `src/theme/`)                    |
 | Standard         | kebab-case, `id` = the name without `.md`                  | `docs/standards/naming.md`                                               |
 | Schema           | kebab-case, suffix `.schema.yaml` when it is a JSON schema | `docs/schemas/document.schema.yaml`, `docs/schemas/decision.schema.yaml` |
 | Doc template     | kebab-case, name matches registered `kind`                 | `docs/templates/decision.md`                                             |

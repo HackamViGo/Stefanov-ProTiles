@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "tests/audit/contentArchitecture.test.ts",
+      "sha256": "605740af84868005473ca4ce8e763f1f7e631fd2dc558d856513b0cdd0cd3489",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/audit/contentReferences.test.ts",
+      "sha256": "3d92911bccdf7e7b63b9ad88a17a532c4acfb0e4085332bca6d81dff661de8cd",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/audit/cssOwnership.test.ts",
+      "sha256": "6a059718beb61eaaaebbc77e7fcfa7e7bc491d5c10c096a495c1271101643111",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/audit/designTokens.test.ts",
+      "sha256": "2615c06c0281a64840098751155a410ed1d5b094a2fc2a32391e1e54d6659932",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/audit/gitignorePolicy.test.ts",
+      "sha256": "fdee675cf5e625054147a009a7280619858e3f390b602aa9a2fce7cdc354a50d",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/check-tsdoc/registry.test.ts",
+      "sha256": "74361e24d328dac1bddb51c5860211fb6751c60f7305623ee5573e61a2e26ed7",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/components/calculator/calculatorQuantityBlur.test.ts",
+      "sha256": "ff992dbbd7fbcfa1f37314103576ccd3636f978bb5e9ed97d0e7f0675a5c43a4",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/contracts/calculator/cleanEmptyQuantities.test.ts",
+      "sha256": "b6a20d5b685d5afab190bda0ea167ae85b42c962ec766385bb8a2d2e4e115e7c",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/contracts/calculator/contactChannelUrls.test.ts",
+      "sha256": "52c4524ba7cc78c96064ecef4bc317ff38301d25bdae3b7f86e50fdb5997edbd",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/contracts/calculator/estimateFlow.test.ts",
+      "sha256": "59b288bee831c0e8f4d0c8ee814d17832749d1e5d8df5c67fd15359fe68177ed",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/contracts/calculator/estimateFlowNavigation.test.ts",
+      "sha256": "deb0dc16cce70997e3222265005293570cd47d54f7d287b9f6a514c0077857be",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/contracts/calculator/estimateFlowStairs.test.ts",
+      "sha256": "d0f038f689509757bb9fb738b3b4535d3e4f77c06630729865406f4354d65023",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/contracts/calculator/estimateFlowStairsBilling.test.ts",
+      "sha256": "748238fb5ecff436b5df45afc10c29b5af87f5da2827210af41bf45dd2f62276",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/contracts/calculator/finalOfferEmptyMessage.test.ts",
+      "sha256": "aceb440e644dcf52030dabacf1dbce2429ef78e9a98ef8de280c860c5623906e",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/contracts/calculator/groupSelection.test.ts",
+      "sha256": "a37141ebb04b50ce7d2879560536626b5abf7a574474a02e590b5afe86b0e2eb",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/contracts/calculator/stepAnnounce.test.ts",
+      "sha256": "6a5b61a4f943c0844e1f9870ff1076cb820fce711ac4635289e2aef761e4a404",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/contracts/inquiry/calculatorHandoff.test.ts",
+      "sha256": "0f171e2b9a3a71aa7be5fede4fd55fabea0fe9659f0139046d1bab05fca77742",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/gates/appRoutesContract.test.ts",
+      "sha256": "5a6c3c4f6fe3ed2343e42e974dff9d172089c0296fadff6ca07459b0e75683e9",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/gates/logicLayoutContract.test.ts",
+      "sha256": "03091b7e099cdf4a8c27f68fbfcb0c2d7c12412f7208335d8f8f65ce256d878d",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/hooks/calculatorFlowMotion.test.ts",
+      "sha256": "4b56a3689e6a73ab4c4e1babacb96a2daab949141ca61a10127b561c6ebf29ea",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/site/calculator/bathroomRegression.test.ts",
+      "sha256": "979a1d6a6912d7fa810e40843bec6236251f510a72f1586236880cc2bbbc0563",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/site/calculator/buildCalculatorDisplayLabels.test.ts",
+      "sha256": "fe685d5f28991d91b6722c697a0d104cbc792b57bd20211f050418a6723f4f97",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/site/calculator/buildFlowViewModel.test.ts",
+      "sha256": "261363d00fd90e7e3a61a7cc09c4359475e1a063cfec82cf7b661502c5e90578",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/site/calculator/estimateFlow.test.ts",
+      "sha256": "4d4d84b251df851253433ee8ed7070cb40c33c2c9524dc93623fac590d1066c0",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/site/calculator/flowContent.test.ts",
+      "sha256": "e3a5e1b153001bc7ab99becd214c543ad6f4a78ff8e94d605c0588f8de687afb",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/site/calculator/parseFlow.test.ts",
+      "sha256": "7fd179551914a07346fcb1db134d4484b63e3dbbc9c095840bae0c2b0a6b67a1",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/site/calculator/recomputeEstimate.test.ts",
+      "sha256": "44dd0bca4ed017ff69931c79c6130a1f9290d77a31f5fab4354c7eb59c9f36d2",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/site/content/aboutUsSlugConsistency.test.ts",
+      "sha256": "16f3e2732a9bca6862363d371a199659b038544937696f25e8e1f7b57f4d1e2d",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/site/content/contentLayout.test.ts",
+      "sha256": "287ed4496fdd054b7bd8cf2093990c2bb5bebe7f1b1c9fa791232e2a6a5b489d",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/site/inquiry/processInquiryCalculator.test.ts",
+      "sha256": "93ee26f7815b758f0d1fe7b3178d87595b8489fb000e2802de3cdddf85f6b9f0",
+      "added": "2026-11-09"
+    },
+    {
+      "path": "tests/site/inquiry/processInquiryValidation.test.ts",
+      "sha256": "004057deac7110811540117fcdf099228f9c07420a80a9772dc4477c705b8637",
+      "added": "2026-11-09"
+    }
+  ],
+  "approval": {
+    "approvedAt": "2026-11-09T23:48:58.437Z",
+    "reason": "Phase 0 initial registry bootstrap"
+  }
+}

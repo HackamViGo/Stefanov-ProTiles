@@ -1,5 +1,11 @@
 # Agent rules
 
+## Source layout (target)
+
+Canonical layers per [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md): **Data** `content/`, **Logic** `src/logic/`, **UI** `src/ui/` + `src/app/`, **contracts** `src/contracts/`. UI must not import Logic.
+
+Until the [src layer migration](docs/plan/src-layer-layout-refactor.md) finishes, the tree may still use **`src/site/`**, **`src/components/`**, **`src/hooks/`**, and **`src/theme/`** for the same roles. Do not treat those as the long-term names in new documentation or rules.
+
 ## Package manager
 
 Use **pnpm** for this repository (`pnpm install`, `pnpm run <script>`). See `package.json` `packageManager` and `engines.pnpm`.

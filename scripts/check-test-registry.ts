@@ -1,0 +1,177 @@
+/**
+ * @file verifies tests/manifest.lock.json against on-disk Vitest files and HMAC sig.
+ */
+
+import { createHash, createHmac } from "node:crypto";
+import {
+  existsSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from "node:fs";
+import { join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const repoRoot = process.cwd();
+const MANIFEST_PATH = join("tests", "manifest.lock.json");
+const SIG_PATH = `${MANIFEST_PATH}.sig`;
+
+type ManifestEntry = {
+  path: string;
+  sha256: string;
+  added: string;
+};
+
+/** Committed test inventory consumed by test:registry:check. */
+export type TestManifest = {
+  /** Manifest format version. */
+  schemaVersion: 1;
+  /** One row per Vitest file. */
+  files: ManifestEntry[];
+  /** Present after owner approve. */
+  approval?: {
+    approvedAt: string;
+    reason: string;
+  };
+};
+
+function sha256HexFile(filePath: string): string {
+  return createHash("sha256").update(readFileSync(filePath)).digest("hex");
+}
+
+function walkTestFiles(dir: string, acc: string[]): void {
+  if (!existsSync(dir)) return;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) walkTestFiles(full, acc);
+    else if (entry.name.endsWith(".test.ts")) acc.push(full);
+  }
+}
+
+function discoverTestFiles(): string[] {
+  const found: string[] = [];
+  walkTestFiles(join(repoRoot, "tests"), found);
+  return found
+    .map((full) => relative(repoRoot, full).replace(/\\/g, "/"))
+    .sort((a, b) => a.localeCompare(b));
+}
+
+function readManifest(): TestManifest | null {
+  const full = join(repoRoot, MANIFEST_PATH);
+  if (!existsSync(full)) return null;
+  return JSON.parse(readFileSync(full, "utf8")) as TestManifest;
+}
+
+function readSig(): string | null {
+  const full = join(repoRoot, SIG_PATH);
+  if (!existsSync(full)) return null;
+  const trimmed = readFileSync(full, "utf8").trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+function fail(message: string): never {
+  console.error(`test-registry: ${message}`);
+  process.exit(1);
+}
+
+function main(): void {
+  const manifest = readManifest();
+  if (!manifest) fail(`missing ${MANIFEST_PATH}`);
+
+  const onDisk = new Set(discoverTestFiles());
+  const inManifest = new Map(manifest.files.map((row) => [row.path, row]));
+  const problems: string[] = [];
+
+  for (const row of manifest.files) {
+    if (!onDisk.has(row.path)) {
+      problems.push(`manifest lists missing file: ${row.path}`);
+      continue;
+    }
+    const actual = sha256HexFile(join(repoRoot, row.path));
+    if (actual !== row.sha256) {
+      problems.push(`hash mismatch ${row.path}`);
+    }
+  }
+  for (const path of onDisk) {
+    if (!inManifest.has(path)) problems.push(`unregistered test file: ${path}`);
+  }
+  if (problems.length > 0) fail(problems.join("\n"));
+
+  const manifestBytes = readFileSync(join(repoRoot, MANIFEST_PATH));
+  const sig = readSig();
+  if (!sig) {
+    process.stderr.write(
+      `test-registry: no HMAC in ${SIG_PATH} — owner must run pnpm run test:registry:approve\n`,
+    );
+    process.exit(0);
+  }
+
+  const key = process.env["TEST_REGISTRY_APPROVE_KEY"];
+  if (!key?.trim()) {
+    fail(
+      `${SIG_PATH} is present but TEST_REGISTRY_APPROVE_KEY is unset (cannot verify HMAC)`,
+    );
+  }
+
+  const expected = createHmac("sha256", key)
+    .update(manifestBytes)
+    .digest("hex");
+  if (expected !== sig) {
+    fail("HMAC does not match manifest bytes (re-approve or fix tampering)");
+  }
+
+  process.stderr.write("test-registry: manifest and signature OK\n");
+}
+
+const isCliEntry =
+  process.argv[1] !== undefined &&
+  resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1]);
+if (isCliEntry) {
+  main();
+}
+
+/**
+ * Builds a manifest object from the current tests tree for owner approve.
+ * @param previous prior manifest row dates, if any
+ * @param approval owner metadata stored in the JSON file
+ * @returns manifest ready to write and sign
+ */
+export function buildManifestFromDisk(
+  previous: TestManifest | null,
+  approval: { approvedAt: string; reason: string },
+): TestManifest {
+  const paths = discoverTestFiles();
+  const addedByPath = new Map(
+    previous?.files.map((row) => [row.path, row.added]) ?? [],
+  );
+  const today = new Date().toISOString().slice(0, 10);
+  const files: ManifestEntry[] = paths.map((path) => ({
+    path,
+    sha256: sha256HexFile(join(repoRoot, path)),
+    added: addedByPath.get(path) ?? today,
+  }));
+  return {
+    schemaVersion: 1,
+    files,
+    approval,
+  };
+}
+
+/**
+ * Writes manifest JSON to disk.
+ * @param manifest inventory to persist
+ * @returns manifest bytes as written (for HMAC)
+ */
+export function writeManifestFile(manifest: TestManifest): Buffer {
+  const body = `${JSON.stringify(manifest, null, 2)}\n`;
+  writeFileSync(join(repoRoot, MANIFEST_PATH), body, "utf8");
+  return Buffer.from(body, "utf8");
+}
+
+/**
+ * Persists the HMAC digest next to the manifest.
+ * @param digest hex HMAC-SHA256 of manifest bytes
+ */
+export function writeSignature(digest: string): void {
+  writeFileSync(join(repoRoot, SIG_PATH), `${digest}\n`, "utf8");
+}

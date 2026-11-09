@@ -4,11 +4,12 @@ id: testing
 title: "Testing"
 status: draft
 created: 2026-11-04
-updated: 2026-11-09
+updated: 2026-11-10
 owner: human
 applies_to: ["tests/**", "src/**"]
 related:
   - ../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
+  - ../decisions/ADR-0003-src-layer-architecture.md
   - eslint-size-limits.md
   - naming.md
 ---
@@ -30,10 +31,49 @@ When enabled, scoped Vitest coverage (`v8`) on:
 | `src/hooks/calculator/**/*.ts`           | 70%                               |
 | `src/components/organisms/calculator/**` | 60%                               |
 | `src/contracts/calculator/**`            | 80% (no regression below current) |
-| `src/site/calculator/**`                 | 70%                               |
+| `src/logic/calculator/**` (pre-migration glob: `src/site/calculator/**`) | 70%                               |
 
 **Exclusions (documented in Vitest config when wired):** types-only modules such as `flow/state/calculatorFlowTypes.ts` and `calculatorWorkspaceBodyTypes.ts`.
 
 **Script (future):** `pnpm run test:coverage:calculator` — fails CI only after Phase E lands; see [calculator-shared-stack-optimization-checklist.md](../plan/calculator-shared-stack-optimization-checklist.md).
 
 Policy: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md).
+
+## Test registry (owner-approved manifest)
+
+Every file matching `tests/**/*.test.ts` must appear in `tests/manifest.lock.json` before merge once the registry gate is wired in `check:light` (Phase 7 integrator).
+
+| Field / artifact | Role |
+| ---------------- | ---- |
+| `path` | Repo-relative POSIX path to the test file |
+| `sha256` | SHA-256 hex digest of file bytes |
+| `added` | ISO date (`YYYY-MM-DD`) when the row first entered the manifest |
+| `tests/manifest.lock.json` | Canonical inventory (committed) |
+| `tests/manifest.lock.json.sig` | HMAC-SHA256 hex over the **committed manifest file bytes** (committed after owner approve) |
+| `TEST_REGISTRY_APPROVE_KEY` | **Not in repo.** Owner machine and CI secret store only |
+
+**Check** (`pnpm run test:registry:check`):
+
+1. Hash every test file on disk and compare to the manifest (missing, extra, or changed digest → exit 1).
+2. If `.sig` is missing or empty, print a warning and exit 0 when the manifest matches disk (bootstrap until owner signs).
+3. If `.sig` is present, require `TEST_REGISTRY_APPROVE_KEY`, recompute HMAC over manifest bytes, and fail on mismatch.
+
+**Approve** (`pnpm run test:registry:approve`, owner only):
+
+1. Requires `TEST_REGISTRY_APPROVE_KEY` in the environment.
+2. Interactive (TTY): type `APPROVE TEST REGISTRY` and enter a short reason (stored in manifest `approval` metadata).
+3. Non-interactive: set `TEST_REGISTRY_APPROVE_KEY` and `TEST_REGISTRY_APPROVE_REASON`; skips the phrase prompt.
+4. Rewrites `tests/manifest.lock.json` and `tests/manifest.lock.json.sig`; commit both in the same change as any test edits.
+
+Agents and CI without the key cannot bless manifest changes; a PR that changes tests without a valid signature will fail once `test:registry:check` is added to `check:light`.
+
+## Layout contract gates (`tests/gates/`)
+
+Vitest mirrors future `scripts/check-*.ts` rules. During Phase 0–6 migration slices, some gate tests are **intentionally red** until the target tree lands.
+
+Run layout gates: `vitest run tests/gates`.  
+Run pure contracts: `pnpm run test:contracts`.
+
+## Bypass annotation gate (scaffold)
+
+`scripts/check-bypass-annotations.ts` is a Phase 7 placeholder (exit 0). When implemented, it will fail on new `eslint-disable`, `@ts-ignore`, depcruise ignore, and knip ignore in `src/` and `scripts/` outside a tiny owner allowlist.

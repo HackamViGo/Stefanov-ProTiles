@@ -4,7 +4,7 @@ id: eslint-size-limits
 title: "ESLint file and function size limits"
 status: active
 created: 2026-11-09
-updated: 2026-11-09
+updated: 2026-11-10
 owner: human
 applies_to:
   - eslint.config.mjs
@@ -12,6 +12,7 @@ applies_to:
 related:
   - ../../ARCHITECTURE.md
   - ../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
+  - ../decisions/ADR-0003-src-layer-architecture.md
   - ../plan/calculator-shared-stack-optimization-checklist.md
   - ../plan/calculator-shared-stack-optimization-plan.md
   - decisions.md
@@ -41,7 +42,7 @@ Calculator paths below are **additional** overrides; they do not relax limits ou
 | `src/hooks/calculator/**`                | 105                | 75 (`.ts` only)          |
 | `src/components/molecules/calculator/**` | 105                | 130 (`.tsx`)             |
 | `src/components/organisms/calculator/**` | 130                | 130 (`.tsx`)             |
-| `src/site/calculator/**`                 | 200                | 70                       |
+| `src/site/calculator/**` (target: `src/logic/calculator/**` after Phase 3) | 200                | 70                       |
 | `src/contracts/calculator/**`            | 255                | 80                       |
 
 Policy authority: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md).

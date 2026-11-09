@@ -259,11 +259,11 @@ Add npm scripts: `test:contracts`, `test:coverage`, `test:registry:check`, `test
 
 ### Phase 0 — TDD bootstrap (docs + first red tests)
 
-- [ ] Add this section’s artifacts to repo: empty `tests/manifest.lock.json` + sig workflow docs in `docs/standards/testing.md`.
-- [ ] Scaffold `scripts/check-test-registry.ts`, `approve-test-registry.ts`, `check-bypass-annotations.ts` (stub fail until Phase 7).
-- [ ] Add **`tests/gates/appRoutesContract.test.ts`** (red until Phase 1): eight slugs, `home/`, no `design/`.
-- [ ] Add **`tests/gates/logicLayoutContract.test.ts`** (red until Phase 3): pricing under `logic/shared/`.
-- [ ] Owner: initial `test:registry:approve`.
+- [x] Add this section’s artifacts to repo: empty `tests/manifest.lock.json` + sig workflow docs in `docs/standards/testing.md`.
+- [x] Scaffold `scripts/check-test-registry.ts`, `approve-test-registry.ts`, `check-bypass-annotations.ts` (stub fail until Phase 7).
+- [x] Add **`tests/gates/appRoutesContract.test.ts`** (red until Phase 1): eight slugs, `home/`, no `design/`.
+- [x] Add **`tests/gates/logicLayoutContract.test.ts`** (red until Phase 3): pricing under `logic/shared/`.
+- [x] Owner: initial `test:registry:approve`.
 
 ### Per-phase TDD (append to each phase checklist)
 
@@ -583,15 +583,15 @@ Each phase ends in **one atomic commit** with **`pnpm run check`** green. Any `g
 
 **Placement policy (if ADR-0003 is still short):** copy the [Folder semantics](#folder-semantics-site-vs-shared-vs-slug-trees) block into ADR-0003 **or** add a single ADR amendment — same checklist item.
 
-- [ ] **ADR-0003:** ensure `site/` / `shared/` / `<slug>/` + cross-layer note matches this runbook section (amend ADR only if missing detail).
-- [ ] **ADR-0002:** replace “Parsers stay in `src/site/**`” with “Logic under `src/logic/**` per ADR-0003” (Data layout unchanged).
-- [ ] **`.cursor/rules/architecture.mdc`:** target layers — `src/logic/**`, `src/ui/**` (`components`, `hooks`, `CSS/`), `src/contracts/**`; UI must not import Logic; note code may lag until phases land.
-- [ ] **`TREE.md`**, **`ARCHITECTURE.md`**, **`UI-LOGIC-DATA.md`:** canonical column = ADR-0003 target; label legacy `src/site` paths as **pre-migration** where listed.
-- [ ] **`docs/guides/content-guide.md`**, **`docs/runbooks/add-marketing-page.md`:** Logic/UI paths → target tree + link ADR-0003.
-- [ ] **`AGENTS.md`**, **`docs/standards/*`** (as needed): no contradictory `src/site` as the long-term name.
-- [ ] **`src/components/templates/README.md`** (until Phase 5: `ui/components/templates/`) — links ADR-0003, eight slugs, `home` + `/` rewrites, placement test.
-- [ ] **TDD bootstrap:** [Phase 0 — TDD bootstrap](#phase-0--tdd-bootstrap-docs--first-red-tests) (manifest scaffold + first red gate tests).
-- [ ] **This runbook:** [Locked decisions](#locked-decisions-do-not-reopen-during-migration) reviewed; Phase 0 checklist checked off.
+- [x] **ADR-0003:** ensure `site/` / `shared/` / `<slug>/` + cross-layer note matches this runbook section (amend ADR only if missing detail).
+- [x] **ADR-0002:** replace “Parsers stay in `src/site/**`” with “Logic under `src/logic/**` per ADR-0003” (Data layout unchanged).
+- [x] **`.cursor/rules/architecture.mdc`:** target layers — `src/logic/**`, `src/ui/**` (`components`, `hooks`, `CSS/`), `src/contracts/**`; UI must not import Logic; note code may lag until phases land.
+- [x] **`TREE.md`**, **`ARCHITECTURE.md`**, **`UI-LOGIC-DATA.md`:** canonical column = ADR-0003 target; label legacy `src/site` paths as **pre-migration** where listed.
+- [x] **`docs/guides/content-guide.md`**, **`docs/runbooks/add-marketing-page.md`:** Logic/UI paths → target tree + link ADR-0003.
+- [x] **`AGENTS.md`**, **`docs/standards/*`** (as needed): no contradictory `src/site` as the long-term name.
+- [x] **`src/components/templates/README.md`** (until Phase 5: `ui/components/templates/`) — links ADR-0003, eight slugs, `home` + `/` rewrites, placement test.
+- [x] **TDD bootstrap:** [Phase 0 — TDD bootstrap](#phase-0--tdd-bootstrap-docs--first-red-tests) (manifest scaffold + first red gate tests).
+- [x] **This runbook:** [Locked decisions](#locked-decisions-do-not-reopen-during-migration) reviewed; Phase 0 checklist checked off.
 
 **Commit:** docs + rules + gate test stubs; `pnpm run check:light` once registry scripts are wired (optional until stubs land).
 

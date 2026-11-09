@@ -8,7 +8,18 @@ updated: 2026-11-10
 owner: human
 related:
   - ../standards/decisions.md
+  - ADR-0002-content-layer-folder-layout.md
   - ../plan/src-layer-layout-refactor.md
+  - ../../ARCHITECTURE.md
+  - ../../TREE.md
+  - ../../UI-LOGIC-DATA.md
+  - ../guides/content-guide.md
+  - ../runbooks/add-marketing-page.md
+  - ../standards/error-handling.md
+  - ../standards/eslint-size-limits.md
+  - ../standards/naming.md
+  - ../standards/secrets.md
+  - ../standards/testing.md
 ---
 
 # src/ layer architecture — slugs, site, shared, and exceptions
@@ -64,6 +75,8 @@ Applies to `logic/`, `contracts/`, `ui/components/templates/`, `ui/components/or
 **Placement (every layer that uses `site/`, `shared/`, or slug folders):** **one URL** → `<slug>/…`. **Every** public route → `site/`. **Anything else** → `shared/`.
 
 Do not place code under `site/` because its Data file lives under `content/site/` — use the placement test on **which routes use the code**, not on the Data path alone.
+
+**`content/site/` is Data only.** The same folder names (`site/`, `shared/`, slug trees) appear under `logic/`, `contracts/`, and UI route folders with **different** placement rules — never infer Logic or UI folders from a JSON path alone.
 
 **`logic/shared/`** holds infrastructure (e.g. `readContentJson`) and Logic that belongs in **`shared/`** by the rule above. Same word as UI `shared/`, different directory — do not merge across layers.
 

@@ -19,7 +19,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "arch": "depcruise src --config .dependency-cruiser.cjs",
-    "check:light": "eslint . --max-warnings 0 && npm run lint:css && rm -rf .next && tsc --noEmit --pretty false && knip && jscpd --config .jscpd.json && depcruise src --config .dependency-cruiser.cjs --output-type err && node scripts/check-tsdoc.ts && tsx scripts/check-content-layout.ts",
+    "check:light": "eslint . --max-warnings 0 && npm run lint:css && rm -rf .next && tsc --noEmit --pretty false && knip && jscpd --config .jscpd.json && depcruise src --config .dependency-cruiser.cjs --output-type err && node scripts/check-tsdoc.ts && tsx scripts/check-content-layout.ts && npm run test:registry:check",
     "check": "npm run check:light && npm run build",
     "check:full": "npm run check",
     "cruise": "depcruise src --config .dependency-cruiser.cjs --output-type err",
@@ -38,6 +38,9 @@
     "audit:localize": "tsx scripts/content-audit/run-localize.ts",
     "audit:design-tokens": "tsx scripts/css-audit/run-design-tokens.ts",
     "test:audit": "vitest run tests/audit",
+    "test:contracts": "vitest run tests/contracts",
+    "test:registry:check": "tsx scripts/check-test-registry.ts",
+    "test:registry:approve": "tsx scripts/approve-test-registry.ts",
     "prepare": "husky"
   },
   "devDependencies": {

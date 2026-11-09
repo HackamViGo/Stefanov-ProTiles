@@ -4,10 +4,11 @@ id: ADR-0002
 title: "Content layer — nine folders, page ownership, cross-page whitelist"
 status: active
 created: 2026-11-09
-updated: 2026-11-09
+updated: 2026-11-10
 owner: human
 related:
   - ../standards/decisions.md
+  - ADR-0003-src-layer-architecture.md
   - ../plan/archive/content-folder-layout-refactor.md
   - ../guides/content-guide.md
   - ../../content/cross-page-whitelist.yaml
@@ -61,15 +62,15 @@ Every `content/{page}/*.json` file is **owned** by `{page}`. Loaders for **other
 A check script (see refactor plan) runs in CI:
 
 1. Disk layout matches the nine-folder invariant.
-2. Static scan of `readContentJson("content/...")` in `src/site/**` (and tests) maps each path to loading route(s).
+2. Static scan of `readContentJson("content/...")` in `src/logic/**` (and tests; pre-migration: `src/site/**`) maps each path to loading route(s).
 3. Any read of `content/{page}/…` from a loader outside `owner` or `also_loaded_by` → **fail**.
 4. Reads under `content/site/` are allowed from any page loader that needs them.
 
 `project.config.json` `contentPaths` stays the registry for tooling; paths must match the layout above.
 
-### Logic unchanged
+### Logic location (src layout)
 
-Parsers stay in `src/site/**`. ADR-0001 unchanged (calculator code is still one stack; branch data stays JSON under `calculator/`).
+Loaders and parsers live under **`src/logic/**`** per [ADR-0003](ADR-0003-src-layer-architecture.md). Until the src layer migration lands, the repository may still use **`src/site/**`** for the same role — only the path changes, not ownership of Data. ADR-0001 unchanged (calculator code is still one stack; branch data stays JSON under `calculator/`).
 
 ## Consequences
 
