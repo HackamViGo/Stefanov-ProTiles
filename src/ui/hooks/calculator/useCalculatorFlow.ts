@@ -3,8 +3,11 @@
  */
 "use client";
 
+import { useState } from "react";
+import type { BranchId } from "@/contracts/calculator/flow";
+import type { FlowAnswers } from "@/contracts/calculator/answers";
+import { emptyFlowAnswers } from "@/contracts/calculator/answers";
 import type { UseCalculatorFlowProps } from "./flow/state/calculatorFlowTypes";
-import { useCalculatorFlowCoreState } from "./flow/state/useCalculatorFlowCoreState";
 import { useCalculatorFlowContext } from "./flow/derived/useCalculatorFlowContext";
 import { useCalculatorFlowHandlers } from "./flow/handlers/useCalculatorFlowHandlers";
 import { useCalculatorFlowStepEffects } from "./flow/effects/useCalculatorFlowStepEffects";
@@ -19,7 +22,15 @@ export type { UseCalculatorFlowProps } from "./flow/state/calculatorFlowTypes";
  * @returns Branch selection, step navigation, and live estimate state.
  */
 export function useCalculatorFlow(props: UseCalculatorFlowProps) {
-  const core = useCalculatorFlowCoreState(props.initialBranch);
+  const [branchId, setBranchId] = useState<BranchId | null>(
+    props.initialBranch ?? null,
+  );
+  const [stepIndex, setStepIndex] = useState(0);
+  const [answers, setAnswers] = useState<FlowAnswers>(emptyFlowAnswers());
+  const [quantityValues, setQuantityValues] = useState<Record<string, string>>(
+    {},
+  );
+  const [isFinal, setIsFinal] = useState(false);
 
   const {
     flowDefinition,
@@ -29,10 +40,10 @@ export function useCalculatorFlow(props: UseCalculatorFlowProps) {
     canGoNext,
     displayAnswers,
   } = useCalculatorFlowContext({
-    branchId: core.branchId,
-    stepIndex: core.stepIndex,
-    isFinal: core.isFinal,
-    answers: core.answers,
+    branchId,
+    stepIndex,
+    isFinal,
+    answers,
     flowDefinitions: props.flowDefinitions,
     flows: props.flows,
     catalog: props.catalog,
@@ -40,37 +51,37 @@ export function useCalculatorFlow(props: UseCalculatorFlowProps) {
   });
 
   useCalculatorFlowStepEffects({
-    branchId: core.branchId,
-    stepIndex: core.stepIndex,
-    isFinal: core.isFinal,
+    branchId,
+    stepIndex,
+    isFinal,
     currentFlow,
     stepProgressAnnounceBg: props.stepProgressAnnounceBg,
   });
 
   const handlers = useCalculatorFlowHandlers({
-    branchId: core.branchId,
-    stepIndex: core.stepIndex,
-    isFinal: core.isFinal,
+    branchId,
+    stepIndex,
+    isFinal,
     canGoNext,
     flowDefinition,
     currentStep,
-    answers: core.answers,
+    answers,
     flowDefinitions: props.flowDefinitions,
-    setBranchId: core.setBranchId,
-    setStepIndex: core.setStepIndex,
-    setAnswers: core.setAnswers,
-    setQuantityValues: core.setQuantityValues,
-    setIsFinal: core.setIsFinal,
+    setBranchId,
+    setStepIndex,
+    setAnswers,
+    setQuantityValues,
+    setIsFinal,
   });
 
   return {
-    branchId: core.branchId,
-    stepIndex: core.stepIndex,
-    isFinal: core.isFinal,
+    branchId,
+    stepIndex,
+    isFinal,
     answers: displayAnswers,
     quantityValues: {
       ...quantityStrings(displayAnswers),
-      ...core.quantityValues,
+      ...quantityValues,
     },
     estimate,
     ...handlers,

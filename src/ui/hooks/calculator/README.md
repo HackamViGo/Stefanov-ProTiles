@@ -10,13 +10,13 @@ Hooks are grouped by **domain** (answers, navigation, estimate, channels), not b
 
 Folder-scoped **file** and **function** caps apply only under calculator paths (other UI stays at default limits):
 
-| Glob                                     | `max-lines` (file) | `max-lines-per-function` |
-| ---------------------------------------- | ------------------ | ------------------------ |
+| Glob                                        | `max-lines` (file) | `max-lines-per-function` |
+| ------------------------------------------- | ------------------ | ------------------------ |
 | `src/ui/hooks/calculator/**`                | 105                | 75 (`.ts` only)          |
 | `src/ui/components/molecules/calculator/**` | 105                | 130 (`.tsx`)             |
 | `src/ui/components/organisms/calculator/**` | 130                | 130 (`.tsx`)             |
-| `src/logic/calculator/**`                 | 200                | 70                       |
-| `src/contracts/calculator/**`            | 255                | 80                       |
+| `src/logic/calculator/**`                   | 200                | 70                       |
+| `src/contracts/calculator/**`               | 255                | 80                       |
 
 Flow JSON differs per branch (`bathroom`, `interior`, …); **shared** hooks live here — not four copies per branch.
 
@@ -24,7 +24,7 @@ Flow JSON differs per branch (`bathroom`, `interior`, …); **shared** hooks liv
 
 | Folder             | Role                                                |
 | ------------------ | --------------------------------------------------- |
-| `flow/state/`      | React state, wizard types                           |
+| `flow/state/`      | Wizard types                                        |
 | `flow/derived/`    | Live estimate, coerced answers, `canGoNext`         |
 | `flow/answers/`    | Selection, quantities, toggles                      |
 | `flow/navigation/` | Next/back, auto-advance, branch pick, prompts       |
