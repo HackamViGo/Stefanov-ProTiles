@@ -4,7 +4,7 @@
 
 Canonical layers per [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md): **Data** `content/`, **Logic** `src/logic/`, **UI** `src/ui/` + `src/app/`, **contracts** `src/contracts/`. UI must not import Logic.
 
-Until the [src layer migration](docs/plan/src-layer-layout-refactor.md) finishes, the tree may still use **`src/site/`**, **`src/components/`**, **`src/hooks/`**, and **`src/theme/`** for the same roles. Do not treat those as the long-term names in new documentation or rules.
+The src layer migration is complete; canonical layout is [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md). Historical phases: [src-layer-layout-refactor.md](docs/plan/archive/src-layer-layout-refactor.md) (archived).
 
 ## Package manager
 

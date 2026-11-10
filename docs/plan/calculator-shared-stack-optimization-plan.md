@@ -9,7 +9,7 @@ owner: human
 related:
   - ../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - calculator-shared-stack-optimization-checklist.md
-  - calculator-completion.md
+  - archive/calculator-completion.md
   - ../standards/eslint-size-limits.md
 ---
 
@@ -368,12 +368,12 @@ Order matters (leaf → root):
 
 ### 12.2 Living docs to update (required)
 
-| Document                             | Action                                                                                                                | Reason                                   |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| `src/hooks/calculator/README.md`     | Rewrite “Why many files?” — distinguish **domain split** vs **removed facades**; point to ADR; table of folder limits | Single entry point for calculator hooks  |
-| `ARCHITECTURE.md`                    | Short subsection: calculator = **one** client wizard, branch data in `content/`; pointer to ADR for size limits       | Repo-level architecture reference        |
-| `.cursor/rules/architecture.mdc`     | Optional one paragraph or link to ADR if agents must know calculator globs                                            | Keeps agent rules aligned                |
-| `docs/plan/calculator-completion.md` | Add “Structural policy” bullet referencing ADR; note **no new TS per branch** unless new option kind / estimate rule  | Aligns completion plan with optimization |
+| Document                                     | Action                                                                                                                | Reason                                  |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| `src/hooks/calculator/README.md`             | Rewrite “Why many files?” — distinguish **domain split** vs **removed facades**; point to ADR; table of folder limits | Single entry point for calculator hooks |
+| `ARCHITECTURE.md`                            | Short subsection: calculator = **one** client wizard, branch data in `content/`; pointer to ADR for size limits       | Repo-level architecture reference       |
+| `.cursor/rules/architecture.mdc`             | Optional one paragraph or link to ADR if agents must know calculator globs                                            | Keeps agent rules aligned               |
+| `docs/plan/archive/calculator-completion.md` | (Archived) Structural policy aligned with ADR; no new TS per branch unless new option kind / estimate rule            | Completion plan archived                |
 
 **No new schema** for these — Markdown + existing frontmatter only.
 
@@ -413,7 +413,7 @@ Order matters (leaf → root):
 
 - [ ] `ADR-0001-…md` created from template; `pnpm run check:frontmatter` passes (when applicable).
 - [ ] `src/hooks/calculator/README.md` updated; links to ADR.
-- [ ] `ARCHITECTURE.md` + `docs/plan/calculator-completion.md` cross-linked.
+- [x] `ARCHITECTURE.md` + archived calculator completion plan cross-linked.
 - [ ] `docs/standards/eslint-size-limits.md` added (recommended) or ADR embeds full table.
 - [ ] Coverage policy documented before enabling CI fail (Phase E).
 - [x] Plan and checklist live under `docs/plan/`; ADR **active** (2026-11-09).
@@ -438,7 +438,7 @@ applies_to:
 related:
   - ../standards/decisions.md
   - ../standards/eslint-size-limits.md
-  - ../plan/calculator-completion.md
+  - archive/calculator-completion.md
   - ../../src/hooks/calculator/README.md
   - ../../ARCHITECTURE.md
 ---

@@ -9,7 +9,7 @@ owner: human
 related:
   - calculator-shared-stack-optimization-plan.md
   - ../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
-  - calculator-completion.md
+  - archive/calculator-completion.md
   - ../standards/eslint-size-limits.md
 ---
 
@@ -127,7 +127,7 @@ Order: leaf → root.
 - [x] `pnpm run check:frontmatter` passes for ADR (when wired)
 - [x] Update `src/hooks/calculator/README.md`; link ADR
 - [x] Update `ARCHITECTURE.md` (one shared wizard; data in `content/`; ADR pointer)
-- [x] Cross-link `docs/plan/calculator-completion.md` (“Structural policy”; no new TS per branch)
+- [x] Cross-link archived calculator completion plan (“Structural policy”; no new TS per branch)
 - [x] `.cursor/rules/architecture.mdc` paragraph + ADR link
 - [x] Add `docs/standards/eslint-size-limits.md`
 - [x] Document proposed calculator coverage in `docs/standards/testing.md` (CI gate Phase E not enabled)

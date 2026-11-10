@@ -13,7 +13,7 @@ related:
   - docs/standards/error-handling.md
   - docs/standards/secrets.md
   - docs/standards/tsdoc.md
-  - docs/plan/calculator-completion.md
+  - docs/plan/archive/calculator-completion.md
   - docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - docs/decisions/ADR-0003-src-layer-architecture.md
   - docs/reference/calculator-contact-channels.md
@@ -93,11 +93,11 @@ How the split is understood. Screen appearance is in `DESIGN-SYSTEM.md`. Folders
 
 ## The three columns
 
-| Column | What it holds                        | Where it lives (target)                                                                 | Pre-migration on disk                          |
-| ------ | ------------------------------------ | --------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| UI     | What is visible and how it assembles | `src/ui/CSS/`, `src/ui/components/`, `src/app/`                                         | `src/theme/`, `src/components/`, `src/hooks/`  |
-| Logic  | Rules and actions                    | `src/logic/` (`site/`, `shared/`, `<slug>/` — see ADR-0003)                           | `src/site/pricing/`, `src/site/inquiry/`, `src/site/marketing/`, … |
-| Data   | Texts, photos, prices, questions     | `content/` (nine folders per ADR-0002)                                                  | same                                           |
+| Column | What it holds                        | Where it lives (target)                                     | Pre-migration on disk                                              |
+| ------ | ------------------------------------ | ----------------------------------------------------------- | ------------------------------------------------------------------ |
+| UI     | What is visible and how it assembles | `src/ui/CSS/`, `src/ui/components/`, `src/app/`             | `src/theme/`, `src/components/`, `src/hooks/`                      |
+| Logic  | Rules and actions                    | `src/logic/` (`site/`, `shared/`, `<slug>/` — see ADR-0003) | `src/site/pricing/`, `src/site/inquiry/`, `src/site/marketing/`, … |
+| Data   | Texts, photos, prices, questions     | `content/` (nine folders per ADR-0002)                      | same                                                               |
 
 The five levels (atom, molecule, organism, template, page) exist only inside UI.
 

@@ -15,7 +15,7 @@ related:
   - docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - docs/decisions/ADR-0003-src-layer-architecture.md
   - docs/runbooks/add-marketing-page.md
-  - docs/plan/src-layer-layout-refactor.md
+  - docs/plan/archive/src-layer-layout-refactor.md
   - docs/schemas/document.schema.yaml
   - scripts/validate-frontmatter.ts
   - .dependency-cruiser.cjs

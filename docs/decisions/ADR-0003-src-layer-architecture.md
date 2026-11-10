@@ -9,7 +9,7 @@ owner: human
 related:
   - ../standards/decisions.md
   - ADR-0002-content-layer-folder-layout.md
-  - ../plan/src-layer-layout-refactor.md
+  - ../plan/archive/src-layer-layout-refactor.md
   - ../../ARCHITECTURE.md
   - ../../TREE.md
   - ../../UI-LOGIC-DATA.md

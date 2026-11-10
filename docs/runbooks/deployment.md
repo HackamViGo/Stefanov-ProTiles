@@ -7,7 +7,7 @@ created: 2026-11-07
 updated: 2026-11-07
 owner: human
 related:
-  - ../plan/checklist.md
+  - ../plan/product-backlog.md
   - setup.md
   - ../standards/contributing.md
 ---
@@ -18,7 +18,7 @@ related:
 
 - **Build:** `pnpm run build` runs `rm -rf .next && next build`.
 - **Quality gate before merge (local):** `pnpm run check` = `check:light` + `build` (see [contributing.md](../standards/contributing.md) and Husky in [setup.md](setup.md)).
-- **Planned hosting:** [plan/checklist.md](../plan/checklist.md) records decision **D1 — hosting on Vercel**. Domain (**D2**) and dev/preview/prod environment layout (**D4**) were still open when that checklist was written.
+- **Planned hosting:** Decision **D1 — Vercel** (see archived checklist). Domain (**D2**) and dev/preview/prod layout (**D4**) — [product-backlog.md](../plan/product-backlog.md).
 
 This file does **not** define a production URL, CI deploy job, or hosting dashboard steps — those are not checked into the repo yet.
 

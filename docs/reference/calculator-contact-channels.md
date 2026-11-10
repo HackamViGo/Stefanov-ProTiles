@@ -7,7 +7,7 @@ created: 2026-11-08
 updated: 2026-11-08
 owner: human
 related:
-  - ../plan/calculator-completion.md
+  - ../plan/archive/calculator-completion.md
   - ../../UI-LOGIC-DATA.md
   - ../../src/logic/contacts/readPublicContact.ts
 ---

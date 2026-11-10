@@ -10,11 +10,11 @@ related:
   - ../../ARCHITECTURE.md
   - ../../TREE.md
   - ../../UI-LOGIC-DATA.md
-  - ../plan/src-layer-layout-refactor.md
+  - ../plan/archive/src-layer-layout-refactor.md
   - ../standards/decisions.md
   - ../standards/eslint-size-limits.md
   - ../standards/testing.md
-  - ../plan/calculator-completion.md
+  - ../plan/archive/calculator-completion.md
   - ../plan/calculator-shared-stack-optimization-plan.md
   - ../plan/calculator-shared-stack-optimization-checklist.md
 ---
@@ -43,5 +43,5 @@ Cap derivation: default **p95 + 10** ESLint lines (`skipBlankLines` / `skipComme
 
 - **Glob order** in `eslint.config.mjs` matters: calculator `size()` rules must appear **after** generic molecule/organism `size()` so overrides win in flat config.
 - **Living numbers** live in `eslint-size-limits.md`; numeric tweaks do not require a new ADR unless policy changes (e.g. calculator caps on non-calculator paths).
-- **Agents and humans** use `src/hooks/calculator/README.md`, this ADR, and `docs/plan/calculator-completion.md` for structure; detailed merge history is in the deprecated optimization plan + checklist in `docs/plan/`.
+- **Agents and humans** use `src/ui/hooks/calculator/README.md`, this ADR, and the archived `docs/plan/archive/calculator-completion.md` for historical context; active optimization items stay in `docs/plan/calculator-shared-stack-optimization-checklist.md`.
 - **No barrels** (`index.ts`) and no `src/components/interior/` (or other branch) calculator folders.

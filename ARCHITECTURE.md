@@ -12,8 +12,8 @@ related:
   - UI-LOGIC-DATA.md
   - docs/standards/contributing.md
   - docs/runbooks/add-marketing-page.md
-  - docs/plan/calculator-completion.md
-  - docs/plan/src-layer-layout-refactor.md
+  - docs/plan/archive/calculator-completion.md
+  - docs/plan/archive/src-layer-layout-refactor.md
   - docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - docs/decisions/ADR-0003-src-layer-architecture.md
   - docs/standards/eslint-size-limits.md
@@ -32,11 +32,11 @@ How the codebase is structured. Visual rules live in `DESIGN-SYSTEM.md`. Folder 
 
 ## Three columns
 
-| Column    | Responsibility                            | Location (target)                                          |
-| --------- | ----------------------------------------- | ---------------------------------------------------------- |
+| Column    | Responsibility                            | Location (target)                                                |
+| --------- | ----------------------------------------- | ---------------------------------------------------------------- |
 | **UI**    | Layout, components, routes, theme CSS     | `src/app/`, `src/ui/components/`, `src/ui/hooks/`, `src/ui/CSS/` |
-| **Logic** | Read Data, validate, calculate, send mail | `src/logic/`                                               |
-| **Data**  | Copy, catalog rows                        | `content/`                                                 |
+| **Logic** | Read Data, validate, calculate, send mail | `src/logic/`                                                     |
+| **Data**  | Copy, catalog rows                        | `content/`                                                       |
 
 Pre-migration UI paths: `src/components/`, `src/hooks/`, `src/theme/`, `src/app/globals.css`. Pre-migration Logic: `src/site/`.
 
@@ -73,10 +73,10 @@ Target layout:
 
 Two different organisms — names match their CSS and role:
 
-| Name           | CSS          | Route                      | Role                                                                                                                                                                                                            |
-| -------------- | ------------ | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name           | CSS          | Route                      | Role                                                                                                                                                                                                                                      |
+| -------------- | ------------ | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **`Hero`**     | `.hero`      | `/` only                   | Full-bleed marketing block: photo, scrim, split title (`titleLead` + italic `titleItalic`), actions, side chip. Component: `src/components/organisms/Hero.tsx` (target: `src/ui/components/organisms/`). Data: `content/home/` hero JSON. |
-| **`PageHero`** | `.page-hero` | All other marketing routes | Compact title band: eyebrow, H1, lead via `SectionHeading`. Component: `PageHero` under organisms (target: `src/ui/components/organisms/shared/` when migrated). Copy: per-route Data under `content/`, not home hero JSON. |
+| **`PageHero`** | `.page-hero` | All other marketing routes | Compact title band: eyebrow, H1, lead via `SectionHeading`. Component: `PageHero` under organisms (target: `src/ui/components/organisms/shared/` when migrated). Copy: per-route Data under `content/`, not home hero JSON.               |
 
 Do not reuse `Hero` on inner pages or `PageHero` on home. Keep the two organisms separate by route.
 
@@ -84,12 +84,12 @@ Do not reuse `Hero` on inner pages or `PageHero` on home. Keep the two organisms
 
 Target roots use **`site/`**, **`shared/`**, and **`<slug>/`** under `src/logic/` per ADR-0003. Pre-migration paths under `src/site/` are the same jobs until Phase 3.
 
-| Area            | Target path                          | Pre-migration path                       | Reads                                      |
-| --------------- | ------------------------------------ | ---------------------------------------- | ------------------------------------------ |
-| Shared JSON IO  | `src/logic/shared/readContentJson.ts` | `src/site/shared/readContentJson.ts`     | Files under `content/` (fs only)           |
-| Marketing pages | `src/logic/<slug>/`, `src/logic/shared/` | `src/site/marketing/`                | Route JSON under `content/{slug}/`, `content/site/` |
-| Pricing catalog | `src/logic/shared/`, `src/logic/price-list/` | `src/site/pricing/`               | `content/site/list-of-prices.json`, price-list copy |
-| Inquiry         | `src/logic/contacts/`                | `src/site/inquiry/`                      | Messages/config from Data; sends via server |
+| Area            | Target path                                  | Pre-migration path                   | Reads                                               |
+| --------------- | -------------------------------------------- | ------------------------------------ | --------------------------------------------------- |
+| Shared JSON IO  | `src/logic/shared/readContentJson.ts`        | `src/site/shared/readContentJson.ts` | Files under `content/` (fs only)                    |
+| Marketing pages | `src/logic/<slug>/`, `src/logic/shared/`     | `src/site/marketing/`                | Route JSON under `content/{slug}/`, `content/site/` |
+| Pricing catalog | `src/logic/shared/`, `src/logic/price-list/` | `src/site/pricing/`                  | `content/site/list-of-prices.json`, price-list copy |
+| Inquiry         | `src/logic/contacts/`                        | `src/site/inquiry/`                  | Messages/config from Data; sends via server         |
 
 **Single price source:** `content/site/list-of-prices.json` (and route-owned labels) feeds the public price-list page.
 
@@ -97,7 +97,7 @@ Target roots use **`site/`**, **`shared/`**, and **`<slug>/`** under `src/logic/
 
 One **client wizard** serves every branch (`bathroom`, `interior`, `exterior`, `staircase`): shared hooks (`src/ui/hooks/calculator/`; pre-migration: `src/hooks/calculator/`), molecules/organisms, Logic (`src/logic/calculator/`; pre-migration: `src/site/calculator/`), and estimate rules (`src/contracts/calculator/`). Branch steps and copy live in `content/calculator/*.json`, not in per-branch component folders.
 
-Folder-scoped ESLint size limits for calculator paths are policy [ADR-0001](docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md); numeric caps are in [eslint-size-limits.md](docs/standards/eslint-size-limits.md). Feature completion tasks stay in [calculator-completion.md](docs/plan/calculator-completion.md).
+Folder-scoped ESLint size limits for calculator paths are policy [ADR-0001](docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md); numeric caps are in [eslint-size-limits.md](docs/standards/eslint-size-limits.md). Calculator execution plan is archived in [calculator-completion.md](docs/plan/archive/calculator-completion.md); ongoing policy is ADR-0001.
 
 ## Data conventions
 

@@ -9,7 +9,7 @@ owner: human
 related:
   - ../../../ARCHITECTURE.md
   - ../../../UI-LOGIC-DATA.md
-  - ../../plan/checklist.md
+  - ../../plan/product-backlog.md
 ---
 
 # Remaining marketing routes — implementation plan

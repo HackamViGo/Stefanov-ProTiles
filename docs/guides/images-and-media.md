@@ -9,6 +9,7 @@ owner: human
 applies_to: ["public/**", "content/**"]
 related:
   - content-guide.md
+  - ../plan/product-backlog.md
   - ../runbooks/troubleshooting.md
 ---
 
@@ -49,7 +50,7 @@ After adding a file, update the matching `photoSrc` (or equivalent) in `content/
 
 ## Alt text
 
-`photoAlt` (and similar) strings live in JSON beside `photoSrc`. Write them in Bulgarian for this site ([plan/checklist.md](plan/checklist.md) — Bulgarian only).
+`photoAlt` (and similar) strings live in JSON beside `photoSrc`. Write them in Bulgarian for this site ([product-backlog.md](../plan/product-backlog.md) — Bulgarian only (decided)).
 
 ## Do not delete casually
 

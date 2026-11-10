@@ -48,7 +48,7 @@ Minimum bar enforced locally:
 
 Recommended before merging a feature branch: **`pnpm run check`** (`check:light` + production build).
 
-`check:light` includes ESLint (zero warnings), Stylelint, unused CSS check, TypeScript, knip, jscpd, dependency-cruiser, test registry + bypass gates, Vitest layout/contract buckets, coverage floor, TSDoc, content-layout, and src-layer placement scripts (see `docs/plan/src-layer-layout-refactor.md` § `check:light` order).
+`check:light` includes ESLint (zero warnings), Stylelint, unused CSS check, TypeScript, knip, jscpd, dependency-cruiser, test registry + bypass gates, Vitest layout/contract buckets, coverage floor, TSDoc, content-layout, and src-layer placement scripts (see `package.json` script `check:light` and ADR-0003 enforcement).
 
 ## Code structure (developers)
 

@@ -1,10 +1,10 @@
 # Page templates
 
-Canonical layout rules: **[ADR-0003](../../../docs/decisions/ADR-0003-src-layer-architecture.md)**. Migration file map and phases: **[src-layer-layout refactor runbook](../../../docs/plan/src-layer-layout-refactor.md)**.
+Canonical layout rules: **[ADR-0003](../../../docs/decisions/ADR-0003-src-layer-architecture.md)**. Migration file map and phases: **[src-layer-layout refactor runbook](../../../docs/plan/archive/src-layer-layout-refactor.md)**.
 
 ## Placement test
 
-Same rule as logic, contracts, and organisms — see [Folder semantics (`site/` vs `shared/` vs slug trees)](../../../docs/plan/src-layer-layout-refactor.md#folder-semantics-site-vs-shared-vs-slug-trees) in the runbook:
+Same rule as logic, contracts, and organisms — see [Folder semantics (`site/` vs `shared/` vs slug trees)](../../../docs/plan/archive/src-layer-layout-refactor.md#folder-semantics-site-vs-shared-vs-slug-trees) in the runbook:
 
 1. **One URL** → **`<slug>/…`** (e.g. `templates/home/HomePageTemplate.tsx` for `/`).
 2. **Every** public route → **`templates/site/`** (e.g. `SiteShellTemplate` in root `layout.tsx`).
@@ -22,7 +22,7 @@ Target: one template folder per slug, plus **`templates/site/`** for sitewide sh
 
 ## Home slug and public URL `/`
 
-Per [Home slug and public URL `/`](../../../docs/plan/src-layer-layout-refactor.md#home-slug-and-public-url-):
+Per [Home slug and public URL `/`](../../../docs/plan/archive/src-layer-layout-refactor.md#home-slug-and-public-url-):
 
 - Implement the homepage as **`app/home/page.tsx`**, not `app/page.tsx`.
 - **`next.config.ts`:** rewrite `/` → `/home` (internal); permanently redirect `/home` → `/` so the address bar stays on `/`.
