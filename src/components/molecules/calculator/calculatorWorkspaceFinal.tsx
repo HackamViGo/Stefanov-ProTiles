@@ -14,7 +14,7 @@ import type { CalculatorDisplayLabels } from "@/contracts/calculator/catalog";
 import type {
   CalculatorFinalChannelsCopy,
   CalculatorPageViewModel,
-} from "@/contracts/calculatorPage";
+} from "@/contracts/calculator/calculatorPage";
 import { useCalculatorContactChannels } from "@/hooks/calculator/channels/useCalculatorContactChannels";
 import { ContactChooser } from "./ContactChooser";
 import { FinalOffer } from "./FinalOffer";

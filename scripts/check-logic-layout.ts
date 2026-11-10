@@ -2,9 +2,11 @@
  * @file verifies Logic files live only under allowed folders (ADR-0003).
  */
 
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { listTypeScriptFiles } from "./listTypeScriptFiles";
 
 const LOGIC_ROOT = join("src", "logic");
 
@@ -23,21 +25,6 @@ const PRICING_CATALOG_NAMES = new Set([
 function fail(message: string): never {
   console.error(`check-logic-layout: ${message}`);
   process.exit(1);
-}
-
-function listTsFiles(dir: string, acc: string[] = []): string[] {
-  if (!existsSync(dir)) {
-    return acc;
-  }
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const full = join(dir, entry.name);
-    if (entry.isDirectory()) {
-      listTsFiles(full, acc);
-    } else if (entry.isFile() && entry.name.endsWith(".ts")) {
-      acc.push(full);
-    }
-  }
-  return acc;
 }
 
 function isAllowedLogicPath(rel: string): boolean {
@@ -70,7 +57,7 @@ export function assertLogicLayout(): void {
     fail(`missing ${LOGIC_ROOT}`);
   }
 
-  for (const file of listTsFiles(LOGIC_ROOT)) {
+  for (const file of listTypeScriptFiles(LOGIC_ROOT)) {
     const rel = relative(LOGIC_ROOT, file);
     const top = rel.split("/")[0] ?? "";
     if (!isAllowedLogicPath(rel)) {

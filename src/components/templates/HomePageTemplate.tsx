@@ -3,7 +3,7 @@
  */
 
 import type { ReactElement } from "react";
-import type { HomePageViewModel } from "../../contracts/homePage";
+import type { HomePageViewModel } from "../../contracts/home/homePage";
 import { Hero } from "../organisms/home/Hero";
 import { ProcessSection } from "../organisms/home/ProcessSection";
 import { ProjectGallery } from "../organisms/home/ProjectGallery";

@@ -3,7 +3,7 @@
  */
 
 import type { ReactElement } from "react";
-import type { CalculatorPageViewModel } from "@/contracts/calculatorPage";
+import type { CalculatorPageViewModel } from "@/contracts/calculator/calculatorPage";
 import type { BranchId } from "@/contracts/calculator/flow";
 import { Button } from "../../atoms/Button";
 import { CalculatorCategoryPicker } from "./CalculatorCategoryPicker";

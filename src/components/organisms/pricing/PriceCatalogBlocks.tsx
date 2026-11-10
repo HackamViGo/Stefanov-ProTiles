@@ -3,7 +3,7 @@
  */
 
 import type { ReactElement } from "react";
-import type { PriceListBlockView } from "@/contracts/pricingPage";
+import type { PriceListBlockView } from "@/contracts/price-list/priceListPage";
 import { PriceCatalogSection } from "../../molecules/PriceCatalogSection";
 
 /**

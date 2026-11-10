@@ -3,7 +3,7 @@
  */
 
 import type { ReactElement } from "react";
-import type { AboutUsPageViewModel } from "../../contracts/marketingPages";
+import type { AboutUsPageViewModel } from "../../contracts/about-us/aboutUsPage";
 import { PageHero } from "../organisms/shared/PageHero";
 import { ProseSection } from "../organisms/shared/ProseSection";
 

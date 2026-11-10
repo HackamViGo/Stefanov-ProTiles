@@ -16,6 +16,28 @@ const repoRoot = process.cwd();
 const MANIFEST_PATH = join("tests", "manifest.lock.json");
 const SIG_PATH = `${MANIFEST_PATH}.sig`;
 
+/** Local owner key file (not in repo); see Phase 1 execution plan. */
+const DEFAULT_APPROVE_KEY_FILE = join("/tmp", "test-registry-key-phase0.txt");
+
+/**
+ * Resolves the HMAC key from env or owner key file.
+ * @returns key material or undefined when unavailable
+ */
+export function resolveTestRegistryApproveKey(): string | undefined {
+  const fromEnv = process.env["TEST_REGISTRY_APPROVE_KEY"]?.trim();
+  if (fromEnv !== undefined && fromEnv.length > 0) {
+    return fromEnv;
+  }
+  const keyFile =
+    process.env["TEST_REGISTRY_APPROVE_KEY_FILE"]?.trim() ??
+    DEFAULT_APPROVE_KEY_FILE;
+  if (!existsSync(keyFile)) {
+    return undefined;
+  }
+  const fromFile = readFileSync(keyFile, "utf8").trim();
+  return fromFile.length > 0 ? fromFile : undefined;
+}
+
 type ManifestEntry = {
   path: string;
   sha256: string;
@@ -106,10 +128,10 @@ function main(): void {
     process.exit(0);
   }
 
-  const key = process.env["TEST_REGISTRY_APPROVE_KEY"];
-  if (!key?.trim()) {
+  const key = resolveTestRegistryApproveKey();
+  if (key === undefined) {
     fail(
-      `${SIG_PATH} is present but TEST_REGISTRY_APPROVE_KEY is unset (cannot verify HMAC)`,
+      `${SIG_PATH} is present but no TEST_REGISTRY_APPROVE_KEY (or ${DEFAULT_APPROVE_KEY_FILE})`,
     );
   }
 

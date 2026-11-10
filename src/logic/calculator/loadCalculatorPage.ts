@@ -3,7 +3,7 @@
  */
 
 import type { BranchId } from "../../contracts/calculator/flow";
-import type { CalculatorPageViewModel } from "../../contracts/calculatorPage";
+import type { CalculatorPageViewModel } from "../../contracts/calculator/calculatorPage";
 import { readContentJson } from "../shared/readContentJson";
 import { loadPricingCatalog } from "../shared/loadPricingCatalog";
 import { loadPricingDisplayLabels } from "../shared/loadPricingDisplayLabels";

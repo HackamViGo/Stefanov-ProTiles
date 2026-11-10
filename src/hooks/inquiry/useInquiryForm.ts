@@ -5,11 +5,11 @@
 
 import { useMemo, useState, useCallback, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { parseCalculatorHandoff } from "@/contracts/inquiry/calculatorHandoff";
-import type { InquiryFormLabels } from "@/contracts/inquiry/inquiryFormLabels";
+import { parseCalculatorHandoff } from "@/contracts/calculator/calculatorHandoff";
+import type { InquiryFormLabels } from "@/contracts/contacts/inquiryFormLabels";
 import { submitInquiryForm } from "./useInquiryFormSubmit";
 
-export type { InquiryFormLabels } from "@/contracts/inquiry/inquiryFormLabels";
+export type { InquiryFormLabels } from "@/contracts/contacts/inquiryFormLabels";
 
 /**
  * Holds inquiry form submit state and posts to the API door.

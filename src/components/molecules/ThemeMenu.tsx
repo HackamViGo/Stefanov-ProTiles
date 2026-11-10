@@ -11,7 +11,7 @@ import {
   useState,
   type ReactElement,
 } from "react";
-import type { ThemeChoice } from "../../contracts/themeChoice";
+import type { ThemeChoice } from "../../contracts/site/themeChoice";
 import { applyThemeChoice, readThemeChoice } from "../../hooks/useThemeChoice";
 import { ThemeMenuIcon } from "../atoms/ThemeMenuIcon";
 

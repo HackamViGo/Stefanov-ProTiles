@@ -7,7 +7,7 @@ import { readContentJson } from "../shared/readContentJson";
 import type {
   SiteDocumentTitleKey,
   SiteMetaViewModel,
-} from "../../contracts/siteMeta";
+} from "../../contracts/site/siteMeta";
 
 /**
  * Loads site-wide metadata copy.

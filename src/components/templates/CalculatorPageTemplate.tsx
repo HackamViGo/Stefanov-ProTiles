@@ -4,7 +4,7 @@
 
 import type { ReactElement } from "react";
 import type { BranchId } from "../../contracts/calculator/flow";
-import type { CalculatorPageViewModel } from "../../contracts/calculatorPage";
+import type { CalculatorPageViewModel } from "../../contracts/calculator/calculatorPage";
 import { PageHero } from "../organisms/shared/PageHero";
 import { CalculatorWorkspace } from "../organisms/calculator/CalculatorWorkspace";
 

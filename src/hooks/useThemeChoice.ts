@@ -2,7 +2,7 @@
  * @file stores light, dark, or system and resolves it before paint.
  */
 
-import type { ThemeChoice } from "../contracts/themeChoice";
+import type { ThemeChoice } from "../contracts/site/themeChoice";
 
 export type { ThemeChoice };
 

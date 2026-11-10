@@ -3,8 +3,8 @@
  */
 
 import type { ReactElement } from "react";
-import type { CalculatorHandoff } from "@/contracts/inquiry/calculatorHandoff";
-import type { InquiryFormLabels } from "@/contracts/inquiry/inquiryFormLabels";
+import type { CalculatorHandoff } from "@/contracts/calculator/calculatorHandoff";
+import type { InquiryFormLabels } from "@/contracts/contacts/inquiryFormLabels";
 import { InquiryCalculatorHandoffFields } from "./inquiryCalculatorHandoffFields";
 import { InquiryFormContactFields } from "./inquiryFormContactFields";
 

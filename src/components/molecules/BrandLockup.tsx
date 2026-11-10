@@ -4,7 +4,7 @@
 
 import Link from "next/link";
 import type { ReactElement } from "react";
-import type { SiteBrandLockup } from "../../contracts/siteMeta";
+import type { SiteBrandLockup } from "../../contracts/site/siteMeta";
 
 function BrandMarkup(props: { brand: SiteBrandLockup }): ReactElement {
   return (

@@ -37,6 +37,11 @@
       "added": "2026-11-09"
     },
     {
+      "path": "tests/contracts/calculator/calculatorHandoff.test.ts",
+      "sha256": "eb88d1f9c14884da91b35ad2b00914b76ec937dd85b11c68f4b308ea63ced7cc",
+      "added": "2026-11-10"
+    },
+    {
       "path": "tests/contracts/calculator/cleanEmptyQuantities.test.ts",
       "sha256": "b6a20d5b685d5afab190bda0ea167ae85b42c962ec766385bb8a2d2e4e115e7c",
       "added": "2026-11-09"
@@ -82,14 +87,19 @@
       "added": "2026-11-09"
     },
     {
-      "path": "tests/contracts/inquiry/calculatorHandoff.test.ts",
-      "sha256": "0f171e2b9a3a71aa7be5fede4fd55fabea0fe9659f0139046d1bab05fca77742",
-      "added": "2026-11-09"
+      "path": "tests/contracts/checkContractsLayout.test.ts",
+      "sha256": "b37f453df804fb56c037b41cec60477233c55420ec32b11805b4e61412110c36",
+      "added": "2026-11-10"
     },
     {
       "path": "tests/gates/appRoutesContract.test.ts",
       "sha256": "5a6c3c4f6fe3ed2343e42e974dff9d172089c0296fadff6ca07459b0e75683e9",
       "added": "2026-11-09"
+    },
+    {
+      "path": "tests/gates/contractsLayoutContract.test.ts",
+      "sha256": "3a116413fe067bb09dc0775ad433378219226340be46f6644fc3ed2189546104",
+      "added": "2026-11-10"
     },
     {
       "path": "tests/gates/cssEntryContract.test.ts",
@@ -173,7 +183,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-10T00:06:50.487Z",
-    "reason": "Phase 3: lint fix checkLogicLayout test"
+    "approvedAt": "2026-11-10T00:24:32.209Z",
+    "reason": "Phase 4 contracts layout and tests"
   }
 }

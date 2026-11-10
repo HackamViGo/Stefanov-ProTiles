@@ -3,7 +3,7 @@
  */
 
 import type { ReactElement } from "react";
-import type { ThemeChoice } from "../../contracts/themeChoice";
+import type { ThemeChoice } from "../../contracts/site/themeChoice";
 
 /**
  * Renders the icon for one theme choice.

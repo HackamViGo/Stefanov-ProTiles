@@ -2,7 +2,7 @@
  * @file privacy policy route view model.
  */
 
-import type { PrivacyPolicyPageViewModel } from "../../contracts/marketingPages";
+import type { PrivacyPolicyPageViewModel } from "../../contracts/privacy-policy/privacyPolicyPage";
 import { readContentJson } from "../shared/readContentJson";
 import { parsePrivacyPolicyData } from "./parsePrivacyPolicyData";
 import { parsePagesData } from "../shared/parsePagesData";

@@ -2,12 +2,9 @@
  * @file calculator page view model.
  */
 
-import type { BranchId, FlowDefinition } from "./calculator/flow";
-import type { FlowViewModel } from "./calculator/viewModels";
-import type {
-  CalculatorCatalog,
-  CalculatorDisplayLabels,
-} from "./calculator/catalog";
+import type { BranchId, FlowDefinition } from "./flow";
+import type { FlowViewModel } from "./viewModels";
+import type { CalculatorCatalog, CalculatorDisplayLabels } from "./catalog";
 
 /** One category on the entry picker. */
 export type CalculatorCategoryCard = {

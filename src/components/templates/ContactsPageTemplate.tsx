@@ -3,7 +3,7 @@
  */
 
 import { Suspense, type ReactElement } from "react";
-import type { ContactsPageViewModel } from "../../contracts/marketingPages";
+import type { ContactsPageViewModel } from "../../contracts/contacts/contactsPage";
 import { ContactsPageLayout } from "../organisms/contacts/ContactsPageLayout";
 import { InquiryForm } from "../organisms/contacts/InquiryForm";
 import { PageHero } from "../organisms/shared/PageHero";

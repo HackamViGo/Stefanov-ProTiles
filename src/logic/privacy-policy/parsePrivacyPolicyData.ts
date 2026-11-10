@@ -2,7 +2,7 @@
  * @file validates content/privacy-policy.json.
  */
 
-import type { PrivacyPolicyPageViewModel } from "../../contracts/marketingPages";
+import type { PrivacyPolicyPageViewModel } from "../../contracts/privacy-policy/privacyPolicyPage";
 import { assertNonEmptyString } from "../site/assertContentStrings";
 
 function assertRecord(

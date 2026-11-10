@@ -2,7 +2,7 @@
  * @file maps Data files to the home template slots.
  */
 
-import type { HomePageViewModel } from "../../contracts/homePage";
+import type { HomePageViewModel } from "../../contracts/home/homePage";
 import { readContentJson } from "../shared/readContentJson";
 import { parseServicesData } from "../services/parseServicesData";
 import { assembleHomePageViewModel } from "./assembleHomePageViewModel";

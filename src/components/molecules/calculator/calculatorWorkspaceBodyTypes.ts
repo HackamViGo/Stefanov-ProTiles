@@ -8,7 +8,7 @@ import type {
 } from "@/contracts/calculator/viewModels";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
 import type { BranchId, FlowDefinition } from "@/contracts/calculator/flow";
-import type { CalculatorPageViewModel } from "@/contracts/calculatorPage";
+import type { CalculatorPageViewModel } from "@/contracts/calculator/calculatorPage";
 import type { StepScreen } from "@/hooks/calculator/workspace/calculatorResolveStepScreen";
 
 /** Wizard state and callbacks for the workspace column. */

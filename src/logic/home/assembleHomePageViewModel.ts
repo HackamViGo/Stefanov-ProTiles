@@ -2,7 +2,7 @@
  * @file assembles parsed Data into the home view model.
  */
 
-import type { HomePageViewModel } from "../../contracts/homePage";
+import type { HomePageViewModel } from "../../contracts/home/homePage";
 import { formatStepNumber } from "../shared/readContentJson";
 import { mapProjectItems, mapServiceItems } from "../site/mapCatalogItems";
 import type { parseServicesData } from "../services/parseServicesData";

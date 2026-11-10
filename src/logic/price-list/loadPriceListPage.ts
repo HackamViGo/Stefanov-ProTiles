@@ -5,7 +5,7 @@
 import type {
   PriceListBlockView,
   PriceListPageViewModel,
-} from "../../contracts/pricingPage";
+} from "../../contracts/price-list/priceListPage";
 import { readContentJson } from "../shared/readContentJson";
 import { parsePagesData } from "../shared/parsePagesData";
 import { assertNonEmptyString } from "../site/assertContentStrings";

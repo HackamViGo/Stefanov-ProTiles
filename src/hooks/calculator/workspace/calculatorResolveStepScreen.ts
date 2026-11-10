@@ -3,7 +3,7 @@
  */
 
 import type { BranchId } from "@/contracts/calculator/flow";
-import type { CalculatorPageViewModel } from "@/contracts/calculatorPage";
+import type { CalculatorPageViewModel } from "@/contracts/calculator/calculatorPage";
 import type { FlowViewModel } from "@/contracts/calculator/viewModels";
 
 /** Active branch step ready for the question layout. */

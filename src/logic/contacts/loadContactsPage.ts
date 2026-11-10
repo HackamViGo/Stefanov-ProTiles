@@ -2,7 +2,7 @@
  * @file contacts route view model.
  */
 
-import type { ContactsPageViewModel } from "../../contracts/marketingPages";
+import type { ContactsPageViewModel } from "../../contracts/contacts/contactsPage";
 import { readContentJson } from "../shared/readContentJson";
 import { parsePagesData } from "../shared/parsePagesData";
 import { readPublicContactInfo } from "./readPublicContact";

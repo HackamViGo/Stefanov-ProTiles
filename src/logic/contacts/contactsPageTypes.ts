@@ -2,7 +2,7 @@
  * @file contacts page content shape from Data and Logic.
  */
 
-import type { ContactsPageViewModel } from "../../contracts/marketingPages";
+import type { ContactsPageViewModel } from "../../contracts/contacts/contactsPage";
 import { assertNonEmptyString } from "../site/assertContentStrings";
 
 function assertRecord(

@@ -3,7 +3,7 @@
  */
 
 import type { ReactElement } from "react";
-import type { CalculatorHandoff } from "@/contracts/inquiry/calculatorHandoff";
+import type { CalculatorHandoff } from "@/contracts/calculator/calculatorHandoff";
 
 /**
  * Hidden inputs carrying calculator session into the inquiry POST body.

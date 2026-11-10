@@ -3,7 +3,7 @@
  */
 
 import type { ReactElement } from "react";
-import type { CalculatorCategoryCard } from "@/contracts/calculatorPage";
+import type { CalculatorCategoryCard } from "@/contracts/calculator/calculatorPage";
 import type { BranchId } from "@/contracts/calculator/flow";
 import { Button } from "../../atoms/Button";
 import { CategoryIcon } from "./CategoryIcon";

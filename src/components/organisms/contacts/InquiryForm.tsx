@@ -5,8 +5,8 @@
 
 import type { ReactElement } from "react";
 import { Button } from "../../atoms/Button";
-import { calculatorBranchToServiceCategory } from "@/contracts/inquiry/calculatorHandoff";
-import type { InquiryFormLabels } from "@/contracts/inquiry/inquiryFormLabels";
+import { calculatorBranchToServiceCategory } from "@/contracts/calculator/calculatorHandoff";
+import type { InquiryFormLabels } from "@/contracts/contacts/inquiryFormLabels";
 import { useInquiryForm } from "@/hooks/inquiry/useInquiryForm";
 import { InquiryFormFields } from "../../molecules/InquiryFormFields";
 

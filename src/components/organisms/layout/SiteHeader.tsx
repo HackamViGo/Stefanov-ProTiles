@@ -5,8 +5,8 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useId, useState, type ReactElement } from "react";
-import type { SiteBrandLockup } from "@/contracts/siteMeta";
-import type { ThemeChoice } from "@/contracts/themeChoice";
+import type { SiteBrandLockup } from "@/contracts/site/siteMeta";
+import type { ThemeChoice } from "@/contracts/site/themeChoice";
 import { useMobileHeaderNav } from "@/hooks/useMobileHeaderNav";
 import { useMobileNavDismiss } from "@/hooks/useMobileNavDismiss";
 import { useThemeDocumentSync } from "@/hooks/useThemeDocumentSync";

@@ -6,7 +6,7 @@ import type {
   SiteBrandLockup,
   SiteDocumentTitleKey,
   SiteMetaViewModel,
-} from "../../contracts/siteMeta";
+} from "../../contracts/site/siteMeta";
 
 const DOCUMENT_TITLE_KEYS: SiteDocumentTitleKey[] = [
   "home",

@@ -3,7 +3,7 @@
  */
 
 import type { ReactElement } from "react";
-import type { ServicesPageViewModel } from "../../contracts/marketingPages";
+import type { ServicesPageViewModel } from "../../contracts/services/servicesPage";
 import { PageHero } from "../organisms/shared/PageHero";
 import { ServicesGrid } from "../organisms/services/ServicesGrid";
 

@@ -2,7 +2,7 @@
  * @file validates content/chrome-ui.json for the site shell.
  */
 
-import type { SiteChromeViewModel } from "../../contracts/siteChrome";
+import type { SiteChromeViewModel } from "../../contracts/site/siteChrome";
 
 function assertNonEmptyString(
   value: unknown,

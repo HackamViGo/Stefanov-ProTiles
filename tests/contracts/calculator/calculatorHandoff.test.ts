@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import {
   calculatorBranchToServiceCategory,
   parseCalculatorHandoff,
-} from "../../../src/contracts/inquiry/calculatorHandoff";
+} from "../../../src/contracts/calculator/calculatorHandoff";
 
 describe("parseCalculatorHandoff", () => {
   it("parses branch, answers, and total from query string", () => {

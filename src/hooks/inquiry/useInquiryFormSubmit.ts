@@ -3,7 +3,7 @@
  */
 
 import type { FormEvent } from "react";
-import type { InquiryFormLabels } from "@/contracts/inquiry/inquiryFormLabels";
+import type { InquiryFormLabels } from "@/contracts/contacts/inquiryFormLabels";
 import { postInquiryJson } from "./inquiryFormPost";
 
 function formEntryString(value: FormDataEntryValue | null): string {

@@ -2,7 +2,7 @@
  * @file price-list page view model shared by Logic and templates.
  */
 
-import type { PageHeroViewModel } from "./pageHero";
+import type { PageHeroViewModel } from "../site/pageHero";
 
 /** One catalog section block on the price-list page. */
 export type PriceListBlockView = {

@@ -3,7 +3,7 @@
  */
 
 import type { ReactElement } from "react";
-import type { InquiryFormLabels } from "@/contracts/inquiry/inquiryFormLabels";
+import type { InquiryFormLabels } from "@/contracts/contacts/inquiryFormLabels";
 
 function fieldError(
   fieldErrors: Record<string, string>,

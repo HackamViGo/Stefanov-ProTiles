@@ -2,7 +2,7 @@
  * @file services route view model.
  */
 
-import type { ServicesPageViewModel } from "../../contracts/marketingPages";
+import type { ServicesPageViewModel } from "../../contracts/services/servicesPage";
 import { readContentJson } from "../shared/readContentJson";
 import { mapServiceItems } from "../site/mapCatalogItems";
 import { parsePagesData } from "../shared/parsePagesData";

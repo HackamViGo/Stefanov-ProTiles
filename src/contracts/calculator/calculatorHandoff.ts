@@ -2,7 +2,7 @@
  * @file parse calculator inquiry query params from the contacts hand-off.
  */
 
-import type { BranchId } from "../calculator/flow";
+import type { BranchId } from "./flow";
 
 /**
  * Parsed calculator fields from `/contacts?...` navigation.

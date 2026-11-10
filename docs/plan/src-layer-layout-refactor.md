@@ -622,9 +622,9 @@ Each phase ends in **one atomic commit** with **`pnpm run check`** green. Any `g
 
 ### Phase 4 — `contracts/` migration
 
-- [ ] Split `marketingPages.ts`; move inquiry types; move flat files into slug folders.
-- [ ] Rename `pricingPage.ts` → `price-list/priceListPage.ts`; update all imports (grep `pricingPage`).
-- [ ] Add `scripts/check-contracts-layout.ts`.
+- [x] Split `marketingPages.ts`; move inquiry types; move flat files into slug folders.
+- [x] Rename `pricingPage.ts` → `price-list/priceListPage.ts`; update all imports (grep `pricingPage`).
+- [x] Add `scripts/check-contracts-layout.ts`.
 
 ### Phase 5 — `ui/hooks` + `ui/components`
 

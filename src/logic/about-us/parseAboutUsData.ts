@@ -2,7 +2,7 @@
  * @file validates content/about-us/about-us.json.
  */
 
-import type { AboutUsPageViewModel } from "../../contracts/marketingPages";
+import type { AboutUsPageViewModel } from "../../contracts/about-us/aboutUsPage";
 import { assertNonEmptyString } from "../site/assertContentStrings";
 
 function assertRecord(

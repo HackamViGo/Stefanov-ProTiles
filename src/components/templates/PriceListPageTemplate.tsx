@@ -3,7 +3,7 @@
  */
 
 import type { ReactElement } from "react";
-import type { PriceListPageViewModel } from "../../contracts/pricingPage";
+import type { PriceListPageViewModel } from "../../contracts/price-list/priceListPage";
 import { PriceCatalogBlocks } from "../organisms/pricing/PriceCatalogBlocks";
 import { PriceListSiliconePanel } from "../organisms/pricing/PriceListSiliconePanel";
 import { PageHero } from "../organisms/shared/PageHero";

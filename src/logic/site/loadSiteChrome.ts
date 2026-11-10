@@ -2,7 +2,7 @@
  * @file header and footer props for the app shell.
  */
 
-import type { SiteChromeViewModel } from "../../contracts/siteChrome";
+import type { SiteChromeViewModel } from "../../contracts/site/siteChrome";
 import { formatFooterYear } from "./mapCatalogItems";
 import { readContentJson } from "../shared/readContentJson";
 import { parseChromeUi } from "./parseChromeUi";

@@ -2,7 +2,7 @@
  * @file about-us route view model.
  */
 
-import type { AboutUsPageViewModel } from "../../contracts/marketingPages";
+import type { AboutUsPageViewModel } from "../../contracts/about-us/aboutUsPage";
 import { readContentJson } from "../shared/readContentJson";
 import { parseAboutUsData } from "./parseAboutUsData";
 import { parsePagesData } from "../shared/parsePagesData";

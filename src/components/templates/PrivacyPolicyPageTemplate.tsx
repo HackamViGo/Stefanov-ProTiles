@@ -3,7 +3,7 @@
  */
 
 import type { ReactElement } from "react";
-import type { PrivacyPolicyPageViewModel } from "../../contracts/marketingPages";
+import type { PrivacyPolicyPageViewModel } from "../../contracts/privacy-policy/privacyPolicyPage";
 import { PageHero } from "../organisms/shared/PageHero";
 import { ProseSection } from "../organisms/shared/ProseSection";
 
