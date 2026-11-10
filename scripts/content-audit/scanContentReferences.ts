@@ -176,7 +176,7 @@ function collectDocumentTitleFindings(root: string): ContentReferenceFinding[] {
     return [
       {
         rule: "content.documentTitle",
-        message: "content/site-meta.json must be a JSON object",
+        message: "content/site/site-meta.json must be a JSON object",
       },
     ];
   }
@@ -186,7 +186,7 @@ function collectDocumentTitleFindings(root: string): ContentReferenceFinding[] {
     return [
       {
         rule: "content.documentTitle",
-        message: "content/site-meta.json documentTitles must be an object",
+        message: "content/site/site-meta.json documentTitles must be an object",
       },
     ];
   }
@@ -195,7 +195,7 @@ function collectDocumentTitleFindings(root: string): ContentReferenceFinding[] {
     if (!keys.has(required)) {
       findings.push({
         rule: "content.documentTitle",
-        message: `content/site-meta.json documentTitles missing "${required}"`,
+        message: `content/site/site-meta.json documentTitles missing "${required}"`,
       });
     }
   }
@@ -205,7 +205,7 @@ function collectDocumentTitleFindings(root: string): ContentReferenceFinding[] {
     ) {
       findings.push({
         rule: "content.documentTitle",
-        message: `content/site-meta.json documentTitles unknown key "${key}"`,
+        message: `content/site/site-meta.json documentTitles unknown key "${key}"`,
       });
     }
   }

@@ -16,7 +16,7 @@ Design-token and site-CSS gates: unused/near-dupe tokens, tier leaks, CSS owners
 
 ### `content-audit/`
 
-Content-architecture scan and page-loader smoke for `content/` + `src/site`. Run via `pnpm run audit:localize`.
+Content-architecture scan and page-loader smoke for `content/` + `src/logic`. Run via `pnpm run audit:localize`.
 
 ### `check-tsdoc.ts` (root)
 

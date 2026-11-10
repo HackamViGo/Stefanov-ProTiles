@@ -1,5 +1,5 @@
 /**
- * @file document titles and description from content/site-meta.json.
+ * @file document titles and description from content/site/site-meta.json.
  */
 
 import { parseSiteMeta } from "./parseSiteMeta";
@@ -21,7 +21,7 @@ export function loadSiteMeta(): SiteMetaViewModel {
 /**
  * Returns the document title for a known route key.
  *
- * @param key - Route key from site-meta documentTitles.
+ * @param key - Route key from content/site/site-meta.json documentTitles.
  * @returns Title string for the route.
  */
 export function loadDocumentTitle(key: SiteDocumentTitleKey): string {

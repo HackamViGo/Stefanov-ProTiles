@@ -1,5 +1,5 @@
 /**
- * @file validates site-meta.json before layout metadata uses it.
+ * @file validates content/site/site-meta.json before layout metadata uses it.
  */
 
 import type {
@@ -29,9 +29,9 @@ function assertNonEmptyString(
 }
 
 /**
- * Parses site-meta.json after required-field checks.
+ * Parses content/site/site-meta.json after required-field checks.
  *
- * @param raw - Parsed site-meta.json.
+ * @param raw - Parsed content/site/site-meta.json.
  * @returns Site-wide metadata copy for document titles and SEO.
  * @throws {Error} When required fields are missing or invalid.
  */

@@ -215,7 +215,7 @@ export function scanContentArchitecture(repoRoot: string): AuditFinding[] {
       "data.siteMetaTitleSeparator",
       layoutPath,
       lineIndexOf(layoutSource, " · "),
-      "Document title separator must come from content/site-meta.json",
+      "Document title separator must come from content/site/site-meta.json",
     );
   }
 
@@ -229,7 +229,7 @@ export function scanContentArchitecture(repoRoot: string): AuditFinding[] {
       "data.siteMetaTitleSeparator",
       siteMetaPath,
       1,
-      "site-meta.json must define titleSeparator for layout metadata template",
+      "content/site/site-meta.json must define titleSeparator for layout metadata template",
     );
   }
   if (
@@ -242,7 +242,7 @@ export function scanContentArchitecture(repoRoot: string): AuditFinding[] {
       "data.siteMetaBrandLockup",
       siteMetaPath,
       1,
-      "site-meta.json must define brandLockup { nameLine, tagline, ariaPrefix }",
+      "content/site/site-meta.json must define brandLockup { nameLine, tagline, ariaPrefix }",
     );
   }
 
