@@ -560,6 +560,8 @@ function markdownDocsWithFrontmatter(): string[] {
     if (fileRel === ".cursor" || fileRel.startsWith(".cursor/")) return false;
     if (fileRel === ".artefacts" || fileRel.startsWith(".artefacts/"))
       return false;
+    if (fileRel === "docs/plan/archive" || fileRel.startsWith("docs/plan/archive/"))
+      return false;
     const text = fs.readFileSync(file, "utf8");
     return /^---\r?\n[\s\S]*?\r?\n---/.test(text);
   });

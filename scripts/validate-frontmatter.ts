@@ -19,8 +19,10 @@ const SKIP_DIRS = new Set([
   ".tmp",
   ".USER",
   ".scratch",
-  "calculator-kit",
 ]);
+
+/** Local-only plan snapshots (root `.gitignore` → `docs/plan/archive/`). */
+const DOCS_PLAN_ARCHIVE = "docs/plan/archive/";
 
 const REQUIRED = [
   "kind",
@@ -71,7 +73,8 @@ function isExempt(rel: string): boolean {
   if (rel === "AGENTS.md") return true;
   if (path.basename(rel) === "README.md") return true;
   if (rel === ".cursor" || rel.startsWith(".cursor/")) return true;
-  return rel === ".artefacts" || rel.startsWith(".artefacts/");
+  if (rel === ".artefacts" || rel.startsWith(".artefacts/")) return true;
+  return rel === DOCS_PLAN_ARCHIVE.slice(0, -1) || rel.startsWith(DOCS_PLAN_ARCHIVE);
 }
 
 function walk(dir: string): string[] {
