@@ -16,7 +16,9 @@ export function promptTriggeredByQuantities(
   prompt: PromptDefinition,
   answers: FlowAnswers,
 ): boolean {
-  return prompt.watch.some((optionId) => (answers.quantities[optionId] ?? 0) > 0);
+  return prompt.watch.some(
+    (optionId) => (answers.quantities[optionId] ?? 0) > 0,
+  );
 }
 
 /**

@@ -44,7 +44,9 @@ function kindCountsInTotal(kind: CatalogLaborPriceKind): boolean {
 /**
  * Maps catalog labor kind to offer badge (O2).
  */
-function badgeForKind(kind: CatalogLaborPriceKind): CalculatorBadge | undefined {
+function badgeForKind(
+  kind: CatalogLaborPriceKind,
+): CalculatorBadge | undefined {
   switch (kind) {
     case "inspection_required":
       return "inspection";

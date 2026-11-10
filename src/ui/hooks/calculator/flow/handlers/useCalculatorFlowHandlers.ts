@@ -8,8 +8,9 @@ import type { FlowViewModel } from "@/contracts/calculator/viewModels";
 import type { CalculatorWizardStateSetters } from "../state/calculatorFlowTypes";
 import { useCalculatorAutoAdvance } from "../navigation/useCalculatorFlowNavigation";
 import { useCalculatorFlowBranchNav } from "../navigation/useCalculatorFlowBranchNav";
+import { useCalculatorFlowNudgeHandlers } from "./calculatorFlowNudgeHandlers";
 import { useCalculatorFlowAnswers } from "../answers/useCalculatorFlowAnswers";
-import { useCalculatorFlowPrompt } from "../navigation/useCalculatorFlowPrompt";
+import { useCalculatorFlowAdvance } from "./useCalculatorFlowAdvance";
 
 /**
  * Wires selection, quantity, escape, and navigation handlers.
@@ -35,10 +36,11 @@ export function useCalculatorFlowHandlers(
     setIsFinal: input.setIsFinal,
   });
 
-  const prompt = useCalculatorFlowPrompt({
+  const advance = useCalculatorFlowAdvance({
     stepIndex: input.stepIndex,
     canGoNext: input.canGoNext,
     flowDefinition: input.flowDefinition,
+    currentStep: input.currentStep,
     answers: input.answers,
     setAnswers: input.setAnswers,
     setStepIndex: input.setStepIndex,
@@ -53,7 +55,7 @@ export function useCalculatorFlowHandlers(
     flowDefinitions: input.flowDefinitions,
     setAnswers: input.setAnswers,
     setQuantityValues: input.setQuantityValues,
-    syncPromptAnswers: prompt.syncPromptAnswers,
+    syncPromptAnswers: advance.syncPromptAnswers,
     scheduleAutoAdvance,
   });
 
@@ -69,16 +71,24 @@ export function useCalculatorFlowHandlers(
     setQuantityValues: input.setQuantityValues,
     setIsFinal: input.setIsFinal,
     clearAdvanceTimer,
-    tryAdvance: prompt.tryAdvance,
+    tryAdvance: advance.tryAdvance,
+  });
+
+  const nudged = useCalculatorFlowNudgeHandlers({
+    clearNudge: advance.clearNudge,
+    select,
+    setQuantity,
   });
 
   return {
-    select,
-    setQuantity,
+    select: nudged.select,
+    setQuantity: nudged.setQuantity,
     triggerEscape,
     ...nav,
-    openPrompt: prompt.openPrompt,
-    answerPrompt: prompt.answerPrompt,
-    dismissPrompt: prompt.dismissPrompt,
+    openPrompt: advance.openPrompt,
+    answerPrompt: advance.answerPrompt,
+    dismissPrompt: advance.dismissPrompt,
+    nudgeGroupId: advance.nudgeGroupId,
+    nudgePromptBg: advance.nudgePromptBg,
   };
 }

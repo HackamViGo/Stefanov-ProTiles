@@ -47,6 +47,18 @@ function validateOptionCatalogCode(
   }
 }
 
+function registerTileFormatAreaMeasure(
+  group: FlowDefinition["steps"][number]["groups"][number],
+  measureIds: Set<string>,
+): void {
+  if (
+    group.id === "tileFormat" &&
+    group.options.some((option) => option.kind === "quantity")
+  ) {
+    measureIds.add("area");
+  }
+}
+
 function registerStepIds(
   step: FlowDefinition["steps"][number],
   ids: Set<string>,
@@ -73,6 +85,7 @@ function registerStepIds(
         measureIds.add(option.measureId);
       }
     }
+    registerTileFormatAreaMeasure(group, measureIds);
   }
   const escape = step.escape;
   if (escape !== undefined) {
@@ -91,6 +104,7 @@ function validateOptionsInSteps(
   const measureIds = new Set<string>();
   for (const step of steps) {
     registerStepIds(step, ids, measureIds);
+    validateStepNudgeGroup(step);
     for (const group of step.groups) {
       for (const option of group.options) {
         validateOptionCatalogCode(option, catalog);
@@ -99,6 +113,33 @@ function validateOptionsInSteps(
     validateStepPrompt(step, ids, catalog);
   }
   return measureIds;
+}
+
+function validateStepNudgeGroup(step: FlowDefinition["steps"][number]): void {
+  const targets = [
+    ...(step.nudgeGroups ?? []),
+    ...(step.nudgeGroup !== undefined ? [step.nudgeGroup] : []),
+  ];
+  const seen = new Set<string>();
+  for (const nudge of targets) {
+    if (seen.has(nudge.groupId)) {
+      throw new Error(
+        `step ${step.id} duplicate nudge for group ${nudge.groupId}`,
+      );
+    }
+    seen.add(nudge.groupId);
+    const group = step.groups.find((entry) => entry.id === nudge.groupId);
+    if (group === undefined) {
+      throw new Error(
+        `step ${step.id} nudge references unknown group ${nudge.groupId}`,
+      );
+    }
+    if (step.requiredGroups.includes(nudge.groupId)) {
+      throw new Error(
+        `step ${step.id} nudge must not duplicate a required group`,
+      );
+    }
+  }
 }
 
 function validateStepPrompt(

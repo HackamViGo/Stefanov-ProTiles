@@ -7,13 +7,21 @@ import { assertString, pathAtIndex } from "./parseFlowAssert";
 import { parseGroup } from "./parseFlowGroup";
 import { parseStepEscape } from "./parseFlowEscape";
 import { parseStepPrompt } from "./parseFlowPrompt";
-import { applyOptionalStepFields, readRequiredGroups } from "./parseFlowStepFields";
+import {
+  applyOptionalStepFields,
+  readRequiredGroups,
+} from "./parseFlowStepFields";
 
-function assertAutoAdvanceShape(groups: StepDefinition["groups"], path: string): void {
+function assertAutoAdvanceShape(
+  groups: StepDefinition["groups"],
+  path: string,
+): void {
   if (groups.length !== 1 || groups[0]?.mode !== "exclusive") {
     throw new Error(`${path} auto advance needs one exclusive group`);
   }
-  const hasQuantity = groups[0].options.some((option) => option.kind === "quantity");
+  const hasQuantity = groups[0].options.some(
+    (option) => option.kind === "quantity",
+  );
   if (hasQuantity) {
     throw new Error(`${path} auto advance cannot include quantity`);
   }

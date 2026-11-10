@@ -3,7 +3,11 @@
  */
 
 import { useCallback, useState } from "react";
-import type { FlowDefinition, PromptDefinition } from "@/contracts/calculator/flow";
+import type { FlowViewModel } from "@/contracts/calculator/viewModels";
+import type {
+  FlowDefinition,
+  PromptDefinition,
+} from "@/contracts/calculator/flow";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
 import { prunePromptAnswers } from "@/contracts/calculator/flowPrompt";
 import {
@@ -25,7 +29,9 @@ export function useCalculatorFlowPrompt(input: {
   stepIndex: number;
   canGoNext: boolean;
   flowDefinition: FlowDefinition | null;
+  currentStep: FlowViewModel["steps"][number] | null;
   answers: FlowAnswers;
+  shouldBlockAdvanceForNudge: () => boolean;
   setAnswers: CalculatorWizardStateSetters["setAnswers"];
   setStepIndex: CalculatorWizardStateSetters["setStepIndex"];
   setIsFinal: CalculatorWizardStateSetters["setIsFinal"];
@@ -43,6 +49,9 @@ export function useCalculatorFlowPrompt(input: {
   );
 
   const tryAdvance = useCallback(() => {
+    if (input.shouldBlockAdvanceForNudge()) {
+      return;
+    }
     runTryAdvanceWithPrompt({
       ...input,
       stepPrompt: step?.prompt,

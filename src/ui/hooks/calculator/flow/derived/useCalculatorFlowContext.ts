@@ -6,6 +6,7 @@ import { useMemo } from "react";
 import type { BranchId, FlowDefinition } from "@/contracts/calculator/flow";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
 import { coerceExclusiveGroupSelections } from "@/contracts/calculator/groupSelection";
+import { isGroupSatisfied } from "@/contracts/calculator/stepGroupSatisfaction";
 import type {
   CalculatorCatalog,
   CalculatorDisplayLabels,
@@ -63,13 +64,18 @@ export function useCalculatorFlowContext(input: {
     displayAnswers,
   });
   const canGoNext = useMemo(() => {
-    if (currentStep === null) {
+    if (currentStep === null || flowDefinition === null) {
       return false;
     }
-    return currentStep.requiredGroups.every(
-      (groupId) => (displayAnswers.selected[groupId]?.length ?? 0) > 0,
-    );
-  }, [currentStep, displayAnswers.selected]);
+    const stepDef = flowDefinition.steps[currentStep.index];
+    if (stepDef === undefined) {
+      return false;
+    }
+    return stepDef.requiredGroups.every((groupId) => {
+      const group = stepDef.groups.find((entry) => entry.id === groupId);
+      return group !== undefined && isGroupSatisfied(group, displayAnswers);
+    });
+  }, [currentStep, displayAnswers, flowDefinition]);
 
   return {
     flowDefinition,

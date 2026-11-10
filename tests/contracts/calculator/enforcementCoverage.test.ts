@@ -33,9 +33,9 @@ import {
 
 describe("calculator enforcement coverage", () => {
   it("joins non-empty messenger summary lines", () => {
-    expect(
-      joinCalculatorChannelSummary(["line a", "  ", "", "line b"]),
-    ).toBe("line a\nline b");
+    expect(joinCalculatorChannelSummary(["line a", "  ", "", "line b"])).toBe(
+      "line a\nline b",
+    );
   });
 
   it("parses quantity blur edge cases", () => {
@@ -102,7 +102,13 @@ describe("calculator enforcement coverage", () => {
           effect: "skip_to_final",
         },
       },
-      { id: "s1", questionBg: "q2", advance: "auto", requiredGroups: [], groups: [] },
+      {
+        id: "s1",
+        questionBg: "q2",
+        advance: "auto",
+        requiredGroups: [],
+        groups: [],
+      },
     ]);
     const answers: FlowAnswers = {
       selected: {},

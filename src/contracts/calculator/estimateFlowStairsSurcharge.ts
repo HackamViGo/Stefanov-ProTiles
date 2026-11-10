@@ -6,7 +6,10 @@ import type { FlowAnswers } from "./answers";
 import type { FlowDefinition } from "./flow";
 import type { CalculatorCatalog, StairsPricingRules } from "./catalog";
 import { formatMinorEur } from "./formatMinorEur";
-import type { CalculatorDisplayLabels, EstimateLine } from "./estimateFlowTypes";
+import type {
+  CalculatorDisplayLabels,
+  EstimateLine,
+} from "./estimateFlowTypes";
 
 type ShapeKey = keyof StairsPricingRules["shapeSurchargePercent"];
 

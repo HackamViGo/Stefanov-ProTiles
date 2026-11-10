@@ -6,7 +6,8 @@ import { useCallback } from "react";
 import type { FlowDefinition } from "@/contracts/calculator/flow";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
 import { cleanEmptyQuantitySelections } from "@/contracts/calculator/cleanEmptyQuantities";
-import { clearsGroupOptionIds } from "@/contracts/calculator/groupSelection";
+import { applyQuantityGroupSelection } from "./calculatorFlowExclusiveQuantity";
+import { omitNumberKey, omitStringKey } from "./calculatorFlowOmitKeys";
 import type { FlowViewModel } from "@/contracts/calculator/viewModels";
 
 type CurrentStep = FlowViewModel["steps"][number] | null;
@@ -20,32 +21,6 @@ type QuantityHookInput = {
   ) => void;
   syncPromptAnswers: (next: FlowAnswers) => FlowAnswers;
 };
-
-function omitStringKey(
-  record: Record<string, string>,
-  key: string,
-): Record<string, string> {
-  const next: Record<string, string> = {};
-  for (const [entryKey, value] of Object.entries(record)) {
-    if (entryKey !== key) {
-      next[entryKey] = value;
-    }
-  }
-  return next;
-}
-
-function omitNumberKey(
-  record: Record<string, number>,
-  key: string,
-): Record<string, number> {
-  const next: Record<string, number> = {};
-  for (const [entryKey, value] of Object.entries(record)) {
-    if (entryKey !== key) {
-      next[entryKey] = value;
-    }
-  }
-  return next;
-}
 
 /**
  * Returns a quantity change handler for the active step.
@@ -76,35 +51,21 @@ export function useCalculatorFlowQuantity(
       const parsed = Number.parseFloat(value);
       const markSelectedOnly = !Number.isFinite(parsed) || parsed <= 0;
       input.setAnswers((prev) => {
-        let next =
+        const next =
           input.flowDefinition !== null
             ? cleanEmptyQuantitySelections(input.flowDefinition, prev, optionId)
             : prev;
-        const selected = { ...next.selected };
-        for (const group of input.currentStep?.groups ?? []) {
-          if (group.options.some((row) => row.id === optionId)) {
-            const current = new Set(selected[group.id] ?? []);
-            const clearIds =
-              input.flowDefinition !== null && input.currentStep !== null
-                ? clearsGroupOptionIds(
-                    input.flowDefinition,
-                    input.currentStep.index,
-                    group.id,
-                  )
-                : [];
-            for (const clearId of clearIds) {
-              current.delete(clearId);
-            }
-            current.add(optionId);
-            selected[group.id] = [...current];
-          }
-        }
-        if (markSelectedOnly) {
-          return input.syncPromptAnswers({ ...next, selected });
-        }
-        const quantities = { ...next.quantities, [optionId]: parsed };
-        next = { ...next, quantities, selected };
-        return input.syncPromptAnswers(next);
+        const stepIndex = input.currentStep?.index;
+        const patch = applyQuantityGroupSelection({
+          flowDefinition: input.flowDefinition,
+          stepIndex,
+          optionId,
+          quantities: next.quantities,
+          selected: next.selected,
+          markSelectedOnly,
+          parsed,
+        });
+        return input.syncPromptAnswers({ ...next, ...patch });
       });
     },
     [input],

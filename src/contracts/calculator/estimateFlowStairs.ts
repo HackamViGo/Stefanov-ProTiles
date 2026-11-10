@@ -54,4 +54,3 @@ export function usesStairTreadBilling(
     option.catalogCode !== undefined
   );
 }
-

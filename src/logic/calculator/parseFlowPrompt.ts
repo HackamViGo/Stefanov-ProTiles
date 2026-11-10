@@ -32,7 +32,9 @@ export function parseStepPrompt(
   if (!Array.isArray(record["watch"])) {
     throw new Error(`${path}.prompt.watch must be an array`);
   }
-  const watch = record["watch"].filter((id): id is string => typeof id === "string");
+  const watch = record["watch"].filter(
+    (id): id is string => typeof id === "string",
+  );
   if (watch.length < 1) {
     throw new Error(`${path}.prompt.watch must list option ids`);
   }

@@ -18,6 +18,8 @@ import {
   resolveMultiplier,
 } from "./estimateFlowMaterialize";
 import { materializePremiumCatalogLine } from "./estimateFlowTilePremium";
+import { scaleAmountMinor } from "./applyLaborRateFactor";
+import { resolveStepLaborRateFactor } from "./stepLaborRateFactor";
 
 /** Inputs for collecting estimate lines across answered steps. */
 export type CollectEstimateLinesInput = {
@@ -137,10 +139,11 @@ type ResolvedCatalogLineInput = {
   item: CalculatorCatalogItem;
   multiplier: number;
   stepIndex: number;
+  laborRateFactor: number;
 };
 
 function pushResolvedCatalogLine(input: ResolvedCatalogLineInput): void {
-  const { ctx, option, item, multiplier, stepIndex } = input;
+  const { ctx, option, item, multiplier, stepIndex, laborRateFactor } = input;
   let noteBg = buildQuantityNote(
     item.unit,
     multiplier,
@@ -164,12 +167,11 @@ function pushResolvedCatalogLine(input: ResolvedCatalogLineInput): void {
     ctx.labels,
     multiplier,
   );
+  const amountMinor = scaleAmountMinor(built.amountMinor, laborRateFactor);
   ctx.lines.push({
     ...built.line,
     stepIndex,
-    ...(built.amountMinor !== undefined
-      ? { amountMinor: built.amountMinor }
-      : {}),
+    ...(amountMinor !== undefined ? { amountMinor } : {}),
   });
 }
 
@@ -177,6 +179,7 @@ function tryPushCatalogOptionLine(
   ctx: StepCollectContext,
   option: OptionDefinition | undefined,
   stepIndex: number,
+  laborRateFactor: number,
 ): void {
   if (option === undefined || option.catalogCode === undefined) {
     return;
@@ -206,7 +209,14 @@ function tryPushCatalogOptionLine(
     pushAreaMissingInspectionLine(ctx, option, item, stepIndex);
     return;
   }
-  pushResolvedCatalogLine({ ctx, option, item, multiplier, stepIndex });
+  pushResolvedCatalogLine({
+    ctx,
+    option,
+    item,
+    multiplier,
+    stepIndex,
+    laborRateFactor,
+  });
 }
 
 function pushSelectedCatalogLines(
@@ -214,10 +224,11 @@ function pushSelectedCatalogLines(
   step: FlowDefinition["steps"][number],
   stepIndex: number,
 ): void {
+  const laborRateFactor = resolveStepLaborRateFactor(step, ctx.answers);
   for (const group of step.groups) {
     for (const optionId of ctx.answers.selected[group.id] ?? []) {
       const option = group.options.find((entry) => entry.id === optionId);
-      tryPushCatalogOptionLine(ctx, option, stepIndex);
+      tryPushCatalogOptionLine(ctx, option, stepIndex, laborRateFactor);
     }
   }
 }

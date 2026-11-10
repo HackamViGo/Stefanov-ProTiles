@@ -388,8 +388,13 @@
 .calculator-option__error {
   flex-basis: 100%;
   margin: 0;
+  padding: 0 var(--space-4) var(--space-3);
   color: var(--color-danger);
   font-size: var(--text-sm);
+}
+
+.calculator-option--required-error .calculator-option__button {
+  border-color: var(--color-danger);
 }
 
 /* ---------- Badge ---------- */

@@ -78,6 +78,14 @@ function assignOptionalOptionFields(
   if (record["includedInPackage"] === true) {
     option.includedInPackage = true;
   }
+  const laborRateFactor = record["laborRateFactor"];
+  if (
+    typeof laborRateFactor === "number" &&
+    Number.isFinite(laborRateFactor) &&
+    laborRateFactor > 0
+  ) {
+    option.laborRateFactor = laborRateFactor;
+  }
 }
 
 function assertQuantityCatalogMeasureExclusivity(
@@ -123,7 +131,9 @@ function assertChoiceRoutingWhenNoCatalog(
     return;
   }
   const hasRouting =
-    option.measureId !== undefined || option.quantityFrom !== undefined;
+    option.measureId !== undefined ||
+    option.quantityFrom !== undefined ||
+    option.laborRateFactor !== undefined;
   if (hasRouting) {
     return;
   }

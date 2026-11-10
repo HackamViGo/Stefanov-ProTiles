@@ -193,21 +193,39 @@ function applyMeasureEntry(
 }
 
 /**
- * Reads positive measure values keyed by measureId.
- *
- * @param flow - Parsed flow definition.
- * @param answers - Current answers.
- * @returns Measure id to positive quantity.
- */
-/**
- * Collects measure field values from quantity answers.
+ * Copies selected tile-format m² into the shared `area` measure.
  *
  * @param flow - Branch flow definition.
- * @param answers - Wizard answers with quantities.
- * @returns Measure id to positive numeric value.
+ * @param answers - Current wizard answers.
+ * @param measures - Measure map to update.
  */
+function applyTileFormatAreaMeasure(
+  flow: FlowDefinition,
+  answers: FlowAnswers,
+  measures: Record<string, number>,
+): void {
+  for (const step of flow.steps) {
+    const group = step.groups.find((entry) => entry.id === "tileFormat");
+    if (group === undefined) {
+      continue;
+    }
+    for (const optionId of answers.selected[group.id] ?? []) {
+      const quantity = answers.quantities[optionId];
+      const option = group.options.find((entry) => entry.id === optionId);
+      if (
+        option?.kind === "quantity" &&
+        quantity !== undefined &&
+        quantity > 0
+      ) {
+        measures["area"] = quantity;
+        return;
+      }
+    }
+  }
+}
+
 /**
- * Derives numeric measures referenced by `quantityFrom` options.
+ * Derives numeric measures referenced by `quantityFrom` and tile formats.
  *
  * @param flow - Branch flow definition.
  * @param answers - Current quantities and selections.
@@ -233,6 +251,7 @@ export function buildMeasures(
       }
     }
   }
+  applyTileFormatAreaMeasure(flow, answers, measures);
   return measures;
 }
 

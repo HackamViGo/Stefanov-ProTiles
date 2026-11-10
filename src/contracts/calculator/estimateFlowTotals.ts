@@ -3,7 +3,11 @@
  */
 
 import { formatMinorEur } from "./formatMinorEur";
-import type { CalculatorDisplayLabels, Estimate, EstimateLine } from "./estimateFlowTypes";
+import type {
+  CalculatorDisplayLabels,
+  Estimate,
+  EstimateLine,
+} from "./estimateFlowTypes";
 
 /**
  * Computes total minor units, counting lines, and after-visit count.
@@ -39,7 +43,8 @@ export function buildEstimateResult(
   lines: EstimateLine[],
   labels: CalculatorDisplayLabels,
 ): Estimate {
-  const { totalMinor, counting, afterVisitCount } = summarizeEstimateLines(lines);
+  const { totalMinor, counting, afterVisitCount } =
+    summarizeEstimateLines(lines);
   return {
     lines,
     totalMinor,

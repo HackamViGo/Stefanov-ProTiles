@@ -40,8 +40,17 @@
       "questionBg": "Какъв тип и формат плочки?",
       "hintBg": "Пълният списък от стария проект — Q12.",
       "advance": "manual",
-      "requiredGroups": ["tileFormat", "areaMeasure"],
-      "nextHintBg": "Изберете формат и въведете площ.",
+      "requiredGroups": [],
+      "nudgeGroups": [
+        {
+          "groupId": "tileFormat",
+          "promptBg": "Изберете формат и въведете площ в m²"
+        },
+        {
+          "groupId": "layingPattern",
+          "promptBg": "Изберете начин на полагане"
+        }
+      ],
       "groups": [
         {
           "id": "tileFormat",
@@ -50,46 +59,80 @@
           "options": [
             {
               "id": "formatT03",
-              "kind": "choice",
+              "kind": "quantity",
               "titleBg": "Гранитогрес до 60×60",
               "catalogCode": "T03",
-              "quantityFrom": "area"
+              "unit": "m2",
+              "step": 0.1
             },
             {
               "id": "formatT04",
-              "kind": "choice",
+              "kind": "quantity",
               "titleBg": "60×120",
               "catalogCode": "T04",
-              "quantityFrom": "area"
+              "unit": "m2",
+              "step": 0.1
             },
             {
               "id": "formatT05",
-              "kind": "choice",
+              "kind": "quantity",
               "titleBg": "120×120",
               "catalogCode": "T05",
-              "quantityFrom": "area"
+              "unit": "m2",
+              "step": 0.1
             },
             {
               "id": "formatT06",
               "kind": "choice",
               "titleBg": "Голям формат 120×240/260",
-              "catalogCode": "T06",
-              "quantityFrom": "area"
+              "catalogCode": "T06"
+            },
+            {
+              "id": "formatT08",
+              "kind": "quantity",
+              "titleBg": "Дребен формат до 15×15",
+              "catalogCode": "T08",
+              "unit": "m2",
+              "step": 0.1
+            },
+            {
+              "id": "formatT09",
+              "kind": "quantity",
+              "titleBg": "Мозайка на мрежа",
+              "catalogCode": "T09",
+              "unit": "m2",
+              "step": 0.1
             }
           ]
         },
         {
-          "id": "areaMeasure",
-          "titleBg": "Площ",
+          "id": "layingPattern",
+          "titleBg": "Начин на полагане",
           "mode": "exclusive",
           "options": [
             {
-              "id": "area",
-              "kind": "quantity",
-              "titleBg": "Площ",
-              "unit": "m2",
-              "measureId": "area",
-              "step": 0.1
+              "id": "layStraight",
+              "kind": "choice",
+              "titleBg": "Право полагане",
+              "laborRateFactor": 1
+            },
+            {
+              "id": "layDiagonal",
+              "kind": "choice",
+              "titleBg": "Диагонал +20%",
+              "laborRateFactor": 1.2
+            },
+            {
+              "id": "layHerringbone",
+              "kind": "choice",
+              "titleBg": "Рибена кост +30%",
+              "laborRateFactor": 1.3
+            },
+            {
+              "id": "layModular",
+              "kind": "choice",
+              "titleBg": "Модулно (Римска връзка) +30%",
+              "laborRateFactor": 1.3
             }
           ]
         }
@@ -132,6 +175,27 @@
               "kind": "toggle",
               "titleBg": "Локално изкърпване",
               "catalogCode": "P04",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "plasterP05",
+              "kind": "toggle",
+              "titleBg": "Мазилка / Шпакловка",
+              "catalogCode": "P05",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "selfLevelP09",
+              "kind": "toggle",
+              "titleBg": "Саморазливна замазка",
+              "catalogCode": "P09",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "gkP11",
+              "kind": "toggle",
+              "titleBg": "ГК лист / преградна стена",
+              "catalogCode": "P11",
               "quantityFrom": "area"
             }
           ]

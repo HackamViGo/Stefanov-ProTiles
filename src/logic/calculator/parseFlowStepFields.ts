@@ -2,7 +2,10 @@
  * @file optional step field parsing for parseFlow.
  */
 
-import type { StepDefinition } from "../../contracts/calculator/flow";
+import type {
+  StepDefinition,
+  StepNudgeGroup,
+} from "../../contracts/calculator/flow";
 
 /**
  * Reads required group ids from raw step JSON.
@@ -14,7 +17,9 @@ export function readRequiredGroups(record: Record<string, unknown>): string[] {
   if (!Array.isArray(record["requiredGroups"])) {
     return [];
   }
-  return record["requiredGroups"].filter((id): id is string => typeof id === "string");
+  return record["requiredGroups"].filter(
+    (id): id is string => typeof id === "string",
+  );
 }
 
 /**
@@ -22,6 +27,7 @@ export function readRequiredGroups(record: Record<string, unknown>): string[] {
  *
  * @param step - Mutable step.
  * @param record - Raw step object.
+ * @throws {Error} When `nudgeGroups` is not an array.
  */
 export function applyOptionalStepFields(
   step: StepDefinition,
@@ -33,4 +39,35 @@ export function applyOptionalStepFields(
   if (typeof record["nextHintBg"] === "string") {
     step.nextHintBg = record["nextHintBg"];
   }
+  const stepId = String(record["id"]);
+  const nudge = record["nudgeGroup"];
+  if (nudge !== undefined) {
+    step.nudgeGroup = readNudgeGroup(nudge, `${stepId}.nudgeGroup`);
+  }
+  const nudges = record["nudgeGroups"];
+  if (nudges !== undefined) {
+    if (!Array.isArray(nudges)) {
+      throw new Error(`${stepId}.nudgeGroups must be an array`);
+    }
+    step.nudgeGroups = nudges.map((item, index) =>
+      readNudgeGroup(item, `${stepId}.nudgeGroups[${String(index)}]`),
+    );
+  }
+}
+
+function readNudgeGroup(raw: unknown, path: string): StepNudgeGroup {
+  if (typeof raw !== "object" || raw === null) {
+    throw new Error(`${path} must be an object`);
+  }
+  const record = raw as Record<string, unknown>;
+  if (typeof record["groupId"] !== "string" || record["groupId"].length === 0) {
+    throw new Error(`${path}.groupId is required`);
+  }
+  if (
+    typeof record["promptBg"] !== "string" ||
+    record["promptBg"].length === 0
+  ) {
+    throw new Error(`${path}.promptBg is required`);
+  }
+  return { groupId: record["groupId"], promptBg: record["promptBg"] };
 }

@@ -10,7 +10,10 @@ import type {
 } from "@/contracts/calculator/catalog";
 import { estimateFlow } from "@/contracts/calculator/estimateFlow";
 import { mapEstimateViewModel } from "@/contracts/calculator/mapEstimateViewModel";
-import type { EstimateViewModel, FlowViewModel } from "@/contracts/calculator/viewModels";
+import type {
+  EstimateViewModel,
+  FlowViewModel,
+} from "@/contracts/calculator/viewModels";
 
 /**
  * Maps numeric quantities to string values for controlled inputs.

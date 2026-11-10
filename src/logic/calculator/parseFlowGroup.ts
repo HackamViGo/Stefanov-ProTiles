@@ -2,7 +2,10 @@
  * @file group parsing for calculator flows.
  */
 
-import type { GroupDefinition, OptionDefinition } from "../../contracts/calculator/flow";
+import type {
+  GroupDefinition,
+  OptionDefinition,
+} from "../../contracts/calculator/flow";
 import { assertString, pathAtIndex } from "./parseFlowAssert";
 import { parseOption } from "./parseFlowOption";
 
@@ -46,14 +49,9 @@ export function parseGroup(
   if (!Array.isArray(record["options"])) {
     throw new Error(`${path}.options must be an array`);
   }
-  const answerOnly =
-    stepAdvance === "auto" && mode === "exclusive";
+  const answerOnly = stepAdvance === "auto" && mode === "exclusive";
   const options = record["options"].map((item, index) =>
-    parseOption(
-      item,
-      pathAtIndex(`${path}.options`, index),
-      answerOnly,
-    ),
+    parseOption(item, pathAtIndex(`${path}.options`, index), answerOnly),
   );
   validateOptionCounts(options, path);
   const group: GroupDefinition = {

@@ -3,19 +3,20 @@
  */
 
 import { formatStepProgressAnnounce } from "@/contracts/calculator/stepAnnounce";
-import { calculatorScrollBehavior, readPrefersReducedMotion } from "./calculatorFlowMotion";
+import {
+  calculatorScrollBehavior,
+  readPrefersReducedMotion,
+} from "./calculatorFlowMotion";
 
 /**
  * Scrolls the workspace below the fixed header.
  */
 export function scrollCalculatorWorkspace(): void {
   const reduced = readPrefersReducedMotion();
-  document
-    .getElementById("calculator-workspace")
-    ?.scrollIntoView({
-      behavior: calculatorScrollBehavior(reduced),
-      block: "start",
-    });
+  document.getElementById("calculator-workspace")?.scrollIntoView({
+    behavior: calculatorScrollBehavior(reduced),
+    block: "start",
+  });
 }
 
 /**

@@ -70,8 +70,20 @@ export type StepDefinition = {
   requiredGroups: string[];
   /** Shown when Next is disabled. */
   nextHintBg?: string;
+  /** Soft-required group: warn once on Next, then allow continue. */
+  nudgeGroup?: StepNudgeGroup;
+  /** Ordered soft-required groups (checked before a single `nudgeGroup`). */
+  nudgeGroups?: StepNudgeGroup[];
   /** Optional modal after Next (e.g. debris haul). */
   prompt?: PromptDefinition;
+};
+
+/** One nudge before Next when a group is still empty. */
+export type StepNudgeGroup = {
+  /** Group that should be answered. */
+  groupId: string;
+  /** Copy shown on options after the first blocked Next. */
+  promptBg: string;
 };
 
 /** Shown on Next when `showWhen` matches watched quantities. */
@@ -136,6 +148,8 @@ export type OptionDefinition = {
   clearsGroup?: boolean;
   /** Choice/toggle: show included badge without a separate catalog offer line. */
   includedInPackage?: boolean;
+  /** Multiplies priced labor on the same step (e.g. laying pattern +20%). */
+  laborRateFactor?: number;
 };
 
 /** Escape control below options. */
