@@ -8,8 +8,6 @@ import { fileURLToPath } from "node:url";
 
 import { listTypeScriptFiles } from "./listTypeScriptFiles";
 
-const LOGIC_ROOT = join("src", "logic");
-
 /** Pricing catalog stack — must stay under logic/shared (calculator + price-list). */
 const PRICING_CATALOG_NAMES = new Set([
   "loadPricingCatalog.ts",
@@ -23,8 +21,7 @@ const PRICING_CATALOG_NAMES = new Set([
 ]);
 
 function fail(message: string): never {
-  console.error(`check-logic-layout: ${message}`);
-  process.exit(1);
+  throw new Error(`check-logic-layout: ${message}`);
 }
 
 function isAllowedLogicPath(rel: string): boolean {
@@ -51,14 +48,17 @@ function isAllowedLogicPath(rel: string): boolean {
 
 /**
  * Enforces logic/shared, logic/site, logic/<slug> only; pricing catalog in shared.
+ *
+ * @param repoRoot - Repository root (defaults to cwd).
  */
-export function assertLogicLayout(): void {
-  if (!existsSync(LOGIC_ROOT)) {
-    fail(`missing ${LOGIC_ROOT}`);
+export function assertLogicLayout(repoRoot: string = process.cwd()): void {
+  const logicRoot = join(repoRoot, "src", "logic");
+  if (!existsSync(logicRoot)) {
+    fail(`missing ${join("src", "logic")}`);
   }
 
-  for (const file of listTypeScriptFiles(LOGIC_ROOT)) {
-    const rel = relative(LOGIC_ROOT, file);
+  for (const file of listTypeScriptFiles(logicRoot)) {
+    const rel = relative(logicRoot, file);
     const top = rel.split("/")[0] ?? "";
     if (!isAllowedLogicPath(rel)) {
       fail(`unexpected path src/logic/${rel}`);
@@ -70,13 +70,19 @@ export function assertLogicLayout(): void {
     }
   }
 
-  if (existsSync(join("src", "site"))) {
+  if (existsSync(join(repoRoot, "src", "site"))) {
     fail("forbid src/site after Phase 3 — use src/logic");
   }
 }
 
 function main(): void {
-  assertLogicLayout();
+  try {
+    assertLogicLayout();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(message);
+    process.exit(1);
+  }
   process.stderr.write("check-logic-layout: OK\n");
 }
 

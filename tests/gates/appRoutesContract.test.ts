@@ -2,46 +2,81 @@
  * @file layout gate: App Router dirs match eight slugs + api (ADR-0003).
  */
 
-import { existsSync, readdirSync } from "node:fs";
+import { mkdirSync, mkdtempSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
 
-/** Main public routes — same set as `content/` top-level page slugs. */
-const PAGE_SLUGS = [
-  "home",
-  "services",
-  "projects",
-  "price-list",
-  "calculator",
-  "about-us",
-  "contacts",
-  "privacy-policy",
-] as const;
+import {
+  PAGE_SLUGS,
+  assertAppRouteLayout,
+} from "../../scripts/check-app-routes";
 
-const APP_ROOT = join("src", "app");
+function seedMinimalAppTree(repoRoot: string): void {
+  for (const slug of PAGE_SLUGS) {
+    const dir = join(repoRoot, "src", "app", slug);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "page.tsx"), "export default function Page() {}\n");
+  }
+  mkdirSync(join(repoRoot, "src", "app", "api"), { recursive: true });
+}
 
 describe("app route layout contract", () => {
-  it("serves / from app/home/page.tsx", () => {
-    expect(existsSync(join(APP_ROOT, "home", "page.tsx"))).toBe(true);
+  it("passes check-app-routes on the live tree", () => {
+    expect(() => {
+      assertAppRouteLayout();
+    }).not.toThrow();
   });
 
-  it("forbids legacy root page and design preview route", () => {
-    expect(existsSync(join(APP_ROOT, "page.tsx"))).toBe(false);
-    expect(existsSync(join(APP_ROOT, "design", "page.tsx"))).toBe(false);
+  it.each(PAGE_SLUGS)("defines page slug %s in the checker allowlist", (slug) => {
+    expect(slug.length).toBeGreaterThan(0);
   });
 
-  it("allows only eight slug route dirs plus api", () => {
-    const routeDirs = readdirSync(APP_ROOT, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory())
-      .map((entry) => entry.name);
-    const allowed = new Set<string>([...PAGE_SLUGS, "api"]);
-    for (const dir of routeDirs) {
-      expect(allowed.has(dir), `unexpected app/${dir}/`).toBe(true);
-    }
-    for (const slug of PAGE_SLUGS) {
-      expect(existsSync(join(APP_ROOT, slug, "page.tsx")), `missing ${slug}`).toBe(
-        true,
-      );
-    }
+  it("rejects unexpected route directories", () => {
+    const repoRoot = mkdtempSync(join(tmpdir(), "app-routes-"));
+    seedMinimalAppTree(repoRoot);
+    mkdirSync(join(repoRoot, "src", "app", "rogue"), { recursive: true });
+    expect(() => {
+      assertAppRouteLayout(repoRoot);
+    }).toThrow(/unexpected app\/rogue\//);
+  });
+
+  it("requires home route page", () => {
+    const repoRoot = mkdtempSync(join(tmpdir(), "app-routes-no-home-"));
+    expect(() => {
+      assertAppRouteLayout(repoRoot);
+    }).toThrow(/missing src\/app\/home\/page.tsx/);
+  });
+
+  it("forbids the design preview route", () => {
+    const repoRoot = mkdtempSync(join(tmpdir(), "app-routes-design-"));
+    seedMinimalAppTree(repoRoot);
+    mkdirSync(join(repoRoot, "src", "app", "design"), { recursive: true });
+    writeFileSync(
+      join(repoRoot, "src", "app", "design", "page.tsx"),
+      "export default function Design() {}\n",
+    );
+    expect(() => {
+      assertAppRouteLayout(repoRoot);
+    }).toThrow(/forbid src\/app\/design\/page.tsx/);
+  });
+
+  it("reports a missing slug page", () => {
+    const repoRoot = mkdtempSync(join(tmpdir(), "app-routes-missing-slug-"));
+    seedMinimalAppTree(repoRoot);
+    const target = join(repoRoot, "src", "app", "services", "page.tsx");
+    unlinkSync(target);
+    expect(() => {
+      assertAppRouteLayout(repoRoot);
+    }).toThrow(/missing src\/app\/services\/page.tsx/);
+  });
+
+  it("rejects a root app page", () => {
+    const repoRoot = mkdtempSync(join(tmpdir(), "app-routes-root-"));
+    seedMinimalAppTree(repoRoot);
+    writeFileSync(join(repoRoot, "src", "app", "page.tsx"), "export default {}\n");
+    expect(() => {
+      assertAppRouteLayout(repoRoot);
+    }).toThrow(/forbid src\/app\/page.tsx/);
   });
 });

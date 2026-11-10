@@ -8,8 +8,6 @@ import { fileURLToPath } from "node:url";
 
 import { listTypeScriptFiles } from "./listTypeScriptFiles";
 
-const CONTRACTS_ROOT = join("src", "contracts");
-
 const SLUG_DIRS = new Set([
   "site",
   "home",
@@ -22,14 +20,13 @@ const SLUG_DIRS = new Set([
   "calculator",
 ]);
 
-const FORBIDDEN_PATHS = new Set([
-  join(CONTRACTS_ROOT, "marketingPages.ts"),
-  join(CONTRACTS_ROOT, "inquiry"),
-]);
+const FORBIDDEN_RELS = [
+  join("src", "contracts", "marketingPages.ts"),
+  join("src", "contracts", "inquiry"),
+] as const;
 
 function fail(message: string): never {
-  console.error(`check-contracts-layout: ${message}`);
-  process.exit(1);
+  throw new Error(`check-contracts-layout: ${message}`);
 }
 
 function isAllowedContractsPath(rel: string): boolean {
@@ -42,19 +39,22 @@ function isAllowedContractsPath(rel: string): boolean {
 
 /**
  * Enforces slug folders only; no loose `.ts` at contracts root or `contracts/inquiry/`.
+ *
+ * @param repoRoot - Repository root (defaults to cwd).
  */
-export function assertContractsLayout(): void {
-  if (!existsSync(CONTRACTS_ROOT)) {
-    fail(`missing ${CONTRACTS_ROOT}`);
+export function assertContractsLayout(repoRoot: string = process.cwd()): void {
+  const contractsRoot = join(repoRoot, "src", "contracts");
+  if (!existsSync(contractsRoot)) {
+    fail(`missing ${join("src", "contracts")}`);
   }
 
-  for (const forbidden of FORBIDDEN_PATHS) {
-    if (existsSync(forbidden)) {
-      fail(`forbidden path ${forbidden}`);
+  for (const rel of FORBIDDEN_RELS) {
+    if (existsSync(join(repoRoot, rel))) {
+      fail(`forbidden path ${rel}`);
     }
   }
 
-  const rootEntries = readdirSync(CONTRACTS_ROOT, { withFileTypes: true });
+  const rootEntries = readdirSync(contractsRoot, { withFileTypes: true });
   for (const entry of rootEntries) {
     if (entry.isFile() && entry.name.endsWith(".ts")) {
       fail(`no loose .ts at src/contracts/ (found ${entry.name})`);
@@ -64,8 +64,8 @@ export function assertContractsLayout(): void {
     }
   }
 
-  for (const file of listTypeScriptFiles(CONTRACTS_ROOT)) {
-    const rel = relative(CONTRACTS_ROOT, file);
+  for (const file of listTypeScriptFiles(contractsRoot)) {
+    const rel = relative(contractsRoot, file);
     if (!isAllowedContractsPath(rel)) {
       fail(`unexpected path src/contracts/${rel}`);
     }
@@ -73,7 +73,13 @@ export function assertContractsLayout(): void {
 }
 
 function main(): void {
-  assertContractsLayout();
+  try {
+    assertContractsLayout();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(message);
+    process.exit(1);
+  }
   process.stderr.write("check-contracts-layout: OK\n");
 }
 

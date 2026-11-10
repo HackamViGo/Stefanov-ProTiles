@@ -36,8 +36,7 @@ type AllowlistFile = {
 };
 
 function fail(message: string): never {
-  console.error(`check-bypass-annotations: ${message}`);
-  process.exit(1);
+  throw new Error(`check-bypass-annotations: ${message}`);
 }
 
 function walkFiles(dir: string, acc: string[]): void {
@@ -136,7 +135,13 @@ export function assertBypassAnnotations(repoRoot: string = process.cwd()): void 
 }
 
 function main(): void {
-  assertBypassAnnotations();
+  try {
+    assertBypassAnnotations();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(message);
+    process.exit(1);
+  }
   process.stderr.write("check-bypass-annotations: OK\n");
 }
 

@@ -71,14 +71,12 @@ export function extractImportSources(source: string): string[] {
 }
 
 /**
- * Enforces shell-only imports and forbidden page-body patterns in layout.tsx.
+ * Enforces shell-only imports and forbidden page-body patterns in layout source.
+ *
+ * @param layoutPath - Path label used in error text.
+ * @param source - Root layout TSX source.
  */
-export function assertLayoutShell(): void {
-  if (!existsSync(LAYOUT_PATH)) {
-    fail(`missing ${LAYOUT_PATH}`);
-  }
-
-  const source = readFileSync(LAYOUT_PATH, "utf8");
+export function assertLayoutShellSource(layoutPath: string, source: string): void {
 
   if (source.match(/PageTemplate/)) {
     fail("layout must not reference *PageTemplate components");
@@ -95,9 +93,20 @@ export function assertLayoutShell(): void {
       fail(`forbid relative import "${spec}" — use @/ aliases`);
     }
     if (!ALLOWED_IMPORTS.has(spec)) {
-      fail(`unexpected import "${spec}"`);
+      fail(`unexpected import "${spec}" in ${layoutPath}`);
     }
   }
+}
+
+/**
+ * Enforces shell-only imports and forbidden page-body patterns in layout.tsx.
+ */
+export function assertLayoutShell(): void {
+  if (!existsSync(LAYOUT_PATH)) {
+    fail(`missing ${LAYOUT_PATH}`);
+  }
+  const source = readFileSync(LAYOUT_PATH, "utf8");
+  assertLayoutShellSource(LAYOUT_PATH, source);
 }
 
 function main(): void {

@@ -13,6 +13,10 @@ const DEFAULT_SUMMARY = join("coverage", "coverage-summary.json");
 
 type CoveragePolicy = {
   floorPercent: number;
+  /** Optional higher floor for enforced script paths (see scriptIncludeGlobs). */
+  scriptFloorPercent?: number;
+  /** Globs that use scriptFloorPercent when configured. */
+  scriptIncludeGlobs?: string[];
   includeGlobs: string[];
   excludeGlobs: string[];
 };
@@ -27,10 +31,45 @@ function fail(message: string): never {
   process.exit(1);
 }
 
+function rootFromIncludeGlob(glob: string): string {
+  const star = glob.indexOf("*");
+  if (star === -1) {
+    const slash = glob.lastIndexOf("/");
+    return slash === -1 ? "." : glob.slice(0, slash);
+  }
+  const prefix = glob.slice(0, star);
+  const slash = prefix.lastIndexOf("/");
+  return slash === -1
+    ? prefix.replace(/\/$/, "") || "."
+    : prefix.slice(0, slash);
+}
+
 function loadPolicy(repoRoot: string): CoveragePolicy {
   const full = join(repoRoot, POLICY_PATH);
   if (!existsSync(full)) fail(`missing ${POLICY_PATH}`);
-  return JSON.parse(readFileSync(full, "utf8")) as CoveragePolicy;
+  const policy = JSON.parse(readFileSync(full, "utf8")) as CoveragePolicy;
+  if (
+    policy.scriptFloorPercent !== undefined &&
+    policy.scriptIncludeGlobs === undefined
+  ) {
+    policy.scriptIncludeGlobs = [
+      "scripts/check-*.ts",
+      "scripts/content-audit/*.ts",
+    ];
+  }
+  return policy;
+}
+
+function floorForFile(policy: CoveragePolicy, repoRelative: string): number {
+  const scriptGlobs = policy.scriptIncludeGlobs;
+  if (
+    policy.scriptFloorPercent !== undefined &&
+    scriptGlobs !== undefined &&
+    scriptGlobs.some((g) => pathMatchesGlob(repoRelative, g))
+  ) {
+    return policy.scriptFloorPercent;
+  }
+  return policy.floorPercent;
 }
 
 function walkTypeScript(repoRoot: string, dir: string, acc: string[]): void {
@@ -58,11 +97,7 @@ export function listEnforcedFiles(
   policy: CoveragePolicy,
 ): string[] {
   const candidates: string[] = [];
-  const roots = new Set(
-    policy.includeGlobs.map((glob) =>
-      glob.replace(/\/?\*\*.*$/, "").replace(/\/$/, ""),
-    ),
-  );
+  const roots = new Set(policy.includeGlobs.map((glob) => rootFromIncludeGlob(glob)));
   for (const root of roots) {
     walkTypeScript(repoRoot, root, candidates);
   }
@@ -120,8 +155,9 @@ export function findCoverageShortfalls(
 
   for (const file of enforced) {
     const pct = linePctForFile(summary, file);
-    if (pct + 1e-6 < policy.floorPercent) {
-      shortfalls.push({ file, pct, floor: policy.floorPercent });
+    const floor = floorForFile(policy, file);
+    if (pct + 1e-6 < floor) {
+      shortfalls.push({ file, pct, floor });
     }
   }
 

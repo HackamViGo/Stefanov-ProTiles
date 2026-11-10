@@ -13,21 +13,23 @@ const FORBIDDEN_PATHS = [
 ] as const;
 
 function fail(message: string): never {
-  console.error(`check-placement-rules: ${message}`);
-  process.exit(1);
+  throw new Error(`check-placement-rules: ${message}`);
 }
 
 /**
  * Fails when known misplaced modules still exist on disk.
+ *
+ * @param repoRoot - Repository root (defaults to cwd).
  */
-export function assertPlacementRules(): void {
+export function assertPlacementRules(repoRoot: string = process.cwd()): void {
   for (const rel of FORBIDDEN_PATHS) {
-    if (existsSync(rel)) {
+    if (existsSync(join(repoRoot, rel))) {
       fail(`forbidden path still present: ${rel}`);
     }
   }
 
   const homeCta = join(
+    repoRoot,
     "src",
     "ui",
     "components",
@@ -40,8 +42,15 @@ export function assertPlacementRules(): void {
   }
 }
 
-function main(): void {
-  assertPlacementRules();
+/** CLI entry (also invoked from tests for coverage). */
+export function main(): void {
+  try {
+    assertPlacementRules();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(message);
+    process.exit(1);
+  }
   process.stderr.write("check-placement-rules: OK\n");
 }
 

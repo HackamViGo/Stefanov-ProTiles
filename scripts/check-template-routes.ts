@@ -3,7 +3,7 @@
  */
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** Main public routes — same set as `content/` top-level page slugs. */
@@ -18,9 +18,13 @@ export const PAGE_SLUGS = [
   "services",
 ] as const;
 
-const APP_ROOT = join("src", "app");
-const TEMPLATES_ROOT = join("src", "ui", "components", "templates");
-const LEGACY_COMPONENTS = join("src", "components");
+function appRoot(repoRoot: string): string {
+  return join(repoRoot, "src", "app");
+}
+
+function templatesRoot(repoRoot: string): string {
+  return join(repoRoot, "src", "ui", "components", "templates");
+}
 
 function fail(message: string): never {
   throw new Error(`check-template-routes: ${message}`);
@@ -39,13 +43,13 @@ export function pascalSlug(slug: string): string {
     .join("");
 }
 
-function assertTemplateFileForSlug(slug: string): void {
-  const pagePath = join(APP_ROOT, slug, "page.tsx");
+function assertTemplateFileForSlug(slug: string, repoRoot: string): void {
+  const pagePath = join(appRoot(repoRoot), slug, "page.tsx");
   if (!existsSync(pagePath)) {
-    fail(`missing ${pagePath}`);
+    fail(`missing ${relative(repoRoot, pagePath).replace(/\\/g, "/")}`);
   }
 
-  const templateDir = join(TEMPLATES_ROOT, slug);
+  const templateDir = join(templatesRoot(repoRoot), slug);
   if (!existsSync(templateDir)) {
     fail(`missing template folder for slug "${slug}"`);
   }
@@ -59,11 +63,15 @@ function assertTemplateFileForSlug(slug: string): void {
 /**
  * App pages import templates and loaders only via @/ aliases (no deep relatives).
  *
+ * @param pagePath - Repo-relative page file path for error messages.
  * @param slug - App route directory under `src/app/`.
+ * @param source - Full page source text.
  */
-export function assertPageAliasImports(slug: string): void {
-  const pagePath = join(APP_ROOT, slug, "page.tsx");
-  const source = readFileSync(pagePath, "utf8");
+export function assertPageImportSpecs(
+  pagePath: string,
+  slug: string,
+  source: string,
+): void {
   const importSpecs = [
     ...source.matchAll(
       /import\s+(?:type\s+)?[\s\S]*?\sfrom\s+["']([^"']+)["']/g,
@@ -77,8 +85,17 @@ export function assertPageAliasImports(slug: string): void {
     if (spec.startsWith(".")) {
       fail(`${pagePath}: forbid relative import "${spec}"`);
     }
-    if (spec.startsWith("@/ui/") || spec.startsWith("@/logic/")) {
+    if (spec.startsWith("@/logic/")) {
       continue;
+    }
+    const templatesPrefix = "@/ui/components/templates/";
+    if (spec.startsWith(templatesPrefix)) {
+      continue;
+    }
+    if (spec.startsWith("@/ui/")) {
+      fail(
+        `${pagePath}: app page may import only ${templatesPrefix}* and @/logic/*, not "${spec}"`,
+      );
     }
     fail(`${pagePath}: unexpected import "${spec}"`);
   }
@@ -90,27 +107,50 @@ export function assertPageAliasImports(slug: string): void {
 }
 
 /**
- * Enforces template mirroring, alias imports, and no legacy component tree.
+ * App pages import templates and loaders only via @/ aliases (no deep relatives).
+ *
+ * @param slug - App route directory under `src/app/`.
+ * @param repoRoot - Repository root (defaults to cwd).
  */
-export function assertTemplateRoutes(): void {
-  if (existsSync(LEGACY_COMPONENTS)) {
+export function assertPageAliasImports(
+  slug: string,
+  repoRoot: string = process.cwd(),
+): void {
+  const pagePath = join(appRoot(repoRoot), slug, "page.tsx");
+  const source = readFileSync(pagePath, "utf8");
+  const displayPath = relative(repoRoot, pagePath).replace(/\\/g, "/");
+  assertPageImportSpecs(displayPath, slug, source);
+}
+
+/**
+ * Enforces template mirroring, alias imports, and no legacy component tree.
+ *
+ * @param repoRoot - Repository root (defaults to cwd).
+ * @throws When mirroring or import rules fail.
+ */
+export function assertTemplateRoutes(repoRoot: string = process.cwd()): void {
+  const legacy = join(repoRoot, "src", "components");
+  if (existsSync(legacy)) {
     fail("forbid src/components after Phase 5");
   }
 
-  if (!existsSync(join(TEMPLATES_ROOT, "site", "SiteShellTemplate.tsx"))) {
+  const templates = templatesRoot(repoRoot);
+  if (!existsSync(join(templates, "site", "SiteShellTemplate.tsx"))) {
     fail("missing templates/site/SiteShellTemplate.tsx");
   }
 
-  const flatTemplates = readdirSync(TEMPLATES_ROOT, { withFileTypes: true })
+  const flatTemplates = readdirSync(templates, { withFileTypes: true })
     .filter((e) => e.isFile() && e.name.endsWith("PageTemplate.tsx"))
     .map((e) => e.name);
   if (flatTemplates.length > 0) {
-    fail(`forbid flat templates at templates/ root: ${flatTemplates.join(", ")}`);
+    fail(
+      `forbid flat templates at templates/ root: ${flatTemplates.join(", ")}`,
+    );
   }
 
   for (const slug of PAGE_SLUGS) {
-    assertTemplateFileForSlug(slug);
-    assertPageAliasImports(slug);
+    assertTemplateFileForSlug(slug, repoRoot);
+    assertPageAliasImports(slug, repoRoot);
   }
 }
 

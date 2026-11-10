@@ -4,10 +4,9 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
-
-const root = process.cwd();
-const errors: string[] = [];
 
 const SKIP_DIRS = new Set([
   ".git",
@@ -50,26 +49,13 @@ const ID = /^[a-z0-9-]+$/;
 /** @see docs/schemas/decision.schema.yaml — `id` is `ADR-NNNN`, not kebab-case. */
 const ADR_ID = /^ADR-[0-9]{4}$/;
 
-let checked = 0;
-
-for (const file of walk(root)) {
-  if (path.extname(file) !== ".md") continue;
-  const rel = path.relative(root, file).split(path.sep).join("/");
-  if (isExempt(rel)) continue;
-  checked += 1;
-  validateFile(rel, file);
-}
-
-process.stderr.write(
-  `validate-frontmatter: checked ${String(checked)} file(s), ${String(errors.length)} failure(s)\n`,
-);
-
-if (errors.length > 0) {
-  for (const error of errors) process.stderr.write(`${error}\n`);
-  process.exit(1);
-}
-
-function isExempt(rel: string): boolean {
+/**
+ * Returns true when a repo-relative `.md` path is exempt from frontmatter checks.
+ *
+ * @param rel - Forward-slash path relative to repo root.
+ * @returns Whether frontmatter validation is skipped for this path.
+ */
+export function isFrontmatterExempt(rel: string): boolean {
   if (rel === "AGENTS.md") return true;
   if (path.basename(rel) === "README.md") return true;
   if (rel === ".cursor" || rel.startsWith(".cursor/")) return true;
@@ -91,48 +77,60 @@ function walk(dir: string): string[] {
   return files;
 }
 
-function validateFile(rel: string, abs: string): void {
-  const text = fs.readFileSync(abs, "utf8");
+/**
+ * Validates frontmatter for one markdown file and returns error messages.
+ *
+ * @param rel - Repo-relative forward-slash path.
+ * @param text - Full file body.
+ * @returns Issues (empty when valid).
+ */
+export function validateFrontmatterText(rel: string, text: string): string[] {
+  const errors: string[] = [];
+
+  const push = (message: string): void => {
+    errors.push(`${rel}: ${message}`);
+  };
+
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) {
-    fail(rel, "missing YAML frontmatter (expected opening --- block)");
-    return;
+    push("missing YAML frontmatter (expected opening --- block)");
+    return errors;
   }
   const yamlText = match[1];
   if (yamlText === undefined) {
-    fail(rel, "missing YAML frontmatter body");
-    return;
+    push("missing YAML frontmatter body");
+    return errors;
   }
 
   let data: unknown;
   try {
     data = parseYaml(yamlText);
   } catch (cause) {
-    fail(rel, `invalid YAML frontmatter: ${String(cause)}`);
-    return;
+    push(`invalid YAML frontmatter: ${String(cause)}`);
+    return errors;
   }
 
   if (typeof data !== "object" || data === null || Array.isArray(data)) {
-    fail(rel, "frontmatter must be a YAML mapping");
-    return;
+    push("frontmatter must be a YAML mapping");
+    return errors;
   }
 
   const record = data as Record<string, unknown>;
 
   for (const key of REQUIRED) {
     if (!(key in record)) {
-      fail(rel, `missing required field "${key}"`);
+      push(`missing required field "${key}"`);
       continue;
     }
     const value = record[key];
     if (typeof value !== "string" || value.trim().length === 0) {
-      fail(rel, `field "${key}" must be a non-empty string`);
+      push(`field "${key}" must be a non-empty string`);
     }
   }
 
   const kind = record["kind"];
   if (typeof kind === "string" && !KINDS.has(kind)) {
-    fail(rel, `invalid kind "${kind}"`);
+    push(`invalid kind "${kind}"`);
   }
 
   const id = record["id"];
@@ -140,8 +138,7 @@ function validateFile(rel: string, abs: string): void {
     const kindForId = record["kind"];
     const idOk = ID.test(id) || (kindForId === "decision" && ADR_ID.test(id));
     if (!idOk) {
-      fail(
-        rel,
+      push(
         kindForId === "decision"
           ? `invalid id "${id}" (expected kebab-case slug or ADR-NNNN for kind decision)`
           : `invalid id "${id}" (expected kebab-case slug)`,
@@ -151,21 +148,79 @@ function validateFile(rel: string, abs: string): void {
 
   const status = record["status"];
   if (typeof status === "string" && !STATUSES.has(status)) {
-    fail(rel, `invalid status "${status}"`);
+    push(`invalid status "${status}"`);
   }
 
   for (const key of ["created", "updated"] as const) {
     const value = record[key];
     if (typeof value === "string" && !DATE.test(value)) {
-      fail(rel, `invalid ${key} "${value}" (expected YYYY-MM-DD)`);
+      push(`invalid ${key} "${value}" (expected YYYY-MM-DD)`);
     }
   }
 
   if (record["related"] !== undefined && !Array.isArray(record["related"])) {
-    fail(rel, "related must be an array when present");
+    push("related must be an array when present");
+  }
+
+  return errors;
+}
+
+/**
+ * Scans the repository for frontmatter violations.
+ *
+ * @param repoRoot - Repository root.
+ * @returns Violation messages and count of checked files.
+ */
+export function collectFrontmatterIssues(repoRoot: string): {
+  checked: number;
+  errors: string[];
+} {
+  const errors: string[] = [];
+  let checked = 0;
+
+  for (const file of walk(repoRoot)) {
+    if (path.extname(file) !== ".md") continue;
+    const rel = path.relative(repoRoot, file).split(path.sep).join("/");
+    if (isFrontmatterExempt(rel)) continue;
+    checked += 1;
+    const text = fs.readFileSync(file, "utf8");
+    errors.push(...validateFrontmatterText(rel, text));
+  }
+
+  return { checked, errors };
+}
+
+/**
+ * Exits non-zero when any project `.md` lacks valid frontmatter.
+ *
+ * @param repoRoot - Repository root (defaults to cwd).
+ * @throws When any non-exempt markdown file fails validation.
+ */
+export function assertFrontmatter(repoRoot: string = process.cwd()): void {
+  const { checked, errors } = collectFrontmatterIssues(repoRoot);
+  if (errors.length > 0) {
+    throw new Error(`validate-frontmatter:\n${errors.join("\n")}`);
+  }
+  process.stderr.write(
+    `validate-frontmatter: checked ${String(checked)} file(s), 0 failure(s)\n`,
+  );
+}
+
+function main(): void {
+  const repoRoot = process.cwd();
+  const { checked, errors } = collectFrontmatterIssues(repoRoot);
+  process.stderr.write(
+    `validate-frontmatter: checked ${String(checked)} file(s), ${String(errors.length)} failure(s)\n`,
+  );
+  if (errors.length > 0) {
+    for (const error of errors) process.stderr.write(`${error}\n`);
+    process.exit(1);
   }
 }
 
-function fail(rel: string, message: string): void {
-  errors.push(`${rel}: ${message}`);
+const isCliEntry =
+  process.argv[1] !== undefined &&
+  resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1]);
+if (isCliEntry) {
+  main();
 }

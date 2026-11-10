@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** Main public routes — same set as `content/` top-level page slugs. */
-const PAGE_SLUGS = [
+export const PAGE_SLUGS = [
   "home",
   "services",
   "projects",
@@ -18,28 +18,28 @@ const PAGE_SLUGS = [
   "privacy-policy",
 ] as const;
 
-const APP_ROOT = join("src", "app");
-
 function fail(message: string): never {
-  console.error(`check-app-routes: ${message}`);
-  process.exit(1);
+  throw new Error(`check-app-routes: ${message}`);
 }
 
 /**
  * Enforces eight slug dirs + api, home at app/home/page.tsx, no root or design routes.
+ *
+ * @param repoRoot - Repository root (defaults to cwd).
  */
-export function assertAppRouteLayout(): void {
-  if (!existsSync(join(APP_ROOT, "home", "page.tsx"))) {
+export function assertAppRouteLayout(repoRoot: string = process.cwd()): void {
+  const appRoot = join(repoRoot, "src", "app");
+  if (!existsSync(join(appRoot, "home", "page.tsx"))) {
     fail("missing src/app/home/page.tsx (public /)");
   }
-  if (existsSync(join(APP_ROOT, "page.tsx"))) {
+  if (existsSync(join(appRoot, "page.tsx"))) {
     fail("forbid src/app/page.tsx — use src/app/home/page.tsx");
   }
-  if (existsSync(join(APP_ROOT, "design", "page.tsx"))) {
+  if (existsSync(join(appRoot, "design", "page.tsx"))) {
     fail("forbid src/app/design/page.tsx");
   }
 
-  const routeDirs = readdirSync(APP_ROOT, { withFileTypes: true })
+  const routeDirs = readdirSync(appRoot, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name);
   const allowed = new Set<string>([...PAGE_SLUGS, "api"]);
@@ -49,14 +49,20 @@ export function assertAppRouteLayout(): void {
     }
   }
   for (const slug of PAGE_SLUGS) {
-    if (!existsSync(join(APP_ROOT, slug, "page.tsx"))) {
+    if (!existsSync(join(appRoot, slug, "page.tsx"))) {
       fail(`missing src/app/${slug}/page.tsx`);
     }
   }
 }
 
 function main(): void {
-  assertAppRouteLayout();
+  try {
+    assertAppRouteLayout();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(message);
+    process.exit(1);
+  }
   process.stderr.write("check-app-routes: OK\n");
 }
 

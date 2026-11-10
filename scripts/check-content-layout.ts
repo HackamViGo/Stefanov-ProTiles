@@ -3,15 +3,14 @@
  */
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
 import {
   CONTENT_ROOT_ALLOWLIST,
   CONTENT_TOP_DIRS,
   EXPECTED_JSON_PATHS,
 } from "../tests/logic/content/contentLayoutContract";
-
-const repoRoot = process.cwd();
 
 type WhitelistEntry = {
   path: string;
@@ -26,8 +25,11 @@ const CONTENT_READ =
 
 /**
  * Maps a source file path to the page id that owns its loader logic.
+ *
+ * @param filePath - Repo-relative source path.
+ * @returns Owning page id, or `test` / `audit` / `unknown`.
  */
-function pageIdForSourceFile(filePath: string): string {
+export function pageIdForSourceFile(filePath: string): string {
   const normalized = filePath.replace(/\\/g, "/");
   if (normalized.includes("loadHomePage")) return "home";
   if (normalized.includes("loadServicesPage")) return "services";
@@ -51,12 +53,14 @@ function pageIdForSourceFile(filePath: string): string {
   ) {
     return "site";
   }
-  if (normalized.includes("/tests/")) return "test";
+  if (normalized.startsWith("tests/") || normalized.includes("/tests/")) {
+    return "test";
+  }
   if (normalized.includes("content-audit")) return "audit";
   return "unknown";
 }
 
-function loadWhitelist(): WhitelistEntry[] {
+function loadWhitelist(repoRoot: string): WhitelistEntry[] {
   const raw = readFileSync(
     join(repoRoot, "content/cross-page-whitelist.yaml"),
     "utf8",
@@ -78,7 +82,7 @@ function walkTsFiles(dir: string, out: string[]): void {
   }
 }
 
-function assertDiskLayout(errors: string[]): void {
+function assertDiskLayout(repoRoot: string, errors: string[]): void {
   const contentDir = join(repoRoot, "content");
   if (!existsSync(contentDir)) {
     errors.push("content/ missing");
@@ -110,8 +114,8 @@ function assertDiskLayout(errors: string[]): void {
   }
 }
 
-function assertCrossPageReads(errors: string[]): void {
-  const whitelist = loadWhitelist();
+function assertCrossPageReads(repoRoot: string, errors: string[]): void {
+  const whitelist = loadWhitelist(repoRoot);
   const byPath = new Map(whitelist.map((e) => [e.path, e]));
   const files: string[] = [];
   for (const dir of SCAN_GLOBS) {
@@ -153,14 +157,48 @@ function assertCrossPageReads(errors: string[]): void {
   }
 }
 
-const errors: string[] = [];
-assertDiskLayout(errors);
-assertCrossPageReads(errors);
+/**
+ * Collects content layout and cross-page read violations.
+ *
+ * @param repoRoot - Repository root.
+ * @returns Human-readable issue messages.
+ */
+export function collectContentLayoutIssues(repoRoot: string): string[] {
+  const errors: string[] = [];
+  assertDiskLayout(repoRoot, errors);
+  if (existsSync(join(repoRoot, "content"))) {
+    assertCrossPageReads(repoRoot, errors);
+  }
+  return errors;
+}
 
-process.stderr.write(
-  `check-content-layout: ${String(errors.length)} issue(s)\n`,
-);
-if (errors.length > 0) {
-  for (const e of errors) process.stderr.write(`${e}\n`);
-  process.exit(1);
+/**
+ * Fails when content layout or cross-page reads violate ADR-0002 rules.
+ *
+ * @param repoRoot - Repository root (defaults to cwd).
+ * @throws When layout or whitelist rules fail.
+ */
+export function assertContentLayout(repoRoot: string = process.cwd()): void {
+  const errors = collectContentLayoutIssues(repoRoot);
+  if (errors.length > 0) {
+    throw new Error(`check-content-layout:\n${errors.join("\n")}`);
+  }
+}
+
+function main(): void {
+  try {
+    assertContentLayout();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(message);
+    process.exit(1);
+  }
+  process.stderr.write("check-content-layout: OK\n");
+}
+
+const isCliEntry =
+  process.argv[1] !== undefined &&
+  resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1]);
+if (isCliEntry) {
+  main();
 }
