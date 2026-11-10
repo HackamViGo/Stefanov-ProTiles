@@ -4,9 +4,9 @@
 
 import type { ReactElement } from "react";
 import type { Metadata } from "next";
-import { ProjectsPageTemplate } from "../../components/templates/ProjectsPageTemplate";
-import { loadDocumentTitle } from "../../logic/site/loadSiteMeta";
-import { loadProjectsPage } from "../../logic/projects/loadProjectsPage";
+import { ProjectsPageTemplate } from "@/ui/components/templates/projects/ProjectsPageTemplate";
+import { loadDocumentTitle } from "@/logic/site/loadSiteMeta";
+import { loadProjectsPage } from "@/logic/projects/loadProjectsPage";
 
 /** Supplies the document title for the projects page in site chrome. */
 export function generateMetadata(): Metadata {

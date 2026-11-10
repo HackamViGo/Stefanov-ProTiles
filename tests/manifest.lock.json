@@ -118,7 +118,7 @@
     },
     {
       "path": "tests/hooks/calculatorFlowMotion.test.ts",
-      "sha256": "4b56a3689e6a73ab4c4e1babacb96a2daab949141ca61a10127b561c6ebf29ea",
+      "sha256": "ec413c41717f568283d6447161373ac58c3b410ecc66088cc71ce3f181f8121a",
       "added": "2026-11-09"
     },
     {
@@ -180,10 +180,20 @@
       "path": "tests/logic/inquiry/processInquiryValidation.test.ts",
       "sha256": "5b9d17c0e8443940d3e7345153542c5a132ff731b628ab01a98735b17ee23382",
       "added": "2026-11-10"
+    },
+    {
+      "path": "tests/ui/placement/ctaBannerPlacementContract.test.ts",
+      "sha256": "48a02a645f3f6159b00c0ed75f7c8a55412db559af86df63d4a1e4945d6a0c08",
+      "added": "2026-11-10"
+    },
+    {
+      "path": "tests/ui/templates/templateRouteContract.test.ts",
+      "sha256": "0f6bd6cd17d5eb4e312d8632ca3f6f938fec0625126a9799f2d1766a20fdcc02",
+      "added": "2026-11-10"
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-10T00:24:32.209Z",
-    "reason": "Phase 4 contracts layout and tests"
+    "approvedAt": "2026-11-10T00:34:55.547Z",
+    "reason": "Phase 5: register ui contract tests"
   }
 }

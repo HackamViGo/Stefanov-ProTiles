@@ -628,10 +628,10 @@ Each phase ends in **one atomic commit** with **`pnpm run check`** green. Any `g
 
 ### Phase 5 — `ui/hooks` + `ui/components`
 
-- [ ] Move `components/**` → `ui/components/**` (organisms renames first; templates under `templates/home/`, etc.).
-- [ ] **`CtaBanner`** → `organisms/home/` (not `shared/`) ([Locked decisions](#locked-decisions-do-not-reopen-during-migration)).
-- [ ] Move `hooks/**` → `ui/hooks/**` (site + contacts split).
-- [ ] Update **every** consumer import (`app/**`, including `app/home/page.tsx` and `layout.tsx`) in the same commit.
+- [x] Move `components/**` → `ui/components/**` (organisms renames first; templates under `templates/home/`, etc.).
+- [x] **`CtaBanner`** → `organisms/home/` (not `shared/`) ([Locked decisions](#locked-decisions-do-not-reopen-during-migration)).
+- [x] Move `hooks/**` → `ui/hooks/**` (site + contacts split).
+- [x] Update **every** consumer import (`app/**`, including `app/home/page.tsx` and `layout.tsx`) in the same commit.
 
 ### Phase 6 — `app/` shell + route gates
 

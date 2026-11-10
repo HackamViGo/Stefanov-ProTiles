@@ -4,9 +4,9 @@
 
 import type { ReactElement } from "react";
 import type { Metadata } from "next";
-import { CalculatorPageTemplate } from "../../components/templates/CalculatorPageTemplate";
-import { loadDocumentTitle } from "../../logic/site/loadSiteMeta";
-import { loadCalculatorPage } from "../../logic/calculator/loadCalculatorPage";
+import { CalculatorPageTemplate } from "@/ui/components/templates/calculator/CalculatorPageTemplate";
+import { loadDocumentTitle } from "@/logic/site/loadSiteMeta";
+import { loadCalculatorPage } from "@/logic/calculator/loadCalculatorPage";
 
 /** Supplies the document title for the calculator page. */
 export function generateMetadata(): Metadata {

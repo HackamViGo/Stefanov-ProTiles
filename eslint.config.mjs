@@ -159,7 +159,7 @@ const architectureRules = [
 
   // UI (components + hooks): no Logic, no Data, no process.env
   {
-    files: ["src/components/**/*.{ts,tsx}", "src/hooks/**/*.{ts,tsx}"],
+    files: ["src/ui/components/**/*.{ts,tsx}", "src/ui/hooks/**/*.{ts,tsx}"],
     rules: {
       ...imports({ patterns: UI_NO_LOGIC_OR_DATA }),
       "no-restricted-globals": [
@@ -174,30 +174,30 @@ const architectureRules = [
 
   // Direction inside UI
   restrict(
-    ["src/components/atoms/**/*.{ts,tsx}"],
+    ["src/ui/components/atoms/**/*.{ts,tsx}"],
     [...M, ...O, ...T, ...A],
     [noState],
   ),
-  restrict(["src/components/molecules/**/*.{ts,tsx}"], [...O, ...T, ...A]),
-  restrict(["src/components/organisms/**/*.{ts,tsx}"], [...T, ...A]),
-  restrict(["src/components/templates/**/*.{ts,tsx}"], A, [noState]),
+  restrict(["src/ui/components/molecules/**/*.{ts,tsx}"], [...O, ...T, ...A]),
+  restrict(["src/ui/components/organisms/**/*.{ts,tsx}"], [...T, ...A]),
+  restrict(["src/ui/components/templates/**/*.{ts,tsx}"], A, [noState]),
 
   // Size limits (max-lines) use the same severity as the rest of the architecture block.
-  size(["src/components/atoms/**/*.{ts,tsx}"], 60),
-  size(["src/components/molecules/**/*.{ts,tsx}"], 100),
-  size(["src/components/organisms/**/*.{ts,tsx}"], 160),
-  size(["src/components/templates/**/*.{ts,tsx}"], 80),
+  size(["src/ui/components/atoms/**/*.{ts,tsx}"], 60),
+  size(["src/ui/components/molecules/**/*.{ts,tsx}"], 100),
+  size(["src/ui/components/organisms/**/*.{ts,tsx}"], 160),
+  size(["src/ui/components/templates/**/*.{ts,tsx}"], 80),
 
   // Shared calculator stack (all branches) — folder caps per optimization plan §2.4
-  size(["src/hooks/calculator/**/*.{ts,tsx}"], 105),
-  size(["src/components/molecules/calculator/**/*.{ts,tsx}"], 105),
-  size(["src/components/organisms/calculator/**/*.{ts,tsx}"], 130),
+  size(["src/ui/hooks/calculator/**/*.{ts,tsx}"], 105),
+  size(["src/ui/components/molecules/calculator/**/*.{ts,tsx}"], 105),
+  size(["src/ui/components/organisms/calculator/**/*.{ts,tsx}"], 130),
   size(["src/logic/calculator/**/*.ts"], 200),
   size(["src/contracts/calculator/**/*.ts"], 255),
 
   // Complexity in UI
   {
-    files: ["src/components/**/*.{ts,tsx}"],
+    files: ["src/ui/components/**/*.{ts,tsx}"],
     rules: { complexity: [SEV, 10] },
   },
 
@@ -339,7 +339,7 @@ export default defineConfig([
 
   // Calculator stack: per-folder function caps — docs/standards/eslint-size-limits.md, ADR-0001
   {
-    files: ["src/hooks/calculator/**/*.ts"],
+    files: ["src/ui/hooks/calculator/**/*.ts"],
     rules: {
       "max-lines-per-function": [
         "error",
@@ -367,8 +367,8 @@ export default defineConfig([
   },
   {
     files: [
-      "src/components/molecules/calculator/**/*.tsx",
-      "src/components/organisms/calculator/**/*.tsx",
+      "src/ui/components/molecules/calculator/**/*.tsx",
+      "src/ui/components/organisms/calculator/**/*.tsx",
     ],
     rules: {
       "max-lines-per-function": [

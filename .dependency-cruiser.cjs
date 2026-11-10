@@ -50,16 +50,16 @@ module.exports = {
       name: "atoms-no-upward",
       severity: SEV,
       comment: "An atom does not import other levels.",
-      from: { path: "^src/components/atoms" },
-      to: { path: "^src/components/(molecules|organisms|templates)" },
+      from: { path: "^src/ui/components/atoms" },
+      to: { path: "^src/ui/components/(molecules|organisms|templates)" },
     },
     {
       name: "molecules-no-upward",
       severity: SEV,
       comment:
         "A molecule uses only atoms (and sibling molecules in the same folder).",
-      from: { path: "^src/components/molecules" },
-      to: { path: "^src/components/(organisms|templates)" },
+      from: { path: "^src/ui/components/molecules" },
+      to: { path: "^src/ui/components/(organisms|templates)" },
     },
     // Same-domain folder is one segment under molecules/ (e.g. calculator/). The rule uses
     // dependency-cruiser group matching: captures in from.path are substituted into to.path
@@ -70,40 +70,40 @@ module.exports = {
       severity: SEV,
       comment:
         "A molecule does not import molecules from another domain folder. $1 in to.path/to.pathNot is filled from the from.path capture group (see dependency-cruiser group matching; not JavaScript RegExp \\1).",
-      from: { path: "^src/components/molecules/([^/]+)/" },
+      from: { path: "^src/ui/components/molecules/([^/]+)/" },
       to: {
-        path: "^src/components/molecules/([^/]+)/",
-        pathNot: "^src/components/molecules/$1/",
+        path: "^src/ui/components/molecules/([^/]+)/",
+        pathNot: "^src/ui/components/molecules/$1/",
       },
     },
     {
       name: "organisms-no-upward",
       severity: SEV,
       comment: "An organism does not import templates.",
-      from: { path: "^src/components/organisms" },
-      to: { path: "^src/components/templates" },
+      from: { path: "^src/ui/components/organisms" },
+      to: { path: "^src/ui/components/templates" },
     },
     {
       name: "organisms-no-organism",
       severity: SEV,
       comment: "An organism uses atoms and molecules, not other organisms.",
-      from: { path: "^src/components/organisms" },
-      to: { path: "^src/components/organisms/" },
+      from: { path: "^src/ui/components/organisms" },
+      to: { path: "^src/ui/components/organisms/" },
     },
     {
       name: "templates-no-template-tsx",
       severity: SEV,
       comment: "Templates do not import other template components.",
-      from: { path: "^src/components/templates" },
-      to: { path: "^src/components/templates/.+\\.tsx$" },
+      from: { path: "^src/ui/components/templates" },
+      to: { path: "^src/ui/components/templates/.+\\.tsx$" },
     },
     {
       name: "templates-no-organism-type-files",
       severity: SEV,
       comment: "Template prop types live under templates/, not organisms/.",
-      from: { path: "^src/components/templates" },
+      from: { path: "^src/ui/components/templates" },
       to: {
-        path: "^src/components/organisms/.+(Props|Types)\\.ts$",
+        path: "^src/ui/components/organisms/.+(Props|Types)\\.ts$",
       },
     },
 
@@ -113,7 +113,7 @@ module.exports = {
       severity: SEV,
       comment: "Contracts do not import UI or app routes.",
       from: { path: "^src/contracts" },
-      to: { path: "^src/(components|hooks|theme|app)" },
+      to: { path: "^src/(ui/|app)" },
     },
     {
       name: "contracts-no-logic",
@@ -129,14 +129,14 @@ module.exports = {
       severity: SEV,
       comment:
         "UI does not call Logic. Data arrives via props, contracts, or server actions.",
-      from: { path: "^src/(components|hooks)" },
+      from: { path: "^src/ui/(components|hooks)" },
       to: { path: "^src/logic", dependencyTypesNot: ["type-only"] },
     },
     {
       name: "ui-types-from-logic",
       severity: SEV,
       comment: "UI does not take types from Logic — use src/contracts.",
-      from: { path: "^src/(components|hooks)" },
+      from: { path: "^src/ui/(components|hooks)" },
       to: { path: "^src/logic", dependencyTypes: ["type-only"] },
     },
     {
@@ -154,7 +154,7 @@ module.exports = {
       name: "ui-no-app",
       severity: SEV,
       comment: "UI does not import app routes — except server action modules.",
-      from: { path: "^src/(components|hooks)" },
+      from: { path: "^src/ui/(components|hooks)" },
       to: {
         path: "^src/app/",
         pathNot: "(EstimateActions|actions)\\.ts$",
@@ -165,7 +165,7 @@ module.exports = {
       severity: SEV,
       comment: "Logic does not know about UI.",
       from: { path: "^src/logic" },
-      to: { path: "^src/(components|hooks|theme|app)" },
+      to: { path: "^src/(ui/|app)" },
     },
     {
       name: "logic-no-react",
@@ -194,7 +194,7 @@ module.exports = {
       name: "no-content-json-in-ui",
       severity: SEV,
       comment: "JSON from content/ is not imported in UI, templates, or pages.",
-      from: { path: "^src/(components|hooks|app)" },
+      from: { path: "^src/(ui/components|ui/hooks|app)" },
       to: { path: "^content/" },
     },
     {
@@ -209,7 +209,7 @@ module.exports = {
       severity: SEV,
       comment: "page/layout uses only templates and loaders.",
       from: { path: "^src/app/.*(page|layout)\\.tsx$" },
-      to: { path: "^src/components/(atoms|molecules|organisms)" },
+      to: { path: "^src/ui/components/(atoms|molecules|organisms)" },
     },
     {
       name: "no-legacy-site-tree",
@@ -224,6 +224,34 @@ module.exports = {
       comment: "Do not import from src/site after Phase 3.",
       from: {},
       to: { path: "^src/site" },
+    },
+    {
+      name: "no-legacy-components-tree",
+      severity: SEV,
+      comment: "src/components was replaced by src/ui/components in Phase 5.",
+      from: { path: "^src/components" },
+      to: {},
+    },
+    {
+      name: "no-imports-to-legacy-components",
+      severity: SEV,
+      comment: "Do not import from src/components after Phase 5.",
+      from: {},
+      to: { path: "^src/components" },
+    },
+    {
+      name: "no-legacy-hooks-tree",
+      severity: SEV,
+      comment: "src/hooks was replaced by src/ui/hooks in Phase 5.",
+      from: { path: "^src/hooks" },
+      to: {},
+    },
+    {
+      name: "no-imports-to-legacy-hooks",
+      severity: SEV,
+      comment: "Do not import from src/hooks after Phase 5.",
+      from: {},
+      to: { path: "^src/hooks" },
     },
   ],
 
