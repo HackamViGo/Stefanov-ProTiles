@@ -56,13 +56,13 @@ Import direction is strict (see `.dependency-cruiser.cjs`):
 
 **page** → **template** → **organism** → **molecule** → **atom**.
 
-| Level        | Role                                                            | Location                             |
-| ------------ | --------------------------------------------------------------- | ------------------------------------ |
+| Level        | Role                                                            | Location                                |
+| ------------ | --------------------------------------------------------------- | --------------------------------------- |
 | **Atom**     | Single element; no site copy; no imports from other components  | `src/ui/components/atoms/`              |
 | **Molecule** | 2–4 atoms, one small job                                        | `src/ui/components/molecules/`          |
 | **Organism** | Self-contained block; may use client state                      | `src/ui/components/organisms/<domain>/` |
 | **Template** | Arranges organisms; no Bulgarian strings; no Logic              | `src/ui/components/templates/`          |
-| **Page**     | One route; calls `load*Page()`; passes view model to a template | `src/app/**/page.tsx`                |
+| **Page**     | One route; calls `load*Page()`; passes view model to a template | `src/app/**/page.tsx`                   |
 
 Lower levels never import higher levels. Templates and organisms never read `content/` or import `src/logic/`.
 
@@ -233,7 +233,7 @@ Templates arrange organisms only. Each public route’s `page.tsx` calls one Log
 | **HomePageTemplate**          | `/`               | Hero, TrustStrip, ServicesGrid, ProcessSection, CtaBanner, ProjectGallery, Testimonials |
 | **ServicesPageTemplate**      | `/services`       | PageHero, ServicesGrid                                                                  |
 | **ProjectsPageTemplate**      | `/projects`       | PageHero, ProjectsEmptySection                                                          |
-| **AboutUsPageTemplate**         | `/about-us`       | PageHero, ProseSection                                                                  |
+| **AboutUsPageTemplate**       | `/about-us`       | PageHero, ProseSection                                                                  |
 | **PrivacyPolicyPageTemplate** | `/privacy-policy` | PageHero, ProseSection                                                                  |
 | **PriceListPageTemplate**     | `/price-list`     | PageHero, PriceListSiliconePanel, PriceCatalogBlocks                                    |
 | **ContactsPageTemplate**      | `/contacts`       | PageHero, ContactsPageLayout, InquiryForm                                               |
@@ -243,12 +243,12 @@ Templates arrange organisms only. Each public route’s `page.tsx` calls one Log
 
 ## Client hooks (UI)
 
-| Hook                   | File                                              | Role                                          |
-| ---------------------- | ------------------------------------------------- | --------------------------------------------- |
-| **useThemeChoice**     | `src/ui/hooks/site/useThemeChoice.ts`               | Read/apply theme; boot script export          |
-| **useMobileHeaderNav** | `src/ui/hooks/site/useMobileHeaderNav.ts`           | Open/close mobile nav; `body.mobile-nav-open` |
+| Hook                   | File                                           | Role                                          |
+| ---------------------- | ---------------------------------------------- | --------------------------------------------- |
+| **useThemeChoice**     | `src/ui/hooks/site/useThemeChoice.ts`          | Read/apply theme; boot script export          |
+| **useMobileHeaderNav** | `src/ui/hooks/site/useMobileHeaderNav.ts`      | Open/close mobile nav; `body.mobile-nav-open` |
 | **useCalculatorFlow**  | `src/ui/hooks/calculator/useCalculatorFlow.ts` | Wizard state, live estimate, navigation       |
-| **useInquiryForm**     | `src/ui/hooks/contacts/useInquiryForm.ts`       | Contacts form + calculator query hand-off     |
+| **useInquiryForm**     | `src/ui/hooks/contacts/useInquiryForm.ts`      | Contacts form + calculator query hand-off     |
 
 Hooks may call fetch/API; they must not import `src/logic/` or read `content/`.
 

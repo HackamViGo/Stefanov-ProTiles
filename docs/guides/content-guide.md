@@ -35,12 +35,12 @@ Technical registry for developers: [content/README.md](../content/README.md).
 
 ## Site-wide (every page)
 
-| File                                                                 | What you control                                                                                                                  |
-| -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| [`site/site-meta.json`](../../content/site/site-meta.json)           | Site name, default SEO description, browser title pattern, brand lines in header/footer, short title per page (for the tab title) |
-| [`site/chrome-ui.json`](../../content/site/chrome-ui.json)         | Skip link, navigation aria labels, mobile menu labels, theme menu (light/dark) copy                                               |
-| [`site/navigation.json`](../../content/site/navigation.json)       | Main menu links and header CTA (label + URL)                                                                                      |
-| [`site/footer.json`](../../content/site/footer.json)               | Footer blurb and company name (copyright line)                                                                                    |
+| File                                                         | What you control                                                                                                                  |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| [`site/site-meta.json`](../../content/site/site-meta.json)   | Site name, default SEO description, browser title pattern, brand lines in header/footer, short title per page (for the tab title) |
+| [`site/chrome-ui.json`](../../content/site/chrome-ui.json)   | Skip link, navigation aria labels, mobile menu labels, theme menu (light/dark) copy                                               |
+| [`site/navigation.json`](../../content/site/navigation.json) | Main menu links and header CTA (label + URL)                                                                                      |
+| [`site/footer.json`](../../content/site/footer.json)         | Footer blurb and company name (copyright line)                                                                                    |
 
 ## Page heroes (inner routes)
 
@@ -48,8 +48,8 @@ Technical registry for developers: [content/README.md](../content/README.md).
 
 ## Home page (`/`)
 
-| File                                                              | What you control                                                                                       |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| File                                                             | What you control                                                                                       |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | [`home/home-hero.json`](../../content/home/home-hero.json)       | Large hero, process section, gallery intro, bottom CTA strip (text + button labels/URLs + photo paths) |
 | [`home/trust-points.json`](../../content/home/trust-points.json) | Short trust bullets                                                                                    |
 | [`services/services.json`](../../content/services/services.json) | Service cards (also powers `/services`)                                                                |
@@ -58,14 +58,14 @@ Technical registry for developers: [content/README.md](../content/README.md).
 
 ## Other routes (summary)
 
-| Route             | Main content files                                                                                                                                          |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/services`       | `site/page-hero.json` → `services`, plus `services/services.json`                                                                                         |
-| `/projects`       | `site/page-hero.json` → `projects` (includes `emptyMessage`); gallery cards stay on home via `projects/projects.json`                                     |
+| Route             | Main content files                                                                                                                                       |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/services`       | `site/page-hero.json` → `services`, plus `services/services.json`                                                                                        |
+| `/projects`       | `site/page-hero.json` → `projects` (includes `emptyMessage`); gallery cards stay on home via `projects/projects.json`                                    |
 | `/price-list`     | `site/page-hero.json`, `price-list/pricing-page.json`, `site/list-of-prices.json` (tariff rows), `site/pricing-display-labels.json` (unit/price wording) |
-| `/about-us`       | `site/page-hero.json`, `about-us/about-us.json` (sections with titles and paragraphs)                                                                     |
-| `/privacy-policy` | `site/page-hero.json`, `privacy-policy/privacy-policy.json` (body paragraphs)                                                                               |
-| `/contacts`       | `site/page-hero.json`, `contacts/contacts.json` (labels, service categories, form copy)                                                                   |
+| `/about-us`       | `site/page-hero.json`, `about-us/about-us.json` (sections with titles and paragraphs)                                                                    |
+| `/privacy-policy` | `site/page-hero.json`, `privacy-policy/privacy-policy.json` (body paragraphs)                                                                            |
+| `/contacts`       | `site/page-hero.json`, `contacts/contacts.json` (labels, service categories, form copy)                                                                  |
 
 ## Price list specifics
 

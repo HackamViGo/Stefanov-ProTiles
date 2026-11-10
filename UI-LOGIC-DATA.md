@@ -88,12 +88,12 @@ How the split is understood. Screen appearance is in `DESIGN-SYSTEM.md`. Folders
 
 ## The three columns
 
-| Column    | What it holds                        | Where it lives                                              |
-| --------- | ------------------------------------ | ----------------------------------------------------------- |
+| Column    | What it holds                        | Where it lives                                                   |
+| --------- | ------------------------------------ | ---------------------------------------------------------------- |
 | UI        | What is visible and how it assembles | `src/ui/CSS/`, `src/ui/components/`, `src/ui/hooks/`, `src/app/` |
-| Logic     | Rules and actions                    | `src/logic/` (`site/`, `shared/`, `<slug>/` — see ADR-0003) |
-| Contracts | Types UI may import without Logic    | `src/contracts/`                                            |
-| Data      | Texts, photos, prices, questions     | `content/` (nine folders per ADR-0002)                      |
+| Logic     | Rules and actions                    | `src/logic/` (`site/`, `shared/`, `<slug>/` — see ADR-0003)      |
+| Contracts | Types UI may import without Logic    | `src/contracts/`                                                 |
+| Data      | Texts, photos, prices, questions     | `content/` (nine folders per ADR-0002)                           |
 
 The five levels (atom, molecule, organism, template, page) exist only inside UI.
 
@@ -131,11 +131,11 @@ UI imports **`src/contracts/`** only, not Logic.
 
 ## Loader index (`src/logic/`)
 
-| Area              | Modules |
-| ----------------- | ------- |
-| Marketing routes  | `src/logic/<slug>/load*Page.ts`, `src/logic/home/parseHomeData.ts`, `src/logic/shared/parsePagesData.ts`, `src/logic/home/assembleHomePageViewModel.ts`, `src/logic/site/mapCatalogItems.ts` |
-| Pricing           | `src/logic/price-list/loadPriceListPage.ts`, `src/logic/shared/loadPricingCatalog.ts`, `src/logic/shared/listPublicCatalogBySection.ts`, `src/logic/shared/formatCatalogLaborPrice.ts` |
-| Inquiry           | `src/logic/contacts/processInquiry.ts`, `src/logic/contacts/readPublicContact.ts`, `src/logic/calculator/loadInquiryCalculatorAppend.ts` |
-| Calculator        | `src/logic/calculator/loadCalculatorPage.ts`, `buildFlowViewModel.ts`, `parseFlow.ts` |
-| Shared IO         | `src/logic/shared/readContentJson.ts` |
-| Sitewide chrome   | `src/logic/site/loadSiteChrome.ts`, `loadSiteMeta.ts`, chrome parsers |
+| Area             | Modules                                                                                                                                                                                      |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Marketing routes | `src/logic/<slug>/load*Page.ts`, `src/logic/home/parseHomeData.ts`, `src/logic/shared/parsePagesData.ts`, `src/logic/home/assembleHomePageViewModel.ts`, `src/logic/site/mapCatalogItems.ts` |
+| Pricing          | `src/logic/price-list/loadPriceListPage.ts`, `src/logic/shared/loadPricingCatalog.ts`, `src/logic/shared/listPublicCatalogBySection.ts`, `src/logic/shared/formatCatalogLaborPrice.ts`       |
+| Inquiry          | `src/logic/contacts/processInquiry.ts`, `src/logic/contacts/readPublicContact.ts`, `src/logic/calculator/loadInquiryCalculatorAppend.ts`                                                     |
+| Calculator       | `src/logic/calculator/loadCalculatorPage.ts`, `buildFlowViewModel.ts`, `parseFlow.ts`                                                                                                        |
+| Shared IO        | `src/logic/shared/readContentJson.ts`                                                                                                                                                        |
+| Sitewide chrome  | `src/logic/site/loadSiteChrome.ts`, `loadSiteMeta.ts`, chrome parsers                                                                                                                        |

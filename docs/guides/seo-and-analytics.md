@@ -42,12 +42,12 @@ Tab titles come from `content/site/site-meta.json` → `documentTitles` (Bulgari
 
 ## Not implemented in this repository
 
-| Feature                            | Status                                                                                                                          |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| **`sitemap.xml`**                  | No `src/app/sitemap.ts` or static sitemap file                                                                                  |
-| **`robots.txt`**                   | No `src/app/robots.ts` or `public/robots.txt`                                                                                   |
-| **Open Graph / Twitter cards**     | No `openGraph` or `twitter` fields in layout or page metadata                                                                   |
-| **JSON-LD / LocalBusiness schema** | Not present                                                                                                                     |
+| Feature                            | Status                                                                                                      |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **`sitemap.xml`**                  | No `src/app/sitemap.ts` or static sitemap file                                                              |
+| **`robots.txt`**                   | No `src/app/robots.ts` or `public/robots.txt`                                                               |
+| **Open Graph / Twitter cards**     | No `openGraph` or `twitter` fields in layout or page metadata                                               |
+| **JSON-LD / LocalBusiness schema** | Not present                                                                                                 |
 | **Analytics**                      | No analytics script; [product-backlog.md](../plan/product-backlog.md) — item **C7** (cookie-less analytics) |
 
 Add these when you target Google indexing and social previews. After implementation, extend this doc with the chosen URLs and env vars.

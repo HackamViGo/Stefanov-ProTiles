@@ -30,12 +30,12 @@ How the codebase is structured. Visual rules live in `DESIGN-SYSTEM.md`. Folder 
 
 ## Three columns
 
-| Column        | Responsibility                            | Location                                                       |
-| ------------- | ----------------------------------------- | -------------------------------------------------------------- |
+| Column        | Responsibility                            | Location                                                         |
+| ------------- | ----------------------------------------- | ---------------------------------------------------------------- |
 | **UI**        | Layout, components, routes, theme CSS     | `src/app/`, `src/ui/components/`, `src/ui/hooks/`, `src/ui/CSS/` |
-| **Logic**     | Read Data, validate, calculate, send mail | `src/logic/`                                                   |
-| **Contracts** | View-model types shared by Logic and UI   | `src/contracts/`                                               |
-| **Data**      | Copy, catalog rows                        | `content/`                                                     |
+| **Logic**     | Read Data, validate, calculate, send mail | `src/logic/`                                                     |
+| **Contracts** | View-model types shared by Logic and UI   | `src/contracts/`                                                 |
+| **Data**      | Copy, catalog rows                        | `content/`                                                       |
 
 Logic does not import React, Next, or UI modules. UI below the page does not read JSON under `content/` and does not import Logic (it imports `src/contracts/` only). Enforcement: `.dependency-cruiser.cjs` (single config; paths aligned with `project.config.json`).
 
@@ -47,10 +47,10 @@ Import direction is strict: lower levels never import higher levels. A template 
 
 ## The page is the seam
 
-Each route’s `page.tsx` (≤60 lines):
+Each route’s `page.tsx`:
 
 1. Calls **Logic** (`loadHomePage`, `loadServicesPage`, `loadPriceListPage`, …).
-2. Renders **UI** (template or organisms) with the returned view model.
+2. Renders one **template** with the returned view model.
 
 Pages may import Logic and templates. They must not import `content/` as a module or embed business rules.
 
@@ -68,10 +68,10 @@ Home and every inner route share chrome via `layout.tsx`, `loadSiteChrome()`, an
 
 Two different organisms — names match their CSS and role:
 
-| Name           | CSS          | Route                      | Role                                                                                                                                                                                                                                                       |
-| -------------- | ------------ | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`Hero`**     | `.hero`      | `/` only                   | Full-bleed marketing block: photo, scrim, split title (`titleLead` + italic `titleItalic`), actions, side chip. Component: `src/ui/components/organisms/home/Hero.tsx`. Data: `content/home/` hero JSON.                                                     |
-| **`PageHero`** | `.page-hero` | All other marketing routes | Compact title band: eyebrow, H1, lead via `SectionHeading`. Component: `src/ui/components/organisms/shared/PageHero.tsx`. Copy: per-route Data under `content/`, not home hero JSON.                                                                        |
+| Name           | CSS          | Route                      | Role                                                                                                                                                                                                     |
+| -------------- | ------------ | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`Hero`**     | `.hero`      | `/` only                   | Full-bleed marketing block: photo, scrim, split title (`titleLead` + italic `titleItalic`), actions, side chip. Component: `src/ui/components/organisms/home/Hero.tsx`. Data: `content/home/` hero JSON. |
+| **`PageHero`** | `.page-hero` | All other marketing routes | Compact title band: eyebrow, H1, lead via `SectionHeading`. Component: `src/ui/components/organisms/shared/PageHero.tsx`. Copy: per-route Data under `content/`, not home hero JSON.                     |
 
 Do not reuse `Hero` on inner pages or `PageHero` on home. Keep the two organisms separate by route.
 
@@ -79,8 +79,8 @@ Do not reuse `Hero` on inner pages or `PageHero` on home. Keep the two organisms
 
 Roots use **`site/`**, **`shared/`**, and **`<slug>/`** under `src/logic/` per ADR-0003.
 
-| Area            | Path                                         | Reads                                                 |
-| --------------- | -------------------------------------------- | ----------------------------------------------------- |
+| Area            | Path                                         | Reads                                               |
+| --------------- | -------------------------------------------- | --------------------------------------------------- |
 | Shared JSON IO  | `src/logic/shared/readContentJson.ts`        | Files under `content/` (fs only)                    |
 | Marketing pages | `src/logic/<slug>/`, `src/logic/shared/`     | Route JSON under `content/{slug}/`, `content/site/` |
 | Pricing catalog | `src/logic/shared/`, `src/logic/price-list/` | `content/site/list-of-prices.json`, price-list copy |

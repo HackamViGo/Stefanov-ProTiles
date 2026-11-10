@@ -87,12 +87,12 @@ Excluded from this tree: `node_modules/`, `.next/`, `.git/`, coverage and build 
 
 ## Historical (removed)
 
-| Legacy path (removed) | Replaced by |
-| --------------------- | ----------- |
-| `src/site/**`         | `src/logic/**` |
-| `src/components/**`   | `src/ui/components/**` |
-| `src/hooks/**`        | `src/ui/hooks/**` |
-| `src/theme/**`        | `src/ui/CSS/**` |
+| Legacy path (removed)     | Replaced by             |
+| ------------------------- | ----------------------- |
+| `src/site/**`             | `src/logic/**`          |
+| `src/components/**`       | `src/ui/components/**`  |
+| `src/hooks/**`            | `src/ui/hooks/**`       |
+| `src/theme/**`            | `src/ui/CSS/**`         |
 | `src/app/page.tsx` (home) | `src/app/home/page.tsx` |
 
 Details: [src-layer-layout-refactor.md](docs/plan/archive/src-layer-layout-refactor.md) (archived).
@@ -103,10 +103,10 @@ Atom → molecule → organism → template → **page**. Lower levels never imp
 
 ## Logic layout (by job, under `src/logic/`)
 
-| Folder role | Holds                                                                      |
-| ----------- | -------------------------------------------------------------------------- |
+| Folder role | Holds                                                                     |
+| ----------- | ------------------------------------------------------------------------- |
 | `shared/`   | JSON IO (`readContentJson`) and multi-route Logic (catalog, parsers, …)   |
-| `site/`     | Header/footer/meta loaders for every page                                  |
+| `site/`     | Header/footer/meta loaders for every page                                 |
 | `<slug>/`   | `loadHomePage`, `loadServicesPage`, inquiry on `contacts/`, calculator, … |
 
 ## Data layout (by job)

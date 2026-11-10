@@ -75,10 +75,10 @@ Workspace settings in [`.vscode/settings.json`](../.vscode/settings.json) turn o
 
 ## Husky hooks
 
-| Hook           | Command                | Effect                                                                                               |
-| -------------- | ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| Hook           | Command                | Effect                                                                                                                                                                                                  |
+| -------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **pre-commit** | `pnpm run check:light` | ESLint (0 warnings), Stylelint, unused CSS scan, `tsc`, knip, jscpd, dependency-cruiser, test registry + bypass gates, Vitest contract buckets, coverage floor, TSDoc, content-layout, placement checks |
-| **pre-push**   | `pnpm run build`       | Full Next.js production build                                                                        |
+| **pre-push**   | `pnpm run build`       | Full Next.js production build                                                                                                                                                                           |
 
 To run the same gate manually before opening a PR: `pnpm run check:light` (or `pnpm run check` including build).
 

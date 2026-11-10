@@ -44,7 +44,7 @@ A new folder carries one concept. `utils`, `helpers`, `common`, and `misc` are n
 
 | What             | Form                                                       | Example                                                                  |
 | ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Component        | PascalCase, one name per file, matches the export          | `src/ui/components/atoms/Button.tsx`                                   |
+| Component        | PascalCase, one name per file, matches the export          | `src/ui/components/atoms/Button.tsx`                                     |
 | Page and route   | kebab-case folder, fixed file name                         | `src/app/price-list/page.tsx`, `src/app/api/inquiry/route.ts`            |
 | Logic and script | kebab-case                                                 | `src/logic/price-list/loadPriceListPage.ts`, `scripts/check-tsdoc.ts`    |
 | Data             | one English name, as in the tree                           | `content/site/list-of-prices.json`, `content/price-list/…`               |

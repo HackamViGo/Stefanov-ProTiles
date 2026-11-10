@@ -26,12 +26,12 @@ A test file uses the source name plus `.test.ts` and lives under `tests/`. The p
 
 When enabled, scoped Vitest coverage (`v8`) on:
 
-| Scope                                                                    | Proposed minimum (lines)          |
-| ------------------------------------------------------------------------ | --------------------------------- |
-| `src/ui/hooks/calculator/**/*.ts`                                        | 70%                               |
-| `src/ui/components/organisms/calculator/**`                              | 60%                               |
-| `src/contracts/calculator/**`                                            | 80% (no regression below current) |
-| `src/logic/calculator/**`                                                | 70%                               |
+| Scope                                       | Proposed minimum (lines)          |
+| ------------------------------------------- | --------------------------------- |
+| `src/ui/hooks/calculator/**/*.ts`           | 70%                               |
+| `src/ui/components/organisms/calculator/**` | 60%                               |
+| `src/contracts/calculator/**`               | 80% (no regression below current) |
+| `src/logic/calculator/**`                   | 70%                               |
 
 **Exclusions (documented in Vitest config when wired):** types-only modules such as `flow/state/calculatorFlowTypes.ts` and `calculatorWorkspaceBodyTypes.ts`.
 

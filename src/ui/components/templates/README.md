@@ -35,5 +35,5 @@ Templates live under **`src/ui/components/templates/<slug>/`** (e.g. `ui/compone
 ## Layer rules
 
 - Templates compose atoms, molecules, and organisms only — **no** imports from `src/logic`.
-- Types come from **`src/contracts/**`**.
+- Types come from **`src/contracts/**`\*\*.
 - Each `app/**/page.tsx` (non-`api`) loads data via logic and passes props into exactly one page template for that route.

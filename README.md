@@ -25,15 +25,15 @@ Open [http://localhost:3000](http://localhost:3000). The dev-only design preview
 
 ## Main scripts
 
-| Script                             | Purpose                                                                                |
-| ---------------------------------- | -------------------------------------------------------------------------------------- |
-| `pnpm dev`                         | Next.js dev server                                                                     |
-| `pnpm build`                       | Production build (clears `.next` first)                                                |
-| `pnpm run check:light`             | Lint, CSS, TypeScript, knip, jscpd, dependency-cruiser, TSDoc (same as **pre-commit**) |
-| `pnpm run check`                   | `check:light` + `build`                                                                |
-| `pnpm run audit:localize`          | Content audit after JSON copy changes                                                  |
-| `pnpm run format` / `format:check` | Prettier                                                                               |
-| `pnpm cruise`                      | Dependency-cruiser architecture graph                                                  |
+| Script                             | Purpose                                                                                          |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `pnpm dev`                         | Next.js dev server                                                                               |
+| `pnpm build`                       | Production build (clears `.next` first)                                                          |
+| `pnpm run check:light`             | Lint, Prettier, CSS, TypeScript, knip, jscpd, dependency-cruiser, TSDoc (same as **pre-commit**) |
+| `pnpm run check`                   | `check:light` + `build`                                                                          |
+| `pnpm run audit:localize`          | Content audit after JSON copy changes                                                            |
+| `pnpm run format` / `format:check` | Prettier                                                                                         |
+| `pnpm cruise`                      | Dependency-cruiser architecture graph                                                            |
 
 Full list: `package.json` → `scripts`.
 

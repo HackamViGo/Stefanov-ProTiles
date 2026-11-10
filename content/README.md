@@ -12,7 +12,7 @@ All user-facing copy for the site lives here: Bulgarian text, numbers, URLs, and
 - After editing, run `pnpm audit:localize` (optionally `--scope=<route>`) and `pnpm run check`.
 - Parsers throw on missing or empty required fields; match existing key shapes when adding fields.
 
-**Registry:** `project.config.json` → `contentPaths` lists the same paths for tooling.
+**Registry:** `project.config.json` → `data` lists the same paths for tooling.
 
 ---
 
@@ -96,7 +96,7 @@ Each uses the matching key in `site/page-hero.json`.
 
 ## Quick map: loader → files
 
-| Loader (`src/logic/...`)    | Content files                                                                            |
+| Loader (`src/logic/...`)   | Content files                                                                            |
 | -------------------------- | ---------------------------------------------------------------------------------------- |
 | `loadSiteMeta`             | `site/site-meta.json`                                                                    |
 | `loadSiteChrome`           | `site/navigation.json`, `site/footer.json`, `site/chrome-ui.json`, `site/site-meta.json` |

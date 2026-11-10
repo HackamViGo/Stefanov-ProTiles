@@ -20,46 +20,46 @@ Carry-over from archived [checklist.md](archive/checklist.md). **Only items not 
 
 ## Product / content
 
-| ID   | Item |
-| ---- | ---- |
-| 0.5  | Watcher (deferred). |
-| A5   | Price display UX (“hybrid” — fixed / from–to / “from X €/m²” + site-visit note). |
-| A9   | Trust facts copy: years of experience, Germany detail, standards (e.g. DIN 18352), certificates. |
-| A1†  | Replace placeholder gallery photos in `public/media` with final photography (placeholders remain acceptable per earlier decision). |
+| ID  | Item                                                                                                                               |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| 0.5 | Watcher (deferred).                                                                                                                |
+| A5  | Price display UX (“hybrid” — fixed / from–to / “from X €/m²” + site-visit note).                                                   |
+| A9  | Trust facts copy: years of experience, Germany detail, standards (e.g. DIN 18352), certificates.                                   |
+| A1† | Replace placeholder gallery photos in `public/media` with final photography (placeholders remain acceptable per earlier decision). |
 
 † Optional polish, not blocking.
 
 ## Hosting / environments
 
-| ID  | Item |
-| --- | ---- |
-| D2  | Production domain (Vercel). |
+| ID  | Item                                                |
+| --- | --------------------------------------------------- |
+| D2  | Production domain (Vercel).                         |
 | D4  | Dev, preview, and prod environment layout after D2. |
-| D6  | Route screenshots in browser when UI is stable. |
+| D6  | Route screenshots in browser when UI is stable.     |
 
 ## SEO / analytics
 
-| ID  | Item |
-| --- | ---- |
+| ID  | Item                                                                                                           |
+| --- | -------------------------------------------------------------------------------------------------------------- |
 | —   | `sitemap.xml`, `robots.txt`, OG/Twitter, JSON-LD — see [seo-and-analytics.md](../guides/seo-and-analytics.md). |
-| C7  | Cookie-less analytics choice and wiring. |
+| C7  | Cookie-less analytics choice and wiring.                                                                       |
 
 ## Inquiry / legal (remaining)
 
-| ID  | Item |
-| --- | ---- |
-| C4  | Automatic confirmation to the visitor after submit. |
-| C5  | SMTP/provider decision if moving off webhook-only delivery. |
+| ID  | Item                                                                      |
+| --- | ------------------------------------------------------------------------- |
+| C4  | Automatic confirmation to the visitor after submit.                       |
+| C5  | SMTP/provider decision if moving off webhook-only delivery.               |
 | C6  | Request rate limit + Turnstile (honeypot field exists; no Turnstile yet). |
-| C8  | Company registration number and registered office in public copy. |
+| C8  | Company registration number and registered office in public copy.         |
 
 ## People / process
 
-| ID  | Item |
-| --- | ---- |
-| E1  | Team. |
+| ID  | Item                               |
+| --- | ---------------------------------- |
+| E1  | Team.                              |
 | E2  | AI tooling roster (editor agents). |
-| E3  | Trunk-based workflow adoption. |
-| E4  | Acceptance owner. |
-| E5  | Deadline. |
+| E3  | Trunk-based workflow adoption.     |
+| E4  | Acceptance owner.                  |
+| E5  | Deadline.                          |
 | E6  | Master plan + staged docs cadence. |
