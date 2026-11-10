@@ -1,3 +1,4 @@
+.USER/
 node_modules/
 .next/
 *.tsbuildinfo

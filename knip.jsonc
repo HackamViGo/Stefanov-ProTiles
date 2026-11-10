@@ -6,12 +6,12 @@
     "src/logic/**/*.ts",
     "src/contracts/**/*.ts",
     "src/ui/**/*.{ts,tsx}",
-    "tests/**/*.test.ts"
+    "tests/**/*.test.ts",
   ],
   "project": ["scripts/**/*.ts", "src/**/*.{ts,tsx}", "src/**/*.css"],
   "treatConfigHintsAsErrors": true,
   "ignore": [],
   "ignoreIssues": {
-    "src/contracts/calculator/**": ["exports", "types"]
-  }
+    "src/contracts/calculator/**": ["exports", "types"],
+  },
 }

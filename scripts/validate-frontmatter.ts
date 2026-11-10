@@ -17,6 +17,7 @@ const SKIP_DIRS = new Set([
   "coverage",
   /** Scratch / review trees — not project docs; may contain third-party SKILL.md without doc frontmatter. */
   ".tmp",
+  ".USER",
   ".scratch",
   "calculator-kit",
 ]);

@@ -23,7 +23,7 @@
     },
     {
       "path": "tests/audit/gitignorePolicy.test.ts",
-      "sha256": "fdee675cf5e625054147a009a7280619858e3f390b602aa9a2fce7cdc354a50d",
+      "sha256": "755588da25ee6702f5f491fbaad3aa907fd3b427bc8e56e42e6ed079ac908596",
       "added": "2026-11-09"
     },
     {
@@ -203,7 +203,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-10T00:43:49.723Z",
-    "reason": "Phase 7 flow fixture"
+    "approvedAt": "2026-11-10T00:57:40.319Z",
+    "reason": "clear hook failure ledger"
   }
 }

@@ -26,11 +26,11 @@ A test file uses the source name plus `.test.ts` and lives under `tests/`. The p
 
 When enabled, scoped Vitest coverage (`v8`) on:
 
-| Scope                                    | Proposed minimum (lines)          |
-| ---------------------------------------- | --------------------------------- |
-| `src/hooks/calculator/**/*.ts`           | 70%                               |
-| `src/components/organisms/calculator/**` | 60%                               |
-| `src/contracts/calculator/**`            | 80% (no regression below current) |
+| Scope                                                                    | Proposed minimum (lines)          |
+| ------------------------------------------------------------------------ | --------------------------------- |
+| `src/hooks/calculator/**/*.ts`                                           | 70%                               |
+| `src/components/organisms/calculator/**`                                 | 60%                               |
+| `src/contracts/calculator/**`                                            | 80% (no regression below current) |
 | `src/logic/calculator/**` (pre-migration glob: `src/site/calculator/**`) | 70%                               |
 
 **Exclusions (documented in Vitest config when wired):** types-only modules such as `flow/state/calculatorFlowTypes.ts` and `calculatorWorkspaceBodyTypes.ts`.
@@ -43,14 +43,15 @@ Policy: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size
 
 Every file matching `tests/**/*.test.ts` must appear in `tests/manifest.lock.json` before merge once the registry gate is wired in `check:light` (Phase 7 integrator).
 
-| Field / artifact | Role |
-| ---------------- | ---- |
-| `path` | Repo-relative POSIX path to the test file |
-| `sha256` | SHA-256 hex digest of file bytes |
-| `added` | ISO date (`YYYY-MM-DD`) when the row first entered the manifest |
-| `tests/manifest.lock.json` | Canonical inventory (committed) |
-| `tests/manifest.lock.json.sig` | HMAC-SHA256 hex over the **committed manifest file bytes** (committed after owner approve) |
-| `TEST_REGISTRY_APPROVE_KEY` | **Not in repo.** Owner machine and CI secret store only |
+| Field / artifact               | Role                                                                                                                         |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `path`                         | Repo-relative POSIX path to the test file                                                                                    |
+| `sha256`                       | SHA-256 hex digest of file bytes                                                                                             |
+| `added`                        | ISO date (`YYYY-MM-DD`) when the row first entered the manifest                                                              |
+| `tests/manifest.lock.json`     | Canonical inventory (committed)                                                                                              |
+| `tests/manifest.lock.json.sig` | HMAC-SHA256 hex over the **committed manifest file bytes** (committed after owner approve)                                   |
+| `TEST_REGISTRY_APPROVE_KEY`    | **Not in repo.** Export in env, or read from gitignored `.USER/test-registry-approve-key.txt` (default for registry scripts) |
+| `.USER/`                       | Gitignored owner secrets; excluded from ESLint/jscpd/Prettier/IDE search and doc walks; Cursor hooks block agents            |
 
 **Check** (`pnpm run test:registry:check`):
 
@@ -60,7 +61,7 @@ Every file matching `tests/**/*.test.ts` must appear in `tests/manifest.lock.jso
 
 **Approve** (`pnpm run test:registry:approve`, owner only):
 
-1. Requires `TEST_REGISTRY_APPROVE_KEY` in the environment.
+1. Requires `TEST_REGISTRY_APPROVE_KEY` in the environment **or** `.USER/test-registry-approve-key.txt` (same resolver as `test:registry:check`).
 2. Interactive (TTY): type `APPROVE TEST REGISTRY` and enter a short reason (stored in manifest `approval` metadata).
 3. Non-interactive: set `TEST_REGISTRY_APPROVE_KEY` and `TEST_REGISTRY_APPROVE_REASON`; skips the phrase prompt.
 4. Rewrites `tests/manifest.lock.json` and `tests/manifest.lock.json.sig`; commit both in the same change as any test edits.

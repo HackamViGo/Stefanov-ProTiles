@@ -16,8 +16,8 @@ const repoRoot = process.cwd();
 const MANIFEST_PATH = join("tests", "manifest.lock.json");
 const SIG_PATH = `${MANIFEST_PATH}.sig`;
 
-/** Local owner key file (not in repo); see Phase 1 execution plan. */
-const DEFAULT_APPROVE_KEY_FILE = join("/tmp", "test-registry-key-phase0.txt");
+/** Local owner key file (gitignored under `.USER/`). */
+const DEFAULT_APPROVE_KEY_FILE = join(".USER", "test-registry-approve-key.txt");
 
 /**
  * Resolves the HMAC key from env or owner key file.

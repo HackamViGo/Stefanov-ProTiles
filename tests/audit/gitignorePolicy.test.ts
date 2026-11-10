@@ -7,7 +7,12 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 /** Repo roots that must stay out of git (see root .gitignore). */
-const LOCAL_ONLY_DIRS = [".agent/", ".cursor/", "calculator-kit/"] as const;
+const LOCAL_ONLY_DIRS = [
+  ".agent/",
+  ".cursor/",
+  ".USER/",
+  "calculator-kit/",
+] as const;
 
 describe("gitignore policy", () => {
   it("lists local-only trees in .gitignore", () => {

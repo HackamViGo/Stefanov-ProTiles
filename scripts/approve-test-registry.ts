@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   buildManifestFromDisk,
+  resolveTestRegistryApproveKey,
   writeManifestFile,
   writeSignature,
   type TestManifest,
@@ -28,10 +29,10 @@ async function promptLine(question: string): Promise<string> {
 }
 
 async function main(): Promise<void> {
-  const key = process.env["TEST_REGISTRY_APPROVE_KEY"];
-  if (!key?.trim()) {
+  const key = resolveTestRegistryApproveKey();
+  if (key === undefined) {
     console.error(
-      "test-registry: TEST_REGISTRY_APPROVE_KEY must be set to sign the manifest",
+      "test-registry: set TEST_REGISTRY_APPROVE_KEY or add .USER/test-registry-approve-key.txt",
     );
     process.exit(1);
   }

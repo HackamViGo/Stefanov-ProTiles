@@ -34,7 +34,8 @@
   "search.exclude": {
     "**/.next": true,
     "**/node_modules": true,
-    "**/pnpm-lock.yaml": true
+    "**/pnpm-lock.yaml": true,
+    "**/.USER": true
   },
   "[json]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"

@@ -5,7 +5,13 @@
 import { readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const DEFAULT_IGNORE = new Set(["node_modules", ".next", ".git", "audit"]);
+const DEFAULT_IGNORE = new Set([
+  "node_modules",
+  ".next",
+  ".git",
+  "audit",
+  ".USER",
+]);
 
 /**
  * Lists files under a directory whose names end with one of the given suffixes.
