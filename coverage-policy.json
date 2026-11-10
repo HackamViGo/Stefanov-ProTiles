@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "floorPercent": 75,
+  "includeGlobs": ["src/logic/**/*.ts", "src/contracts/**/*.ts"],
+  "excludeGlobs": ["**/*.d.ts"]
+}

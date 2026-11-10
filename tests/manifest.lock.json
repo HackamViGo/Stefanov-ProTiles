@@ -32,11 +32,6 @@
       "added": "2026-11-09"
     },
     {
-      "path": "tests/components/calculator/calculatorQuantityBlur.test.ts",
-      "sha256": "ff992dbbd7fbcfa1f37314103576ccd3636f978bb5e9ed97d0e7f0675a5c43a4",
-      "added": "2026-11-09"
-    },
-    {
       "path": "tests/contracts/calculator/calculatorHandoff.test.ts",
       "sha256": "eb88d1f9c14884da91b35ad2b00914b76ec937dd85b11c68f4b308ea63ced7cc",
       "added": "2026-11-10"
@@ -50,6 +45,11 @@
       "path": "tests/contracts/calculator/contactChannelUrls.test.ts",
       "sha256": "52c4524ba7cc78c96064ecef4bc317ff38301d25bdae3b7f86e50fdb5997edbd",
       "added": "2026-11-09"
+    },
+    {
+      "path": "tests/contracts/calculator/enforcementCoverage.test.ts",
+      "sha256": "3b360f6e5afb7b7f85ad359cd0f842d9f989176d5d7feeeeee33c1d4d3cb95f6",
+      "added": "2026-11-10"
     },
     {
       "path": "tests/contracts/calculator/estimateFlow.test.ts",
@@ -187,6 +187,11 @@
       "added": "2026-11-10"
     },
     {
+      "path": "tests/logic/privacy-policy/parsePrivacyPolicyData.test.ts",
+      "sha256": "85012d1de7341ca7b6cdd42e7bbd23d00d4b113d02b9f51192c5fc3ca598cd08",
+      "added": "2026-11-10"
+    },
+    {
       "path": "tests/ui/placement/ctaBannerPlacementContract.test.ts",
       "sha256": "48a02a645f3f6159b00c0ed75f7c8a55412db559af86df63d4a1e4945d6a0c08",
       "added": "2026-11-10"
@@ -198,7 +203,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-10T00:38:28.090Z",
-    "reason": "Phase 6 layout shell and template route gates"
+    "approvedAt": "2026-11-10T00:43:49.723Z",
+    "reason": "Phase 7 flow fixture"
   }
 }

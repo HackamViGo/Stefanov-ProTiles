@@ -12,10 +12,10 @@ Folder-scoped **file** and **function** caps apply only under calculator paths (
 
 | Glob                                     | `max-lines` (file) | `max-lines-per-function` |
 | ---------------------------------------- | ------------------ | ------------------------ |
-| `src/hooks/calculator/**`                | 105                | 75 (`.ts` only)          |
-| `src/components/molecules/calculator/**` | 105                | 130 (`.tsx`)             |
-| `src/components/organisms/calculator/**` | 130                | 130 (`.tsx`)             |
-| `src/site/calculator/**`                 | 200                | 70                       |
+| `src/ui/hooks/calculator/**`                | 105                | 75 (`.ts` only)          |
+| `src/ui/components/molecules/calculator/**` | 105                | 130 (`.tsx`)             |
+| `src/ui/components/organisms/calculator/**` | 130                | 130 (`.tsx`)             |
+| `src/logic/calculator/**`                 | 200                | 70                       |
 | `src/contracts/calculator/**`            | 255                | 80                       |
 
 Flow JSON differs per branch (`bathroom`, `interior`, …); **shared** hooks live here — not four copies per branch.

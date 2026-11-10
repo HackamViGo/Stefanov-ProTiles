@@ -9,7 +9,7 @@ owner: human
 related:
   - ../plan/calculator-completion.md
   - ../../UI-LOGIC-DATA.md
-  - ../../src/site/inquiry/readPublicContact.ts
+  - ../../src/logic/contacts/readPublicContact.ts
 ---
 
 # Calculator final screen — contact channel links

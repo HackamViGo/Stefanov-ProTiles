@@ -2,13 +2,13 @@
 
 **Editors (non-developers):** start with [docs/guides/content-guide.md](../docs/guides/content-guide.md).
 
-All user-facing copy for the site lives here: Bulgarian text, numbers, URLs, and media paths. **No logic** — only JSON. Logic in `src/site/**` reads these files via `readContentJson`, validates them in parsers, and passes view models to templates.
+All user-facing copy for the site lives here: Bulgarian text, numbers, URLs, and media paths. **No logic** — only JSON. Logic in `src/logic/**` reads these files via `readContentJson`, validates them in parsers, and passes view models to templates.
 
 **Layout (ADR-0002):** Nine folders — `site/` plus eight routes (`home/`, `services/`, `projects/`, `price-list/`, `about-us/`, `privacy-policy/`, `contacts/`, `calculator/`). No loose `*.json` at this directory root. Cross-page reads are listed in [`cross-page-whitelist.yaml`](./cross-page-whitelist.yaml).
 
 **Rules for editors and agents**
 
-- Change wording here, not in `.tsx` or `src/site/**` string literals.
+- Change wording here, not in `.tsx` or `src/logic/**` string literals.
 - After editing, run `pnpm audit:localize` (optionally `--scope=<route>`) and `pnpm run check`.
 - Parsers throw on missing or empty required fields; match existing key shapes when adding fields.
 
@@ -96,7 +96,7 @@ Each uses the matching key in `site/page-hero.json`.
 
 ## Quick map: loader → files
 
-| Loader (`src/site/...`)    | Content files                                                                            |
+| Loader (`src/logic/...`)    | Content files                                                                            |
 | -------------------------- | ---------------------------------------------------------------------------------------- |
 | `loadSiteMeta`             | `site/site-meta.json`                                                                    |
 | `loadSiteChrome`           | `site/navigation.json`, `site/footer.json`, `site/chrome-ui.json`, `site/site-meta.json` |

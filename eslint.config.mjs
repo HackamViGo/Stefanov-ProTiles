@@ -10,6 +10,7 @@ import jsxA11y from "eslint-plugin-jsx-a11y";
 import reactHooks from "eslint-plugin-react-hooks";
 import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
+import vitest from "@vitest/eslint-plugin";
 import tseslint from "typescript-eslint";
 
 const SEV = "error";
@@ -334,6 +335,14 @@ export default defineConfig([
   {
     files: ["tests/**/*.{ts,tsx}"],
     rules: { "max-depth": ["error", 3], "max-nested-callbacks": ["error", 4] },
+  },
+  {
+    files: ["tests/gates/**/*.ts", "tests/ui/**/*.ts", "tests/logic/**/*.ts"],
+    plugins: { vitest },
+    rules: {
+      "vitest/no-disabled-tests": "error",
+      "vitest/no-focused-tests": "error",
+    },
   },
   ...architectureRules,
 

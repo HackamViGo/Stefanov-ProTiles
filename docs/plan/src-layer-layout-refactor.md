@@ -641,11 +641,11 @@ Each phase ends in **one atomic commit** with **`pnpm run check`** green. Any `g
 
 ### Phase 7 — enforcement bundle + residual docs/tooling
 
-- [ ] Implement full [TDD, tests, and gate discipline](#tdd-tests-and-gate-discipline): registry, coverage floor, bypass script, `check:light` order.
-- [ ] Update `.dependency-cruiser.cjs`, `eslint.config.mjs`, `knip.jsonc` per [Anti-bypass matrix](#anti-bypass-matrix-implement-in-phase-7-maintain-ongoing).
-- [ ] **Grep sweep:** legacy paths in docs/theme READMEs.
-- [ ] Fix `scripts/content-audit/routeScope.ts`.
-- [ ] Owner: `test:registry:approve` + verify CI fails without `TEST_REGISTRY_APPROVE_KEY` on test tamper.
+- [x] Implement full [TDD, tests, and gate discipline](#tdd-tests-and-gate-discipline): registry, coverage floor, bypass script, `check:light` order.
+- [x] Update `.dependency-cruiser.cjs`, `eslint.config.mjs`, `knip.jsonc` per [Anti-bypass matrix](#anti-bypass-matrix-implement-in-phase-7-maintain-ongoing).
+- [x] **Grep sweep:** legacy paths in docs/theme READMEs.
+- [x] Fix `scripts/content-audit/routeScope.ts`.
+- [x] Owner: `test:registry:approve` + verify CI fails without `TEST_REGISTRY_APPROVE_KEY` on test tamper.
 
 ---
 

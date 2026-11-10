@@ -20,7 +20,7 @@ Unit and audit tests run with Vitest under `tests/`. Browser end-to-end tests ar
 
 A test file uses the source name plus `.test.ts` and lives under `tests/`. The path rule is in `naming.md`.
 
-No global coverage gate is set.
+**Phase 7 gate:** `pnpm run test:coverage` then `tsx scripts/check-coverage-floor.ts` — enforced files in `coverage-policy.json` (today: `src/logic/**/*.ts`, `src/contracts/**/*.ts`) must reach **75%** lines each.
 
 ## Calculator paths (Phase E — proposed, not in CI)
 
@@ -74,6 +74,6 @@ Vitest mirrors future `scripts/check-*.ts` rules. During Phase 0–6 migration s
 Run layout gates: `vitest run tests/gates`.  
 Run pure contracts: `pnpm run test:contracts`.
 
-## Bypass annotation gate (scaffold)
+## Bypass annotation gate
 
-`scripts/check-bypass-annotations.ts` is a Phase 7 placeholder (exit 0). When implemented, it will fail on new `eslint-disable`, `@ts-ignore`, depcruise ignore, and knip ignore in `src/` and `scripts/` outside a tiny owner allowlist.
+`scripts/check-bypass-annotations.ts` fails on new `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, depcruise ignore, and knip ignore in `src/` and `scripts/` outside `scripts/bypass-allowlist.json` (owner edits only).

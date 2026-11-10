@@ -87,12 +87,12 @@ export function scanContentArchitecture(repoRoot: string): AuditFinding[] {
     scanLinesForCyrillic(repoRoot, findings, "ui.cyrillic", file);
   }
 
-  const siteTsFiles = listFilesUnder(join(srcRoot, "site"), [".ts"]);
-  for (const file of siteTsFiles) {
+  const logicTsFiles = listFilesUnder(join(srcRoot, "logic"), [".ts"]);
+  for (const file of logicTsFiles) {
     scanLinesForCyrillic(repoRoot, findings, "logic.cyrillicUserCopy", file);
   }
 
-  const brandPath = join(srcRoot, "components/molecules/BrandLockup.tsx");
+  const brandPath = join(srcRoot, "ui/components/molecules/BrandLockup.tsx");
   const brandSource = readFileSync(brandPath, "utf8");
   if (
     brandSource.includes("STEFANOV") ||
@@ -121,7 +121,7 @@ export function scanContentArchitecture(repoRoot: string): AuditFinding[] {
     );
   }
 
-  const heroPath = join(srcRoot, "components/organisms/home/Hero.tsx");
+  const heroPath = join(srcRoot, "ui/components/organisms/home/Hero.tsx");
   const heroSource = readFileSync(heroPath, "utf8");
   if (
     heroSource.includes("photoAlt: string") &&
@@ -139,8 +139,8 @@ export function scanContentArchitecture(repoRoot: string): AuditFinding[] {
   }
 
   for (const sectionFile of [
-    "components/organisms/home/Testimonials.tsx",
-    "components/organisms/home/ProjectGallery.tsx",
+    "ui/components/organisms/home/Testimonials.tsx",
+    "ui/components/organisms/home/ProjectGallery.tsx",
   ]) {
     const absolute = join(srcRoot, sectionFile);
     const source = readFileSync(absolute, "utf8");
@@ -163,7 +163,7 @@ export function scanContentArchitecture(repoRoot: string): AuditFinding[] {
 
   const inquiryFormPath = join(
     srcRoot,
-    "components/organisms/contacts/InquiryForm.tsx",
+    "ui/components/organisms/contacts/InquiryForm.tsx",
   );
   const inquiryFormSource = readFileSync(inquiryFormPath, "utf8");
   if (inquiryFormSource.includes('"…"')) {
@@ -179,7 +179,7 @@ export function scanContentArchitecture(repoRoot: string): AuditFinding[] {
 
   const inquiryFieldsPath = join(
     srcRoot,
-    "components/molecules/InquiryFormFields.tsx",
+    "ui/components/molecules/InquiryFormFields.tsx",
   );
   const inquiryFieldsSource = readFileSync(inquiryFieldsPath, "utf8");
   if (inquiryFieldsSource.includes(">—<")) {

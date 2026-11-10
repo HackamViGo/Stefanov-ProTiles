@@ -58,20 +58,20 @@ Import direction is strict (see `.dependency-cruiser.cjs`):
 
 | Level        | Role                                                            | Location                             |
 | ------------ | --------------------------------------------------------------- | ------------------------------------ |
-| **Atom**     | Single element; no site copy; no imports from other components  | `src/components/atoms/`              |
-| **Molecule** | 2–4 atoms, one small job                                        | `src/components/molecules/`          |
-| **Organism** | Self-contained block; may use client state                      | `src/components/organisms/<domain>/` |
-| **Template** | Arranges organisms; no Bulgarian strings; no Logic              | `src/components/templates/`          |
+| **Atom**     | Single element; no site copy; no imports from other components  | `src/ui/components/atoms/`              |
+| **Molecule** | 2–4 atoms, one small job                                        | `src/ui/components/molecules/`          |
+| **Organism** | Self-contained block; may use client state                      | `src/ui/components/organisms/<domain>/` |
+| **Template** | Arranges organisms; no Bulgarian strings; no Logic              | `src/ui/components/templates/`          |
 | **Page**     | One route; calls `load*Page()`; passes view model to a template | `src/app/**/page.tsx`                |
 
-Lower levels never import higher levels. Templates and organisms never read `content/` or import `src/site/`.
+Lower levels never import higher levels. Templates and organisms never read `content/` or import `src/logic/`.
 
 ## Global shell (every route)
 
 Chrome is **not** part of `HomePageTemplate` or other route templates.
 
 1. [`src/app/layout.tsx`](src/app/layout.tsx) loads fonts, theme boot script, `loadSiteMeta()`, and `loadSiteChrome()`.
-2. [`SiteShellTemplate`](src/components/templates/SiteShellTemplate.tsx) renders `SiteHeader`, `<main id="main">`, and `SiteFooter`.
+2. [`SiteShellTemplate`](src/ui/components/templates/site/SiteShellTemplate.tsx) renders `SiteHeader`, `<main id="main">`, and `SiteFooter`.
 3. Route `page.tsx` children render **inside** `main` only.
 
 **Home** uses full-bleed [`Hero`](src/components/organisms/home/Hero.tsx). **Inner routes** start with [`PageHero`](src/components/organisms/shared/PageHero.tsx) (eyebrow, H1, lead).
@@ -249,7 +249,7 @@ Templates arrange organisms only. Each public route’s `page.tsx` calls one Log
 | **useCalculatorFlow**  | `src/hooks/calculator/useCalculatorFlow.ts` | Wizard state, live estimate, navigation       |
 | **useInquiryForm**     | `src/hooks/inquiry/useInquiryForm.ts`       | Contacts form + calculator query hand-off     |
 
-Hooks may call fetch/API; they must not import `src/site/` or read `content/`.
+Hooks may call fetch/API; they must not import `src/logic/` or read `content/`.
 
 ## Adding or changing UI
 

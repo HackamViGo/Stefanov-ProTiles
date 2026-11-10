@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "file": "src/ui/components/molecules/ThemeMenu.tsx",
+      "line": 41,
+      "kind": "eslint-disable-next-line",
+      "note": "one-time post-mount read of theme external store"
+    },
+    {
+      "file": "src/ui/components/molecules/calculator/CategoryIcon.tsx",
+      "line": 26,
+      "kind": "eslint-disable-next-line",
+      "note": "optional owner SVG uses img fallback"
+    }
+  ]
+}

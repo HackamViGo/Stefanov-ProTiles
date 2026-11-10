@@ -9,7 +9,7 @@ git clone https://github.com/HackamViGo/Stefanov-ProTiles.git Stefanov-ProTiles
 cd Stefanov-ProTiles
 ```
 
-Architecture uses strict **Data** (`content/`), **Logic** (`src/site/`), and **UI** (`src/components/`, `src/app/`, `src/theme/`) columns. See [ARCHITECTURE.md](ARCHITECTURE.md). Naming rules: [docs/standards/naming.md](docs/standards/naming.md#repository-identity).
+Architecture uses strict **Data** (`content/`), **Logic** (`src/logic/`), **Contracts** (`src/contracts/`), and **UI** (`src/ui/`, `src/app/`) columns. See [ARCHITECTURE.md](ARCHITECTURE.md) and [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md). Naming rules: [docs/standards/naming.md](docs/standards/naming.md#repository-identity).
 
 ## Quick start
 

@@ -35,7 +35,7 @@ Exit code `1` when findings remain.
 
 ## When to run
 
-- After changing `content/*.json`, `src/site/**` loaders, or page/templates wiring
+- After changing `content/*.json`, `src/logic/**` loaders, or page/templates wiring
 - When localizing a route page-by-page
 - Not part of `pnpm run check` today — run explicitly (or via `test:audit`)
 
