@@ -261,8 +261,6 @@ export default defineConfig([
     ".scratch/**",
     ".tmp/**",
     ".USER/**",
-    // Standalone HTML kit (browser scripts, not part of the Next app).
-    "calculator-kit/**",
     "node_modules/**",
     "public/**",
     "content/**",

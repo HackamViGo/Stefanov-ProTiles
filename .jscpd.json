@@ -8,7 +8,6 @@
     "**/docs/**",
     "**/public/**",
     "**/content/**",
-    "**/calculator-kit/**",
     "**/.USER/**"
   ],
   "minLines": 8,

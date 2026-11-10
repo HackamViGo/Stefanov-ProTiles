@@ -28,7 +28,6 @@ const config = {
     "**/node_modules/**",
     "**/.next/**",
     "**/.cursor/**",
-    "calculator-kit/**",
   ],
   rules: {
     "at-rule-no-unknown": [
