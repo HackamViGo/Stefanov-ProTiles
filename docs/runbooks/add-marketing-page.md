@@ -18,11 +18,9 @@ related:
 
 One new public App Router page that follows the Data → Logic → Template → Page pattern. Folder placement for Logic and UI: [ADR-0003](../decisions/ADR-0003-src-layer-architecture.md) (`site/` vs `shared/` vs `<slug>/`).
 
-**Pre-migration:** the repo may still use `src/site/`, `src/components/`, and `src/hooks/` instead of `src/logic/` and `src/ui/` until refactor phases land. Steps below name the **target** paths first.
-
 ## When
 
-You need a new URL in the marketing site (not an API route or a dev-only preview).
+You need a new URL in the marketing site (not an API route).
 
 ## Prerequisites
 
@@ -52,7 +50,7 @@ Run `pnpm audit:localize -- --scope=<slug>` after JSON edits when possible.
 
 ### 3. Contracts (`src/contracts/`)
 
-- Extend **`SiteDocumentTitleKey`** in the sitewide contract module (target: `src/contracts/site/`; may still live at repo root of `contracts/` pre-migration).
+- Extend **`SiteDocumentTitleKey`** in [`src/contracts/site/siteMeta.ts`](../../src/contracts/site/siteMeta.ts).
 - Add or extend a page view-model type under `src/contracts/<slug>/` (or `shared/` if multiple routes share it).
 - Keep contracts free of React and Logic imports (enforced by ESLint).
 
@@ -60,26 +58,26 @@ Run `pnpm audit:localize -- --scope=<slug>` after JSON edits when possible.
 
 1. Add a parser under the owning slug folder if you introduced new JSON (`parseWarrantyData.ts` or similar).
 2. Add **`loadWarrantyPage()`** (name pattern: `load<Route>Page`) that:
-   - Calls `readContentJson` only inside `src/logic/**` (pre-migration: `src/site/**`).
+   - Calls `readContentJson` only inside `src/logic/**`.
    - Validates with parsers.
    - Returns the contract view model.
-3. Register the document title key in the site-meta parser (`DOCUMENT_TITLE_KEYS`) and in `site-meta.json`.
+3. Register the document title key in the site-meta parser (`DOCUMENT_TITLE_KEYS`) and in `content/site/site-meta.json`.
 
-Pre-migration examples: [`parseSiteMeta.ts`](../../src/site/chrome/parseSiteMeta.ts), loaders under `src/site/marketing/`.
+Examples: [`parseSiteMeta.ts`](../../src/logic/site/parseSiteMeta.ts), [`loadAboutUsPage.ts`](../../src/logic/about-us/loadAboutUsPage.ts).
 
 Wire the loader in [`scripts/content-audit/smokeSiteLoaders.ts`](../../scripts/content-audit/smokeSiteLoaders.ts) and extend [`routeScope.ts`](../../scripts/content-audit/routeScope.ts) if you use scoped localize audits.
 
 ### 5. UI
 
-1. **Organisms** under `src/ui/components/organisms/<slug>/` or `shared/` for page sections (pre-migration: `src/components/organisms/`).
-2. **`WarrantyPageTemplate`** under `src/ui/components/templates/<slug>/` — arranges organisms; no `load*` calls; no Bulgarian literals (pre-migration: `src/components/templates/`).
+1. **Organisms** under `src/ui/components/organisms/<slug>/` or `shared/` for page sections.
+2. **`WarrantyPageTemplate`** under `src/ui/components/templates/<slug>/` — arranges organisms; no `load*` calls; no Bulgarian literals.
 3. **`src/app/warranty/page.tsx`** — target ≤ ~60 lines:
    - `generateMetadata()` → `loadDocumentTitle("<slug>")` (see [`about-us/page.tsx`](../../src/app/about-us/page.tsx)).
    - Default export renders `<WarrantyPageTemplate {...loadWarrantyPage()} />`.
 
-### 6. Theme (if needed)
+### 6. Styles (if needed)
 
-Add or extend CSS under `src/ui/CSS/site/` and import from globals (target: `src/ui/CSS/globals.css`; pre-migration: `src/theme/site/` and [`src/app/globals.css`](../../src/app/globals.css)).
+Add or extend CSS under `src/ui/CSS/site/` and import styles from [`src/ui/CSS/globals.css`](../../src/ui/CSS/globals.css) (pulled in by [`src/app/layout.tsx`](../../src/app/layout.tsx)).
 
 ### 7. Verify
 
@@ -100,4 +98,4 @@ Update [DESIGN-SYSTEM.md](../../DESIGN-SYSTEM.md) / [TREE.md](../../TREE.md) whe
 
 ## Reference implementation
 
-**About us:** `loadAboutUsPage` + `AboutUsPageTemplate` + `AboutUsPageViewModel` + `src/app/about-us/page.tsx` + hero and body JSON under `content/about-us/` (pre-migration loader paths under `src/site/marketing/`).
+**About us:** `loadAboutUsPage` in `src/logic/about-us/` + `AboutUsPageTemplate` + `AboutUsPageViewModel` + `src/app/about-us/page.tsx` + hero and body JSON under `content/about-us/`.

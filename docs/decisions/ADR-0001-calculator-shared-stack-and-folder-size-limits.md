@@ -4,7 +4,7 @@ id: ADR-0001
 title: "Calculator shared stack and folder-scoped size limits"
 status: active
 created: 2026-11-08
-updated: 2026-11-09
+updated: 2026-11-10
 owner: human
 related:
   - ../../ARCHITECTURE.md
@@ -23,7 +23,7 @@ related:
 
 ## Context
 
-Four calculator branches (`bathroom`, `interior`, `exterior`, `staircase`) share **one** client wizard: the same hooks, molecules, and organism under `src/hooks/calculator/`, `src/components/**/calculator/`, plus shared Logic in `src/site/calculator/` and rules in `src/contracts/calculator/`. Branch differences live in `content/calculator/*.json`, not in per-branch TypeScript trees.
+Four calculator branches (`bathroom`, `interior`, `exterior`, `staircase`) share **one** client wizard: the same hooks, molecules, and organism under `src/ui/hooks/calculator/`, `src/ui/components/**/calculator/`, plus shared Logic in `src/logic/calculator/` and rules in `src/contracts/calculator/`. Branch differences live in `content/calculator/*.json`, not in per-branch TypeScript trees.
 
 An ESLint line-count audit (2026-11-08) showed that raising generic molecule limits alone would **not** remove files; several hook and UI files were split only as thin facades. The team rejected informal “+49 files from limit relax” and god files that sit on lint margins.
 
@@ -31,7 +31,7 @@ An ESLint line-count audit (2026-11-08) showed that raising generic molecule lim
 
 ## Decision
 
-1. **Data-first branches** — Complete flows by editing `content/calculator/{branch}.json` and tests. Add TS under `site/`, `contracts/`, or UI **only** for a new option **kind** or estimate rule, never a duplicate wizard per branch.
+1. **Data-first branches** — Complete flows by editing `content/calculator/{branch}.json` and tests. Add TS under `src/logic/`, `src/contracts/`, or `src/ui/` **only** for a new option **kind** or estimate rule, never a duplicate wizard per branch.
 2. **Folder-scoped ESLint caps** — Calculator paths get higher `max-lines` and targeted `max-lines-per-function` in `eslint.config.mjs` (listed in `docs/standards/eslint-size-limits.md`). Non-calculator molecules/organisms stay at 100/160.
 3. **Selective consolidation** — Merge facades and duplicate UI (e.g. choice vs toggle cards); **do not** merge `parseFlow*` or `estimateFlow*` modules for lint alone (SRP + tests).
 4. **Coverage (future)** — When Phase E ships, per-path minimum line coverage applies per `docs/standards/testing.md` (proposed thresholds in the optimization plan §6).
@@ -44,4 +44,4 @@ Cap derivation: default **p95 + 10** ESLint lines (`skipBlankLines` / `skipComme
 - **Glob order** in `eslint.config.mjs` matters: calculator `size()` rules must appear **after** generic molecule/organism `size()` so overrides win in flat config.
 - **Living numbers** live in `eslint-size-limits.md`; numeric tweaks do not require a new ADR unless policy changes (e.g. calculator caps on non-calculator paths).
 - **Agents and humans** use `src/ui/hooks/calculator/README.md`, this ADR, and the archived `docs/plan/archive/calculator-completion.md` for historical context; active optimization items stay in `docs/plan/calculator-shared-stack-optimization-checklist.md`.
-- **No barrels** (`index.ts`) and no `src/components/interior/` (or other branch) calculator folders.
+- **No barrels** (`index.ts`) and no `src/ui/components/interior/` (or other branch) calculator folders.

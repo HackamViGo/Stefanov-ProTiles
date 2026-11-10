@@ -62,7 +62,7 @@ Every `content/{page}/*.json` file is **owned** by `{page}`. Loaders for **other
 A check script (see refactor plan) runs in CI:
 
 1. Disk layout matches the nine-folder invariant.
-2. Static scan of `readContentJson("content/...")` in `src/logic/**` (and tests; pre-migration: `src/site/**`) maps each path to loading route(s).
+2. Static scan of `readContentJson("content/...")` in `src/logic/**` (and tests) maps each path to loading route(s).
 3. Any read of `content/{page}/…` from a loader outside `owner` or `also_loaded_by` → **fail**.
 4. Reads under `content/site/` are allowed from any page loader that needs them.
 
@@ -70,7 +70,7 @@ A check script (see refactor plan) runs in CI:
 
 ### Logic location (src layout)
 
-Loaders and parsers live under **`src/logic/**`** per [ADR-0003](ADR-0003-src-layer-architecture.md). Until the src layer migration lands, the repository may still use **`src/site/**`** for the same role — only the path changes, not ownership of Data. ADR-0001 unchanged (calculator code is still one stack; branch data stays JSON under `calculator/`).
+Loaders and parsers live under **`src/logic/**`** per [ADR-0003](ADR-0003-src-layer-architecture.md). ADR-0001 is unchanged (calculator code is still one stack; branch data stays JSON under `calculator/`).
 
 ## Consequences
 

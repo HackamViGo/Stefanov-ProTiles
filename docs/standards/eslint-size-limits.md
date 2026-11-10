@@ -27,10 +27,10 @@ Enforced in `eslint.config.mjs`. Line counts use ESLint options `skipBlankLines:
 
 | Glob                                                                    | `max-lines` (file)                                           |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `src/components/atoms/**`                                               | 60                                                           |
-| `src/components/molecules/**` (non-calculator paths match generic glob) | 100                                                          |
-| `src/components/organisms/**` (non-calculator)                          | 160                                                          |
-| `src/components/templates/**`                                           | 80                                                           |
+| `src/ui/components/atoms/**`                                              | 60                                                           |
+| `src/ui/components/molecules/**` (non-calculator paths match generic glob) | 100                                                          |
+| `src/ui/components/organisms/**` (non-calculator)                         | 160                                                          |
+| `src/ui/components/templates/**`                                        | 80                                                           |
 | `src/**` (catch-all in typed block)                                     | 300 file; 60 per function (`.ts`); 150 per function (`.tsx`) |
 
 Calculator paths below are **additional** overrides; they do not relax limits outside their globs.
@@ -39,10 +39,10 @@ Calculator paths below are **additional** overrides; they do not relax limits ou
 
 | Glob                                     | `max-lines` (file) | `max-lines-per-function` |
 | ---------------------------------------- | ------------------ | ------------------------ |
-| `src/hooks/calculator/**`                | 105                | 75 (`.ts` only)          |
-| `src/components/molecules/calculator/**` | 105                | 130 (`.tsx`)             |
-| `src/components/organisms/calculator/**` | 130                | 130 (`.tsx`)             |
-| `src/site/calculator/**` (target: `src/logic/calculator/**` after Phase 3) | 200                | 70                       |
+| `src/ui/hooks/calculator/**`             | 105                | 75 (`.ts` only)          |
+| `src/ui/components/molecules/calculator/**` | 105             | 130 (`.tsx`)             |
+| `src/ui/components/organisms/calculator/**` | 130             | 130 (`.tsx`)             |
+| `src/logic/calculator/**`                | 200                | 70                       |
 | `src/contracts/calculator/**`            | 255                | 80                       |
 
 Policy authority: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md).

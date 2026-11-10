@@ -4,7 +4,7 @@ id: troubleshooting
 title: "Troubleshooting"
 status: draft
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-11-10
 owner: human
 related:
   - setup.md
@@ -66,7 +66,7 @@ If the editor still lints the wrong cwd, keep `"eslint.workingDirectories": [{ "
 
 ## Pre-commit hook is slow
 
-**Cause:** `check:light` runs ESLint, Stylelint, `tsc`, knip, jscpd, depcruise, and TSDoc on every commit.
+**Cause:** `check:light` runs ESLint, Stylelint, `tsc`, knip, jscpd, depcruise, test registry, Vitest gates, coverage floor, TSDoc, and placement scripts on every commit.
 
 **Fix:** Run `pnpm run check:light` before committing so the hook is a confirmation. Do not skip hooks with `--no-verify` unless the repo owner explicitly allows it for an emergency.
 

@@ -4,7 +4,7 @@ id: design-system
 title: "Design system — Stefanov ProTiles"
 status: active
 created: 2026-11-03
-updated: 2026-11-07
+updated: 2026-11-10
 owner: human
 related:
   - TREE.md
@@ -13,38 +13,38 @@ related:
   - docs/standards/naming.md
   - project.config.json
   - stylelint.config.mjs
-  - src/app/globals.css
+  - src/ui/CSS/globals.css
   - src/app/layout.tsx
-  - src/hooks/useThemeChoice.ts
-  - src/hooks/useMobileHeaderNav.ts
+  - src/ui/hooks/site/useThemeChoice.ts
+  - src/ui/hooks/site/useMobileHeaderNav.ts
   - src/contracts/themeChoice.ts
-  - src/components/templates/SiteShellTemplate.tsx
-  - src/components/templates/HomePageTemplate.tsx
-  - src/components/organisms/layout/SiteHeader.tsx
-  - src/components/organisms/layout/SiteFooter.tsx
-  - src/components/organisms/shared/PageHero.tsx
-  - src/components/atoms/Button.tsx
-  - src/components/atoms/Badge.tsx
-  - src/components/atoms/CategoryIcon.tsx
-  - src/components/atoms/Container.tsx
-  - src/components/atoms/NumberField.tsx
-  - src/components/atoms/OptionButton.tsx
-  - src/components/atoms/ProgressBar.tsx
-  - src/components/molecules/SectionHeading.tsx
+  - src/ui/components/templates/site/SiteShellTemplate.tsx
+  - src/ui/components/templates/home/HomePageTemplate.tsx
+  - src/ui/components/organisms/site/SiteHeader.tsx
+  - src/ui/components/organisms/site/SiteFooter.tsx
+  - src/ui/components/organisms/shared/PageHero.tsx
+  - src/ui/components/atoms/Button.tsx
+  - src/ui/components/atoms/Badge.tsx
+  - src/ui/components/molecules/calculator/CategoryIcon.tsx
+  - src/ui/components/atoms/Container.tsx
+  - src/ui/components/atoms/NumberField.tsx
+  - src/ui/components/atoms/OptionButton.tsx
+  - src/ui/components/atoms/ProgressBar.tsx
+  - src/ui/components/molecules/SectionHeading.tsx
   - docs/standards/tsdoc.md
   - src/app/calculator/page.tsx
-  - src/components/templates/CalculatorPageTemplate.tsx
-  - src/components/organisms/calculator/CalculatorWorkspace.tsx
-  - src/hooks/calculator/useCalculatorFlow.ts
-  - src/hooks/inquiry/useInquiryForm.ts
-  - src/components/molecules/inquiryCalculatorHandoffFields.tsx
+  - src/ui/components/templates/calculator/CalculatorPageTemplate.tsx
+  - src/ui/components/organisms/calculator/CalculatorWorkspace.tsx
+  - src/ui/hooks/calculator/useCalculatorFlow.ts
+  - src/ui/hooks/contacts/useInquiryForm.ts
+  - src/ui/components/molecules/inquiryCalculatorHandoffFields.tsx
 ---
 
 # Design system
 
-Authoritative description of **how the site UI looks and is organized today**. Folder rules and the three columns (UI | Logic | Data) live in `TREE.md` and `ARCHITECTURE.md`. **Copy and URLs** live in `content/*.json`; components and templates stay in English and receive props from Logic at the page seam.
+Authoritative description of **how the site UI looks and is organized today**. Folder rules and the three columns (UI | Logic | Data) live in `TREE.md` and `ARCHITECTURE.md`. **Copy and URLs** live in `content/` JSON; components and templates stay in English and receive props from Logic at the page seam.
 
-**Token values and CSS ownership:** `src/theme/tokens/` (primitives, scale, themes) and the mapping tables in [`src/theme/tokens/README.md`](src/theme/tokens/README.md). **Site presentation CSS:** `src/theme/site/*.css`, imported from [`src/app/globals.css`](src/app/globals.css). Components must not introduce raw hex/rgb or ad hoc pixel literals in TSX; style with classes backed by semantic tokens (`--color-*`, `--gradient-*`, etc.).
+**Token values and CSS ownership:** `src/ui/CSS/tokens/` (primitives, scale, themes) and the mapping tables in [`src/ui/CSS/tokens/README.md`](src/ui/CSS/tokens/README.md). **Site presentation CSS:** `src/ui/CSS/site/*.css`, imported from [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css) (pulled in by [`src/app/layout.tsx`](src/app/layout.tsx)). Components must not introduce raw hex/rgb or ad hoc pixel literals in TSX; style with classes backed by semantic tokens (`--color-*`, `--gradient-*`, etc.).
 
 **Quality gate:** `pnpm run audit:design-tokens` and `tests/audit/designTokens.test.ts` (unused tokens, tier leaks). Run `pnpm run check` before merging UI changes.
 
@@ -74,40 +74,40 @@ Chrome is **not** part of `HomePageTemplate` or other route templates.
 2. [`SiteShellTemplate`](src/ui/components/templates/site/SiteShellTemplate.tsx) renders `SiteHeader`, `<main id="main">`, and `SiteFooter`.
 3. Route `page.tsx` children render **inside** `main` only.
 
-**Home** uses full-bleed [`Hero`](src/components/organisms/home/Hero.tsx). **Inner routes** start with [`PageHero`](src/components/organisms/shared/PageHero.tsx) (eyebrow, H1, lead).
+**Home** uses full-bleed [`Hero`](src/ui/components/organisms/home/Hero.tsx). **Inner routes** start with [`PageHero`](src/ui/components/organisms/shared/PageHero.tsx) (eyebrow, H1, lead).
 
-Header active link: [`SiteHeader`](src/components/organisms/layout/SiteHeader.tsx) + `usePathname()`. Mobile nav: [`useMobileHeaderNav`](src/hooks/useMobileHeaderNav.ts). A11y labels and theme menu copy: [`content/chrome-ui.json`](content/chrome-ui.json) via `parseChromeUi` / chrome loaders.
+Header active link: [`SiteHeader`](src/ui/components/organisms/site/SiteHeader.tsx) + `usePathname()`. Mobile nav: [`useMobileHeaderNav`](src/ui/hooks/site/useMobileHeaderNav.ts). A11y labels and theme menu copy: [`content/site/chrome-ui.json`](content/site/chrome-ui.json) via `parseChromeUi` / chrome loaders.
 
 Public routes (canonical paths in [`project.config.json`](project.config.json)): `/`, `/services`, `/projects`, `/price-list`, `/about-us`, `/contacts`, `/calculator`, `/privacy-policy`. Dev-only: `/design` (`notFound()` when `NODE_ENV !== "development"`).
 
 ## CSS layers
 
-Import order in `globals.css`:
+Import order in [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css):
 
 1. Tailwind (`@import "tailwindcss"`)
-2. `src/theme/tokens.css` → `tokens/index.css` (primitives, themes)
+2. `src/ui/CSS/tokens.css` → `tokens/index.css` (primitives, themes)
 3. Site sheets: `base`, `brand`, `header`, `theme-menu`, `buttons`, `hero`, `sections`, `footer`, `pricing`, `inquiry`, `calculator`
 
 **Rules**
 
-- `src/theme/` has **CSS only** (no `.ts` / `.tsx` under theme).
-- `src/theme/site/*.css` uses **semantic** tokens from `themes.css`, not `--primitive-*` literals.
+- `src/ui/CSS/` is the sole CSS root (**CSS** folder name only; no `.ts` / `.tsx` here).
+- `src/ui/CSS/site/*.css` uses **semantic** tokens from `themes.css`, not `--primitive-*` literals.
 - New route-specific styling: add or extend a sheet under `site/` and import it from `globals.css` when the feature ships.
 
 ### Theme resolution
 
 - User choice: `light` | `dark` | `system` ([`ThemeChoice`](src/contracts/themeChoice.ts)).
-- Persistence and DOM: [`src/hooks/useThemeChoice.ts`](src/hooks/useThemeChoice.ts) (`localStorage` key `stefanov-theme`, `data-theme` and `data-themeChoice` on `<html>`).
+- Persistence and DOM: [`src/ui/hooks/site/useThemeChoice.ts`](src/ui/hooks/site/useThemeChoice.ts) (`localStorage` key `stefanov-theme`, `data-theme` and `data-themeChoice` on `<html>`).
 - Inline boot: `themeBootScript` in layout (avoids flash).
-- Resolved palette: [`src/theme/tokens/themes.css`](src/theme/tokens/themes.css) (`[data-theme="light"]` / `[data-theme="dark"]`).
+- Resolved palette: [`src/ui/CSS/tokens/themes.css`](src/ui/CSS/tokens/themes.css) (`[data-theme="light"]` / `[data-theme="dark"]`).
 
 Semantic groups include: page background/surface, text/muted, accent and accent-text, borders, header and footer chrome, hero foreground on photo scrim, gradients (`--gradient-gold`, `--gradient-gold-text`, `--gradient-hero-overlay`), shadows, focus/selection, form/textarea, danger.
 
-Primitives (palette, radii, container, header height): [`src/theme/tokens/primitives.css`](src/theme/tokens/primitives.css).
+Primitives (palette, radii, container, header height): [`src/ui/CSS/tokens/primitives.css`](src/ui/CSS/tokens/primitives.css).
 
 ### Typography and global layout
 
-From [`src/theme/site/base.css`](src/theme/site/base.css) and section sheets:
+From [`src/ui/CSS/site/base.css`](src/ui/CSS/site/base.css) and section sheets:
 
 - Body: `1rem`, Inter (`--font-sans`), line-height **1.6**; `padding-top: var(--header-height)` (**6rem**).
 - Headings (h1–h3, `.section-heading`, `.page-hero h1`, feature/CTA titles): Playfair (`--font-serif`), weight **600**, letter-spacing **-0.02em**, line-height **1.12**.
@@ -142,7 +142,8 @@ Detailed type scale and per-component sizes live in `sections.css`, `hero.css`, 
 | **NumberField**   | `atoms/NumberField.tsx`   | Calculator quantity input                                                  |
 | **Badge**         | `atoms/Badge.tsx`         | Calculator inspection / quotation / included / gift labels                 |
 | **ProgressBar**   | `atoms/ProgressBar.tsx`   | Calculator step segments                                                   |
-| **CategoryIcon**  | `atoms/CategoryIcon.tsx`  | Calculator branch icon (decorative)                                        |
+
+Calculator **CategoryIcon** lives under `molecules/calculator/CategoryIcon.tsx` (decorative branch icon).
 
 Form controls for contacts use **`InquiryFormFields`** (molecule) + `site/inquiry.css`; there is no separate Input atom yet.
 
@@ -163,9 +164,9 @@ Form controls for contacts use **`InquiryFormFields`** (molecule) + `site/inquir
 
 ## Organisms
 
-Grouped by folder under `src/components/organisms/`.
+Grouped by folder under `src/ui/components/organisms/`.
 
-### `layout/`
+### `site/`
 
 | Component      | Role                                                                                      |
 | -------------- | ----------------------------------------------------------------------------------------- |
@@ -202,7 +203,7 @@ Grouped by folder under `src/components/organisms/`.
 | ------------------------ | ----------------------- |
 | **ProjectsEmptySection** | Empty portfolio message |
 
-### `pricing/`
+### `price-list/`
 
 | Component                  | Role                                |
 | -------------------------- | ----------------------------------- |
@@ -242,12 +243,12 @@ Templates arrange organisms only. Each public route’s `page.tsx` calls one Log
 
 ## Client hooks (UI)
 
-| Hook                   | File                                        | Role                                          |
-| ---------------------- | ------------------------------------------- | --------------------------------------------- |
-| **useThemeChoice**     | `src/hooks/useThemeChoice.ts`               | Read/apply theme; boot script export          |
-| **useMobileHeaderNav** | `src/hooks/useMobileHeaderNav.ts`           | Open/close mobile nav; `body.mobile-nav-open` |
-| **useCalculatorFlow**  | `src/hooks/calculator/useCalculatorFlow.ts` | Wizard state, live estimate, navigation       |
-| **useInquiryForm**     | `src/hooks/inquiry/useInquiryForm.ts`       | Contacts form + calculator query hand-off     |
+| Hook                   | File                                              | Role                                          |
+| ---------------------- | ------------------------------------------------- | --------------------------------------------- |
+| **useThemeChoice**     | `src/ui/hooks/site/useThemeChoice.ts`               | Read/apply theme; boot script export          |
+| **useMobileHeaderNav** | `src/ui/hooks/site/useMobileHeaderNav.ts`           | Open/close mobile nav; `body.mobile-nav-open` |
+| **useCalculatorFlow**  | `src/ui/hooks/calculator/useCalculatorFlow.ts` | Wizard state, live estimate, navigation       |
+| **useInquiryForm**     | `src/ui/hooks/contacts/useInquiryForm.ts`       | Contacts form + calculator query hand-off     |
 
 Hooks may call fetch/API; they must not import `src/logic/` or read `content/`.
 

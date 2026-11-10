@@ -4,7 +4,7 @@ id: setup
 title: "Local development setup"
 status: draft
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-11-10
 owner: human
 applies_to: ["**"]
 related:
@@ -68,8 +68,8 @@ Recommended extensions are in [`.vscode/extensions.json`](../.vscode/extensions.
 
 - **ESLint** (`dbaeumer.vscode-eslint`) — flat config in `eslint.config.mjs`
 - **Prettier** (`esbenp.prettier-vscode`) — requires [`.prettierrc.json`](../.prettierrc.json)
-- **Stylelint** (`stylelint.vscode-stylelint`) — site CSS under `src/theme/`
-- **Tailwind CSS IntelliSense** (`bradlc.vscode-tailwindcss`) — entry stylesheet `src/app/globals.css`
+- **Stylelint** (`stylelint.vscode-stylelint`) — site CSS under `src/ui/CSS/`
+- **Tailwind CSS IntelliSense** (`bradlc.vscode-tailwindcss`) — entry stylesheet `src/ui/CSS/globals.css` (imported from [`src/app/layout.tsx`](../src/app/layout.tsx))
 
 Workspace settings in [`.vscode/settings.json`](../.vscode/settings.json) turn on format-on-save, ESLint fixes, and Tailwind/Stylelint validation.
 
@@ -77,7 +77,7 @@ Workspace settings in [`.vscode/settings.json`](../.vscode/settings.json) turn o
 
 | Hook           | Command                | Effect                                                                                               |
 | -------------- | ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| **pre-commit** | `pnpm run check:light` | ESLint (0 warnings), Stylelint, unused CSS scan, `tsc`, knip, jscpd, dependency-cruiser, TSDoc check |
+| **pre-commit** | `pnpm run check:light` | ESLint (0 warnings), Stylelint, unused CSS scan, `tsc`, knip, jscpd, dependency-cruiser, test registry + bypass gates, Vitest contract buckets, coverage floor, TSDoc, content-layout, placement checks |
 | **pre-push**   | `pnpm run build`       | Full Next.js production build                                                                        |
 
 To run the same gate manually before opening a PR: `pnpm run check:light` (or `pnpm run check` including build).

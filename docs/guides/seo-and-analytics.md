@@ -4,11 +4,11 @@ id: seo-and-analytics
 title: "SEO and analytics"
 status: draft
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-11-10
 owner: human
 related:
-  - ../content/site-meta.json
-  - ../src/app/layout.tsx
+  - ../../content/site/site-meta.json
+  - ../../src/app/layout.tsx
   - ../plan/product-backlog.md
 ---
 
@@ -20,13 +20,13 @@ What the codebase implements today versus what is still missing for full search 
 
 ### Default metadata (all pages)
 
-[`src/app/layout.tsx`](../src/app/layout.tsx) exports `metadata` from Logic-loaded site meta:
+[`src/app/layout.tsx`](../../src/app/layout.tsx) exports `metadata` from Logic-loaded site meta:
 
 - **`title`:** default `siteName`; template `%s · {siteName}` (separator from JSON).
-- **`description`:** site-wide default from [`content/site-meta.json`](../content/site-meta.json) → `description`.
+- **`description`:** site-wide default from [`content/site/site-meta.json`](../../content/site/site-meta.json) → `description`.
 - **`lang`:** `bg` on `<html>`.
 
-Edit the default description and site name in **`content/site-meta.json`**, not in the layout file.
+Edit the default description and site name in **`content/site/site-meta.json`**, not in the layout file.
 
 ### Per-route document titles
 
@@ -38,11 +38,7 @@ export function generateMetadata(): Metadata {
 }
 ```
 
-Tab titles come from `site-meta.json` → `documentTitles` (Bulgarian labels). Keys must match [`SiteDocumentTitleKey`](../src/contracts/siteMeta.ts).
-
-### Dev design route
-
-[`src/app/design/page.tsx`](../src/app/design/page.tsx) sets `robots: { index: false, follow: false }` and is not available in production (`notFound()` when `NODE_ENV !== "development"`).
+Tab titles come from `content/site/site-meta.json` → `documentTitles` (Bulgarian labels). Keys must match [`SiteDocumentTitleKey`](../../src/contracts/site/siteMeta.ts).
 
 ## Not implemented in this repository
 
@@ -58,9 +54,9 @@ Add these when you target Google indexing and social previews. After implementat
 
 ## Editor checklist (SEO copy)
 
-1. Keep `site-meta.json` → `description` accurate and unique enough for the home snippet.
+1. Keep `content/site/site-meta.json` → `description` accurate and unique enough for the home snippet.
 2. Fill every `documentTitles` key for public routes.
-3. Use meaningful H1 text via `page-hero.json` / `home-hero.json` (rendered in organisms, not hardcoded in TS).
+3. Use meaningful H1 text via `content/site/page-hero.json` / `content/home/home-hero.json` (rendered in organisms, not hardcoded in TS).
 4. When OG is added, plan a default OG image under `public/media/`.
 
 ## Domain and Search Console

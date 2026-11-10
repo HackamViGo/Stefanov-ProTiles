@@ -28,10 +28,10 @@ When enabled, scoped Vitest coverage (`v8`) on:
 
 | Scope                                                                    | Proposed minimum (lines)          |
 | ------------------------------------------------------------------------ | --------------------------------- |
-| `src/hooks/calculator/**/*.ts`                                           | 70%                               |
-| `src/components/organisms/calculator/**`                                 | 60%                               |
+| `src/ui/hooks/calculator/**/*.ts`                                        | 70%                               |
+| `src/ui/components/organisms/calculator/**`                              | 60%                               |
 | `src/contracts/calculator/**`                                            | 80% (no regression below current) |
-| `src/logic/calculator/**` (pre-migration glob: `src/site/calculator/**`) | 70%                               |
+| `src/logic/calculator/**`                                                | 70%                               |
 
 **Exclusions (documented in Vitest config when wired):** types-only modules such as `flow/state/calculatorFlowTypes.ts` and `calculatorWorkspaceBodyTypes.ts`.
 
@@ -41,7 +41,7 @@ Policy: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size
 
 ## Test registry (owner-approved manifest)
 
-Every file matching `tests/**/*.test.ts` must appear in `tests/manifest.lock.json` before merge once the registry gate is wired in `check:light` (Phase 7 integrator).
+`pnpm run test:registry:check` is part of **`check:light`** (Husky pre-commit). Every file matching `tests/**/*.test.ts` must appear in `tests/manifest.lock.json` before merge.
 
 | Field / artifact               | Role                                                                                                                         |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -66,14 +66,14 @@ Every file matching `tests/**/*.test.ts` must appear in `tests/manifest.lock.jso
 3. Non-interactive: set `TEST_REGISTRY_APPROVE_KEY` and `TEST_REGISTRY_APPROVE_REASON`; skips the phrase prompt.
 4. Rewrites `tests/manifest.lock.json` and `tests/manifest.lock.json.sig`; commit both in the same change as any test edits.
 
-Agents and CI without the key cannot bless manifest changes; a PR that changes tests without a valid signature will fail once `test:registry:check` is added to `check:light`.
+Agents and CI without the key cannot bless manifest changes; a PR that changes tests without a valid signature fails `check:light`.
 
 ## Layout contract gates (`tests/gates/`)
 
-Vitest mirrors future `scripts/check-*.ts` rules. During Phase 0–6 migration slices, some gate tests are **intentionally red** until the target tree lands.
+Vitest mirrors placement rules enforced by `scripts/check-*.ts`. After the src-layer migration, **`pnpm run test:contracts`** (included in `check:light`) runs gate tests and they are expected to pass on `main`.
 
-Run layout gates: `vitest run tests/gates`.  
-Run pure contracts: `pnpm run test:contracts`.
+Run layout gates only: `vitest run tests/gates`.  
+Full contract bucket: `pnpm run test:contracts`.
 
 ## Bypass annotation gate
 

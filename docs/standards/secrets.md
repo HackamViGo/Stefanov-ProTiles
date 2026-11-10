@@ -19,6 +19,6 @@ related:
 
 A secret is not committed and is not written into a document or a UI component.
 
-Personal data from the inquiry (name, phone, email, address) and mail access live in Logic (`src/logic/contacts/`; pre-migration: `src/site/inquiry/`). UI does not read them.
+Personal data from the inquiry (name, phone, email, address) and mail access live in Logic (`src/logic/contacts/`). UI does not read them.
 
 The inquiry form is not public until `/privacy-policy` exists and the form has a consent checkbox for that policy. The page route is already in `TREE.md`. The form itself is still undescribed.

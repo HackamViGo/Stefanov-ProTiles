@@ -42,6 +42,7 @@ Full list: `package.json` → `scripts`.
 | Doc                                                              | Audience                         |
 | ---------------------------------------------------------------- | -------------------------------- |
 | [ARCHITECTURE.md](ARCHITECTURE.md)                               | Layer model, routes, conventions |
+| [UI-LOGIC-DATA.md](UI-LOGIC-DATA.md)                             | Data, Logic, Contracts, UI split |
 | [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)                             | Components and CSS               |
 | [TREE.md](TREE.md)                                               | Folder responsibilities          |
 | [docs/runbooks/setup.md](docs/runbooks/setup.md)                 | Local environment                |
