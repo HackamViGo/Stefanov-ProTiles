@@ -30,11 +30,14 @@ describe("template route contract", () => {
     },
   );
 
-  it.each(PAGE_SLUGS)("allows only templates and logic imports for %s", (slug) => {
-    expect(() => {
-      assertPageAliasImports(slug);
-    }).not.toThrow();
-  });
+  it.each(PAGE_SLUGS)(
+    "allows only templates and logic imports for %s",
+    (slug) => {
+      expect(() => {
+        assertPageAliasImports(slug);
+      }).not.toThrow();
+    },
+  );
 
   it("rejects non-template @/ui imports on app pages", () => {
     const source = `
@@ -95,7 +98,10 @@ import z from "zod";
     const repoRoot = mkdtempSync(join(tmpdir(), "template-flat-"));
     const templates = join(repoRoot, "src", "ui", "components", "templates");
     mkdirSync(join(templates, "site"), { recursive: true });
-    writeFileSync(join(templates, "site", "SiteShellTemplate.tsx"), "export {}\n");
+    writeFileSync(
+      join(templates, "site", "SiteShellTemplate.tsx"),
+      "export {}\n",
+    );
     writeFileSync(join(templates, "RoguePageTemplate.tsx"), "export {}\n");
     expect(() => {
       assertTemplateRoutes(repoRoot);

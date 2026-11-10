@@ -43,8 +43,13 @@ describe("validate-frontmatter", () => {
   });
 
   it("rejects missing frontmatter", () => {
-    const errors = validateFrontmatterText("docs/sample.md", "# No frontmatter\n");
-    expect(errors.some((e) => e.includes("missing YAML frontmatter"))).toBe(true);
+    const errors = validateFrontmatterText(
+      "docs/sample.md",
+      "# No frontmatter\n",
+    );
+    expect(errors.some((e) => e.includes("missing YAML frontmatter"))).toBe(
+      true,
+    );
   });
 
   it("rejects invalid decision id without ADR prefix", () => {

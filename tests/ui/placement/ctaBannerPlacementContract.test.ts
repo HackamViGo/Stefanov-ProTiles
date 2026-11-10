@@ -31,7 +31,11 @@ function createPlacementRepo(prefix: string): string {
   return mkdtempSync(join(tmpdir(), prefix));
 }
 
-function writeRepoFile(repoRoot: string, relPath: string, body = "export {}\n"): void {
+function writeRepoFile(
+  repoRoot: string,
+  relPath: string,
+  body = "export {}\n",
+): void {
   const abs = join(repoRoot, relPath);
   mkdirSync(join(abs, ".."), { recursive: true });
   writeFileSync(abs, body);

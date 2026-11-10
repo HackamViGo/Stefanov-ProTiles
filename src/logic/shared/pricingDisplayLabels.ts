@@ -23,8 +23,5 @@ export type PricingDisplayLabels = {
   /** Section heading per {@link PricingSectionId}. */
   sectionLabels: Record<PricingSectionId, string>;
   /** Calculator offer badge labels. */
-  offerBadges: Record<
-    "inspection" | "quotation" | "included" | "gift",
-    string
-  >;
+  offerBadges: Record<"inspection" | "quotation" | "included" | "gift", string>;
 };

@@ -36,10 +36,7 @@ function createCovFloorRepo(prefix: string): string {
 }
 
 function writeCoveragePolicy(repoRoot: string, policy: CoveragePolicy): void {
-  writeFileSync(
-    join(repoRoot, "coverage-policy.json"),
-    JSON.stringify(policy),
-  );
+  writeFileSync(join(repoRoot, "coverage-policy.json"), JSON.stringify(policy));
 }
 
 function writeCoverageSummary(
@@ -94,9 +91,9 @@ describe("check-coverage-floor", () => {
     ) as CoveragePolicy;
 
     const enforced = listEnforcedFiles(repoRoot, parsed);
-    expect(
-      enforced.some((p) => p === "scripts/check-coverage-floor.ts"),
-    ).toBe(true);
+    expect(enforced.some((p) => p === "scripts/check-coverage-floor.ts")).toBe(
+      true,
+    );
     expect(enforced.some((p) => p.startsWith("src/logic/"))).toBe(true);
   });
 
@@ -142,9 +139,7 @@ describe("check-coverage-floor", () => {
     writeFileSync(join(repoRoot, "src", "sample.ts"), "export const x = 1;\n");
 
     const shortfalls = findCoverageShortfalls(repoRoot, SUMMARY_REL);
-    expect(shortfalls).toEqual([
-      { file: "src/sample.ts", pct: 50, floor: 90 },
-    ]);
+    expect(shortfalls).toEqual([{ file: "src/sample.ts", pct: 50, floor: 90 }]);
   });
 
   it("assertCoverageFloor passes when summary meets policy", () => {

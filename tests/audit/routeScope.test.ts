@@ -16,7 +16,9 @@ describe("routeScope", () => {
   });
 
   it("deduplicates multiple prefix hits", () => {
-    const scopes = scopesForPath("src/ui/components/templates/home/HomePageTemplate.tsx");
+    const scopes = scopesForPath(
+      "src/ui/components/templates/home/HomePageTemplate.tsx",
+    );
     expect(scopes).toContain("home");
     expect(new Set(scopes).size).toBe(scopes.length);
   });

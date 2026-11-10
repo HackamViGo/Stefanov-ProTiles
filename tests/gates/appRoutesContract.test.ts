@@ -28,9 +28,12 @@ describe("app route layout contract", () => {
     }).not.toThrow();
   });
 
-  it.each(PAGE_SLUGS)("defines page slug %s in the checker allowlist", (slug) => {
-    expect(slug.length).toBeGreaterThan(0);
-  });
+  it.each(PAGE_SLUGS)(
+    "defines page slug %s in the checker allowlist",
+    (slug) => {
+      expect(slug.length).toBeGreaterThan(0);
+    },
+  );
 
   it("rejects unexpected route directories", () => {
     const repoRoot = mkdtempSync(join(tmpdir(), "app-routes-"));
@@ -74,7 +77,10 @@ describe("app route layout contract", () => {
   it("rejects a root app page", () => {
     const repoRoot = mkdtempSync(join(tmpdir(), "app-routes-root-"));
     seedMinimalAppTree(repoRoot);
-    writeFileSync(join(repoRoot, "src", "app", "page.tsx"), "export default {}\n");
+    writeFileSync(
+      join(repoRoot, "src", "app", "page.tsx"),
+      "export default {}\n",
+    );
     expect(() => {
       assertAppRouteLayout(repoRoot);
     }).toThrow(/forbid src\/app\/page.tsx/);

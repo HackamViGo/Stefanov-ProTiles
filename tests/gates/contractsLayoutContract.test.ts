@@ -20,9 +20,9 @@ describe("contracts layout contract", () => {
     expect(existsSync(join(CONTRACTS, "price-list", "priceListPage.ts"))).toBe(
       true,
     );
-    expect(existsSync(join(CONTRACTS, "contacts", "inquiryFormLabels.ts"))).toBe(
-      true,
-    );
+    expect(
+      existsSync(join(CONTRACTS, "contacts", "inquiryFormLabels.ts")),
+    ).toBe(true);
     expect(
       existsSync(join(CONTRACTS, "calculator", "calculatorHandoff.ts")),
     ).toBe(true);

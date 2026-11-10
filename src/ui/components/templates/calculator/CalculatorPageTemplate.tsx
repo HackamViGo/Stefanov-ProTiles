@@ -8,20 +8,13 @@ import type { CalculatorPageViewModel } from "@/contracts/calculator/calculatorP
 import { PageHero } from "../../organisms/shared/PageHero";
 import { CalculatorWorkspace } from "../../organisms/calculator/CalculatorWorkspace";
 
-const BRANCHES: BranchId[] = [
-  "bathroom",
-  "interior",
-  "exterior",
-  "staircase",
-];
+const BRANCHES: BranchId[] = ["bathroom", "interior", "exterior", "staircase"];
 
 function parseBranch(value: string | undefined): BranchId | undefined {
   if (value === undefined) {
     return undefined;
   }
-  return BRANCHES.includes(value as BranchId)
-    ? (value as BranchId)
-    : undefined;
+  return BRANCHES.includes(value as BranchId) ? (value as BranchId) : undefined;
 }
 
 /**
@@ -36,10 +29,7 @@ export function CalculatorPageTemplate(
   const initialBranch = parseBranch(category);
   return (
     <>
-      <PageHero
-        eyebrow={copy.heroEyebrowBg}
-        title={copy.heroTitleBg}
-      >
+      <PageHero eyebrow={copy.heroEyebrowBg} title={copy.heroTitleBg}>
         {copy.heroLeadBg}
       </PageHero>
       <CalculatorWorkspace

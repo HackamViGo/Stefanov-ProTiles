@@ -14,8 +14,12 @@ function fieldError(
   return name === "consent" ? labels.consentError : labels.requiredError;
 }
 
-function FieldError(props: { message: string | undefined }): ReactElement | null {
-  return props.message ? <p className="inquiry-form__error">{props.message}</p> : null;
+function FieldError(props: {
+  message: string | undefined;
+}): ReactElement | null {
+  return props.message ? (
+    <p className="inquiry-form__error">{props.message}</p>
+  ) : null;
 }
 
 /**
@@ -40,18 +44,32 @@ export function InquiryFormContactFields(props: {
       <div className="inquiry-form__field-row">
         <div className="inquiry-form__field">
           <label htmlFor="inquiry-phone">{labels.phoneLabel}</label>
-          <input id="inquiry-phone" name="phone" type="tel" autoComplete="tel" />
+          <input
+            id="inquiry-phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+          />
           <FieldError message={fieldError(fieldErrors, "phone", labels)} />
         </div>
         <div className="inquiry-form__field">
           <label htmlFor="inquiry-email">{labels.emailLabel}</label>
-          <input id="inquiry-email" name="email" type="email" autoComplete="email" />
+          <input
+            id="inquiry-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+          />
           <FieldError message={fieldError(fieldErrors, "email", labels)} />
         </div>
       </div>
       <div className="inquiry-form__field">
         <label htmlFor="inquiry-service">{labels.serviceLabel}</label>
-        <select id="inquiry-service" name="serviceCategory" defaultValue={props.serviceDefault}>
+        <select
+          id="inquiry-service"
+          name="serviceCategory"
+          defaultValue={props.serviceDefault}
+        >
           <option value="" disabled>
             {labels.servicePlaceholder}
           </option>

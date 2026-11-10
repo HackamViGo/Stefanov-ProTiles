@@ -12,7 +12,10 @@ import {
   type ReactElement,
 } from "react";
 import type { ThemeChoice } from "@/contracts/site/themeChoice";
-import { applyThemeChoice, readThemeChoice } from "@/ui/hooks/site/useThemeChoice";
+import {
+  applyThemeChoice,
+  readThemeChoice,
+} from "@/ui/hooks/site/useThemeChoice";
 import { ThemeMenuIcon } from "../atoms/ThemeMenuIcon";
 
 /**

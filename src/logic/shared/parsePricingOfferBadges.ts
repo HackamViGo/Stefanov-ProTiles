@@ -24,12 +24,7 @@ export function parsePricingOfferBadges(
   raw: unknown,
 ): PricingDisplayLabels["offerBadges"] {
   assertRecord(raw, "pricing-display-labels.json offerBadges");
-  const badgeKeys = [
-    "inspection",
-    "quotation",
-    "included",
-    "gift",
-  ] as const;
+  const badgeKeys = ["inspection", "quotation", "included", "gift"] as const;
   const offerBadges = {} as PricingDisplayLabels["offerBadges"];
   for (const key of badgeKeys) {
     assertNonEmptyString(

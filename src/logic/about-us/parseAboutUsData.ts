@@ -55,9 +55,7 @@ export function parseAboutUsData(
     throw new Error("about-us.json sections must be an array");
   }
   if (sectionsRaw.length === 0) {
-    throw new Error(
-      "about-us.json sections must contain at least one section",
-    );
+    throw new Error("about-us.json sections must contain at least one section");
   }
   const sections = sectionsRaw.map((entry, index) =>
     parseSection(entry, `about-us.json sections[${String(index)}]`),

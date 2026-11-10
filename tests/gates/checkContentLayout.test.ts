@@ -23,12 +23,12 @@ describe("check-content-layout", () => {
 
   it("maps loader file names to page ids", () => {
     expect(pageIdForSourceFile("src/logic/home/loadHomePage.ts")).toBe("home");
-    expect(pageIdForSourceFile("src/logic/calculator/loadCalculatorPage.ts")).toBe(
-      "calculator",
-    );
-    expect(pageIdForSourceFile("tests/logic/content/contentLayout.test.ts")).toBe(
-      "test",
-    );
+    expect(
+      pageIdForSourceFile("src/logic/calculator/loadCalculatorPage.ts"),
+    ).toBe("calculator");
+    expect(
+      pageIdForSourceFile("tests/logic/content/contentLayout.test.ts"),
+    ).toBe("test");
     expect(pageIdForSourceFile("scripts/content-audit/run-localize.ts")).toBe(
       "audit",
     );

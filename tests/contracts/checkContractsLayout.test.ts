@@ -28,7 +28,9 @@ describe("check-contracts-layout", () => {
     const homeDir = join(repoRoot, "src", "contracts", "home");
     mkdirSync(homeDir, { recursive: true });
     writeFileSync(join(homeDir, "homePage.ts"), "export {}\n");
-    mkdirSync(join(repoRoot, "src", "contracts", "inquiry"), { recursive: true });
+    mkdirSync(join(repoRoot, "src", "contracts", "inquiry"), {
+      recursive: true,
+    });
     expect(() => {
       assertContractsLayout(repoRoot);
     }).toThrow(/forbidden path src\/contracts\/inquiry/);
@@ -49,7 +51,10 @@ describe("check-contracts-layout", () => {
     const contractsRoot = join(repoRoot, "src", "contracts", "home");
     mkdirSync(contractsRoot, { recursive: true });
     writeFileSync(join(contractsRoot, "homePage.ts"), "export {}\n");
-    writeFileSync(join(repoRoot, "src", "contracts", "rogue.ts"), "export {}\n");
+    writeFileSync(
+      join(repoRoot, "src", "contracts", "rogue.ts"),
+      "export {}\n",
+    );
     expect(() => {
       assertContractsLayout(repoRoot);
     }).toThrow(/no loose .ts at src\/contracts/);

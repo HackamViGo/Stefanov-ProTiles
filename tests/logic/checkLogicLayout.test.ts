@@ -26,7 +26,10 @@ describe("check-logic-layout", () => {
   it("rejects legacy src/site", () => {
     const repoRoot = mkdtempSync(join(tmpdir(), "logic-layout-"));
     mkdirSync(join(repoRoot, "src", "logic", "home"), { recursive: true });
-    writeFileSync(join(repoRoot, "src", "logic", "home", "loadHomePage.ts"), "export {}\n");
+    writeFileSync(
+      join(repoRoot, "src", "logic", "home", "loadHomePage.ts"),
+      "export {}\n",
+    );
     mkdirSync(join(repoRoot, "src", "site"), { recursive: true });
     expect(() => {
       assertLogicLayout(repoRoot);
