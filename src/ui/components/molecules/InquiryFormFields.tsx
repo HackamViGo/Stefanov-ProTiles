@@ -5,7 +5,6 @@
 import type { ReactElement } from "react";
 import type { CalculatorHandoff } from "@/contracts/calculator/calculatorHandoff";
 import type { InquiryFormLabels } from "@/contracts/contacts/inquiryFormLabels";
-import { InquiryCalculatorHandoffFields } from "./inquiryCalculatorHandoffFields";
 import { InquiryFormContactFields } from "./inquiryFormContactFields";
 
 /**
@@ -23,7 +22,25 @@ export function InquiryFormFields(props: {
   return (
     <>
       {props.calculatorHandoff ? (
-        <InquiryCalculatorHandoffFields handoff={props.calculatorHandoff} />
+        <>
+          <input
+            type="hidden"
+            name="calculatorBranch"
+            value={props.calculatorHandoff.branchId}
+          />
+          <input
+            type="hidden"
+            name="calculatorAnswersJson"
+            value={props.calculatorHandoff.answersJson}
+          />
+          {props.calculatorHandoff.clientTotalLabelBg !== undefined ? (
+            <input
+              type="hidden"
+              name="calculatorClientTotal"
+              value={props.calculatorHandoff.clientTotalLabelBg}
+            />
+          ) : null}
+        </>
       ) : null}
       <input
         type="text"
