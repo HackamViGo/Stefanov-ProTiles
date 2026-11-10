@@ -9,6 +9,26 @@ const nextConfig: NextConfig = {
   async redirects() {
     return await Promise.resolve([
       { source: "/home", destination: "/", permanent: true },
+      {
+        source: "/calculator/bathroom",
+        destination: "/calculator",
+        permanent: false,
+      },
+      {
+        source: "/calculator/interior",
+        destination: "/calculator",
+        permanent: false,
+      },
+      {
+        source: "/calculator/exterior",
+        destination: "/calculator",
+        permanent: false,
+      },
+      {
+        source: "/calculator/staircase",
+        destination: "/calculator",
+        permanent: false,
+      },
     ]);
   },
 };
