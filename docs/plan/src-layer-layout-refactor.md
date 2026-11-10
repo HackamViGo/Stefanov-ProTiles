@@ -635,9 +635,9 @@ Each phase ends in **one atomic commit** with **`pnpm run check`** green. Any `g
 
 ### Phase 6 — `app/` shell + route gates
 
-- [ ] Refactor `layout.tsx` to shell allowlist; add `scripts/check-layout-shell.ts`.
-- [ ] Finish `scripts/check-template-routes.ts` + `tests/ui/templates/templateRouteContract.test.ts`.
-- [ ] Confirm all `app/<slug>/page.tsx` files use new `@/` or relative paths to `ui/` + `logic/`.
+- [x] Refactor `layout.tsx` to shell allowlist; add `scripts/check-layout-shell.ts`.
+- [x] Finish `scripts/check-template-routes.ts` + `tests/ui/templates/templateRouteContract.test.ts`.
+- [x] Confirm all `app/<slug>/page.tsx` files use new `@/` or relative paths to `ui/` + `logic/`.
 
 ### Phase 7 — enforcement bundle + residual docs/tooling
 

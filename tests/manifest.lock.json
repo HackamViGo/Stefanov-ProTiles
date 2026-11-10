@@ -112,6 +112,11 @@
       "added": "2026-11-09"
     },
     {
+      "path": "tests/gates/layoutShellContract.test.ts",
+      "sha256": "1a13b214c6a3a0da82c0cdd6fc08ebcff05816f008cd66e061c300a0e594cc75",
+      "added": "2026-11-10"
+    },
+    {
       "path": "tests/gates/logicLayoutContract.test.ts",
       "sha256": "03091b7e099cdf4a8c27f68fbfcb0c2d7c12412f7208335d8f8f65ce256d878d",
       "added": "2026-11-09"
@@ -188,12 +193,12 @@
     },
     {
       "path": "tests/ui/templates/templateRouteContract.test.ts",
-      "sha256": "0f6bd6cd17d5eb4e312d8632ca3f6f938fec0625126a9799f2d1766a20fdcc02",
+      "sha256": "2ee93b4858214de5a9d57991a52bc76dbefa19aed7f263a7993731468a8a7b2d",
       "added": "2026-11-10"
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-10T00:34:55.547Z",
-    "reason": "Phase 5: register ui contract tests"
+    "approvedAt": "2026-11-10T00:38:28.090Z",
+    "reason": "Phase 6 layout shell and template route gates"
   }
 }
