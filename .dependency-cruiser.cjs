@@ -77,6 +77,14 @@ module.exports = {
       },
     },
     {
+      name: "calculator-molecules-no-molecule-tsx",
+      severity: SEV,
+      comment:
+        "A calculator molecule does not import another molecule component. Shared .ts helpers in the same folder stay allowed. The organism composes molecules.",
+      from: { path: "^src/ui/components/molecules/calculator/" },
+      to: { path: "^src/ui/components/molecules/calculator/.+\\.tsx$" },
+    },
+    {
       name: "organisms-no-upward",
       severity: SEV,
       comment: "An organism does not import templates.",
@@ -179,8 +187,11 @@ module.exports = {
     {
       name: "only-logic-reads-files",
       severity: SEV,
-      comment: "Files are read only in src/logic (readContentJson).",
-      from: { path: "^src", pathNot: "^src/logic/" },
+      comment: "Files are read only in src/logic/shared/readContentJson.ts.",
+      from: {
+        path: "^src",
+        pathNot: "^src/logic/shared/readContentJson\\.ts$",
+      },
       to: { dependencyTypes: ["core"], path: "^(node:)?(fs|path)(/|$)" },
     },
     {

@@ -8,8 +8,8 @@
       "note": "one-time post-mount read of theme external store"
     },
     {
-      "file": "src/ui/components/molecules/calculator/CategoryIcon.tsx",
-      "line": 26,
+      "file": "src/ui/components/molecules/calculator/CalculatorCategoryPicker.tsx",
+      "line": 24,
       "kind": "eslint-disable-next-line",
       "note": "optional owner SVG uses img fallback"
     }

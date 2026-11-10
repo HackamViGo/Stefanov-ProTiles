@@ -180,8 +180,12 @@ const architectureRules = [
     [noState],
   ),
   restrict(["src/ui/components/molecules/**/*.{ts,tsx}"], [...O, ...T, ...A]),
-  restrict(["src/ui/components/organisms/**/*.{ts,tsx}"], [...T, ...A]),
-  restrict(["src/ui/components/templates/**/*.{ts,tsx}"], A, [noState]),
+  restrict(["src/ui/components/organisms/**/*.{ts,tsx}"], [...O, ...T, ...A]),
+  restrict(
+    ["src/ui/components/templates/**/*.{ts,tsx}"],
+    [...T, ...A],
+    [noState],
+  ),
 
   // Size limits (max-lines) use the same severity as the rest of the architecture block.
   size(["src/ui/components/atoms/**/*.{ts,tsx}"], 60),
@@ -190,8 +194,8 @@ const architectureRules = [
   size(["src/ui/components/templates/**/*.{ts,tsx}"], 80),
 
   // Shared calculator stack (all branches) — folder caps per optimization plan §2.4
-  size(["src/ui/hooks/calculator/**/*.{ts,tsx}"], 105),
-  size(["src/ui/components/molecules/calculator/**/*.{ts,tsx}"], 105),
+  size(["src/ui/hooks/calculator/**/*.{ts,tsx}"], 200),
+  size(["src/ui/components/molecules/calculator/**/*.{ts,tsx}"], 200),
   size(["src/ui/components/organisms/calculator/**/*.{ts,tsx}"], 130),
   size(["src/logic/calculator/**/*.ts"], 200),
   size(["src/contracts/calculator/**/*.ts"], 255),

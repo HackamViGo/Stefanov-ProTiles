@@ -12,8 +12,8 @@ Folder-scoped **file** and **function** caps apply only under calculator paths (
 
 | Glob                                        | `max-lines` (file) | `max-lines-per-function` |
 | ------------------------------------------- | ------------------ | ------------------------ |
-| `src/ui/hooks/calculator/**`                | 105                | 75 (`.ts` only)          |
-| `src/ui/components/molecules/calculator/**` | 105                | 130 (`.tsx`)             |
+| `src/ui/hooks/calculator/**`                | 200                | 75 (`.ts` only)          |
+| `src/ui/components/molecules/calculator/**` | 200                | 130 (`.tsx`)             |
 | `src/ui/components/organisms/calculator/**` | 130                | 130 (`.tsx`)             |
 | `src/logic/calculator/**`                   | 200                | 70                       |
 | `src/contracts/calculator/**`               | 255                | 80                       |

@@ -25,25 +25,25 @@ Enforced in `eslint.config.mjs`. Line counts use ESLint options `skipBlankLines:
 
 ## Global defaults (architecture block)
 
-| Glob                                                                    | `max-lines` (file)                                           |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `src/ui/components/atoms/**`                                              | 60                                                           |
+| Glob                                                                       | `max-lines` (file)                                           |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `src/ui/components/atoms/**`                                               | 60                                                           |
 | `src/ui/components/molecules/**` (non-calculator paths match generic glob) | 100                                                          |
-| `src/ui/components/organisms/**` (non-calculator)                         | 160                                                          |
-| `src/ui/components/templates/**`                                        | 80                                                           |
-| `src/**` (catch-all in typed block)                                     | 300 file; 60 per function (`.ts`); 150 per function (`.tsx`) |
+| `src/ui/components/organisms/**` (non-calculator)                          | 160                                                          |
+| `src/ui/components/templates/**`                                           | 80                                                           |
+| `src/**` (catch-all in typed block)                                        | 300 file; 60 per function (`.ts`); 150 per function (`.tsx`) |
 
 Calculator paths below are **additional** overrides; they do not relax limits outside their globs.
 
 ## Calculator stack overrides
 
-| Glob                                     | `max-lines` (file) | `max-lines-per-function` |
-| ---------------------------------------- | ------------------ | ------------------------ |
-| `src/ui/hooks/calculator/**`             | 105                | 75 (`.ts` only)          |
-| `src/ui/components/molecules/calculator/**` | 105             | 130 (`.tsx`)             |
-| `src/ui/components/organisms/calculator/**` | 130             | 130 (`.tsx`)             |
-| `src/logic/calculator/**`                | 200                | 70                       |
-| `src/contracts/calculator/**`            | 255                | 80                       |
+| Glob                                        | `max-lines` (file) | `max-lines-per-function` |
+| ------------------------------------------- | ------------------ | ------------------------ |
+| `src/ui/hooks/calculator/**`                | 200                | 75 (`.ts` only)          |
+| `src/ui/components/molecules/calculator/**` | 200                | 130 (`.tsx`)             |
+| `src/ui/components/organisms/calculator/**` | 130                | 130 (`.tsx`)             |
+| `src/logic/calculator/**`                   | 200                | 70                       |
+| `src/contracts/calculator/**`               | 255                | 80                       |
 
 Policy authority: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md).
 

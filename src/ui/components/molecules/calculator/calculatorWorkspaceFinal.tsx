@@ -3,36 +3,74 @@
  */
 "use client";
 
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
 import type { FlowDefinition } from "@/contracts/calculator/flow";
+import { finalOfferEmptyMessageBg } from "@/contracts/calculator/finalOfferEmptyMessage";
 import type {
-  FlowViewModel,
   EstimateViewModel,
+  FlowViewModel,
 } from "@/contracts/calculator/viewModels";
-import type { CalculatorDisplayLabels } from "@/contracts/calculator/catalog";
 import type {
   CalculatorFinalChannelsCopy,
   CalculatorPageViewModel,
 } from "@/contracts/calculator/calculatorPage";
 import { useCalculatorContactChannels } from "@/ui/hooks/calculator/channels/useCalculatorContactChannels";
-import { ContactChooser } from "./ContactChooser";
-import { FinalOffer } from "./FinalOffer";
+import { Button } from "../../atoms/Button";
+
+function ContactChooser(props: {
+  whatsAppLabelBg: string;
+  viberLabelBg: string;
+  phoneLabelBg: string;
+  disabled: boolean;
+  onWhatsApp: () => void;
+  onViber: () => void;
+  onPhone: () => void;
+}): ReactElement {
+  return (
+    <div className="calculator-final__channels">
+      <Button
+        variant="secondary"
+        type="button"
+        disabled={props.disabled}
+        onClick={props.onWhatsApp}
+      >
+        {props.whatsAppLabelBg}
+      </Button>
+      <Button
+        variant="secondary"
+        type="button"
+        disabled={props.disabled}
+        onClick={props.onViber}
+      >
+        {props.viberLabelBg}
+      </Button>
+      <Button
+        variant="secondary"
+        type="button"
+        disabled={props.disabled}
+        onClick={props.onPhone}
+      >
+        {props.phoneLabelBg}
+      </Button>
+    </div>
+  );
+}
 
 /**
  * Renders the final offer screen when the wizard completes.
  *
- * @param props - Flow, estimate, labels, channels, and callbacks.
+ * @param props - Flow, estimate, labels, channels, and the offer panel slot.
  */
 export function CalculatorWorkspaceFinal(props: {
   flow: FlowViewModel;
   flowDefinition: FlowDefinition;
   answers: FlowAnswers;
   estimate: EstimateViewModel;
-  badgeLabels: CalculatorDisplayLabels["badges"];
   moreLinesSuffixBg: string;
   finalChannels: CalculatorFinalChannelsCopy;
   contactPhone: CalculatorPageViewModel["contactPhone"];
+  renderOffer: (estimate: EstimateViewModel, footer: ReactNode) => ReactNode;
   onRestart: () => void;
   onInquiry: () => void;
 }): ReactElement {
@@ -45,39 +83,71 @@ export function CalculatorWorkspaceFinal(props: {
     summaryHeaderTemplateBg: props.finalChannels.channelSummaryHeaderBg,
     summaryTotalTemplateBg: props.finalChannels.channelSummaryTotalBg,
   });
+  const included = props.estimate.lines.filter(
+    (line) => line.group === "included",
+  );
+  const hasTotal = props.estimate.totalLabelBg !== undefined;
+  const showEmptySlot = !hasTotal && included.length === 0;
+  const emptyOfferBg = finalOfferEmptyMessageBg({
+    flow: props.flowDefinition,
+    answers: props.answers,
+    showEmptySlot,
+    emptyOfferBg: props.flow.finalBg.emptyOfferBg,
+    priorityOfferBg: props.flow.finalBg.priorityOfferBg,
+  });
+  const estimateForPanel: EstimateViewModel = {
+    ...props.estimate,
+    emptyOfferBg,
+  };
+  const disabled = !channels.canUseChannels;
+  const footer = (
+    <div className="calculator-final__footer">
+      <div className="calculator-offer__actions calculator-offer__actions--final">
+        <Button variant="primary" isCta type="button" onClick={props.onInquiry}>
+          {props.flow.finalBg.inquiryCtaBg}
+        </Button>
+        <Button
+          variant="secondary"
+          type="button"
+          disabled={disabled}
+          onClick={() => {
+            channels.openPhotosHandoff();
+          }}
+        >
+          {props.finalChannels.photosSendLabelBg}
+        </Button>
+      </div>
+      <ContactChooser
+        whatsAppLabelBg={props.finalChannels.channelWhatsAppLabelBg}
+        viberLabelBg={props.finalChannels.channelViberLabelBg}
+        phoneLabelBg={props.finalChannels.channelPhoneLabelBg}
+        disabled={disabled}
+        onWhatsApp={() => {
+          channels.openWhatsApp();
+        }}
+        onViber={() => {
+          channels.openViber();
+        }}
+        onPhone={() => {
+          channels.openPhone();
+        }}
+      />
+      <div className="calculator-final__restart">
+        <Button variant="text" type="button" onClick={props.onRestart}>
+          {props.flow.finalBg.restartBg}
+        </Button>
+      </div>
+    </div>
+  );
 
   return (
-    <FinalOffer
-      flow={props.flow}
-      flowDefinition={props.flowDefinition}
-      answers={props.answers}
-      estimate={props.estimate}
-      badgeLabels={props.badgeLabels}
-      moreLinesSuffixBg={props.moreLinesSuffixBg}
-      photosSendLabelBg={props.finalChannels.photosSendLabelBg}
-      channelsDisabled={!channels.canUseChannels}
-      channelChooser={
-        <ContactChooser
-          whatsAppLabelBg={props.finalChannels.channelWhatsAppLabelBg}
-          viberLabelBg={props.finalChannels.channelViberLabelBg}
-          phoneLabelBg={props.finalChannels.channelPhoneLabelBg}
-          disabled={!channels.canUseChannels}
-          onWhatsApp={() => {
-            channels.openWhatsApp();
-          }}
-          onViber={() => {
-            channels.openViber();
-          }}
-          onPhone={() => {
-            channels.openPhone();
-          }}
-        />
-      }
-      onPhotosSend={() => {
-        channels.openPhotosHandoff();
-      }}
-      onRestart={props.onRestart}
-      onInquiry={props.onInquiry}
-    />
+    <div className="calculator-layout calculator-layout--final">
+      <div className="calculator-final__shell">
+        <h1 className="calculator-final__title" id="calculator-final-heading">
+          {props.flow.finalBg.titleBg}
+        </h1>
+        {props.renderOffer(estimateForPanel, footer)}
+      </div>
+    </div>
   );
 }

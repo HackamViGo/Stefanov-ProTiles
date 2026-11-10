@@ -33,7 +33,7 @@
     },
     {
       "path": "tests/audit/routeScope.test.ts",
-      "sha256": "f0a587668d0c403d15a302263146eb402b56bca82b0a252ed9956ec3576d7c7d",
+      "sha256": "a319404fee8b88188631fa1e0dd2f7cf7a8cf82d04777c1ae38c5ca2c4eb791b",
       "added": "2026-11-10"
     },
     {
@@ -58,7 +58,7 @@
     },
     {
       "path": "tests/contracts/calculator/enforcementCoverage.test.ts",
-      "sha256": "3b360f6e5afb7b7f85ad359cd0f842d9f989176d5d7feeeeee33c1d4d3cb95f6",
+      "sha256": "e03114cce99491ae850e4801f4a7b203f77768e5d452c90ae8a25436485283b3",
       "added": "2026-11-10"
     },
     {
@@ -92,19 +92,34 @@
       "added": "2026-11-09"
     },
     {
+      "path": "tests/contracts/calculator/resolveStepNudgeGroups.test.ts",
+      "sha256": "2dee960bc85dfd373027307ccf92d4b0034576ad450424e1c2fc0c9c0c3929fa",
+      "added": "2026-11-10"
+    },
+    {
       "path": "tests/contracts/calculator/stepAnnounce.test.ts",
       "sha256": "6a5b61a4f943c0844e1f9870ff1076cb820fce711ac4635289e2aef761e4a404",
       "added": "2026-11-09"
     },
     {
+      "path": "tests/contracts/calculator/stepGroupSatisfaction.test.ts",
+      "sha256": "733c14514856660ff18d343bdd86dfef60cb9cb4dee23c7787b437dc93e28ec8",
+      "added": "2026-11-10"
+    },
+    {
       "path": "tests/contracts/checkContractsLayout.test.ts",
-      "sha256": "32716997fd0165a2d572b1ae6118390896bc5cd311c65bc1357fc4f15e4b3418",
+      "sha256": "1d30ae461d746a0cdd2ba3fc65d256b97355274cf0968a3e6d45f94612847ec2",
       "added": "2026-11-10"
     },
     {
       "path": "tests/gates/appRoutesContract.test.ts",
-      "sha256": "a08880319ac4a00cbceb3d0e62df4959ca9feb23c24ccf157f84ddc5f938ef67",
+      "sha256": "bf524934fe32a1ac3c86c7b222571cbae32005064c3c9c441edb6f018be97adc",
       "added": "2026-11-09"
+    },
+    {
+      "path": "tests/gates/calculatorStackLimits.test.ts",
+      "sha256": "25f3390eacb2ec91bc56773040058851e5ec85ca8839c9225d1b31eddad82e3d",
+      "added": "2026-11-10"
     },
     {
       "path": "tests/gates/checkBypassAnnotations.test.ts",
@@ -113,12 +128,12 @@
     },
     {
       "path": "tests/gates/checkContentLayout.test.ts",
-      "sha256": "02e10b753e1db88a7b3a39b6b0b6c115b159234db70385fe40dbfb9955340a46",
+      "sha256": "ea6376018a6a2a1aa3319af28cf662e489d58934f4e847062aaeb71149460f71",
       "added": "2026-11-10"
     },
     {
       "path": "tests/gates/checkCoverageFloor.test.ts",
-      "sha256": "d9150b4c37d30c485bb00d42ae757e51d1415e9175daa9247cfcbda3bf31b1c2",
+      "sha256": "0148846ce2bb9f9806b9413943d1d707771639d85b7648e727700f30d3d0986d",
       "added": "2026-11-10"
     },
     {
@@ -128,7 +143,7 @@
     },
     {
       "path": "tests/gates/contractsLayoutContract.test.ts",
-      "sha256": "3a116413fe067bb09dc0775ad433378219226340be46f6644fc3ed2189546104",
+      "sha256": "941a214e842761241e49c13fc0101704bf389830e6d7ca0282ec7e8b49d90378",
       "added": "2026-11-10"
     },
     {
@@ -153,7 +168,7 @@
     },
     {
       "path": "tests/gates/validateFrontmatter.test.ts",
-      "sha256": "551e269413ca564ba34f6951b7552b04df5ae32060c05ca9adc94f3e894c4367",
+      "sha256": "00d6328b4001c182ba77925fe9f13aa6906abdfd0078be89cd59828442c03b6c",
       "added": "2026-11-10"
     },
     {
@@ -187,6 +202,11 @@
       "added": "2026-11-10"
     },
     {
+      "path": "tests/logic/calculator/interiorFormatStep.test.ts",
+      "sha256": "a60c3a4f86f184e929c67d239d041b1072f7247ec8b6c1b382f3b439f5b8c7fb",
+      "added": "2026-11-10"
+    },
+    {
       "path": "tests/logic/calculator/parseFlow.test.ts",
       "sha256": "e653ab312a025d3711cbadc568fc9ccb6c4b3e02cc2fbacf6d67e82701de96cb",
       "added": "2026-11-10"
@@ -198,7 +218,7 @@
     },
     {
       "path": "tests/logic/checkLogicLayout.test.ts",
-      "sha256": "fdf213031b8ab96043a6d1815827caa55347cb8d0b916f7ba19b1d59c8f7fdcd",
+      "sha256": "790f3b0612c5aa10c33877b80c32964d231a73db5aa7472f8f7e9291c2602a5b",
       "added": "2026-11-10"
     },
     {
@@ -228,17 +248,17 @@
     },
     {
       "path": "tests/ui/placement/ctaBannerPlacementContract.test.ts",
-      "sha256": "3bd69eeb44023c5153325d3747b7dc34f35aaec2e07335212f3d6f7e77fe5ec2",
+      "sha256": "9c842b3dd7795ae025fe95c3ef07a52e954ba0671c00d9008ee62f5cc7798f73",
       "added": "2026-11-10"
     },
     {
       "path": "tests/ui/templates/templateRouteContract.test.ts",
-      "sha256": "76c79a65a6e41729730fed94674a75453e2fe64eda9d8223849bcf33797c724b",
+      "sha256": "72a4361990bf619ce1dbc928f557b20e7a8e46e6c73eea7b2ae10fe4c3b9d9bc",
       "added": "2026-11-10"
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-10T04:01:26.809Z",
-    "reason": "post-migration hygiene: gate and check-script unit tests"
+    "approvedAt": "2026-11-10T15:46:13.074Z",
+    "reason": "Register calculator molecule boundary gate."
   }
 }

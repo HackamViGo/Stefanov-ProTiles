@@ -22,7 +22,8 @@ export function OptionGroup(props: {
       <legend className="sr-only">{props.questionBg}</legend>
     );
   const count = props.group.options.length;
-  const thirds = count === 3 || count === 6 ? " calculator-options--thirds" : "";
+  const thirds =
+    count === 3 || count === 6 ? " calculator-options--thirds" : "";
   return (
     <fieldset className="calculator-group">
       {legend}

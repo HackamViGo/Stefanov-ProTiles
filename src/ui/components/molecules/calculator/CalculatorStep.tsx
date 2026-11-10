@@ -3,40 +3,74 @@
  */
 
 import type { ReactElement } from "react";
-import type { FlowViewModel } from "@/contracts/calculator/viewModels";
-import type { FlowAnswers } from "@/contracts/calculator/answers";
 import { Button } from "../../atoms/Button";
 import { ProgressBar } from "../../atoms/ProgressBar";
-import { OptionGroup } from "./OptionGroup";
-import { StepNavigation } from "./StepNavigation";
-import { CalculatorStepOptionCards } from "./calculatorStepOptionCards";
+import type { CalculatorStepProps } from "./calculatorStepTypes";
+
+function StepNavigation(props: {
+  canGoBack: boolean;
+  canGoNext: boolean;
+  showNext: boolean;
+  backLabelBg: string;
+  nextLabelBg: string;
+  nextHint?: string;
+  onBack: () => void;
+  onNext: () => void;
+}): ReactElement {
+  const hintId = "calculator-next-hint";
+  return (
+    <div className="calculator-step__nav">
+      {props.canGoBack ? (
+        <Button variant="secondary" type="button" onClick={props.onBack}>
+          {props.backLabelBg}
+        </Button>
+      ) : (
+        <span className="calculator-step__nav-spacer" />
+      )}
+      {props.showNext ? (
+        <Button
+          variant="primary"
+          type="button"
+          disabled={!props.canGoNext}
+          aria-describedby={
+            props.nextHint !== undefined && !props.canGoNext
+              ? hintId
+              : undefined
+          }
+          onClick={props.onNext}
+        >
+          {props.nextLabelBg}
+        </Button>
+      ) : (
+        <span className="calculator-step__nav-spacer" />
+      )}
+      {props.showNext && props.nextHint !== undefined && !props.canGoNext ? (
+        <p className="calculator-step__nav-hint" id={hintId} role="status">
+          {props.nextHint}
+        </p>
+      ) : null}
+    </div>
+  );
+}
 
 /**
  * Renders the active step card.
  *
  * @param props - Step view model, answers, and navigation handlers.
  */
-export function CalculatorStep(props: {
-  flow: FlowViewModel;
-  step: FlowViewModel["steps"][number];
-  answers: FlowAnswers;
-  quantityValues: Record<string, string>;
-  quantityErrorBg: string;
-  backLabelBg: string;
-  nextLabelBg: string;
-  canGoBack: boolean;
-  canGoNext: boolean;
-  onSelect: (groupId: string, optionId: string, exclusive: boolean) => void;
-  onQuantity: (optionId: string, value: string | null) => void;
-  onEscape: (escapeId: string) => void;
-  onBack: () => void;
-  onNext: () => void;
-  offerShortcutLabelBg: string;
-  onOfferShortcut: () => void;
-}): ReactElement {
+export function CalculatorStep(props: CalculatorStepProps): ReactElement {
   const stepNumber = props.step.index + 1;
+  const escapeSelected = props.answers.escapes.includes(
+    props.step.escape?.id ?? "",
+  );
+  const escapeClassName = escapeSelected
+    ? "calculator-escape calculator-escape--selected"
+    : "calculator-escape";
   return (
-    <section className="calculator-step" aria-labelledby="calculator-step-title">
+    <section
+      className="calculator-step"
+      aria-labelledby="calculator-step-title"
+    >
       <Button
         variant="text"
         type="button"
@@ -51,33 +85,19 @@ export function CalculatorStep(props: {
         total={props.flow.stepCount}
         ariaLabel={`${String(stepNumber)} / ${String(props.flow.stepCount)}`}
       />
-      <h2 id="calculator-step-title" className="calculator-step__question" tabIndex={-1}>
+      <h2
+        id="calculator-step-title"
+        className="calculator-step__question"
+        tabIndex={-1}
+      >
         {props.step.questionBg}
       </h2>
       {props.step.hintBg !== undefined ? (
         <p className="calculator-step__hint">{props.step.hintBg}</p>
       ) : null}
-      {props.step.groups.map((group) => (
-        <OptionGroup key={group.id} group={group} questionBg={props.step.questionBg}>
-          <CalculatorStepOptionCards
-            group={group}
-            step={props.step}
-            answers={props.answers}
-            quantityValues={props.quantityValues}
-            quantityErrorBg={props.quantityErrorBg}
-            onSelect={props.onSelect}
-            onQuantity={props.onQuantity}
-          />
-        </OptionGroup>
-      ))}
+      {props.children}
       {props.step.escape !== undefined ? (
-        <div
-          className={`calculator-escape${
-            props.answers.escapes.includes(props.step.escape.id)
-              ? " calculator-escape--selected"
-              : ""
-          }`}
-        >
+        <div className={escapeClassName}>
           <span className="calculator-option__check" aria-hidden />
           <Button
             variant="text"
