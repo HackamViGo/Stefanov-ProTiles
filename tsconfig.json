@@ -23,9 +23,7 @@
     "forceConsistentCasingInFileNames": true,
     "types": ["node"],
     "paths": {
-      "@/*": ["./src/*"],
-      "@/ui/*": ["./src/ui/*"],
-      "@/logic/*": ["./src/logic/*"]
+      "@/*": ["./src/*"]
     },
     "incremental": true,
     "tsBuildInfoFile": "./node_modules/.cache/tsc/tsconfig.tsbuildinfo",

@@ -1,7 +1,8 @@
 /**
- * @file DESIGN-SYSTEM.md — rejects hex and rgb outside src/ui/CSS/tokens.css.
- * Extends stylelint-config-standard. declaration-no-important stays on.
- * Unknown CSS custom properties fail the build (csstools plugin).
+ * @file DESIGN-SYSTEM.md — rejects hex and rgb outside src/ui/CSS/tokens.css
+ * and src/ui/CSS/tokens/**. Extends stylelint-config-standard.
+ * declaration-no-important stays on except src/ui/CSS/site/base.css
+ * (prefers-reduced-motion). Unknown CSS custom properties fail the build.
  */
 
 import { readFileSync } from "node:fs";
@@ -24,11 +25,7 @@ const config = {
   defaultSeverity: "error",
   extends: ["stylelint-config-standard"],
   plugins: ["stylelint-value-no-unknown-custom-properties"],
-  ignoreFiles: [
-    "**/node_modules/**",
-    "**/.next/**",
-    "**/.cursor/**",
-  ],
+  ignoreFiles: ["**/node_modules/**", "**/.next/**", "**/.cursor/**"],
   rules: {
     "at-rule-no-unknown": [
       true,
@@ -47,6 +44,8 @@ const config = {
     "declaration-no-important": true,
     "color-no-hex": true,
     "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla"],
+    // Prettier owns notation and empty lines. Class-pattern and specificity
+    // rules fight Tailwind utility selectors in this codebase.
     "selector-max-class": null,
     "selector-class-pattern": null,
     "import-notation": null,
@@ -76,13 +75,14 @@ const config = {
     {
       files: ["src/ui/CSS/site/**/*.css"],
       rules: {
-        "function-disallowed-list": null,
-        "color-no-hex": null,
-        "declaration-no-important": null,
         "media-feature-range-notation": null,
         "no-duplicate-selectors": null,
         "property-no-vendor-prefix": null,
       },
+    },
+    {
+      files: ["src/ui/CSS/site/base.css"],
+      rules: { "declaration-no-important": null },
     },
   ],
 };

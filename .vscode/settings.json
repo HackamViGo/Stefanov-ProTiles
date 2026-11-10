@@ -5,10 +5,22 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   },
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "typescript.validate.enable": true,
+  "typescript.tsserver.experimental.enableProjectDiagnostics": true,
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
   "js/ts.preferences.importModuleSpecifierEnding": "minimal",
+  "eslint.enable": true,
+  "eslint.run": "onType",
   "eslint.useFlatConfig": true,
+  "eslint.probe": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
   "eslint.validate": [
     "javascript",
     "javascriptreact",
@@ -21,9 +33,13 @@
     }
   ],
   "css.validate": false,
+  "stylelint.enable": true,
   "stylelint.validate": ["css", "postcss", "tailwindcss"],
+  "markdownlint.run": "onType",
+  "markdownlint.lintWorkspaceGlobs": "**/*.{md,mdc,markdown}",
   "files.associations": {
-    "*.css": "tailwindcss"
+    "*.css": "tailwindcss",
+    "*.mdc": "markdown"
   },
   "tailwindCSS.experimental.configFile": "src/ui/CSS/globals.css",
   "files.exclude": {
@@ -55,7 +71,7 @@
   "[css]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
-  "files.autoSave": "off",
+  "files.autoSave": "afterDelay",
   "prettier.requireConfig": true,
   "prettier.documentSelectors": ["**/*.css"],
   "[tailwindcss]": {
@@ -63,5 +79,8 @@
   },
   "[mermaid]": {
     "editor.defaultFormatter": "onlyutkarsh.mermaid-diagram-lens"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   }
 }

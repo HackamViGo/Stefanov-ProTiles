@@ -4,8 +4,13 @@ node_modules
 dist
 coverage
 
-# Lockfile (generated)
+# Lockfile and Next generated types
 pnpm-lock.yaml
+next-env.d.ts
+
+# Scratch and agent task trees
+.scratch
+.superpowers
 
 # Large or generated trees
 public

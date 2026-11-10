@@ -11,7 +11,7 @@ Detect-only checks for design tokens and site CSS architecture. **Never writes C
 | `scanCssOwnership.ts`  | Non-footer selectors hosted inside `footer.css` `@media` blocks                                                                                                              |
 | `cssOwnershipTypes.ts` | Finding types + formatter for ownership scan                                                                                                                                 |
 | `run-design-tokens.ts` | CLI entry — runs both scanners, prints report, exits `1` if any finding                                                                                                      |
-| `check-unused.mjs`     | PurgeCSS: unused selectors in `src/ui/CSS/site/*.css`                                                                                                                         |
+| `check-unused.mjs`     | PurgeCSS: unused selectors in `src/ui/CSS/site/*.css`                                                                                                                        |
 
 Token rules are partitioned so the same issue is never counted twice (e.g. site `rgb()` ≠ themes charcoal/black `rgb()`).
 

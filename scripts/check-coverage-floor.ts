@@ -97,7 +97,9 @@ export function listEnforcedFiles(
   policy: CoveragePolicy,
 ): string[] {
   const candidates: string[] = [];
-  const roots = new Set(policy.includeGlobs.map((glob) => rootFromIncludeGlob(glob)));
+  const roots = new Set(
+    policy.includeGlobs.map((glob) => rootFromIncludeGlob(glob)),
+  );
   for (const root of roots) {
     walkTypeScript(repoRoot, root, candidates);
   }
@@ -113,8 +115,8 @@ function linePctForFile(
   summary: IstanbulSummary,
   repoRelative: string,
 ): number {
-  const key = Object.keys(summary).find(
-    (entry) => entry.replace(/\\/g, "/").endsWith(repoRelative),
+  const key = Object.keys(summary).find((entry) =>
+    entry.replace(/\\/g, "/").endsWith(repoRelative),
   );
   if (!key) return 0;
   const row = summary[key];
@@ -149,7 +151,9 @@ export function findCoverageShortfalls(
       `missing ${summaryPath} — run pnpm run test:coverage before check-coverage-floor`,
     );
   }
-  const summary = JSON.parse(readFileSync(summaryFull, "utf8")) as IstanbulSummary;
+  const summary = JSON.parse(
+    readFileSync(summaryFull, "utf8"),
+  ) as IstanbulSummary;
   const enforced = listEnforcedFiles(repoRoot, policy);
   const shortfalls: CoverageShortfall[] = [];
 
@@ -173,10 +177,7 @@ export function assertCoverageFloor(repoRoot: string = process.cwd()): void {
   const shortfalls = findCoverageShortfalls(repoRoot);
   if (shortfalls.length > 0) {
     const lines = shortfalls
-      .map(
-        (s) =>
-          `${s.file}: ${s.pct.toFixed(1)}% < ${String(s.floor)}%`,
-      )
+      .map((s) => `${s.file}: ${s.pct.toFixed(1)}% < ${String(s.floor)}%`)
       .join("\n");
     fail(`line coverage below floor:\n${lines}`);
   }

@@ -76,8 +76,10 @@ export function extractImportSources(source: string): string[] {
  * @param layoutPath - Path label used in error text.
  * @param source - Root layout TSX source.
  */
-export function assertLayoutShellSource(layoutPath: string, source: string): void {
-
+export function assertLayoutShellSource(
+  layoutPath: string,
+  source: string,
+): void {
   if (source.match(/PageTemplate/)) {
     fail("layout must not reference *PageTemplate components");
   }

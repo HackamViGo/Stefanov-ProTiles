@@ -4,6 +4,9 @@
   "exitCode": 1,
   "ignore": [
     "**/node_modules/**",
+    "**/.next/**",
+    "**/coverage/**",
+    "**/.tmp/**",
     "**/.cursor/**",
     "**/docs/**",
     "**/public/**",

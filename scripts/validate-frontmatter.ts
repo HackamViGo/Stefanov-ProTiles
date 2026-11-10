@@ -14,10 +14,11 @@ const SKIP_DIRS = new Set([
   "node_modules",
   "dist",
   "coverage",
-  /** Scratch / review trees — not project docs; may contain third-party SKILL.md without doc frontmatter. */
+  /** Scratch, review, and agent task trees — not project docs. */
   ".tmp",
   ".USER",
   ".scratch",
+  ".superpowers",
 ]);
 
 /** Local-only plan snapshots (root `.gitignore` → `docs/plan/archive/`). */
@@ -60,7 +61,9 @@ export function isFrontmatterExempt(rel: string): boolean {
   if (path.basename(rel) === "README.md") return true;
   if (rel === ".cursor" || rel.startsWith(".cursor/")) return true;
   if (rel === ".artefacts" || rel.startsWith(".artefacts/")) return true;
-  return rel === DOCS_PLAN_ARCHIVE.slice(0, -1) || rel.startsWith(DOCS_PLAN_ARCHIVE);
+  return (
+    rel === DOCS_PLAN_ARCHIVE.slice(0, -1) || rel.startsWith(DOCS_PLAN_ARCHIVE)
+  );
 }
 
 function walk(dir: string): string[] {

@@ -42,13 +42,5 @@
     "trust": "content/home/trust-points.json",
     "testimonials": "content/home/testimonials.json",
     "footer": "content/site/footer.json"
-  },
-  "mayImport": {
-    "atoms": ["atoms", "theme"],
-    "molecules": ["atoms", "theme"],
-    "organisms": ["atoms", "molecules", "theme"],
-    "templates": ["organisms", "theme"],
-    "pages": ["pages", "templates", "theme", "logic"],
-    "logic": ["logic", "data"]
   }
 }

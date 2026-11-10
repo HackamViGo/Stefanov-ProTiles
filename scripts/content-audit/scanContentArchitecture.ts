@@ -78,9 +78,7 @@ export function scanContentArchitecture(repoRoot: string): AuditFinding[] {
 
   const uiFiles = listFilesUnder(srcRoot, [".tsx"]).filter((file) => {
     const path = rel(repoRoot, file);
-    return (
-      path.startsWith("src/ui/components/") || path.startsWith("src/app/")
-    );
+    return path.startsWith("src/ui/components/") || path.startsWith("src/app/");
   });
 
   for (const file of uiFiles) {

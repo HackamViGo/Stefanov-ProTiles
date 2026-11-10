@@ -1,13 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": [
-    "scripts/*.ts",
-    "src/app/**/*.{ts,tsx}",
-    "src/logic/**/*.ts",
-    "src/contracts/**/*.ts",
-    "src/ui/**/*.{ts,tsx}",
-    "tests/**/*.test.ts",
-  ],
+  "entry": ["scripts/**/*.ts", "src/app/**/*.{ts,tsx}", "tests/**/*.test.ts"],
   "project": ["scripts/**/*.ts", "src/**/*.{ts,tsx}", "src/**/*.css"],
   "treatConfigHintsAsErrors": true,
   "ignore": [],

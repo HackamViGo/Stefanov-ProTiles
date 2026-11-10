@@ -124,7 +124,9 @@ export function scanBypassAnnotations(repoRoot: string): BypassFinding[] {
  *
  * @param repoRoot - Repository root (defaults to cwd).
  */
-export function assertBypassAnnotations(repoRoot: string = process.cwd()): void {
+export function assertBypassAnnotations(
+  repoRoot: string = process.cwd(),
+): void {
   const findings = scanBypassAnnotations(repoRoot);
   if (findings.length > 0) {
     const detail = findings
