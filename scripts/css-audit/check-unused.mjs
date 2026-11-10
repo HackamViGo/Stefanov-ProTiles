@@ -11,7 +11,7 @@ const root = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../..",
 );
-const siteCssDir = path.join(root, "src/theme/site");
+const siteCssDir = path.join(root, "src/ui/CSS/site");
 
 const cssFiles = readdirSync(siteCssDir)
   .filter((name) => name.endsWith(".css"))
@@ -20,7 +20,7 @@ const cssFiles = readdirSync(siteCssDir)
 const results = await new PurgeCSS().purge({
   content: [
     path.join(root, "src/**/*.{ts,tsx,js,jsx}"),
-    path.join(root, "src/app/globals.css"),
+    path.join(root, "src/ui/CSS/globals.css"),
   ],
   css: cssFiles,
   rejected: true,

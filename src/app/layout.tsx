@@ -9,7 +9,7 @@ import { SiteShellTemplate } from "../components/templates/SiteShellTemplate";
 import { loadSiteChrome } from "../site/chrome/loadSiteChrome";
 import { loadSiteMeta } from "../site/chrome/loadSiteMeta";
 import { themeBootScript } from "../hooks/useThemeChoice";
-import "./globals.css";
+import "../ui/CSS/globals.css";
 
 const inter = Inter({
   subsets: ["latin", "cyrillic"],

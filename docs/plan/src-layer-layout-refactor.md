@@ -606,10 +606,10 @@ Each phase ends in **one atomic commit** with **`pnpm run check`** green. Any `g
 
 ### Phase 2 — `ui/CSS/` + path aliases
 
-- [ ] `git mv src/theme` → `src/ui/CSS` (reconcile entry files: `tokens.css`, `tokens/`, `site/`).
-- [ ] Move `app/globals.css` → `ui/CSS/globals.css`; fix `@import`s; update `layout.tsx`.
-- [ ] TS paths `@/ui/*`, `@/logic/*` in `tsconfig` (keep `@/*` → `src/*`); grep-replace **`theme/`** imports only — **not** `components/` until Phase 5.
-- [ ] Update `scripts/css-audit/**` and `project.config.json` `ui.theme` paths.
+- [x] `git mv src/theme` → `src/ui/CSS` (reconcile entry files: `tokens.css`, `tokens/`, `site/`).
+- [x] Move `app/globals.css` → `ui/CSS/globals.css`; fix `@import`s; update `layout.tsx`.
+- [x] TS paths `@/ui/*`, `@/logic/*` in `tsconfig` (keep `@/*` → `src/*`); grep-replace **`theme/`** imports only — **not** `components/` until Phase 5.
+- [x] Update `scripts/css-audit/**` and `project.config.json` `ui.theme` paths.
 
 ### Phase 3 — `logic/` migration
 

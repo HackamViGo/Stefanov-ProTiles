@@ -92,6 +92,11 @@
       "added": "2026-11-09"
     },
     {
+      "path": "tests/gates/cssEntryContract.test.ts",
+      "sha256": "848dc6044555ce9a9fda030e468b9c2b13abae7e848c0fe05724b39771b666e5",
+      "added": "2026-11-10"
+    },
+    {
       "path": "tests/gates/homeRewriteContract.test.ts",
       "sha256": "d45853a79745c3d82e1d13907afc35dc0dfa161e086355cd00caad2a823ef8ee",
       "added": "2026-11-09"
@@ -163,7 +168,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-09T23:57:33.494Z",
-    "reason": "Phase 1 homeRewriteContract gate"
+    "approvedAt": "2026-11-10T00:04:15.202Z",
+    "reason": "Phase 2: add cssEntryContract gate"
   }
 }

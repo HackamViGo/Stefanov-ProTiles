@@ -201,7 +201,7 @@ module.exports = {
       name: "theme-does-not-read-data",
       severity: SEV,
       comment: "Theme is CSS only; it does not import Data.",
-      from: { path: "^src/theme" },
+      from: { path: "^src/ui/CSS" },
       to: { path: "^content/" },
     },
     {

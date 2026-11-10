@@ -1,9 +1,9 @@
 {
   "src": "src",
   "ui": {
-    "theme": "src/theme",
-    "tokens": "src/theme/tokens.css",
-    "brand": "src/theme/site/brand.css",
+    "theme": "src/ui/CSS",
+    "tokens": "src/ui/CSS/tokens.css",
+    "brand": "src/ui/CSS/site/brand.css",
     "atoms": "src/components/atoms",
     "molecules": "src/components/molecules",
     "organisms": "src/components/organisms",

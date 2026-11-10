@@ -28,7 +28,7 @@ type TokenDef = {
 export function scanDesignTokens(
   rootDir: string = process.cwd(),
 ): DesignTokenFinding[] {
-  const themeDir = path.join(rootDir, "src/theme");
+  const themeDir = path.join(rootDir, "src/ui/CSS");
   const tokensDir = path.join(themeDir, "tokens");
   const siteDir = path.join(themeDir, "site");
 
@@ -148,7 +148,7 @@ function findUnusedTokens(
   const byName = new Map<string, TokenDef>();
   for (const def of defs) {
     const existing = byName.get(def.name);
-    if (!existing || def.file.includes("theme/tokens/")) {
+    if (!existing || def.file.includes("ui/CSS/tokens/")) {
       byName.set(def.name, def);
     }
   }

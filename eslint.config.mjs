@@ -67,7 +67,7 @@ const UI_NO_LOGIC_OR_DATA = [
 ];
 const NO_CONTENT_IMPORT = UI_NO_LOGIC_OR_DATA.slice(1);
 const NO_UI_IN_LOGIC = {
-  group: ["**/components/**", "**/hooks/**", "**/theme/**", "**/app/**"],
+  group: ["**/components/**", "**/hooks/**", "**/ui/CSS/**", "**/app/**"],
   message: "Logic does not know about UI.",
 };
 const NO_REACT_IN_LOGIC = [

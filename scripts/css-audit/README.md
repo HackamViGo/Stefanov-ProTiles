@@ -11,7 +11,7 @@ Detect-only checks for design tokens and site CSS architecture. **Never writes C
 | `scanCssOwnership.ts`  | Non-footer selectors hosted inside `footer.css` `@media` blocks                                                                                                              |
 | `cssOwnershipTypes.ts` | Finding types + formatter for ownership scan                                                                                                                                 |
 | `run-design-tokens.ts` | CLI entry — runs both scanners, prints report, exits `1` if any finding                                                                                                      |
-| `check-unused.mjs`     | PurgeCSS: unused selectors in `src/theme/site/*.css`                                                                                                                         |
+| `check-unused.mjs`     | PurgeCSS: unused selectors in `src/ui/CSS/site/*.css`                                                                                                                         |
 
 Token rules are partitioned so the same issue is never counted twice (e.g. site `rgb()` ≠ themes charcoal/black `rgb()`).
 
@@ -32,7 +32,7 @@ pnpm run test:audit
 
 ## When to run
 
-- After any change under `src/theme/tokens/` or `src/theme/site/`
+- After any change under `src/ui/CSS/tokens/` or `src/ui/CSS/site/`
 - Before committing theme/CSS work
 - Not part of `pnpm run check` today — run explicitly (or via `test:audit`)
 
@@ -42,6 +42,6 @@ pnpm run test:audit
 2. Implement detection in the matching `scan*.ts` (detection only).
 3. Keep partitions: do not flag the same literal under two rules.
 4. Confirm RED with a known bad case, then fix CSS until GREEN.
-5. Keep `src/theme/tokens/README.md` in sync if token catalogue semantics change.
+5. Keep `src/ui/CSS/tokens/README.md` in sync if token catalogue semantics change.
 
-Related docs: `src/theme/tokens/README.md`.
+Related docs: `src/ui/CSS/tokens/README.md`.

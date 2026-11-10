@@ -1,5 +1,5 @@
 /**
- * @file DESIGN-SYSTEM.md — rejects hex and rgb outside src/theme/tokens.css.
+ * @file DESIGN-SYSTEM.md — rejects hex and rgb outside src/ui/CSS/tokens.css.
  * Extends stylelint-config-standard. declaration-no-important stays on.
  * Unknown CSS custom properties fail the build (csstools plugin).
  */
@@ -14,9 +14,9 @@ const tree = JSON.parse(
 );
 
 const tokenPropertyFiles = [
-  path.join(root, "src/theme/tokens/primitives.css"),
-  path.join(root, "src/theme/tokens/scale.css"),
-  path.join(root, "src/theme/tokens/themes.css"),
+  path.join(root, "src/ui/CSS/tokens/primitives.css"),
+  path.join(root, "src/ui/CSS/tokens/scale.css"),
+  path.join(root, "src/ui/CSS/tokens/themes.css"),
 ];
 
 /** @type {import('stylelint').Config} */
@@ -65,7 +65,7 @@ const config = {
   },
   overrides: [
     {
-      files: [tree.ui.tokens, "src/theme/tokens/**/*.css"],
+      files: [tree.ui.tokens, "src/ui/CSS/tokens/**/*.css"],
       rules: {
         "color-no-hex": null,
         "function-disallowed-list": null,
@@ -75,7 +75,7 @@ const config = {
       },
     },
     {
-      files: ["src/theme/site/**/*.css"],
+      files: ["src/ui/CSS/site/**/*.css"],
       rules: {
         "function-disallowed-list": null,
         "color-no-hex": null,

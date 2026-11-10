@@ -16,7 +16,7 @@ import type { CssOwnershipFinding } from "./cssOwnershipTypes";
 export function scanCssOwnership(
   rootDir: string = process.cwd(),
 ): CssOwnershipFinding[] {
-  const footerFile = path.join(rootDir, "src/theme/site/footer.css");
+  const footerFile = path.join(rootDir, "src/ui/CSS/site/footer.css");
   return findFooterHostsForeignMedia(footerFile, rootDir);
 }
 
