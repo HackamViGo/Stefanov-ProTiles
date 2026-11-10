@@ -1,11 +1,37 @@
+# Owner secrets (local key + scripts; never commit)
 .USER/
+
+# Dependencies
 node_modules/
+
+# Next.js build / cache
 .next/
+out/
+dist/
+
+# Vitest coverage (check:coverage output)
+coverage/
+
+# TypeScript incremental
 *.tsbuildinfo
-.tmp/
+
+# Local agent / IDE / scratch (see AGENTS.md)
 .agent/
 .cursor/
 .scratch/
+.tmp/
 .artefacts/
-calculator-kit/
+
+# Local plan snapshots
 docs/plan/archive/
+
+# Environment — commit only .env.example
+.env
+.env*.local
+
+# Vercel project link metadata (local)
+.vercel/
+
+# OS noise
+.DS_Store
+Thumbs.db

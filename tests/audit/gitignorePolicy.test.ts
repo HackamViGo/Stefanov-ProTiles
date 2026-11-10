@@ -9,9 +9,13 @@ import { describe, expect, it } from "vitest";
 /** Repo roots that must stay out of git (see root .gitignore). */
 const LOCAL_ONLY_DIRS = [
   ".agent/",
+  ".artefacts/",
   ".cursor/",
+  ".scratch/",
+  ".tmp/",
   ".USER/",
-  "calculator-kit/",
+  "coverage/",
+  "docs/plan/archive/",
 ] as const;
 
 describe("gitignore policy", () => {

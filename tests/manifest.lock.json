@@ -23,7 +23,7 @@
     },
     {
       "path": "tests/audit/gitignorePolicy.test.ts",
-      "sha256": "755588da25ee6702f5f491fbaad3aa907fd3b427bc8e56e42e6ed079ac908596",
+      "sha256": "2b82f86b0d1e4ab8116109e78b943802bc27093bca5797821c82e154d0402431",
       "added": "2026-11-09"
     },
     {
@@ -203,7 +203,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-10T00:57:40.319Z",
-    "reason": "clear hook failure ledger"
+    "approvedAt": "2026-11-10T02:13:39.984Z",
+    "reason": "remove calculator-kit refs"
   }
 }
