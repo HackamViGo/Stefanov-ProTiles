@@ -25,7 +25,7 @@
   "files.associations": {
     "*.css": "tailwindcss"
   },
-  "tailwindCSS.experimental.configFile": "src/app/globals.css",
+  "tailwindCSS.experimental.configFile": "src/ui/CSS/globals.css",
   "files.exclude": {
     "**/.git": true,
     "**/.next": true,
