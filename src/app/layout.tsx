@@ -6,8 +6,8 @@ import type { ReactElement, ReactNode } from "react";
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import { SiteShellTemplate } from "../components/templates/SiteShellTemplate";
-import { loadSiteChrome } from "../site/chrome/loadSiteChrome";
-import { loadSiteMeta } from "../site/chrome/loadSiteMeta";
+import { loadSiteChrome } from "../logic/site/loadSiteChrome";
+import { loadSiteMeta } from "../logic/site/loadSiteMeta";
 import { themeBootScript } from "../hooks/useThemeChoice";
 import "../ui/CSS/globals.css";
 

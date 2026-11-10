@@ -28,7 +28,7 @@ const TYPED_FILES = [
 // `no-restricted-imports` option set through `imports()`, which always includes
 // the shared base (fs/path ban, no deep relative imports).
 
-const READ_FILES_ONLY_IN = "src/site/shared/readContentJson.ts";
+const READ_FILES_ONLY_IN = "src/logic/shared/readContentJson.ts";
 const FS_MODULES = [
   "fs",
   "fs/promises",
@@ -55,9 +55,9 @@ const DEEP_RELATIVE = {
 };
 const UI_NO_LOGIC_OR_DATA = [
   {
-    group: ["**/site/**"],
+    group: ["**/logic/**"],
     message:
-      "UI never imports from src/site (including types). Use src/contracts.",
+      "UI never imports from src/logic (including types). Use src/contracts.",
   },
   {
     group: ["**/content/**"],
@@ -192,7 +192,7 @@ const architectureRules = [
   size(["src/hooks/calculator/**/*.{ts,tsx}"], 105),
   size(["src/components/molecules/calculator/**/*.{ts,tsx}"], 105),
   size(["src/components/organisms/calculator/**/*.{ts,tsx}"], 130),
-  size(["src/site/calculator/**/*.ts"], 200),
+  size(["src/logic/calculator/**/*.ts"], 200),
   size(["src/contracts/calculator/**/*.ts"], 255),
 
   // Complexity in UI
@@ -229,7 +229,7 @@ const architectureRules = [
     rules: imports({
       patterns: [
         {
-          group: [...NO_UI_IN_LOGIC.group, "**/site/**"],
+          group: [...NO_UI_IN_LOGIC.group, "**/logic/**"],
           message: "Contracts import no UI, Logic, or app code.",
         },
       ],
@@ -238,7 +238,7 @@ const architectureRules = [
 
   // Logic: no React and no UI; fs/path only in readContentJson.ts
   {
-    files: ["src/site/**/*.{ts,tsx}"],
+    files: ["src/logic/**/*.{ts,tsx}"],
     rules: imports({ paths: NO_REACT_IN_LOGIC, patterns: [NO_UI_IN_LOGIC] }),
   },
   {
@@ -348,7 +348,7 @@ export default defineConfig([
     },
   },
   {
-    files: ["src/site/calculator/**/*.ts"],
+    files: ["src/logic/calculator/**/*.ts"],
     rules: {
       "max-lines-per-function": [
         "error",

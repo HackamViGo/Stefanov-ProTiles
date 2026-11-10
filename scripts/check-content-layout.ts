@@ -9,7 +9,7 @@ import {
   CONTENT_ROOT_ALLOWLIST,
   CONTENT_TOP_DIRS,
   EXPECTED_JSON_PATHS,
-} from "../tests/site/content/contentLayoutContract";
+} from "../tests/logic/content/contentLayoutContract";
 
 const repoRoot = process.cwd();
 
@@ -19,7 +19,7 @@ type WhitelistEntry = {
   also_loaded_by: string[];
 };
 
-const SCAN_GLOBS = ["src/site", "tests", "scripts/content-audit"] as const;
+const SCAN_GLOBS = ["src/logic", "tests", "scripts/content-audit"] as const;
 
 const CONTENT_READ =
   /readContentJson\(\s*["'`](content\/[^"'`]+)["'`]\s*\)|readFileSync\(\s*["'`](content\/[^"'`]+)["'`]/g;

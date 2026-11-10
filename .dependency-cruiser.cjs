@@ -120,7 +120,7 @@ module.exports = {
       severity: SEV,
       comment: "Contracts do not import Logic (no fs, no loaders).",
       from: { path: "^src/contracts" },
-      to: { path: "^src/site" },
+      to: { path: "^src/logic" },
     },
 
     // ── UI ↔ Logic ↔ Data ──────────────────────────────────
@@ -130,14 +130,14 @@ module.exports = {
       comment:
         "UI does not call Logic. Data arrives via props, contracts, or server actions.",
       from: { path: "^src/(components|hooks)" },
-      to: { path: "^src/site", dependencyTypesNot: ["type-only"] },
+      to: { path: "^src/logic", dependencyTypesNot: ["type-only"] },
     },
     {
       name: "ui-types-from-logic",
       severity: SEV,
       comment: "UI does not take types from Logic — use src/contracts.",
       from: { path: "^src/(components|hooks)" },
-      to: { path: "^src/site", dependencyTypes: ["type-only"] },
+      to: { path: "^src/logic", dependencyTypes: ["type-only"] },
     },
     {
       name: "app-no-logic",
@@ -148,7 +148,7 @@ module.exports = {
         path: "^src/app",
         pathNot: APP_LOGIC_GATE,
       },
-      to: { path: "^src/site", dependencyTypesNot: ["type-only"] },
+      to: { path: "^src/logic", dependencyTypesNot: ["type-only"] },
     },
     {
       name: "ui-no-app",
@@ -164,14 +164,14 @@ module.exports = {
       name: "logic-no-ui",
       severity: SEV,
       comment: "Logic does not know about UI.",
-      from: { path: "^src/site" },
+      from: { path: "^src/logic" },
       to: { path: "^src/(components|hooks|theme|app)" },
     },
     {
       name: "logic-no-react",
       severity: SEV,
       comment: "Logic is plain TypeScript, without React or Next UI.",
-      from: { path: "^src/site" },
+      from: { path: "^src/logic" },
       to: {
         path: "(^|node_modules/)(react|react-dom|next)(/|$)",
       },
@@ -179,16 +179,16 @@ module.exports = {
     {
       name: "only-logic-reads-files",
       severity: SEV,
-      comment: "Files are read only in src/site (readContentJson).",
-      from: { path: "^src", pathNot: "^src/site/" },
+      comment: "Files are read only in src/logic (readContentJson).",
+      from: { path: "^src", pathNot: "^src/logic/" },
       to: { dependencyTypes: ["core"], path: "^(node:)?(fs|path)(/|$)" },
     },
     {
       name: "only-logic-reads-content-json",
       severity: SEV,
       comment: "Only Logic may import readContentJson.",
-      from: { pathNot: "^src/site/" },
-      to: { path: "^src/site/shared/readContentJson" },
+      from: { pathNot: "^src/logic/" },
+      to: { path: "^src/logic/shared/readContentJson" },
     },
     {
       name: "no-content-json-in-ui",
@@ -210,6 +210,20 @@ module.exports = {
       comment: "page/layout uses only templates and loaders.",
       from: { path: "^src/app/.*(page|layout)\\.tsx$" },
       to: { path: "^src/components/(atoms|molecules|organisms)" },
+    },
+    {
+      name: "no-legacy-site-tree",
+      severity: SEV,
+      comment: "src/site was replaced by src/logic in Phase 3.",
+      from: { path: "^src/site" },
+      to: {},
+    },
+    {
+      name: "no-imports-to-legacy-site",
+      severity: SEV,
+      comment: "Do not import from src/site after Phase 3.",
+      from: {},
+      to: { path: "^src/site" },
     },
   ],
 

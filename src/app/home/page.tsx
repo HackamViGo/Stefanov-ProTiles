@@ -5,8 +5,8 @@
 import type { ReactElement } from "react";
 import type { Metadata } from "next";
 import { HomePageTemplate } from "../../components/templates/HomePageTemplate";
-import { loadDocumentTitle } from "../../site/chrome/loadSiteMeta";
-import { loadHomePage } from "../../site/marketing/loadHomePage";
+import { loadDocumentTitle } from "../../logic/site/loadSiteMeta";
+import { loadHomePage } from "../../logic/home/loadHomePage";
 
 /** Supplies the document title for the public home page in site chrome. */
 export function generateMetadata(): Metadata {

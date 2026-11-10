@@ -23,8 +23,8 @@
     "media": "public/media"
   },
   "logic": {
-    "root": "src/site",
-    "inquiry": "src/site/inquiry"
+    "root": "src/logic",
+    "inquiry": "src/logic/contacts"
   },
   "data": {
     "root": "content",

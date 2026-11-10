@@ -5,8 +5,8 @@
 import type { ReactElement } from "react";
 import type { Metadata } from "next";
 import { ServicesPageTemplate } from "../../components/templates/ServicesPageTemplate";
-import { loadDocumentTitle } from "../../site/chrome/loadSiteMeta";
-import { loadServicesPage } from "../../site/marketing/loadServicesPage";
+import { loadDocumentTitle } from "../../logic/site/loadSiteMeta";
+import { loadServicesPage } from "../../logic/services/loadServicesPage";
 
 /** Supplies the document title for the services page in site chrome. */
 export function generateMetadata(): Metadata {

@@ -613,12 +613,12 @@ Each phase ends in **one atomic commit** with **`pnpm run check`** green. Any `g
 
 ### Phase 3 — `logic/` migration
 
-- [ ] `git mv src/site → src/logic` then subfolder moves per map (incl. `logic/home/`).
-- [ ] **`parsePagesData`** → `logic/shared/`; **`parseServicesData`** split to `logic/services/parseServicesData.ts`; remove monolithic `parseHomeData.ts` after split ([Locked decisions](#locked-decisions-do-not-reopen-during-migration)).
-- [ ] Pricing catalog stack under **`logic/shared/`** (not `contracts/`, not `logic/site/`).
-- [ ] Update `project.config.json` `logic.root` → `src/logic`.
-- [ ] Fix **all** imports: `app/**`, `tests/**`, `scripts/content-audit/**`, `scripts/check-content-layout.ts` globs.
-- [ ] Add `scripts/check-logic-layout.ts` + vitest contract under `tests/logic/`.
+- [x] `git mv src/site → src/logic` then subfolder moves per map (incl. `logic/home/`).
+- [x] **`parsePagesData`** → `logic/shared/`; **`parseServicesData`** split to `logic/services/parseServicesData.ts`; remove monolithic `parseHomeData.ts` after split ([Locked decisions](#locked-decisions-do-not-reopen-during-migration)).
+- [x] Pricing catalog stack under **`logic/shared/`** (not `contracts/`, not `logic/site/`).
+- [x] Update `project.config.json` `logic.root` → `src/logic`.
+- [x] Fix **all** imports: `app/**`, `tests/**`, `scripts/content-audit/**`, `scripts/check-content-layout.ts` globs.
+- [x] Add `scripts/check-logic-layout.ts` + vitest contract under `tests/logic/`.
 
 ### Phase 4 — `contracts/` migration
 

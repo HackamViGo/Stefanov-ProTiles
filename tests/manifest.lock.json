@@ -112,63 +112,68 @@
       "added": "2026-11-09"
     },
     {
-      "path": "tests/site/calculator/bathroomRegression.test.ts",
-      "sha256": "979a1d6a6912d7fa810e40843bec6236251f510a72f1586236880cc2bbbc0563",
-      "added": "2026-11-09"
+      "path": "tests/logic/calculator/bathroomRegression.test.ts",
+      "sha256": "bfc759e340d09c1643faff4d9f889d3f5e7647a360bc6b6017b5bb8db6ea2e47",
+      "added": "2026-11-10"
     },
     {
-      "path": "tests/site/calculator/buildCalculatorDisplayLabels.test.ts",
-      "sha256": "fe685d5f28991d91b6722c697a0d104cbc792b57bd20211f050418a6723f4f97",
-      "added": "2026-11-09"
+      "path": "tests/logic/calculator/buildCalculatorDisplayLabels.test.ts",
+      "sha256": "ce4f152aa1b326652cd48574758f625f3a14107498c9d4f446ae7b16b11b1978",
+      "added": "2026-11-10"
     },
     {
-      "path": "tests/site/calculator/buildFlowViewModel.test.ts",
-      "sha256": "261363d00fd90e7e3a61a7cc09c4359475e1a063cfec82cf7b661502c5e90578",
-      "added": "2026-11-09"
+      "path": "tests/logic/calculator/buildFlowViewModel.test.ts",
+      "sha256": "690f2b7f3982c15327ecf1e7d8f9bffb07cde95d711c4a6af92fb064162de78f",
+      "added": "2026-11-10"
     },
     {
-      "path": "tests/site/calculator/estimateFlow.test.ts",
+      "path": "tests/logic/calculator/estimateFlow.test.ts",
       "sha256": "4d4d84b251df851253433ee8ed7070cb40c33c2c9524dc93623fac590d1066c0",
-      "added": "2026-11-09"
+      "added": "2026-11-10"
     },
     {
-      "path": "tests/site/calculator/flowContent.test.ts",
-      "sha256": "e3a5e1b153001bc7ab99becd214c543ad6f4a78ff8e94d605c0588f8de687afb",
-      "added": "2026-11-09"
+      "path": "tests/logic/calculator/flowContent.test.ts",
+      "sha256": "3a4a09a73c7ba3c7dcc2c4374725bd075e9e2d8faccd244af95cb14ea386b574",
+      "added": "2026-11-10"
     },
     {
-      "path": "tests/site/calculator/parseFlow.test.ts",
-      "sha256": "7fd179551914a07346fcb1db134d4484b63e3dbbc9c095840bae0c2b0a6b67a1",
-      "added": "2026-11-09"
+      "path": "tests/logic/calculator/parseFlow.test.ts",
+      "sha256": "e653ab312a025d3711cbadc568fc9ccb6c4b3e02cc2fbacf6d67e82701de96cb",
+      "added": "2026-11-10"
     },
     {
-      "path": "tests/site/calculator/recomputeEstimate.test.ts",
-      "sha256": "44dd0bca4ed017ff69931c79c6130a1f9290d77a31f5fab4354c7eb59c9f36d2",
-      "added": "2026-11-09"
+      "path": "tests/logic/calculator/recomputeEstimate.test.ts",
+      "sha256": "47538f31fe6b2d56657332ca0898b4ceb64224e07f1eac412d85c6e73ba71a81",
+      "added": "2026-11-10"
     },
     {
-      "path": "tests/site/content/aboutUsSlugConsistency.test.ts",
+      "path": "tests/logic/checkLogicLayout.test.ts",
+      "sha256": "ff686d2d76e364e31c1c84bbe69a7f1b9ae92ff244ee56c86eb7b7ad3ee76315",
+      "added": "2026-11-10"
+    },
+    {
+      "path": "tests/logic/content/aboutUsSlugConsistency.test.ts",
       "sha256": "16f3e2732a9bca6862363d371a199659b038544937696f25e8e1f7b57f4d1e2d",
-      "added": "2026-11-09"
+      "added": "2026-11-10"
     },
     {
-      "path": "tests/site/content/contentLayout.test.ts",
-      "sha256": "287ed4496fdd054b7bd8cf2093990c2bb5bebe7f1b1c9fa791232e2a6a5b489d",
-      "added": "2026-11-09"
+      "path": "tests/logic/content/contentLayout.test.ts",
+      "sha256": "a283246ac7891d6bfb839e80a7aac5a21dc49b711ccbee8c9cc68523dcd99c76",
+      "added": "2026-11-10"
     },
     {
-      "path": "tests/site/inquiry/processInquiryCalculator.test.ts",
-      "sha256": "93ee26f7815b758f0d1fe7b3178d87595b8489fb000e2802de3cdddf85f6b9f0",
-      "added": "2026-11-09"
+      "path": "tests/logic/inquiry/processInquiryCalculator.test.ts",
+      "sha256": "d56ccc7a14d011112052d683df4e68cc3b2c969fa0808cf18761796b4ea8de51",
+      "added": "2026-11-10"
     },
     {
-      "path": "tests/site/inquiry/processInquiryValidation.test.ts",
-      "sha256": "004057deac7110811540117fcdf099228f9c07420a80a9772dc4477c705b8637",
-      "added": "2026-11-09"
+      "path": "tests/logic/inquiry/processInquiryValidation.test.ts",
+      "sha256": "5b9d17c0e8443940d3e7345153542c5a132ff731b628ab01a98735b17ee23382",
+      "added": "2026-11-10"
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-10T00:04:15.202Z",
-    "reason": "Phase 2: add cssEntryContract gate"
+    "approvedAt": "2026-11-10T00:06:50.487Z",
+    "reason": "Phase 3: lint fix checkLogicLayout test"
   }
 }

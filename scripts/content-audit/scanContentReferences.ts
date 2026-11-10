@@ -4,7 +4,7 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { PRICING_SECTION_ORDER } from "../../src/site/pricing/pricingTypes";
+import { PRICING_SECTION_ORDER } from "../../src/logic/shared/pricingTypes";
 import { listFilesUnder } from "./listFiles";
 
 /** One content reference audit hit. */

@@ -2,16 +2,16 @@
  * @file smoke-call all page and chrome loaders.
  */
 
-import { loadSiteChrome } from "../../src/site/chrome/loadSiteChrome";
-import { loadSiteMeta } from "../../src/site/chrome/loadSiteMeta";
-import { loadAboutUsPage } from "../../src/site/marketing/loadAboutUsPage";
-import { loadContactsPage } from "../../src/site/marketing/loadContactsPage";
-import { loadHomePage } from "../../src/site/marketing/loadHomePage";
-import { loadPrivacyPolicyPage } from "../../src/site/marketing/loadPrivacyPolicyPage";
-import { loadProjectsPage } from "../../src/site/marketing/loadProjectsPage";
-import { loadServicesPage } from "../../src/site/marketing/loadServicesPage";
-import { loadCalculatorPage } from "../../src/site/calculator/loadCalculatorPage";
-import { loadPriceListPage } from "../../src/site/pricing/loadPriceListPage";
+import { loadSiteChrome } from "../../src/logic/site/loadSiteChrome";
+import { loadSiteMeta } from "../../src/logic/site/loadSiteMeta";
+import { loadAboutUsPage } from "../../src/logic/about-us/loadAboutUsPage";
+import { loadContactsPage } from "../../src/logic/contacts/loadContactsPage";
+import { loadHomePage } from "../../src/logic/home/loadHomePage";
+import { loadPrivacyPolicyPage } from "../../src/logic/privacy-policy/loadPrivacyPolicyPage";
+import { loadProjectsPage } from "../../src/logic/projects/loadProjectsPage";
+import { loadServicesPage } from "../../src/logic/services/loadServicesPage";
+import { loadCalculatorPage } from "../../src/logic/calculator/loadCalculatorPage";
+import { loadPriceListPage } from "../../src/logic/price-list/loadPriceListPage";
 
 type LoaderCall = { name: string; run: () => unknown };
 

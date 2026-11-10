@@ -191,7 +191,7 @@ export function scanContentArchitecture(repoRoot: string): AuditFinding[] {
     );
   }
 
-  const chromeLoaderPath = join(srcRoot, "site/chrome/loadSiteChrome.ts");
+  const chromeLoaderPath = join(srcRoot, "logic/site/loadSiteChrome.ts");
   const chromeLoaderSource = readFileSync(chromeLoaderPath, "utf8");
   if (chromeLoaderSource.includes("as ChromeUiData")) {
     pushFinding(
