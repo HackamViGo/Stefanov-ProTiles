@@ -153,12 +153,6 @@
   box-shadow: var(--shadow-card);
 }
 
-.calculator-step__header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
 .calculator-step__eyebrow {
   margin: 0;
   color: var(--color-accent-text);
@@ -208,12 +202,6 @@
 
 .calculator-progress__segment--current {
   background: var(--gradient-gold);
-}
-
-.calculator-progress__text {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Option groups and grid ---------- */
@@ -278,17 +266,6 @@
   border-color: var(--color-accent);
   background: var(--color-control-selected);
   box-shadow: var(--shadow-control-selected);
-}
-
-.calculator-option--disabled,
-.calculator-option--disabled:hover {
-  border-color: var(--color-border);
-  background: var(--color-surface);
-  opacity: 0.55;
-}
-
-.calculator-option--disabled .calculator-option__button {
-  cursor: not-allowed;
 }
 
 .calculator-option__button {
@@ -591,26 +568,6 @@
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
-}
-
-.calculator-offer__line--flash {
-  animation: calculator-line-flash 600ms ease-out;
-}
-
-@keyframes calculator-line-flash {
-  from {
-    background: var(--color-control-selected);
-  }
-
-  to {
-    background: transparent;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .calculator-offer__line--flash {
-    animation: none;
-  }
 }
 
 .calculator-offer__more {
