@@ -1,14 +1,22 @@
 {
+  "files.eol": "\n",
+  "path-intellisense.showHiddenFiles": true,
+  "editor.formatOnPaste": true,
+  "window.autoDetectColorScheme": false,
+  "workbench.statusBar.visible": true,
+  "workbench.activityBar.location": "default",
+  "workbench.sideBar.location": "left",
+  "workbench.iconTheme": "vscode-icons",
+  "workbench.editor.limit.enabled": true,
+  "workbench.editor.wrapTabs": true,
   "editor.formatOnSave": true,
-  "editor.formatOnType": false,
+  "editor.formatOnType": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   },
-  "typescript.tsdk": "node_modules/typescript/lib",
-  "typescript.enablePromptUseWorkspaceTsdk": true,
-  "typescript.validate.enable": true,
-  "typescript.tsserver.experimental.enableProjectDiagnostics": true,
+  "js/ts.validate.enabled": true,
+  "js/ts.tsserver.experimental.enableProjectDiagnostics": true,
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
   "js/ts.preferences.importModuleSpecifierEnding": "minimal",
@@ -36,7 +44,13 @@
   "stylelint.enable": true,
   "stylelint.validate": ["css", "postcss", "tailwindcss"],
   "markdownlint.run": "onType",
-  "markdownlint.lintWorkspaceGlobs": "**/*.{md,mdc,markdown}",
+  "markdownlint.lintWorkspaceGlobs": [
+    "**/*.{md,mdc,mkd,mdwn,mdown,markdown,markdn,mdtxt,mdtext,workbook}",
+    "!**/*.code-search",
+    "!**/.git",
+    "!**/.next",
+    "!**/node_modules"
+  ],
   "files.associations": {
     "*.css": "tailwindcss",
     "*.mdc": "markdown"
@@ -53,6 +67,7 @@
     "**/pnpm-lock.yaml": true,
     "**/.USER": true
   },
+  "json.schemaDownload.enable": true,
   "[json]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },

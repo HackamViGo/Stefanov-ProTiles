@@ -156,7 +156,7 @@
 .calculator-step__eyebrow {
   margin: 0;
   color: var(--color-accent-text);
-  font-size: var(--text-xs);
+  font-size: clamp(0.9375rem, 1.15vw, 1.125rem);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -477,6 +477,15 @@
   text-align: right;
 }
 
+.calculator-step__nav-hint--error {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.calculator-group--error .calculator-group__title {
+  color: var(--color-danger);
+}
+
 .calculator-step__nav-spacer {
   flex: 1;
 }
@@ -727,17 +736,7 @@
   margin-top: var(--space-4);
 }
 
-/* ---------- Mobile shortcut and bar ---------- */
-.calculator-offer-shortcut {
-  align-self: flex-start;
-}
-
-@media (width >= 1024px) {
-  .calculator-offer-shortcut {
-    display: none;
-  }
-}
-
+/* ---------- Mobile offer bar ---------- */
 .calculator-offer-bar {
   position: sticky;
   inset-inline: 0;

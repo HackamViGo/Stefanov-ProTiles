@@ -9,6 +9,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   buildManifestFromDisk,
+  listManifestDiskProblems,
+  manifestSignatureMatches,
   resolveTestRegistryApproveKey,
   writeManifestFile,
   writeSignature,
@@ -18,6 +20,21 @@ import {
 const repoRoot = process.cwd();
 const CONFIRM_PHRASE = "APPROVE TEST REGISTRY";
 const MANIFEST_PATH = join("tests", "manifest.lock.json");
+
+function resolveApprovalReason(interactive: boolean): string {
+  const fromArg = process.argv
+    .slice(2)
+    .find((entry) => entry.startsWith("--reason="))
+    ?.slice("--reason=".length)
+    .trim();
+  if (fromArg !== undefined && fromArg.length >= 3) {
+    return fromArg;
+  }
+  if (interactive) {
+    return "";
+  }
+  return (process.env["TEST_REGISTRY_APPROVE_REASON"] ?? "").trim();
+}
 
 async function promptLine(question: string): Promise<string> {
   const rl = createInterface({ input, output });
@@ -46,13 +63,9 @@ async function main(): Promise<void> {
     }
   }
 
-  const reason = interactive
-    ? await promptLine("Short reason for this registry update: ")
-    : (process.env["TEST_REGISTRY_APPROVE_REASON"] ?? "").trim();
-
-  if (reason.length < 3) {
-    console.error("test-registry: approval reason is required");
-    process.exit(1);
+  let reason = resolveApprovalReason(interactive);
+  if (interactive && reason.length < 3) {
+    reason = await promptLine("Short reason for this registry update: ");
   }
 
   let previous: TestManifest | null;
@@ -62,6 +75,23 @@ async function main(): Promise<void> {
     ) as TestManifest;
   } catch {
     previous = null;
+  }
+
+  if (reason.length < 3) {
+    if (
+      previous !== null &&
+      listManifestDiskProblems(previous).length === 0 &&
+      manifestSignatureMatches(key)
+    ) {
+      process.stderr.write(
+        "test-registry: manifest and signature already current (pass --reason= to re-sign)\n",
+      );
+      return;
+    }
+    console.error(
+      "test-registry: approval reason is required (or set TEST_REGISTRY_APPROVE_REASON)",
+    );
+    process.exit(1);
   }
 
   const manifest = buildManifestFromDisk(previous, {

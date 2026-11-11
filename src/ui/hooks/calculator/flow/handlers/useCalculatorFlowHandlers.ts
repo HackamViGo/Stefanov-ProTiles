@@ -50,6 +50,7 @@ export function useCalculatorFlowHandlers(
 
   const { select, setQuantity, triggerEscape } = useCalculatorFlowAnswers({
     branchId: input.branchId,
+    answers: input.answers,
     currentStep: input.currentStep,
     flowDefinition: input.flowDefinition,
     flowDefinitions: input.flowDefinitions,
@@ -90,5 +91,6 @@ export function useCalculatorFlowHandlers(
     dismissPrompt: advance.dismissPrompt,
     nudgeGroupId: advance.nudgeGroupId,
     nudgePromptBg: advance.nudgePromptBg,
+    attemptedAdvance: advance.attemptedAdvance,
   };
 }

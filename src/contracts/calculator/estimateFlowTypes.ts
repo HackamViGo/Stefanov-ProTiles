@@ -34,8 +34,8 @@ export type CalculatorCatalogItem = {
 
 /** Display labels subset for formatting offer lines. */
 export type CalculatorDisplayLabels = {
-  /** Unit suffix labels. */
-  units: Record<CatalogUnit, string>;
+  /** Unit suffix labels (catalog units plus calculator-only cm). */
+  units: Record<CatalogUnit | "cm", string>;
   /**
    * Badge text for option cards (Bulgarian).
    * Data uses `offerBadges` in pricing-display-labels.json; map via `buildCalculatorDisplayLabels`.

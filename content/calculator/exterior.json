@@ -17,98 +17,133 @@
   },
   "steps": [
     {
-      "id": "materialAndLocation",
-      "questionBg": "Какво се полага и къде?",
-      "hintBg": "Материал и локация — Q12 за пълните списъци.",
-      "advance": "manual",
-      "requiredGroups": ["material", "location"],
-      "nextHintBg": "Изберете материал и локация.",
+      "id": "materialPick",
+      "questionBg": "Какво се полага?",
+      "hintBg": "Изберете, за да продължите.",
+      "advance": "auto",
+      "requiredGroups": [],
       "groups": [
         {
           "id": "material",
-          "titleBg": "Материал",
           "mode": "exclusive",
           "options": [
             {
               "id": "tiles",
               "kind": "choice",
               "titleBg": "Плочки / гранитогрес",
-              "descriptionBg": "Основен път за E01/E02",
-              "quantityFrom": "area"
+              "descriptionBg": "Стандартно външно лепене",
+              "branchGate": true
+            },
+            {
+              "id": "raised",
+              "kind": "choice",
+              "titleBg": "Двоен под",
+              "descriptionBg": "Сухо лепене върху опори",
+              "branchGate": true
             },
             {
               "id": "stone",
               "kind": "choice",
               "titleBg": "Естествен камък",
-              "catalogCode": "T11",
-              "quantityFrom": "area"
-            },
-            {
-              "id": "raised",
-              "kind": "choice",
-              "titleBg": "Подиум на крепежи",
-              "catalogCode": "E06",
-              "quantityFrom": "area"
-            }
-          ]
-        },
-        {
-          "id": "location",
-          "titleBg": "Къде",
-          "mode": "exclusive",
-          "options": [
-            {
-              "id": "terrace",
-              "kind": "choice",
-              "titleBg": "Тераса / балкон",
-              "quantityFrom": "area"
-            },
-            {
-              "id": "facade",
-              "kind": "choice",
-              "titleBg": "Фасада / цокъл",
-              "quantityFrom": "area"
+              "descriptionBg": "Неправилна форма",
+              "branchGate": true
             }
           ]
         }
       ]
     },
     {
-      "id": "areaAndFormat",
-      "questionBg": "Площ и формат",
-      "hintBg": "Два формата + m² — Q12.",
+      "id": "tilesObjectType",
+      "questionBg": "Тип обект",
+      "hintBg": "Къде ще се полагат плочките?",
       "advance": "manual",
-      "requiredGroups": ["exteriorFormat", "areaMeasure"],
-      "nextHintBg": "Изберете формат и въведете площ.",
+      "requiredGroups": ["objectType"],
+      "nextHintBg": "Изберете тип обект.",
+      "visibleWhen": {
+        "groupId": "material",
+        "optionIds": ["tiles"]
+      },
       "groups": [
         {
-          "id": "exteriorFormat",
-          "titleBg": "Формат",
+          "id": "objectType",
+          "titleBg": "Тип обект",
           "mode": "exclusive",
           "options": [
             {
-              "id": "formatE01",
+              "id": "objectTerrace",
               "kind": "choice",
-              "titleBg": "Външно лепене до 60×60",
-              "catalogCode": "E01",
-              "quantityFrom": "area"
+              "titleBg": "Открита тераса",
+              "branchGate": true
             },
             {
-              "id": "formatE02",
+              "id": "objectVeranda",
               "kind": "choice",
-              "titleBg": "Външно лепене 60×120",
-              "catalogCode": "E02",
-              "quantityFrom": "area"
+              "titleBg": "Веранда",
+              "branchGate": true
+            },
+            {
+              "id": "objectAroundHouse",
+              "kind": "choice",
+              "titleBg": "Плочник около къща",
+              "branchGate": true
+            },
+            {
+              "id": "objectRoofTerrace",
+              "kind": "choice",
+              "titleBg": "Покрив-тераса",
+              "branchGate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tilesFormatArea",
+      "questionBg": "Размер на плочките и площ",
+      "hintBg": "Изберете формат и въведете площ (m²).",
+      "advance": "manual",
+      "requiredGroups": ["tileFormat", "areaMeasureTiles"],
+      "nextHintBg": "Изберете формат и площ.",
+      "visibleWhen": {
+        "groupId": "material",
+        "optionIds": ["tiles"]
+      },
+      "groups": [
+        {
+          "id": "tileFormat",
+          "titleBg": "Размер",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "formatStandard",
+              "kind": "choice",
+              "titleBg": "Стандартни",
+              "descriptionBg": "30×30 / 40×40 см",
+              "branchGate": true
+            },
+            {
+              "id": "formatLarge",
+              "kind": "choice",
+              "titleBg": "Голямоформатни",
+              "descriptionBg": "60×60 / 60×120 см",
+              "branchGate": true
+            },
+            {
+              "id": "formatThinGres",
+              "kind": "choice",
+              "titleBg": "2 см гранитогрес",
+              "descriptionBg": "За лепило",
+              "branchGate": true
             }
           ]
         },
         {
-          "id": "areaMeasure",
+          "id": "areaMeasureTiles",
           "titleBg": "Площ",
           "mode": "exclusive",
           "options": [
             {
-              "id": "area",
+              "id": "areaTiles",
               "kind": "quantity",
               "titleBg": "Площ",
               "unit": "m2",
@@ -119,131 +154,419 @@
         }
       ],
       "escape": {
-        "id": "unknownArea",
+        "id": "unknownAreaTiles",
         "labelBg": "Не знам площта",
         "lineLabelBg": "Неизвестна площ — нужен оглед",
         "effect": "skip_to_final"
       }
     },
     {
-      "id": "baseAndWaterproofing",
-      "questionBg": "Основа, къртене и хидроизолация",
-      "hintBg": "Попъп за отпадъци — Q5.",
+      "id": "tilesPrepFinish",
+      "questionBg": "Подготовка и довършителни работи",
+      "hintBg": "Основа, хидроизолация и детайли — по избор.",
       "advance": "manual",
       "requiredGroups": [],
+      "visibleWhen": {
+        "groupId": "material",
+        "optionIds": ["tiles"]
+      },
       "groups": [
         {
-          "id": "baseDemolition",
-          "titleBg": "Основа и къртене",
+          "id": "tilesBasePrep",
+          "titleBg": "Основа и хидроизолация",
           "mode": "multiple",
           "options": [
             {
-              "id": "demolishWalls",
+              "id": "tilesDemolishFloor",
               "kind": "quantity",
-              "titleBg": "Демонтаж на стенни плочки",
-              "catalogCode": "R01",
+              "titleBg": "Къртене на под",
               "unit": "m2"
             },
             {
-              "id": "demolishFloor",
+              "id": "tilesDemolishScreed",
               "kind": "quantity",
-              "titleBg": "Демонтаж на подови плочки",
-              "catalogCode": "R02",
+              "titleBg": "Къртене на замазка",
               "unit": "m2"
             },
             {
-              "id": "demolishScreed",
-              "kind": "quantity",
-              "titleBg": "Къртене на стара замазка",
-              "catalogCode": "R03",
-              "unit": "m2"
+              "id": "tilesNewScreed",
+              "kind": "toggle",
+              "titleBg": "Нова замазка",
+              "descriptionBg": "Подготовка на основа"
             },
             {
-              "id": "demolitionNone",
-              "kind": "choice",
+              "id": "tilesWaterproof",
+              "kind": "toggle",
+              "titleBg": "Хидроизолация",
+              "descriptionBg": "Мембрана / течна хидро"
+            },
+            {
+              "id": "tilesDemolitionNone",
+              "kind": "toggle",
               "titleBg": "Няма нужда от къртене",
               "clearsGroup": true
             }
           ]
         },
         {
-          "id": "waterproofing",
-          "titleBg": "Хидроизолация",
+          "id": "tilesFinishing",
+          "titleBg": "Довършителни детайли",
           "mode": "multiple",
           "options": [
             {
-              "id": "membraneH06",
+              "id": "tilesPlinth",
               "kind": "toggle",
-              "titleBg": "Мембрана за тераса/балкон",
-              "catalogCode": "H06",
-              "quantityFrom": "area"
+              "titleBg": "Цокъл",
+              "descriptionBg": "Облицовка / завършване на ръбове"
             },
             {
-              "id": "tapeH02",
-              "kind": "quantity",
-              "titleBg": "Лента по ъгли",
-              "catalogCode": "H02",
-              "unit": "linear_m"
+              "id": "tilesDrains",
+              "kind": "toggle",
+              "titleBg": "Сифони",
+              "descriptionBg": "Подови / линейни сифони"
+            },
+            {
+              "id": "tilesOtherNote",
+              "kind": "toggle",
+              "titleBg": "Друго",
+              "descriptionBg": "Можете да запишете в следващата стъпка"
             }
           ]
         }
       ],
       "prompt": {
-        "id": "debris",
+        "id": "debrisTiles",
         "titleBg": "Да включим ли извозване на отпадъка?",
-        "bodyBg": "При къртене обикновено остава строителен отпадък. При „Да“ добавяме отделна позиция в офертата за извозване и такси за депо — с индивидуална стойност след уточнение.",
+        "bodyBg": "При къртене обикновено остава строителен отпадък. При „Да“ маркираме позиция за извозване — стойност след уточнение.",
         "yesBg": "Да",
         "noBg": "Не",
         "showWhen": "anyPositiveQuantity",
-        "watch": ["demolishWalls", "demolishFloor", "demolishScreed"],
+        "watch": ["tilesDemolishFloor", "tilesDemolishScreed"],
         "yesAddsLineOf": "R05"
       }
     },
     {
-      "id": "extras",
-      "questionBg": "Допълнителни детайли и условия",
-      "hintBg": "По избор.",
+      "id": "raisedAreaHeight",
+      "questionBg": "Площ и височина",
+      "hintBg": "Въведете m² и изберете денивелацията на подложката.",
       "advance": "manual",
-      "requiredGroups": [],
+      "requiredGroups": ["areaMeasureRaised", "raisedHeight"],
+      "nextHintBg": "Въведете площ и височина.",
+      "visibleWhen": {
+        "groupId": "material",
+        "optionIds": ["raised"]
+      },
       "groups": [
         {
-          "id": "additionalWorks",
-          "titleBg": "Допълнителни",
-          "mode": "multiple",
+          "id": "areaMeasureRaised",
+          "titleBg": "Площ",
+          "mode": "exclusive",
           "options": [
             {
-              "id": "plinthE04",
+              "id": "areaRaised",
               "kind": "quantity",
-              "titleBg": "Облицовка на фасаден цокъл",
-              "catalogCode": "E04",
+              "titleBg": "Площ",
               "unit": "m2",
-              "quantityFrom": "area"
-            },
-            {
-              "id": "stepsE03",
-              "kind": "toggle",
-              "titleBg": "Външни стъпала — нестандартни",
-              "catalogCode": "E03"
+              "measureId": "area",
+              "step": 0.1
             }
           ]
         },
         {
-          "id": "specialConditions",
-          "titleBg": "Специални условия",
+          "id": "raisedHeight",
+          "titleBg": "Височина",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "heightLow",
+              "kind": "choice",
+              "titleBg": "Ниска височина",
+              "descriptionBg": "2 – 5 см",
+              "branchGate": true
+            },
+            {
+              "id": "heightMid",
+              "kind": "choice",
+              "titleBg": "Средна височина",
+              "descriptionBg": "5 – 15 см",
+              "branchGate": true
+            },
+            {
+              "id": "heightHigh",
+              "kind": "choice",
+              "titleBg": "Голяма денивелация / височина",
+              "descriptionBg": "Над 15 см",
+              "branchGate": true
+            }
+          ]
+        }
+      ],
+      "escape": {
+        "id": "unknownAreaRaised",
+        "labelBg": "Не знам площта",
+        "lineLabelBg": "Неизвестна площ — нужен оглед",
+        "effect": "skip_to_final"
+      }
+    },
+    {
+      "id": "raisedBaseState",
+      "questionBg": "Състояние на основата",
+      "hintBg": "Маркирайте какво важи за обекта.",
+      "advance": "manual",
+      "requiredGroups": [],
+      "visibleWhen": {
+        "groupId": "material",
+        "optionIds": ["raised"]
+      },
+      "groups": [
+        {
+          "id": "raisedBase",
+          "titleBg": "Основа",
           "mode": "multiple",
           "options": [
             {
-              "id": "difficultAccessE05",
+              "id": "raisedHydroSlopeOk",
               "kind": "toggle",
-              "titleBg": "Усложнен достъп/геометрия",
-              "catalogCode": "E05"
+              "titleBg": "Готов хидроизолиран наклон",
+              "descriptionBg": "Основата е подготвена"
             },
             {
-              "id": "siliconeF03",
-              "kind": "quantity",
-              "titleBg": "Силикониране",
-              "catalogCode": "F03",
-              "unit": "linear_m"
+              "id": "raisedHydroRepair",
+              "kind": "toggle",
+              "titleBg": "Нужен преглед / ремонт на хидроизолация",
+              "descriptionBg": "След оглед"
+            },
+            {
+              "id": "raisedPipesBelow",
+              "kind": "toggle",
+              "titleBg": "Тръби / кабели отдолу",
+              "descriptionBg": "За скриване под плочите"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raisedSideDetails",
+      "questionBg": "Странично затваряне и детайли",
+      "hintBg": "По избор.",
+      "advance": "manual",
+      "requiredGroups": [],
+      "visibleWhen": {
+        "groupId": "material",
+        "optionIds": ["raised"]
+      },
+      "groups": [
+        {
+          "id": "raisedDetails",
+          "titleBg": "Детайли",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "raisedEdgeClose",
+              "kind": "toggle",
+              "titleBg": "Челно затваряне на бордове",
+              "descriptionBg": "Клипси / плочки"
+            },
+            {
+              "id": "raisedAroundColumns",
+              "kind": "toggle",
+              "titleBg": "Пасиране около препятствия",
+              "descriptionBg": "Колони, парапети, сифони"
+            },
+            {
+              "id": "raisedAccessHatches",
+              "kind": "toggle",
+              "titleBg": "Ревизионни плочи",
+              "descriptionBg": "Достъп под пода"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stonePlacementKind",
+      "questionBg": "Вид (къде се полага?)",
+      "hintBg": "Под или стена.",
+      "advance": "manual",
+      "requiredGroups": ["stonePlacement"],
+      "nextHintBg": "Изберете вид.",
+      "visibleWhen": {
+        "groupId": "material",
+        "optionIds": ["stone"]
+      },
+      "groups": [
+        {
+          "id": "stonePlacement",
+          "titleBg": "Вид",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "stoneFloor",
+              "kind": "choice",
+              "titleBg": "Подово полагане",
+              "descriptionBg": "Пътека / плочник",
+              "branchGate": true
+            },
+            {
+              "id": "stoneWall",
+              "kind": "choice",
+              "titleBg": "Стенна облицовка",
+              "descriptionBg": "Цокъл / фасада",
+              "branchGate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stoneThicknessArea",
+      "questionBg": "Дебелина, големина и площ",
+      "hintBg": "Ориентировъчен обхват и дебелина.",
+      "advance": "manual",
+      "requiredGroups": ["stoneAreaBand", "stoneThickness"],
+      "nextHintBg": "Изберете площ и дебелина.",
+      "visibleWhen": {
+        "groupId": "material",
+        "optionIds": ["stone"]
+      },
+      "groups": [
+        {
+          "id": "stoneAreaBand",
+          "titleBg": "Площ",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "stoneArea20",
+              "kind": "choice",
+              "titleBg": "До 20 m²",
+              "measureId": "area",
+              "measureValue": 20
+            },
+            {
+              "id": "stoneArea50",
+              "kind": "choice",
+              "titleBg": "20 – 50 m²",
+              "measureId": "area",
+              "measureValue": 50
+            },
+            {
+              "id": "stoneArea100",
+              "kind": "choice",
+              "titleBg": "50 – 100 m²",
+              "measureId": "area",
+              "measureValue": 100
+            },
+            {
+              "id": "stoneAreaOver",
+              "kind": "choice",
+              "titleBg": "Над 100 m²",
+              "descriptionBg": "Ще уточним след оглед",
+              "measureId": "area",
+              "measureValue": 100
+            }
+          ]
+        },
+        {
+          "id": "stoneThickness",
+          "titleBg": "Дебелина",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "stoneThin",
+              "kind": "choice",
+              "titleBg": "Тънък камък",
+              "descriptionBg": "1,5 – 2 см — стени и леко ходене",
+              "branchGate": true
+            },
+            {
+              "id": "stoneThick",
+              "kind": "choice",
+              "titleBg": "Дебел камък",
+              "descriptionBg": "2,5 – 4 см — натоварени пътеки и автомобили",
+              "branchGate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stoneBasePrep",
+      "questionBg": "Подготовка на основата",
+      "hintBg": "По състоянието на обекта.",
+      "advance": "manual",
+      "requiredGroups": [],
+      "visibleWhen": {
+        "groupId": "material",
+        "optionIds": ["stone"]
+      },
+      "groups": [
+        {
+          "id": "stoneBase",
+          "titleBg": "Основа",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "stoneBaseReady",
+              "kind": "choice",
+              "titleBg": "Готова бетонна повърхност",
+              "descriptionBg": "Площадка / стена",
+              "branchGate": true
+            },
+            {
+              "id": "stoneBaseNew",
+              "kind": "choice",
+              "titleBg": "Нова армирана основа",
+              "descriptionBg": "Бетон / мрежа",
+              "branchGate": true
+            },
+            {
+              "id": "stoneBaseClean",
+              "kind": "choice",
+              "titleBg": "Почистване и грунд",
+              "descriptionBg": "Пясъкоструене и грундиране",
+              "branchGate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stoneGroutSeal",
+      "questionBg": "Фугиране и запечатване",
+      "hintBg": "По избор.",
+      "advance": "manual",
+      "requiredGroups": [],
+      "visibleWhen": {
+        "groupId": "material",
+        "optionIds": ["stone"]
+      },
+      "groups": [
+        {
+          "id": "stoneFinish",
+          "titleBg": "Фуга и импрегнант",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "stoneGroutCement",
+              "kind": "choice",
+              "titleBg": "Широка циментова фуга",
+              "descriptionBg": "Стандарт",
+              "branchGate": true
+            },
+            {
+              "id": "stoneGroutDecor",
+              "kind": "choice",
+              "titleBg": "Дълбоко декоративно фугиране",
+              "descriptionBg": "Декоративен ефект",
+              "branchGate": true
+            },
+            {
+              "id": "stoneImpregnate",
+              "kind": "choice",
+              "titleBg": "Импрегнатор",
+              "descriptionBg": "Хидрофобизация — замръзване и петна",
+              "branchGate": true
             }
           ]
         }

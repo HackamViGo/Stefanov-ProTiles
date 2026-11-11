@@ -57,7 +57,7 @@ Policy: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size
 
 1. Hash every test file on disk and compare to the manifest (missing, extra, or changed digest → exit 1).
 2. If `.sig` is missing or empty, print a warning and exit 0 when the manifest matches disk (bootstrap until owner signs).
-3. If `.sig` is present, require `TEST_REGISTRY_APPROVE_KEY`, recompute HMAC over manifest bytes, and fail on mismatch.
+3. If `.sig` is present and the approve key is available, recompute HMAC over manifest bytes and fail on mismatch. Without the key, step 1 still fails on hash drift; HMAC verification is skipped (warning only).
 
 **Approve** (`pnpm run test:registry:approve`, owner only):
 

@@ -85,7 +85,6 @@ export function parseCalculatorPageCopy(
     heroLeadBg: str("heroLeadBg"),
     pickerLabelBg: str("pickerLabelBg"),
     pickerDurationBg: str("pickerDurationBg"),
-    offerShortcutLabelBg: str("offerShortcutLabelBg"),
     offerBarJumpLabelBg: str("offerBarJumpLabelBg"),
     offerBarEmptyTotalBg: str("offerBarEmptyTotalBg"),
     offerMoreLinesSuffixBg: str("offerMoreLinesSuffixBg"),

@@ -68,7 +68,7 @@
     },
     {
       "path": "tests/contracts/calculator/estimateFlowNavigation.test.ts",
-      "sha256": "deb0dc16cce70997e3222265005293570cd47d54f7d287b9f6a514c0077857be",
+      "sha256": "dc5cc702cc165dbb35f9b13bd390db3619468a6ad6214d1a5920a30fe699132b",
       "added": "2026-11-09"
     },
     {
@@ -87,6 +87,11 @@
       "added": "2026-11-09"
     },
     {
+      "path": "tests/contracts/calculator/flowStepVisibility.test.ts",
+      "sha256": "4130d9bb0dc04316b4520ff576bab49c02fcdbdd69cd174e379d4b52ac82f6e4",
+      "added": "2026-11-11"
+    },
+    {
       "path": "tests/contracts/calculator/groupSelection.test.ts",
       "sha256": "a37141ebb04b50ce7d2879560536626b5abf7a574474a02e590b5afe86b0e2eb",
       "added": "2026-11-09"
@@ -103,7 +108,7 @@
     },
     {
       "path": "tests/contracts/calculator/stepGroupSatisfaction.test.ts",
-      "sha256": "733c14514856660ff18d343bdd86dfef60cb9cb4dee23c7787b437dc93e28ec8",
+      "sha256": "a441a340be1791a00782a708de7ae52c8f3314d281dbd785d29fe4d468f96b92",
       "added": "2026-11-10"
     },
     {
@@ -208,7 +213,7 @@
     },
     {
       "path": "tests/logic/calculator/parseFlow.test.ts",
-      "sha256": "e653ab312a025d3711cbadc568fc9ccb6c4b3e02cc2fbacf6d67e82701de96cb",
+      "sha256": "5af6c69e8d4a2719d6e7b2f7fb391d1c49c3a84ce06e9c4e69b827bd702e6e4b",
       "added": "2026-11-10"
     },
     {
@@ -258,7 +263,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-10T15:46:13.074Z",
-    "reason": "Register calculator molecule boundary gate."
+    "approvedAt": "2026-11-11T01:38:12.361Z",
+    "reason": "auto advance fresh answers"
   }
 }

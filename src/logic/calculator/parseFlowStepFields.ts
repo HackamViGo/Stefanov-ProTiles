@@ -5,6 +5,7 @@
 import type {
   StepDefinition,
   StepNudgeGroup,
+  StepVisibleWhen,
 } from "../../contracts/calculator/flow";
 
 /**
@@ -53,6 +54,40 @@ export function applyOptionalStepFields(
       readNudgeGroup(item, `${stepId}.nudgeGroups[${String(index)}]`),
     );
   }
+  const visibleWhen = readVisibleWhen(record["visibleWhen"], stepId);
+  if (visibleWhen !== undefined) {
+    step.visibleWhen = visibleWhen;
+  }
+}
+
+function readVisibleWhen(
+  raw: unknown,
+  stepId: string,
+): StepVisibleWhen | undefined {
+  if (raw === undefined) {
+    return undefined;
+  }
+  if (typeof raw !== "object" || raw === null) {
+    throw new Error(`${stepId}.visibleWhen must be an object`);
+  }
+  const record = raw as Record<string, unknown>;
+  if (typeof record["groupId"] !== "string" || record["groupId"].length === 0) {
+    throw new Error(`${stepId}.visibleWhen.groupId is required`);
+  }
+  if (!Array.isArray(record["optionIds"]) || record["optionIds"].length === 0) {
+    throw new Error(
+      `${stepId}.visibleWhen.optionIds must be a non-empty array`,
+    );
+  }
+  const optionIds = record["optionIds"].filter(
+    (id): id is string => typeof id === "string" && id.length > 0,
+  );
+  if (optionIds.length === 0) {
+    throw new Error(
+      `${stepId}.visibleWhen.optionIds must be a non-empty array`,
+    );
+  }
+  return { groupId: record["groupId"], optionIds };
 }
 
 function readNudgeGroup(raw: unknown, path: string): StepNudgeGroup {

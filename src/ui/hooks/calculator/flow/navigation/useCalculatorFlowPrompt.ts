@@ -32,6 +32,7 @@ export function useCalculatorFlowPrompt(input: {
   currentStep: FlowViewModel["steps"][number] | null;
   answers: FlowAnswers;
   shouldBlockAdvanceForNudge: () => boolean;
+  markAttemptedAdvance: () => void;
   setAnswers: CalculatorWizardStateSetters["setAnswers"];
   setStepIndex: CalculatorWizardStateSetters["setStepIndex"];
   setIsFinal: CalculatorWizardStateSetters["setIsFinal"];
@@ -49,6 +50,11 @@ export function useCalculatorFlowPrompt(input: {
   );
 
   const tryAdvance = useCallback(() => {
+    if (!input.canGoNext) {
+      input.markAttemptedAdvance();
+      input.shouldBlockAdvanceForNudge();
+      return;
+    }
     if (input.shouldBlockAdvanceForNudge()) {
       return;
     }

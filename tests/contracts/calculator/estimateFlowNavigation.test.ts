@@ -5,11 +5,15 @@
 import { describe, expect, it } from "vitest";
 import type { FlowAnswers } from "../../../src/contracts/calculator/answers";
 import {
+  buildMeasures,
   resolveAutoStepAdvance,
   resolveLastStepIndex,
   selectionRequestsFinal,
 } from "../../../src/contracts/calculator/estimateFlowNavigation";
+import { emptyFlowAnswers } from "../../../src/contracts/calculator/answers";
 import { makeFlow } from "./fixtures";
+
+const emptyAnswers = emptyFlowAnswers();
 
 describe("estimateFlowNavigation", () => {
   const areaStep = makeFlow([
@@ -53,10 +57,22 @@ describe("estimateFlowNavigation", () => {
 
   it("resolveAutoStepAdvance uses the clicked option, not stale answers", () => {
     expect(
-      resolveAutoStepAdvance(areaStep, 0, "developedBand", "bandOther"),
+      resolveAutoStepAdvance({
+        flow: areaStep,
+        stepIndex: 0,
+        groupId: "developedBand",
+        pickedOptionId: "bandOther",
+        answers: emptyAnswers,
+      }),
     ).toBe("final");
     expect(
-      resolveAutoStepAdvance(areaStep, 0, "developedBand", "bandMedium"),
+      resolveAutoStepAdvance({
+        flow: areaStep,
+        stepIndex: 0,
+        groupId: "developedBand",
+        pickedOptionId: "bandMedium",
+        answers: emptyAnswers,
+      }),
     ).toBe("next");
   });
 
@@ -119,11 +135,56 @@ describe("resolveAutoStepAdvance regression", () => {
     ]);
 
     const staleWouldReadMedium = "bandMedium";
-    expect(resolveAutoStepAdvance(flow, 0, "developedBand", "bandOther")).toBe(
-      "final",
-    );
     expect(
-      resolveAutoStepAdvance(flow, 0, "developedBand", staleWouldReadMedium),
+      resolveAutoStepAdvance({
+        flow,
+        stepIndex: 0,
+        groupId: "developedBand",
+        pickedOptionId: "bandOther",
+        answers: emptyAnswers,
+      }),
+    ).toBe("final");
+    expect(
+      resolveAutoStepAdvance({
+        flow,
+        stepIndex: 0,
+        groupId: "developedBand",
+        pickedOptionId: staleWouldReadMedium,
+        answers: emptyAnswers,
+      }),
     ).toBe("next");
+  });
+
+  it("converts cm quantities into meter measures", () => {
+    const flow = makeFlow([
+      {
+        id: "dimensions",
+        questionBg: "Q",
+        advance: "manual",
+        requiredGroups: [],
+        groups: [
+          {
+            id: "measures",
+            mode: "multiple",
+            options: [
+              {
+                id: "treadWidth",
+                kind: "quantity",
+                titleBg: "Width",
+                unit: "cm",
+                measureId: "treadWidth",
+              },
+            ],
+          },
+        ],
+      },
+    ]);
+    const answers: FlowAnswers = {
+      selected: {},
+      quantities: { treadWidth: 80 },
+      escapes: [],
+      prompts: {},
+    };
+    expect(buildMeasures(flow, answers)["treadWidth"]).toBe(0.8);
   });
 });

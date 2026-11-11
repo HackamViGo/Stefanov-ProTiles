@@ -7,7 +7,7 @@ import type { PricingDisplayLabels } from "./pricingDisplayLabels";
 import { parsePricingOfferBadges } from "./parsePricingOfferBadges";
 import { PRICING_SECTION_ORDER } from "./pricingTypes";
 
-const UNIT_KEYS = ["m2", "linear_m", "item", "fixed", "percent"] as const;
+const UNIT_KEYS = ["m2", "linear_m", "item", "cm", "fixed", "percent"] as const;
 
 const CATALOG_KEYS = [
   "prefixFrom",
@@ -99,6 +99,7 @@ export function parsePricingDisplayLabels(raw: unknown): PricingDisplayLabels {
       m2: units["m2"] ?? "",
       linear_m: units["linear_m"] ?? "",
       item: units["item"] ?? "",
+      cm: units["cm"] ?? "",
       fixed: units["fixed"] ?? "",
       percent: units["percent"] ?? "",
     },

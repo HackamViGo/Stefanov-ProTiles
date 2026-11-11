@@ -10,7 +10,7 @@ export type BranchId = "bathroom" | "interior" | "exterior" | "staircase";
 export type OptionKind = "choice" | "toggle" | "quantity";
 
 /** Units allowed on quantity options in flows. */
-export type QuantityUnit = "m2" | "linear_m" | "item";
+export type QuantityUnit = "m2" | "linear_m" | "item" | "cm";
 
 /** Copy on the implicit final screen. */
 export type FinalCopy = {
@@ -52,6 +52,14 @@ export type FlowDefinition = {
   finalBg: FinalCopy;
 };
 
+/** Gates a step to one material or branch choice. */
+export type StepVisibleWhen = {
+  /** Exclusive group that gates this step. */
+  groupId: string;
+  /** Any of these selected option ids make the step visible. */
+  optionIds: string[];
+};
+
 /** One wizard step. */
 export type StepDefinition = {
   /** Unique step id in the flow. */
@@ -76,6 +84,8 @@ export type StepDefinition = {
   nudgeGroups?: StepNudgeGroup[];
   /** Optional modal after Next (e.g. debris haul). */
   prompt?: PromptDefinition;
+  /** When set, step is hidden unless the group matches. */
+  visibleWhen?: StepVisibleWhen;
 };
 
 /** One nudge before Next when a group is still empty. */
@@ -114,6 +124,8 @@ export type GroupDefinition = {
   titleBg?: string;
   /** Exclusive or multiple selection. */
   mode: "exclusive" | "multiple";
+  /** When set, every quantity option must be selected with a positive value. */
+  requireEveryQuantity?: boolean;
   /** Selectable options. */
   options: OptionDefinition[];
 };
@@ -150,6 +162,10 @@ export type OptionDefinition = {
   includedInPackage?: boolean;
   /** Multiplies priced labor on the same step (e.g. laying pattern +20%). */
   laborRateFactor?: number;
+  /** When `hide`, catalog lines still price but cards omit the hint. */
+  catalogPriceHint?: "hide";
+  /** Choice-only: routes wizard without catalog or measure on this option. */
+  branchGate?: true;
 };
 
 /** Escape control below options. */

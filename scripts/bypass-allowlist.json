@@ -9,9 +9,9 @@
     },
     {
       "file": "src/ui/components/molecules/calculator/CalculatorCategoryPicker.tsx",
-      "line": 24,
+      "line": 31,
       "kind": "eslint-disable-next-line",
-      "note": "optional owner SVG uses img fallback"
+      "note": "category PNG from public/media/categories"
     }
   ]
 }

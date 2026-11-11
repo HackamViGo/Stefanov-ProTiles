@@ -24,14 +24,14 @@ export type CalculatorStepProps = {
   canGoBack: boolean;
   /** Whether next navigation is available. */
   canGoNext: boolean;
+  /** Progress among visible steps (material branches). */
+  stepProgress?: { current: number; total: number };
+  /** User clicked Next before required groups were satisfied. */
+  attemptedAdvance: boolean;
   /** Toggles an escape choice by id. */
   onEscape: (escapeId: string) => void;
   /** Goes to the previous step. */
   onBack: () => void;
   /** Goes to the next step. */
   onNext: () => void;
-  /** Label for the jump-to-offer control. */
-  offerShortcutLabelBg: string;
-  /** Opens the offer from the step. */
-  onOfferShortcut: () => void;
 };

@@ -2,9 +2,18 @@
  * @file parseFlow validation tests (option-schema parser rules).
  */
 
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseFlow } from "../../../src/logic/calculator/parseFlow";
+import { buildCalculatorCatalog } from "../../../src/logic/calculator/buildCalculatorCatalog";
+import type { PricingCatalog } from "../../../src/logic/shared/pricingTypes";
 import { demoCatalog, fillerChoice, minimalFlowRaw } from "./fixtures";
+
+const liveCatalog = buildCalculatorCatalog(
+  JSON.parse(
+    readFileSync("content/site/list-of-prices.json", "utf8"),
+  ) as PricingCatalog,
+);
 
 describe("parseFlow", () => {
   it("accepts a minimal valid bathroom flow", () => {
@@ -420,4 +429,53 @@ describe("parseFlow", () => {
     const flow = parseFlow(raw, demoCatalog);
     expect(flow.steps[0]?.escape?.effect).toBe("add_inspection_line");
   });
+
+  it("parses exterior material branch gates and visibility", () => {
+    const flow = parseFlow(
+      JSON.parse(readFileSync("content/calculator/exterior.json", "utf8")),
+      liveCatalog,
+    );
+    const tiles = flow.steps[0]?.groups[0]?.options.find(
+      (option) => option.id === "tiles",
+    );
+    expect(tiles?.branchGate).toBe(true);
+    expect(flow.steps[1]?.visibleWhen?.optionIds).toEqual(["tiles"]);
+    expect(flow.steps[1]?.id).toBe("tilesObjectType");
+  });
+
+  it.each([
+    ["groupId", { groupId: "", optionIds: ["a"] }, /visibleWhen.groupId/],
+    ["optionIds", { groupId: "g", optionIds: [] }, /visibleWhen.optionIds/],
+  ] as const)(
+    "rejects invalid visibleWhen %s",
+    (_label, visibleWhen, pattern) => {
+      const raw = minimalFlowRaw({
+        steps: [
+          {
+            id: "s1",
+            questionBg: "Q",
+            advance: "manual",
+            requiredGroups: [],
+            visibleWhen,
+            groups: [
+              {
+                id: "g",
+                mode: "exclusive",
+                options: [
+                  {
+                    id: "a",
+                    kind: "choice",
+                    catalogCode: "B06",
+                    titleBg: "A",
+                  },
+                  fillerChoice("b", "B"),
+                ],
+              },
+            ],
+          },
+        ],
+      });
+      expect(() => parseFlow(raw, demoCatalog)).toThrow(pattern);
+    },
+  );
 });

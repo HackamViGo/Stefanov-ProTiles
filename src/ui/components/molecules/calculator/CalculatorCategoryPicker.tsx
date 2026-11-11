@@ -8,8 +8,15 @@ import type { CalculatorPageViewModel } from "@/contracts/calculator/calculatorP
 import type { BranchId } from "@/contracts/calculator/flow";
 import { Button } from "../../atoms/Button";
 
+const CATEGORY_ICON_SRC = {
+  bathroom: "/media/categories/bathtub.png",
+  interior: "/media/categories/interior-room.png",
+  exterior: "/media/categories/exterior.png",
+  staircase: "/media/categories/stairs.png",
+} as const;
+
 function CategoryIcon(props: {
-  name: "bathroom" | "interior" | "exterior" | "staircase";
+  name: keyof typeof CATEGORY_ICON_SRC;
 }): ReactElement {
   const [failed, setFailed] = useState(false);
   if (failed) {
@@ -21,10 +28,10 @@ function CategoryIcon(props: {
     );
   }
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- optional owner SVG; placeholder on error
+    // eslint-disable-next-line @next/next/no-img-element -- category PNG from public/media/categories
     <img
       className="calculator-category__icon calculator-category__icon--asset"
-      src={`/media/icons/${props.name}.svg`}
+      src={CATEGORY_ICON_SRC[props.name]}
       alt=""
       aria-hidden
       width={48}

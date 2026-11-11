@@ -6,6 +6,29 @@ import type { ReactElement } from "react";
 import { Button } from "../../atoms/Button";
 import { ProgressBar } from "../../atoms/ProgressBar";
 import type { CalculatorStepProps } from "./calculatorStepTypes";
+import { resolveCalculatorStepProgress } from "./calculatorStepProgress";
+
+function StepNavHint(props: {
+  nextHint: string;
+  showNextHintError?: boolean;
+  canGoNext: boolean;
+}): ReactElement | null {
+  const hintId = "calculator-next-hint";
+  const showError = props.showNextHintError === true && !props.canGoNext;
+  return (
+    <p
+      className={
+        showError
+          ? "calculator-step__nav-hint calculator-step__nav-hint--error"
+          : "calculator-step__nav-hint"
+      }
+      id={hintId}
+      role="status"
+    >
+      {props.nextHint}
+    </p>
+  );
+}
 
 function StepNavigation(props: {
   canGoBack: boolean;
@@ -14,10 +37,14 @@ function StepNavigation(props: {
   backLabelBg: string;
   nextLabelBg: string;
   nextHint?: string;
+  showNextHintError?: boolean;
   onBack: () => void;
   onNext: () => void;
 }): ReactElement {
   const hintId = "calculator-next-hint";
+  const showHint =
+    props.nextHint !== undefined &&
+    (!props.canGoNext || props.showNextHintError === true);
   return (
     <div className="calculator-step__nav">
       {props.canGoBack ? (
@@ -31,12 +58,7 @@ function StepNavigation(props: {
         <Button
           variant="primary"
           type="button"
-          disabled={!props.canGoNext}
-          aria-describedby={
-            props.nextHint !== undefined && !props.canGoNext
-              ? hintId
-              : undefined
-          }
+          aria-describedby={showHint ? hintId : undefined}
           onClick={props.onNext}
         >
           {props.nextLabelBg}
@@ -44,10 +66,14 @@ function StepNavigation(props: {
       ) : (
         <span className="calculator-step__nav-spacer" />
       )}
-      {props.showNext && props.nextHint !== undefined && !props.canGoNext ? (
-        <p className="calculator-step__nav-hint" id={hintId} role="status">
-          {props.nextHint}
-        </p>
+      {props.showNext && props.nextHint !== undefined && showHint ? (
+        <StepNavHint
+          nextHint={props.nextHint}
+          canGoNext={props.canGoNext}
+          {...(props.showNextHintError === true
+            ? { showNextHintError: true }
+            : {})}
+        />
       ) : null}
     </div>
   );
@@ -59,7 +85,8 @@ function StepNavigation(props: {
  * @param props - Step view model, answers, and navigation handlers.
  */
 export function CalculatorStep(props: CalculatorStepProps): ReactElement {
-  const stepNumber = props.step.index + 1;
+  const { current: stepNumber, total: stepTotal } =
+    resolveCalculatorStepProgress(props);
   const escapeSelected = props.answers.escapes.includes(
     props.step.escape?.id ?? "",
   );
@@ -71,19 +98,11 @@ export function CalculatorStep(props: CalculatorStepProps): ReactElement {
       className="calculator-step"
       aria-labelledby="calculator-step-title"
     >
-      <Button
-        variant="text"
-        type="button"
-        className="calculator-offer-shortcut"
-        onClick={props.onOfferShortcut}
-      >
-        {props.offerShortcutLabelBg}
-      </Button>
       <p className="calculator-step__eyebrow">{props.flow.finalBg.eyebrowBg}</p>
       <ProgressBar
         current={stepNumber}
-        total={props.flow.stepCount}
-        ariaLabel={`${String(stepNumber)} / ${String(props.flow.stepCount)}`}
+        total={stepTotal}
+        ariaLabel={`${String(stepNumber)} / ${String(stepTotal)}`}
       />
       <h2
         id="calculator-step-title"
@@ -116,8 +135,11 @@ export function CalculatorStep(props: CalculatorStepProps): ReactElement {
         showNext={props.step.advance === "manual"}
         backLabelBg={props.backLabelBg}
         nextLabelBg={props.nextLabelBg}
-        {...(!props.canGoNext && props.step.nextHintBg !== undefined
+        {...(props.step.nextHintBg !== undefined
           ? { nextHint: props.step.nextHintBg }
+          : {})}
+        {...(props.attemptedAdvance && !props.canGoNext
+          ? { showNextHintError: true }
           : {})}
         onBack={props.onBack}
         onNext={props.onNext}

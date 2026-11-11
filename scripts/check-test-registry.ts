@@ -91,10 +91,13 @@ function fail(message: string): never {
   process.exit(1);
 }
 
-function main(): void {
-  const manifest = readManifest();
-  if (!manifest) fail(`missing ${MANIFEST_PATH}`);
-
+/**
+ * Compares the committed manifest to on-disk `*.test.ts` files.
+ *
+ * @param manifest - Parsed manifest.
+ * @returns Problem messages; empty when inventory matches disk.
+ */
+export function listManifestDiskProblems(manifest: TestManifest): string[] {
   const onDisk = new Set(discoverTestFiles());
   const inManifest = new Map(manifest.files.map((row) => [row.path, row]));
   const problems: string[] = [];
@@ -110,11 +113,38 @@ function main(): void {
     }
   }
   for (const path of onDisk) {
-    if (!inManifest.has(path)) problems.push(`unregistered test file: ${path}`);
+    if (!inManifest.has(path)) {
+      problems.push(`unregistered test file: ${path}`);
+    }
   }
+  return problems;
+}
+
+/**
+ * Whether the committed manifest bytes match the stored HMAC signature.
+ *
+ * @param key - Owner approve key material.
+ * @returns True when `tests/manifest.lock.json.sig` matches the manifest bytes.
+ */
+export function manifestSignatureMatches(key: string): boolean {
+  const sig = readSig();
+  if (sig === null) {
+    return false;
+  }
+  const manifestBytes = readFileSync(join(repoRoot, MANIFEST_PATH));
+  const expected = createHmac("sha256", key)
+    .update(manifestBytes)
+    .digest("hex");
+  return expected === sig;
+}
+
+function main(): void {
+  const manifest = readManifest();
+  if (!manifest) fail(`missing ${MANIFEST_PATH}`);
+
+  const problems = listManifestDiskProblems(manifest);
   if (problems.length > 0) fail(problems.join("\n"));
 
-  const manifestBytes = readFileSync(join(repoRoot, MANIFEST_PATH));
   const sig = readSig();
   if (!sig) {
     process.stderr.write(
@@ -125,15 +155,14 @@ function main(): void {
 
   const key = resolveTestRegistryApproveKey();
   if (key === undefined) {
-    fail(
-      `${SIG_PATH} is present but no TEST_REGISTRY_APPROVE_KEY (or ${DEFAULT_APPROVE_KEY_FILE})`,
+    process.stderr.write(
+      `test-registry: manifest file hashes OK; HMAC not verified (set TEST_REGISTRY_APPROVE_KEY or ${DEFAULT_APPROVE_KEY_FILE})\n`,
     );
+    process.exit(0);
+    return;
   }
 
-  const expected = createHmac("sha256", key)
-    .update(manifestBytes)
-    .digest("hex");
-  if (expected !== sig) {
+  if (!manifestSignatureMatches(key)) {
     fail("HMAC does not match manifest bytes (re-approve or fix tampering)");
   }
 

@@ -100,6 +100,7 @@ const stubPricingLabels: PricingDisplayLabels = {
     m2: "m²",
     linear_m: "л.м.",
     item: "бр.",
+    cm: "см",
     fixed: "фиксирана",
     percent: "%",
   },

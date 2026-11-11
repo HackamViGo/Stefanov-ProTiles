@@ -50,13 +50,24 @@
       "questionBg": "Колко стъпала и каква ширина?",
       "hintBg": "Меню формати — Q12.",
       "advance": "manual",
-      "requiredGroups": ["shape"],
-      "nextHintBg": "Въведете размери и изберете форма.",
+      "requiredGroups": [],
+      "nudgeGroups": [
+        {
+          "groupId": "measures",
+          "promptBg": "Въведете брой стъпала и ширина в см"
+        },
+        {
+          "groupId": "shape",
+          "promptBg": "Изберете тип на стълбата"
+        }
+      ],
+      "nextHintBg": "Попълнете размерите и изберете форма.",
       "groups": [
         {
           "id": "measures",
           "titleBg": "Размери",
           "mode": "multiple",
+          "requireEveryQuantity": true,
           "options": [
             {
               "id": "treadCount",
@@ -68,9 +79,10 @@
             {
               "id": "treadWidth",
               "kind": "quantity",
-              "titleBg": "Ширина на стъпало (м)",
+              "titleBg": "Ширина на стъпало",
+              "unit": "cm",
               "measureId": "treadWidth",
-              "step": 0.01
+              "step": 1
             }
           ]
         },
@@ -130,13 +142,6 @@
               "kind": "toggle",
               "titleBg": "Шлайфане",
               "catalogCode": "P03"
-            },
-            {
-              "id": "demolishR01",
-              "kind": "quantity",
-              "titleBg": "Демонтаж стени",
-              "catalogCode": "R01",
-              "unit": "m2"
             },
             {
               "id": "demolishR02",

@@ -5,18 +5,17 @@
 import { useCallback, useEffect, useRef } from "react";
 import type { FlowDefinition } from "@/contracts/calculator/flow";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
-import {
-  resolveAutoStepAdvance,
-  selectionRequestsFinal,
-} from "@/contracts/calculator/estimateFlowNavigation";
+import { selectionRequestsFinal } from "@/contracts/calculator/estimateFlowNavigation";
 import { skipAfterStepIndex } from "@/contracts/calculator/estimateFlowRouting";
-import type { FlowViewModel } from "@/contracts/calculator/viewModels";
+import { resolveAdjacentVisibleStepIndex } from "@/contracts/calculator/flowStepVisibility";
+import {
+  runCalculatorAutoAdvance,
+  type CalculatorAutoAdvancePick,
+} from "./calculatorAutoAdvanceSchedule";
 import {
   calculatorAutoAdvanceDelayMs,
   readPrefersReducedMotion,
 } from "../effects/calculatorFlowMotion";
-
-type CurrentStep = FlowViewModel["steps"][number];
 
 /**
  * Schedules auto-advance after exclusive auto steps.
@@ -33,12 +32,7 @@ export function useCalculatorAutoAdvance({
   setStepIndex: (update: (index: number) => number) => void;
   setIsFinal: (value: boolean) => void;
 }): {
-  scheduleAutoAdvance: (
-    definition: FlowDefinition,
-    step: CurrentStep,
-    groupId: string,
-    pickedOptionId: string,
-  ) => void;
+  scheduleAutoAdvance: (pick: CalculatorAutoAdvancePick) => void;
   clearAdvanceTimer: () => void;
 } {
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -53,30 +47,20 @@ export function useCalculatorAutoAdvance({
   useEffect(() => clearAdvanceTimer, [clearAdvanceTimer]);
 
   const scheduleAutoAdvance = useCallback(
-    (
-      definition: FlowDefinition,
-      step: CurrentStep,
-      groupId: string,
-      pickedOptionId: string,
-    ) => {
-      if (step.advance !== "auto") {
+    (pick: CalculatorAutoAdvancePick) => {
+      if (pick.step.advance !== "auto") {
         return;
       }
       clearAdvanceTimer();
       const delay = calculatorAutoAdvanceDelayMs(readPrefersReducedMotion());
       advanceTimer.current = setTimeout(() => {
         advanceTimer.current = null;
-        const target = resolveAutoStepAdvance(
-          definition,
+        runCalculatorAutoAdvance({
+          ...pick,
           stepIndex,
-          groupId,
-          pickedOptionId,
-        );
-        if (target === "final") {
-          setIsFinal(true);
-          return;
-        }
-        setStepIndex((index) => index + 1);
+          setIsFinal,
+          setStepIndex,
+        });
       }, delay);
     },
     [clearAdvanceTimer, setIsFinal, setStepIndex, stepIndex],
@@ -105,9 +89,40 @@ export function advanceCalculatorStep(input: {
     input.setIsFinal(true);
     return;
   }
-  if (input.stepIndex >= input.flowDefinition.steps.length - 1) {
+  const next = resolveAdjacentVisibleStepIndex(
+    input.flowDefinition,
+    input.answers,
+    input.stepIndex,
+    1,
+  );
+  if (next === undefined) {
     input.setIsFinal(true);
     return;
   }
-  input.setStepIndex((index) => index + 1);
+  input.setStepIndex(() => next);
+}
+
+/**
+ * Moves to the previous visible step or resets the branch picker at step 0.
+ *
+ * @param input - Flow, answers, and wizard setters.
+ * @returns New step index, or `branch-picker` at step 0.
+ */
+export function retreatCalculatorStep(input: {
+  flowDefinition: FlowDefinition;
+  answers: FlowAnswers;
+  stepIndex: number;
+  setStepIndex: (update: (index: number) => number) => void;
+}): number | "branch-picker" {
+  const previous = resolveAdjacentVisibleStepIndex(
+    input.flowDefinition,
+    input.answers,
+    input.stepIndex,
+    -1,
+  );
+  if (previous === undefined) {
+    return "branch-picker";
+  }
+  input.setStepIndex(() => previous);
+  return previous;
 }

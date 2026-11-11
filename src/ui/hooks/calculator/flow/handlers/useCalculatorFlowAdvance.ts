@@ -6,6 +6,7 @@ import type { FlowDefinition } from "@/contracts/calculator/flow";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
 import type { FlowViewModel } from "@/contracts/calculator/viewModels";
 import type { CalculatorWizardStateSetters } from "../state/calculatorFlowTypes";
+import { useCalculatorAdvanceAttempt } from "../navigation/useCalculatorAdvanceAttempt";
 import { useCalculatorFlowPrompt } from "../navigation/useCalculatorFlowPrompt";
 import { useCalculatorFlowNudge } from "../navigation/useCalculatorFlowNudge";
 
@@ -28,6 +29,7 @@ export function useCalculatorFlowAdvance(
     "setAnswers" | "setStepIndex" | "setIsFinal"
   >,
 ) {
+  const advanceAttempt = useCalculatorAdvanceAttempt(input.stepIndex);
   const nudge = useCalculatorFlowNudge({
     stepIndex: input.stepIndex,
     flowDefinition: input.flowDefinition,
@@ -41,10 +43,23 @@ export function useCalculatorFlowAdvance(
     currentStep: input.currentStep,
     answers: input.answers,
     shouldBlockAdvanceForNudge: nudge.shouldBlockAdvanceForNudge,
+    markAttemptedAdvance: advanceAttempt.markAttemptedAdvance,
     setAnswers: input.setAnswers,
     setStepIndex: input.setStepIndex,
     setIsFinal: input.setIsFinal,
     clearAdvanceTimer: input.clearAdvanceTimer,
   });
-  return { ...nudge, ...prompt };
+  const clearNudge = () => {
+    nudge.clearNudge();
+    advanceAttempt.clearAdvanceAttempt();
+  };
+
+  return {
+    ...prompt,
+    nudgeGroupId: nudge.nudgeGroupId,
+    nudgePromptBg: nudge.nudgePromptBg,
+    attemptedAdvance: advanceAttempt.attemptedAdvance,
+    clearNudge,
+    shouldBlockAdvanceForNudge: nudge.shouldBlockAdvanceForNudge,
+  };
 }

@@ -16,7 +16,7 @@ function readOptionKind(
   return kind;
 }
 
-const OPTION_UNITS = ["m2", "linear_m", "item"] as const;
+const OPTION_UNITS = ["m2", "linear_m", "item", "cm"] as const;
 
 type OptionUnit = (typeof OPTION_UNITS)[number];
 
@@ -78,6 +78,12 @@ function assignOptionalOptionFields(
   if (record["includedInPackage"] === true) {
     option.includedInPackage = true;
   }
+  if (record["catalogPriceHint"] === "hide") {
+    option.catalogPriceHint = "hide";
+  }
+  if (record["branchGate"] === true) {
+    option.branchGate = true;
+  }
   const laborRateFactor = record["laborRateFactor"];
   if (
     typeof laborRateFactor === "number" &&
@@ -126,7 +132,8 @@ function assertChoiceRoutingWhenNoCatalog(
     option.routesToFinal === true ||
     option.catalogCode !== undefined ||
     option.clearsGroup === true ||
-    option.includedInPackage === true
+    option.includedInPackage === true ||
+    option.branchGate === true
   ) {
     return;
   }

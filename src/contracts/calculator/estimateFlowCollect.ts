@@ -20,6 +20,7 @@ import {
 import { materializePremiumCatalogLine } from "./estimateFlowTilePremium";
 import { scaleAmountMinor } from "./applyLaborRateFactor";
 import { resolveStepLaborRateFactor } from "./stepLaborRateFactor";
+import { isStepVisible } from "./flowStepVisibility";
 
 /** Inputs for collecting estimate lines across answered steps. */
 export type CollectEstimateLinesInput = {
@@ -256,7 +257,7 @@ export function collectEstimateLines(
       break;
     }
     const step = input.flow.steps[stepIndex];
-    if (step === undefined) {
+    if (step === undefined || !isStepVisible(step, input.answers)) {
       continue;
     }
     pushInspectionEscapeLine(
@@ -280,6 +281,5 @@ export function collectEstimateLines(
     labels: input.labels,
   });
 
-  lines.sort((left, right) => left.stepIndex - right.stepIndex);
-  return lines;
+  return lines.sort((left, right) => left.stepIndex - right.stepIndex);
 }

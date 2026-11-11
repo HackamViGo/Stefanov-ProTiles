@@ -62,5 +62,8 @@ export function parseGroup(
   if (typeof record["titleBg"] === "string") {
     group.titleBg = record["titleBg"];
   }
+  if (record["requireEveryQuantity"] === true) {
+    group.requireEveryQuantity = true;
+  }
   return group;
 }

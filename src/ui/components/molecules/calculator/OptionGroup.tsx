@@ -13,6 +13,7 @@ import type { GroupViewModel } from "@/contracts/calculator/viewModels";
 export function OptionGroup(props: {
   group: GroupViewModel;
   questionBg: string;
+  showValidationError?: boolean;
   children: ReactNode;
 }): ReactElement {
   const legend =
@@ -24,8 +25,12 @@ export function OptionGroup(props: {
   const count = props.group.options.length;
   const thirds =
     count === 3 || count === 6 ? " calculator-options--thirds" : "";
+  const groupClass =
+    props.showValidationError === true
+      ? "calculator-group calculator-group--error"
+      : "calculator-group";
   return (
-    <fieldset className="calculator-group">
+    <fieldset className={groupClass}>
       {legend}
       <div
         className={`calculator-options${thirds}`}

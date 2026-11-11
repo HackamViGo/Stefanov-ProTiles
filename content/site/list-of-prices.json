@@ -534,6 +534,15 @@
       "amountMinor": 5200
     },
     {
+      "code": "E08",
+      "titleBg": "Външно лепене на гранитогрес 120×120 см",
+      "unit": "m2",
+      "laborPriceKind": "priced",
+      "visibility": "public",
+      "section": "exterior",
+      "amountMinor": 5800
+    },
+    {
       "code": "E03",
       "titleBg": "Външни стъпала — нестандартни детайли",
       "unit": "item",

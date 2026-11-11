@@ -135,17 +135,19 @@ function buildOptionViewModel(
       option.baseCatalogCode !== undefined &&
       item.unit === "m2" &&
       item.laborPriceKind === "priced";
-    if (isPremiumTile) {
-      applyPremiumPriceHint({
-        view,
-        catalog,
-        option,
-        item,
-        calculatorLabels,
-        pricingLabels,
-      });
-    } else {
-      applyCatalogPricing(view, item, calculatorLabels, pricingLabels);
+    if (option.catalogPriceHint !== "hide") {
+      if (isPremiumTile) {
+        applyPremiumPriceHint({
+          view,
+          catalog,
+          option,
+          item,
+          calculatorLabels,
+          pricingLabels,
+        });
+      } else {
+        applyCatalogPricing(view, item, calculatorLabels, pricingLabels);
+      }
     }
   }
   return view;

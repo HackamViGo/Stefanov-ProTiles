@@ -4,6 +4,13 @@
 
 import type { ReactElement, ReactNode } from "react";
 import type { CalculatorPageViewModel } from "@/contracts/calculator/calculatorPage";
+import type { FlowAnswers } from "@/contracts/calculator/answers";
+import type {
+  FlowDefinition,
+  GroupDefinition,
+} from "@/contracts/calculator/flow";
+import { isGroupSatisfied } from "@/contracts/calculator/stepGroupSatisfaction";
+import { resolveCalculatorWorkspaceStepProgress } from "./resolveCalculatorWorkspaceStepProgress";
 import type { EstimateViewModel } from "@/contracts/calculator/viewModels";
 import { CalculatorCategoryPicker } from "@/ui/components/molecules/calculator/CalculatorCategoryPicker";
 import { CalculatorChoiceCards } from "@/ui/components/molecules/calculator/CalculatorOptionCard";
@@ -15,6 +22,33 @@ import { OptionGroup } from "@/ui/components/molecules/calculator/OptionGroup";
 import type { useCalculatorWorkspaceChrome } from "./useCalculatorWorkspaceChrome";
 
 type Chrome = ReturnType<typeof useCalculatorWorkspaceChrome>;
+
+function resolveGroupNudgeUi(input: {
+  group: GroupDefinition;
+  step: FlowDefinition["steps"][number];
+  answers: FlowAnswers;
+  nudgeGroupId: string | undefined;
+  nudgePromptBg: string | undefined;
+  attemptedAdvance: boolean;
+}): { showNudge: boolean; nudgePromptBg?: string } {
+  if (
+    input.nudgeGroupId === input.group.id &&
+    input.nudgePromptBg !== undefined
+  ) {
+    return { showNudge: true, nudgePromptBg: input.nudgePromptBg };
+  }
+  if (
+    input.attemptedAdvance &&
+    input.step.requiredGroups.includes(input.group.id) &&
+    !isGroupSatisfied(input.group, input.answers)
+  ) {
+    const hint = input.step.nextHintBg;
+    return hint !== undefined
+      ? { showNudge: true, nudgePromptBg: hint }
+      : { showNudge: true };
+  }
+  return { showNudge: false };
+}
 
 /**
  * Renders the workspace column for the current screen.
@@ -28,10 +62,13 @@ export function calculatorWorkspacePanels(
   props: CalculatorPageViewModel & { backLabelBg: string; nextLabelBg: string },
 ): ReactElement {
   const { flow, stepScreen, activeFlow } = chrome;
-  const showNudgeProps = (showNudge: boolean) =>
-    showNudge && flow.nudgePromptBg !== undefined
-      ? { nudgePromptBg: flow.nudgePromptBg }
-      : {};
+  const stepProgress = resolveCalculatorWorkspaceStepProgress(
+    flow.flowDefinition,
+    flow.answers,
+    stepScreen?.step.index,
+  );
+  const showNudgeProps = (nudgePromptBg: string | undefined) =>
+    nudgePromptBg !== undefined ? { nudgePromptBg } : {};
   return (
     <div
       id="calculator-workspace"
@@ -62,27 +99,46 @@ export function calculatorWorkspacePanels(
             nextLabelBg={props.nextLabelBg}
             canGoBack={flow.stepIndex > 0 || flow.branchId !== null}
             canGoNext={flow.canGoNext}
+            attemptedAdvance={flow.attemptedAdvance}
+            {...(stepProgress !== undefined ? { stepProgress } : {})}
             onEscape={flow.triggerEscape}
             onBack={flow.back}
             onNext={flow.next}
-            offerShortcutLabelBg={props.copy.offerShortcutLabelBg}
-            onOfferShortcut={chrome.jumpToOffer}
           >
             {stepScreen.step.groups.map((group) => {
-              const showNudge = flow.nudgeGroupId === group.id;
+              const stepDef =
+                flow.flowDefinition !== null
+                  ? flow.flowDefinition.steps[stepScreen.step.index]
+                  : undefined;
+              const groupDef = stepDef?.groups.find(
+                (entry) => entry.id === group.id,
+              );
+              const nudgeUi =
+                stepDef !== undefined && groupDef !== undefined
+                  ? resolveGroupNudgeUi({
+                      group: groupDef,
+                      step: stepDef,
+                      answers: flow.answers,
+                      nudgeGroupId: flow.nudgeGroupId,
+                      nudgePromptBg: flow.nudgePromptBg,
+                      attemptedAdvance: flow.attemptedAdvance,
+                    })
+                  : { showNudge: false as const };
+              const nudgePromptBg = nudgeUi.nudgePromptBg;
               return (
                 <OptionGroup
                   key={group.id}
                   group={group}
                   questionBg={stepScreen.step.questionBg}
+                  showValidationError={nudgeUi.showNudge}
                 >
                   <CalculatorChoiceCards
                     group={group}
                     step={stepScreen.step}
                     answers={flow.answers}
                     quantityValues={flow.quantityValues}
-                    showNudge={showNudge}
-                    {...showNudgeProps(showNudge)}
+                    showNudge={nudgeUi.showNudge}
+                    {...showNudgeProps(nudgePromptBg)}
                     onSelect={flow.select}
                   />
                   <CalculatorQuantityCards
@@ -90,8 +146,8 @@ export function calculatorWorkspacePanels(
                     answers={flow.answers}
                     quantityValues={flow.quantityValues}
                     quantityErrorBg={props.copy.quantityErrorBg}
-                    showNudge={showNudge}
-                    {...showNudgeProps(showNudge)}
+                    showNudge={nudgeUi.showNudge}
+                    {...showNudgeProps(nudgePromptBg)}
                     onQuantity={flow.setQuantity}
                   />
                 </OptionGroup>

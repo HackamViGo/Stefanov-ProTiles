@@ -5,6 +5,10 @@
 
 import type { FlowAnswers } from "./answers";
 import type { FlowDefinition, GroupDefinition, OptionDefinition } from "./flow";
+import {
+  isStepVisible,
+  resolveAdjacentVisibleStepIndex,
+} from "./flowStepVisibility";
 
 /**
  * Whether an escape on a step should end the flow early.
@@ -143,9 +147,12 @@ function measureFromQuantityOption(
   if (option.measureId === undefined) {
     return undefined;
   }
-  const value = answers.quantities[option.id];
+  let value = answers.quantities[option.id];
   if (typeof value !== "number" || value <= 0) {
     return undefined;
+  }
+  if (option.unit === "cm") {
+    value /= 100;
   }
   return [option.measureId, value];
 }
@@ -205,6 +212,9 @@ function applyTileFormatAreaMeasure(
   measures: Record<string, number>,
 ): void {
   for (const step of flow.steps) {
+    if (!isStepVisible(step, answers)) {
+      continue;
+    }
     const group = step.groups.find((entry) => entry.id === "tileFormat");
     if (group === undefined) {
       continue;
@@ -238,7 +248,7 @@ export function buildMeasures(
   const measures: Record<string, number> = {};
   for (let stepIndex = 0; stepIndex < flow.steps.length; stepIndex += 1) {
     const step = flow.steps[stepIndex];
-    if (step === undefined) {
+    if (step === undefined || !isStepVisible(step, answers)) {
       continue;
     }
     for (const group of step.groups) {
@@ -255,28 +265,39 @@ export function buildMeasures(
   return measures;
 }
 
+/** Inputs for auto-advance after an exclusive pick. */
+export type ResolveAutoStepAdvanceInput = {
+  /** Branch flow definition. */
+  flow: FlowDefinition;
+  /** Active step index. */
+  stepIndex: number;
+  /** Group that received the pick. */
+  groupId: string;
+  /** Option id from the click (not stale React state). */
+  pickedOptionId: string;
+  /** Current answers for visible-step resolution. */
+  answers: FlowAnswers;
+};
+
 /**
  * Resolves auto-advance target after an exclusive pick on an auto step.
  *
- * @param flow - Branch flow definition.
- * @param stepIndex - Active step index.
- * @param groupId - Group that received the pick.
- * @param pickedOptionId - Option id from the click (not stale React state).
+ * @param input - Flow, step, group, picked option, and answers snapshot.
  * @returns Whether to open final or advance one step.
  */
 export function resolveAutoStepAdvance(
-  flow: FlowDefinition,
-  stepIndex: number,
-  groupId: string,
-  pickedOptionId: string,
+  input: ResolveAutoStepAdvanceInput,
 ): "final" | "next" {
+  const { flow, stepIndex, groupId, pickedOptionId, answers } = input;
   const step = flow.steps[stepIndex];
   const group = step?.groups.find((entry) => entry.id === groupId);
   const option = group?.options.find((entry) => entry.id === pickedOptionId);
   if (option?.routesToFinal === true) {
     return "final";
   }
-  if (stepIndex >= flow.steps.length - 1) {
+  if (
+    resolveAdjacentVisibleStepIndex(flow, answers, stepIndex, 1) === undefined
+  ) {
     return "final";
   }
   return "next";

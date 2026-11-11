@@ -61,4 +61,34 @@ describe("isGroupSatisfied", () => {
   it("returns false when nothing is selected", () => {
     expect(isGroupSatisfied(exclusiveQuantity, emptyFlowAnswers())).toBe(false);
   });
+
+  it("requires every quantity when requireEveryQuantity is set", () => {
+    const measures: GroupDefinition = {
+      id: "measures",
+      mode: "multiple",
+      requireEveryQuantity: true,
+      options: [
+        {
+          id: "treadCount",
+          kind: "quantity",
+          titleBg: "Count",
+          unit: "item",
+          measureId: "treadCount",
+        },
+        {
+          id: "treadWidth",
+          kind: "quantity",
+          titleBg: "Width",
+          unit: "cm",
+          measureId: "treadWidth",
+        },
+      ],
+    };
+    const answers = emptyFlowAnswers();
+    answers.selected["measures"] = ["treadCount", "treadWidth"];
+    answers.quantities["treadCount"] = 10;
+    expect(isGroupSatisfied(measures, answers)).toBe(false);
+    answers.quantities["treadWidth"] = 80;
+    expect(isGroupSatisfied(measures, answers)).toBe(true);
+  });
 });

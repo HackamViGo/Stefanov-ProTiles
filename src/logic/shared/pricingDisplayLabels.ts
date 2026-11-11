@@ -7,7 +7,10 @@ import type { PricingSectionId } from "./pricingTypes";
 /** Localized strings for catalog rows, estimates, and section headings. */
 export type PricingDisplayLabels = {
   /** Unit suffix labels keyed by pricing unit id. */
-  units: Record<"m2" | "linear_m" | "item" | "fixed" | "percent", string>;
+  units: Record<
+    "m2" | "linear_m" | "item" | "cm" | "fixed" | "percent",
+    string
+  >;
   /** Copy used when rendering the public price list. */
   catalog: {
     prefixFrom: string;

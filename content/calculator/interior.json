@@ -228,7 +228,7 @@
             },
             {
               "id": "demolitionNone",
-              "kind": "choice",
+              "kind": "toggle",
               "titleBg": "Няма нужда от къртене",
               "clearsGroup": true
             }

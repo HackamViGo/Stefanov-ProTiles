@@ -6,6 +6,7 @@ import { useCallback } from "react";
 import type { BranchId, FlowDefinition } from "@/contracts/calculator/flow";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
 import { emptyFlowAnswers } from "@/contracts/calculator/answers";
+import { retreatCalculatorStep } from "@/ui/hooks/calculator/flow/navigation/useCalculatorFlowNavigation";
 import type { CalculatorWizardStateSetters } from "../state/calculatorFlowTypes";
 
 function resetWizardProgress(input: CalculatorWizardStateSetters): void {
@@ -47,9 +48,16 @@ export function useCalculatorFlowBranchNav(
       input.setIsFinal(false);
       return;
     }
-    if (input.stepIndex > 0) {
-      input.setStepIndex((index) => index - 1);
-      return;
+    if (input.flowDefinition !== null && input.stepIndex > 0) {
+      const result = retreatCalculatorStep({
+        flowDefinition: input.flowDefinition,
+        answers: input.answers,
+        stepIndex: input.stepIndex,
+        setStepIndex: input.setStepIndex,
+      });
+      if (result !== "branch-picker") {
+        return;
+      }
     }
     input.setBranchId(null);
   }, [input]);

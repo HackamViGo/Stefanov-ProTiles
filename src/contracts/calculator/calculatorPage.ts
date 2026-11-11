@@ -50,8 +50,6 @@ type CalculatorPageCopy = {
   pickerLabelBg: string;
   /** Picker duration hint (Q18). */
   pickerDurationBg: string;
-  /** Mobile jump link above the step card (U12). */
-  offerShortcutLabelBg: string;
   /** Mobile offer bar jump action (Q10). */
   offerBarJumpLabelBg: string;
   /** Offer bar label when there is no total yet. */
