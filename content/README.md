@@ -54,11 +54,12 @@ Uses `site/page-hero.json` → `services` hero.
 
 ## `projects/` (`/projects`)
 
-| File            | Purpose              | Loaded by                      |
-| --------------- | -------------------- | ------------------------------ |
-| `projects.json` | Gallery cards (home) | `loadHomePage()` via whitelist |
+| File            | Purpose                                                      | Loaded by                      |
+| --------------- | ------------------------------------------------------------ | ------------------------------ |
+| `manifest.json` | Gallery registry (slugs, titles, overlay chrome, cover alts) | `loadProjectsPage()`           |
+| `projects.json` | Teaser cards (home)                                          | `loadHomePage()` via whitelist |
 
-Uses `site/page-hero.json` → `projects` hero + `emptyMessage`.
+Raster frames live under `public/media/projects/<slug>/*.avif` (discovered at build time; see [images-and-media.md](../docs/guides/images-and-media.md)). Uses `site/page-hero.json` → `projects` hero + `emptyMessage`.
 
 ---
 

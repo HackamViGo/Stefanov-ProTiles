@@ -15,6 +15,7 @@ related:
   - ../decisions/ADR-0003-src-layer-architecture.md
   - ../plan/calculator-shared-stack-optimization-checklist.md
   - ../plan/calculator-shared-stack-optimization-plan.md
+  - ../plan/projects-three-layer-gallery.md
   - decisions.md
   - testing.md
 ---

@@ -4,11 +4,13 @@ id: images-and-media
 title: "Images and media"
 status: draft
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-11-11
 owner: human
 applies_to: ["public/**", "content/**"]
 related:
   - content-guide.md
+  - ../decisions/ADR-0004-raster-images-avif-only.md
+  - ../plan/projects-three-layer-gallery.md
   - ../plan/product-backlog.md
   - ../runbooks/troubleshooting.md
 ---
@@ -35,7 +37,17 @@ The file on disk is `public/media/hero-luxury-bathroom-tiles.jpg`.
 
 ## Formats in use today
 
-The current `public/media/` set includes **JPEG** (`.jpg`, `.jpeg`), and **AVIF** (`.avif`). The repository does **not** enforce a single format or maximum dimensions in code — choose web-friendly compression and reasonable dimensions for hero and card layouts.
+**Product photos** (hero, cards, gallery, story imagery): **AVIF only** in `public/media/` — see [ADR-0004](../decisions/ADR-0004-raster-images-avif-only.md). Masters are prepared under `~/Work/AVIF/` before import.
+
+**Icons:** **SVG** (inline or `.svg` in `public/`). Small legacy PNG UI assets (e.g. calculator category icons) remain until migrated; they are not product photography.
+
+Older JPEG/PNG/WebP files may still exist until replaced; do not add new non-AVIF product photos.
+
+## Project gallery folders (`/projects`)
+
+Registered projects use **`public/media/projects/<slug>/`**. Place one or more **`.avif`** files per slug (for example `cover.avif`). Logic discovers files at build time; [`content/projects/manifest.json`](../../content/projects/manifest.json) holds slug, titles, and `coverAlt` only — not per-file lists.
+
+Deep links use `/projects/<slug>`; home teasers in `projects.json` stay independent until unified (backlog).
 
 ## Naming
 

@@ -13,6 +13,7 @@ related:
   - ../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - ../decisions/ADR-0002-content-layer-folder-layout.md
   - ../decisions/ADR-0003-src-layer-architecture.md
+  - ../decisions/ADR-0004-raster-images-avif-only.md
   - ../plan/archive/content-folder-layout-refactor.md
   - eslint-size-limits.md
   - naming.md
@@ -29,3 +30,4 @@ ADR index:
 - [ADR-0001-calculator-shared-stack-and-folder-size-limits.md](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md) — shared calculator UI/hooks, folder-scoped ESLint caps (active).
 - [ADR-0002-content-layer-folder-layout.md](../decisions/ADR-0002-content-layer-folder-layout.md) — nine `content/` folders, page ownership, cross-page whitelist (active).
 - [ADR-0003-src-layer-architecture.md](../decisions/ADR-0003-src-layer-architecture.md) — `src/` layers, slug / `site/` / `shared/` grammar, `app/` URL tree, exceptions (active).
+- [ADR-0004-raster-images-avif-only.md](../decisions/ADR-0004-raster-images-avif-only.md) — product rasters AVIF-only in `public/media/`; SVG icons excluded (active).
