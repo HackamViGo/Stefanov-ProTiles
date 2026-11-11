@@ -23,54 +23,20 @@ function BrandMarkup(props: { brand: SiteBrandLockup }): ReactElement {
   );
 }
 
-type BrandLockupBaseProps = {
-  brand: SiteBrandLockup;
-  tone?: "default" | "footer";
-  className?: string;
-};
-
-type BrandLockupLinkProps = BrandLockupBaseProps & {
-  href: string;
-  onActivate?: undefined;
-};
-
-type BrandLockupMenuProps = BrandLockupBaseProps & {
-  href?: undefined;
-  onActivate: () => void;
-  expanded?: boolean;
-  controls?: string;
-  openMenuLabel: string;
-  closeMenuLabel: string;
-};
-
 /**
  * Renders the mark with brand name lines from site metadata.
  *
- * @param props - Link path, menu button behavior, footer tone, and extra classes.
+ * @param props - Link path, footer tone, and extra classes.
  * @returns The brand molecule.
  */
-export function BrandLockup(
-  props: BrandLockupLinkProps | BrandLockupMenuProps,
-): ReactElement {
+export function BrandLockup(props: {
+  brand: SiteBrandLockup;
+  href: string;
+  tone?: "default" | "footer";
+  className?: string;
+}): ReactElement {
   const rootClass =
     `brand ${props.tone === "footer" ? "brand--footer" : ""} ${props.className ?? ""}`.trim();
-
-  if (props.onActivate !== undefined) {
-    const label =
-      props.expanded === true ? props.closeMenuLabel : props.openMenuLabel;
-    return (
-      <button
-        type="button"
-        className={`${rootClass} brand--menu-toggle`}
-        aria-expanded={props.expanded ?? false}
-        aria-controls={props.controls}
-        aria-label={`${props.brand.ariaPrefix} — ${label}`}
-        onClick={props.onActivate}
-      >
-        <BrandMarkup brand={props.brand} />
-      </button>
-    );
-  }
 
   return (
     <Link href={props.href} className={rootClass}>

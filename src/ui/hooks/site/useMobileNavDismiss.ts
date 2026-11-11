@@ -8,17 +8,19 @@ import { useEffect } from "react";
 /**
  * While the mobile menu is open, Escape and outside clicks call onClose.
  *
+ * @param enabled - Whether mobile header layout is active.
  * @param open - Whether the mobile navigation panel is visible.
  * @param menuId - DOM id of the panel element for hit testing.
  * @param onClose - Callback invoked when the menu should close.
  */
 export function useMobileNavDismiss(
+  enabled: boolean,
   open: boolean,
   menuId: string,
   onClose: () => void,
 ): void {
   useEffect(() => {
-    if (!open) return undefined;
+    if (!enabled || !open) return undefined;
     const onKeyDown = (event: KeyboardEvent): void => {
       if (event.key === "Escape") onClose();
     };
@@ -28,7 +30,7 @@ export function useMobileNavDismiss(
       const panel = document.getElementById(menuId);
       if (
         panel?.contains(target) ||
-        target.closest(".brand--menu-toggle") !== null
+        target.closest(".mobile-nav-edge") !== null
       ) {
         return;
       }
@@ -42,5 +44,5 @@ export function useMobileNavDismiss(
       document.removeEventListener("pointerdown", onPointerDown, true);
       document.body.classList.remove("mobile-nav-open");
     };
-  }, [open, onClose, menuId]);
+  }, [enabled, open, onClose, menuId]);
 }

@@ -55,7 +55,7 @@ export function ProjectAccordionStrip(props: {
           src={collection.coverImage.src}
           alt={collection.coverImage.alt}
           fill
-          sizes="(max-width: 48rem) 45vw, 28vw"
+          sizes="(max-width: 64rem) 100vw, 28vw"
           className="object-cover"
           priority={index < 2}
         />

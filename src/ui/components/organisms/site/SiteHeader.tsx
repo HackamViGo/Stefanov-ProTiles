@@ -5,8 +5,7 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useId, useState, type ReactElement } from "react";
-import type { SiteBrandLockup } from "@/contracts/site/siteMeta";
-import type { ThemeChoice } from "@/contracts/site/themeChoice";
+import type { SiteChromeViewModel } from "@/contracts/site/siteChrome";
 import { useMobileHeaderNav } from "@/ui/hooks/site/useMobileHeaderNav";
 import { useMobileNavDismiss } from "@/ui/hooks/site/useMobileNavDismiss";
 import { useThemeDocumentSync } from "@/ui/hooks/site/useThemeDocumentSync";
@@ -15,46 +14,30 @@ import { Container } from "../../atoms/Container";
 import { NavLink } from "../../atoms/NavLink";
 import { SkipLink } from "../../atoms/SkipLink";
 import { BrandLockup } from "../../molecules/BrandLockup";
+import { MobileNavDrawer } from "../../molecules/MobileNavDrawer";
 import { ThemeMenu } from "../../molecules/ThemeMenu";
-
-type HeaderLink = { href: string; label: string };
 
 /**
  * Renders the site header.
  *
  * @param props - Brand lockup, nav links, contact CTA, skip link, and theme menu labels.
  */
-export function SiteHeader(props: {
-  brandLockup: SiteBrandLockup;
-  links: HeaderLink[];
-  contactLabel: string;
-  contactHref: string;
-  skipToContent: string;
-  mainNavLabel: string;
-  mobileNavLabel: string;
-  brandOpenMenu: string;
-  brandCloseMenu: string;
-  theme: {
-    menuLabel: string;
-    choiceLabel: string;
-    options: { id: ThemeChoice; label: string }[];
-  };
-}): ReactElement {
+export function SiteHeader(props: SiteChromeViewModel["header"]): ReactElement {
   const currentPath = usePathname();
   const mobileMenuId = useId();
   const isMobileHeaderNav = useMobileHeaderNav();
   const [menuPath, setMenuPath] = useState<string | null>(null);
   const mobileOpen = menuPath === currentPath;
 
-  const toggleMobileMenu = useCallback(() => {
-    setMenuPath(mobileOpen ? null : currentPath);
-  }, [mobileOpen, currentPath]);
+  const openMobile = useCallback(() => {
+    setMenuPath(currentPath);
+  }, [currentPath]);
 
   const closeMobile = useCallback(() => {
     setMenuPath(null);
   }, []);
 
-  useMobileNavDismiss(mobileOpen, mobileMenuId, closeMobile);
+  useMobileNavDismiss(isMobileHeaderNav, mobileOpen, mobileMenuId, closeMobile);
   useThemeDocumentSync();
 
   const linkIsActive = (href: string): boolean =>
@@ -64,18 +47,7 @@ export function SiteHeader(props: {
     <header className="site-header">
       <SkipLink>{props.skipToContent}</SkipLink>
       <Container className="header-content">
-        <BrandLockup
-          brand={props.brandLockup}
-          {...(isMobileHeaderNav
-            ? {
-                onActivate: toggleMobileMenu,
-                expanded: mobileOpen,
-                controls: mobileMenuId,
-                openMenuLabel: props.brandOpenMenu,
-                closeMenuLabel: props.brandCloseMenu,
-              }
-            : { href: "/" })}
-        />
+        <BrandLockup brand={props.brandLockup} href="/" />
         <nav
           className="site-nav site-nav--desktop"
           aria-label={props.mainNavLabel}
@@ -106,48 +78,19 @@ export function SiteHeader(props: {
           </Button>
         </div>
       </Container>
-      {mobileOpen ? (
-        <button
-          type="button"
-          className="mobile-nav-backdrop"
-          aria-hidden="true"
-          tabIndex={-1}
-          onClick={closeMobile}
-        />
-      ) : null}
-      <div
-        id={mobileMenuId}
-        className={
-          mobileOpen
-            ? "mobile-nav-panel mobile-nav-panel--open"
-            : "mobile-nav-panel"
-        }
-        hidden={!mobileOpen}
-      >
-        <Container className="mobile-nav-panel__inner">
-          <nav
-            className="site-nav site-nav--mobile"
-            aria-label={props.mobileNavLabel}
-          >
-            {props.links.map((link) => (
-              <NavLink
-                key={link.href}
-                href={link.href}
-                active={linkIsActive(link.href)}
-                onNavigate={closeMobile}
-              >
-                {link.label}
-              </NavLink>
-            ))}
-          </nav>
-          <ThemeMenu
-            className="mobile-nav-panel__theme"
-            menuLabel={props.theme.menuLabel}
-            choiceLabel={props.theme.choiceLabel}
-            options={props.theme.options}
-          />
-        </Container>
-      </div>
+      <MobileNavDrawer
+        open={mobileOpen}
+        peekEnabled={isMobileHeaderNav}
+        menuId={mobileMenuId}
+        mobileNavLabel={props.mobileNavLabel}
+        edgeOpenLabel={props.brandOpenMenu}
+        links={props.links}
+        linkIsActiveAction={linkIsActive}
+        theme={props.theme}
+        onOpenAction={openMobile}
+        onCloseAction={closeMobile}
+        onNavigateAction={closeMobile}
+      />
     </header>
   );
 }

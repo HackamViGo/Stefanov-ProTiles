@@ -12,7 +12,7 @@
     "pnpm": ">=12.15.0 <13"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --hostname 0.0.0.0",
     "build": "rm -rf .next && next build",
     "typecheck": "tsc --noEmit",
     "check:next-typescript": "tsx scripts/check-next-typescript.ts",

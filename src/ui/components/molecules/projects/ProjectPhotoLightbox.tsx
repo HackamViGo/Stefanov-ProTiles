@@ -66,14 +66,30 @@ export function ProjectPhotoLightbox(props: {
             </div>
           </header>
           <div className="projects-gallery__lightbox-stage">
-            <Image
-              src={props.image.src}
-              alt={props.image.alt}
-              width={props.image.width}
-              height={props.image.height}
-              sizes="100vw"
-              className="max-h-[80dvh] w-auto max-w-full object-contain"
-            />
+            <div
+              className="projects-gallery__lightbox-stage-backdrop"
+              aria-hidden="true"
+            >
+              <Image
+                src={props.image.src}
+                alt=""
+                fill
+                sizes="100vw"
+                className="projects-gallery__lightbox-stage-backdrop-img"
+                priority
+              />
+            </div>
+            <figure className="projects-gallery__lightbox-stage-figure">
+              <Image
+                src={props.image.src}
+                alt={props.image.alt}
+                width={props.image.width}
+                height={props.image.height}
+                sizes="100vw"
+                className="projects-gallery__lightbox-photo"
+                priority
+              />
+            </figure>
           </div>
         </motion.div>
       ) : null}

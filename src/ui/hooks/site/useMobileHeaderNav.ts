@@ -3,10 +3,22 @@
  */
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 /** Desktop navigation from 1024px. */
 const MOBILE_HEADER_NAV_MEDIA = "(max-width: 1023px)";
+
+function subscribeMobileHeaderNav(onChange: () => void): () => void {
+  const media = window.matchMedia(MOBILE_HEADER_NAV_MEDIA);
+  media.addEventListener("change", onChange);
+  return () => {
+    media.removeEventListener("change", onChange);
+  };
+}
+
+function getMobileHeaderNavSnapshot(): boolean {
+  return window.matchMedia(MOBILE_HEADER_NAV_MEDIA).matches;
+}
 
 /**
  * Reports whether the mobile header layout is active.
@@ -14,19 +26,9 @@ const MOBILE_HEADER_NAV_MEDIA = "(max-width: 1023px)";
  * @returns True below 1024px width.
  */
 export function useMobileHeaderNav(): boolean {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const media = window.matchMedia(MOBILE_HEADER_NAV_MEDIA);
-    const sync = (): void => {
-      setIsMobile(media.matches);
-    };
-    sync();
-    media.addEventListener("change", sync);
-    return () => {
-      media.removeEventListener("change", sync);
-    };
-  }, []);
-
-  return isMobile;
+  return useSyncExternalStore(
+    subscribeMobileHeaderNav,
+    getMobileHeaderNavSnapshot,
+    () => false,
+  );
 }
