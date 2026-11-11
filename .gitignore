@@ -18,6 +18,7 @@ coverage/
 # Local agent / IDE / scratch (see AGENTS.md)
 .agent/
 .cursor/
+.vscode/
 .scratch/
 .tmp/
 .artefacts/
