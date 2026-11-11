@@ -30,6 +30,7 @@ const TYPED_FILES = [
 // the shared base (fs/path ban, no deep relative imports).
 
 const READ_FILES_ONLY_IN = "src/logic/shared/readContentJson.ts";
+const LOGIC_PUBLIC_MEDIA_FS = "src/logic/shared/listProjectGalleryImages.ts";
 const FS_MODULES = [
   "fs",
   "fs/promises",
@@ -195,6 +196,7 @@ const architectureRules = [
 
   // Shared calculator stack (all branches) — folder caps per optimization plan §2.4
   size(["src/ui/hooks/calculator/**/*.{ts,tsx}"], 200),
+  size(["src/ui/hooks/projects/**/*.{ts,tsx}"], 200),
   size(["src/ui/components/molecules/calculator/**/*.{ts,tsx}"], 200),
   size(["src/ui/components/organisms/calculator/**/*.{ts,tsx}"], 130),
   size(["src/logic/calculator/**/*.ts"], 200),
@@ -247,12 +249,21 @@ const architectureRules = [
     rules: imports({ paths: NO_REACT_IN_LOGIC, patterns: [NO_UI_IN_LOGIC] }),
   },
   {
-    files: [READ_FILES_ONLY_IN],
+    files: [READ_FILES_ONLY_IN, LOGIC_PUBLIC_MEDIA_FS],
     rules: imports({
       fs: false,
       paths: NO_REACT_IN_LOGIC,
       patterns: [NO_UI_IN_LOGIC],
     }),
+  },
+  {
+    files: ["src/ui/hooks/projects/**/*.ts"],
+    rules: {
+      "max-lines-per-function": [
+        SEV,
+        { max: 85, skipBlankLines: true, skipComments: true },
+      ],
+    },
   },
 ];
 

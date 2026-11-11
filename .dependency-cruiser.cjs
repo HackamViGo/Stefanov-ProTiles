@@ -187,10 +187,12 @@ module.exports = {
     {
       name: "only-logic-reads-files",
       severity: SEV,
-      comment: "Files are read only in src/logic/shared/readContentJson.ts.",
+      comment:
+        "Files are read only in src/logic/shared/readContentJson.ts and listProjectGalleryImages.ts.",
       from: {
         path: "^src",
-        pathNot: "^src/logic/shared/readContentJson\\.ts$",
+        pathNot:
+          "^src/logic/shared/(readContentJson|listProjectGalleryImages)\\.ts$",
       },
       to: { dependencyTypes: ["core"], path: "^(node:)?(fs|path)(/|$)" },
     },
