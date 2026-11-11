@@ -257,8 +257,13 @@
       "added": "2026-11-11"
     },
     {
+      "path": "tests/logic/listPublishedProjectGallerySlugs.test.ts",
+      "sha256": "26bd4dda637dd51764794ca2541ad34c1ad00736ea4b6c6a9901d04b7d5051d8",
+      "added": "2026-11-11"
+    },
+    {
       "path": "tests/logic/loadProjectsPageGallery.test.ts",
-      "sha256": "50505f4dc1f8ef7125302adcbb9f36ea1463aac6cc6007e52b4d878dcde5738e",
+      "sha256": "c19b88a2573c54275c236c873c35d3782c5e24ab046f4d77b605ba4326f22972",
       "added": "2026-11-11"
     },
     {
@@ -288,7 +293,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-11T14:35:35.676Z",
-    "reason": "buildProjectsGalleryViewModel unit coverage"
+    "approvedAt": "2026-11-11T19:14:31.926Z",
+    "reason": "Gallery demo media restored"
   }
 }

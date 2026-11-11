@@ -2,13 +2,17 @@
  * @file shared motion timing for the projects gallery.
  */
 
-const PROJECT_GALLERY_EASE: [number, number, number, number] = [
-  0.22, 1, 0.36, 1,
+/** L1 rail: CSS `flex-grow` transition (Motion does not drive strip width here). */
+export const PROJECT_GALLERY_ACCORDION_DURATION_S = 1.2;
+
+/** Ease-out: visible width change from the first frame (not a late rush). */
+const PROJECT_GALLERY_EASE_OUT: [number, number, number, number] = [
+  0.33, 1, 0.68, 1,
 ];
 
-/** Layout tween for accordion and overlay shells. */
+/** Layout tween for overlay shells and lightbox. */
 export const PROJECT_GALLERY_TWEEN = {
   type: "tween" as const,
-  duration: 0.9,
-  ease: PROJECT_GALLERY_EASE,
+  duration: PROJECT_GALLERY_ACCORDION_DURATION_S,
+  ease: PROJECT_GALLERY_EASE_OUT,
 };

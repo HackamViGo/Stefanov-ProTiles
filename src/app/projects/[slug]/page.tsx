@@ -9,6 +9,7 @@ import { ProjectsPageTemplate } from "@/ui/components/templates/projects/Project
 import { loadDocumentTitle } from "@/logic/site/loadSiteMeta";
 import { loadProjectsPage } from "@/logic/projects/loadProjectsPage";
 import { listProjectManifestSlugs } from "@/logic/projects/listProjectManifestSlugs";
+import { listPublishedProjectGallerySlugs } from "@/logic/projects/listPublishedProjectGallerySlugs";
 
 type ProjectSlugPageProps = {
   params: Promise<{ slug: string }>;
@@ -20,7 +21,7 @@ type ProjectSlugPageProps = {
  * @returns Static params for each manifest slug.
  */
 export function generateStaticParams(): { slug: string }[] {
-  return listProjectManifestSlugs().map((slug) => ({ slug }));
+  return listPublishedProjectGallerySlugs().map((slug) => ({ slug }));
 }
 
 /** Document title for a project detail URL. */

@@ -20,17 +20,18 @@ export function ProjectGalleryAccordion(props: {
 }): ReactElement {
   const hasAnyPreview = props.previewId !== null;
   return (
-    <div className="projects-gallery__rail" role="list">
+    <ul className="projects-gallery__rail">
       {props.collections.map((collection, index) => (
-        <ProjectAccordionStrip
-          key={collection.id}
-          collection={collection}
-          index={index}
-          isPreview={props.previewId === collection.id}
-          hasAnyPreview={hasAnyPreview}
-          handlers={props.handlers}
-        />
+        <li key={collection.id} className="projects-gallery__strip-item">
+          <ProjectAccordionStrip
+            collection={collection}
+            index={index}
+            isPreview={props.previewId === collection.id}
+            hasAnyPreview={hasAnyPreview}
+            handlers={props.handlers}
+          />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

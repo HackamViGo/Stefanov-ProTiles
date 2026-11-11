@@ -17,14 +17,19 @@ import { ProjectMasonryTile } from "./ProjectMasonryTile";
  */
 export function ProjectMasonryOverlay(props: {
   collection: ProjectGalleryCollection | null;
+  layoutSessionKey: string | null;
   backLabel: string;
   onBackAction: () => void;
   onOpenImageAction: (index: number) => void;
 }): ReactElement {
   const { collection } = props;
+  const shellKey =
+    collection && props.layoutSessionKey
+      ? props.layoutSessionKey
+      : collection?.id;
   return (
     <AnimatePresence>
-      {collection ? (
+      {collection && shellKey ? (
         <>
           <motion.div
             key="pg-masonry-backdrop"
@@ -35,7 +40,7 @@ export function ProjectMasonryOverlay(props: {
             aria-hidden="true"
           />
           <motion.section
-            key={`pg-masonry-shell-${collection.id}`}
+            key={`pg-masonry-shell-${shellKey}`}
             layoutId={`project-shell-${collection.id}`}
             transition={PROJECT_GALLERY_TWEEN}
             className="projects-gallery__overlay"

@@ -11,7 +11,7 @@ describe("loadProjectsPage gallery", () => {
     const page = loadProjectsPage();
     expect(page.galleryChrome.backLabel.length).toBeGreaterThan(0);
     expect(page.emptyMessage.length).toBeGreaterThan(0);
-    expect(Array.isArray(page.gallery.collections)).toBe(true);
+    expect(page.gallery.collections.length).toBeGreaterThanOrEqual(1);
   });
 
   it("excludes cover.avif from masonry frame lists when media is present", () => {
@@ -29,7 +29,7 @@ describe("loadProjectsPage gallery", () => {
     expect(page.gallery.initialOpenSlug).toBe("monolithic-concrete");
   });
 
-  it("exposes manifest slugs for static params", () => {
+  it("exposes manifest slugs for route registration", () => {
     expect(listProjectManifestSlugs()).toContain("monolithic-concrete");
   });
 });

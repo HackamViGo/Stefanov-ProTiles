@@ -8,9 +8,6 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import type { ProjectGalleryCollection } from "@/contracts/projects/projectsGallery";
 import type { ProjectGalleryAccordionHandlers } from "@/ui/hooks/projects/useProjectGalleryAccordion";
-import { PROJECT_GALLERY_TWEEN } from "@/ui/hooks/projects/projectsGalleryMotion";
-import { ProjectGalleryDepthHint } from "./ProjectGalleryDepthHint";
-
 /**
  * One vertical project strip in the L1 rail.
  *
@@ -31,8 +28,7 @@ export function ProjectAccordionStrip(props: {
     <motion.button
       type="button"
       layoutId={`project-shell-${collection.id}`}
-      animate={{ flexGrow }}
-      transition={PROJECT_GALLERY_TWEEN}
+      style={{ flexGrow }}
       className="projects-gallery__strip"
       aria-expanded={isPreview}
       onPointerDown={(event) => {
@@ -54,12 +50,7 @@ export function ProjectAccordionStrip(props: {
         handlers.onClick(collection.id);
       }}
     >
-      <motion.div
-        className="projects-gallery__strip-media"
-        initial={false}
-        animate={{ scale: isPreview ? 1 : 1.05 }}
-        transition={PROJECT_GALLERY_TWEEN}
-      >
+      <div className="projects-gallery__strip-media">
         <Image
           src={collection.coverImage.src}
           alt={collection.coverImage.alt}
@@ -68,12 +59,7 @@ export function ProjectAccordionStrip(props: {
           className="object-cover"
           priority={index < 2}
         />
-      </motion.div>
-      <ProjectGalleryDepthHint
-        frameCount={collection.images.length}
-        previewImages={collection.previewImages}
-        isVisible={isPreview}
-      />
+      </div>
       <div className="projects-gallery__strip-scrim" aria-hidden="true" />
       {isPreview ? (
         <div className="projects-gallery__strip-meta">

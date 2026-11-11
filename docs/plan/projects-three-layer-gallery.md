@@ -2,7 +2,7 @@
 kind: runbook
 id: projects-three-layer-gallery
 title: "Projects — three-layer gallery (greenfield)"
-status: draft
+status: active
 created: 2026-11-11
 updated: 2026-11-11
 owner: human
@@ -304,10 +304,10 @@ export const PROJECT_GALLERY_TWEEN = {
 
 ### Phase 0 — Decisions (human, ~30 min)
 
-- [ ] Confirm accordion is **below** `PageHero` vs **immersive** (hides hero while L2 open only).
-- [ ] Confirm MVP defers slideshow + fullscreen (§3.3).
-- [ ] Confirm v1 URLs use `?project=` query, not `/projects/[slug]`.
-- [ ] Pick initial collection count (4–6) and frames per collection (6–12) aligned with real `public/media/`.
+- [x] **Immersive rail:** no `PageHero` on `/projects` — only `emptyMessage` + gallery (`ProjectsPageTemplate`).
+- [x] MVP defers slideshow + fullscreen (§3.3).
+- [x] **URLs:** `/projects/<slug>` (path), not `?project=` query — see `useProjectGalleryRoute` + `app/projects/[slug]/page.tsx`.
+- [ ] Pick initial collection count (4–6) and frames per collection (6–12) aligned with real `public/media/` (**`manifest.json` rows + AVIF folders** — currently `projects: []` until editorial ships media).
 
 ### Phase 1 — Dependency + contracts + math (TDD)
 
@@ -321,11 +321,8 @@ export const PROJECT_GALLERY_TWEEN = {
 
 **Steps:**
 
-- [ ] **Step 1:** Copy test cases from reference `galleryStateMath.test.ts` behaviour (desktop click, touch 2-tap, lightbox wrap, escape resolution) — adapt names/paths to `project` / `buildProjectsGalleryPath`.
-- [ ] **Step 2:** Run `pnpm exec vitest run tests/ui/projectsGalleryStateMath.test.ts` → expect FAIL.
-- [ ] **Step 3:** Implement math module.
-- [ ] **Step 4:** Run tests → PASS.
-- [ ] **Step 5:** `pnpm add motion@12.23.24`.
+- [x] **Step 1–4:** `projectsGalleryStateMath` + Vitest (`tests/ui/projectsGalleryStateMath.test.ts`).
+- [x] **Step 5:** `motion@12.23.24` + `image-size` in `package.json`.
 
 **Interfaces produced:**
 
@@ -333,20 +330,17 @@ export const PROJECT_GALLERY_TWEEN = {
 
 ### Phase 2 — Logic + content
 
-**Files:**
+**Shipped model (replaces draft `gallery.json` in §4):**
 
-- Create: `content/projects/gallery.json` (BG strings, real `/media/` paths)
-- Create: `src/logic/projects/parseProjectsGallery.ts`
-- Create: `tests/logic/parseProjectsGallery.test.ts`
-- Modify: `src/logic/projects/loadProjectsPage.ts`
-- Modify: `docs/guides/content-guide.md` (row for `gallery.json` + `/projects` behaviour)
+- `content/projects/manifest.json` + `parseProjectsManifest.ts`
+- On-disk AVIF discovery: `listProjectGalleryImages.ts` (ADR-0004)
+- Published slugs: `listPublishedProjectGallerySlugs.ts` (intersection manifest ∩ disk)
 
 **Steps:**
 
-- [ ] **Step 1:** Failing parser test with minimal valid fixture object.
-- [ ] **Step 2:** Implement parser (tuple `previewImages`, non-empty `images`, positive dimensions).
-- [ ] **Step 3:** Wire loader; smoke loader in `tests/logic` or extend content audit smoke.
-- [ ] **Step 4:** Author `gallery.json` with at least **one** full collection.
+- [x] Parser tests (`tests/logic/parseProjectsManifest.test.ts`).
+- [x] Loader + view model (`loadProjectsPage`, `buildProjectsGalleryViewModel`).
+- [ ] Editorial: add manifest rows + `public/media/projects/<slug>/*.avif` (≥1 collection live).
 
 ### Phase 3 — Hooks
 
@@ -358,9 +352,10 @@ export const PROJECT_GALLERY_TWEEN = {
 
 **Steps:**
 
-- [ ] Port accordion hook logic (pointer coarse detection, session epoch key).
-- [ ] Port route hook — replace `parseCollectionSlugFromPath` with `parseProjectSlugFromSearch(window.location.search)`; initial sync on mount from URL.
-- [ ] Port lightbox hook MVP (openAt, close, prev/next, escape hierarchy) — **omit** slideshow/fullscreen timers until v1.1.
+- [x] Accordion hook (`useProjectGalleryAccordion`, `selectionSessionKey` wired to L2 `AnimatePresence`).
+- [x] Route hook (`useProjectGalleryRoute`, path URLs + `popstate`).
+- [x] Lightbox MVP (`useProjectPhotoLightbox`, escape hierarchy).
+- [x] Image preload N=6 (`useProjectGalleryImagePreload`).
 - [ ] Manual test checklist in browser (document in PR).
 
 ### Phase 4 — UI molecules + CSS
@@ -379,11 +374,9 @@ export const PROJECT_GALLERY_TWEEN = {
 
 **Steps:**
 
-- [ ] Build CSS layout for L1 rail (flex row, strip min-width 0, vertical title mode via CSS class).
-- [ ] Implement strips with `motion.article` + `layoutId={`project-shell-${id}`}`.
-- [ ] Implement overlay + masonry columns (1 / 2 / 3 / 4 breakpoints mirroring reference).
-- [ ] Implement lightbox MVP UI with site typography tokens.
-- [ ] Wire organism: hooks + molecules only; **≤160 lines** in organism (delegate markup to molecules).
+- [x] L1/L2/L3 CSS + molecules (`gallery.css`, depth hint, masonry, lightbox).
+- [x] `layoutId={`project-shell-${id}`}` on strip + overlay shell.
+- [x] Organism wiring (`ProjectsGalleryWorkspace`, ESLint caps OK).
 
 ### Phase 5 — Page integration
 
@@ -395,16 +388,16 @@ export const PROJECT_GALLERY_TWEEN = {
 
 **Steps:**
 
-- [ ] Template: hero + `ProjectsGalleryWorkspace` or empty section.
-- [ ] Remove placeholder-only body when gallery has data.
-- [ ] Update home card links in `content/projects/projects.json` → `/projects?project=<slug>`.
+- [x] Template: empty section or `ProjectsGalleryWorkspace` (no hero).
+- [x] Empty state when `collections.length === 0`.
+- [ ] Home card deep links → `/projects/<slug>` when manifest slugs match teaser cards.
 
 ### Phase 6 — Verification
 
-- [ ] `pnpm run check`
-- [ ] Browser: desktop hover, touch 2-tap emulation, back button with query URL, reduced-motion OS setting.
-- [ ] `reference/visual-check.md` computed-style probe on strip, tile, lightbox focus ring.
-- [ ] Update `tests/manifest.lock.json` if new tests added (registry gate).
+- [x] `pnpm run check` (agent gate).
+- [ ] Browser: desktop hover, touch 2-tap, back/forward on path URL, reduced-motion OS setting (human).
+- [ ] Visual computed-style probe on strip, tile, lightbox focus ring (human).
+- [x] Test registry updated when adding gallery tests.
 
 ---
 
@@ -437,10 +430,10 @@ export const PROJECT_GALLERY_TWEEN = {
 ## 9. Post-ship / backlog
 
 - [ ] Slideshow + fullscreen (reference parity)
-- [ ] `app/projects/[slug]/page.tsx` for shareable paths
+- [x] `app/projects/[slug]/page.tsx` for shareable paths (`generateStaticParams` = published slugs only)
 - [ ] IntersectionObserver chunking when any collection > 30 images
 - [ ] Replace home teaser grid with deep link polish (hover video, etc.)
-- [ ] ADR if gallery hooks need ESLint folder override (like calculator `200` lines)
+- [x] Projects hooks folder cap in `eslint.config.mjs` (200 lines + `max-lines-per-function` 85)
 
 ---
 

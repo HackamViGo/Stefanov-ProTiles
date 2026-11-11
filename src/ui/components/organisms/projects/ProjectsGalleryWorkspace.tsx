@@ -3,7 +3,7 @@
  */
 "use client";
 
-import type { ReactElement } from "react";
+import type { CSSProperties, ReactElement } from "react";
 import { useCallback, useEffect, useMemo } from "react";
 import { MotionConfig } from "motion/react";
 import type { ProjectsGalleryViewModel } from "@/contracts/projects/projectsGallery";
@@ -11,9 +11,11 @@ import type { ProjectsGalleryChromeViewModel } from "@/contracts/projects/projec
 import { useProjectGalleryAccordion } from "@/ui/hooks/projects/useProjectGalleryAccordion";
 import { useProjectGalleryRoute } from "@/ui/hooks/projects/useProjectGalleryRoute";
 import { useProjectPhotoLightbox } from "@/ui/hooks/projects/useProjectPhotoLightbox";
+import { useProjectGalleryImagePreload } from "@/ui/hooks/projects/useProjectGalleryImagePreload";
 import { ProjectGalleryAccordion } from "../../molecules/projects/ProjectGalleryAccordion";
 import { ProjectMasonryOverlay } from "../../molecules/projects/ProjectMasonryOverlay";
 import { ProjectPhotoLightbox } from "../../molecules/projects/ProjectPhotoLightbox";
+import { PROJECT_GALLERY_ACCORDION_DURATION_S } from "@/ui/hooks/projects/projectsGalleryMotion";
 
 /**
  * Client subtree: L1 accordion, L2 masonry, L3 lightbox.
@@ -29,6 +31,11 @@ export function ProjectsGalleryWorkspace(props: {
       (entry) => entry.slug === props.gallery.initialOpenSlug,
     )?.id ?? null;
   const accordion = useProjectGalleryAccordion(initialId);
+  useProjectGalleryImagePreload(
+    props.gallery.collections,
+    accordion.previewId,
+    accordion.selectedId,
+  );
   useProjectGalleryRoute({
     collections: props.gallery.collections,
     initialOpenSlug: props.gallery.initialOpenSlug ?? null,
@@ -71,7 +78,14 @@ export function ProjectsGalleryWorkspace(props: {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="projects-gallery section">
+      <section
+        className="projects-gallery section"
+        style={
+          {
+            "--pg-accordion-duration": `${String(PROJECT_GALLERY_ACCORDION_DURATION_S)}s`,
+          } as CSSProperties
+        }
+      >
         <ProjectGalleryAccordion
           collections={props.gallery.collections}
           previewId={accordion.previewId}
@@ -79,6 +93,7 @@ export function ProjectsGalleryWorkspace(props: {
         />
         <ProjectMasonryOverlay
           collection={activeCollection}
+          layoutSessionKey={accordion.selectionSessionKey}
           backLabel={props.chrome.backLabel}
           onBackAction={closeCollection}
           onOpenImageAction={lightbox.openAt}
