@@ -1,0 +1,80 @@
+{
+  "chrome": {
+    "backLabel": "Към проектите",
+    "closeLightboxLabel": "Затвори прегледа",
+    "prevImageLabel": "Предишна снимка",
+    "nextImageLabel": "Следваща снимка"
+  },
+  "projects": [
+    {
+      "id": "col-01",
+      "slug": "monolithic-concrete",
+      "title": "Монолитен бетон",
+      "subtitle": "Демо галерия — референция (10×24 кадъра)",
+      "coverAlt": "Фасада от монолитен бетон — демо кадър"
+    },
+    {
+      "id": "col-02",
+      "slug": "curtain-wall-optics",
+      "title": "Стъклена фасада",
+      "subtitle": "Демо галерия — референция",
+      "coverAlt": "Стъклена фасада — демо кадър"
+    },
+    {
+      "id": "col-03",
+      "slug": "alpine-infrastructure",
+      "title": "Алпийска инфраструктура",
+      "subtitle": "Демо галерия — референция",
+      "coverAlt": "Алпийска инфраструктура — демо кадър"
+    },
+    {
+      "id": "col-04",
+      "slug": "maritime-logistics",
+      "title": "Морска логистика",
+      "subtitle": "Демо галерия — референция",
+      "coverAlt": "Морска логистика — демо кадър"
+    },
+    {
+      "id": "col-05",
+      "slug": "precision-manufacturing",
+      "title": "Прецизно производство",
+      "subtitle": "Демо галерия — референция",
+      "coverAlt": "Прецизно производство — демо кадър"
+    },
+    {
+      "id": "col-06",
+      "slug": "acoustic-auditoriums",
+      "title": "Акустични зали",
+      "subtitle": "Демо галерия — референция",
+      "coverAlt": "Акустична зала — демо кадър"
+    },
+    {
+      "id": "col-07",
+      "slug": "heliostat-arrays",
+      "title": "Хелиостатни полета",
+      "subtitle": "Демо галерия — референция",
+      "coverAlt": "Хелиостати — демо кадър"
+    },
+    {
+      "id": "col-08",
+      "slug": "transit-concourses",
+      "title": "Транспортни конкурси",
+      "subtitle": "Демо галерия — референция",
+      "coverAlt": "Транспортна зала — демо кадър"
+    },
+    {
+      "id": "col-09",
+      "slug": "timber-atria",
+      "title": "Дървени атриуми",
+      "subtitle": "Демо галерия — референция",
+      "coverAlt": "Дървен атриум — демо кадър"
+    },
+    {
+      "id": "col-10",
+      "slug": "executive-pavilions",
+      "title": "Изпълнителни павилиони",
+      "subtitle": "Демо галерия — референция",
+      "coverAlt": "Павилион — демо кадър"
+    }
+  ]
+}

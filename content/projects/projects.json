@@ -8,8 +8,8 @@
       "href": "/projects",
       "title": "Баня",
       "summary": "Светла баня с тъмен под.",
-      "photoSrc": "/media/banya.jpeg",
-      "photoAlt": "Готова баня с плочки.",
+      "photoSrc": "/media/Interior.avif",
+      "photoAlt": "Интериорна облицовка.",
       "tall": true
     },
     {
@@ -17,8 +17,8 @@
       "href": "/projects",
       "title": "Интериор",
       "summary": "Подова и стенна облицовка.",
-      "photoSrc": "/media/Interior.avif",
-      "photoAlt": "Интериор с положени плочки."
+      "photoSrc": "/media/banya.jpeg",
+      "photoAlt": "Баня с облицовка."
     },
     {
       "id": "exterior",
