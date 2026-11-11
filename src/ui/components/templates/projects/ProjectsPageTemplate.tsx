@@ -4,23 +4,28 @@
 
 import type { ReactElement } from "react";
 import type { ProjectsPageViewModel } from "@/contracts/projects/projectsPage";
-import { PageHero } from "../../organisms/shared/PageHero";
 import { ProjectsEmptySection } from "../../organisms/projects/ProjectsEmptySection";
+import { ProjectsGalleryWorkspace } from "../../organisms/projects/ProjectsGalleryWorkspace";
 
 /**
- * Arranges the projects page hero and empty note.
+ * Arranges the projects gallery workspace (no PageHero band; see plan § layout).
  *
  * @param props - Projects page view model from Logic.
  */
 export function ProjectsPageTemplate(
   props: ProjectsPageViewModel,
 ): ReactElement {
+  const hasCollections = props.gallery.collections.length > 0;
   return (
     <>
-      <PageHero eyebrow={props.hero.eyebrow} title={props.hero.title}>
-        {props.hero.lead}
-      </PageHero>
-      <ProjectsEmptySection>{props.emptyMessage}</ProjectsEmptySection>
+      {hasCollections ? (
+        <ProjectsGalleryWorkspace
+          gallery={props.gallery}
+          chrome={props.galleryChrome}
+        />
+      ) : (
+        <ProjectsEmptySection>{props.emptyMessage}</ProjectsEmptySection>
+      )}
     </>
   );
 }
