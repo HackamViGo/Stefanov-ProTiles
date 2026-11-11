@@ -15,8 +15,8 @@ import { Button } from "../../atoms/Button";
  */
 export function PromptDialog(props: {
   prompt: PromptDefinition | null;
-  onAnswer: (answer: "yes" | "no") => void;
-  onDismiss: () => void;
+  onAnswerAction: (answer: "yes" | "no") => void;
+  onDismissAction: () => void;
 }): ReactElement {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -47,7 +47,7 @@ export function PromptDialog(props: {
       aria-hidden={prompt === null}
       onCancel={(event) => {
         event.preventDefault();
-        props.onDismiss();
+        props.onDismissAction();
       }}
     >
       {prompt !== null ? (
@@ -61,7 +61,7 @@ export function PromptDialog(props: {
               variant="primary"
               type="button"
               onClick={() => {
-                props.onAnswer("yes");
+                props.onAnswerAction("yes");
               }}
             >
               {prompt.yesBg}
@@ -70,7 +70,7 @@ export function PromptDialog(props: {
               variant="secondary"
               type="button"
               onClick={() => {
-                props.onAnswer("no");
+                props.onAnswerAction("no");
               }}
             >
               {prompt.noBg}

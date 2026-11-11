@@ -2,8 +2,18 @@
  * @file validates content/about-us/about-us.json.
  */
 
-import type { AboutUsPageViewModel } from "../../contracts/about-us/aboutUsPage";
+import type {
+  AboutUsPageViewModel,
+  AboutUsStandardIconId,
+  AboutUsStandardItem,
+} from "../../contracts/about-us/aboutUsPage";
 import { assertNonEmptyString } from "../site/assertContentStrings";
+
+const STANDARD_ICONS = new Set<AboutUsStandardIconId>([
+  "schedule",
+  "substrate",
+  "silicone",
+]);
 
 function assertRecord(
   value: unknown,
@@ -14,28 +24,47 @@ function assertRecord(
   }
 }
 
-function parseSection(
-  raw: unknown,
-  path: string,
-): AboutUsPageViewModel["sections"][number] {
-  assertRecord(raw, path);
-  const record = raw;
-  assertNonEmptyString(record["id"], `${path}.id`);
-  assertNonEmptyString(record["title"], `${path}.title`);
-  if (!Array.isArray(record["paragraphs"])) {
-    throw new Error(`${path}.paragraphs must be an array`);
+function parseParagraphs(raw: unknown, path: string): string[] {
+  if (!Array.isArray(raw)) {
+    throw new Error(`${path} must be an array`);
   }
-  const paragraphs = record["paragraphs"].map((entry, index) => {
-    assertNonEmptyString(entry, `${path}.paragraphs[${String(index)}]`);
+  const paragraphs = raw.map((entry, index) => {
+    assertNonEmptyString(entry, `${path}[${String(index)}]`);
     return entry;
   });
   if (paragraphs.length === 0) {
-    throw new Error(`${path}.paragraphs must contain at least one paragraph`);
+    throw new Error(`${path} must contain at least one paragraph`);
   }
+  return paragraphs;
+}
+
+function parseTitledBlock(
+  raw: unknown,
+  path: string,
+): { title: string; paragraphs: string[] } {
+  assertRecord(raw, path);
+  assertNonEmptyString(raw["title"], `${path}.title`);
   return {
-    id: record["id"],
-    title: record["title"],
-    paragraphs,
+    title: raw["title"],
+    paragraphs: parseParagraphs(raw["paragraphs"], `${path}.paragraphs`),
+  };
+}
+
+function parseStandardItem(raw: unknown, path: string): AboutUsStandardItem {
+  assertRecord(raw, path);
+  assertNonEmptyString(raw["icon"], `${path}.icon`);
+  const icon = raw["icon"];
+  if (!STANDARD_ICONS.has(icon as AboutUsStandardIconId)) {
+    throw new Error(
+      `${path}.icon must be one of: schedule, substrate, silicone`,
+    );
+  }
+  assertNonEmptyString(raw["title"], `${path}.title`);
+  assertNonEmptyString(raw["body"], `${path}.body`);
+  return {
+    icon: icon as AboutUsStandardIconId,
+    title: raw["title"],
+    body: raw["body"],
   };
 }
 
@@ -43,22 +72,38 @@ function parseSection(
  * Parses about-us.json after required-field checks.
  *
  * @param raw - Parsed about-us.json.
- * @returns About-us page article sections.
- * @throws {Error} When sections or required fields are invalid.
+ * @returns About-us story content for the template.
+ * @throws {Error} When required fields are invalid.
  */
 export function parseAboutUsData(
   raw: unknown,
-): Pick<AboutUsPageViewModel, "sections"> {
+): Omit<AboutUsPageViewModel, "hero"> {
   assertRecord(raw, "about-us.json");
-  const sectionsRaw = raw["sections"];
-  if (!Array.isArray(sectionsRaw)) {
-    throw new Error("about-us.json sections must be an array");
+  assertNonEmptyString(raw["storyImageSrc"], "about-us.json storyImageSrc");
+  assertNonEmptyString(raw["storyImageAlt"], "about-us.json storyImageAlt");
+  assertNonEmptyString(raw["quote"], "about-us.json quote");
+  const standardsRaw = raw["standards"];
+  assertRecord(standardsRaw, "about-us.json standards");
+  assertNonEmptyString(standardsRaw["title"], "about-us.json standards.title");
+  const itemsRaw = standardsRaw["items"];
+  if (!Array.isArray(itemsRaw)) {
+    throw new Error("about-us.json standards.items must be an array");
   }
-  if (sectionsRaw.length === 0) {
-    throw new Error("about-us.json sections must contain at least one section");
+  if (itemsRaw.length === 0) {
+    throw new Error("about-us.json standards.items must not be empty");
   }
-  const sections = sectionsRaw.map((entry, index) =>
-    parseSection(entry, `about-us.json sections[${String(index)}]`),
+  const items = itemsRaw.map((entry, index) =>
+    parseStandardItem(entry, `about-us.json standards.items[${String(index)}]`),
   );
-  return { sections };
+  return {
+    storyImageSrc: raw["storyImageSrc"],
+    storyImageAlt: raw["storyImageAlt"],
+    whoWeAre: parseTitledBlock(raw["whoWeAre"], "about-us.json whoWeAre"),
+    mission: parseTitledBlock(raw["mission"], "about-us.json mission"),
+    standards: {
+      title: standardsRaw["title"],
+      items,
+    },
+    quote: raw["quote"],
+  };
 }

@@ -263,7 +263,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-11T01:38:12.361Z",
-    "reason": "auto advance fresh answers"
+    "approvedAt": "2026-11-11T10:02:56.436Z",
+    "reason": "revert slow next-ts CLI smoke"
   }
 }

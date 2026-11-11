@@ -73,6 +73,266 @@
   scroll-margin-top: var(--header-height);
 }
 
+/* —— Prose articles (about-us and future sectioned copy) —— */
+.prose-section {
+  padding-block: clamp(2.75rem, 5vw, var(--section-padding-y));
+}
+
+.prose-section__inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.25rem, 4.5vw, 3.25rem);
+  max-width: 42rem;
+}
+
+.prose-section article h2 {
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+
+.prose-section article h2::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-bottom: 0.85rem;
+  border-radius: var(--radius-full);
+  background: var(--gradient-gold);
+}
+
+.prose-section article p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.78;
+  color: var(--color-text);
+}
+
+.prose-section article p + p {
+  margin-top: 1.15rem;
+}
+
+.prose-section article p strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.prose-section__article--intro {
+  padding-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+  margin-bottom: clamp(0.5rem, 1.5vw, 1rem);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.prose-section__article--intro h2::before {
+  display: none;
+}
+
+.prose-section__article--intro h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  margin: 0.5rem 0 0.45rem;
+}
+
+.prose-section__article--intro > p {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  max-width: 42rem;
+}
+
+.prose-section__article--standards p:not(:last-child) {
+  margin-top: 1.35rem;
+  padding: 1.1rem 0 1.1rem 1.15rem;
+  border-left: 3px solid var(--color-accent);
+  background: color-mix(in srgb, var(--color-surface) 88%, var(--color-bg));
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.prose-section__article--standards p:not(:last-child) strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-accent-text);
+}
+
+.prose-section__article--standards > p:last-child {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--color-accent-text);
+  text-align: center;
+}
+
+/* —— About us story (mock left column) —— */
+.about-us-story {
+  padding-block: clamp(1.5rem, 3vw, 2.25rem)
+    clamp(2.75rem, 5vw, var(--section-padding-y));
+}
+
+.about-us-story__layout {
+  display: grid;
+  gap: clamp(1.75rem, 3.5vw, 2.5rem);
+  align-items: start;
+}
+
+.about-us-story__copy {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 2.75rem);
+  min-width: 0;
+  max-width: 36rem;
+}
+
+@media (min-width: 900px) {
+  .about-us-story__layout {
+    grid-template-columns: minmax(0, 1fr) clamp(18rem, 34vw, 32rem);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .about-us-story__copy {
+    max-width: none;
+  }
+}
+
+.about-us-story__block h2 {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-accent-text);
+}
+
+.about-us-story__block p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.78;
+  color: var(--color-text);
+}
+
+.about-us-story__block p + p {
+  margin-top: 1rem;
+}
+
+.about-us-story__standards {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.about-us-story__standard {
+  display: grid;
+  grid-template-columns: 3.75rem 1fr;
+  gap: 1rem 1.15rem;
+  align-items: start;
+  padding: 1rem 1.1rem 1.05rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface) 94%, var(--color-bg));
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--color-bg) 55%, transparent);
+}
+
+.about-us-story__standard-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 88%, var(--color-surface));
+  color: var(--color-accent-text);
+}
+
+.about-us-standard-icon__svg {
+  width: 2.35rem;
+  height: 2.35rem;
+}
+
+.about-us-standard-icon__img {
+  width: 2.35rem;
+  height: 2.35rem;
+  object-fit: contain;
+  filter: brightness(1.05) contrast(1.05);
+}
+
+.about-us-story__standard-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--color-accent-text);
+}
+
+.about-us-story__standard-copy p {
+  font-size: 1.03rem;
+  line-height: 1.7;
+  color: color-mix(
+    in srgb,
+    var(--color-text) 92%,
+    var(--color-text-on-inverse)
+  );
+}
+
+.about-us-story__figure {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--color-bg) 45%, transparent);
+  aspect-ratio: 4 / 3;
+  max-height: min(70vh, 28rem);
+}
+
+.about-us-story__figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+@media (min-width: 900px) {
+  .about-us-story__figure {
+    position: sticky;
+    top: calc(var(--header-height) + 1.25rem);
+    aspect-ratio: 3 / 4;
+    max-height: none;
+    width: 100%;
+  }
+}
+
+.about-us-story__quote {
+  margin: 0;
+  padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.about-us-story__quote p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 3.2vw, 1.9rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-accent-text);
+}
+
 .section-heading {
   margin-bottom: 2.5rem;
   max-width: 45rem;

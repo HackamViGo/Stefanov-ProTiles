@@ -26,7 +26,9 @@ export function SectionHeading(props: {
       ) : (
         <h2 id={props.titleId}>{props.title}</h2>
       )}
-      {props.children !== undefined ? <p>{props.children}</p> : null}
+      {props.children != null && props.children !== "" ? (
+        <p>{props.children}</p>
+      ) : null}
     </div>
   );
 }

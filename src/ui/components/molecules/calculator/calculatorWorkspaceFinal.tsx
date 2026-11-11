@@ -70,9 +70,12 @@ export function CalculatorWorkspaceFinal(props: {
   moreLinesSuffixBg: string;
   finalChannels: CalculatorFinalChannelsCopy;
   contactPhone: CalculatorPageViewModel["contactPhone"];
-  renderOffer: (estimate: EstimateViewModel, footer: ReactNode) => ReactNode;
-  onRestart: () => void;
-  onInquiry: () => void;
+  renderOfferAction: (
+    estimate: EstimateViewModel,
+    footer: ReactNode,
+  ) => ReactNode;
+  onRestartAction: () => void;
+  onInquiryAction: () => void;
 }): ReactElement {
   const channels = useCalculatorContactChannels({
     phone: props.contactPhone,
@@ -103,7 +106,12 @@ export function CalculatorWorkspaceFinal(props: {
   const footer = (
     <div className="calculator-final__footer">
       <div className="calculator-offer__actions calculator-offer__actions--final">
-        <Button variant="primary" isCta type="button" onClick={props.onInquiry}>
+        <Button
+          variant="primary"
+          isCta
+          type="button"
+          onClick={props.onInquiryAction}
+        >
           {props.flow.finalBg.inquiryCtaBg}
         </Button>
         <Button
@@ -133,7 +141,7 @@ export function CalculatorWorkspaceFinal(props: {
         }}
       />
       <div className="calculator-final__restart">
-        <Button variant="text" type="button" onClick={props.onRestart}>
+        <Button variant="text" type="button" onClick={props.onRestartAction}>
           {props.flow.finalBg.restartBg}
         </Button>
       </div>
@@ -146,7 +154,7 @@ export function CalculatorWorkspaceFinal(props: {
         <h1 className="calculator-final__title" id="calculator-final-heading">
           {props.flow.finalBg.titleBg}
         </h1>
-        {props.renderOffer(estimateForPanel, footer)}
+        {props.renderOfferAction(estimateForPanel, footer)}
       </div>
     </div>
   );

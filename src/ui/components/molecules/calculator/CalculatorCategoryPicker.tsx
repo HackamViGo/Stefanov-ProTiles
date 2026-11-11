@@ -50,7 +50,7 @@ function CategoryIcon(props: {
  */
 export function CalculatorCategoryPicker(props: {
   copy: CalculatorPageViewModel["copy"];
-  onChoose: (branch: BranchId) => void;
+  onChooseAction: (branch: BranchId) => void;
 }): ReactElement {
   return (
     <>
@@ -74,7 +74,7 @@ export function CalculatorCategoryPicker(props: {
                 if (!category.enabled) {
                   return;
                 }
-                props.onChoose(category.id);
+                props.onChooseAction(category.id);
               }}
             >
               <CategoryIcon name={category.id} />

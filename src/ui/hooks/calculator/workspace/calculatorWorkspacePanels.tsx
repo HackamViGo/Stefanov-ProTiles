@@ -86,7 +86,7 @@ export function calculatorWorkspacePanels(
       {flow.branchId === null ? (
         <CalculatorCategoryPicker
           copy={props.copy}
-          onChoose={flow.chooseBranch}
+          onChooseAction={flow.chooseBranch}
         />
       ) : null}
       {stepScreen !== null ? (
@@ -148,7 +148,7 @@ export function calculatorWorkspacePanels(
                     quantityErrorBg={props.copy.quantityErrorBg}
                     showNudge={nudgeUi.showNudge}
                     {...showNudgeProps(nudgePromptBg)}
-                    onQuantity={flow.setQuantity}
+                    onQuantityAction={flow.setQuantity}
                   />
                 </OptionGroup>
               );
@@ -170,9 +170,12 @@ export function calculatorWorkspacePanels(
           moreLinesSuffixBg={props.copy.offerMoreLinesSuffixBg}
           finalChannels={props.copy.finalChannels}
           contactPhone={props.contactPhone}
-          onRestart={flow.restart}
-          onInquiry={chrome.handleInquiry}
-          renderOffer={(estimate: EstimateViewModel, footer: ReactNode) => (
+          onRestartAction={flow.restart}
+          onInquiryAction={chrome.handleInquiry}
+          renderOfferAction={(
+            estimate: EstimateViewModel,
+            footer: ReactNode,
+          ) => (
             <OfferPanel
               estimate={estimate}
               badgeLabels={props.displayLabels.badges}

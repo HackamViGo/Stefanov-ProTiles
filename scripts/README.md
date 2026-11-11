@@ -22,6 +22,10 @@ Content-architecture scan and page-loader smoke for `content/` + `src/logic`. Ru
 
 Standalone TSDoc coverage check used by `pnpm run check:tsdoc` / `lint:gate`. Not an audit suite — stays at root until it grows into its own folder.
 
+### `check-next-typescript.ts` (root)
+
+Runs the Next.js `tsconfig` TypeScript plugin (codes `71001`–`71011`), including client-entry serializable props (`71007`). Plain `tsc` and ESLint do not surface these; the IDE does. Wired into `check:light` via `pnpm run check:next-typescript`.
+
 ### `validate-frontmatter.ts` (root)
 
 Requires frontmatter on every repo `.md` except `AGENTS.md`, `README.md`, `.cursor/**`, and `.artefacts/**`: base shape from `document.schema.yaml`, then `docs/schemas/<kind>.schema.yaml` when that kind has a template pair. Run via `pnpm run check:frontmatter`.

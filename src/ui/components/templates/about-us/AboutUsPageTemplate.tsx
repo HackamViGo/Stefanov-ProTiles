@@ -4,21 +4,20 @@
 
 import type { ReactElement } from "react";
 import type { AboutUsPageViewModel } from "@/contracts/about-us/aboutUsPage";
+import { AboutUsStory } from "../../organisms/about-us/AboutUsStory";
 import { PageHero } from "../../organisms/shared/PageHero";
-import { ProseSection } from "../../organisms/shared/ProseSection";
 
 /**
- * Arranges the about-us page hero and articles.
+ * Arranges the about-us hero and story column.
  *
  * @param props - About-us page view model from Logic.
  */
 export function AboutUsPageTemplate(props: AboutUsPageViewModel): ReactElement {
+  const { hero, ...story } = props;
   return (
     <>
-      <PageHero eyebrow={props.hero.eyebrow} title={props.hero.title}>
-        {props.hero.lead}
-      </PageHero>
-      <ProseSection sections={props.sections} />
+      <PageHero eyebrow={hero.eyebrow} title={hero.title} />
+      <AboutUsStory {...story} />
     </>
   );
 }

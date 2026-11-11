@@ -15,13 +15,13 @@ import { SectionHeading } from "../../molecules/SectionHeading";
 export function PageHero(props: {
   eyebrow: string;
   title: string;
-  children: ReactNode;
+  children?: ReactNode;
 }): ReactElement {
   return (
     <section className="page-hero">
       <Container>
         <SectionHeading level={1} eyebrow={props.eyebrow} title={props.title}>
-          {props.children}
+          {props.children ?? null}
         </SectionHeading>
       </Container>
     </section>

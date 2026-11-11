@@ -37,8 +37,8 @@ export function CalculatorWorkspace(
       {calculatorWorkspacePanels(chrome, props)}
       <PromptDialog
         prompt={chrome.flow.openPrompt}
-        onAnswer={chrome.flow.answerPrompt}
-        onDismiss={chrome.flow.dismissPrompt}
+        onAnswerAction={chrome.flow.answerPrompt}
+        onDismissAction={chrome.flow.dismissPrompt}
       />
     </>
   );

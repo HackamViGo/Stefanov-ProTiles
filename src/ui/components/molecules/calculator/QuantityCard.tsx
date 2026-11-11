@@ -168,7 +168,7 @@ export function CalculatorQuantityCards(props: {
   quantityErrorBg: string;
   showNudge: boolean;
   nudgePromptBg?: string;
-  onQuantity: (optionId: string, value: string | null) => void;
+  onQuantityAction: (optionId: string, value: string | null) => void;
 }): ReactElement {
   return (
     <>
@@ -195,7 +195,7 @@ export function CalculatorQuantityCards(props: {
             quantityErrorBg={props.quantityErrorBg}
             {...(requiredErrorBg !== undefined ? { requiredErrorBg } : {})}
             onChange={(value) => {
-              props.onQuantity(option.id, value);
+              props.onQuantityAction(option.id, value);
             }}
           />
         );
