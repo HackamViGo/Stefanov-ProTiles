@@ -182,6 +182,11 @@
       "added": "2026-11-09"
     },
     {
+      "path": "tests/logic/buildProjectsGalleryViewModel.test.ts",
+      "sha256": "f26cddda615852f3eed3212134fbc2e1f7c7bc837ae18d72f23354fc3f4e3aa0",
+      "added": "2026-11-11"
+    },
+    {
       "path": "tests/logic/calculator/bathroomRegression.test.ts",
       "sha256": "bfc759e340d09c1643faff4d9f889d3f5e7647a360bc6b6017b5bb8db6ea2e47",
       "added": "2026-11-10"
@@ -247,6 +252,21 @@
       "added": "2026-11-10"
     },
     {
+      "path": "tests/logic/listProjectGalleryImages.test.ts",
+      "sha256": "1dc50889ddba7c0d808de87d2e0df9ddd02e9b740c3b89060be6d7461342e395",
+      "added": "2026-11-11"
+    },
+    {
+      "path": "tests/logic/loadProjectsPageGallery.test.ts",
+      "sha256": "50505f4dc1f8ef7125302adcbb9f36ea1463aac6cc6007e52b4d878dcde5738e",
+      "added": "2026-11-11"
+    },
+    {
+      "path": "tests/logic/parseProjectsManifest.test.ts",
+      "sha256": "a5c13e542b2d251844a39f1932d7c053c842a275d2a3a91b11734d849a524d05",
+      "added": "2026-11-11"
+    },
+    {
       "path": "tests/logic/privacy-policy/parsePrivacyPolicyData.test.ts",
       "sha256": "85012d1de7341ca7b6cdd42e7bbd23d00d4b113d02b9f51192c5fc3ca598cd08",
       "added": "2026-11-10"
@@ -257,13 +277,18 @@
       "added": "2026-11-10"
     },
     {
+      "path": "tests/ui/projectsGalleryStateMath.test.ts",
+      "sha256": "67bb5eb23bc354cb2e64483d244d76c995459cef095adaaa64e260f9c6e0f6dd",
+      "added": "2026-11-11"
+    },
+    {
       "path": "tests/ui/templates/templateRouteContract.test.ts",
       "sha256": "72a4361990bf619ce1dbc928f557b20e7a8e46e6c73eea7b2ae10fe4c3b9d9bc",
       "added": "2026-11-10"
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-11T10:05:16.282Z",
-    "reason": "check-next-typescript success stderr"
+    "approvedAt": "2026-11-11T14:35:35.676Z",
+    "reason": "buildProjectsGalleryViewModel unit coverage"
   }
 }

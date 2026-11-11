@@ -1,0 +1,35 @@
+/**
+ * @file loadProjectsPage gallery smoke.
+ */
+
+import { describe, expect, it } from "vitest";
+import { loadProjectsPage } from "@/logic/projects/loadProjectsPage";
+import { listProjectManifestSlugs } from "@/logic/projects/listProjectManifestSlugs";
+
+describe("loadProjectsPage gallery", () => {
+  it("loads manifest chrome and gallery shell", () => {
+    const page = loadProjectsPage();
+    expect(page.galleryChrome.backLabel.length).toBeGreaterThan(0);
+    expect(page.emptyMessage.length).toBeGreaterThan(0);
+    expect(Array.isArray(page.gallery.collections)).toBe(true);
+  });
+
+  it("excludes cover.avif from masonry frame lists when media is present", () => {
+    const page = loadProjectsPage();
+    for (const collection of page.gallery.collections) {
+      expect(collection.images.length).toBeGreaterThanOrEqual(1);
+      expect(
+        collection.images.every((img) => !img.src.endsWith("/cover.avif")),
+      ).toBe(true);
+    }
+  });
+
+  it("passes through initialOpenSlug", () => {
+    const page = loadProjectsPage("monolithic-concrete");
+    expect(page.gallery.initialOpenSlug).toBe("monolithic-concrete");
+  });
+
+  it("exposes manifest slugs for static params", () => {
+    expect(listProjectManifestSlugs()).toContain("monolithic-concrete");
+  });
+});
