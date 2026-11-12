@@ -6,7 +6,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const SCAN_ROOTS = ["src", "scripts"] as const;
+const SCAN_ROOTS = ["src", "scripts", "tests"] as const;
 const EXTENSIONS = new Set([".ts", ".tsx", ".mjs", ".cjs", ".js"]);
 const ALLOWLIST_PATH = join("scripts", "bypass-allowlist.json");
 
@@ -20,7 +20,10 @@ const BYPASS_PATTERNS: { name: string; regex: RegExp }[] = [
   { name: "eslint-disable", regex: /eslint-disable(?:-next-line|-line)?/ },
   { name: "@ts-ignore", regex: /@ts-ignore\b/ },
   { name: "@ts-expect-error", regex: /@ts-expect-error\b/ },
-  { name: "depcruise-ignore", regex: /cruise\s+ignore/i },
+  {
+    name: "depcruise-ignore",
+    regex: /(?:dependency-cruiser|cruise)\s+ignore/i,
+  },
   { name: "knip-ignore", regex: /@knipignore|knip-ignore/i },
 ];
 
@@ -39,6 +42,16 @@ function fail(message: string): never {
   throw new Error(`check-bypass-annotations: ${message}`);
 }
 
+function isBypassCommentLine(text: string): boolean {
+  const trimmed = text.trimStart();
+  return (
+    trimmed.startsWith("//") ||
+    trimmed.startsWith("/*") ||
+    trimmed.startsWith("*") ||
+    trimmed.startsWith("<!--")
+  );
+}
+
 function walkFiles(dir: string, acc: string[]): void {
   if (!existsSync(dir)) return;
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -54,12 +67,16 @@ function walkFiles(dir: string, acc: string[]): void {
   }
 }
 
-function loadAllowlist(repoRoot: string): Set<string> {
+function loadAllowlistFile(repoRoot: string): AllowlistFile {
   const full = join(repoRoot, ALLOWLIST_PATH);
   if (!existsSync(full)) {
     fail(`missing ${ALLOWLIST_PATH}`);
   }
-  const parsed = JSON.parse(readFileSync(full, "utf8")) as AllowlistFile;
+  return JSON.parse(readFileSync(full, "utf8")) as AllowlistFile;
+}
+
+function loadAllowlist(repoRoot: string): Set<string> {
+  const parsed = loadAllowlistFile(repoRoot);
   const keys = new Set<string>();
   for (const row of parsed.entries) {
     keys.add(`${row.file.replace(/\\/g, "/")}:${String(row.line)}`);
@@ -79,14 +96,12 @@ export type BypassFinding = {
   text: string;
 };
 
-/**
- * Scans configured trees for bypass annotations.
- *
- * @param repoRoot - Repository root (defaults to cwd).
- * @returns Findings not covered by the allowlist.
- */
-export function scanBypassAnnotations(repoRoot: string): BypassFinding[] {
+function collectBypassHits(repoRoot: string): {
+  keys: Set<string>;
+  findings: BypassFinding[];
+} {
   const allowlisted = loadAllowlist(repoRoot);
+  const keys = new Set<string>();
   const findings: BypassFinding[] = [];
 
   for (const root of SCAN_ROOTS) {
@@ -100,9 +115,11 @@ export function scanBypassAnnotations(repoRoot: string): BypassFinding[] {
       const lines = readFileSync(file, "utf8").split(/\r?\n/);
       lines.forEach((text, index) => {
         const lineNo = index + 1;
+        if (!isBypassCommentLine(text)) return;
         for (const pattern of BYPASS_PATTERNS) {
           if (!pattern.regex.test(text)) continue;
           const key = `${rel}:${String(lineNo)}`;
+          keys.add(key);
           if (!allowlisted.has(key)) {
             findings.push({
               file: rel,
@@ -116,7 +133,42 @@ export function scanBypassAnnotations(repoRoot: string): BypassFinding[] {
     }
   }
 
-  return findings;
+  return { keys, findings };
+}
+
+/**
+ * Reports allowlist rows with empty notes or no matching bypass on that line.
+ *
+ * @param repoRoot - Repository root.
+ * @returns Orphan or invalid allowlist problems.
+ */
+export function listAllowlistIntegrityProblems(repoRoot: string): string[] {
+  const parsed = loadAllowlistFile(repoRoot);
+  const problems: string[] = [];
+  const { keys: hits } = collectBypassHits(repoRoot);
+
+  for (const row of parsed.entries) {
+    const file = row.file.replace(/\\/g, "/");
+    const key = `${file}:${String(row.line)}`;
+    if (row.note === undefined || row.note.trim().length === 0) {
+      problems.push(`allowlist entry missing note: ${key}`);
+    }
+    if (!hits.has(key)) {
+      problems.push(`orphan allowlist entry (no bypass on line): ${key}`);
+    }
+  }
+
+  return problems;
+}
+
+/**
+ * Scans configured trees for bypass annotations.
+ *
+ * @param repoRoot - Repository root (defaults to cwd).
+ * @returns Findings not covered by the allowlist.
+ */
+export function scanBypassAnnotations(repoRoot: string): BypassFinding[] {
+  return collectBypassHits(repoRoot).findings;
 }
 
 /**
@@ -127,6 +179,11 @@ export function scanBypassAnnotations(repoRoot: string): BypassFinding[] {
 export function assertBypassAnnotations(
   repoRoot: string = process.cwd(),
 ): void {
+  const allowlistProblems = listAllowlistIntegrityProblems(repoRoot);
+  if (allowlistProblems.length > 0) {
+    fail(`allowlist integrity:\n${allowlistProblems.join("\n")}`);
+  }
+
   const findings = scanBypassAnnotations(repoRoot);
   if (findings.length > 0) {
     const detail = findings

@@ -1,2 +1,29 @@
-Write every project file in English: code, comments, documents, and everything else.
-Reply to the user in Bulgarian, as briefly as possible.
+# Project Rules
+
+## Language
+
+- Write every project file in English: code, comments, documents, and everything else.
+- Reply to the user in Bulgarian, as briefly as possible.
+
+## Strict Checks
+
+- Treat every linter and script as "strict": no warnings, only errors.
+- ESLint, Stylelint, TypeScript, Prettier, and any other tool must fail at the slightest warning.
+- Do not lower severity levels, add ignores for warnings, or suppress alerts—fix them.
+
+## Safeguards
+
+- Do not modify, delete, bypass, or narrow the scope of tests, linters, scripts, or other safeguards without the user's explicit consent.
+- Assume that the safeguard is correct and that the code is at fault.
+
+## Failed Checks
+
+- Stop after three unsuccessful attempts to fix the issue.
+- For each failed check, report separately:
+  - **Check:** Identify the failed check.
+  - **Location:** Specify the affected `file:line`.
+  - **Reason:** Explain why it fails.
+  - **Before:** Explain why it previously passed.
+  - **Now:** Explain why it now fails.
+- If you believe the issue lies within the check itself, justify that conclusion without modifying the check.
+- Keep explanations concise and clear; use technical terminology only when necessary.

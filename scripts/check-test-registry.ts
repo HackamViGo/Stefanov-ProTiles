@@ -7,7 +7,9 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const repoRoot = process.cwd();
+function getRepoRoot(): string {
+  return process.cwd();
+}
 const MANIFEST_PATH = join("tests", "manifest.lock.json");
 const SIG_PATH = `${MANIFEST_PATH}.sig`;
 
@@ -67,20 +69,20 @@ function walkTestFiles(dir: string, acc: string[]): void {
 
 function discoverTestFiles(): string[] {
   const found: string[] = [];
-  walkTestFiles(join(repoRoot, "tests"), found);
+  walkTestFiles(join(getRepoRoot(), "tests"), found);
   return found
-    .map((full) => relative(repoRoot, full).replace(/\\/g, "/"))
+    .map((full) => relative(getRepoRoot(), full).replace(/\\/g, "/"))
     .sort((a, b) => a.localeCompare(b));
 }
 
 function readManifest(): TestManifest | null {
-  const full = join(repoRoot, MANIFEST_PATH);
+  const full = join(getRepoRoot(), MANIFEST_PATH);
   if (!existsSync(full)) return null;
   return JSON.parse(readFileSync(full, "utf8")) as TestManifest;
 }
 
 function readSig(): string | null {
-  const full = join(repoRoot, SIG_PATH);
+  const full = join(getRepoRoot(), SIG_PATH);
   if (!existsSync(full)) return null;
   const trimmed = readFileSync(full, "utf8").trim();
   return trimmed.length > 0 ? trimmed : null;
@@ -107,7 +109,7 @@ export function listManifestDiskProblems(manifest: TestManifest): string[] {
       problems.push(`manifest lists missing file: ${row.path}`);
       continue;
     }
-    const actual = sha256HexFile(join(repoRoot, row.path));
+    const actual = sha256HexFile(join(getRepoRoot(), row.path));
     if (actual !== row.sha256) {
       problems.push(`hash mismatch ${row.path}`);
     }
@@ -131,7 +133,7 @@ export function manifestSignatureMatches(key: string): boolean {
   if (sig === null) {
     return false;
   }
-  const manifestBytes = readFileSync(join(repoRoot, MANIFEST_PATH));
+  const manifestBytes = readFileSync(join(getRepoRoot(), MANIFEST_PATH));
   const expected = createHmac("sha256", key)
     .update(manifestBytes)
     .digest("hex");
@@ -155,6 +157,15 @@ function main(): void {
 
   const key = resolveTestRegistryApproveKey();
   if (key === undefined) {
+    const requireHmac =
+      process.env["CI"] === "true" ||
+      process.env["CI"] === "1" ||
+      process.env["TEST_REGISTRY_REQUIRE_HMAC"] === "1";
+    if (requireHmac) {
+      fail(
+        `manifest has HMAC in ${SIG_PATH} but approve key is missing (set TEST_REGISTRY_APPROVE_KEY or ${DEFAULT_APPROVE_KEY_FILE})`,
+      );
+    }
     process.stderr.write(
       `test-registry: manifest file hashes OK; HMAC not verified (set TEST_REGISTRY_APPROVE_KEY or ${DEFAULT_APPROVE_KEY_FILE})\n`,
     );
@@ -193,7 +204,7 @@ export function buildManifestFromDisk(
   const today = new Date().toISOString().slice(0, 10);
   const files: ManifestEntry[] = paths.map((path) => ({
     path,
-    sha256: sha256HexFile(join(repoRoot, path)),
+    sha256: sha256HexFile(join(getRepoRoot(), path)),
     added: addedByPath.get(path) ?? today,
   }));
   return {
@@ -210,7 +221,7 @@ export function buildManifestFromDisk(
  */
 export function writeManifestFile(manifest: TestManifest): Buffer {
   const body = `${JSON.stringify(manifest, null, 2)}\n`;
-  writeFileSync(join(repoRoot, MANIFEST_PATH), body, "utf8");
+  writeFileSync(join(getRepoRoot(), MANIFEST_PATH), body, "utf8");
   return Buffer.from(body, "utf8");
 }
 
@@ -219,5 +230,5 @@ export function writeManifestFile(manifest: TestManifest): Buffer {
  * @param digest hex HMAC-SHA256 of manifest bytes
  */
 export function writeSignature(digest: string): void {
-  writeFileSync(join(repoRoot, SIG_PATH), `${digest}\n`, "utf8");
+  writeFileSync(join(getRepoRoot(), SIG_PATH), `${digest}\n`, "utf8");
 }

@@ -1,1 +1,3 @@
+pnpm run check:light
+pnpm exec tsx scripts/validate-frontmatter.ts
 pnpm run build

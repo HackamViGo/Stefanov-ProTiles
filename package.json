@@ -52,7 +52,9 @@
     "test:contracts": "vitest run tests/gates tests/contracts tests/logic tests/ui tests/audit",
     "test:registry:check": "tsx scripts/check-test-registry.ts",
     "test:registry:approve": "tsx scripts/approve-test-registry.ts",
-    "prepare": "husky"
+    "hooks:install": "node scripts/cursor-hooks/install-cursor-hooks.mjs",
+    "hooks:merge": "node scripts/cursor-hooks/merge-cursor-hooks.mjs",
+    "prepare": "husky && pnpm run hooks:install"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

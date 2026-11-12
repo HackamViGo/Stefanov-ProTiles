@@ -43,25 +43,26 @@ Policy: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size
 
 `pnpm run test:registry:check` is part of **`check:light`** (Husky pre-commit). Every file matching `tests/**/*.test.ts` must appear in `tests/manifest.lock.json` before merge.
 
-| Field / artifact                 | Role                                                                                                                         |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `path`                           | Repo-relative POSIX path to the test file                                                                                    |
-| `sha256`                         | SHA-256 hex digest of file bytes                                                                                             |
-| `added`                          | ISO date (`YYYY-MM-DD`) when the row first entered the manifest                                                              |
-| `tests/manifest.lock.json`       | Canonical inventory (committed)                                                                                              |
-| `tests/manifest.lock.json.sig`   | HMAC-SHA256 hex over the **committed manifest file bytes** (committed after owner approve)                                   |
-| `TEST_REGISTRY_APPROVE_KEY`      | **Not in repo.** Export in env, or read from gitignored `.USER/test-registry-approve-key.txt` (default for registry scripts) |
-| `TEST_REGISTRY_APPROVE_KEY_FILE` | Optional override path for the approve key file (default `.USER/test-registry-approve-key.txt` in `check-test-registry.ts`)  |
-| `TEST_REGISTRY_APPROVE_REASON`   | Non-interactive reason string for `test:registry:approve`                                                                    |
-| `CHECK_TSDOC_ROOT`               | Optional repo root override for `scripts/check-tsdoc.ts`                                                                     |
-| `CHECK_TSDOC_PATHS`              | Optional comma-separated paths to limit TSDoc check scope                                                                    |
-| `.USER/`                         | Gitignored owner secrets; excluded from ESLint/jscpd/Prettier/IDE search and doc walks; Cursor hooks block agents            |
+| Field / artifact                 | Role                                                                                                                                                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `path`                           | Repo-relative POSIX path to the test file                                                                                                                                                   |
+| `sha256`                         | SHA-256 hex digest of file bytes                                                                                                                                                            |
+| `added`                          | ISO date (`YYYY-MM-DD`) when the row first entered the manifest                                                                                                                             |
+| `tests/manifest.lock.json`       | Canonical inventory (committed)                                                                                                                                                             |
+| `tests/manifest.lock.json.sig`   | HMAC-SHA256 hex over the **committed manifest file bytes** (committed after owner approve)                                                                                                  |
+| `TEST_REGISTRY_APPROVE_KEY`      | **Not in repo.** Export in env, or read from gitignored `.USER/test-registry-approve-key.txt` (default for registry scripts)                                                                |
+| `TEST_REGISTRY_APPROVE_KEY_FILE` | Optional override path for the approve key file (default `.USER/test-registry-approve-key.txt` in `check-test-registry.ts`)                                                                 |
+| `TEST_REGISTRY_APPROVE_REASON`   | Non-interactive reason string for `test:registry:approve`                                                                                                                                   |
+| `CHECK_TSDOC_ROOT`               | Optional repo root override for `scripts/check-tsdoc.ts`                                                                                                                                    |
+| `CHECK_TSDOC_PATHS`              | Optional comma-separated paths to limit TSDoc check scope                                                                                                                                   |
+| `.USER/`                         | Gitignored owner secrets; excluded from ESLint/jscpd/Prettier/IDE search and doc walks; **agent** Cursor hooks block reads/edits when enabled (`start hooks`) — ship git guard is always on |
 
 **Check** (`pnpm run test:registry:check`):
 
 1. Hash every test file on disk and compare to the manifest (missing, extra, or changed digest → exit 1).
 2. If `.sig` is missing or empty, print a warning and exit 0 when the manifest matches disk (bootstrap until owner signs).
-3. If `.sig` is present and the approve key is available, recompute HMAC over manifest bytes and fail on mismatch. Without the key, step 1 still fails on hash drift; HMAC verification is skipped (warning only).
+3. If `.sig` is present and the approve key is available, recompute HMAC over manifest bytes and fail on mismatch.
+4. If `.sig` is present but the approve key is unavailable locally, HMAC verification is skipped with a warning and exit 0 (owner machines should keep `.USER/test-registry-approve-key.txt`). When `CI=true` or `TEST_REGISTRY_REQUIRE_HMAC=1`, missing key fails the check even if the inventory matches disk.
 
 **Approve** (`pnpm run test:registry:approve`, owner only):
 
@@ -70,15 +71,15 @@ Policy: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size
 3. Non-interactive: set `TEST_REGISTRY_APPROVE_KEY` and `TEST_REGISTRY_APPROVE_REASON`; skips the phrase prompt.
 4. Rewrites `tests/manifest.lock.json` and `tests/manifest.lock.json.sig`; commit both in the same change as any test edits.
 
-Agents and CI without the key cannot bless manifest changes; a PR that changes tests without a valid signature fails `check:light`.
+Agents without the key cannot run `test:registry:approve`. Inventory drift (unregistered files or hash mismatch) still fails `check:light`. HMAC mismatch fails when the key is available; in CI without the key, `TEST_REGISTRY_APPROVE_KEY` must be configured or `check:light` cannot prove the committed `.sig` is genuine.
 
 ## Layout contract gates (`tests/gates/`)
 
-Vitest mirrors placement rules enforced by `scripts/check-*.ts`. After the src-layer migration, **`pnpm run test:contracts`** (included in `check:light`) runs gate tests and they are expected to pass on `main`.
+Vitest mirrors placement rules enforced by `scripts/check-*.ts`. **`check:light`** runs `pnpm run test:coverage`, which includes `tests/gates`, `tests/contracts`, `tests/logic`, `tests/ui`, `tests/hooks`, and `tests/audit`.
 
 Run layout gates only: `vitest run tests/gates`.  
 Full contract bucket: `pnpm run test:contracts`.
 
 ## Bypass annotation gate
 
-`scripts/check-bypass-annotations.ts` fails on new `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, depcruise ignore, and knip ignore in `src/` and `scripts/` outside `scripts/bypass-allowlist.json` (owner edits only).
+`scripts/check-bypass-annotations.ts` fails on new `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `dependency-cruiser ignore` / `cruise ignore`, and knip ignore in **`src/`**, **`scripts/`**, and **`tests/`** outside `scripts/bypass-allowlist.json`. Each allowlist row needs a non-empty `note`; orphan rows (no matching bypass on that line) fail the gate. There is no signed approve flow for the allowlist yet — treat allowlist-only diffs as **owner-reviewed** (same trust model as a registry change before signing).

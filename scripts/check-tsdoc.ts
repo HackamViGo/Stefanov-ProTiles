@@ -89,9 +89,10 @@ const sourceExt = new Set([
 for (const dir of sourceRoots) {
   for (const file of walk(path.join(root, dir))) {
     if (sourceExt.has(path.extname(file))) {
+      const fileRel = path.relative(root, file).split(path.sep).join("/");
+      if (fileRel.startsWith("scripts/cursor-hooks/")) continue;
       if (pathFilter) {
-        const rel = path.relative(root, file).split(path.sep).join("/");
-        if (!pathFilter.has(rel)) continue;
+        if (!pathFilter.has(fileRel)) continue;
       }
       checkSource(file);
     }

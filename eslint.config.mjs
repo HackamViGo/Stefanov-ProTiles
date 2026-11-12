@@ -351,7 +351,7 @@ export default defineConfig([
     rules: { "max-depth": ["error", 3], "max-nested-callbacks": ["error", 4] },
   },
   {
-    files: ["tests/gates/**/*.ts", "tests/ui/**/*.ts", "tests/logic/**/*.ts"],
+    files: ["tests/**/*.{ts,tsx}"],
     plugins: { vitest },
     rules: {
       "vitest/no-disabled-tests": "error",

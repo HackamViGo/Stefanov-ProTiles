@@ -197,6 +197,11 @@
       "added": "2026-11-12"
     },
     {
+      "path": "tests/gates/shipGuard.test.ts",
+      "sha256": "6822f38dc60ce1b6fc5bdc1a0a33fb7b900a47155ccd740895778a9b71481bea",
+      "added": "2026-11-12"
+    },
+    {
       "path": "tests/gates/testRegistryCiGate.test.ts",
       "sha256": "fb33c20a8fed307904e5331923d04de8e2519002dccad7d634cc16ba7e05877a",
       "added": "2026-11-12"
@@ -338,7 +343,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-12T15:27:47.042Z",
-    "reason": "TSDoc on listAllowlistIntegrityProblems"
+    "approvedAt": "2026-11-12T16:22:09.048Z",
+    "reason": "eslint shipGuard test"
   }
 }

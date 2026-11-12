@@ -83,14 +83,37 @@ Recommended workspace settings: format on save, ESLint fixes on save, `"eslint.w
 | `.tmp/`     | Scratch outputs and gate logs (not product images).               |
 | `.USER/`    | Owner secrets (e.g. test-registry key); never commit or share.    |
 
-Tracked agent entry points: [`AGENTS.md`](../../AGENTS.md), [`.cursorrules`](../../.cursorrules), and architecture docs under `docs/decisions/`. Cursor hooks/rules do not travel with git; the owner enables them from the project root via shell aliases (`start hooks` / `stop hooks` → `.USER/owner-hooks.sh`, gitignored). Back up `.cursor/` locally if you rely on it.
+Tracked agent entry points: [`AGENTS.md`](../../AGENTS.md), [`.cursorrules`](../../.cursorrules), and architecture docs under `docs/decisions/`. Cursor **hook sources** live in git under [`scripts/cursor-hooks/`](../../scripts/cursor-hooks/README.md); `pnpm install` runs `hooks:install` into `.cursor/`. Full `.cursor/skills` and rules stay local.
+
+**Hook layers**
+
+| Layer              | Owner toggle                                                               | What it does                                                                                          |
+| ------------------ | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Ship (git/deploy)  | **Always on** after `pnpm install`                                         | Blocks `--no-verify`, force push, destructive git in Cursor + owner `git` wrapper (`~/.bash_aliases`) |
+| Agent (safeguards) | `start hooks` / `stop hooks` → `scripts/owner-hooks.sh` (copy in `.USER/`) | Blocks edits to allowlist, Husky, workflows, lint configs; stop-hook runs targeted `pnpm run` checks  |
+
+During a multi-axis audit the owner may run **`stop hooks`** so agent stop/validation does not interrupt long audits. **Ship hooks stay active**; only the agent layer is disabled. Re-enable with `start hooks` when you want agents blocked from weakening safeguards again.
 
 ## Husky hooks
 
-| Hook           | Command                                       | Effect                                                                                            |
-| -------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| **pre-commit** | `check:light` then `check-frontmatter-staged` | Full gate chain, then frontmatter only when staged `.md` changed (~2 min typical + fast doc pass) |
-| **pre-push**   | `pnpm run build`                              | Full Next.js production build                                                                     |
+| Hook           | Command                                               | Effect                                                                 |
+| -------------- | ----------------------------------------------------- | ---------------------------------------------------------------------- |
+| **pre-commit** | `check:light` then `check-frontmatter-staged`         | Full gate chain; frontmatter on **staged** `.md` only (~2 min typical) |
+| **pre-push**   | `check:light`, full `check:frontmatter`, then `build` | Same gates as commit + **all** docs frontmatter, then production build |
+
+## GitHub Actions
+
+Workflow [`.github/workflows/quality-gate.yml`](../../.github/workflows/quality-gate.yml) runs `pnpm run check` on push/PR to `main`/`master`.
+
+**One-time setup (GitHub repo settings → Secrets and variables → Actions):**
+
+| Secret                      | Value                                                  |
+| --------------------------- | ------------------------------------------------------ |
+| `TEST_REGISTRY_APPROVE_KEY` | Same material as `.USER/test-registry-approve-key.txt` |
+
+Without the secret, `test:registry:check` fails in CI when `CI=true` (HMAC required).
+
+Optional: **Settings → Branches → branch protection** → require the **Quality gate** check before merge.
 
 To run the same gate manually before opening a PR: `pnpm run check:light` (or `pnpm run check` including build).
 

@@ -34,6 +34,14 @@ Runs the Next.js `tsconfig` TypeScript plugin (codes `71001`–`71011`), includi
 
 Requires frontmatter on every repo `.md` except `AGENTS.md`, `README.md`, `.cursor/**`, and `.artefacts/**`: base shape from `document.schema.yaml`, then `docs/schemas/<kind>.schema.yaml` when that kind has a template pair. Run via `pnpm run check:frontmatter`.
 
+### `cursor-hooks/`
+
+Tracked Cursor hook sources (ship git guard + agent safeguard guard). Install: `pnpm run hooks:install`. See [cursor-hooks/README.md](cursor-hooks/README.md).
+
+### `owner-hooks.sh` (root)
+
+Owner copy of `.USER/owner-hooks.sh` — toggles **agent** hooks only; ship hooks stay merged. Sync to `.USER/` after edits.
+
 ### `check-bypass-annotations.ts` (root)
 
 Fails on unallowlisted bypass comments in `src/`, `scripts/`, and `tests/`. The only sanctioned escapes are rows in `scripts/bypass-allowlist.json` (each needs a non-empty `note`). Run via `pnpm run check:bypass-annotations` (part of `check:light`).

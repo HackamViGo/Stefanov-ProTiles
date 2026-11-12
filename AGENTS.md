@@ -1,5 +1,11 @@
 # Agent rules
 
+## Safeguards (read first)
+
+Before editing code, read [`.cursorrules`](.cursorrules) at the repository root. When a linter, typecheck, or gate fails: fix the root cause, re-run the relevant `pnpm run` script, and stop after **three** failed attempts with a structured report (check, location, reason). Do **not** use `git commit --no-verify` or `git push --no-verify`, weaken hooks, add suppression comments, edit `scripts/bypass-allowlist.json`, or change gate thresholds unless the owner explicitly asks. New bypasses need an allowlist row with a **note** and owner review; new tests need `tests/manifest.lock.json` plus owner `pnpm run test:registry:approve`.
+
+When a gate fails, **never** edit safeguard files (ESLint/knip/Husky/workflows/gate scripts, allowlist, registry manifest). The owner may disable **agent** hooks (`stop hooks`) during audits; **ship** git/deploy guards stay on. See [`scripts/cursor-hooks/README.md`](scripts/cursor-hooks/README.md).
+
 ## Source layout (target)
 
 Canonical layers per [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md): **Data** `content/`, **Logic** `src/logic/`, **UI** `src/ui/` + `src/app/`, **contracts** `src/contracts/`. UI must not import Logic.
