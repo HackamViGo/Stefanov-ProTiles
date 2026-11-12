@@ -11,7 +11,7 @@ import { Container } from "../../atoms/Container";
  * Renders the process section.
  *
  * @param props - Heading, sentence, photo, steps, and optional CTA.
- * @returns The process organism.
+ * @returns Step-by-step process block with photo and optional CTA.
  */
 export function ProcessSection(props: {
   id: string;

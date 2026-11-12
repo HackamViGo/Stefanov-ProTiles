@@ -7,10 +7,8 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
 
-import {
-  PAGE_SLUGS,
-  assertAppRouteLayout,
-} from "../../scripts/check-app-routes";
+import { PAGE_SLUGS } from "../../scripts/architecture/pageSlugs";
+import { assertAppRouteLayout } from "../../scripts/check-app-routes";
 
 function seedMinimalAppTree(repoRoot: string): void {
   for (const slug of PAGE_SLUGS) {

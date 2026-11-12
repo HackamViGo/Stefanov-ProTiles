@@ -11,7 +11,7 @@ import { SectionHeading } from "../../molecules/SectionHeading";
  * Renders placeholder testimonial cards.
  *
  * @param props - Heading and slides.
- * @returns The testimonials organism.
+ * @returns Client quotes carousel for the home page.
  */
 export function Testimonials(props: {
   label: string;

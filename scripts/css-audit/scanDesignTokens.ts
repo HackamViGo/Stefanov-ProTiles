@@ -2,7 +2,7 @@
  * @file scans theme tokens and site CSS for architecture violations.
  */
 
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 import type { DesignTokenFinding } from "./designTokenTypes";
@@ -30,26 +30,23 @@ export function scanDesignTokens(
 ): DesignTokenFinding[] {
   const themeDir = path.join(rootDir, "src/ui/CSS");
   const tokensDir = path.join(themeDir, "tokens");
-  const siteDir = path.join(themeDir, "site");
 
   const tokenFiles = ["primitives.css", "themes.css"].map((name) =>
     path.join(tokensDir, name),
   );
-  const siteFiles = readdirSync(siteDir)
-    .filter((name) => name.endsWith(".css"))
-    .map((name) => path.join(siteDir, name));
+  const presentationCssFiles = listPresentationCssFiles(themeDir);
 
   const defs: TokenDef[] = [];
   for (const file of tokenFiles) {
     defs.push(...parseTokenDefs(file, rootDir));
   }
-  for (const file of siteFiles) {
+  for (const file of presentationCssFiles) {
     defs.push(...parseTokenDefs(file, rootDir));
   }
 
   const usageFiles = [
     ...tokenFiles,
-    ...siteFiles,
+    ...presentationCssFiles,
     path.join(rootDir, "src/app/layout.tsx"),
   ];
   const usages = collectUsages(usageFiles, rootDir);
@@ -59,9 +56,9 @@ export function scanDesignTokens(
   const findings: DesignTokenFinding[] = [];
   findings.push(...findUnusedTokens(defs, usages));
   findings.push(...findNearDupesAndDuplicateLiterals(defs));
-  findings.push(...findSiteTierLeaks(siteFiles, rootDir));
-  findings.push(...findSiteRgbLiterals(siteFiles, rootDir));
-  findings.push(...findSiteThemeSelectors(siteFiles, rootDir));
+  findings.push(...findSiteTierLeaks(presentationCssFiles, rootDir));
+  findings.push(...findSiteRgbLiterals(presentationCssFiles, rootDir));
+  findings.push(...findSiteThemeSelectors(presentationCssFiles, rootDir));
   findings.push(...findThemeCharcoalRgb(themesFile, rootDir));
   findings.push(...findThemeBlackRgb(themesFile, rootDir));
   findings.push(...findSemanticRawHex(defs));
@@ -78,6 +75,24 @@ export function scanDesignTokens(
 
 function rel(rootDir: string, absolute: string): string {
   return path.relative(rootDir, absolute).split(path.sep).join("/");
+}
+
+function listPresentationCssFiles(themeDir: string): string[] {
+  const presentationDirs = ["site", "projects"].map((name) =>
+    path.join(themeDir, name),
+  );
+  const files: string[] = [];
+  for (const dir of presentationDirs) {
+    if (!existsSync(dir)) {
+      continue;
+    }
+    for (const name of readdirSync(dir)) {
+      if (name.endsWith(".css")) {
+        files.push(path.join(dir, name));
+      }
+    }
+  }
+  return files.sort();
 }
 
 function stripComments(css: string): string {

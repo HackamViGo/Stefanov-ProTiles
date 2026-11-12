@@ -194,7 +194,26 @@ required_scope_rules:
   exported_function: "summary + @param per arg + @returns (+ @throws when throwing)"
   exported_type_or_class: "summary line; members documented individually; @typeParam per generic"
 
+# Machine-enforced prose checks (scripts/check-tsdoc.ts). Human rules 17–19 stay in tsdoc.md.
 writing_rules:
-  - "summary line first, third person, states intent not mechanics"
-  - "document failure modes and side effects, not the happy path only"
-  - "never restate the signature in prose"
+  - id: param-props-placeholder
+    tag: "@param"
+    param_name: props
+    forbid_regex: "^(the\\s+props|the\\s+payload|props|payload)\\b"
+    reason: "@param props must describe route or view-model fields (tsdoc rule 20)"
+
+  - id: param-props-layout-vague
+    tag: "@param"
+    param_name: props
+    forbid_regex: "^the\\s+active\\s+page\\.?$"
+    reason: "layout props must name children/metadata, not 'the active page'"
+
+  - id: returns-atomic-design-boilerplate
+    tag: "@returns"
+    forbid_regex: "^the\\s+.+\\s+(atom|molecule|organism)\\.?$"
+    reason: "@returns must state rendered outcome or data, not atomic-design role (tsdoc rule 20)"
+
+  - id: returns-generic-shell-label
+    tag: "@returns"
+    forbid_regex: "^the\\s+(document\\s+shell|section\\s+heading\\s+block|workspace\\s+column|services\\s+grid\\s+container)\\.?$"
+    reason: "@returns must describe outcome, not a component nickname"

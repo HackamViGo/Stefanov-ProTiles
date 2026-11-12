@@ -8,7 +8,7 @@ import type { ReactElement, ReactNode } from "react";
  * Renders the skip link.
  *
  * @param props - Link text.
- * @returns The skip link atom.
+ * @returns Focusable skip link to the main content landmark.
  */
 export function SkipLink(props: { children: ReactNode }): ReactElement {
   return (

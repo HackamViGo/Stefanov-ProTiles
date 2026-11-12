@@ -6,7 +6,7 @@ import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const FORBIDDEN_PATHS = [
+export const FORBIDDEN_PLACEMENT_PATHS = [
   join("src", "ui", "components", "organisms", "shared", "CtaBanner.tsx"),
   join("src", "logic", "site", "pricingTypes.ts"),
   join("src", "logic", "site", "loadPricingCatalog.ts"),
@@ -22,7 +22,7 @@ function fail(message: string): never {
  * @param repoRoot - Repository root (defaults to cwd).
  */
 export function assertPlacementRules(repoRoot: string = process.cwd()): void {
-  for (const rel of FORBIDDEN_PATHS) {
+  for (const rel of FORBIDDEN_PLACEMENT_PATHS) {
     if (existsSync(join(repoRoot, rel))) {
       fail(`forbidden path still present: ${rel}`);
     }

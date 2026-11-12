@@ -11,11 +11,15 @@ const root = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../..",
 );
-const siteCssDir = path.join(root, "src/ui/CSS/site");
+const presentationDirs = ["site", "projects"].map((segment) =>
+  path.join(root, "src/ui/CSS", segment),
+);
 
-const cssFiles = readdirSync(siteCssDir)
-  .filter((name) => name.endsWith(".css"))
-  .map((name) => path.join(siteCssDir, name));
+const cssFiles = presentationDirs.flatMap((dir) =>
+  readdirSync(dir)
+    .filter((name) => name.endsWith(".css"))
+    .map((name) => path.join(dir, name)),
+);
 
 const results = await new PurgeCSS().purge({
   content: [

@@ -7,8 +7,8 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
 
+import { PAGE_SLUGS } from "../../../scripts/architecture/pageSlugs";
 import {
-  PAGE_SLUGS,
   assertPageAliasImports,
   assertPageImportSpecs,
   assertTemplateRoutes,

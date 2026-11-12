@@ -98,3 +98,87 @@
 ---
 
 <!-- HYGIENE-003: resolved 2026-11-12 — full tracked .md sweep; no remaining `](...plan/archive/` links -->
+
+---
+
+<!-- LINT-001 resolved 2026-11-12 — writing_rules in tsdoc-tags.yaml + check-tsdoc exits 1 on match -->
+
+---
+
+### [LINT-002] Frontmatter схеми не се зареждат от validate-frontmatter
+
+- **Axis:** Linting and formatting
+- **Type:** TECH_DEBT
+- **Severity:** MEDIUM
+- **Complexity:** L
+- **Location:** `scripts/validate-frontmatter.ts`, `docs/schemas/*.schema.yaml`
+- **Problem:** Схемите твърдят, че се консумират от скрипта, но валидацията е inline; ADR `related` двупосочност е в `check-tsdoc`, не в frontmatter gate.
+- **Required Action:** Зареди kind-specific schema или стесни документацията; опционално един gate за two-way `related`.
+- **Dependencies:** None
+
+---
+
+### [LINT-003] check-bypass-annotations не обхожда tests/
+
+- **Axis:** Linting and formatting
+- **Type:** TECH_DEBT
+- **Severity:** LOW
+- **Complexity:** S
+- **Location:** `scripts/check-bypass-annotations.ts`
+- **Problem:** Bypass коментари в `tests/**` не се сканират; риск от неразрешени `eslint-disable` в тестове.
+- **Required Action:** Разшири `SCAN_ROOTS` или документирай изрично изключението.
+- **Dependencies:** None
+
+---
+
+### [LINT-004] По-силен drift guard за ESLint size caps
+
+- **Axis:** Linting and formatting
+- **Type:** TECH_DEBT
+- **Severity:** LOW
+- **Complexity:** M
+- **Location:** `tests/gates/calculatorStackLimits.test.ts`, `eslint.config.mjs`
+- **Problem:** Тестът проверява подмножество от cap низове; function caps, projects caps и ред на overrides не са заключени.
+- **Required Action:** Разшири gate test или snapshot на всички size tuples спрямо `eslint-size-limits.md`.
+- **Dependencies:** None
+
+---
+
+### [LINT-005] Липса на remote CI (GitHub Actions)
+
+- **Axis:** Linting and formatting
+- **Type:** INCOMPLETE
+- **Severity:** MEDIUM
+- **Complexity:** M
+- **Location:** репо root (няма `.github/workflows`)
+- **Problem:** Качеството разчита на локален Husky; PR без hook може да мине без `check:light`.
+- **Required Action:** Добави workflow, който пуска `pnpm run check` (или `check:light`) на push/PR.
+- **Dependencies:** GitHub repo settings
+
+---
+
+### [LINT-006] Исторически calculator plan с остарели caps
+
+- **Axis:** Linting and formatting
+- **Type:** TECH_DEBT
+- **Severity:** LOW
+- **Complexity:** S
+- **Location:** `docs/plan/calculator-shared-stack-optimization-plan.md`
+- **Problem:** Документът цитира 105-line caps и стари пътища; източник на истина е `eslint-size-limits.md` + ADR-0001.
+- **Required Action:** Маркирай секциите като superseded или архивирай.
+- **Dependencies:** None
+
+---
+
+### [LINT-007] .editorconfig не е споменат в contributor docs
+
+- **Axis:** Linting and formatting
+- **Type:** TECH_DEBT
+- **Severity:** LOW
+- **Complexity:** S
+- **Location:** `docs/standards/contributing.md`, `docs/runbooks/setup.md`
+- **Problem:** Нови contributors виждат Prettier/ESLint, но не и EditorConfig (LF/indent).
+- **Required Action:** Един ред в setup + optional EditorConfig plugin.
+- **Dependencies:** None
+
+<!-- LINT-008 resolved 2026-11-12: estimateFlowCollect split → estimateFlowCollectStep.ts (owner ESC-01 A) -->

@@ -70,6 +70,21 @@
   --color-footer-text-muted: var(--primitive-charcoal-muted);
   --color-footer-link: var(--primitive-charcoal-muted);
   --color-footer-accent: var(--primitive-gold-light-theme);
+
+  --color-gallery-lightbox-bg: var(--primitive-charcoal);
+  --color-gallery-lightbox-fg: var(--primitive-warm-white);
+  --color-gallery-lightbox-elevated: var(--primitive-charcoal-light);
+  --color-gallery-strip-fg: var(--color-text-on-accent);
+  --color-gallery-strip-fg-muted: color-mix(
+    in srgb,
+    var(--color-text-on-accent) 82%,
+    transparent
+  );
+  --color-gallery-strip-index-fg: color-mix(
+    in srgb,
+    var(--color-text-on-accent) 75%,
+    transparent
+  );
 }
 
 [data-theme="dark"] {
@@ -144,6 +159,21 @@
   --color-footer-text-muted: var(--primitive-footer-text-muted);
   --color-footer-link: var(--primitive-stone-light);
   --color-footer-accent: var(--primitive-gold-light);
+
+  --color-gallery-lightbox-bg: var(--primitive-charcoal);
+  --color-gallery-lightbox-fg: var(--primitive-warm-white);
+  --color-gallery-lightbox-elevated: var(--primitive-charcoal-light);
+  --color-gallery-strip-fg: var(--color-text);
+  --color-gallery-strip-fg-muted: color-mix(
+    in srgb,
+    var(--color-text) 88%,
+    transparent
+  );
+  --color-gallery-strip-index-fg: color-mix(
+    in srgb,
+    var(--color-text) 88%,
+    transparent
+  );
 }
 
 /* Hero copy sits on a darkened photo scrim (same token values in both themes). */

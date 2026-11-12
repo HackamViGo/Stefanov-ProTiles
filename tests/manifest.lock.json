@@ -52,6 +52,11 @@
       "added": "2026-11-09"
     },
     {
+      "path": "tests/check-tsdoc/writingRules.test.ts",
+      "sha256": "144845138920c62b9bb919625887501b9c01d1405d8c1375c67de10da3338a42",
+      "added": "2026-11-12"
+    },
+    {
       "path": "tests/contracts/calculator/calculatorHandoff.test.ts",
       "sha256": "eb88d1f9c14884da91b35ad2b00914b76ec937dd85b11c68f4b308ea63ced7cc",
       "added": "2026-11-10"
@@ -123,12 +128,12 @@
     },
     {
       "path": "tests/contracts/checkContractsLayout.test.ts",
-      "sha256": "1d30ae461d746a0cdd2ba3fc65d256b97355274cf0968a3e6d45f94612847ec2",
+      "sha256": "ad3e7bc5fecebd56bc2b3382981addc5a406ec60a6350def578d9057b1b69778",
       "added": "2026-11-10"
     },
     {
       "path": "tests/gates/appRoutesContract.test.ts",
-      "sha256": "bf524934fe32a1ac3c86c7b222571cbae32005064c3c9c441edb6f018be97adc",
+      "sha256": "cfa49f82567670b39bcffe2a59258bfa7370c5baee85d251c23f2d6a525b4fb9",
       "added": "2026-11-09"
     },
     {
@@ -138,7 +143,7 @@
     },
     {
       "path": "tests/gates/checkBypassAnnotations.test.ts",
-      "sha256": "4122f5ffe430222c128ff7b36280a3233be0f141498ad3d345e6096e939ea44b",
+      "sha256": "d5a3db34f629d7337bc792eb4e240a34d49db8dd0d85db47ffc81f7abdd07344",
       "added": "2026-11-10"
     },
     {
@@ -153,7 +158,7 @@
     },
     {
       "path": "tests/gates/checkScriptsCli.test.ts",
-      "sha256": "581eff99fad334a84594c024089c0be0d3e699adf18371b1639f37a26c6c7eab",
+      "sha256": "51b6a9bc256f7916b8eba7e0bb1fc8aeb9e0338b50ff55113ec911103db50045",
       "added": "2026-11-10"
     },
     {
@@ -165,6 +170,11 @@
       "path": "tests/gates/cssEntryContract.test.ts",
       "sha256": "848dc6044555ce9a9fda030e468b9c2b13abae7e848c0fe05724b39771b666e5",
       "added": "2026-11-10"
+    },
+    {
+      "path": "tests/gates/frontmatterStaged.test.ts",
+      "sha256": "12be0b1d07c8b73b3bc98dca59f0d627ff66425cd49d842f647669be80a13fa2",
+      "added": "2026-11-12"
     },
     {
       "path": "tests/gates/homeRewriteContract.test.ts",
@@ -180,6 +190,26 @@
       "path": "tests/gates/logicLayoutContract.test.ts",
       "sha256": "03091b7e099cdf4a8c27f68fbfcb0c2d7c12412f7208335d8f8f65ce256d878d",
       "added": "2026-11-09"
+    },
+    {
+      "path": "tests/gates/pathListDrift.test.ts",
+      "sha256": "b6b6f9ed854c966faff6cc33bbadf19fd024dcebb7af3ceed3cff05b5eb4db3f",
+      "added": "2026-11-12"
+    },
+    {
+      "path": "tests/gates/testRegistryCiGate.test.ts",
+      "sha256": "fb33c20a8fed307904e5331923d04de8e2519002dccad7d634cc16ba7e05877a",
+      "added": "2026-11-12"
+    },
+    {
+      "path": "tests/gates/testRegistryIntegrity.test.ts",
+      "sha256": "4128468941d91bfe4b19b9a8a7852c48af4d730a9b923aae85c6de04327b5559",
+      "added": "2026-11-12"
+    },
+    {
+      "path": "tests/gates/toolingConfigContract.test.ts",
+      "sha256": "6d4daa943d2c9a1771492f8dbda4e399ed61edf17bdf1957e11e7d18f2c88414",
+      "added": "2026-11-12"
     },
     {
       "path": "tests/gates/validateFrontmatter.test.ts",
@@ -238,7 +268,7 @@
     },
     {
       "path": "tests/logic/checkLogicLayout.test.ts",
-      "sha256": "790f3b0612c5aa10c33877b80c32964d231a73db5aa7472f8f7e9291c2602a5b",
+      "sha256": "8c2180bb9a725ee6a995c31f235f42501ff4b75308f24daff1b36eb1fca22396",
       "added": "2026-11-10"
     },
     {
@@ -293,7 +323,7 @@
     },
     {
       "path": "tests/ui/placement/ctaBannerPlacementContract.test.ts",
-      "sha256": "9c842b3dd7795ae025fe95c3ef07a52e954ba0671c00d9008ee62f5cc7798f73",
+      "sha256": "e7a382f97c8a8e1db1a9e7a7a43c6079617d72b7795130e46c7b3ab08e9a0794",
       "added": "2026-11-10"
     },
     {
@@ -303,12 +333,12 @@
     },
     {
       "path": "tests/ui/templates/templateRouteContract.test.ts",
-      "sha256": "72a4361990bf619ce1dbc928f557b20e7a8e46e6c73eea7b2ae10fe4c3b9d9bc",
+      "sha256": "f8768202d20e21362fe857299ca15cd25cf559b04c1c147ab3b15c5cb7024c2d",
       "added": "2026-11-10"
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-12T12:18:55.458Z",
-    "reason": "exempt MASTER audit backlog from frontmatter"
+    "approvedAt": "2026-11-12T15:27:47.042Z",
+    "reason": "TSDoc on listAllowlistIntegrityProblems"
   }
 }

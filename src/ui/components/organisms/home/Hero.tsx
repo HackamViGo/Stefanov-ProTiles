@@ -11,7 +11,7 @@ import { Container } from "../../atoms/Container";
  * Renders the home hero.
  *
  * @param props - Label, title, sentence, actions, chip, and photo.
- * @returns The hero organism.
+ * @returns Home hero with headline, actions, and project photo.
  */
 export function Hero(props: {
   id: string;

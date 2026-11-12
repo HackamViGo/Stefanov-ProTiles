@@ -34,7 +34,24 @@ Enforced in `eslint.config.mjs`. Line counts use ESLint options `skipBlankLines:
 | `src/ui/components/templates/**`                                           | 80                                                           |
 | `src/**` (catch-all in typed block)                                        | 300 file; 60 per function (`.ts`); 150 per function (`.tsx`) |
 
+### Global complexity and nesting (`src/**`, typed block)
+
+| Rule                   | Limit                                              |
+| ---------------------- | -------------------------------------------------- |
+| `complexity`           | 12 (`src/**`); **10** under `src/ui/components/**` |
+| `max-depth`            | 3                                                  |
+| `max-params`           | 4                                                  |
+| `max-nested-callbacks` | 3 (tests: 4 under `tests/**`)                      |
+
 Calculator paths below are **additional** overrides; they do not relax limits outside their globs.
+
+## Projects gallery stack
+
+| Glob                       | `max-lines` (file) | `max-lines-per-function` |
+| -------------------------- | ------------------ | ------------------------ |
+| `src/ui/hooks/projects/**` | 200                | 85 (`.ts` only)          |
+
+Related plan: [projects-three-layer-gallery.md](../plan/projects-three-layer-gallery.md).
 
 ## Calculator stack overrides
 

@@ -7,7 +7,10 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
 
-import { assertContractsLayout } from "../../scripts/check-contracts-layout";
+import {
+  assertContractsLayout,
+  main as runContractsLayoutCli,
+} from "../../scripts/check-contracts-layout";
 
 describe("check-contracts-layout", () => {
   it("accepts the migrated contracts tree", () => {
@@ -16,11 +19,31 @@ describe("check-contracts-layout", () => {
     }).not.toThrow();
   });
 
+  it("main() completes on the live tree", () => {
+    expect(() => {
+      runContractsLayoutCli();
+    }).not.toThrow();
+  });
+
   it("requires src/contracts", () => {
     const repoRoot = mkdtempSync(join(tmpdir(), "contracts-missing-"));
     expect(() => {
       assertContractsLayout(repoRoot);
     }).toThrow(/missing src\/contracts/);
+  });
+
+  it("rejects forbidden marketingPages.ts at contracts root", () => {
+    const repoRoot = mkdtempSync(join(tmpdir(), "contracts-marketing-"));
+    const homeDir = join(repoRoot, "src", "contracts", "home");
+    mkdirSync(homeDir, { recursive: true });
+    writeFileSync(join(homeDir, "homePage.ts"), "export {}\n");
+    writeFileSync(
+      join(repoRoot, "src", "contracts", "marketingPages.ts"),
+      "export {}\n",
+    );
+    expect(() => {
+      assertContractsLayout(repoRoot);
+    }).toThrow(/forbidden path src\/contracts\/marketingPages.ts/);
   });
 
   it("rejects contracts/inquiry/", () => {

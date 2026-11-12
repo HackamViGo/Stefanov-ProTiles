@@ -8,7 +8,7 @@ import type { ReactElement } from "react";
  * Renders optional public contact channels.
  *
  * @param props - Channels and labels from Logic.
- * @returns The contact details molecule or null.
+ * @returns Structured contact channels or null when every field is empty.
  */
 export function ContactDetails(props: {
   email: string | null;

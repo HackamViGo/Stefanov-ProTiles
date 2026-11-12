@@ -20,7 +20,7 @@ type ServiceItem = {
  * Renders the services section or the services page card grid.
  *
  * @param props - Optional heading (home) or cards-only (services page).
- * @returns The services organism.
+ * @returns Grid of service cards for home or services listing.
  */
 export function ServicesGrid(
   props:

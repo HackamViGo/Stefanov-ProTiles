@@ -27,7 +27,7 @@ function BrandMarkup(props: { brand: SiteBrandLockup }): ReactElement {
  * Renders the mark with brand name lines from site metadata.
  *
  * @param props - Link path, footer tone, and extra classes.
- * @returns The brand molecule.
+ * @returns Linked wordmark and tagline for header or footer.
  */
 export function BrandLockup(props: {
   brand: SiteBrandLockup;

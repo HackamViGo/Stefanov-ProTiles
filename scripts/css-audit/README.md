@@ -4,14 +4,14 @@ Detect-only checks for design tokens and site CSS architecture. **Never writes C
 
 ## What lives here
 
-| File                   | Role                                                                                                                                                                         |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `scanDesignTokens.ts`  | Unused tokens, near-dupe colours, site tier leaks (`#hex`, `rgb()`, primitives), semantic raw hex, hero tokens in primitives, `[data-theme]` in site CSS, always-dark footer |
-| `designTokenTypes.ts`  | Finding types + formatter for token scan                                                                                                                                     |
-| `scanCssOwnership.ts`  | Non-footer selectors hosted inside `footer.css` `@media` blocks                                                                                                              |
-| `cssOwnershipTypes.ts` | Finding types + formatter for ownership scan                                                                                                                                 |
-| `run-design-tokens.ts` | CLI entry — runs both scanners, prints report, exits `1` if any finding                                                                                                      |
-| `check-unused.mjs`     | PurgeCSS: unused selectors in `src/ui/CSS/site/*.css`                                                                                                                        |
+| File                   | Role                                                                                                                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `scanDesignTokens.ts`  | Unused tokens, near-dupe colours, presentation CSS tier leaks (`site/` + `projects/`), semantic raw hex, hero tokens in primitives, `[data-theme]` in presentation CSS, always-dark footer |
+| `designTokenTypes.ts`  | Finding types + formatter for token scan                                                                                                                                                   |
+| `scanCssOwnership.ts`  | Non-footer selectors hosted inside `footer.css` `@media` blocks                                                                                                                            |
+| `cssOwnershipTypes.ts` | Finding types + formatter for ownership scan                                                                                                                                               |
+| `run-design-tokens.ts` | CLI entry — runs both scanners, prints report, exits `1` if any finding                                                                                                                    |
+| `check-unused.mjs`     | PurgeCSS: unused selectors in `src/ui/CSS/site/*.css` and `src/ui/CSS/projects/*.css`                                                                                                      |
 
 Token rules are partitioned so the same issue is never counted twice (e.g. site `rgb()` ≠ themes charcoal/black `rgb()`).
 
@@ -32,9 +32,9 @@ pnpm run test:audit
 
 ## When to run
 
-- After any change under `src/ui/CSS/tokens/` or `src/ui/CSS/site/`
+- After any change under `src/ui/CSS/tokens/`, `src/ui/CSS/site/`, or `src/ui/CSS/projects/`
 - Before committing theme/CSS work
-- Not part of `pnpm run check` today — run explicitly (or via `test:audit`)
+- Design-token rules also run via `tests/audit` inside `check:light` (`test:coverage`); CLI `pnpm run audit:design-tokens` is the same scanners for local debugging
 
 ## How to extend
 

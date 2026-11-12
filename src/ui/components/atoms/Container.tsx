@@ -8,7 +8,7 @@ import type { ReactElement, ReactNode } from "react";
  * Centers content on the container width.
  *
  * @param props - The content inside the width and an optional extra class.
- * @returns The container atom.
+ * @returns Centered content column within the site max width.
  */
 export function Container(props: {
   children: ReactNode;

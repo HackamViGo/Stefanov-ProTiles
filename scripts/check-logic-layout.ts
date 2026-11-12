@@ -6,9 +6,12 @@ import { existsSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { PAGE_SLUGS } from "./architecture/pageSlugs";
 import { listTypeScriptFiles } from "./listTypeScriptFiles";
 
 /** Pricing catalog stack — must stay under logic/shared (calculator + price-list). */
+const LOGIC_ROUTE_SLUGS = new Set<string>(PAGE_SLUGS);
+
 const PRICING_CATALOG_NAMES = new Set([
   "loadPricingCatalog.ts",
   "loadPricingDisplayLabels.ts",
@@ -33,17 +36,7 @@ function isAllowedLogicPath(rel: string): boolean {
   if (top === "shared" || top === "site") {
     return true;
   }
-  const slugDirs = new Set([
-    "home",
-    "about-us",
-    "services",
-    "projects",
-    "privacy-policy",
-    "contacts",
-    "price-list",
-    "calculator",
-  ]);
-  return slugDirs.has(top ?? "");
+  return LOGIC_ROUTE_SLUGS.has(top ?? "");
 }
 
 /**

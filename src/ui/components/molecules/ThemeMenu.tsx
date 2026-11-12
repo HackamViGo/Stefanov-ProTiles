@@ -22,7 +22,7 @@ import { ThemeMenuIcon } from "../atoms/ThemeMenuIcon";
  * Renders the theme button and its panel.
  *
  * @param props - Labels from Data and optional class name.
- * @returns The theme menu molecule.
+ * @returns Light, dark, and system theme picker control.
  */
 export function ThemeMenu(props: {
   className?: string;

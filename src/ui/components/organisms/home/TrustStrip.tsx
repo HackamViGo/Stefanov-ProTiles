@@ -9,7 +9,7 @@ import { Container } from "../../atoms/Container";
  * Renders the trust row.
  *
  * @param props - Accessible heading and three points.
- * @returns The trust organism.
+ * @returns Three trust points strip below the hero.
  */
 export function TrustStrip(props: {
   label: string;

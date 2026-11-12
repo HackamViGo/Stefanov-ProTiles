@@ -36,7 +36,7 @@ function renderLabeledParagraph(paragraph: string): ReactElement {
  * Renders a prose section with titled articles or plain paragraphs.
  *
  * @param props - Either article sections or a paragraph list.
- * @returns The prose section organism.
+ * @returns Article sections or paragraph stack for legal and story copy.
  */
 export function ProseSection(
   props:

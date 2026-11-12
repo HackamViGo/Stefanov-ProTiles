@@ -12,7 +12,7 @@ import { ServiceCard } from "../../molecules/ServiceCard";
  * Renders the project preview.
  *
  * @param props - Heading, empty note, and cards.
- * @returns The gallery organism.
+ * @returns Featured project cards linking to the gallery route.
  */
 export function ProjectGallery(props: {
   label: string;

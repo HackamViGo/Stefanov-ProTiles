@@ -3,6 +3,9 @@
  */
 
 import { spawnSync } from "node:child_process";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -17,6 +20,7 @@ const CHECK_SCRIPTS = [
   "check-logic-layout.ts",
   "check-placement-rules.ts",
   "check-template-routes.ts",
+  "check-test-registry.ts",
   "validate-frontmatter.ts",
 ] as const;
 
@@ -28,7 +32,22 @@ describe("check script CLIs", () => {
       encoding: "utf8",
     });
     expect(result.status, result.stderr).toBe(0);
-    expect(result.stderr).toContain(scriptName.replace(".ts", ""));
+    const stderrMarker =
+      scriptName === "check-test-registry.ts"
+        ? "test-registry"
+        : scriptName.replace(".ts", "");
+    expect(result.stderr).toContain(stderrMarker);
+  });
+
+  it("check-contracts-layout.ts exits non-zero when src/contracts is missing", () => {
+    const repoRoot = mkdtempSync(join(tmpdir(), "contracts-cli-fail-"));
+    const script = path.join(root, "scripts", "check-contracts-layout.ts");
+    const result = spawnSync("pnpm", ["exec", "tsx", script], {
+      cwd: repoRoot,
+      encoding: "utf8",
+    });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/missing src\/contracts/);
   });
 
   // check-coverage-floor CLI requires prior vitest --coverage; assertCoverageFloor is unit-tested instead.

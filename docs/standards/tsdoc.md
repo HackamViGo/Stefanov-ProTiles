@@ -110,14 +110,14 @@ export async function loadPriceListPage(): Promise<PriceListPageViewModel> { ...
 
 ## Enforcement
 
-Machine checks implement rules **1–16** above via
-[tsdoc-tags.yaml](../schemas/tsdoc-tags.yaml). Human review covers rules
-**17–19** (prose quality).
+Machine checks implement rules **1–16** and **20** via
+[tsdoc-tags.yaml](../schemas/tsdoc-tags.yaml) (`writing_rules` block). Human
+review covers rules **17–19** (prose quality not covered by regex).
 
 `scripts/check-tsdoc.ts` reads the registry and **exits non-zero** on:
 
 | Rule area                 | What fails                                                                                                                                                 |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------ |
 | 1, `required_scope_rules` | Missing or invalid `@file` (one-line file summary); one-sided `related:` between `.md` documents                                                           |
 | 2                         | Exported/default-export callables without summary, `@param` per arg, or `@returns` (except void / self-evident returns such as `ReactElement`, `Metadata`) |
 | 3                         | Callable with `throw` in body but no `@throws`                                                                                                             |
@@ -126,8 +126,9 @@ Machine checks implement rules **1–16** above via
 | 6–8, 10                   | Empty `@deprecated`; bare `@todo`; `@ts-expect-error` outside `tests/` or without reason; empty `@see`                                                     |
 | 13–16                     | Forbidden tags (`@ts-ignore`, visibility tags, release tags, JSDoc-legacy tags)                                                                            |
 | `duplicate_rules`         | Duplicate `@file`, `@returns`, `@param`, `@typeParam`, `@throws`                                                                                           |
+| `writing_rules` (rule 20) | Placeholder `@param props` / `@returns The … atom                                                                                                          | molecule | organism`(see YAML`id` fields) |
 
-Run: `pnpm run check:tsdoc` (also part of `lint:gate`).
+Run: `pnpm run check:tsdoc` (also part of `lint:gate`). **Exit code 1** on any failure; no warning mode.
 
 ## Related
 

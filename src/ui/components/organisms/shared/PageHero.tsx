@@ -10,7 +10,7 @@ import { SectionHeading } from "../../molecules/SectionHeading";
  * Renders the shared inner-page hero block.
  *
  * @param props - Eyebrow, title, and lead copy.
- * @returns The page hero organism.
+ * @returns Standard interior page hero with eyebrow and title.
  */
 export function PageHero(props: {
   eyebrow: string;

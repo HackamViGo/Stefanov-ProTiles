@@ -23,6 +23,16 @@ describe("check-logic-layout", () => {
     }).toThrow(/missing src\/logic/);
   });
 
+  it("rejects logic files outside allowed slug folders", () => {
+    const repoRoot = mkdtempSync(join(tmpdir(), "logic-bad-slug-"));
+    const orphan = join(repoRoot, "src", "logic", "orphan", "load.ts");
+    mkdirSync(join(orphan, ".."), { recursive: true });
+    writeFileSync(orphan, "export {}\n");
+    expect(() => {
+      assertLogicLayout(repoRoot);
+    }).toThrow(/unexpected path src\/logic\/orphan\/load.ts/);
+  });
+
   it("rejects legacy src/site", () => {
     const repoRoot = mkdtempSync(join(tmpdir(), "logic-layout-"));
     mkdirSync(join(repoRoot, "src", "logic", "home"), { recursive: true });

@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   assertPlacementRules,
+  FORBIDDEN_PLACEMENT_PATHS,
   main as runPlacementCli,
 } from "../../../scripts/check-placement-rules";
 
@@ -21,11 +22,7 @@ const HOME_CTA_BANNER = join(
   "CtaBanner.tsx",
 );
 
-const ALL_FORBIDDEN_LEGACY_PATHS = [
-  join("src", "ui", "components", "organisms", "shared", "CtaBanner.tsx"),
-  join("src", "logic", "site", "pricingTypes.ts"),
-  join("src", "logic", "site", "loadPricingCatalog.ts"),
-] as const;
+const ALL_FORBIDDEN_LEGACY_PATHS = FORBIDDEN_PLACEMENT_PATHS;
 
 function createPlacementRepo(prefix: string): string {
   return mkdtempSync(join(tmpdir(), prefix));

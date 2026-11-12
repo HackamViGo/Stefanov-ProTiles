@@ -6,17 +6,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-/** Main public routes — same set as `content/` top-level page slugs. */
-export const PAGE_SLUGS = [
-  "home",
-  "about-us",
-  "calculator",
-  "contacts",
-  "price-list",
-  "privacy-policy",
-  "projects",
-  "services",
-] as const;
+import { PAGE_SLUGS } from "./architecture/pageSlugs";
 
 function appRoot(repoRoot: string): string {
   return join(repoRoot, "src", "app");

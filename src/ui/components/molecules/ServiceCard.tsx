@@ -55,7 +55,7 @@ type ServiceCardItem = {
  * Renders a row of service cards in the site grid layout.
  *
  * @param props - Card items with display numbers.
- * @returns The services grid container.
+ * @returns Responsive grid of linked service cards.
  */
 export function ServiceCardsGrid(props: {
   items: ServiceCardItem[];

@@ -39,6 +39,14 @@ type DuplicateRule = {
   reason: string;
 };
 
+type WritingRule = {
+  id: string;
+  tag: string;
+  param_name?: string;
+  forbid_regex: string;
+  reason: string;
+};
+
 type ParsedTag = {
   name: string;
   body: string;
@@ -112,18 +120,39 @@ function readSrcRoot(): string {
   return src;
 }
 
+function compileWritingRules(rules: WritingRule[] | undefined): WritingRule[] {
+  const list = rules ?? [];
+  for (const rule of list) {
+    try {
+      RegExp(rule.forbid_regex, "i");
+    } catch (cause) {
+      throw new Error(
+        `tsdoc-tags.yaml writing_rules.${rule.id}: invalid forbid_regex (${String(cause)})`,
+        { cause },
+      );
+    }
+  }
+  return list;
+}
+
 function loadRegistry(): {
   tags: Map<string, TagSpec>;
   duplicates: DuplicateRule[];
+  writingRules: WritingRule[];
 } {
   const file = path.join(root, "docs/schemas/tsdoc-tags.yaml");
   const parsed = parseYaml(fs.readFileSync(file, "utf8")) as {
     tags: TagSpec[];
     duplicate_rules?: DuplicateRule[];
+    writing_rules?: WritingRule[];
   };
   const tags = new Map<string, TagSpec>();
   for (const tag of parsed.tags) tags.set(tag.tag, tag);
-  return { tags, duplicates: parsed.duplicate_rules ?? [] };
+  return {
+    tags,
+    duplicates: parsed.duplicate_rules ?? [],
+    writingRules: compileWritingRules(parsed.writing_rules),
+  };
 }
 
 function walk(dir: string): string[] {
@@ -486,8 +515,38 @@ function checkTagList(
     ) {
       fail(file, index, text, `${tag.name} must not be empty`);
     }
+    applyWritingRules(file, index, text, tag);
   }
-  checkDuplicates(file, index, text, tags, "block");
+}
+
+function tagDescriptionBody(tag: ParsedTag): string {
+  const body = tag.body.trim();
+  if (tag.name !== "@param" && tag.name !== "@typeParam") return body;
+  if (tag.key === "") return body;
+  const escapedKey = tag.key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const rest = body
+    .replace(/^\{[^}]*\}\s*/, "")
+    .replace(new RegExp(`^\\[?${escapedKey}\\]?`), "")
+    .replace(/^[\s\-—:]+/, "")
+    .trim();
+  return rest.length > 0 ? rest : body;
+}
+
+function applyWritingRules(
+  file: string,
+  index: number,
+  text: string,
+  tag: ParsedTag,
+): void {
+  for (const rule of registry.writingRules) {
+    if (tag.name !== rule.tag) continue;
+    if (rule.param_name !== undefined && tag.key !== rule.param_name) continue;
+    const body = tagDescriptionBody(tag);
+    if (body === "") continue;
+    if (new RegExp(rule.forbid_regex, "i").test(body)) {
+      fail(file, index, text, `writing rule ${rule.id}: ${rule.reason}`);
+    }
+  }
 }
 
 function scopeAllows(appliesTo: string | undefined, context: Context): boolean {

@@ -87,10 +87,10 @@ Tracked agent entry points: [`AGENTS.md`](../../AGENTS.md), [`.cursorrules`](../
 
 ## Husky hooks
 
-| Hook           | Command                | Effect                                                                                                                                                                                                  |
-| -------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **pre-commit** | `pnpm run check:light` | ESLint (0 warnings), Stylelint, unused CSS scan, `tsc`, knip, jscpd, dependency-cruiser, test registry + bypass gates, Vitest contract buckets, coverage floor, TSDoc, content-layout, placement checks |
-| **pre-push**   | `pnpm run build`       | Full Next.js production build                                                                                                                                                                           |
+| Hook           | Command                                       | Effect                                                                                            |
+| -------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| **pre-commit** | `check:light` then `check-frontmatter-staged` | Full gate chain, then frontmatter only when staged `.md` changed (~2 min typical + fast doc pass) |
+| **pre-push**   | `pnpm run build`                              | Full Next.js production build                                                                     |
 
 To run the same gate manually before opening a PR: `pnpm run check:light` (or `pnpm run check` including build).
 

@@ -6,17 +6,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-/** Main public routes — same set as `content/` top-level page slugs. */
-export const PAGE_SLUGS = [
-  "home",
-  "services",
-  "projects",
-  "price-list",
-  "calculator",
-  "about-us",
-  "contacts",
-  "privacy-policy",
-] as const;
+import { PAGE_SLUGS } from "./architecture/pageSlugs";
 
 function fail(message: string): never {
   throw new Error(`check-app-routes: ${message}`);

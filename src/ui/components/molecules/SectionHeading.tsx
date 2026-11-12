@@ -8,7 +8,7 @@ import type { ReactElement, ReactNode } from "react";
  * Renders the label, heading, and optional lead sentence.
  *
  * @param props - Eyebrow text, title, and children as the lead.
- * @returns The section heading block.
+ * @returns Eyebrow, title, and optional lead for a page section.
  */
 export function SectionHeading(props: {
   eyebrow: string;

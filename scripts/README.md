@@ -10,6 +10,10 @@
 
 ## Layout
 
+### `architecture/`
+
+Shared canonical lists (`pageSlugs.ts`) imported by multiple `check-*.ts` layout gates; drift tests live in `tests/gates/pathListDrift.test.ts`.
+
 ### `css-audit/`
 
 Design-token and site-CSS gates: unused/near-dupe tokens, tier leaks, CSS ownership, unused selectors. Run via `pnpm run audit:design-tokens` and `pnpm run lint:css-unused`.
@@ -29,3 +33,15 @@ Runs the Next.js `tsconfig` TypeScript plugin (codes `71001`–`71011`), includi
 ### `validate-frontmatter.ts` (root)
 
 Requires frontmatter on every repo `.md` except `AGENTS.md`, `README.md`, `.cursor/**`, and `.artefacts/**`: base shape from `document.schema.yaml`, then `docs/schemas/<kind>.schema.yaml` when that kind has a template pair. Run via `pnpm run check:frontmatter`.
+
+### `check-bypass-annotations.ts` (root)
+
+Fails on unallowlisted bypass comments in `src/`, `scripts/`, and `tests/`. The only sanctioned escapes are rows in `scripts/bypass-allowlist.json` (each needs a non-empty `note`). Run via `pnpm run check:bypass-annotations` (part of `check:light`).
+
+### `check-test-registry.ts` / `approve-test-registry.ts` (root)
+
+Inventory gate for `tests/**/*.test.ts` plus optional HMAC in `tests/manifest.lock.json.sig`. See [testing.md](../docs/standards/testing.md). Run via `pnpm run test:registry:check` and `pnpm run test:registry:approve` (owner key required).
+
+### `check-frontmatter-staged.ts` (root)
+
+Pre-commit helper: validates frontmatter only for **staged** `.md` files. Husky runs this after `check:light`. Full-repo pass: `pnpm run check:frontmatter`.

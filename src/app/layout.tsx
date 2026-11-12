@@ -39,8 +39,8 @@ export const metadata: Metadata = {
  * Wraps every page with fonts, theme boot, header, main, and footer.
  * {@link loadSiteChrome}
  *
- * @param props - The active page.
- * @returns The document shell.
+ * @param props - Root layout children, metadata, and HTML shell props.
+ * @returns Site chrome wrapping every route with fonts, theme, and skip link.
  */
 export default function RootLayout(props: {
   children: ReactNode;

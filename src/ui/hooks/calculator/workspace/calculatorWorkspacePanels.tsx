@@ -55,7 +55,7 @@ function resolveGroupNudgeUi(input: {
  *
  * @param chrome - Shell state from the workspace hook.
  * @param props - Page copy used by the columns.
- * @returns The workspace column.
+ * @returns Calculator step column with prompt, options, and navigation.
  */
 export function calculatorWorkspacePanels(
   chrome: Chrome,

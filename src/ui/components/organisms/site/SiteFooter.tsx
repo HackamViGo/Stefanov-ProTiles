@@ -12,7 +12,7 @@ import { BrandLockup } from "../../molecules/BrandLockup";
  * Renders the site footer.
  *
  * @param props - Sentence, links, year, and nav label from Data.
- * @returns The footer organism.
+ * @returns Site footer with legal line, navigation, and contact.
  */
 export function SiteFooter(props: {
   brandLockup: SiteBrandLockup;

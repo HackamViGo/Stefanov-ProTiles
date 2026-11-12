@@ -1,1 +1,2 @@
 pnpm run check:light
+pnpm exec tsx scripts/check-frontmatter-staged.ts

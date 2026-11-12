@@ -6,19 +6,10 @@ import { existsSync, readdirSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { CONTRACTS_SLUG_DIRS } from "./architecture/pageSlugs";
 import { listTypeScriptFiles } from "./listTypeScriptFiles";
 
-const SLUG_DIRS = new Set([
-  "site",
-  "home",
-  "about-us",
-  "services",
-  "projects",
-  "privacy-policy",
-  "contacts",
-  "price-list",
-  "calculator",
-]);
+const SLUG_DIRS = new Set<string>(CONTRACTS_SLUG_DIRS);
 
 const FORBIDDEN_RELS = [
   join("src", "contracts", "marketingPages.ts"),
@@ -72,7 +63,8 @@ export function assertContractsLayout(repoRoot: string = process.cwd()): void {
   }
 }
 
-function main(): void {
+/** CLI entry (also invoked from tests for coverage). */
+export function main(): void {
   try {
     assertContractsLayout();
   } catch (error) {

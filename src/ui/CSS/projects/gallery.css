@@ -79,7 +79,7 @@
 .projects-gallery__strip-index {
   font-size: var(--text-xs);
   letter-spacing: 0.12em;
-  color: color-mix(in srgb, var(--color-text-on-accent) 75%, transparent);
+  color: var(--color-gallery-strip-index-fg);
 }
 
 .projects-gallery__strip-title {
@@ -87,13 +87,13 @@
   font-family: var(--font-serif);
   font-size: var(--text-lg);
   line-height: 1.2;
-  color: var(--color-text-on-accent);
+  color: var(--color-gallery-strip-fg);
 }
 
 .projects-gallery__strip-subtitle {
   margin-block-start: var(--space-1);
   font-size: var(--text-sm);
-  color: color-mix(in srgb, var(--color-text-on-accent) 82%, transparent);
+  color: var(--color-gallery-strip-fg-muted);
 }
 
 .projects-gallery__strip-title--rest {
@@ -103,33 +103,8 @@
   inset-block-end: var(--space-4);
   inset-inline-start: var(--space-3);
   font-size: var(--text-sm);
-  color: var(--color-text-on-accent);
+  color: var(--color-gallery-strip-fg);
   z-index: 2;
-}
-
-[data-theme="dark"]
-  .projects-gallery__strip-meta
-  .projects-gallery__strip-index,
-[data-theme="dark"]
-  .projects-gallery__strip-meta
-  .projects-gallery__strip-title,
-[data-theme="dark"]
-  .projects-gallery__strip-meta
-  .projects-gallery__strip-subtitle {
-  color: var(--primitive-warm-white);
-}
-
-[data-theme="dark"]
-  .projects-gallery__strip-meta
-  .projects-gallery__strip-index,
-[data-theme="dark"]
-  .projects-gallery__strip-meta
-  .projects-gallery__strip-subtitle {
-  color: color-mix(in srgb, var(--primitive-warm-white) 88%, transparent);
-}
-
-[data-theme="dark"] .projects-gallery__strip-title--rest {
-  color: var(--primitive-warm-white);
 }
 
 .projects-gallery__overlay-backdrop {
@@ -238,8 +213,8 @@
   z-index: 75;
   display: flex;
   flex-direction: column;
-  background: var(--primitive-charcoal);
-  color: var(--primitive-warm-white);
+  background: var(--color-gallery-lightbox-bg);
+  color: var(--color-gallery-lightbox-fg);
 }
 
 .projects-gallery__lightbox-nav {
@@ -256,8 +231,8 @@
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-block-end: 1px solid
-    color-mix(in srgb, var(--primitive-warm-white) 14%, transparent);
-  background: var(--primitive-charcoal);
+    color-mix(in srgb, var(--color-gallery-lightbox-fg) 14%, transparent);
+  background: var(--color-gallery-lightbox-bg);
 }
 
 .projects-gallery__lightbox-stage {
@@ -266,7 +241,7 @@
   min-height: 0;
   padding: clamp(var(--space-3), 3vw, var(--space-6));
   overflow: hidden;
-  background: var(--primitive-charcoal);
+  background: var(--color-gallery-lightbox-bg);
 }
 
 .projects-gallery__lightbox-stage-backdrop {
@@ -280,7 +255,11 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--primitive-charcoal) 58%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--color-gallery-lightbox-bg) 58%,
+    transparent
+  );
 }
 
 .projects-gallery__lightbox-stage-backdrop-img {
@@ -312,21 +291,21 @@
 .projects-gallery__lightbox .projects-gallery__icon-btn {
   border-color: color-mix(
     in srgb,
-    var(--primitive-warm-white) 22%,
+    var(--color-gallery-lightbox-fg) 22%,
     transparent
   );
   background: color-mix(
     in srgb,
-    var(--primitive-charcoal-light) 92%,
+    var(--color-gallery-lightbox-elevated) 92%,
     transparent
   );
-  color: var(--primitive-warm-white);
+  color: var(--color-gallery-lightbox-fg);
 }
 
 .projects-gallery__lightbox .projects-gallery__icon-btn:hover {
   border-color: color-mix(
     in srgb,
-    var(--primitive-warm-white) 36%,
+    var(--color-gallery-lightbox-fg) 36%,
     transparent
   );
   color: var(--color-accent-text);
