@@ -27,7 +27,7 @@ Until then, report serious issues to the **repository owner** through your agree
 
 ## Application surface
 
-- Inquiry submissions go through [`src/app/api/inquiry/route.ts`](src/app/api/inquiry/route.ts) into Logic validation; outbound delivery depends on `INQUIRY_WEBHOOK_URL`.
+- Inquiry submissions go through [`src/app/api/inquiry/route.ts`](src/app/api/inquiry/route.ts) into Logic validation. **`INQUIRY_WEBHOOK_URL` must be set** or the API returns **503** `not_configured`; outbound HTTP to the webhook URL is not implemented yet (configuration gate only).
 - UI must not read `process.env` (enforced by ESLint).
 
 ## Dependencies

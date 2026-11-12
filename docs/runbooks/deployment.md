@@ -4,7 +4,7 @@ id: deployment
 title: "Build and deployment"
 status: draft
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-11-12
 owner: human
 related:
   - ../plan/product-backlog.md
@@ -25,7 +25,7 @@ This file does **not** define a production URL, CI deploy job, or hosting dashbo
 ## Build artifact (any host)
 
 1. Install dependencies with the pinned pnpm version.
-2. Provide environment variables on the host (same keys as [`.env.example`](../.env.example); names may use the host’s “production env” UI instead of `.env.local`).
+2. Provide environment variables on the host (same keys as [`.env.example`](../../.env.example); names may use the host’s “production env” UI instead of `.env.local`). See [secrets.md](../standards/secrets.md) for public vs server-only keys.
 3. Run:
 
 ```bash
@@ -42,7 +42,7 @@ Use this until a host-specific runbook exists:
 1. Merge only after `pnpm run check` passes on the release branch.
 2. Set or verify production env vars (`INQUIRY_WEBHOOK_URL`, public contact vars).
 3. Trigger the host’s production deploy from the chosen branch (convention not defined in-repo).
-4. Smoke-test `/`, `/contacts`, and inquiry submission.
+4. Smoke-test `/`, `/contacts`, and inquiry submission (today `INQUIRY_WEBHOOK_URL` is a configuration gate only — setting it enables **200 accepted**, not outbound webhook HTTP yet).
 
 ## Rollback
 

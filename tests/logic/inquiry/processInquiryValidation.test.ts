@@ -28,6 +28,20 @@ function validBody(overrides: Record<string, unknown> = {}) {
 }
 
 describe("processInquirySubmission validation", () => {
+  it("returns not_configured when INQUIRY_WEBHOOK_URL is unset", () => {
+    const payload = parseInquiryJson(validBody());
+    const result = processInquirySubmission(payload, {
+      ...process.env,
+      INQUIRY_WEBHOOK_URL: "",
+    });
+    expect(result.ok).toBe(false);
+    if (result.ok) {
+      return;
+    }
+    expect(result.status).toBe(503);
+    expect(result.message).toBe("not_configured");
+  });
+
   it("accepts an empty message when consent and required fields are set", () => {
     const payload = parseInquiryJson(validBody({ message: "" }));
     const result = processInquirySubmission(payload, env);

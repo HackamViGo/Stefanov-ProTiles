@@ -20,7 +20,7 @@ Content-architecture scan and page-loader smoke for `content/` + `src/logic`. Ru
 
 ### `check-tsdoc.ts` (root)
 
-Standalone TSDoc coverage check used by `pnpm run check:tsdoc` / `lint:gate`. Not an audit suite — stays at root until it grows into its own folder.
+Standalone TSDoc coverage check used by `pnpm run check:tsdoc` and `pnpm run check:light` (alias `lint:gate`). Not an audit suite — stays at root until it grows into its own folder.
 
 ### `check-next-typescript.ts` (root)
 

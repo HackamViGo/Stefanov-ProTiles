@@ -20,12 +20,12 @@
 ## plan/
 
 - [product-backlog.md](plan/product-backlog.md) — Open product, SEO, inquiry, and process items.
-- [src-layer-layout-refactor.md](plan/archive/src-layer-layout-refactor.md) — archived; Phases 0–7 complete (see ADR-0003).
-- [checklist.md](plan/archive/checklist.md) — archived; superseded by product-backlog.
-- [calculator-completion.md](plan/archive/calculator-completion.md) — archived; calculator execution complete (2026-11-10).
+- `plan/archive/src-layer-layout-refactor.md` — **local snapshot (gitignored)**; Phases 0–7 complete (see ADR-0003).
+- `plan/archive/checklist.md` — **local snapshot**; superseded by product-backlog.
+- `plan/archive/calculator-completion.md` — **local snapshot**; calculator execution complete (2026-11-10).
 - [calculator-shared-stack-optimization-plan.md](plan/calculator-shared-stack-optimization-plan.md) — Deprecated optimization spec (ADR-0001 is policy).
 - [calculator-shared-stack-optimization-checklist.md](plan/calculator-shared-stack-optimization-checklist.md) — Open Phase D/E items.
-- [content-folder-layout-refactor.md](plan/archive/content-folder-layout-refactor.md) — archived; layout enforced via ADR-0002 + `check-content-layout`.
+- `plan/archive/content-folder-layout-refactor.md` — **local snapshot**; layout enforced via ADR-0002 + `check-content-layout`.
 - [projects-three-layer-gallery.md](plan/projects-three-layer-gallery.md) — deprecated; implementation record; editorial runbook is `runbooks/projects-gallery-media.md`.
 - Completed plan snapshots: `plan/archive/` (gitignored, local only), including the full gallery plan.
 

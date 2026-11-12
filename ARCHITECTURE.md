@@ -92,7 +92,7 @@ Roots use **`site/`**, **`shared/`**, and **`<slug>/`** under `src/logic/` per A
 
 One **client wizard** serves every branch (`bathroom`, `interior`, `exterior`, `staircase`): shared hooks (`src/ui/hooks/calculator/`), molecules/organisms, Logic (`src/logic/calculator/`), and estimate rules (`src/contracts/calculator/`). Branch steps and copy live in `content/calculator/*.json`, not in per-branch component folders.
 
-Folder-scoped ESLint size limits for calculator paths are policy [ADR-0001](docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md); numeric caps are in [eslint-size-limits.md](docs/standards/eslint-size-limits.md). Calculator execution plan is archived in [calculator-completion.md](docs/plan/archive/calculator-completion.md); ongoing policy is ADR-0001.
+Folder-scoped ESLint size limits for calculator paths are policy [ADR-0001](docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md); numeric caps are in [eslint-size-limits.md](docs/standards/eslint-size-limits.md). Calculator execution plan snapshot: `docs/plan/archive/calculator-completion.md` (local snapshot, gitignored); ongoing policy is ADR-0001.
 
 ## Data conventions
 

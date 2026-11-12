@@ -53,7 +53,7 @@ Recommended before merging a feature branch: **`pnpm run check`** (`check:light`
 ## Code structure (developers)
 
 - **New marketing route:** [runbooks/add-marketing-page.md](runbooks/add-marketing-page.md).
-- **Layers and imports:** [ARCHITECTURE.md](../ARCHITECTURE.md), `.cursor/rules/architecture.mdc`, `.dependency-cruiser.cjs`.
+- **Layers and imports:** [ARCHITECTURE.md](../../ARCHITECTURE.md), [ADR-0003](../decisions/ADR-0003-src-layer-architecture.md), `.dependency-cruiser.cjs`. Optional local mirror: `.cursor/rules/architecture.mdc` (gitignored — not on a fresh clone).
 - **Copy:** never hardcode Bulgarian in `.tsx`; use `content/`.
 - **Docs:** non-`README` Markdown under the repo needs YAML frontmatter (see `scripts/validate-frontmatter.ts`).
 

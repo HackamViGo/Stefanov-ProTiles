@@ -42,15 +42,15 @@ pnpm run build
 pnpm install
 ```
 
-ESLint uses `typescript-eslint` project service and plugins from `node_modules`. The workspace must be installed; use the VS Code ESLint extension with [`eslint.useFlatConfig`](../.vscode/settings.json) enabled.
+ESLint uses `typescript-eslint` project service and plugins from `node_modules`. The workspace must be installed; enable flat config in the VS Code ESLint extension (`eslint.useFlatConfig`: true). **`.vscode/` is gitignored** — add that setting in your user or local workspace settings (see [setup.md](setup.md) editor section).
 
-If the editor still lints the wrong cwd, keep `"eslint.workingDirectories": [{ "mode": "auto" }]` (already in workspace settings).
+If the editor still lints the wrong cwd, set `"eslint.workingDirectories": [{ "mode": "auto" }]`.
 
 ## pnpm peer warning: `eslint-plugin-jsx-a11y` and ESLint 10
 
 **Symptoms:** Install prints a peer dependency warning: `eslint-plugin-jsx-a11y@6.10.2` expects ESLint ^9 while the repo uses ESLint 10.
 
-**Expected:** This repo allows that mismatch in [`pnpm-workspace.yaml`](../pnpm-workspace.yaml) (`peerDependencyRules.allowedVersions`). The plugin is wired in [`eslint.config.mjs`](../eslint.config.mjs). Revisit when jsx-a11y ships official ESLint 10 support (see comment in `pnpm-workspace.yaml`).
+**Expected:** This repo allows that mismatch in [`pnpm-workspace.yaml`](../../pnpm-workspace.yaml) (`peerDependencyRules.allowedVersions`). The plugin is wired in [`eslint.config.mjs`](../../eslint.config.mjs). Revisit when jsx-a11y ships official ESLint 10 support (see comment in `pnpm-workspace.yaml`).
 
 ## Inquiry form returns 503
 

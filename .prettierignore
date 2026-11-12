@@ -10,7 +10,6 @@ next-env.d.ts
 
 # Scratch and agent task trees
 .scratch
-.superpowers
 
 # Large or generated trees
 public

@@ -4,7 +4,7 @@ id: setup
 title: "Local development setup"
 status: draft
 created: 2026-11-07
-updated: 2026-11-10
+updated: 2026-11-12
 owner: human
 applies_to: ["**"]
 related:
@@ -20,10 +20,10 @@ related:
 
 ## Tool versions
 
-| Tool | Version in repo                                        |
-| ---- | ------------------------------------------------------ |
-| Node | `>=24.22.2 <25` ([`.nvmrc`](../.nvmrc) pins `24.22.2`) |
-| pnpm | `>=12.15.0 <13` (`packageManager` in `package.json`)   |
+| Tool | Version in repo                                           |
+| ---- | --------------------------------------------------------- |
+| Node | `>=24.22.2 <25` ([`.nvmrc`](../../.nvmrc) pins `24.22.2`) |
+| pnpm | `>=12.15.0 <13` (`packageManager` in `package.json`)      |
 
 Install pnpm if needed: [pnpm installation](https://pnpm.io/installation).
 
@@ -39,8 +39,8 @@ pnpm install
 
 ## Environment variables
 
-1. Copy [`.env.example`](../.env.example) to **`.env.local`** in the repo root.
-2. Set values as described below and in [standards/secrets.md](standards/secrets.md).
+1. Copy [`.env.example`](../../.env.example) to **`.env.local`** in the repo root.
+2. Set values as described below and in [standards/secrets.md](../standards/secrets.md).
 
 | Variable                    | Required?                                | Where it is read                                                                   |
 | --------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -48,7 +48,7 @@ pnpm install
 | `NEXT_PUBLIC_CONTACT_PHONE` | No                                       | same                                                                               |
 | `INQUIRY_WEBHOOK_URL`       | **Yes** for a working inquiry POST       | `processInquirySubmission()` — without it the API returns **503** `not_configured` |
 
-Never commit real secrets. Types for these keys: [`src/env.d.ts`](../src/env.d.ts).
+Never commit real secrets. Types for these keys: [`src/env.d.ts`](../../src/env.d.ts). Tooling-only keys (test registry approval) are documented in [standards/testing.md](../standards/testing.md), not in `.env.example`.
 
 ## Run the app
 
@@ -64,14 +64,26 @@ pnpm run check        # lint pipeline + full build
 
 ## Editor setup (VS Code / Cursor)
 
-Recommended extensions are in [`.vscode/extensions.json`](../.vscode/extensions.json):
+**`.vscode/` is gitignored** so editor preferences stay on each machine; a fresh clone does not ship workspace settings. Install these extensions locally:
 
-- **ESLint** (`dbaeumer.vscode-eslint`) — flat config in `eslint.config.mjs`
-- **Prettier** (`esbenp.prettier-vscode`) — requires [`.prettierrc.json`](../.prettierrc.json)
+- **ESLint** (`dbaeumer.vscode-eslint`) — flat config in `eslint.config.mjs` (`eslint.useFlatConfig`: true)
+- **Prettier** (`esbenp.prettier-vscode`) — requires [`.prettierrc.json`](../../.prettierrc.json)
 - **Stylelint** (`stylelint.vscode-stylelint`) — site CSS under `src/ui/CSS/`
-- **Tailwind CSS IntelliSense** (`bradlc.vscode-tailwindcss`) — entry stylesheet `src/ui/CSS/globals.css` (imported from [`src/app/layout.tsx`](../src/app/layout.tsx))
+- **Tailwind CSS IntelliSense** (`bradlc.vscode-tailwindcss`) — entry [`src/ui/CSS/globals.css`](../../src/ui/CSS/globals.css) (imported from [`src/app/layout.tsx`](../../src/app/layout.tsx))
 
-Workspace settings in [`.vscode/settings.json`](../.vscode/settings.json) turn on format-on-save, ESLint fixes, and Tailwind/Stylelint validation.
+Recommended workspace settings: format on save, ESLint fixes on save, `"eslint.workingDirectories": [{ "mode": "auto" }]`, Stylelint validation on `src/**/*.css`.
+
+## Agent and scratch directories (local only)
+
+| Path        | Role                                                              |
+| ----------- | ----------------------------------------------------------------- |
+| `.agent/`   | Task ledger and locks; not in git (see local `.agent/README.md`). |
+| `.cursor/`  | Cursor rules, hooks, skills; not in git.                          |
+| `.scratch/` | Throwaway probe scripts (delete when done).                       |
+| `.tmp/`     | Scratch outputs and gate logs (not product images).               |
+| `.USER/`    | Owner secrets (e.g. test-registry key); never commit or share.    |
+
+Tracked agent entry points: [`AGENTS.md`](../../AGENTS.md), [`.cursorrules`](../../.cursorrules), and architecture docs under `docs/decisions/`. Cursor hooks/rules do not travel with git; the owner enables them from the project root via shell aliases (`start hooks` / `stop hooks` → `.USER/owner-hooks.sh`, gitignored). Back up `.cursor/` locally if you rely on it.
 
 ## Husky hooks
 
@@ -85,5 +97,5 @@ To run the same gate manually before opening a PR: `pnpm run check:light` (or `p
 ## Common follow-ups
 
 - Content/copy workflow: [content-guide.md](../guides/content-guide.md)
-- Architecture: [ARCHITECTURE.md](../ARCHITECTURE.md)
+- Architecture: [ARCHITECTURE.md](../../ARCHITECTURE.md)
 - Troubleshooting: [troubleshooting.md](troubleshooting.md)

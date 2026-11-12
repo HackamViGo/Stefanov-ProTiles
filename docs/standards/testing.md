@@ -43,15 +43,19 @@ Policy: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size
 
 `pnpm run test:registry:check` is part of **`check:light`** (Husky pre-commit). Every file matching `tests/**/*.test.ts` must appear in `tests/manifest.lock.json` before merge.
 
-| Field / artifact               | Role                                                                                                                         |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| `path`                         | Repo-relative POSIX path to the test file                                                                                    |
-| `sha256`                       | SHA-256 hex digest of file bytes                                                                                             |
-| `added`                        | ISO date (`YYYY-MM-DD`) when the row first entered the manifest                                                              |
-| `tests/manifest.lock.json`     | Canonical inventory (committed)                                                                                              |
-| `tests/manifest.lock.json.sig` | HMAC-SHA256 hex over the **committed manifest file bytes** (committed after owner approve)                                   |
-| `TEST_REGISTRY_APPROVE_KEY`    | **Not in repo.** Export in env, or read from gitignored `.USER/test-registry-approve-key.txt` (default for registry scripts) |
-| `.USER/`                       | Gitignored owner secrets; excluded from ESLint/jscpd/Prettier/IDE search and doc walks; Cursor hooks block agents            |
+| Field / artifact                 | Role                                                                                                                         |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `path`                           | Repo-relative POSIX path to the test file                                                                                    |
+| `sha256`                         | SHA-256 hex digest of file bytes                                                                                             |
+| `added`                          | ISO date (`YYYY-MM-DD`) when the row first entered the manifest                                                              |
+| `tests/manifest.lock.json`       | Canonical inventory (committed)                                                                                              |
+| `tests/manifest.lock.json.sig`   | HMAC-SHA256 hex over the **committed manifest file bytes** (committed after owner approve)                                   |
+| `TEST_REGISTRY_APPROVE_KEY`      | **Not in repo.** Export in env, or read from gitignored `.USER/test-registry-approve-key.txt` (default for registry scripts) |
+| `TEST_REGISTRY_APPROVE_KEY_FILE` | Optional override path for the approve key file (default `.USER/test-registry-approve-key.txt` in `check-test-registry.ts`)  |
+| `TEST_REGISTRY_APPROVE_REASON`   | Non-interactive reason string for `test:registry:approve`                                                                    |
+| `CHECK_TSDOC_ROOT`               | Optional repo root override for `scripts/check-tsdoc.ts`                                                                     |
+| `CHECK_TSDOC_PATHS`              | Optional comma-separated paths to limit TSDoc check scope                                                                    |
+| `.USER/`                         | Gitignored owner secrets; excluded from ESLint/jscpd/Prettier/IDE search and doc walks; Cursor hooks block agents            |
 
 **Check** (`pnpm run test:registry:check`):
 

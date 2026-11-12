@@ -33,7 +33,7 @@
     },
     {
       "path": "tests/audit/gitignorePolicy.test.ts",
-      "sha256": "ab67eb56e881aefeef0801eed6e4b930801994e2def6c7b9dc1577f2fe2bea39",
+      "sha256": "cb9724dbd2f7d30e24bfbe54fdf624d186aea4a48f9a008c1d0142b60290d143",
       "added": "2026-11-09"
     },
     {
@@ -183,7 +183,7 @@
     },
     {
       "path": "tests/gates/validateFrontmatter.test.ts",
-      "sha256": "00d6328b4001c182ba77925fe9f13aa6906abdfd0078be89cd59828442c03b6c",
+      "sha256": "9e7d464c7fced48dd5c4fa0fc82a5c4399b5a68195097f73a0f42a8fac1dc890",
       "added": "2026-11-10"
     },
     {
@@ -258,7 +258,7 @@
     },
     {
       "path": "tests/logic/inquiry/processInquiryValidation.test.ts",
-      "sha256": "5b9d17c0e8443940d3e7345153542c5a132ff731b628ab01a98735b17ee23382",
+      "sha256": "b145c0d9810b0115ea0977e8aa8bfadc144c33c1cc62108bce271715f12f598d",
       "added": "2026-11-10"
     },
     {
@@ -308,7 +308,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-12T11:38:17.367Z",
-    "reason": "Prettier service detail tests"
+    "approvedAt": "2026-11-12T12:18:55.458Z",
+    "reason": "exempt MASTER audit backlog from frontmatter"
   }
 }

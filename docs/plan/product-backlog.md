@@ -17,7 +17,7 @@ related:
 
 # Product backlog — open work
 
-Carry-over from archived [checklist.md](archive/checklist.md). **Only items not yet shipped.** Omitted: resolved decisions, calculator (live at `/calculator`), and inquiry delivery via `INQUIRY_WEBHOOK_URL` + honeypot field (not nodemailer).
+Carry-over from archived `plan/archive/checklist.md` (**local snapshot, gitignored**). **Only items not yet shipped.** Omitted: resolved decisions, calculator (live at `/calculator`), and inquiry **acceptance gate** (`INQUIRY_WEBHOOK_URL` + honeypot); outbound webhook HTTP is still open work (not nodemailer).
 
 ## Product / content
 

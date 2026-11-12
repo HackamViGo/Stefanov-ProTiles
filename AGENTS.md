@@ -4,11 +4,19 @@
 
 Canonical layers per [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md): **Data** `content/`, **Logic** `src/logic/`, **UI** `src/ui/` + `src/app/`, **contracts** `src/contracts/`. UI must not import Logic.
 
-The src layer migration is complete; canonical layout is [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md). Historical phases: [src-layer-layout-refactor.md](docs/plan/archive/src-layer-layout-refactor.md) (archived).
+The src layer migration is complete; canonical layout is [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md). Historical phases: `docs/plan/archive/src-layer-layout-refactor.md` (local snapshot, gitignored).
 
 ## Package manager
 
 Use **pnpm** for this repository (`pnpm install`, `pnpm run <script>`). See `package.json` `packageManager` and `engines.pnpm`.
+
+## Clone reproducibility (local-only paths)
+
+These directories are **gitignored** and are missing on a fresh clone: `.agent/`, `.cursor/`, `.scratch/`, `.tmp/`, `.artefacts/`, `.USER/`, `.vscode/`, `docs/plan/archive/`, build outputs (`.next/`, `coverage/`). Product code, hooks (Husky), and docs under `docs/` are tracked.
+
+- **Development server / build:** [docs/runbooks/setup.md](docs/runbooks/setup.md) (`pnpm install`, optional `.env.local`, `pnpm dev` / `pnpm run check`).
+- **Architecture rules for agents:** [ARCHITECTURE.md](ARCHITECTURE.md), [docs/decisions/ADR-0003-src-layer-architecture.md](docs/decisions/ADR-0003-src-layer-architecture.md), root [`.cursorrules`](.cursorrules) — not the full `.cursor/rules/` tree unless you copy it locally.
+- **Owner secrets:** only under `.USER/` (never commit).
 
 ## Folder `README.md`
 

@@ -10,6 +10,7 @@ import { loadHomePage } from "../../src/logic/home/loadHomePage";
 import { loadPrivacyPolicyPage } from "../../src/logic/privacy-policy/loadPrivacyPolicyPage";
 import { loadProjectsPage } from "../../src/logic/projects/loadProjectsPage";
 import { loadServiceDetailPage } from "../../src/logic/services/loadServiceDetailPage";
+import { SERVICE_DETAIL_SLUGS } from "../../src/logic/services/serviceDetailSlugs";
 import { loadServicesPage } from "../../src/logic/services/loadServicesPage";
 import { loadCalculatorPage } from "../../src/logic/calculator/loadCalculatorPage";
 import { loadPriceListPage } from "../../src/logic/price-list/loadPriceListPage";
@@ -21,10 +22,10 @@ const LOADERS: LoaderCall[] = [
   { name: "loadSiteChrome", run: () => loadSiteChrome() },
   { name: "loadHomePage", run: () => loadHomePage() },
   { name: "loadServicesPage", run: () => loadServicesPage() },
-  {
-    name: "loadServiceDetailPage(bathroom)",
-    run: () => loadServiceDetailPage("bathroom"),
-  },
+  ...SERVICE_DETAIL_SLUGS.map((slug) => ({
+    name: `loadServiceDetailPage(${slug})`,
+    run: () => loadServiceDetailPage(slug),
+  })),
   { name: "loadProjectsPage", run: () => loadProjectsPage() },
   { name: "loadPriceListPage", run: () => loadPriceListPage() },
   { name: "loadAboutUsPage", run: () => loadAboutUsPage() },

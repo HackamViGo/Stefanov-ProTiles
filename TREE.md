@@ -95,7 +95,7 @@ Excluded from this tree: `node_modules/`, `.next/`, `.git/`, coverage and build 
 | `src/theme/**`            | `src/ui/CSS/**`         |
 | `src/app/page.tsx` (home) | `src/app/home/page.tsx` |
 
-Details: [src-layer-layout-refactor.md](docs/plan/archive/src-layer-layout-refactor.md) (archived).
+Details: `docs/plan/archive/src-layer-layout-refactor.md` (local snapshot, gitignored).
 
 ## UI levels (same column only)
 

@@ -17,6 +17,7 @@ coverage/
 *.tsbuildinfo
 
 # Local agent / IDE / scratch (see AGENTS.md)
+skills-lock.json
 .agent/
 .cursor/
 .vscode/

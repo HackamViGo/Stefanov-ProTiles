@@ -14,6 +14,8 @@ const LOCAL_ONLY_DIRS = [
   ".scratch/",
   ".tmp/",
   ".USER/",
+  ".vercel/",
+  ".vscode/",
   "coverage/",
   "docs/plan/archive/",
 ] as const;
@@ -21,6 +23,9 @@ const LOCAL_ONLY_DIRS = [
 describe("gitignore policy", () => {
   it("lists local-only trees in .gitignore", () => {
     const gitignore = readFileSync(".gitignore", "utf8");
+    expect(gitignore, "missing skills-lock.json").toMatch(
+      /^skills-lock\.json$/m,
+    );
     for (const dir of LOCAL_ONLY_DIRS) {
       const escaped = dir.replace(/\//g, "\\/");
       expect(gitignore, `missing ${dir}`).toMatch(

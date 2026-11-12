@@ -94,4 +94,4 @@ content/
 └── calculator/
 ```
 
-Historical execution log: [content-folder-layout-refactor.md](../plan/archive/content-folder-layout-refactor.md) (archived).
+Historical execution log: `docs/plan/archive/content-folder-layout-refactor.md` (local snapshot, gitignored).
