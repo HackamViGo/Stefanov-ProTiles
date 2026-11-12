@@ -22,19 +22,29 @@
       "added": "2026-11-09"
     },
     {
+      "path": "tests/audit/envExampleContract.test.ts",
+      "sha256": "f76ed786333402542f0ba541906a16906d719aeca3c5881e3207420a33727feb",
+      "added": "2026-11-12"
+    },
+    {
       "path": "tests/audit/formatFindings.test.ts",
       "sha256": "3cf82adff7b3ba420f3f838b5b382741ba4d0e357af319fa98c1ae77492b278c",
       "added": "2026-11-10"
     },
     {
       "path": "tests/audit/gitignorePolicy.test.ts",
-      "sha256": "2b82f86b0d1e4ab8116109e78b943802bc27093bca5797821c82e154d0402431",
+      "sha256": "ab67eb56e881aefeef0801eed6e4b930801994e2def6c7b9dc1577f2fe2bea39",
       "added": "2026-11-09"
     },
     {
       "path": "tests/audit/routeScope.test.ts",
       "sha256": "a319404fee8b88188631fa1e0dd2f7cf7a8cf82d04777c1ae38c5ca2c4eb791b",
       "added": "2026-11-10"
+    },
+    {
+      "path": "tests/audit/setupRunbookLinks.test.ts",
+      "sha256": "76fd3eb6fe790a2635c6c2ff39319fd2a33cee6f0aa5848b6ddd1897d953fbb3",
+      "added": "2026-11-12"
     },
     {
       "path": "tests/check-tsdoc/registry.test.ts",
@@ -277,6 +287,11 @@
       "added": "2026-11-10"
     },
     {
+      "path": "tests/logic/services/parseServiceDetailData.test.ts",
+      "sha256": "dd66ed837917c7797550ff0490943bd3b4df6a7ab7fa30bf153db9ace077a115",
+      "added": "2026-11-12"
+    },
+    {
       "path": "tests/ui/placement/ctaBannerPlacementContract.test.ts",
       "sha256": "9c842b3dd7795ae025fe95c3ef07a52e954ba0671c00d9008ee62f5cc7798f73",
       "added": "2026-11-10"
@@ -293,7 +308,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-11T23:47:22.330Z",
-    "reason": "Gallery docs and empty-media test expectations"
+    "approvedAt": "2026-11-12T11:38:17.367Z",
+    "reason": "Prettier service detail tests"
   }
 }

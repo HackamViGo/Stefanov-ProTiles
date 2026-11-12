@@ -333,6 +333,46 @@
   color: var(--color-accent-text);
 }
 
+.service-detail__bullets {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.service-detail__subsection {
+  margin-top: 1.25rem;
+}
+
+.service-detail__subsection h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.service-detail__cta {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-top: 1px solid var(--color-border);
+}
+
+.service-detail__cta h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+}
+
+.service-detail__cta p {
+  margin: 0 0 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.service-detail__cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .section-heading {
   margin-bottom: 2.5rem;
   max-width: 45rem;

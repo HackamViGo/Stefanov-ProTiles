@@ -44,11 +44,12 @@ Home also reads **`services/services.json`** and **`projects/projects.json`** (w
 
 ## `services/` (`/services`)
 
-| File            | Purpose       | Loaded by                                     |
-| --------------- | ------------- | --------------------------------------------- |
-| `services.json` | Service cards | `loadServicesPage()`; home grid via whitelist |
+| File            | Purpose       | Loaded by                                        |
+| --------------- | ------------- | ------------------------------------------------ |
+| `services.json` | Service cards | `loadServicesPage()`; home grid via whitelist    |
+| `<slug>.json`   | Detail body   | `loadServiceDetailPage()` for `/services/<slug>` |
 
-Uses `site/page-hero.json` → `services` hero.
+Uses `site/page-hero.json` → `services` hero. Detail slugs: `bathroom`, `interior`, `exterior`, `stairs`.
 
 ---
 

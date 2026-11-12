@@ -32,7 +32,12 @@ const CONTENT_READ =
 export function pageIdForSourceFile(filePath: string): string {
   const normalized = filePath.replace(/\\/g, "/");
   if (normalized.includes("loadHomePage")) return "home";
-  if (normalized.includes("loadServicesPage")) return "services";
+  if (
+    normalized.includes("loadServicesPage") ||
+    normalized.includes("loadServiceDetailPage")
+  ) {
+    return "services";
+  }
   if (normalized.includes("loadProjectsPage")) return "projects";
   if (normalized.includes("loadPriceListPage")) return "price-list";
   if (normalized.includes("loadAboutUsPage")) return "about-us";
