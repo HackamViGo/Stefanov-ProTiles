@@ -2,18 +2,12 @@
  * @file validates content/calculator flow JSON.
  */
 
-import type { BranchId, FlowDefinition } from "../../contracts/calculator/flow";
+import { isBranchId } from "../../contracts/calculator/branchIds";
+import type { FlowDefinition } from "../../contracts/calculator/flow";
 import type { CalculatorCatalog } from "../../contracts/calculator/catalog";
 import { assertString, pathAtIndex } from "./parseFlowAssert";
 import { parseStep } from "./parseFlowStep";
 import { validateFlowSteps } from "./parseFlowValidate";
-
-const BRANCH_IDS: BranchId[] = [
-  "bathroom",
-  "interior",
-  "exterior",
-  "staircase",
-];
 
 const FINAL_COPY_KEYS = [
   "titleBg",
@@ -75,7 +69,7 @@ export function parseFlow(
   }
   const record = raw as Record<string, unknown>;
   const id = record["id"];
-  if (typeof id !== "string" || !BRANCH_IDS.includes(id as BranchId)) {
+  if (typeof id !== "string" || !isBranchId(id)) {
     throw new Error("flow.id must be a valid BranchId");
   }
   assertString(record["titleBg"], "flow.titleBg");
@@ -87,7 +81,7 @@ export function parseFlow(
   );
   validateFlowSteps(steps, catalog);
   return {
-    id: id as BranchId,
+    id,
     titleBg: record["titleBg"],
     steps,
     finalBg: parseFinalCopy(record),

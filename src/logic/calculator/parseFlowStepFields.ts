@@ -13,14 +13,24 @@ import type {
  *
  * @param record - Raw step object.
  * @returns Required group id list.
+ * @throws {Error} When requiredGroups is present but not a string array.
  */
 export function readRequiredGroups(record: Record<string, unknown>): string[] {
-  if (!Array.isArray(record["requiredGroups"])) {
+  const raw = record["requiredGroups"];
+  if (raw === undefined) {
     return [];
   }
-  return record["requiredGroups"].filter(
-    (id): id is string => typeof id === "string",
-  );
+  if (!Array.isArray(raw)) {
+    throw new Error("flow step requiredGroups must be an array when present");
+  }
+  return raw.map((id, index) => {
+    if (typeof id !== "string") {
+      throw new Error(
+        `flow step requiredGroups[${String(index)}] must be a string`,
+      );
+    }
+    return id;
+  });
 }
 
 /**

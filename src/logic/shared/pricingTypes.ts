@@ -2,9 +2,12 @@
  * @file pricing catalog types aligned with content/list-of-prices.json.
  */
 
+import type { StairsPricingRules } from "../../contracts/calculator/catalog";
+
 type CatalogUnit = "m2" | "linear_m" | "item" | "fixed" | "percent";
 
-type LaborPriceKind =
+/** Labor price presentation kinds from list-of-prices.json. */
+export type LaborPriceKind =
   | "priced"
   | "from_price"
   | "quotation_required"
@@ -27,7 +30,7 @@ export type CatalogItem = {
   /** Visibility flag from Data. */
   visibility: string;
   /** Section id grouping the row. */
-  section: string;
+  section: PricingSectionId;
   /** Price in minor currency units when priced. */
   amountMinor?: number;
   /** Fixed Bulgarian price label from Data when present. */
@@ -42,6 +45,11 @@ export type PricingCatalog = {
   tariffVersion: string;
   /** All catalog rows. */
   items: CatalogItem[];
+  /** Optional pricing rules block from Data. */
+  pricingRules?: {
+    /** Stair surcharge rules when present. */
+    stairs: StairsPricingRules;
+  };
 };
 
 /** Section order for the public price-list page. */

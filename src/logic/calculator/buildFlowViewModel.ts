@@ -12,24 +12,20 @@ import type {
   CalculatorCatalog,
   CalculatorDisplayLabels,
 } from "../../contracts/calculator/catalog";
+import type { CalculatorCatalogItem } from "../../contracts/calculator/estimateFlowTypes";
 import type { FlowAnswers } from "../../contracts/calculator/answers";
 import { estimateFlow } from "../../contracts/calculator/estimateFlow";
 import { premiumPerM2Minor } from "../../contracts/calculator/estimateFlowTilePremium";
 import { formatMinorEur } from "../../contracts/calculator/formatMinorEur";
 import { mapEstimateViewModel } from "../../contracts/calculator/mapEstimateViewModel";
 import { formatCatalogLaborPrice } from "../shared/formatCatalogLaborPrice";
-import type { CatalogItem } from "../shared/pricingTypes";
 import type { PricingDisplayLabels } from "../shared/pricingDisplayLabels";
 
 function catalogItemForCode(
   catalog: CalculatorCatalog,
   code: string,
-): CatalogItem | undefined {
-  const row = catalog.itemsByCode[code];
-  if (row === undefined) {
-    return undefined;
-  }
-  return row as CatalogItem;
+): CalculatorCatalogItem | undefined {
+  return catalog.itemsByCode[code];
 }
 
 /**
@@ -42,7 +38,7 @@ function catalogItemForCode(
  */
 function applyCatalogPricing(
   view: OptionViewModel,
-  item: CatalogItem,
+  item: CalculatorCatalogItem,
   calculatorLabels: CalculatorDisplayLabels,
   pricingLabels: PricingDisplayLabels,
 ): void {
@@ -79,7 +75,7 @@ type PremiumHintInput = {
   view: OptionViewModel;
   catalog: CalculatorCatalog;
   option: FlowDefinition["steps"][number]["groups"][number]["options"][number];
-  item: CatalogItem;
+  item: CalculatorCatalogItem;
   calculatorLabels: CalculatorDisplayLabels;
   pricingLabels: PricingDisplayLabels;
 };

@@ -34,10 +34,28 @@ function parsePriceListPageData(raw: unknown): {
     record["siliconeNote"],
     "pricing-page.json siliconeNote",
   );
-  return raw as {
-    heroLeadTariffPattern: string;
-    siliconeNote: string;
-    tableHeaders: { code: string; description: string; labor: string };
+  const headersRaw = record["tableHeaders"];
+  if (typeof headersRaw !== "object" || headersRaw === null) {
+    throw new Error("pricing-page.json tableHeaders must be an object");
+  }
+  const headers = headersRaw as Record<string, unknown>;
+  assertNonEmptyString(headers["code"], "pricing-page.json tableHeaders.code");
+  assertNonEmptyString(
+    headers["description"],
+    "pricing-page.json tableHeaders.description",
+  );
+  assertNonEmptyString(
+    headers["labor"],
+    "pricing-page.json tableHeaders.labor",
+  );
+  return {
+    heroLeadTariffPattern: record["heroLeadTariffPattern"],
+    siliconeNote: record["siliconeNote"],
+    tableHeaders: {
+      code: headers["code"],
+      description: headers["description"],
+      labor: headers["labor"],
+    },
   };
 }
 

@@ -2,8 +2,8 @@
  * @file validates and accepts inquiry submissions.
  */
 
-import type { BranchId } from "../../contracts/calculator/flow";
-import type { FlowAnswers } from "../../contracts/calculator/answers";
+import { isBranchId } from "../../contracts/calculator/branchIds";
+import { parseFlowAnswers } from "../../contracts/calculator/parseFlowAnswers";
 import type { InquiryPayload, InquiryProcessResult } from "./inquiryTypes";
 import { recomputeEstimate } from "../calculator/recomputeEstimate";
 import {
@@ -54,26 +54,19 @@ export function processInquirySubmission(
   return { ok: true, message: "accepted" };
 }
 
-const BRANCH_IDS: BranchId[] = [
-  "bathroom",
-  "interior",
-  "exterior",
-  "staircase",
-];
-
 function enrichPayloadWithCalculatorRecompute(payload: InquiryPayload): void {
   const branch = payload.calculatorBranch;
   const rawAnswers = payload.calculatorAnswersJson;
   if (branch === undefined || rawAnswers === undefined) {
     return;
   }
-  if (!BRANCH_IDS.includes(branch as BranchId)) {
+  if (!isBranchId(branch)) {
     return;
   }
   try {
-    const answers = JSON.parse(rawAnswers) as FlowAnswers;
+    const answers = parseFlowAnswers(JSON.parse(rawAnswers));
     const result = recomputeEstimate({
-      branchId: branch as BranchId,
+      branchId: branch,
       answers,
       ...(payload.calculatorClientTotal !== undefined
         ? { clientTotalLabelBg: payload.calculatorClientTotal }

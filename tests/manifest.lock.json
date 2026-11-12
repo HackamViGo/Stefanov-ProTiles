@@ -112,6 +112,11 @@
       "added": "2026-11-09"
     },
     {
+      "path": "tests/contracts/calculator/parseFlowAnswers.test.ts",
+      "sha256": "d91706bf50103368689edf761b36fd5a5663b97d6b388ad4c87337e0dcc24b8f",
+      "added": "2026-11-12"
+    },
+    {
       "path": "tests/contracts/calculator/resolveStepNudgeGroups.test.ts",
       "sha256": "2dee960bc85dfd373027307ccf92d4b0034576ad450424e1c2fc0c9c0c3929fa",
       "added": "2026-11-10"
@@ -130,6 +135,11 @@
       "path": "tests/contracts/checkContractsLayout.test.ts",
       "sha256": "ad3e7bc5fecebd56bc2b3382981addc5a406ec60a6350def578d9057b1b69778",
       "added": "2026-11-10"
+    },
+    {
+      "path": "tests/contracts/contacts/inquiryApiResponse.test.ts",
+      "sha256": "a838f5c9c9ee1dcb8b7326c75995b66348b1ccd8d699cb4f654d71aa6f6d0b64",
+      "added": "2026-11-12"
     },
     {
       "path": "tests/gates/appRoutesContract.test.ts",
@@ -193,7 +203,7 @@
     },
     {
       "path": "tests/gates/pathListDrift.test.ts",
-      "sha256": "b6b6f9ed854c966faff6cc33bbadf19fd024dcebb7af3ceed3cff05b5eb4db3f",
+      "sha256": "5e1ff44be05dc404a14d947ca0bdcc5bb5838e391ecaeb90b0f6e9631bbfbf4a",
       "added": "2026-11-12"
     },
     {
@@ -213,7 +223,7 @@
     },
     {
       "path": "tests/gates/toolingConfigContract.test.ts",
-      "sha256": "6d4daa943d2c9a1771492f8dbda4e399ed61edf17bdf1957e11e7d18f2c88414",
+      "sha256": "bea84e9dc0fcb8cf7deed9707ce2f1719611aa21ccc577ffa22156e12cee1188",
       "added": "2026-11-12"
     },
     {
@@ -267,6 +277,11 @@
       "added": "2026-11-10"
     },
     {
+      "path": "tests/logic/calculator/parseFlowStepFields.test.ts",
+      "sha256": "aa6f7790d62dd6cb35089971a9efd28e89d436ee05c626c54df8bbe7cc417163",
+      "added": "2026-11-12"
+    },
+    {
       "path": "tests/logic/calculator/recomputeEstimate.test.ts",
       "sha256": "47538f31fe6b2d56657332ca0898b4ceb64224e07f1eac412d85c6e73ba71a81",
       "added": "2026-11-10"
@@ -303,12 +318,12 @@
     },
     {
       "path": "tests/logic/listPublishedProjectGallerySlugs.test.ts",
-      "sha256": "49dc718a27cfbbc39791d55f1a89f61cc77489edfe60c698755ceacefdb4edca",
+      "sha256": "cf9fdb9b0cac0626ee5b84d30233458c2595a829fc5498e01aafa012933d262e",
       "added": "2026-11-11"
     },
     {
       "path": "tests/logic/loadProjectsPageGallery.test.ts",
-      "sha256": "ed118632430b7c9ac045d276c7cb46be11d27eec37deb33c4c87ea817312084c",
+      "sha256": "7e89543c6dcce7ac4924ee89c6afbc7d0baa75e42444828efb558eeeeef37ace",
       "added": "2026-11-11"
     },
     {
@@ -327,6 +342,11 @@
       "added": "2026-11-12"
     },
     {
+      "path": "tests/logic/shared/parsePricingCatalog.test.ts",
+      "sha256": "af6bccb6f20185cc33d7503a582f862c95ed8cd4f329ff950c5e86c8cdf3bd7a",
+      "added": "2026-11-12"
+    },
+    {
       "path": "tests/ui/placement/ctaBannerPlacementContract.test.ts",
       "sha256": "e7a382f97c8a8e1db1a9e7a7a43c6079617d72b7795130e46c7b3ab08e9a0794",
       "added": "2026-11-10"
@@ -338,12 +358,12 @@
     },
     {
       "path": "tests/ui/templates/templateRouteContract.test.ts",
-      "sha256": "f8768202d20e21362fe857299ca15cd25cf559b04c1c147ab3b15c5cb7024c2d",
+      "sha256": "874a562b4e33d6547e79f84b8cce66156d67451346d2c5d997d2074ebc35f82f",
       "added": "2026-11-10"
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-12T16:22:09.048Z",
-    "reason": "eslint shipGuard test"
+    "approvedAt": "2026-11-12T20:45:42.696Z",
+    "reason": "architecture axis: template route gate + pathListDrift"
   }
 }

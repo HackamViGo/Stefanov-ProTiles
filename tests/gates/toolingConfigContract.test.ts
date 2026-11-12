@@ -4,6 +4,7 @@
 
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import ts from "typescript";
 
 const SHARED_LOCAL_IGNORE_ROOTS = [
   ".agent",
@@ -40,6 +41,25 @@ describe("tooling config contract", () => {
         `${root} missing from eslint globalIgnores`,
       ).toBe(true);
     }
+  });
+
+  it("tsconfig include covers eslint typed product roots", () => {
+    const configPath = "tsconfig.json";
+    const readResult = ts.readConfigFile(configPath, (path) =>
+      readFileSync(path, "utf8"),
+    );
+    const parsed = ts.parseJsonConfigFileContent(
+      readResult.config,
+      ts.sys,
+      process.cwd(),
+    );
+    const rawConfig = parsed.raw as { include?: string[] };
+    const include = rawConfig.include ?? [];
+    const joined = include.join(" ");
+    expect(joined).toContain("src/");
+    expect(joined).toContain("scripts/");
+    expect(joined).toContain("tests/");
+    expect(include).toContain("*.config.ts");
   });
 
   it("jscpd ignore includes the same shared local scratch roots", () => {

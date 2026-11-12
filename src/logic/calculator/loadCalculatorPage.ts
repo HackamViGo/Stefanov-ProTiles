@@ -2,6 +2,7 @@
  * @file loads calculator page data and flow view models.
  */
 
+import { BRANCH_IDS } from "../../contracts/calculator/branchIds";
 import type { BranchId } from "../../contracts/calculator/flow";
 import type { CalculatorPageViewModel } from "../../contracts/calculator/calculatorPage";
 import { readContentJson } from "../shared/readContentJson";
@@ -15,8 +16,6 @@ import {
 import { buildFlowViewModel } from "./buildFlowViewModel";
 import { readPublicContactInfo } from "../contacts/readPublicContact";
 import { parseCalculatorPageCopy } from "./parseCalculatorPageCopy";
-
-const BRANCHES: BranchId[] = ["bathroom", "interior", "exterior", "staircase"];
 
 /**
  * Loads calculator page view model for the template.
@@ -33,7 +32,7 @@ export function loadCalculatorPage(): CalculatorPageViewModel {
   const calculatorLabels = buildCalculatorDisplayLabels(pricingLabels);
   const flows = {} as Record<BranchId, ReturnType<typeof buildFlowViewModel>>;
   const flowDefinitions = {} as Record<BranchId, ReturnType<typeof parseFlow>>;
-  for (const branch of BRANCHES) {
+  for (const branch of BRANCH_IDS) {
     const raw = readContentJson(`content/calculator/${branch}.json`);
     const flow = parseFlow(raw, calculatorCatalog);
     flowDefinitions[branch] = flow;

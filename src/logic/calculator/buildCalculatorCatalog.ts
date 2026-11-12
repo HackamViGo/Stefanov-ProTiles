@@ -5,14 +5,9 @@
 import type {
   CalculatorCatalog,
   CalculatorDisplayLabels,
-  StairsPricingRules,
 } from "../../contracts/calculator/catalog";
 import type { PricingCatalog } from "../shared/pricingTypes";
 import type { PricingDisplayLabels } from "../shared/pricingDisplayLabels";
-
-type PricingCatalogWithRules = PricingCatalog & {
-  pricingRules?: { stairs?: StairsPricingRules };
-};
 
 /**
  * Converts pricing catalog to calculator snapshot.
@@ -21,7 +16,7 @@ type PricingCatalogWithRules = PricingCatalog & {
  * @returns Calculator catalog by code.
  */
 export function buildCalculatorCatalog(
-  catalog: PricingCatalogWithRules,
+  catalog: PricingCatalog,
 ): CalculatorCatalog {
   const itemsByCode: CalculatorCatalog["itemsByCode"] = {};
   for (const item of catalog.items) {

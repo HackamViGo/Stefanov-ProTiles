@@ -2,6 +2,8 @@
  * @file parse calculator inquiry query params from the contacts hand-off.
  */
 
+import { isBranchId } from "./branchIds";
+import { parseFlowAnswers } from "./parseFlowAnswers";
 import type { BranchId } from "./flow";
 
 /**
@@ -15,13 +17,6 @@ export type CalculatorHandoff = {
   /** Client-formatted total when supplied. */
   clientTotalLabelBg?: string;
 };
-
-const BRANCH_IDS: BranchId[] = [
-  "bathroom",
-  "interior",
-  "exterior",
-  "staircase",
-];
 
 const BRANCH_TO_SERVICE: Record<BranchId, string> = {
   bathroom: "bathroom",
@@ -59,17 +54,17 @@ export function parseCalculatorHandoff(
   if (branchRaw === undefined || answersJson === undefined) {
     return undefined;
   }
-  if (!BRANCH_IDS.includes(branchRaw as BranchId)) {
+  if (!isBranchId(branchRaw)) {
     return undefined;
   }
   try {
-    JSON.parse(answersJson);
+    parseFlowAnswers(JSON.parse(answersJson));
   } catch {
     return undefined;
   }
   const clientTotalLabelBg = readParam(params, "calculatorTotal");
   return {
-    branchId: branchRaw as BranchId,
+    branchId: branchRaw,
     answersJson,
     ...(clientTotalLabelBg !== undefined ? { clientTotalLabelBg } : {}),
   };

@@ -2,10 +2,8 @@
  * @file parses content/calculator-page.json into page copy.
  */
 
-import type { BranchId } from "../../contracts/calculator/flow";
+import { isBranchId } from "../../contracts/calculator/branchIds";
 import type { CalculatorPageViewModel } from "../../contracts/calculator/calculatorPage";
-
-const BRANCHES: BranchId[] = ["bathroom", "interior", "exterior", "staircase"];
 
 function requireString(record: Record<string, unknown>, key: string): string {
   const value = record[key];
@@ -27,7 +25,7 @@ function parseCategories(
     }
     const row = item as Record<string, unknown>;
     const id = row["id"];
-    if (typeof id !== "string" || !BRANCHES.includes(id as BranchId)) {
+    if (typeof id !== "string" || !isBranchId(id)) {
       throw new Error(`categories[${String(index)}].id is invalid`);
     }
     if (typeof row["titleBg"] !== "string" || row["titleBg"].trim() === "") {
@@ -40,7 +38,7 @@ function parseCategories(
       throw new Error(`categories[${String(index)}].descriptionBg required`);
     }
     return {
-      id: id as BranchId,
+      id,
       titleBg: row["titleBg"],
       descriptionBg: row["descriptionBg"],
       enabled: row["enabled"] !== false,

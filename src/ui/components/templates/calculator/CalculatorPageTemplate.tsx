@@ -3,18 +3,17 @@
  */
 
 import type { ReactElement } from "react";
+import { isBranchId } from "@/contracts/calculator/branchIds";
 import type { BranchId } from "@/contracts/calculator/flow";
 import type { CalculatorPageViewModel } from "@/contracts/calculator/calculatorPage";
 import { PageHero } from "../../organisms/shared/PageHero";
 import { CalculatorWorkspace } from "../../organisms/calculator/CalculatorWorkspace";
 
-const BRANCHES: BranchId[] = ["bathroom", "interior", "exterior", "staircase"];
-
 function parseBranch(value: string | undefined): BranchId | undefined {
-  if (value === undefined) {
+  if (value === undefined || !isBranchId(value)) {
     return undefined;
   }
-  return BRANCHES.includes(value as BranchId) ? (value as BranchId) : undefined;
+  return value;
 }
 
 /**

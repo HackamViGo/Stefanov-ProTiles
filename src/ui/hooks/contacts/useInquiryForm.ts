@@ -6,6 +6,7 @@
 import { useMemo, useState, useCallback, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { parseCalculatorHandoff } from "@/contracts/calculator/calculatorHandoff";
+import { parseInquiryApiResponse } from "@/contracts/contacts/inquiryApiResponse";
 import type { InquiryFormLabels } from "@/contracts/contacts/inquiryFormLabels";
 
 export type { InquiryFormLabels } from "@/contracts/contacts/inquiryFormLabels";
@@ -27,10 +28,7 @@ async function postInquiryJson(body: Record<string, unknown>): Promise<{
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
-  const json = (await response.json()) as {
-    message?: string;
-    fieldErrors?: Record<string, string>;
-  };
+  const json = parseInquiryApiResponse(await response.json());
   return {
     ok: response.ok,
     status: response.status,

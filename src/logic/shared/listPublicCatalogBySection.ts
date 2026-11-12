@@ -18,6 +18,7 @@ import { PRICING_SECTION_ORDER } from "./pricingTypes";
  * @param catalog - Parsed pricing catalog.
  * @param labels - Display copy from {@link loadPricingDisplayLabels}.
  * @returns Ordered public sections with formatted price labels.
+ * @throws {Error} When a public row references an unknown pricing section.
  */
 export function listPublicCatalogBySection(
   catalog: PricingCatalog,
@@ -33,8 +34,12 @@ export function listPublicCatalogBySection(
   }
 
   for (const item of publicItems) {
-    const sectionId = item.section as PricingSectionId;
-    if (!bySection.has(sectionId)) continue;
+    const sectionId = item.section;
+    if (!bySection.has(sectionId)) {
+      throw new Error(
+        `Catalog item ${item.code} has unknown public section "${sectionId}"`,
+      );
+    }
     bySection.get(sectionId)?.push(item);
   }
 

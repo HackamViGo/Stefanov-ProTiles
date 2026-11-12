@@ -5,6 +5,12 @@
 import type { PricingDisplayLabels } from "./pricingDisplayLabels";
 import type { CatalogItem } from "./pricingTypes";
 
+/** Fields required to format a labor price label. */
+export type CatalogLaborPriceInput = Pick<
+  CatalogItem,
+  "laborPriceKind" | "unit" | "amountMinor" | "laborPriceCatalogBg"
+>;
+
 const eurFormatter = new Intl.NumberFormat("bg-BG", {
   style: "currency",
   currency: "EUR",
@@ -35,7 +41,7 @@ function formatMinorEur(amountMinor: number, prefixFrom?: string): string {
  * @returns Display label for the labor price column.
  */
 export function formatCatalogLaborPrice(
-  item: CatalogItem,
+  item: CatalogLaborPriceInput,
   labels: PricingDisplayLabels,
 ): string {
   const { catalog, units } = labels;
