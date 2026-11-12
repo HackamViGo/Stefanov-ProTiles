@@ -26,7 +26,8 @@
 - [calculator-shared-stack-optimization-plan.md](plan/calculator-shared-stack-optimization-plan.md) — Deprecated optimization spec (ADR-0001 is policy).
 - [calculator-shared-stack-optimization-checklist.md](plan/calculator-shared-stack-optimization-checklist.md) — Open Phase D/E items.
 - [content-folder-layout-refactor.md](plan/archive/content-folder-layout-refactor.md) — archived; layout enforced via ADR-0002 + `check-content-layout`.
-- Completed plan snapshots: `plan/archive/` (gitignored, local only).
+- [projects-three-layer-gallery.md](plan/projects-three-layer-gallery.md) — deprecated; implementation record; editorial runbook is `runbooks/projects-gallery-media.md`.
+- Completed plan snapshots: `plan/archive/` (gitignored, local only), including the full gallery plan.
 
 ## decisions/
 
@@ -43,6 +44,7 @@
 - [deployment.md](runbooks/deployment.md) — Build artifact and hosting notes.
 - [troubleshooting.md](runbooks/troubleshooting.md) — Common local and CI failures.
 - [add-marketing-page.md](runbooks/add-marketing-page.md) — New route + JSON + loader checklist.
+- [projects-gallery-media.md](runbooks/projects-gallery-media.md) — `/projects` manifest + AVIF folders (no code reading).
 
 ## schemas/
 

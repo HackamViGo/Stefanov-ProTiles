@@ -4,11 +4,12 @@ id: ADR-0004
 title: "Raster product images — AVIF only in the repository"
 status: active
 created: 2026-11-11
-updated: 2026-11-11
+updated: 2026-11-12
 owner: human
 related:
   - ../standards/decisions.md
   - ../guides/images-and-media.md
+  - ../runbooks/projects-gallery-media.md
   - ../plan/projects-three-layer-gallery.md
 ---
 

@@ -16,7 +16,7 @@ const ALLOWED_IMPORTS = new Set([
   "@/ui/components/templates/site/SiteShellTemplate",
   "@/logic/site/loadSiteChrome",
   "@/logic/site/loadSiteMeta",
-  "@/ui/hooks/site/useThemeChoice",
+  "@/ui/hooks/site/ThemeBootInlineScript",
   "@/ui/CSS/globals.css",
 ]);
 

@@ -1,0 +1,68 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: Projects gallery manifest
+description: >-
+  Shape of content/projects/manifest.json. Validated at runtime by
+  parseProjectsManifest in src/logic/projects/parseProjectsManifest.ts.
+  Raster frames are not listed here; they are discovered from
+  public/media/projects/<slug>/*.avif.
+type: object
+additionalProperties: false
+required:
+  - chrome
+  - projects
+properties:
+  chrome:
+    type: object
+    additionalProperties: false
+    required:
+      - backLabel
+      - closeLightboxLabel
+      - prevImageLabel
+      - nextImageLabel
+    properties:
+      backLabel:
+        type: string
+        minLength: 1
+        description: L2 masonry overlay back control (Bulgarian).
+      closeLightboxLabel:
+        type: string
+        minLength: 1
+        description: L3 lightbox close control (Bulgarian).
+      prevImageLabel:
+        type: string
+        minLength: 1
+      nextImageLabel:
+        type: string
+        minLength: 1
+  projects:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - slug
+        - title
+        - subtitle
+        - coverAlt
+      properties:
+        id:
+          type: string
+          minLength: 1
+          description: Stable collection id (e.g. col-01); not used in URLs.
+        slug:
+          type: string
+          pattern: "^[a-z][a-z0-9-]*$"
+          description: URL segment for /projects/<slug> and folder name under public/media/projects/.
+        title:
+          type: string
+          minLength: 1
+          description: Accordion strip title (Bulgarian).
+        subtitle:
+          type: string
+          minLength: 1
+          description: Secondary line on strip / overlay (Bulgarian).
+        coverAlt:
+          type: string
+          minLength: 1
+          description: Alt text for cover.avif or first frame when cover file is absent.

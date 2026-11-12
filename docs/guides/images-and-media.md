@@ -4,12 +4,13 @@ id: images-and-media
 title: "Images and media"
 status: draft
 created: 2026-11-07
-updated: 2026-11-11
+updated: 2026-11-12
 owner: human
 applies_to: ["public/**", "content/**"]
 related:
   - content-guide.md
   - ../decisions/ADR-0004-raster-images-avif-only.md
+  - ../runbooks/projects-gallery-media.md
   - ../plan/projects-three-layer-gallery.md
   - ../plan/product-backlog.md
   - ../runbooks/troubleshooting.md
@@ -45,9 +46,18 @@ Older JPEG/PNG/WebP files may still exist until replaced; do not add new non-AVI
 
 ## Project gallery folders (`/projects`)
 
-Registered projects use **`public/media/projects/<slug>/`**. Place one or more **`.avif`** files per slug (for example `cover.avif`). Logic discovers files at build time; [`content/projects/manifest.json`](../../content/projects/manifest.json) holds slug, titles, and `coverAlt` only — not per-file lists.
+**Runbook (start here):** [projects-gallery-media.md](../runbooks/projects-gallery-media.md).
 
-Deep links use `/projects/<slug>`; home teasers in `projects.json` stay independent until unified (backlog).
+Registered collections:
+
+1. **Copy** — [`content/projects/manifest.json`](../../content/projects/manifest.json) (schema: [`manifest.schema.yaml`](../../content/projects/manifest.schema.yaml)): slug, titles, overlay labels, `coverAlt`.
+2. **Frames** — `public/media/projects/<slug>/*.avif`, discovered at build time (no per-file JSON).
+
+Optional **`cover.avif`** is the strip cover and is omitted from the masonry grid; otherwise the first sorted filename is the cover. Only **`.avif`** files count ([ADR-0004](../decisions/ADR-0004-raster-images-avif-only.md)).
+
+A manifest row without AVIF on disk does not render on `/projects`. **`/projects/<slug>`** is statically generated only when the folder has at least one AVIF.
+
+Home teaser cards remain in [`content/projects/projects.json`](../../content/projects/projects.json) until product links them to manifest slugs (backlog).
 
 ## Naming
 

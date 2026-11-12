@@ -1,5 +1,6 @@
 /**
  * @file validates content/projects/manifest.json.
+ * @see content/projects/manifest.schema.yaml
  */
 
 import { assertNonEmptyString } from "../site/assertContentStrings";

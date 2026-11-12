@@ -4,13 +4,14 @@ id: content-guide
 title: "Content editing guide"
 status: draft
 created: 2026-11-07
-updated: 2026-11-11
+updated: 2026-11-12
 owner: human
 applies_to: ["content/**"]
 related:
   - ../decisions/ADR-0002-content-layer-folder-layout.md
   - ../decisions/ADR-0003-src-layer-architecture.md
   - ../plan/archive/content-folder-layout-refactor.md
+  - ../runbooks/projects-gallery-media.md
   - ../plan/projects-three-layer-gallery.md
   - images-and-media.md
 ---
@@ -59,14 +60,14 @@ Technical registry for developers: [content/README.md](../content/README.md).
 
 ## Other routes (summary)
 
-| Route             | Main content files                                                                                                                                                                                                                          |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/services`       | `site/page-hero.json` → `services`, plus `services/services.json`                                                                                                                                                                           |
-| `/projects`       | `site/page-hero.json` → `projects`: **`emptyMessage` only** (eyebrow/title/lead not shown — no `PageHero` on this route); gallery via `projects/manifest.json` + `public/media/projects/<slug>/`; home teasers via `projects/projects.json` |
-| `/price-list`     | `site/page-hero.json`, `price-list/pricing-page.json`, `site/list-of-prices.json` (tariff rows), `site/pricing-display-labels.json` (unit/price wording)                                                                                    |
-| `/about-us`       | `site/page-hero.json`, `about-us/about-us.json` (sections with titles and paragraphs)                                                                                                                                                       |
-| `/privacy-policy` | `site/page-hero.json`, `privacy-policy/privacy-policy.json` (body paragraphs)                                                                                                                                                               |
-| `/contacts`       | `site/page-hero.json`, `contacts/contacts.json` (labels, service categories, form copy)                                                                                                                                                     |
+| Route             | Main content files                                                                                                                                                                                                                                                            |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/services`       | `site/page-hero.json` → `services`, plus `services/services.json`                                                                                                                                                                                                             |
+| `/projects`       | `site/page-hero.json` → `projects`: **`emptyMessage` only** (no `PageHero`); gallery via `projects/manifest.json` + `public/media/projects/<slug>/*.avif` — see [projects-gallery-media.md](../runbooks/projects-gallery-media.md); home teasers via `projects/projects.json` |
+| `/price-list`     | `site/page-hero.json`, `price-list/pricing-page.json`, `site/list-of-prices.json` (tariff rows), `site/pricing-display-labels.json` (unit/price wording)                                                                                                                      |
+| `/about-us`       | `site/page-hero.json`, `about-us/about-us.json` (sections with titles and paragraphs)                                                                                                                                                                                         |
+| `/privacy-policy` | `site/page-hero.json`, `privacy-policy/privacy-policy.json` (body paragraphs)                                                                                                                                                                                                 |
+| `/contacts`       | `site/page-hero.json`, `contacts/contacts.json` (labels, service categories, form copy)                                                                                                                                                                                       |
 
 ## Price list specifics
 

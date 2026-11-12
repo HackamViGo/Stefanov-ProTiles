@@ -15,14 +15,14 @@ const MINIMAL_AVIF = Buffer.from([
 describe("listProjectGalleryImages", () => {
   it("returns sorted avif files and ignores junk", () => {
     const root = mkdtempSync(join(tmpdir(), "pg-media-"));
-    const slugDir = join(root, "media", "projects", "demo");
+    const slugDir = join(root, "media", "projects", "example-slug");
     mkdirSync(slugDir, { recursive: true });
     writeFileSync(join(slugDir, "b-frame.avif"), MINIMAL_AVIF);
     writeFileSync(join(slugDir, "a-frame.avif"), MINIMAL_AVIF);
     writeFileSync(join(slugDir, "notes.txt"), "skip");
-    const result = listProjectGalleryImages("demo", root);
+    const result = listProjectGalleryImages("example-slug", root);
     expect(result.map((entry) => entry.id)).toEqual(["a-frame", "b-frame"]);
-    expect(result[0]?.src).toBe("/media/projects/demo/a-frame.avif");
+    expect(result[0]?.src).toBe("/media/projects/example-slug/a-frame.avif");
   });
 
   it("returns empty list for missing folder", () => {

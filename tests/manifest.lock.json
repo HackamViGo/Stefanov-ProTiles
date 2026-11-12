@@ -253,17 +253,17 @@
     },
     {
       "path": "tests/logic/listProjectGalleryImages.test.ts",
-      "sha256": "1dc50889ddba7c0d808de87d2e0df9ddd02e9b740c3b89060be6d7461342e395",
+      "sha256": "f690c365607f2a472a2da22209314e093acf28c317dfc0e4baf0ef39084be340",
       "added": "2026-11-11"
     },
     {
       "path": "tests/logic/listPublishedProjectGallerySlugs.test.ts",
-      "sha256": "26bd4dda637dd51764794ca2541ad34c1ad00736ea4b6c6a9901d04b7d5051d8",
+      "sha256": "49dc718a27cfbbc39791d55f1a89f61cc77489edfe60c698755ceacefdb4edca",
       "added": "2026-11-11"
     },
     {
       "path": "tests/logic/loadProjectsPageGallery.test.ts",
-      "sha256": "c19b88a2573c54275c236c873c35d3782c5e24ab046f4d77b605ba4326f22972",
+      "sha256": "ed118632430b7c9ac045d276c7cb46be11d27eec37deb33c4c87ea817312084c",
       "added": "2026-11-11"
     },
     {
@@ -293,7 +293,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-11T19:14:31.926Z",
-    "reason": "Gallery demo media restored"
+    "approvedAt": "2026-11-11T23:47:22.330Z",
+    "reason": "Gallery docs and empty-media test expectations"
   }
 }

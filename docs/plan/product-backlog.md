@@ -4,13 +4,14 @@ id: product-backlog
 title: "Product backlog — open work"
 status: active
 created: 2026-11-10
-updated: 2026-11-10
+updated: 2026-11-12
 owner: human
 related:
   - ../guides/seo-and-analytics.md
   - ../guides/images-and-media.md
   - ../runbooks/deployment.md
   - ../superpowers/plans/2026-11-04-remaining-marketing-routes.md
+  - projects-three-layer-gallery.md
   - archive/checklist.md
 ---
 

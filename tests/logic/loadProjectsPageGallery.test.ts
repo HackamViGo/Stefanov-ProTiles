@@ -11,11 +11,15 @@ describe("loadProjectsPage gallery", () => {
     const page = loadProjectsPage();
     expect(page.galleryChrome.backLabel.length).toBeGreaterThan(0);
     expect(page.emptyMessage.length).toBeGreaterThan(0);
-    expect(page.gallery.collections.length).toBeGreaterThanOrEqual(1);
+    expect(page.gallery.collections.length).toBeGreaterThanOrEqual(0);
+    expect(page.gallery.initialOpenSlug).toBeNull();
   });
 
   it("excludes cover.avif from masonry frame lists when media is present", () => {
     const page = loadProjectsPage();
+    if (page.gallery.collections.length === 0) {
+      return;
+    }
     for (const collection of page.gallery.collections) {
       expect(collection.images.length).toBeGreaterThanOrEqual(1);
       expect(

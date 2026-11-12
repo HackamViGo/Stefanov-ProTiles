@@ -8,7 +8,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import { SiteShellTemplate } from "@/ui/components/templates/site/SiteShellTemplate";
 import { loadSiteChrome } from "@/logic/site/loadSiteChrome";
 import { loadSiteMeta } from "@/logic/site/loadSiteMeta";
-import { themeBootScript } from "@/ui/hooks/site/useThemeChoice";
+import { ThemeBootInlineScript } from "@/ui/hooks/site/ThemeBootInlineScript";
 import "@/ui/CSS/globals.css";
 
 const inter = Inter({
@@ -52,12 +52,10 @@ export default function RootLayout(props: {
       className={`${inter.variable} ${playfair.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <ThemeBootInlineScript />
+      </head>
       <body>
-        <script
-          id="theme-boot"
-          dangerouslySetInnerHTML={{ __html: themeBootScript }}
-          suppressHydrationWarning
-        />
         <SiteShellTemplate header={chrome.header} footer={chrome.footer}>
           {props.children}
         </SiteShellTemplate>
