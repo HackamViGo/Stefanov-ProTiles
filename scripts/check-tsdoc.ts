@@ -25,6 +25,16 @@ function loadPathFilter() {
 
 const pathFilter = loadPathFilter();
 
+/** Local-only plan snapshots (root `.gitignore` → `docs/plan/archive/`). */
+const DOCS_PLAN_ARCHIVE = "docs/plan/archive/";
+
+function isDocsPlanArchiveRel(fileRel: string): boolean {
+  return (
+    fileRel === DOCS_PLAN_ARCHIVE.slice(0, -1) ||
+    fileRel.startsWith(DOCS_PLAN_ARCHIVE)
+  );
+}
+
 type TagSpec = {
   tag: string;
   status: string;
@@ -592,6 +602,7 @@ function checkRelatedBacklinks(): void {
       if (targetAbs === null) continue;
       const targetRel = rel(targetAbs);
       if (!targetRel.endsWith(".md")) continue;
+      if (isDocsPlanArchiveRel(targetRel)) continue;
       if (!fs.existsSync(targetAbs)) {
         fail(doc, 0, docText, `related document not found: ${entry}`);
         continue;
@@ -619,11 +630,7 @@ function markdownDocsWithFrontmatter(): string[] {
     if (fileRel === ".cursor" || fileRel.startsWith(".cursor/")) return false;
     if (fileRel === ".artefacts" || fileRel.startsWith(".artefacts/"))
       return false;
-    if (
-      fileRel === "docs/plan/archive" ||
-      fileRel.startsWith("docs/plan/archive/")
-    )
-      return false;
+    if (isDocsPlanArchiveRel(fileRel)) return false;
     const text = fs.readFileSync(file, "utf8");
     return /^---\r?\n[\s\S]*?\r?\n---/.test(text);
   });
