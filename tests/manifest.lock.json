@@ -157,6 +157,11 @@
       "added": "2026-11-09"
     },
     {
+      "path": "tests/gates/calculatorRedirectContract.test.ts",
+      "sha256": "8ec7340e5c717e98535d15c4454da004284169a2e1c18aca62370324ff31a790",
+      "added": "2026-11-13"
+    },
+    {
       "path": "tests/gates/calculatorStackLimits.test.ts",
       "sha256": "25f3390eacb2ec91bc56773040058851e5ec85ca8839c9225d1b31eddad82e3d",
       "added": "2026-11-10"
@@ -182,6 +187,11 @@
       "added": "2026-11-10"
     },
     {
+      "path": "tests/gates/clientBoundaryContract.test.ts",
+      "sha256": "df11e1381bd529abeb961ce68c94982de925de0abd483eee641331c894e307e5",
+      "added": "2026-11-13"
+    },
+    {
       "path": "tests/gates/contractsLayoutContract.test.ts",
       "sha256": "941a214e842761241e49c13fc0101704bf389830e6d7ca0282ec7e8b49d90378",
       "added": "2026-11-10"
@@ -198,7 +208,7 @@
     },
     {
       "path": "tests/gates/homeRewriteContract.test.ts",
-      "sha256": "d45853a79745c3d82e1d13907afc35dc0dfa161e086355cd00caad2a823ef8ee",
+      "sha256": "5169dfa4fb6f4e38dba9dbfd874a9f41394d0a272f56d80fe0e94bbfa9a9320b",
       "added": "2026-11-09"
     },
     {
@@ -215,6 +225,11 @@
       "path": "tests/gates/pathListDrift.test.ts",
       "sha256": "5e1ff44be05dc404a14d947ca0bdcc5bb5838e391ecaeb90b0f6e9631bbfbf4a",
       "added": "2026-11-12"
+    },
+    {
+      "path": "tests/gates/renderingModesContract.test.ts",
+      "sha256": "24dcaf29fef1ed10389a51e1594ad297cb9a65066d9354ec2ace40f968164081",
+      "added": "2026-11-13"
     },
     {
       "path": "tests/gates/securityHeadersContract.test.ts",
@@ -237,8 +252,13 @@
       "added": "2026-11-12"
     },
     {
+      "path": "tests/gates/themeBootScriptCspContract.test.ts",
+      "sha256": "0f1be62657f36e75e174ad457f7396589f2255d38bf0e1048d72bb85c62f1a5a",
+      "added": "2026-11-13"
+    },
+    {
       "path": "tests/gates/toolingConfigContract.test.ts",
-      "sha256": "753dd540661039b25db805480367e90ae5dfc3c80d2d00ccd932809d23f0f7c3",
+      "sha256": "07cfa08dfe6abd1dc3eb558a0521d1cb0aedc0fa03dcca262df65a29577a618e",
       "added": "2026-11-12"
     },
     {
@@ -300,6 +320,11 @@
       "path": "tests/logic/calculator/recomputeEstimate.test.ts",
       "sha256": "1127506a48f885524aa3a9cd8a1889f10c56a14c58f455216ae36f903984a586",
       "added": "2026-11-10"
+    },
+    {
+      "path": "tests/logic/calculator/sanitizeCalculatorCategory.test.ts",
+      "sha256": "6d1bd817a505a9c051d14150c1b9d39e213db493204135c06f0e4db45a190af1",
+      "added": "2026-11-13"
     },
     {
       "path": "tests/logic/checkLogicLayout.test.ts",
@@ -402,6 +427,16 @@
       "added": "2026-11-13"
     },
     {
+      "path": "tests/logic/site/loadNotFoundPage.test.ts",
+      "sha256": "9044333a5ddb1901c8ee40c00a3ee394704fd8986a7c0695828c3b2a0888da2e",
+      "added": "2026-11-13"
+    },
+    {
+      "path": "tests/logic/site/parseNotFoundPage.test.ts",
+      "sha256": "b10ae51a7dfb53220cbb069fed12963420fbd98d42534d32fa180702ec4cff3e",
+      "added": "2026-11-13"
+    },
+    {
       "path": "tests/logic/site/parseSiteMeta.test.ts",
       "sha256": "59a12dfc6c87822c294392feea56432ac18814a45c98b5435d4e6d2751b17489",
       "added": "2026-11-12"
@@ -423,7 +458,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-13T04:54:41.533Z",
-    "reason": "Resync manifest with committed gate tests"
+    "approvedAt": "2026-11-13T19:04:38.939Z",
+    "reason": "Prettier on themeBootScriptCspContract"
   }
 }

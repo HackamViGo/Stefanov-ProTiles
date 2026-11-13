@@ -50,6 +50,8 @@ export default function RootLayout(props: {
     <html
       lang="bg"
       className={`${inter.variable} ${playfair.variable}`}
+      data-theme="light"
+      data-theme-choice="system"
       suppressHydrationWarning
     >
       <head>
