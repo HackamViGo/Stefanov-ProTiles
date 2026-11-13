@@ -4,8 +4,16 @@
     "eyebrow": "УСЛУГА",
     "title": "Екстериор"
   },
-  "storyImageSrc": "/media/services/exterior-story.avif",
-  "storyImageAlt": "Декинг на тераса — детайл на монтажа.",
+  "storyImageSrc": "/media/services/Exterior/pasted-image.avif",
+  "storyImageAlt": "Тераса с хидроизолация и подложка — подготовка за плочки.",
+  "zigzag": {
+    "splitAfterSectionIndex": 0,
+    "secondStoryImageSrc": "/media/services/Exterior/20250925_131717.avif",
+    "secondStoryImageAlt": "Тераса с естествен камък и каменна облицовка.",
+    "wideSecondBandImage": true,
+    "firstBandStackedImageSrc": "/media/services/Exterior/Декинг.avif",
+    "firstBandStackedImageAlt": "Декинг на тераса — плочки, положени слой по слой."
+  },
   "intro": {
     "paragraphs": [
       "Най-хубавият ремонт е този, който никога не се налага. А когато се наложи, да отнеме часове, а не седмици.",

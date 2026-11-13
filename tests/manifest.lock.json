@@ -378,7 +378,7 @@
     },
     {
       "path": "tests/logic/services/parseServiceDetailData.test.ts",
-      "sha256": "9256fe4ddad1ad0b8ffae59405418bc954cc1166bbeb03527c8bca146464d278",
+      "sha256": "953e7c93dd1cb9a867f094f5ee8eb657ca1fe23df218b3b60cd697c9d2f3180c",
       "added": "2026-11-12"
     },
     {
@@ -423,7 +423,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-13T04:40:12.200Z",
-    "reason": "Interior zigzag detail layout and tests"
+    "approvedAt": "2026-11-13T04:42:06.831Z",
+    "reason": "Exterior zigzag media and regression test"
   }
 }
