@@ -238,7 +238,7 @@
     },
     {
       "path": "tests/gates/toolingConfigContract.test.ts",
-      "sha256": "753dd540661039b25db805480367e90ae5dfc3c80d2d00ccd932809d23f0f7c3",
+      "sha256": "6c2692b6abc2fe6e7214853cfec604e9e9d3a5f8dab2f0ac9c1a1e662f1b41ff",
       "added": "2026-11-12"
     },
     {
@@ -423,7 +423,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-13T04:42:06.831Z",
-    "reason": "Exterior zigzag media and regression test"
+    "approvedAt": "2026-11-13T04:48:49.119Z",
+    "reason": "Sync registry with exterior test"
   }
 }

@@ -50,6 +50,16 @@ describe("parseServiceDetailData", () => {
     expect(decking?.subsections?.length).toBeGreaterThan(0);
   });
 
+  it("loads exterior with zigzag story photos", () => {
+    const model = loadServiceDetailPage("exterior");
+    expect(model.storyImageSrc).toBe(
+      "/media/services/Exterior/pasted-image.avif",
+    );
+    expect(model.zigzag?.splitAfterSectionIndex).toBe(0);
+    expect(model.zigzag?.secondStoryImageSrc).toContain("20250925_131717");
+    expect(model.zigzag?.firstBandStackedImageSrc).toContain("Декинг.avif");
+  });
+
   it("parses stairs.json", () => {
     const model = parseServiceDetailData(loadServiceJson("stairs"), "stairs");
     expect(model.slug).toBe("stairs");
