@@ -1487,3 +1487,33 @@
 ---
 
 ---
+
+### [SEC-019] Owner: security backlog — пренареждане и go-live политика
+
+- **Axis:** Security and privacy
+- **Type:** TECH_DEBT
+- **Severity:** INFO
+- **Complexity:** S
+- **Location:** `MASTER_PROJECT_AUDIT_BACKLOG.md` (SEC-001–018)
+- **Problem:** Owner 2026-11-13: сайтът още няма реален трафик; сложно/платено hardening (Turnstile, firewall tiers, пълен GDPR copy) отива **след** индексиране и публичен старт.
+- **Required Action:** **Ред на работа:** (1) **SEC-016** webhook в Vercel + Make/Zapier — **първо**, преди SEC-001/002/003…; (2) докато няма посетители — не имплементирай SEC-001; (3) при go-live — SEC-001, SEC-002 (пълен legal), SEC-006 smoke на headers.
+- **Dependencies:** SEC-016
+- **Blocked reason:** Owner decision; не е код.
+
+---
+
+### [SEC-020] Privacy copy — „прикачени файлове“ остават умишлено
+
+- **Axis:** Security and privacy
+- **Type:** CONFLICT
+- **Severity:** INFO
+- **Complexity:** S
+- **Location:** `content/privacy-policy/privacy-policy.json` (срещу SEC-002 / SEC-018)
+- **Problem:** Няма upload на сайта (снимки през чат); owner иска **едно съобщение** за прикачване в политиката като евтина застраховка, дори докато функцията липсва.
+- **Required Action:** **Не** махай текста сега; при финален legal pass преди launch синхронизирай с реалния канал (чат vs форма). Отменя „махни прикачени файлове“ от SEC-002 required action за текуща фаза.
+- **Dependencies:** SEC-002 (отложен full sync), PLAN-001
+- **Blocked reason:** Owner copy; презастраховане по избор до launch.
+
+---
+
+---
