@@ -4,8 +4,13 @@
     "eyebrow": "УСЛУГА",
     "title": "Интериор"
   },
-  "storyImageSrc": "/media/services/interior-story.avif",
+  "storyImageSrc": "/media/services/Interior/interior-story.avif",
   "storyImageAlt": "Интериор с положени плочки.",
+  "zigzag": {
+    "splitAfterSectionIndex": 1,
+    "secondStoryImageSrc": "/media/services/Interior/interior-2.avif",
+    "secondStoryImageAlt": "Интериор – колона с черен мрамор и златни акценти."
+  },
   "intro": {
     "paragraphs": [
       "Бързи сме, но не за сметка на качеството.",

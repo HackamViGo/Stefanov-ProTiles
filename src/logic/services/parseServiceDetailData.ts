@@ -10,6 +10,7 @@ import type {
   ServiceDetailSubsection,
 } from "../../contracts/services/serviceDetailPage";
 import { assertNonEmptyString } from "../site/assertContentStrings";
+import { attachServiceDetailStoryLayouts } from "./parseServiceDetailLayouts";
 
 function assertRecord(value: unknown, label: string): void {
   if (typeof value !== "object" || value === null) {
@@ -118,6 +119,91 @@ function parseCta(raw: unknown, path: string): ServiceDetailCta {
   return cta;
 }
 
+type StoryImageFields = Pick<
+  ServiceDetailPageViewModel,
+  "storyImageSrc" | "storyImageAlt"
+>;
+
+function parseOptionalStoryImages(
+  record: Record<string, unknown>,
+  label: string,
+): StoryImageFields {
+  const storyImageSrc = record["storyImageSrc"];
+  const storyImageAlt = record["storyImageAlt"];
+  const hasSrc = storyImageSrc !== undefined;
+  const hasAlt = storyImageAlt !== undefined;
+  if (hasSrc !== hasAlt) {
+    throw new Error(
+      `${label} must set both storyImageSrc and storyImageAlt, or omit both`,
+    );
+  }
+  if (!hasSrc) {
+    return {};
+  }
+  assertNonEmptyString(storyImageSrc, `${label}.storyImageSrc`);
+  assertNonEmptyString(storyImageAlt, `${label}.storyImageAlt`);
+  return { storyImageSrc, storyImageAlt };
+}
+
+function assertSlugMatches(
+  record: Record<string, unknown>,
+  slug: ServiceDetailSlug,
+  label: string,
+): void {
+  const fileSlug = record["slug"];
+  assertNonEmptyString(fileSlug, `${label}.slug`);
+  if (fileSlug !== slug) {
+    throw new Error(`${label}.slug must be "${slug}", got "${fileSlug}"`);
+  }
+}
+
+function parseServiceDetailSections(
+  record: Record<string, unknown>,
+  label: string,
+): ServiceDetailSection[] {
+  if (!Array.isArray(record["sections"])) {
+    throw new Error(`${label}.sections must be an array`);
+  }
+  const sections = record["sections"].map((entry, index) =>
+    parseSection(entry, `${label}.sections[${String(index)}]`),
+  );
+  if (sections.length === 0) {
+    throw new Error(`${label}.sections must not be empty`);
+  }
+  return sections;
+}
+
+function buildServiceDetailBase(
+  record: Record<string, unknown>,
+  slug: ServiceDetailSlug,
+  label: string,
+): ServiceDetailPageViewModel {
+  assertSlugMatches(record, slug, label);
+  assertRecord(record["chrome"], `${label}.chrome`);
+  const chrome = record["chrome"] as Record<string, unknown>;
+  assertNonEmptyString(chrome["eyebrow"], `${label}.chrome.eyebrow`);
+  assertNonEmptyString(chrome["title"], `${label}.chrome.title`);
+  assertRecord(record["intro"], `${label}.intro`);
+  const introRaw = record["intro"] as Record<string, unknown>;
+  const introParagraphs = parseStringArray(
+    introRaw["paragraphs"],
+    `${label}.intro.paragraphs`,
+  );
+  if (introParagraphs.length === 0) {
+    throw new Error(`${label}.intro.paragraphs must not be empty`);
+  }
+  const sections = parseServiceDetailSections(record, label);
+  const storyImages = parseOptionalStoryImages(record, label);
+  return {
+    slug,
+    chrome: { eyebrow: chrome["eyebrow"], title: chrome["title"] },
+    intro: { paragraphs: introParagraphs },
+    sections,
+    cta: parseCta(record["cta"], `${label}.cta`),
+    ...storyImages,
+  };
+}
+
 /**
  * Parses one service detail JSON file.
  *
@@ -133,42 +219,6 @@ export function parseServiceDetailData(
   const label = `services/${slug}.json`;
   assertRecord(raw, label);
   const record = raw as Record<string, unknown>;
-  const fileSlug = record["slug"];
-  assertNonEmptyString(fileSlug, `${label}.slug`);
-  if (fileSlug !== slug) {
-    throw new Error(`${label}.slug must be "${slug}", got "${fileSlug}"`);
-  }
-  assertRecord(record["chrome"], `${label}.chrome`);
-  const chrome = record["chrome"] as Record<string, unknown>;
-  assertNonEmptyString(chrome["eyebrow"], `${label}.chrome.eyebrow`);
-  assertNonEmptyString(chrome["title"], `${label}.chrome.title`);
-  assertRecord(record["intro"], `${label}.intro`);
-  const introRaw = record["intro"] as Record<string, unknown>;
-  const introParagraphs = parseStringArray(
-    introRaw["paragraphs"],
-    `${label}.intro.paragraphs`,
-  );
-  if (introParagraphs.length === 0) {
-    throw new Error(`${label}.intro.paragraphs must not be empty`);
-  }
-  if (!Array.isArray(record["sections"])) {
-    throw new Error(`${label}.sections must be an array`);
-  }
-  const sections = record["sections"].map((entry, index) =>
-    parseSection(entry, `${label}.sections[${String(index)}]`),
-  );
-  if (sections.length === 0) {
-    throw new Error(`${label}.sections must not be empty`);
-  }
-  assertNonEmptyString(record["storyImageSrc"], `${label}.storyImageSrc`);
-  assertNonEmptyString(record["storyImageAlt"], `${label}.storyImageAlt`);
-  return {
-    slug,
-    chrome: { eyebrow: chrome["eyebrow"], title: chrome["title"] },
-    intro: { paragraphs: introParagraphs },
-    sections,
-    cta: parseCta(record["cta"], `${label}.cta`),
-    storyImageSrc: record["storyImageSrc"],
-    storyImageAlt: record["storyImageAlt"],
-  };
+  const base = buildServiceDetailBase(record, slug, label);
+  return attachServiceDetailStoryLayouts(record, label, base);
 }

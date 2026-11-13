@@ -5,6 +5,10 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import {
+  listServiceDetailStaticParams,
+  loadServiceDetailPage,
+} from "../../../src/logic/services/loadServiceDetailPage";
 import { parseServiceDetailData } from "../../../src/logic/services/parseServiceDetailData";
 
 const repoRoot = process.cwd();
@@ -33,6 +37,8 @@ describe("parseServiceDetailData", () => {
     );
     expect(model.cta.contactsHref).toBe("/contacts");
     expect(model.cta.projectsHref).toBe("/projects");
+    expect(model.zigzag?.splitAfterSectionIndex).toBe(1);
+    expect(model.zigzag?.secondStoryImageSrc).toMatch(/^\/media\/services\//);
   });
 
   it("parses exterior.json with subsections", () => {
@@ -54,5 +60,17 @@ describe("parseServiceDetailData", () => {
     expect(() =>
       parseServiceDetailData(loadServiceJson("bathroom"), "interior"),
     ).toThrow(/slug must be/);
+  });
+
+  it("loadServiceDetailPage rejects unknown slug", () => {
+    expect(() => loadServiceDetailPage("not-a-service")).toThrow(
+      /unknown service detail slug/,
+    );
+  });
+
+  it("listServiceDetailStaticParams includes exterior", () => {
+    const slugs = listServiceDetailStaticParams().map((entry) => entry.slug);
+    expect(slugs).toContain("exterior");
+    expect(slugs).toContain("interior");
   });
 });

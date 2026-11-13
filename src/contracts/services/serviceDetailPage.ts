@@ -30,6 +30,22 @@ export type ServiceDetailSection = {
   subsections?: ServiceDetailSubsection[];
 };
 
+/** Two-row story layout: text|image then image|text. */
+export type ServiceDetailZigzagLayout = {
+  /** Last section index on the first (text-left) band (inclusive). */
+  splitAfterSectionIndex: number;
+  /** Image for the second band (left column on desktop). */
+  secondStoryImageSrc: string;
+  /** Alt text for the second band image. */
+  secondStoryImageAlt: string;
+  /** Widen the second-band photo column (exterior wide AVIF only). */
+  wideSecondBandImage?: boolean;
+  /** Optional image stacked under the first-band story photo. */
+  firstBandStackedImageSrc?: string;
+  /** Alt text for the stacked first-band photo. */
+  firstBandStackedImageAlt?: string;
+};
+
 /** Closing CTA block with calculator and optional links. */
 export type ServiceDetailCta = {
   /** CTA heading. */
@@ -62,10 +78,12 @@ export type ServiceDetailPageViewModel = {
   sections: ServiceDetailSection[];
   /** Footer CTA block. */
   cta: ServiceDetailCta;
-  /** Story column image URL. */
-  storyImageSrc: string;
-  /** Story image alt text. */
-  storyImageAlt: string;
+  /** Story column image URL when a photo is used. */
+  storyImageSrc?: string;
+  /** Story image alt text when a photo is used. */
+  storyImageAlt?: string;
+  /** Optional zigzag story bands; omit for single-column layout. */
+  zigzag?: ServiceDetailZigzagLayout;
 };
 
 /** Known service detail slugs (URLs + JSON filenames). */

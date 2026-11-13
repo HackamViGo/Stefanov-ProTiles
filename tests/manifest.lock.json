@@ -378,7 +378,7 @@
     },
     {
       "path": "tests/logic/services/parseServiceDetailData.test.ts",
-      "sha256": "dd66ed837917c7797550ff0490943bd3b4df6a7ab7fa30bf153db9ace077a115",
+      "sha256": "9256fe4ddad1ad0b8ffae59405418bc954cc1166bbeb03527c8bca146464d278",
       "added": "2026-11-12"
     },
     {
@@ -423,7 +423,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-13T00:08:52.709Z",
-    "reason": "security report frontmatter"
+    "approvedAt": "2026-11-13T04:40:12.200Z",
+    "reason": "Interior zigzag detail layout and tests"
   }
 }

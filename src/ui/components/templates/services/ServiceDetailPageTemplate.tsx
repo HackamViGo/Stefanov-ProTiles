@@ -4,7 +4,8 @@
 
 import type { ReactElement } from "react";
 import type { ServiceDetailPageViewModel } from "@/contracts/services/serviceDetailPage";
-import { ServiceDetailBody } from "../../organisms/services/ServiceDetailBody";
+import { ServiceDetailClassicBody } from "../../organisms/services/ServiceDetailClassicBody";
+import { ServiceDetailZigzagBody } from "../../organisms/services/ServiceDetailZigzagBody";
 import { PageHero } from "../../organisms/shared/PageHero";
 
 /**
@@ -15,17 +16,15 @@ import { PageHero } from "../../organisms/shared/PageHero";
 export function ServiceDetailPageTemplate(
   props: ServiceDetailPageViewModel,
 ): ReactElement {
-  const { chrome, intro, sections, cta, storyImageSrc, storyImageAlt } = props;
+  const { chrome, slug, ...body } = props;
   return (
     <>
       <PageHero eyebrow={chrome.eyebrow} title={chrome.title} />
-      <ServiceDetailBody
-        intro={intro}
-        sections={sections}
-        cta={cta}
-        storyImageSrc={storyImageSrc}
-        storyImageAlt={storyImageAlt}
-      />
+      {body.zigzag !== undefined ? (
+        <ServiceDetailZigzagBody key={slug} {...body} />
+      ) : (
+        <ServiceDetailClassicBody key={slug} {...body} />
+      )}
     </>
   );
 }

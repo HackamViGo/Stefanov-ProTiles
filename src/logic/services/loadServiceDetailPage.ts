@@ -23,10 +23,8 @@ export function loadServiceDetailPage(
   if (!isServiceDetailSlug(slug)) {
     throw new Error(`unknown service detail slug: ${slug}`);
   }
-  return parseServiceDetailData(
-    readContentJson(`content/services/${slug}.json`),
-    slug,
-  );
+  const raw = readContentJson(`content/services/${slug}.json`);
+  return parseServiceDetailData(raw, slug);
 }
 
 /**
