@@ -3,6 +3,7 @@
  */
 
 import { assertNonEmptyString } from "../site/assertContentStrings";
+import { assertSafeSiteHref, assertSiteMediaPath } from "./assertSafeSiteHref";
 
 /**
  * One service or project card row from marketing JSON.
@@ -46,9 +47,11 @@ export function parseCatalogItem(
   const record = raw as Record<string, unknown>;
   assertNonEmptyString(record["id"], `${path}.id`);
   assertNonEmptyString(record["href"], `${path}.href`);
+  assertSafeSiteHref(record["href"], `${path}.href`);
   assertNonEmptyString(record["title"], `${path}.title`);
   assertNonEmptyString(record["summary"], `${path}.summary`);
   assertNonEmptyString(record["photoSrc"], `${path}.photoSrc`);
+  assertSiteMediaPath(record["photoSrc"], `${path}.photoSrc`);
   assertNonEmptyString(record["photoAlt"], `${path}.photoAlt`);
   const item: MarketingCatalogItem = {
     id: record["id"],

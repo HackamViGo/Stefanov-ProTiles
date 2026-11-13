@@ -32,6 +32,16 @@ const INNER_ROUTE_KEYS = [
   "contacts",
 ] as const;
 
+/** Routes with hero copy in page-hero.json (calculator uses calculator-page.json). */
+const PAGE_HERO_ROUTE_KEYS = [
+  "services",
+  "projects",
+  "about-us",
+  "privacy-policy",
+  "price-list",
+  "contacts",
+] as const;
+
 const DOCUMENT_TITLE_KEYS = ["home", ...INNER_ROUTE_KEYS] as const;
 
 type ProjectRoutes = Record<string, string>;
@@ -150,7 +160,7 @@ function collectPageHeroFindings(root: string): ContentReferenceFinding[] {
     ];
   }
   const keys = new Set(Object.keys(raw));
-  for (const required of INNER_ROUTE_KEYS) {
+  for (const required of PAGE_HERO_ROUTE_KEYS) {
     if (!keys.has(required)) {
       findings.push({
         rule: "content.pageHero",
@@ -159,7 +169,11 @@ function collectPageHeroFindings(root: string): ContentReferenceFinding[] {
     }
   }
   for (const key of keys) {
-    if (!INNER_ROUTE_KEYS.includes(key as (typeof INNER_ROUTE_KEYS)[number])) {
+    if (
+      !PAGE_HERO_ROUTE_KEYS.includes(
+        key as (typeof PAGE_HERO_ROUTE_KEYS)[number],
+      )
+    ) {
       findings.push({
         rule: "content.pageHero",
         message: `content/page-hero.json unknown key "${key}" (expected only inner marketing routes)`,

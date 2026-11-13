@@ -1,7 +1,5 @@
 {
   "slug": "exterior",
-  "path": "/services/exterior",
-  "calculatorBranch": "exterior",
   "chrome": {
     "eyebrow": "УСЛУГА",
     "title": "Екстериор"

@@ -37,6 +37,11 @@
       "added": "2026-11-09"
     },
     {
+      "path": "tests/audit/pageHeroDataContract.test.ts",
+      "sha256": "1e89e476fea83f1d32b729247f77547066caa30b6036155ce5eebc8a42783654",
+      "added": "2026-11-12"
+    },
+    {
       "path": "tests/audit/routeScope.test.ts",
       "sha256": "a319404fee8b88188631fa1e0dd2f7cf7a8cf82d04777c1ae38c5ca2c4eb791b",
       "added": "2026-11-10"
@@ -138,8 +143,13 @@
     },
     {
       "path": "tests/contracts/contacts/inquiryApiResponse.test.ts",
-      "sha256": "a838f5c9c9ee1dcb8b7326c75995b66348b1ccd8d699cb4f654d71aa6f6d0b64",
+      "sha256": "37dda863d802300df2ea55e1ac406f0f40372cf1b0820fa5c68de0d864fa21b5",
       "added": "2026-11-12"
+    },
+    {
+      "path": "tests/contracts/contacts/inquiryServiceCategories.test.ts",
+      "sha256": "23320fd5b93f1aa0d3bce8c07adbe2302b7e35064d34e5f1799f4b3279ef6126",
+      "added": "2026-11-13"
     },
     {
       "path": "tests/gates/appRoutesContract.test.ts",
@@ -207,6 +217,11 @@
       "added": "2026-11-12"
     },
     {
+      "path": "tests/gates/securityHeadersContract.test.ts",
+      "sha256": "8b39d880a5ce1a9ab7d60af3789e0f471159211057fe1285dfd0ebe783d08b8c",
+      "added": "2026-11-13"
+    },
+    {
       "path": "tests/gates/shipGuard.test.ts",
       "sha256": "6822f38dc60ce1b6fc5bdc1a0a33fb7b900a47155ccd740895778a9b71481bea",
       "added": "2026-11-12"
@@ -223,7 +238,7 @@
     },
     {
       "path": "tests/gates/toolingConfigContract.test.ts",
-      "sha256": "bea84e9dc0fcb8cf7deed9707ce2f1719611aa21ccc577ffa22156e12cee1188",
+      "sha256": "753dd540661039b25db805480367e90ae5dfc3c80d2d00ccd932809d23f0f7c3",
       "added": "2026-11-12"
     },
     {
@@ -283,13 +298,23 @@
     },
     {
       "path": "tests/logic/calculator/recomputeEstimate.test.ts",
-      "sha256": "47538f31fe6b2d56657332ca0898b4ceb64224e07f1eac412d85c6e73ba71a81",
+      "sha256": "1127506a48f885524aa3a9cd8a1889f10c56a14c58f455216ae36f903984a586",
       "added": "2026-11-10"
     },
     {
       "path": "tests/logic/checkLogicLayout.test.ts",
       "sha256": "8c2180bb9a725ee6a995c31f235f42501ff4b75308f24daff1b36eb1fca22396",
       "added": "2026-11-10"
+    },
+    {
+      "path": "tests/logic/contacts/deliverInquiryWebhook.test.ts",
+      "sha256": "8554b8e86e08c16077a941567efcc5f479e2fceeb6ee229ad8ac993820e46f2e",
+      "added": "2026-11-13"
+    },
+    {
+      "path": "tests/logic/contacts/readPublicContact.test.ts",
+      "sha256": "20a1a306959b358214d7efb63259674ca9df49872980619c910146f23fc6b2da",
+      "added": "2026-11-13"
     },
     {
       "path": "tests/logic/content/aboutUsSlugConsistency.test.ts",
@@ -302,13 +327,28 @@
       "added": "2026-11-10"
     },
     {
+      "path": "tests/logic/criticalPageLoaders.test.ts",
+      "sha256": "486f1faa1053bef1e30567c3c6b31c3bae5ac2ae0145d5565f9d4f6490299780",
+      "added": "2026-11-12"
+    },
+    {
+      "path": "tests/logic/inquiry/inquiryRoutePost.test.ts",
+      "sha256": "e9d269b2e33c981451010ab7ef51d6e503d49eb524eca656204ead6bba799671",
+      "added": "2026-11-12"
+    },
+    {
+      "path": "tests/logic/inquiry/parseInquiryJson.test.ts",
+      "sha256": "94965b6a4f8df8a4b33277422dd8ead6f544615d3088b3f6af9e31639ef5138b",
+      "added": "2026-11-12"
+    },
+    {
       "path": "tests/logic/inquiry/processInquiryCalculator.test.ts",
-      "sha256": "d56ccc7a14d011112052d683df4e68cc3b2c969fa0808cf18761796b4ea8de51",
+      "sha256": "b02741b036b26bd2d91f82c80333e710ffcc444f7b7104a023b07dc71a99d01e",
       "added": "2026-11-10"
     },
     {
       "path": "tests/logic/inquiry/processInquiryValidation.test.ts",
-      "sha256": "b145c0d9810b0115ea0977e8aa8bfadc144c33c1cc62108bce271715f12f598d",
+      "sha256": "6089cf203cdabe26fc2a50997d2e4df148bc87ae3717f8f783288109236c6c42",
       "added": "2026-11-10"
     },
     {
@@ -342,8 +382,28 @@
       "added": "2026-11-12"
     },
     {
+      "path": "tests/logic/shared/assertSafeSiteHref.test.ts",
+      "sha256": "d4a3786e2aa964be488aa2b5f5c9de5c02d39f4ab0cf0abffc2e74299c3b47c9",
+      "added": "2026-11-13"
+    },
+    {
+      "path": "tests/logic/shared/listProjectGalleryImages.security.test.ts",
+      "sha256": "a38cdcb58411c80a2a70904e32482abf1bfd861d615d159d79f6c8cf81593eca",
+      "added": "2026-11-13"
+    },
+    {
       "path": "tests/logic/shared/parsePricingCatalog.test.ts",
       "sha256": "af6bccb6f20185cc33d7503a582f862c95ed8cd4f329ff950c5e86c8cdf3bd7a",
+      "added": "2026-11-12"
+    },
+    {
+      "path": "tests/logic/shared/readContentJson.security.test.ts",
+      "sha256": "5c119531052b7faf0d8b0e7004c3b697b00e126a0f29e247870446d39076f928",
+      "added": "2026-11-13"
+    },
+    {
+      "path": "tests/logic/site/parseSiteMeta.test.ts",
+      "sha256": "59a12dfc6c87822c294392feea56432ac18814a45c98b5435d4e6d2751b17489",
       "added": "2026-11-12"
     },
     {
@@ -363,7 +423,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-12T20:45:42.696Z",
-    "reason": "architecture axis: template route gate + pathListDrift"
+    "approvedAt": "2026-11-13T00:08:52.709Z",
+    "reason": "security report frontmatter"
   }
 }

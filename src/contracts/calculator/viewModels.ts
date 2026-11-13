@@ -51,7 +51,7 @@ export type GroupViewModel = {
 };
 
 /** One step ready for CalculatorStep. */
-export type StepViewModel = {
+type StepViewModel = {
   /** Step id. */
   id: string;
   /** Question copy. */
@@ -75,7 +75,7 @@ export type StepViewModel = {
 };
 
 /** Offer line section grouping. */
-export type EstimateLineGroup = "included" | "after";
+type EstimateLineGroup = "included" | "after";
 
 /** One offer line for OfferLine. */
 export type EstimateLineViewModel = {

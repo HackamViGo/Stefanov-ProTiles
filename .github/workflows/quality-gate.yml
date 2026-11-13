@@ -33,6 +33,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Install Playwright (Chromium)
+        run: pnpm exec playwright install --with-deps chromium
+
       - name: Test registry (inventory + HMAC)
         env:
           TEST_REGISTRY_APPROVE_KEY: ${{ secrets.TEST_REGISTRY_APPROVE_KEY }}

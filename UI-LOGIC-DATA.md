@@ -48,8 +48,8 @@ related:
   - src/contracts/calculator/estimateFlowMaterialize.ts
   - src/contracts/calculator/estimateFlowCollect.ts
   - src/contracts/calculator/mapEstimateViewModel.ts
-  - src/contracts/inquiry/calculatorHandoff.ts
-  - src/contracts/inquiry/inquiryFormLabels.ts
+  - src/contracts/calculator/calculatorHandoff.ts
+  - src/contracts/contacts/inquiryFormLabels.ts
   - src/app/calculator/page.tsx
   - src/logic/calculator/loadCalculatorPage.ts
   - src/logic/calculator/buildFlowViewModel.ts
@@ -113,7 +113,7 @@ The contacts form stays UI; submission rules live in Logic and the `/api/inquiry
 
 ## Direction
 
-The page is the seam. It reads Data, calls Logic, and fills the template.
+The page is the seam. It calls Logic (which reads Data) and fills the template.
 
 Logic reads Data and does not paint a screen.
 

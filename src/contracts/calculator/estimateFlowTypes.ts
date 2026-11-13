@@ -5,7 +5,7 @@
 import type { CalculatorBadge } from "./viewModels";
 
 /** Billing units in list-of-prices.json. */
-export type CatalogUnit = "m2" | "linear_m" | "item" | "fixed" | "percent";
+type CatalogUnit = "m2" | "linear_m" | "item" | "fixed" | "percent";
 
 /** Labor price kinds in the catalog. */
 export type CatalogLaborPriceKind =

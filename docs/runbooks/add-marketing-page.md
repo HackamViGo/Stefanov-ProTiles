@@ -30,12 +30,14 @@ You need a new URL in the marketing site (not an API route).
 
 ## Steps
 
-### 1. Register the route
+### 1. Register the route (canonical slug lists)
 
-In [`project.config.json`](../../project.config.json):
+A new **top-level** public slug must touch every shared registry in one change (see `tests/gates/pathListDrift.test.ts`):
 
-- Add `ui.routes["/<path>"]` → `src/app/<path>/page.tsx`.
-- Add any new content paths under `data` if this page has dedicated JSON files.
+1. [`scripts/architecture/pageSlugs.ts`](../../scripts/architecture/pageSlugs.ts) — append to `PAGE_SLUGS`.
+2. [`tests/logic/content/contentLayoutContract.ts`](../../tests/logic/content/contentLayoutContract.ts) — add `content/<slug>/` to `CONTENT_TOP_DIRS`, required JSON to `EXPECTED_JSON_PATHS`, and any `data` key in `PROJECT_CONFIG_CONTENT_PATHS`.
+3. [`project.config.json`](../../project.config.json) — add `ui.routes["/<path>"]` → `src/app/<path>/page.tsx` (use `"/"` only for `home`).
+4. A tenth top-level folder under `content/` requires an architecture decision per [ADR-0003](../decisions/ADR-0003-src-layer-architecture.md) consequences.
 
 ### 2. Data (`content/`)
 
@@ -51,7 +53,7 @@ Run `pnpm audit:localize -- --scope=<slug>` after JSON edits when possible.
 ### 3. Contracts (`src/contracts/`)
 
 - Extend **`SiteDocumentTitleKey`** in [`src/contracts/site/siteMeta.ts`](../../src/contracts/site/siteMeta.ts).
-- Add or extend a page view-model type under `src/contracts/<slug>/` (or `shared/` if multiple routes share it).
+- Add or extend a page view-model type under `src/contracts/<slug>/` (placement gate allows only `site/` and page slugs — not `contracts/shared/`).
 - Keep contracts free of React and Logic imports (enforced by ESLint).
 
 ### 4. Logic (`src/logic/`)

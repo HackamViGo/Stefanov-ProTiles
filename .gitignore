@@ -13,6 +13,10 @@ next-env.d.ts
 # Vitest coverage (check:coverage output)
 coverage/
 
+# Playwright
+test-results/
+playwright-report/
+
 # TypeScript incremental
 *.tsbuildinfo
 

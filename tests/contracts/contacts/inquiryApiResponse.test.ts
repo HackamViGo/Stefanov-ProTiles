@@ -21,4 +21,13 @@ describe("parseInquiryApiResponse", () => {
   it("rejects non-string message", () => {
     expect(() => parseInquiryApiResponse({ message: 1 })).toThrow();
   });
+
+  it("rejects fieldErrors values that are not strings", () => {
+    expect(() =>
+      parseInquiryApiResponse({
+        message: "validation_failed",
+        fieldErrors: { email: 1 },
+      }),
+    ).toThrow();
+  });
 });

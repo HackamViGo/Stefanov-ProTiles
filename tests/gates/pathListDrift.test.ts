@@ -12,6 +12,14 @@ import { readFileSync } from "node:fs";
 
 import { CONTENT_TOP_DIRS } from "../logic/content/contentLayoutContract";
 
+type ProjectConfig = {
+  ui: { routes: Record<string, string> };
+};
+
+const projectConfig = JSON.parse(
+  readFileSync("project.config.json", "utf8"),
+) as ProjectConfig;
+
 function setEquals(a: readonly string[], b: readonly string[]): boolean {
   return (
     a.length === b.length &&
@@ -40,5 +48,13 @@ describe("path list drift", () => {
 
   it("contracts slug dirs derive from PAGE_SLUGS", () => {
     expect(setEquals(CONTRACTS_SLUG_DIRS, ["site", ...PAGE_SLUGS])).toBe(true);
+  });
+
+  it("project.config lists a top-level ui.routes entry per PAGE_SLUG", () => {
+    const routeKeys = Object.keys(projectConfig.ui.routes);
+    for (const slug of PAGE_SLUGS) {
+      const path = slug === "home" ? "/" : `/${slug}`;
+      expect(routeKeys, slug).toContain(path);
+    }
   });
 });

@@ -2,9 +2,9 @@
 kind: standard
 id: 2026-11-04-remaining-marketing-routes
 title: "Remaining marketing routes — implementation plan"
-status: draft
+status: deprecated
 created: 2026-11-04
-updated: 2026-11-06
+updated: 2026-11-12
 owner: human
 related:
   - ../../../ARCHITECTURE.md
@@ -13,6 +13,8 @@ related:
 ---
 
 # Remaining marketing routes — implementation plan
+
+> **Deprecated (2026-11-12):** Pre–`src/logic` / pre-calculator-live snapshot. Do not use paths under `src/site/` or calculator “404 removed” rows. See `ARCHITECTURE.md`, ADR-0003, and `docs/plan/product-backlog.md`.
 
 > **Superseded in part (2026-11-07):** Calculator route and stack were removed; treat `/calculator` tasks as cancelled. Other routes in this plan may still apply.
 

@@ -1,7 +1,5 @@
 {
   "slug": "stairs",
-  "path": "/services/stairs",
-  "calculatorBranch": "staircase",
   "chrome": {
     "eyebrow": "УСЛУГА",
     "title": "Стълбища"

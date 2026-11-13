@@ -28,7 +28,7 @@ related:
 
 How the codebase is structured. Visual rules live in `DESIGN-SYSTEM.md`. Folder paths and routes live in `project.config.json` and `TREE.md`. Src layout is canonical in [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md).
 
-## Three columns
+## Columns (UI, Logic, Contracts, Data)
 
 | Column        | Responsibility                            | Location                                                         |
 | ------------- | ----------------------------------------- | ---------------------------------------------------------------- |
@@ -99,7 +99,7 @@ Folder-scoped ESLint size limits for calculator paths are policy [ADR-0001](docs
 - Paths and route map: `project.config.json` → `data.*`, `ui.routes`.
 - Nine-folder `content/` layout: [ADR-0002](docs/decisions/ADR-0002-content-layer-folder-layout.md).
 - No duplicate copy in TypeScript under `src/app/` (Bulgarian user strings belong in JSON).
-- `readContentJson` is imported only from Logic (`src/logic/**`), not from pages or components.
+- `readContentJson` is imported only from Logic (`src/logic/**`), not from pages or components. Project gallery discovery also uses `listProjectGalleryImages.ts` in `logic/shared/` (`fs` on `public/media/projects/`).
 
 ## Config and checks
 

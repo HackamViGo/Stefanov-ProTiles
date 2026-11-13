@@ -3,8 +3,10 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { listProjectManifestSlugs } from "@/logic/projects/listProjectManifestSlugs";
-import { listPublishedProjectGallerySlugs } from "@/logic/projects/listPublishedProjectGallerySlugs";
+import {
+  listProjectManifestSlugs,
+  listPublishedProjectGallerySlugs,
+} from "@/logic/projects/projectsManifestSlugs";
 
 describe("listPublishedProjectGallerySlugs", () => {
   it("returns only slugs that have AVIF on disk", () => {

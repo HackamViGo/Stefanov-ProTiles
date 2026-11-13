@@ -21,7 +21,7 @@ Use **pnpm** for this repository (`pnpm install`, `pnpm run <script>`). See `pac
 These directories are **gitignored** and are missing on a fresh clone: `.agent/`, `.cursor/`, `.scratch/`, `.tmp/`, `.artefacts/`, `.USER/`, `.vscode/`, `docs/plan/archive/`, build outputs (`.next/`, `coverage/`). Product code, hooks (Husky), and docs under `docs/` are tracked.
 
 - **Development server / build:** [docs/runbooks/setup.md](docs/runbooks/setup.md) (`pnpm install`, optional `.env.local`, `pnpm dev` / `pnpm run check`).
-- **Architecture rules for agents:** [ARCHITECTURE.md](ARCHITECTURE.md), [docs/decisions/ADR-0003-src-layer-architecture.md](docs/decisions/ADR-0003-src-layer-architecture.md), root [`.cursorrules`](.cursorrules) — not the full `.cursor/rules/` tree unless you copy it locally.
+- **Architecture rules for agents:** [docs/decisions/ADR-0003-src-layer-architecture.md](docs/decisions/ADR-0003-src-layer-architecture.md), [ARCHITECTURE.md](ARCHITECTURE.md) (narrative), and `.cursor/rules/architecture.mdc` when present locally (`alwaysApply`). Root [`.cursorrules`](.cursorrules) is language and safeguard policy only — not layer boundaries.
 - **Owner secrets:** only under `.USER/` (never commit).
 
 ## Folder `README.md`

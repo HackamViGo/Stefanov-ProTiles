@@ -30,6 +30,10 @@ function jscpdIgnores(): string[] {
   return jscpd.ignore;
 }
 
+function knipConfigSource(): string {
+  return readFileSync("knip.jsonc", "utf8");
+}
+
 describe("tooling config contract", () => {
   it("eslint globalIgnores includes shared local scratch roots", () => {
     const ignores = eslintGlobalIgnores();
@@ -70,5 +74,11 @@ describe("tooling config contract", () => {
         `${root} missing from .jscpd.json ignore`,
       ).toBe(true);
     }
+  });
+
+  it("knip has no issue suppressions", () => {
+    const knip = knipConfigSource();
+    expect(knip).not.toMatch(/ignoreIssues/);
+    expect(knip).toMatch(/"ignore":\s*\[\s*\]/);
   });
 });

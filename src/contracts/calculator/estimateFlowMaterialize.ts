@@ -15,14 +15,9 @@ import type {
   CalculatorDisplayLabels,
   CatalogLaborPriceKind,
   EstimateLine,
+  LineDraftInput,
 } from "./estimateFlowTypes";
 import type { CalculatorBadge } from "./viewModels";
-
-type LineDraftInput = {
-  id: string;
-  labelBg: string;
-  noteBg?: string;
-};
 
 /**
  * Catalog and measures passed into multiplier resolution.

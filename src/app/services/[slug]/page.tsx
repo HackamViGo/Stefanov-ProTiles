@@ -12,6 +12,9 @@ import {
 } from "@/logic/services/loadServiceDetailPage";
 import { isServiceDetailSlug } from "@/logic/services/serviceDetailSlugs";
 
+/** Reject unknown slugs at the framework layer instead of on-demand render. */
+export const dynamicParams = false;
+
 type ServiceDetailPageProps = {
   params: Promise<{ slug: string }>;
 };

@@ -8,8 +8,13 @@ import { notFound } from "next/navigation";
 import { ProjectsPageTemplate } from "@/ui/components/templates/projects/ProjectsPageTemplate";
 import { loadDocumentTitle } from "@/logic/site/loadSiteMeta";
 import { loadProjectsPage } from "@/logic/projects/loadProjectsPage";
-import { listProjectManifestSlugs } from "@/logic/projects/listProjectManifestSlugs";
-import { listPublishedProjectGallerySlugs } from "@/logic/projects/listPublishedProjectGallerySlugs";
+import {
+  listProjectManifestSlugs,
+  listPublishedProjectGallerySlugs,
+} from "@/logic/projects/projectsManifestSlugs";
+
+/** Reject unknown slugs at the framework layer instead of on-demand render. */
+export const dynamicParams = false;
 
 type ProjectSlugPageProps = {
   params: Promise<{ slug: string }>;

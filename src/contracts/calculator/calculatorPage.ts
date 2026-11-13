@@ -7,7 +7,7 @@ import type { FlowViewModel } from "./viewModels";
 import type { CalculatorCatalog, CalculatorDisplayLabels } from "./catalog";
 
 /** One category on the entry picker. */
-export type CalculatorCategoryCard = {
+type CalculatorCategoryCard = {
   /** Branch id. */
   id: BranchId;
   /** Card title. */

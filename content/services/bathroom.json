@@ -1,7 +1,5 @@
 {
   "slug": "bathroom",
-  "path": "/services/bathroom",
-  "calculatorBranch": "bathroom",
   "chrome": {
     "eyebrow": "УСЛУГА",
     "title": "Ремонт на баня"

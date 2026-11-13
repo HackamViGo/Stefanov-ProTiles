@@ -16,11 +16,11 @@ related:
 
 # Testing
 
-Unit and audit tests run with Vitest under `tests/`. Browser end-to-end tests are not wired yet; add them when a route needs regression coverage beyond the audit gates.
+Unit and audit tests run with Vitest under `tests/`. Browser smoke runs with Playwright under `tests/e2e/` after `pnpm run build` (`pnpm run test:e2e`, also chained from `pnpm run check`).
 
 A test file uses the source name plus `.test.ts` and lives under `tests/`. The path rule is in `naming.md`.
 
-**Phase 7 gate:** `pnpm run test:coverage` then `tsx scripts/check-coverage-floor.ts` — enforced files in `coverage-policy.json` (today: `src/logic/**/*.ts`, `src/contracts/**/*.ts`) must reach **75%** lines each.
+**Phase 7 gate:** `pnpm run test:coverage` then `tsx scripts/check-coverage-floor.ts` — enforced files in `coverage-policy.json` (today: `src/logic/**/*.ts`, `src/contracts/**/*.ts`, `scripts/check-*.ts`, `scripts/content-audit/*.ts` per excludes) must reach **75%** lines each.
 
 ## Calculator paths (Phase E — proposed, not in CI)
 

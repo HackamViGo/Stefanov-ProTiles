@@ -5,11 +5,13 @@
 import { isBranchId } from "../../contracts/calculator/branchIds";
 import { parseFlowAnswers } from "../../contracts/calculator/parseFlowAnswers";
 import type { InquiryPayload, InquiryProcessResult } from "./inquiryTypes";
+import { applyInquiryFieldValidation } from "./inquiryValidatePayload";
 import { recomputeEstimate } from "../calculator/recomputeEstimate";
 import {
   formatInquiryCalculatorLine,
   loadInquiryCalculatorAppend,
 } from "../calculator/loadInquiryCalculatorAppend";
+import { deliverInquiryToWebhook } from "./deliverInquiryWebhook";
 
 function jsonString(value: unknown): string {
   return typeof value === "string" ? value : "";
@@ -20,21 +22,20 @@ function jsonString(value: unknown): string {
  *
  * @param payload - Parsed inquiry fields.
  * @param env - Process environment.
+ * @param fetchImpl - Injectable fetch for tests.
  * @returns Success or validation / configuration response.
  */
-export function processInquirySubmission(
+export async function processInquirySubmission(
   payload: InquiryPayload,
   env: NodeJS.ProcessEnv = process.env,
-): InquiryProcessResult {
+  fetchImpl: typeof fetch = fetch,
+): Promise<InquiryProcessResult> {
   const fieldErrors: Record<string, string> = {};
   if (payload.companyWebsite.trim() !== "") {
     return { ok: true, message: "accepted" };
   }
-  if (payload.name.trim() === "") fieldErrors["name"] = "required";
-  if (payload.phone.trim() === "") fieldErrors["phone"] = "required";
-  if (payload.email.trim() === "") fieldErrors["email"] = "required";
-  if (payload.location.trim() === "") fieldErrors["location"] = "required";
   if (!payload.consent) fieldErrors["consent"] = "required";
+  applyInquiryFieldValidation(payload, fieldErrors);
   if (Object.keys(fieldErrors).length > 0) {
     return {
       ok: false,
@@ -50,6 +51,15 @@ export function processInquirySubmission(
   }
 
   enrichPayloadWithCalculatorRecompute(payload);
+
+  const delivery = await deliverInquiryToWebhook(webhook, payload, fetchImpl);
+  if (!delivery.ok) {
+    return {
+      ok: false,
+      status: delivery.status,
+      message: delivery.message,
+    };
+  }
 
   return { ok: true, message: "accepted" };
 }
@@ -114,7 +124,7 @@ function enrichPayloadWithCalculatorRecompute(payload: InquiryPayload): void {
  * @throws {Error} When the body is not a JSON object.
  */
 export function parseInquiryJson(body: unknown): InquiryPayload {
-  if (typeof body !== "object" || body === null) {
+  if (typeof body !== "object" || body === null || Array.isArray(body)) {
     throw new Error("Invalid inquiry body");
   }
   const value = body as Record<string, unknown>;

@@ -1,7 +1,5 @@
 {
   "slug": "interior",
-  "path": "/services/interior",
-  "calculatorBranch": "interior",
   "chrome": {
     "eyebrow": "УСЛУГА",
     "title": "Интериор"

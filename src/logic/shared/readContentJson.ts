@@ -6,12 +6,24 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 /**
+ * @param relativePath - Path under `content/`.
+ * @throws {Error} When the path escapes the Data root.
+ */
+function assertUnderContentRoot(relativePath: string): void {
+  const normalized = relativePath.replace(/\\/g, "/");
+  if (normalized.includes("..") || !normalized.startsWith("content/")) {
+    throw new Error(`Data path must stay under content/: ${relativePath}`);
+  }
+}
+
+/**
  * Parses one Data file relative to the project root.
  *
  * @param relativePath - Path under `content/`.
  * @returns Parsed JSON as unknown for callers to narrow.
  */
 export function readContentJson(relativePath: string): unknown {
+  assertUnderContentRoot(relativePath);
   const file = join(process.cwd(), relativePath);
   return JSON.parse(readFileSync(file, "utf8")) as unknown;
 }

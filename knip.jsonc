@@ -4,7 +4,4 @@
   "project": ["scripts/**/*.ts", "src/**/*.{ts,tsx}", "src/**/*.css"],
   "treatConfigHintsAsErrors": true,
   "ignore": [],
-  "ignoreIssues": {
-    "src/contracts/calculator/**": ["exports", "types"],
-  },
 }

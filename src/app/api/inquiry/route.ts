@@ -7,6 +7,7 @@ import {
   parseInquiryJson,
   processInquirySubmission,
 } from "@/logic/contacts/processInquiry";
+import { INQUIRY_MAX_BODY_BYTES } from "@/logic/contacts/inquiryFieldRules";
 
 /**
  * Accepts a JSON inquiry submission.
@@ -16,10 +17,24 @@ import {
  * @returns JSON status for the client form.
  */
 export async function POST(request: Request): Promise<Response> {
+  const contentType = request.headers.get("content-type") ?? "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return NextResponse.json(
+      { message: "invalid_content_type" },
+      { status: 415 },
+    );
+  }
   try {
-    const body: unknown = await request.json();
+    const raw = await request.text();
+    if (raw.length > INQUIRY_MAX_BODY_BYTES) {
+      return NextResponse.json(
+        { message: "payload_too_large" },
+        { status: 413 },
+      );
+    }
+    const body: unknown = JSON.parse(raw);
     const payload = parseInquiryJson(body);
-    const result = processInquirySubmission(payload);
+    const result = await processInquirySubmission(payload);
     if (!result.ok) {
       return NextResponse.json(
         { message: result.message, fieldErrors: result.fieldErrors },

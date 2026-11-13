@@ -9,9 +9,11 @@ import { describe, expect, it } from "vitest";
 
 import { PAGE_SLUGS } from "../../../scripts/architecture/pageSlugs";
 import {
+  assertAppPageImportRules,
   assertPageAliasImports,
   assertPageImportSpecs,
   assertTemplateRoutes,
+  listAppPageFiles,
   pascalSlug,
 } from "../../../scripts/check-template-routes";
 
@@ -66,6 +68,19 @@ import { loadHomePage } from "@/logic/home/loadHomePage";
     expect(() => {
       assertPageImportSpecs("src/app/home/page.tsx", "home", source);
     }).toThrow(/must import page template/);
+  });
+
+  it("validates nested app pages (e.g. services/[slug])", () => {
+    const repoRoot = process.cwd();
+    const nested = listAppPageFiles(repoRoot).filter((path) =>
+      path.includes("[slug]"),
+    );
+    expect(nested.length).toBeGreaterThan(0);
+    for (const pagePath of nested) {
+      expect(() => {
+        assertAppPageImportRules(pagePath, repoRoot);
+      }).not.toThrow();
+    }
   });
 
   it("allows logic and template imports together", () => {

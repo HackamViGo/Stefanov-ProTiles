@@ -10,7 +10,7 @@ export type BranchId = "bathroom" | "interior" | "exterior" | "staircase";
 export type OptionKind = "choice" | "toggle" | "quantity";
 
 /** Units allowed on quantity options in flows. */
-export type QuantityUnit = "m2" | "linear_m" | "item" | "cm";
+type QuantityUnit = "m2" | "linear_m" | "item" | "cm";
 
 /** Copy on the implicit final screen. */
 export type FinalCopy = {

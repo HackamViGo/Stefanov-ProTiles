@@ -8,6 +8,17 @@ import imageSize from "image-size";
 import type { ManifestGalleryImage } from "../projects/parseProjectsManifest";
 
 const AVIF_PATTERN = /\.avif$/i;
+const GALLERY_SLUG_PATTERN = /^[a-z][a-z0-9-]*$/;
+
+/**
+ * @param slug - Manifest slug segment.
+ * @throws {Error} When the slug is not a safe directory name.
+ */
+function assertGallerySlug(slug: string): void {
+  if (!GALLERY_SLUG_PATTERN.test(slug)) {
+    throw new Error(`Invalid project gallery slug: ${slug}`);
+  }
+}
 
 type DimensionFallback = { width: number; height: number };
 
@@ -17,12 +28,7 @@ function probeDimensions(filePath: string): DimensionFallback {
   try {
     const buffer = readFileSync(filePath);
     const dims = imageSize(buffer);
-    if (
-      dims.width !== undefined &&
-      dims.height !== undefined &&
-      dims.width > 0 &&
-      dims.height > 0
-    ) {
+    if (dims.width > 0 && dims.height > 0) {
       return { width: dims.width, height: dims.height };
     }
   } catch {
@@ -42,6 +48,7 @@ export function listProjectGalleryImages(
   slug: string,
   publicRoot: string = join(process.cwd(), "public"),
 ): ManifestGalleryImage[] {
+  assertGallerySlug(slug);
   const folder = join(publicRoot, "media", "projects", slug);
   if (!existsSync(folder)) {
     return [];

@@ -12,7 +12,7 @@ import type {
 import { buildQuantityNote } from "./estimateFlowMaterialize";
 
 /** Fallback standard tile rate when T01/T02 differ (minor EUR). */
-export const TILE_STANDARD_RATE_MINOR = 3200;
+const TILE_STANDARD_RATE_MINOR = 3200;
 
 /**
  * Resolves the standard tile labor rate from the catalog (T01/T02).

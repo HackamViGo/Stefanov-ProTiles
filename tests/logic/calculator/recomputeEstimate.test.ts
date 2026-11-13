@@ -18,7 +18,8 @@ describe("recomputeEstimate", () => {
       branchId: "bathroom",
       answers,
     });
-    expect(trusted.tariffVersion.length).toBeGreaterThan(0);
+    const catalog = loadPricingCatalog();
+    expect(trusted.tariffVersion).toBe(catalog.tariffVersion);
     expect(trusted.tampered).toBe(false);
 
     const wrongTotal = trusted.totalLabelBg ?? "от 1 €";
@@ -53,4 +54,17 @@ describe("recomputeEstimate", () => {
     const billableM = 14 * Math.max(0.8, min);
     expect(result.totalMinor).toBe(Math.round(billableM * rate));
   });
+
+  it.each(["interior", "exterior"] as const)(
+    "recomputes %s branch with committed tariff version",
+    (branchId) => {
+      const catalog = loadPricingCatalog();
+      const result = recomputeEstimate({
+        branchId,
+        answers: emptyFlowAnswers(),
+      });
+      expect(result.tariffVersion).toBe(catalog.tariffVersion);
+      expect(result.tampered).toBe(false);
+    },
+  );
 });

@@ -28,7 +28,7 @@ What **belongs** in each folder — not a live file list. Route paths and JSON p
 
 Canonical columns per [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md): **UI** (`src/ui/`, `src/app/`), **Logic** (`src/logic/`), **Contracts** (`src/contracts/`), **Data** (`content/`). Docs in `docs/`. Scripts in `scripts/`. Static assets in `public/`. Look and feel in `DESIGN-SYSTEM.md`.
 
-The page is the seam. It reads Data, calls Logic, and fills the template. Logic reads Data and does not paint a screen. An atom, molecule, organism, and template do not read Data and do not call Logic.
+The page is the seam. It calls Logic (which reads Data) and fills the template. Logic reads Data and does not paint a screen. An atom, molecule, organism, and template do not read Data and do not call Logic.
 
 Excluded from this tree: `node_modules/`, `.next/`, `.git/`, coverage and build caches.
 

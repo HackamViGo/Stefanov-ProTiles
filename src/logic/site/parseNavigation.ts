@@ -3,6 +3,7 @@
  */
 
 import { assertNonEmptyString } from "./assertContentStrings";
+import { assertSafeSiteHref } from "../shared/assertSafeSiteHref";
 
 type NavigationData = {
   links: { href: string; label: string }[];
@@ -28,6 +29,7 @@ function parseNavLink(
 ): { href: string; label: string } {
   const record = assertRecord(raw, path);
   assertNonEmptyString(record["href"], `${path}.href`);
+  assertSafeSiteHref(record["href"], `${path}.href`);
   assertNonEmptyString(record["label"], `${path}.label`);
   return { href: record["href"], label: record["label"] };
 }
@@ -49,6 +51,7 @@ export function parseNavigationData(raw: unknown): NavigationData {
   );
   assertNonEmptyString(record["contactLabel"], "navigation.json contactLabel");
   assertNonEmptyString(record["contactHref"], "navigation.json contactHref");
+  assertSafeSiteHref(record["contactHref"], "navigation.json contactHref");
   return {
     links,
     contactLabel: record["contactLabel"],

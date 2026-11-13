@@ -3,8 +3,8 @@ kind: decision
 id: ADR-0003
 title: "src/ layer architecture — slugs, site, shared, and exceptions"
 status: active
-created: 2026-11-12
-updated: 2026-11-10
+created: 2026-11-10
+updated: 2026-11-12
 owner: human
 related:
   - ../standards/decisions.md

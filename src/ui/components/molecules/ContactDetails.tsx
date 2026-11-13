@@ -3,6 +3,10 @@
  */
 
 import type { ReactElement } from "react";
+import {
+  buildTelUrl,
+  toE164Phone,
+} from "@/contracts/calculator/contactChannelUrls";
 
 /**
  * Renders optional public contact channels.
@@ -18,6 +22,7 @@ export function ContactDetails(props: {
   emailLabel: string;
 }): ReactElement | null {
   if (!props.email && !props.phone) return null;
+  const phoneE164 = props.phone ? toE164Phone(props.phone) : null;
   return (
     <div className="contact-details">
       <h2 className="contact-details__title">{props.title}</h2>
@@ -25,7 +30,15 @@ export function ContactDetails(props: {
         {props.phone ? (
           <li>
             <span className="contact-details__label">{props.phoneLabel}</span>
-            <a href={`tel:${props.phone.replace(/\s/g, "")}`}>{props.phone}</a>
+            <a
+              href={
+                phoneE164
+                  ? buildTelUrl(phoneE164)
+                  : `tel:${props.phone.replace(/\s/g, "")}`
+              }
+            >
+              {props.phone}
+            </a>
           </li>
         ) : null}
         {props.email ? (

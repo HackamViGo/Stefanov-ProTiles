@@ -69,7 +69,7 @@ export function assertPageImportSpecs(
   ].map((m) => m[1] as string);
 
   for (const spec of importSpecs) {
-    if (spec === "react" || spec === "next") {
+    if (spec === "react" || spec === "next" || spec.startsWith("next/")) {
       continue;
     }
     if (spec.startsWith(".")) {
@@ -113,6 +113,73 @@ export function assertPageAliasImports(
 }
 
 /**
+ * Top-level app slug for a `page.tsx` path (`services/[slug]/page.tsx` → `services`).
+ *
+ * @param pagePath - Absolute path to `page.tsx`.
+ * @param repoRoot - Repository root.
+ * @returns First segment under `src/app/`.
+ */
+export function owningSlugFromPagePath(
+  pagePath: string,
+  repoRoot: string,
+): string {
+  const rel = relative(appRoot(repoRoot), pagePath).replace(/\\/g, "/");
+  const [owningSlug] = rel.split("/");
+  if (!owningSlug || owningSlug === "page.tsx") {
+    fail(`cannot derive owning slug from ${rel}`);
+  }
+  return owningSlug;
+}
+
+/**
+ * Lists every `page.tsx` under `src/app` (including nested route segments).
+ *
+ * @param repoRoot - Repository root.
+ * @returns Absolute page file paths.
+ */
+export function listAppPageFiles(repoRoot: string): string[] {
+  const root = appRoot(repoRoot);
+  const pages: string[] = [];
+
+  function walk(dir: string): void {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+        continue;
+      }
+      if (entry.name === "page.tsx") {
+        pages.push(full);
+      }
+    }
+  }
+
+  if (existsSync(root)) {
+    walk(root);
+  }
+  return pages.sort();
+}
+
+/**
+ * Import rules for any app `page.tsx` (top-level or nested).
+ *
+ * @param pagePath - Absolute path to `page.tsx`.
+ * @param repoRoot - Repository root.
+ */
+export function assertAppPageImportRules(
+  pagePath: string,
+  repoRoot: string = process.cwd(),
+): void {
+  if (!existsSync(pagePath)) {
+    fail(`missing ${relative(repoRoot, pagePath).replace(/\\/g, "/")}`);
+  }
+  const owningSlug = owningSlugFromPagePath(pagePath, repoRoot);
+  const source = readFileSync(pagePath, "utf8");
+  const displayPath = relative(repoRoot, pagePath).replace(/\\/g, "/");
+  assertPageImportSpecs(displayPath, owningSlug, source);
+}
+
+/**
  * Enforces template mirroring, alias imports, and no legacy component tree.
  *
  * @param repoRoot - Repository root (defaults to cwd).
@@ -141,6 +208,10 @@ export function assertTemplateRoutes(repoRoot: string = process.cwd()): void {
   for (const slug of PAGE_SLUGS) {
     assertTemplateFileForSlug(slug, repoRoot);
     assertPageAliasImports(slug, repoRoot);
+  }
+
+  for (const pagePath of listAppPageFiles(repoRoot)) {
+    assertAppPageImportRules(pagePath, repoRoot);
   }
 }
 

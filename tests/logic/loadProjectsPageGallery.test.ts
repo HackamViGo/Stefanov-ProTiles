@@ -4,7 +4,7 @@
 
 import { describe, expect, it } from "vitest";
 import { loadProjectsPage } from "@/logic/projects/loadProjectsPage";
-import { listProjectManifestSlugs } from "@/logic/projects/listProjectManifestSlugs";
+import { listProjectManifestSlugs } from "@/logic/projects/projectsManifestSlugs";
 
 describe("loadProjectsPage gallery", () => {
   it("loads manifest chrome and gallery shell", () => {
