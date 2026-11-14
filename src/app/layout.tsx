@@ -37,6 +37,7 @@ export const metadata: Metadata = {
 
 /**
  * Wraps every page with fonts, theme boot, header, main, and footer.
+ * Theme boot reads the CSP nonce (dynamic rendering — ADR-0005).
  * {@link loadSiteChrome}
  *
  * @param props - Root layout children, metadata, and HTML shell props.

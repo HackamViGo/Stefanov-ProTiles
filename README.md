@@ -25,15 +25,15 @@ Open [http://localhost:3000](http://localhost:3000). The dev-only design preview
 
 ## Main scripts
 
-| Script                             | Purpose                                                                                                                       |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`                         | Next.js dev server                                                                                                            |
-| `pnpm build`                       | Production build (clears `.next` first)                                                                                       |
-| `pnpm run check:light`             | Full pre-commit gate (same as **pre-commit**); see [setup runbook](docs/runbooks/setup.md#husky-hooks) for the full step list |
-| `pnpm run check`                   | `check:light` + `build`                                                                                                       |
-| `pnpm run audit:localize`          | Content audit after JSON copy changes                                                                                         |
-| `pnpm run format` / `format:check` | Prettier                                                                                                                      |
-| `pnpm cruise`                      | Dependency-cruiser architecture graph                                                                                         |
+| Script                             | Purpose                                                                                                                                                 |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                         | Next.js dev server                                                                                                                                      |
+| `pnpm build`                       | Production build (clears `.next` first)                                                                                                                 |
+| `pnpm run check:light`             | Full-repo light gate (no build, no e2e); pre-commit runs `check:commit` (tier 1, staged paths), see [setup runbook](docs/runbooks/setup.md#husky-hooks) |
+| `pnpm run check`                   | Tier 2: all checks, frontmatter, audits, one clean `build`, e2e (pre-push and CI)                                                                       |
+| `pnpm run audit:localize`          | Content audit after JSON copy changes                                                                                                                   |
+| `pnpm run format` / `format:check` | Prettier                                                                                                                                                |
+| `pnpm cruise`                      | Dependency-cruiser architecture graph                                                                                                                   |
 
 Full list: `package.json` → `scripts`.
 

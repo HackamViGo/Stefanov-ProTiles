@@ -233,12 +233,12 @@
     },
     {
       "path": "tests/gates/renderingModesContract.test.ts",
-      "sha256": "24dcaf29fef1ed10389a51e1594ad297cb9a65066d9354ec2ace40f968164081",
+      "sha256": "0fb6e4556fe8408a7404ca79fa081c73e4a5c9876777adb7d040ccf840c90903",
       "added": "2026-11-13"
     },
     {
       "path": "tests/gates/securityHeadersContract.test.ts",
-      "sha256": "8b39d880a5ce1a9ab7d60af3789e0f471159211057fe1285dfd0ebe783d08b8c",
+      "sha256": "39ad0f60e9bdd5fc8ff80420a68d1dffaa708ba3e585c00b07626f1b7505d99a",
       "added": "2026-11-13"
     },
     {
@@ -255,11 +255,6 @@
       "path": "tests/gates/testRegistryIntegrity.test.ts",
       "sha256": "4128468941d91bfe4b19b9a8a7852c48af4d730a9b923aae85c6de04327b5559",
       "added": "2026-11-12"
-    },
-    {
-      "path": "tests/gates/themeBootScriptCspContract.test.ts",
-      "sha256": "0f1be62657f36e75e174ad457f7396589f2255d38bf0e1048d72bb85c62f1a5a",
-      "added": "2026-11-13"
     },
     {
       "path": "tests/gates/toolingConfigContract.test.ts",
@@ -432,6 +427,11 @@
       "added": "2026-11-13"
     },
     {
+      "path": "tests/logic/site/buildContentSecurityPolicy.test.ts",
+      "sha256": "7e42f23d4b4c3e5e9f237386e2d537f44294671155f625d6bd4ceb173000f0d2",
+      "added": "2026-11-14"
+    },
+    {
       "path": "tests/logic/site/loadNotFoundPage.test.ts",
       "sha256": "9044333a5ddb1901c8ee40c00a3ee394704fd8986a7c0695828c3b2a0888da2e",
       "added": "2026-11-13"
@@ -463,7 +463,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-14T02:42:07.214Z",
-    "reason": "register not-found calculator and rendering gate tests"
+    "approvedAt": "2026-11-14T03:29:15.498Z",
+    "reason": "CSP nonce gate + buildContentSecurityPolicy unit test"
   }
 }

@@ -12,11 +12,11 @@ owner: agent
 
 Single source of truth for when quality checks run.
 
-| File                    | Role                                                                     |
-| ----------------------- | ------------------------------------------------------------------------ |
-| `registry.ts`           | Check definitions: id, command, file support, path triggers, tiers, cost |
-| `run.ts`                | Runner (`node:child_process` + `Promise.all` only)                       |
-| `frontmatter-files.mjs` | File-scoped frontmatter via exported `validateFrontmatterText`           |
+| File                   | Role                                                                     |
+| ---------------------- | ------------------------------------------------------------------------ |
+| `registry.ts`          | Check definitions: id, command, file support, path triggers, tiers, cost |
+| `run.ts`               | Runner (`node:child_process` + `Promise.all` only)                       |
+| `frontmatter-files.ts` | File-scoped frontmatter via exported `validateFrontmatterText`           |
 
 ## Commands
 
@@ -33,6 +33,6 @@ pnpm exec tsx scripts/gates/run.ts --tier=2
 | 1    | Agent `stop` / pre-commit          | Changed paths; parallel; all failures reported                  |
 | 2    | pre-push / CI                      | Everything on all files, then one build, then e2e on that build |
 
-Package scripts: `pnpm run check:light` → tier 1 (`--git-staged --fallback-all`); `pnpm run check` → tier 2.
+Package scripts: `pnpm run check:commit` → tier 1 (`--git-staged --fallback-all`, used by Husky pre-commit); `pnpm run check:light` → `--profile=light` (legacy light set, full repo, no build/e2e); `pnpm run check` → tier 2 (pre-push and CI).
 
 Protected Husky / GitHub workflow files must call this runner; ready-to-apply text lives under `reports/owner-actions/`.

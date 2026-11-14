@@ -4,7 +4,7 @@ id: deployment
 title: "Build and deployment"
 status: draft
 created: 2026-11-07
-updated: 2026-11-12
+updated: 2026-11-14
 owner: human
 related:
   - ../plan/product-backlog.md
@@ -17,7 +17,7 @@ related:
 ## What the repository documents
 
 - **Build:** `pnpm run build` runs `rm -rf .next && next build`.
-- **Quality gate before merge (local):** `pnpm run check` = `check:light` + `build` (see [contributing.md](../standards/contributing.md) and Husky in [setup.md](setup.md)).
+- **Quality gate before merge (local):** `pnpm run check` = gate runner tier 2 (all checks, frontmatter, audits, one clean `build`, e2e) (see [contributing.md](../standards/contributing.md) and Husky in [setup.md](setup.md)).
 - **Planned hosting:** Decision **D1 — Vercel** (see archived checklist). Domain (**D2**) and dev/preview/prod layout (**D4**) — [product-backlog.md](../plan/product-backlog.md).
 
 **CI:** GitHub Actions workflow `.github/workflows/quality-gate.yml` runs `pnpm run check` on push/PR (see [setup.md](setup.md) for `TEST_REGISTRY_APPROVE_KEY`).

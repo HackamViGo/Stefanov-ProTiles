@@ -4,7 +4,7 @@ id: contributing
 title: "Contributing"
 status: draft
 created: 2026-11-07
-updated: 2026-11-13
+updated: 2026-11-14
 owner: human
 related:
   - ../runbooks/setup.md
@@ -41,12 +41,12 @@ Write commit messages in **English**. User-facing site copy stays in `content/*.
 
 Minimum bar enforced locally:
 
-| Stage        | Command                                                             |
-| ------------ | ------------------------------------------------------------------- |
-| Every commit | `pnpm run check:light` (Husky **pre-commit**)                       |
-| Push         | `check:light`, `validate-frontmatter`, `build` (Husky **pre-push**) |
+| Stage        | Command                                                                           |
+| ------------ | --------------------------------------------------------------------------------- |
+| Every commit | `pnpm run check:commit` (gate runner tier 1, staged paths; Husky **pre-commit**)  |
+| Push         | `pnpm run check` (gate runner tier 2: all checks, build, e2e; Husky **pre-push**) |
 
-Recommended before merging a feature branch: **`pnpm run check`** (`check:light` + production build).
+Recommended before merging a feature branch: **`pnpm run check`** (tier 2: full gate, frontmatter, audits, one clean production build, Playwright on that build). `pnpm run check:light` is the lighter full-repo set without build and e2e.
 
 `check:light` includes ESLint (zero warnings), **Prettier** (`format:check`), Stylelint + unused presentation CSS scan, plain `tsc`, **Next.js TypeScript plugin** (`check:next-typescript`), knip, jscpd, dependency-cruiser, test registry + bypass gates, Vitest layout/contract buckets with coverage (`test:coverage` + floor); staged `.md` frontmatter via `check-frontmatter-staged` after `check:light`), TSDoc, content-layout, and src-layer placement scripts (see `package.json` script `check:light` and ADR-0003 enforcement). On a typical dev machine, pre-commit takes on the order of **two minutes**, dominated by `check:next-typescript`.
 

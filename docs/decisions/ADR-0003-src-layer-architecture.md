@@ -4,11 +4,12 @@ id: ADR-0003
 title: "src/ layer architecture — slugs, site, shared, and exceptions"
 status: active
 created: 2026-11-10
-updated: 2026-11-12
+updated: 2026-11-14
 owner: human
 related:
   - ../standards/decisions.md
   - ADR-0002-content-layer-folder-layout.md
+  - ADR-0005-nonce-csp-dynamic-rendering.md
   - ../plan/archive/src-layer-layout-refactor.md
   - ../../ARCHITECTURE.md
   - ../../TREE.md

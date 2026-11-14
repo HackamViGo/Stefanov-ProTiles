@@ -4,12 +4,13 @@ id: testing
 title: "Testing"
 status: draft
 created: 2026-11-04
-updated: 2026-11-10
+updated: 2026-11-14
 owner: human
 applies_to: ["tests/**", "src/**"]
 related:
   - ../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - ../decisions/ADR-0003-src-layer-architecture.md
+  - ../decisions/ADR-0005-nonce-csp-dynamic-rendering.md
   - eslint-size-limits.md
   - naming.md
 ---

@@ -1,23 +1,6 @@
 import type { NextConfig } from "next";
 
-/** CSP hash for `themeBootScript` in `useThemeChoice.ts` (must stay in sync). */
-const THEME_BOOT_SCRIPT_SHA256 =
-  "'sha256-eweF68PWqNHgnHzkW/2/FKpVUQpabwN5idkMRnYGFHs='";
-
-const contentSecurityPolicy = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' ${THEME_BOOT_SCRIPT_SHA256}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self'",
-  "connect-src 'self'",
-  "frame-ancestors 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-].join("; ");
-
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: contentSecurityPolicy },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

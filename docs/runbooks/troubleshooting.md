@@ -4,7 +4,7 @@ id: troubleshooting
 title: "Troubleshooting"
 status: draft
 created: 2026-11-07
-updated: 2026-11-10
+updated: 2026-11-14
 owner: human
 related:
   - setup.md
@@ -30,7 +30,7 @@ or
 pnpm run build
 ```
 
-`tsconfig.json` includes `.next/types/**/*.ts` when present. `check:light` runs `rm -rf .next` before `tsc`, so a clean typecheck expects you to have built or dev’d recently, or accept that the first `check:light` after clone recreates `.next` during the same pipeline.
+`tsconfig.json` includes `.next/types/**/*.ts` and `.next/dev/types/**/*.ts` when present. Only the `build` step (`pnpm run build`, tier 2 of the gate runner) clears `.next`; `check:light` does not. Run `pnpm dev` or `pnpm run build` once so route types exist before running `pnpm run lint:types` alone. See [typescript standard](../standards/typescript.md).
 
 ## ESLint fails on a clean clone
 

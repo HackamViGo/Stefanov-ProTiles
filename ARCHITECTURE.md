@@ -4,7 +4,7 @@ id: architecture
 title: "Architecture — Stefanov ProTiles"
 status: draft
 created: 2026-11-04
-updated: 2026-11-10
+updated: 2026-11-14
 owner: human
 related:
   - TREE.md
@@ -16,6 +16,7 @@ related:
   - docs/plan/archive/src-layer-layout-refactor.md
   - docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - docs/decisions/ADR-0003-src-layer-architecture.md
+  - docs/decisions/ADR-0005-nonce-csp-dynamic-rendering.md
   - docs/standards/eslint-size-limits.md
   - .dependency-cruiser.cjs
   - src/app/layout.tsx
@@ -62,6 +63,10 @@ Pages may import Logic and templates. They must not import `content/` as a modul
 - **Header** resolves the active nav link with `usePathname()` (client), not per-page `currentPath` props.
 
 Home and every inner route share chrome via `layout.tsx`, `loadSiteChrome()`, and `SiteShellTemplate`.
+
+## Rendering and CSP
+
+Public HTML routes are **dynamically rendered** so each response can carry a fresh CSP nonce from [`src/proxy.ts`](src/proxy.ts). That is intentional: static CDN HTML caching is traded for a strict `script-src` that still lets Next.js hydrate. Details: [ADR-0005](docs/decisions/ADR-0005-nonce-csp-dynamic-rendering.md).
 
 ## Hero naming (home vs inner pages)
 

@@ -1,5 +1,5 @@
 /**
- * @file layout gate: documents which app routes opt into dynamic rendering.
+ * @file layout gate: documents dynamic rendering for nonce CSP (ADR-0005).
  */
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -7,14 +7,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const APP_ROOT = join("src/app");
-
-/** Route segment paths that intentionally opt into dynamic rendering. */
-const DYNAMIC_ROUTE_MARKERS: { pagePath: string; marker: string }[] = [
-  {
-    pagePath: join("calculator", "page.tsx"),
-    marker: "searchParams",
-  },
-];
+const LAYOUT = join("src/app/layout.tsx");
+const PROXY = join("src/proxy.ts");
+const THEME_BOOT = join("src/ui/hooks/site/ThemeBootInlineScript.tsx");
 
 function listPageFiles(dir: string, prefix = ""): string[] {
   const entries = readdirSync(dir);
@@ -44,10 +39,14 @@ describe("rendering mode contract", () => {
     expect(withSearchParams).toEqual(["calculator/page.tsx"]);
   });
 
-  it("documents dynamic rendering markers on allowlisted pages", () => {
-    for (const row of DYNAMIC_ROUTE_MARKERS) {
-      const source = readFileSync(join(APP_ROOT, row.pagePath), "utf8");
-      expect(source).toContain(row.marker);
-    }
+  it("documents sitewide dynamic rendering via proxy nonce and theme boot headers()", () => {
+    const proxy = readFileSync(PROXY, "utf8");
+    const themeBoot = readFileSync(THEME_BOOT, "utf8");
+    const layout = readFileSync(LAYOUT, "utf8");
+    expect(proxy).toMatch(/buildContentSecurityPolicy/);
+    expect(proxy).toMatch(/x-nonce/);
+    expect(themeBoot).toMatch(/headers\s*\(/);
+    expect(themeBoot).toMatch(/x-nonce/);
+    expect(layout).toMatch(/ThemeBootInlineScript/);
   });
 });

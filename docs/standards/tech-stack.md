@@ -4,7 +4,7 @@ id: tech-stack
 title: "Tech stack"
 status: draft
 created: 2026-11-04
-updated: 2026-11-13
+updated: 2026-11-14
 owner: human
 applies_to: ["**"]
 related:
@@ -30,7 +30,7 @@ The package manager is pnpm.
 | Knip         | `6.42.1`                                       |
 | jscpd        | `5.4.2`                                        |
 | Vitest       | `3.2.6`                                        |
-| Playwright   | `1.55.1` (`@playwright/test`)                  |
+| Playwright   | `1.65.1` (`@playwright/test`)                  |
 | image-size   | `2.0.3` (production)                           |
 | motion       | `12.23.24` (production)                        |
 

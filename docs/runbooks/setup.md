@@ -4,7 +4,7 @@ id: setup
 title: "Local development setup"
 status: draft
 created: 2026-11-07
-updated: 2026-11-12
+updated: 2026-11-14
 owner: human
 applies_to: ["**"]
 related:
@@ -96,10 +96,10 @@ During a multi-axis audit the owner may run **`stop hooks`** so agent stop/valid
 
 ## Husky hooks
 
-| Hook           | Command                                               | Effect                                                                 |
-| -------------- | ----------------------------------------------------- | ---------------------------------------------------------------------- |
-| **pre-commit** | `check:light` then `check-frontmatter-staged`         | Full gate chain; frontmatter on **staged** `.md` only (~2 min typical) |
-| **pre-push**   | `check:light`, full `check:frontmatter`, then `build` | Same gates as commit + **all** docs frontmatter, then production build |
+| Hook           | Command                                                    | Effect                                                                                                            |
+| -------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **pre-commit** | `pnpm run check:commit` (gate runner tier 1, staged paths) | Path-scoped checks run in parallel; all failures reported at once. Falls back to all files when nothing is staged |
+| **pre-push**   | `pnpm run check` (gate runner tier 2)                      | Everything on all files, one clean `build`, then Playwright on that build                                         |
 
 ## GitHub Actions
 
@@ -115,7 +115,7 @@ Without the secret, `test:registry:check` fails in CI when `CI=true` (HMAC requi
 
 Optional: **Settings → Branches → branch protection** → require the **Quality gate** check before merge.
 
-To run the same gate manually before opening a PR: `pnpm run check:light` (or `pnpm run check` including build).
+To run the same gate manually before opening a PR: `pnpm run check` (tier 2: all checks, frontmatter, audits, build, e2e). `pnpm run check:light` runs the lighter full-repo set (no build, no e2e). The registry of what runs where is in [`scripts/gates/README.md`](../../scripts/gates/README.md).
 
 ## Common follow-ups
 

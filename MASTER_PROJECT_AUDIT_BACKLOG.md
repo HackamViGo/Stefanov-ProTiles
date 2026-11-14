@@ -1517,3 +1517,217 @@
 ---
 
 ---
+
+<!-- 2026-11-14 (Claude, прегледа на изпълнението на промпти 19 и 20 + отворените точки от axis reports за оси 03, 09, 10, които нямаха записи в backlog-а). Записите са append-only. Малък fix, направен в същия run: docs/runbooks/troubleshooting.md, setup.md, contributing.md, README.md, scripts/gates/README.md (описание на новите tier-ове; стар текст след промпт 19). -->
+
+---
+
+### [GATE-HOOK-01] Агентският hook suite (tier 0/1 стоп/edit) е само в gitignored `.cursor/hooks/`
+
+- **Axis:** Gate integrity and bypass resistance
+- **Type:** INCOMPLETE
+- **Severity:** MEDIUM
+- **Complexity:** M
+- **Location:** `.cursor/hooks/agent-stop.mjs`, `agent-track-edits.mjs`, `agent-edited-files.mjs`, `agent-validation-rules.mjs` vs `scripts/cursor-hooks/` (tracked: само ship + safeguard)
+- **Problem:** `.cursor/` е gitignored; `install-cursor-hooks.mjs` слага от tracked само ship и safeguard guard-овете. На fresh clone липсват tier 0 (postToolUse) и tier 1 (stop) hooks, въведени от промпт 19 (HOOK-01 в gate-orchestration report).
+- **Required Action:** Проследи пълния agent hook suite под `scripts/cursor-hooks/` и го инсталирай през `hooks:install`, или документирай изрично, че е локален.
+- **Dependencies:** GATE-AGENT-004/005 (ESC-03 в gate-integrity report)
+- **Blocked reason:** Owner решение (ESC-03) + `.cursor/` не е tracked.
+
+---
+
+### [GATE-SHIP-001] `ship-guard` не хваща част от git заобикалянията
+
+- **Axis:** Gate integrity and bypass resistance
+- **Type:** BUG
+- **Severity:** HIGH
+- **Complexity:** M
+- **Location:** `scripts/cursor-hooks/ship-guard-lib.mjs`, `ship-git-guard.mjs`, `tests/gates/shipGuard.test.ts`
+- **Problem:** От четене на regex-ите (не е тествано на живо; handoff 2026-11-14): не се хващат `git commit -anm`, `git push origin +main`, `git -c core.hooksPath=/dev/null commit`, `git config core.hooksPath`, `branch -D`, `push --delete`.
+- **Required Action:** Първо потвърди на живо всеки случай с тест; после затегни regex-ите и добави негативни тестове в `shipGuard.test.ts`.
+- **Dependencies:** Protected path (изисква owner действие)
+- **Blocked reason:** Извън обхвата на промпт 19; `scripts/cursor-hooks/` е сред защитените.
+
+---
+
+### [GATE-SAFEGUARD-001] Незащитени конфигурации и валидатори
+
+- **Axis:** Gate integrity and bypass resistance
+- **Type:** INCOMPLETE
+- **Severity:** MEDIUM
+- **Complexity:** S
+- **Location:** `scripts/cursor-hooks/agent-safeguard-paths.mjs` (`SAFEGUARD_PATH_PATTERNS`), `.cursor/hooks/agent-safeguard-paths.mjs`, `tests/manifest`
+- **Problem:** Незащитени за агентите: `package.json`, `scripts/validate-frontmatter.ts`, `docs/schemas/**`, `scripts/css-audit/**`, `scripts/content-audit/**`, `tsconfig.json`, `stylelint.config.mjs`, `.prettierrc.json`, `scripts/gates/**` (handoff 2026-11-14; от четене, не е тествано).
+- **Required Action:** Добави пътищата към `SAFEGUARD_PATH_PATTERNS` (в двете копия) и към manifest-а; тест, който проверява, че всеки път е защитен.
+- **Dependencies:** GATE-SHIP-001 (същият protected set)
+- **Blocked reason:** Protected path; owner действие.
+
+---
+
+### [GATE-006] Пълен frontmatter в `check:light`
+
+- **Axis:** Gate integrity and bypass resistance
+- **Type:** TECH_DEBT
+- **Severity:** LOW
+- **Complexity:** S
+- **Location:** `scripts/gates/registry.ts`, `package.json` (`check:light`)
+- **Problem:** Report 2026-11-12: пълният frontmatter не е в `check:light` (owner trade-off). След промпт 19 е в tier 1 (път-базирано) и tier 2; остава само в `--profile=light` да не е.
+- **Required Action:** Потвърди дали profile=light трябва да го включва; ако не, документирай.
+- **Dependencies:** LINT-002
+- **Blocked reason:** Owner trade-off (цена); ESC-04 от gate-integrity report.
+
+---
+
+### [GATE-ALLOW-001] Подписан bypass allowlist
+
+- **Axis:** Gate integrity and bypass resistance
+- **Type:** INCOMPLETE
+- **Severity:** HIGH
+- **Complexity:** M
+- **Location:** `scripts/bypass-allowlist.json`, `scripts/check-bypass-annotations.ts`
+- **Problem:** Агент може да промени allowlist-а без подписан approve (ESC-02: HMAC vs CODEOWNERS vs доверие + orphan/note проверки).
+- **Required Action:** Owner избор A/B/C от report-а; имплементирай избрания.
+- **Dependencies:** None
+- **Blocked reason:** Owner решение.
+
+---
+
+### [GATE-DETECT-003] knip `ignoreIssues` за `src/contracts/calculator/**` и CSS/knip suppressions
+
+- **Axis:** Gate integrity and bypass resistance
+- **Type:** TECH_DEBT
+- **Severity:** LOW
+- **Complexity:** M
+- **Location:** `knip.jsonc`, `scripts/css-audit/check-unused.mjs` (GATE-DETECT-003/004, GATE-EVADE-002)
+- **Problem:** Документирани suppression политики, не са затегнати; "evasion pressure" по report-а.
+- **Required Action:** Преглед на всеки ignore entry; премахни или обоснови в docs.
+- **Dependencies:** DEAD-001, LINT-004
+- **Blocked reason:** Защитени конфиги.
+
+---
+
+### [GATE-DOC-001] `.cursor/rules/architecture.mdc` описва стария гейт
+
+- **Axis:** Gate integrity and bypass resistance
+- **Type:** TECH_DEBT
+- **Severity:** LOW
+- **Complexity:** S
+- **Location:** `.cursor/rules/architecture.mdc:78` (локален, gitignored)
+- **Problem:** Казва `check:light ... then build` и старото поведение на Husky; сега pre-commit = `check:commit` (tier 1), pre-push = `check` (tier 2).
+- **Required Action:** Обнови реда спрямо `scripts/gates/README.md`.
+- **Dependencies:** ARCH-018
+- **Blocked reason:** `.cursor/` не е tracked; owner копира локално.
+
+---
+
+### [DEP-FRAME-002] Vercel Node версия спрямо `engines`
+
+- **Axis:** Dependencies and supply chain
+- **Type:** INCOMPLETE
+- **Severity:** MEDIUM
+- **Complexity:** S
+- **Location:** Vercel project settings, `package.json` (`engines`), `docs/runbooks/deployment.md`
+- **Problem:** Vercel по подразбиране Node 26, а `engines` е `<25` (report 2026-11-13).
+- **Required Action:** Owner: задай Node 24.x в Vercel; документирай.
+- **Dependencies:** None
+- **Blocked reason:** Vercel dashboard.
+
+---
+
+### [DEP-VULN-DEV] Dev advisories (tinypool/minimatch/glob) през Vitest 3
+
+- **Axis:** Dependencies and supply chain
+- **Type:** TECH_DEBT
+- **Severity:** MEDIUM
+- **Complexity:** L
+- **Location:** `package.json` (`vitest`, `@vitest/coverage-v8`), VULN-002–003, 005–009 в dependencies report
+- **Problem:** 7 dev/CI-only advisories (2 critical tinypool); нужен Vitest 4.1.12+ или owner override политика.
+- **Required Action:** Мигрирай към Vitest 4 (с pin) или документирай приет риск.
+- **Dependencies:** TEST-004
+- **Blocked reason:** Owner избор; миграция на тестов framework.
+
+---
+
+### [DEP-UPD-006] Optional CI `pnpm audit` job
+
+- **Axis:** Dependencies and supply chain
+- **Type:** INCOMPLETE
+- **Severity:** LOW
+- **Complexity:** S
+- **Location:** `.github/workflows/quality-gate.yml`
+- **Problem:** CI не проваля PR при dev `pnpm audit`; `pnpm audit --prod` е само в `toolingConfigContract.test.ts`. Dependabot (UPD-001/SEC-015) е включен с 45545ad.
+- **Required Action:** Owner решава дали CI да пуска audit; workflow е protected.
+- **Dependencies:** DEP-VULN-DEV
+- **Blocked reason:** Protected path.
+
+---
+
+### [RND-S1-008] Project SSG зависи от AVIF в `public/media`
+
+- **Axis:** React/Next.js rendering and data flow
+- **Type:** CONFLICT
+- **Severity:** MEDIUM
+- **Complexity:** M
+- **Location:** `src/logic/projects/*`, `public/media/**`
+- **Problem:** Fresh clone без медийните файлове може да счупи build или да пропусне slugs (report 2026-11-13). Препоръка (A): комитни нужните AVIF и документирай.
+- **Required Action:** Owner избор A/B/C; документирай в runbook.
+- **Dependencies:** DEAD-002, HYGIENE-001
+- **Blocked reason:** Owner решение.
+
+---
+
+### [RND-S2-001] `SiteHeader` е client island на всички маршрути
+
+- **Axis:** React/Next.js rendering and data flow
+- **Type:** TECH_DEBT
+- **Severity:** MEDIUM
+- **Complexity:** L
+- **Location:** `src/ui/components/organisms/**/SiteHeader*`
+- **Problem:** Целият header е client; препоръка (A): RSC shell + client menu при следващо пипане на chrome.
+- **Required Action:** Раздели на server shell и малък client menu.
+- **Dependencies:** TEST-007
+- **Blocked reason:** Owner: не е нужно за launch.
+
+---
+
+### [RND-S4-001] Calculator mid-flow URL state и back бутон
+
+- **Axis:** React/Next.js rendering and data flow
+- **Type:** INCOMPLETE
+- **Severity:** MEDIUM
+- **Complexity:** M
+- **Location:** `src/app/calculator/page.tsx`, `src/ui/hooks/calculator/**` (S4-001, S4-002)
+- **Problem:** Само `?category=` е в URL; back/refresh не пази стъпката. Същото като ARCH-011.
+- **Required Action:** Продуктово решение (A пълен URL state, B текущо).
+- **Dependencies:** ARCH-011
+- **Blocked reason:** Product decision.
+
+---
+
+### [RND-S5-003] Няма per-route bundle budget
+
+- **Axis:** React/Next.js rendering and data flow
+- **Type:** TECH_DEBT
+- **Severity:** LOW
+- **Complexity:** M
+- **Location:** build output, `scripts/gates/registry.ts`
+- **Problem:** Няма gate за размер на JS по маршрут; приемливо сега, да се следи.
+- **Required Action:** Добави бюджет при растеж или документирай.
+- **Dependencies:** None
+- **Blocked reason:** Monitor.
+
+---
+
+### [RND-CSP-001] Промпт 20 (CSP nonce) е в ход — проверка след завършване
+
+- **Axis:** React/Next.js rendering and data flow
+- **Type:** INCOMPLETE
+- **Severity:** CRITICAL
+- **Complexity:** M
+- **Location:** `src/proxy.ts`, `src/logic/site/buildContentSecurityPolicy.ts`, `next.config.ts`, `src/app/layout.tsx`, `docs/decisions/ADR-0005-nonce-csp-dynamic-rendering.md`, `tests/e2e/csp-nonce-routes.spec.ts`, `tests/e2e/theme-and-mobile-hydration.spec.ts`
+- **Problem:** При проверка (2026-11-14) файловете са uncommitted и отчет `reports/csp-nonce-report-*.md` още няма. Старите S3-001 и renderingModesContract ("static освен калкулатор") са остарели след промяната.
+- **Required Action:** След приключване на промпт 20: потвърди в реален браузър нулеви CSP грешки по всички маршрути, бутон за тема, мобилно меню; owner изпълнява `test:registry:approve`; провери ARCH/RND документите за "static/SSG".
+- **Dependencies:** TEST-002, TEST-007
+- **Blocked reason:** Промпт 20 още работи.
+
+---
