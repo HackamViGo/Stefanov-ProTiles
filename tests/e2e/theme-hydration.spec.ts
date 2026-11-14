@@ -3,19 +3,12 @@
  */
 
 import { expect, test } from "@playwright/test";
+import { attachConsoleErrorCollector } from "./attachConsoleErrorCollector";
 
 test.describe("theme hydration", () => {
   for (const theme of ["light", "dark"] as const) {
     test(`bootstraps ${theme} without console errors`, async ({ page }) => {
-      const consoleErrors: string[] = [];
-      page.on("console", (message) => {
-        if (message.type() === "error") {
-          consoleErrors.push(message.text());
-        }
-      });
-      page.on("pageerror", (error) => {
-        consoleErrors.push(String(error));
-      });
+      const consoleErrors = attachConsoleErrorCollector(page);
       await page.addInitScript((choice) => {
         localStorage.setItem("stefanov-theme", choice);
       }, theme);

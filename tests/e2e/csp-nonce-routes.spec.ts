@@ -3,6 +3,7 @@
  */
 
 import { expect, test } from "@playwright/test";
+import { attachConsoleErrorCollector } from "./attachConsoleErrorCollector";
 
 /** Public URL paths that must serve HTML under the nonce CSP. */
 const PUBLIC_ROUTES = [
@@ -27,15 +28,7 @@ test.describe("CSP nonce on public routes", () => {
     test(`${route} returns 200 with zero CSP violations and zero console errors`, async ({
       page,
     }) => {
-      const consoleErrors: string[] = [];
-      page.on("console", (message) => {
-        if (message.type() === "error") {
-          consoleErrors.push(message.text());
-        }
-      });
-      page.on("pageerror", (error) => {
-        consoleErrors.push(String(error));
-      });
+      const consoleErrors = attachConsoleErrorCollector(page);
       await page.addInitScript(() => {
         document.addEventListener("securitypolicyviolation", () => {
           (
