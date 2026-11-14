@@ -1,1 +1,2 @@
-pnpm exec tsx scripts/gates/run.ts --tier=2
+#!/usr/bin/env sh
+pnpm run check
