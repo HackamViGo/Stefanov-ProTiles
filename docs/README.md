@@ -66,10 +66,6 @@
 - [testing.md](standards/testing.md) — Vitest, audits, and what to run when.
 - [tsdoc.md](standards/tsdoc.md) — `@file` and tag rules for TypeScript.
 
-## superpowers/plans/
-
-- [2026-11-04-remaining-marketing-routes.md](superpowers/plans/2026-11-04-remaining-marketing-routes.md) — Marketing routes plan (partly superseded).
-
 ## templates/
 
 - [decision.md](templates/decision.md) — Blank ADR.

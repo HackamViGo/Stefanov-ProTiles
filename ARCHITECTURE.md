@@ -17,7 +17,6 @@ related:
   - docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - docs/decisions/ADR-0003-src-layer-architecture.md
   - docs/standards/eslint-size-limits.md
-  - docs/superpowers/plans/2026-11-04-remaining-marketing-routes.md
   - .dependency-cruiser.cjs
   - src/app/layout.tsx
   - src/ui/components/templates/site/SiteShellTemplate.tsx
@@ -112,4 +111,4 @@ Folder-scoped ESLint size limits for calculator paths are policy [ADR-0001](docs
 - `DESIGN-SYSTEM.md` — look and component inventory.
 - `UI-LOGIC-DATA.md` — narrative on the three columns.
 - `TREE.md` — directory tree and route list.
-- `docs/superpowers/plans/2026-11-04-remaining-marketing-routes.md` — rollout plan for remaining routes.
+- `docs/plan/product-backlog.md` — open product work; `docs/runbooks/add-marketing-page.md` — new route checklist.

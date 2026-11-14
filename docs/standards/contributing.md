@@ -4,7 +4,7 @@ id: contributing
 title: "Contributing"
 status: draft
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-11-13
 owner: human
 related:
   - ../runbooks/setup.md
@@ -14,7 +14,7 @@ related:
   - ../../ARCHITECTURE.md
 ---
 
-# Contributing
+## Contributing
 
 ## Branching
 
@@ -41,14 +41,18 @@ Write commit messages in **English**. User-facing site copy stays in `content/*.
 
 Minimum bar enforced locally:
 
-| Stage        | Command                                       |
-| ------------ | --------------------------------------------- |
-| Every commit | `pnpm run check:light` (Husky **pre-commit**) |
-| Push         | `pnpm run build` (Husky **pre-push**)         |
+| Stage        | Command                                                             |
+| ------------ | ------------------------------------------------------------------- |
+| Every commit | `pnpm run check:light` (Husky **pre-commit**)                       |
+| Push         | `check:light`, `validate-frontmatter`, `build` (Husky **pre-push**) |
 
 Recommended before merging a feature branch: **`pnpm run check`** (`check:light` + production build).
 
 `check:light` includes ESLint (zero warnings), **Prettier** (`format:check`), Stylelint + unused presentation CSS scan, plain `tsc`, **Next.js TypeScript plugin** (`check:next-typescript`), knip, jscpd, dependency-cruiser, test registry + bypass gates, Vitest layout/contract buckets with coverage (`test:coverage` + floor); staged `.md` frontmatter via `check-frontmatter-staged` after `check:light`), TSDoc, content-layout, and src-layer placement scripts (see `package.json` script `check:light` and ADR-0003 enforcement). On a typical dev machine, pre-commit takes on the order of **two minutes**, dominated by `check:next-typescript`.
+
+## Dependency updates
+
+Exact pins in `package.json`; after bump: `pnpm install`, `pnpm audit --prod`, `pnpm run check` — [tech-stack.md](./tech-stack.md).
 
 ## Code structure (developers)
 

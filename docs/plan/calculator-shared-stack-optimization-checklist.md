@@ -2,7 +2,7 @@
 kind: index
 id: calculator-shared-stack-optimization-checklist
 title: "Calculator shared stack — execution checklist"
-status: active
+status: deprecated
 created: 2026-11-09
 updated: 2026-11-09
 owner: human

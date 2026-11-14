@@ -10,7 +10,6 @@ related:
   - ../guides/seo-and-analytics.md
   - ../guides/images-and-media.md
   - ../runbooks/deployment.md
-  - ../superpowers/plans/2026-11-04-remaining-marketing-routes.md
   - projects-three-layer-gallery.md
   - archive/checklist.md
 ---

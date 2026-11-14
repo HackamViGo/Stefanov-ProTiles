@@ -17,7 +17,6 @@ related:
   - docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - docs/decisions/ADR-0003-src-layer-architecture.md
   - docs/reference/calculator-contact-channels.md
-  - docs/superpowers/plans/2026-11-04-remaining-marketing-routes.md
   - project.config.json
   - .dependency-cruiser.cjs
   - src/app/home/page.tsx

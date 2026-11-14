@@ -11,7 +11,7 @@ related:
   - docs/runbooks/setup.md
 ---
 
-# Security
+## Security
 
 ## Reporting vulnerabilities
 
@@ -32,4 +32,4 @@ Until then, report serious issues to the **repository owner** through your agree
 
 ## Dependencies
 
-Run `pnpm install` with the lockfile committed. Review dependency updates before merging; there is no automated Dependabot configuration documented in this repo.
+Run `pnpm install --frozen-lockfile` in CI. Commit `pnpm-lock.yaml` with pin changes. Before merge: `pnpm audit --prod` and review `pnpm audit` for dev tooling — see [tech-stack.md](docs/standards/tech-stack.md). Add `.github/dependabot.yml` (weekly npm) per axis report.
