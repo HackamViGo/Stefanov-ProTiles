@@ -6,6 +6,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { markdownHrefPaths } from "./markdownHrefPaths";
+
 const SETUP_RUNBOOK = "docs/runbooks/setup.md";
 const DEPLOYMENT_RUNBOOK = "docs/runbooks/deployment.md";
 
@@ -18,19 +20,6 @@ const ROOT_TARGETS = [
   "../../src/app/layout.tsx",
   "../../ARCHITECTURE.md",
 ] as const;
-
-function markdownHrefPaths(markdown: string): string[] {
-  const paths: string[] = [];
-  const re = /\[[^\]]*\]\(([^)]+)\)/g;
-  let match: RegExpExecArray | null;
-  while ((match = re.exec(markdown)) !== null) {
-    const href = match[1]?.trim() ?? "";
-    if (href.startsWith("http://") || href.startsWith("https://")) continue;
-    if (href.startsWith("#")) continue;
-    paths.push(href.split("#")[0] ?? href);
-  }
-  return paths;
-}
 
 describe("setup runbook link hygiene", () => {
   it("does not link repo-root assets with a single parent hop", () => {

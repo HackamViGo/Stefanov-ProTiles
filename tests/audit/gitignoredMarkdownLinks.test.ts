@@ -7,6 +7,8 @@ import { readFileSync } from "node:fs";
 import { dirname, relative, resolve, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { markdownHrefPaths } from "./markdownHrefPaths";
+
 /** Repo roots that must stay out of git (see root .gitignore and gitignorePolicy.test.ts). */
 export const LOCAL_ONLY_DIRS = [
   ".agent/",
@@ -31,27 +33,6 @@ const REPO_ROOT = process.cwd();
  */
 export function stripHtmlComments(markdown: string): string {
   return markdown.replace(/<!--[\s\S]*?-->/g, "");
-}
-
-/**
- * Extracts non-URL markdown link targets from inline `](...)` syntax.
- *
- * @param markdown - Markdown source to scan.
- * @returns Href path strings without fragment or query.
- */
-export function markdownHrefPaths(markdown: string): string[] {
-  const paths: string[] = [];
-  const re = /\[[^\]]*\]\(([^)]+)\)/g;
-  let match: RegExpExecArray | null;
-  while ((match = re.exec(markdown)) !== null) {
-    const href = match[1]?.trim() ?? "";
-    if (href.startsWith("http://") || href.startsWith("https://")) continue;
-    if (href.startsWith("#")) continue;
-    if (href.includes("://")) continue;
-    const stripped = (href.split("#")[0] ?? href).split("?")[0] ?? href;
-    paths.push(stripped.trim());
-  }
-  return paths;
 }
 
 function posixPath(pathValue: string): string {

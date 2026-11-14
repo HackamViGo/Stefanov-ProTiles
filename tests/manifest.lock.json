@@ -33,7 +33,7 @@
     },
     {
       "path": "tests/audit/gitignoredMarkdownLinks.test.ts",
-      "sha256": "a077b25170471375e4d4023d36f0c6fd27baadfaec760a4d9cd9fb19d0b64792",
+      "sha256": "5791d4a739aee06a65b5c61964576eb2b29a3f0abaf62a2382af1e8cb5328655",
       "added": "2026-11-14"
     },
     {
@@ -53,7 +53,7 @@
     },
     {
       "path": "tests/audit/setupRunbookLinks.test.ts",
-      "sha256": "76fd3eb6fe790a2635c6c2ff39319fd2a33cee6f0aa5848b6ddd1897d953fbb3",
+      "sha256": "137ac714cb721084bb27d37528068d1c892828afdda484a1c81acaf9f01f199e",
       "added": "2026-11-12"
     },
     {
@@ -468,7 +468,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-14T14:38:10.513Z",
-    "reason": "Add audit test gitignoredMarkdownLinks: block tracked markdown links into gitignored local-only trees (HYGIENE-003)"
+    "approvedAt": "2026-11-14T14:40:59.642Z",
+    "reason": "Dedupe markdownHrefPaths helper used by gitignoredMarkdownLinks and setupRunbookLinks tests (jscpd)"
   }
 }
