@@ -29,4 +29,27 @@ test.describe("core journeys", () => {
     await expect(page).toHaveURL(/\/projects/);
     await expect(page.locator("main")).toBeVisible();
   });
+
+  test("/home permanently redirects to canonical /", async ({ page }) => {
+    const response = await page.goto("/home");
+    expect(response?.status()).toBeLessThan(400);
+    await expect(page).toHaveURL(/\/$/);
+  });
+
+  test("unknown paths render branded not-found", async ({ page }) => {
+    const response = await page.goto("/not-a-real-page");
+    expect(response?.status()).toBe(404);
+    await expect(
+      page.getByRole("heading", { name: "Страницата не е намерена" }),
+    ).toBeVisible();
+    await expect(page.locator("header.site-header")).toBeVisible();
+  });
+
+  test("unknown service slug returns not-found", async ({ page }) => {
+    const response = await page.goto("/services/not-a-slug");
+    expect(response?.status()).toBe(404);
+    await expect(
+      page.getByRole("heading", { name: "Страницата не е намерена" }),
+    ).toBeVisible();
+  });
 });

@@ -5,7 +5,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const host = "127.0.0.1";
-const port = "3000";
+const port = process.env["PLAYWRIGHT_PORT"] ?? "3099";
 const baseURL = `http://${host}:${port}`;
 
 export default defineConfig({
@@ -28,7 +28,8 @@ export default defineConfig({
   webServer: {
     command: `pnpm exec next start --hostname ${host} --port ${port}`,
     url: baseURL,
-    reuseExistingServer: !process.env["CI"],
+    // Never attach to `next dev` on the same port (unknown SSG slugs 500 in dev).
+    reuseExistingServer: process.env["PLAYWRIGHT_REUSE_SERVER"] === "1",
     timeout: 120_000,
   },
 });
