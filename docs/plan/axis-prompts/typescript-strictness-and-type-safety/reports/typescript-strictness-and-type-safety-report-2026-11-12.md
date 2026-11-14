@@ -52,51 +52,51 @@ This run **implemented** parsers and guards for the critical boundaries, documen
 
 ## 3. Content-to-type boundary (CONTENT)
 
-| ID                    | Status                      |
+| ID | Status |
 | --------------------- | --------------------------- | ----------------------------------------------------------------------------------------- |
 | CONTENT-01–06, 09, 12 | **Verified fixed** (see §2) |
-| CONTENT-07            | **Open**                    | Marketing types remain logic-local; move to `contracts/` is a larger ADR-aligned refactor |
-| CONTENT-08            | **Open**                    | Duplicate assert helpers — tech debt                                                      |
-| CONTENT-10            | **Open**                    | `parseSiteMeta` extra keys in runtime object                                              |
-| CONTENT-11            | **Open**                    | `readContentJson` path prefix not enforced                                                |
+| CONTENT-07 | **Open** | Marketing types remain logic-local; move to `contracts/` is a larger ADR-aligned refactor |
+| CONTENT-08 | **Open** | Duplicate assert helpers — tech debt |
+| CONTENT-10 | **Open** | `parseSiteMeta` extra keys in runtime object |
+| CONTENT-11 | **Open** | `readContentJson` path prefix not enforced |
 
 ## 4. Inquiry path (INQ)
 
-| ID                     | Status             |
+| ID | Status |
 | ---------------------- | ------------------ | ------------------------------------------------------------------------------------- |
 | INQ-02, INQ-03, INQ-08 | **Verified fixed** |
-| INQ-04–06, INQ-09–10   | **Partial**        | Server rules (email format, serviceCategory) and hook e2e still thin; not regressions |
-| INQ-01, INQ-07         | **Deferred**       | Webhook delivery / honeypot behaviour unchanged                                       |
+| INQ-04–06, INQ-09–10 | **Partial** | Server rules (email format, serviceCategory) and hook e2e still thin; not regressions |
+| INQ-01, INQ-07 | **Deferred** | Webhook delivery / honeypot behaviour unchanged |
 
 ## 5. Server/client props (RSC)
 
-| ID                     | Status            |
+| ID | Status |
 | ---------------------- | ----------------- | -------------------------------------------------- |
-| RSC violations in tree | **Verified none** | `check:next-typescript` OK                         |
-| RSC-001–003 gaps       | **Open**          | Documented; contract-alias pattern outside TS71007 |
+| RSC violations in tree | **Verified none** | `check:next-typescript` OK |
+| RSC-001–003 gaps | **Open** | Documented; contract-alias pattern outside TS71007 |
 
 ## 6. Calculator domain (CALC)
 
-| ID                                  | Status             |
+| ID | Status |
 | ----------------------------------- | ------------------ | --------------------------------------------------------------------------- |
-| CALC-02, CALC-08, CALC-12 (partial) | **Verified fixed** | `parseFlowAnswers`, `branchIds.ts`, finite quantity checks in parser        |
-| CALC-03, CALC-04, CALC-09–11        | **Open**           | Normalization parity, visibility in caps, tamper policy, estimate hardening |
-| CALC-05–07                          | **Open**           | Exhaustive switches / discriminated options — quality, not blocking         |
+| CALC-02, CALC-08, CALC-12 (partial) | **Verified fixed** | `parseFlowAnswers`, `branchIds.ts`, finite quantity checks in parser |
+| CALC-03, CALC-04, CALC-09–11 | **Open** | Normalization parity, visibility in caps, tamper policy, estimate hardening |
+| CALC-05–07 | **Open** | Exhaustive switches / discriminated options — quality, not blocking |
 
 ## 7. Environment (ENV)
 
-| ID                           | Status       |
+| ID | Status |
 | ---------------------------- | ------------ | ------------------------------------------------------- |
-| ENV-01–04, ENV-06, ENV-08–10 | **Verified** | No code change required                                 |
-| ENV-05, ENV-07               | **Open**     | Copy vs empty contact env; no `readPublicContact` tests |
+| ENV-01–04, ENV-06, ENV-08–10 | **Verified** | No code change required |
+| ENV-05, ENV-07 | **Open** | Copy vs empty contact env; no `readPublicContact` tests |
 
 ## 8. Strict-flag friction (FLAG)
 
-| ID                                    | Status             |
+| ID | Status |
 | ------------------------------------- | ------------------ | ----------------------------------------------------------------- |
-| FLAG-02, FLAG-03, FLAG-06, FLAG-01/07 | **Verified fixed** | See parsers above                                                 |
-| FLAG-05, FLAG-08                      | **Open**           | Shared read helpers / reduce duplicate `assertRecord`             |
-| FLAG-10                               | **Partial**        | Some tests still `as PricingCatalog`; production path uses loader |
+| FLAG-02, FLAG-03, FLAG-06, FLAG-01/07 | **Verified fixed** | See parsers above |
+| FLAG-05, FLAG-08 | **Open** | Shared read helpers / reduce duplicate `assertRecord` |
+| FLAG-10 | **Partial** | Some tests still `as PricingCatalog`; production path uses loader |
 
 ## Regression protection added
 
