@@ -83,7 +83,7 @@
     "markdownlint-cli": "0.50.0",
     "prettier": "3.10.1",
     "prettier-plugin-tailwindcss": "0.8.1",
-    "purgecss": "8.0.0",
+    "purgecss": "9.1.0",
     "stylelint": "16.26.1",
     "stylelint-config-standard": "36.0.1",
     "stylelint-value-no-unknown-custom-properties": "6.1.1",
