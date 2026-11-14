@@ -41,3 +41,7 @@ This wraps `git` in the ProTiles tree with the same rules as the Cursor ship hoo
 
 - `hooks.ship.json` — always merged
 - `hooks.agent.json` — merged only when agent hooks are not owner-disabled
+
+## Quality gates
+
+Path→check tiers live in `scripts/gates/` (see [gates/README.md](../gates/README.md)). Agent stop / postToolUse call `tsx scripts/gates/run.ts`. Install still copies only ship + safeguard into `.cursor/hooks/`; other agent hook scripts remain local under `.cursor/hooks/` until a future track-all install.

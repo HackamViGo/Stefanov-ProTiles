@@ -25,7 +25,7 @@ The repository uses one root `tsconfig.json` for the editor, `pnpm run lint:type
 - `allowJs`: `false` — product sources are TypeScript only.
 - `skipLibCheck`: `true` — accepted speed trade-off for dependency `.d.ts`; revisit only after a typing incident.
 
-Generated Next route types under `.next/types` and `.next/dev/types` are included so plain `tsc` sees route helpers. `check:light` deletes `.next` before `tsc`; the Next TypeScript plugin recreates dev types during the run.
+Generated Next route types under `.next/types` and `.next/dev/types` are included so plain `tsc` sees route helpers. The gate runner clears `.next` only in the **build** step (`pnpm run build` / tier 2), not before every `tsc`. Keep a prior local `next build` or `next dev` so `.next/types` exist when you run `lint:types` alone; tier 2 always rebuilds from a clean `.next`.
 
 ## Three type-check layers
 

@@ -10,6 +10,10 @@
 
 ## Layout
 
+### `gates/`
+
+Single registry + runner for quality checks (tiers 0/1/2 and `profile=light`). See [gates/README.md](gates/README.md). Package scripts `check:light` / `check` call `tsx scripts/gates/run.ts`.
+
 ### `architecture/`
 
 Shared canonical lists (`pageSlugs.ts`) imported by multiple `check-*.ts` layout gates; drift tests live in `tests/gates/pathListDrift.test.ts`.
