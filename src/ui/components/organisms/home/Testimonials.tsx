@@ -1,7 +1,6 @@
 /**
- * @file a carousel of testimonial cards.
+ * @file testimonial cards grid.
  */
-"use client";
 
 import type { ReactElement } from "react";
 import { Container } from "../../atoms/Container";
@@ -11,7 +10,7 @@ import { SectionHeading } from "../../molecules/SectionHeading";
  * Renders placeholder testimonial cards.
  *
  * @param props - Heading and slides.
- * @returns Client quotes carousel for the home page.
+ * @returns Quotes section for the home page.
  */
 export function Testimonials(props: {
   label: string;
