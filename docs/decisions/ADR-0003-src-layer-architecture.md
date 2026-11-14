@@ -10,6 +10,7 @@ related:
   - ../standards/decisions.md
   - ADR-0002-content-layer-folder-layout.md
   - ADR-0005-nonce-csp-dynamic-rendering.md
+  - ADR-0006-knowledge-memory-protocol.md
   - ../plan/archive/src-layer-layout-refactor.md
   - ../../ARCHITECTURE.md
   - ../../TREE.md

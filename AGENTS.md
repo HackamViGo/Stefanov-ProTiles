@@ -1,4 +1,17 @@
-# Agent rules
+---
+kind: standard
+id: agents
+title: "Agent rules"
+status: active
+created: 2026-11-04
+updated: 2026-11-15
+owner: human
+related:
+  - docs/decisions/ADR-0006-knowledge-memory-protocol.md
+  - docs/runbooks/knowledge-memory-backup.md
+---
+
+## Agent rules
 
 ## Safeguards (read first)
 
@@ -24,11 +37,17 @@ These directories are **gitignored** and are missing on a fresh clone: `.agent/`
 
 - **Development server / build:** [docs/runbooks/setup.md](docs/runbooks/setup.md) (`pnpm install`, optional `.env.local`, `pnpm dev` / `pnpm run check`).
 - **Architecture rules for agents:** [docs/decisions/ADR-0003-src-layer-architecture.md](docs/decisions/ADR-0003-src-layer-architecture.md), [ARCHITECTURE.md](ARCHITECTURE.md) (narrative), and `.cursor/rules/architecture.mdc` when present locally (`alwaysApply`). Root [`.cursorrules`](.cursorrules) is language and safeguard policy only — not layer boundaries.
+- **Memory protocol:** [ADR-0006](docs/decisions/ADR-0006-knowledge-memory-protocol.md), local `.cursor/rules/memory.mdc`, backup [docs/runbooks/knowledge-memory-backup.md](docs/runbooks/knowledge-memory-backup.md).
 - **Owner secrets:** only under `.USER/` (never commit).
 
-## Folder `README.md`
+## Memory and folder README
 
-Before you create, edit, or delete files in a directory, check whether that directory contains a `README.md`. If it does, **read it first** — it defines local conventions, mandatory workflows, or exclusions (for example `.scratch/README.md`, `content/` trees, or feature folders). Do not skip this step even if the task seems small.
+- **Protocol:** local `.cursor/rules/memory.mdc` (`alwaysApply`) — knowledge-memory MCP, Incident/Trap, confidence, README depth.
+- **Templates:** two pinned memories with tag `TEMPLATE` only (Memory field template + README field template); find via `search_knowledge` / pin list.
+- **Save vs update:** unexpected error → `search_knowledge` first; no hit → `save_learning`; existing memory for the same issue → `update_learning` (confidence back to `experimental`).
+- **Trap already in a README:** when you fix that problem (even if the line has no `kb:` yet), you **must** save/update a memory and add/update `(kb:<id>)` on that line. Do not mass-rewrite old Trap lines without a fix.
+
+Before you create, edit, or delete files in a directory, check whether that directory contains a `README.md`. If it does, **read it first** — it defines local conventions, mandatory workflows, or exclusions (for example `.scratch/README.md`, `content/` trees, or feature folders). Do not skip this step even if the task seems small. Full README brief / depth rules: `.cursor/rules/memory.mdc`.
 
 ## Images
 
