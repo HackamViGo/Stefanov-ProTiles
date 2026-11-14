@@ -19,3 +19,6 @@ public
 .cursor
 .agent
 .USER
+
+# ESLint cache
+.eslintcache

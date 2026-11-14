@@ -42,3 +42,6 @@ docs/plan/archive/
 # OS noise
 .DS_Store
 Thumbs.db
+
+# ESLint cache
+.eslintcache
