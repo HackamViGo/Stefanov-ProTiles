@@ -15,8 +15,8 @@ describe("home URL rewrite contract", () => {
     expect(source).toMatch(/source:\s*["']\/["']/);
     expect(source).toMatch(/destination:\s*["']\/home["']/);
     expect(source).toMatch(/async\s+redirects\s*\(\s*\)/);
-    expect(source).toMatch(/source:\s*["']\/home["']/);
-    expect(source).toMatch(/destination:\s*["']\/["']/);
-    expect(source).toMatch(/permanent:\s*true/);
+    expect(source).toMatch(
+      /source:\s*["']\/home["'][\s\S]*?destination:\s*["']\/["'][\s\S]*?permanent:\s*true/,
+    );
   });
 });
