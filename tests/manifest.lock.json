@@ -463,7 +463,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-14T02:16:52.892Z",
-    "reason": "resync gate orchestration registry contract"
+    "approvedAt": "2026-11-14T02:42:07.214Z",
+    "reason": "register not-found calculator and rendering gate tests"
   }
 }

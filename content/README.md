@@ -27,6 +27,7 @@ All user-facing copy for the site lives here: Bulgarian text, numbers, URLs, and
 | `page-hero.json`              | Page hero blocks keyed by route id; `projects` also has `emptyMessage`                                       | `parsePagesData.ts` from multiple loaders                                | Inner marketing routes (not home hero)                        |
 | `list-of-prices.json`         | Tariff catalog                                                                                               | `loadPricingCatalog()`                                                   | `/price-list`, calculator                                     |
 | `pricing-display-labels.json` | Catalog format labels                                                                                        | `loadPricingDisplayLabels()`                                             | Price list + calculator                                       |
+| `not-found.json`              | Title, message, and home link for HTTP 404                                                                   | `loadNotFoundPage()` → `parseNotFoundPage.ts`                            | `src/app/not-found.tsx`                                       |
 
 ---
 
