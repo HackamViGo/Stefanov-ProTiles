@@ -157,20 +157,9 @@ function main(): void {
 
   const key = resolveTestRegistryApproveKey();
   if (key === undefined) {
-    const requireHmac =
-      process.env["CI"] === "true" ||
-      process.env["CI"] === "1" ||
-      process.env["TEST_REGISTRY_REQUIRE_HMAC"] === "1";
-    if (requireHmac) {
-      fail(
-        `manifest has HMAC in ${SIG_PATH} but approve key is missing (set TEST_REGISTRY_APPROVE_KEY or ${DEFAULT_APPROVE_KEY_FILE})`,
-      );
-    }
-    process.stderr.write(
-      `test-registry: manifest file hashes OK; HMAC not verified (set TEST_REGISTRY_APPROVE_KEY or ${DEFAULT_APPROVE_KEY_FILE})\n`,
+    fail(
+      `manifest has HMAC in ${SIG_PATH} but approve key is missing (set TEST_REGISTRY_APPROVE_KEY or ${DEFAULT_APPROVE_KEY_FILE})`,
     );
-    process.exit(0);
-    return;
   }
 
   if (!manifestSignatureMatches(key)) {

@@ -62,8 +62,8 @@ Policy: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size
 
 1. Hash every test file on disk and compare to the manifest (missing, extra, or changed digest → exit 1).
 2. If `.sig` is missing or empty, print a warning and exit 0 when the manifest matches disk (bootstrap until owner signs).
-3. If `.sig` is present and the approve key is available, recompute HMAC over manifest bytes and fail on mismatch.
-4. If `.sig` is present but the approve key is unavailable locally, HMAC verification is skipped with a warning and exit 0 (owner machines should keep `.USER/test-registry-approve-key.txt`). When `CI=true` or `TEST_REGISTRY_REQUIRE_HMAC=1`, missing key fails the check even if the inventory matches disk.
+3. If `.sig` is present, the approve key **must** be available (`TEST_REGISTRY_APPROVE_KEY` or `.USER/test-registry-approve-key.txt`). Missing key → exit 1 (local and CI).
+4. With the key present, recompute HMAC over manifest bytes and fail on mismatch.
 
 **Approve** (`pnpm run test:registry:approve`, owner only):
 
@@ -72,7 +72,7 @@ Policy: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size
 3. Non-interactive: set `TEST_REGISTRY_APPROVE_KEY` and `TEST_REGISTRY_APPROVE_REASON`; skips the phrase prompt.
 4. Rewrites `tests/manifest.lock.json` and `tests/manifest.lock.json.sig`; commit both in the same change as any test edits.
 
-Agents without the key cannot run `test:registry:approve`. Inventory drift (unregistered files or hash mismatch) still fails `check:light`. HMAC mismatch fails when the key is available; in CI without the key, `TEST_REGISTRY_APPROVE_KEY` must be configured or `check:light` cannot prove the committed `.sig` is genuine.
+Agents without the key cannot run `test:registry:approve`. Inventory drift (unregistered files or hash mismatch) still fails `check:light`. When `.sig` exists, a missing approve key or HMAC mismatch fails the check everywhere (local gates and CI). Keep the GitHub Actions secret `TEST_REGISTRY_APPROVE_KEY` identical to the local approve key.
 
 ## Layout contract gates (`tests/gates/`)
 

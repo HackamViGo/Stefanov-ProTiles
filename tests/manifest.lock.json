@@ -248,7 +248,7 @@
     },
     {
       "path": "tests/gates/testRegistryCiGate.test.ts",
-      "sha256": "fb33c20a8fed307904e5331923d04de8e2519002dccad7d634cc16ba7e05877a",
+      "sha256": "cebe4404aa8cf0d1ad2704a6d89051a882366c358dbd46daa983411e4b7270ad",
       "added": "2026-11-12"
     },
     {
@@ -463,7 +463,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-14T03:29:15.498Z",
-    "reason": "CSP nonce gate + buildContentSecurityPolicy unit test"
+    "approvedAt": "2026-11-14T04:43:53.167Z",
+    "reason": "require HMAC key locally; resync after CSP/Playwright test changes"
   }
 }
