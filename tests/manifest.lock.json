@@ -207,6 +207,11 @@
       "added": "2026-11-12"
     },
     {
+      "path": "tests/gates/gateOrchestrationRegistry.test.ts",
+      "sha256": "71cef7935782d1b2a5856f8fb39b5e7d6634d561b6a98e34498c522758fdebd0",
+      "added": "2026-11-14"
+    },
+    {
       "path": "tests/gates/homeRewriteContract.test.ts",
       "sha256": "5169dfa4fb6f4e38dba9dbfd874a9f41394d0a272f56d80fe0e94bbfa9a9320b",
       "added": "2026-11-09"
@@ -458,7 +463,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-13T19:04:38.939Z",
-    "reason": "Prettier on themeBootScriptCspContract"
+    "approvedAt": "2026-11-14T02:16:52.892Z",
+    "reason": "resync gate orchestration registry contract"
   }
 }
