@@ -20,7 +20,7 @@ The package manager is pnpm.
 | ------------ | ---------------------------------------------- |
 | Node         | `26.13.1`                                      |
 | pnpm         | `12.18.0`                                      |
-| Next         | `16.4.2`                                       |
+| Next         | `16.4.6`                                       |
 | React        | `19.3.1`                                       |
 | React DOM    | `19.3.1`                                       |
 | TypeScript   | `6.0.3` ([strictness policy](./typescript.md)) |
