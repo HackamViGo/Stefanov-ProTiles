@@ -3,7 +3,7 @@
  */
 "use client";
 
-import { useMemo, useState, useCallback, type FormEvent } from "react";
+import { useMemo, useState, useCallback, type SubmitEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { parseCalculatorHandoff } from "@/contracts/calculator/calculatorHandoff";
 import { parseInquiryApiResponse } from "@/contracts/contacts/inquiryApiResponse";
@@ -68,7 +68,7 @@ function readInquiryFormData(form: HTMLFormElement) {
  * @param setters - React state updaters for the form organism.
  */
 async function submitInquiryForm(
-  event: FormEvent<HTMLFormElement>,
+  event: SubmitEvent<HTMLFormElement>,
   labels: InquiryFormLabels,
   setters: {
     setSubmitting: (value: boolean) => void;
@@ -143,7 +143,7 @@ export function useInquiryForm(labels: InquiryFormLabels) {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const handleSubmit = useCallback(
-    (event: FormEvent<HTMLFormElement>): void => {
+    (event: SubmitEvent<HTMLFormElement>): void => {
       submitInquiryForm(event, labels, {
         setSubmitting,
         setFormError,

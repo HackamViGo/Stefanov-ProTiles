@@ -10,6 +10,7 @@ applies_to: ["docs/runbooks/**"]
 related:
   - ../templates/runbook.md
   - ../schemas/runbook.schema.yaml
+  - ../runbooks/knowledge-memory-backup.md
 ---
 
 ## Runbooks

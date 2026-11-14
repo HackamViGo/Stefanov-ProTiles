@@ -33,6 +33,10 @@
 
 - [ADR-0001-calculator-shared-stack-and-folder-size-limits.md](decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md) — Calculator shared stack and ESLint folder caps.
 - [ADR-0002-content-layer-folder-layout.md](decisions/ADR-0002-content-layer-folder-layout.md) — Content JSON folder layout (`site`, features, routes).
+- [ADR-0003-src-layer-architecture.md](decisions/ADR-0003-src-layer-architecture.md) — `src/` slugs, site, shared.
+- [ADR-0004-raster-images-avif-only.md](decisions/ADR-0004-raster-images-avif-only.md) — AVIF-only product rasters.
+- [ADR-0005-nonce-csp-dynamic-rendering.md](decisions/ADR-0005-nonce-csp-dynamic-rendering.md) — Per-request CSP nonces; dynamic HTML.
+- [ADR-0006-knowledge-memory-protocol.md](decisions/ADR-0006-knowledge-memory-protocol.md) — Knowledge-memory protocol and README traps.
 
 ## reference/
 
@@ -45,6 +49,7 @@
 - [troubleshooting.md](runbooks/troubleshooting.md) — Common local and CI failures.
 - [add-marketing-page.md](runbooks/add-marketing-page.md) — New route + JSON + loader checklist.
 - [projects-gallery-media.md](runbooks/projects-gallery-media.md) — `/projects` manifest + AVIF folders (no code reading).
+- [knowledge-memory-backup.md](runbooks/knowledge-memory-backup.md) — Biweekly zip of `.cursor/` (memory db, rules, hooks).
 
 ## schemas/
 

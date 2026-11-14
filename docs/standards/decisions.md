@@ -15,6 +15,7 @@ related:
   - ../decisions/ADR-0003-src-layer-architecture.md
   - ../decisions/ADR-0004-raster-images-avif-only.md
   - ../decisions/ADR-0005-nonce-csp-dynamic-rendering.md
+  - ../decisions/ADR-0006-knowledge-memory-protocol.md
   - ../plan/archive/content-folder-layout-refactor.md
   - eslint-size-limits.md
   - naming.md

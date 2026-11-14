@@ -116,16 +116,16 @@ review covers rules **17–19** (prose quality not covered by regex).
 
 `scripts/check-tsdoc.ts` reads the registry and **exits non-zero** on:
 
-| Rule area                 | What fails                                                                                                                                                 |
+| Rule area | What fails |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------ |
-| 1, `required_scope_rules` | Missing or invalid `@file` (one-line file summary); one-sided `related:` between `.md` documents                                                           |
-| 2                         | Exported/default-export callables without summary, `@param` per arg, or `@returns` (except void / self-evident returns such as `ReactElement`, `Metadata`) |
-| 3                         | Callable with `throw` in body but no `@throws`                                                                                                             |
-| 4                         | Exported type/class/enum without summary; missing `@typeParam`; interface/type-literal members without docs; public class members without docs             |
-| 5                         | Tag not listed in the registry                                                                                                                             |
-| 6–8, 10                   | Empty `@deprecated`; bare `@todo`; `@ts-expect-error` outside `tests/` or without reason; empty `@see`                                                     |
-| 13–16                     | Forbidden tags (`@ts-ignore`, visibility tags, release tags, JSDoc-legacy tags)                                                                            |
-| `duplicate_rules`         | Duplicate `@file`, `@returns`, `@param`, `@typeParam`, `@throws`                                                                                           |
+| 1, `required_scope_rules` | Missing or invalid `@file` (one-line file summary); one-sided `related:` between `.md` documents |
+| 2 | Exported/default-export callables without summary, `@param` per arg, or `@returns` (except void / self-evident returns such as `ReactElement`, `Metadata`) |
+| 3 | Callable with `throw` in body but no `@throws` |
+| 4 | Exported type/class/enum without summary; missing `@typeParam`; interface/type-literal members without docs; public class members without docs |
+| 5 | Tag not listed in the registry |
+| 6–8, 10 | Empty `@deprecated`; bare `@todo`; `@ts-expect-error` outside `tests/` or without reason; empty `@see` |
+| 13–16 | Forbidden tags (`@ts-ignore`, visibility tags, release tags, JSDoc-legacy tags) |
+| `duplicate_rules` | Duplicate `@file`, `@returns`, `@param`, `@typeParam`, `@throws` |
 | `writing_rules` (rule 20) | Placeholder `@param props` / `@returns The … atom                                                                                                          | molecule | organism`(see YAML`id` fields) |
 
 Run: `pnpm run check:tsdoc` (also part of `lint:gate`). **Exit code 1** on any failure; no warning mode.

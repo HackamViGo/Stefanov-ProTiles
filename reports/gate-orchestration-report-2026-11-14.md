@@ -41,12 +41,12 @@ Source: `scripts/gates/registry.ts`.
 
 ## Before / after matrix (wiring)
 
-| Check family                           | Agent stop (before → after)      | pre-commit                           | pre-push                                   | CI                          |
+| Check family | Agent stop (before → after) | pre-commit | pre-push | CI |
 | -------------------------------------- | -------------------------------- | ------------------------------------ | ------------------------------------------ | --------------------------- | ---------------------------- |
 | ESLint / Prettier / types / layout / … | narrow map → **tier 1 registry** | `check:light` → owner: tier 1 staged | `check:light`+fm+build → owner: **tier 2** | `check` → owner: **tier 2** |
-| Frontmatter                            | staged (broken) → **file/full**  | staged helper                        | full                                       | **none → tier 2**           |
-| audit:localize / design-tokens         | path / dead theme → **registry** | no                                   | no                                         | **no → tier 2**             |
-| next-typescript                        | no                               | always in light                      | always in light                            | always                      | tier1 trigger / tier2 always |
+| Frontmatter | staged (broken) → **file/full** | staged helper | full | **none → tier 2** |
+| audit:localize / design-tokens | path / dead theme → **registry** | no | no | **no → tier 2** |
+| next-typescript | no | always in light | always in light | always | tier1 trigger / tier2 always |
 
 ## Measured timings (Phase 0, `LC_ALL=C`, warm then cold)
 

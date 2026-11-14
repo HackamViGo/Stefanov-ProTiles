@@ -4,10 +4,11 @@ id: troubleshooting
 title: "Troubleshooting"
 status: draft
 created: 2026-11-07
-updated: 2026-11-14
+updated: 2026-11-15
 owner: human
 related:
   - setup.md
+  - knowledge-memory-backup.md
   - ../standards/contributing.md
   - ../guides/images-and-media.md
 ---
@@ -69,6 +70,14 @@ If the editor still lints the wrong cwd, set `"eslint.workingDirectories": [{ "m
 **Cause:** `check:light` runs ESLint, Stylelint, `tsc`, knip, jscpd, depcruise, test registry, Vitest gates, coverage floor, TSDoc, and placement scripts on every commit.
 
 **Fix:** Run `pnpm run check:light` before committing so the hook is a confirmation. Do not skip hooks with `--no-verify` unless the repo owner explicitly allows it for an emergency.
+
+## Knowledge-memory MCP missing `list_domains` / `list_tags`
+
+**Symptoms:** Cursor tool catalog for `knowledge-memory` lacks `list_domains` or `list_tags`, or the whole MCP namespace disappears after a kill/upgrade.
+
+**Cause:** Cursor cached an older stdio session, or the MCP process was stopped. The server source already registers both tools.
+
+**Fix:** Reload MCP servers in Cursor (or restart the agent window) so it re-reads `.cursor/mcp.json` and starts a fresh `node …/knowledge-memory/src/server.ts`. Confirm with a tools list that includes `list_domains` and `list_tags`. Protocol: `.cursor/rules/memory.mdc`; backup: [knowledge-memory-backup.md](knowledge-memory-backup.md).
 
 ## `next/image` and external URLs
 

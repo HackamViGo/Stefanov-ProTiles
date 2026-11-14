@@ -4,7 +4,7 @@ id: setup
 title: "Local development setup"
 status: draft
 created: 2026-11-07
-updated: 2026-11-14
+updated: 2026-11-15
 owner: human
 applies_to: ["**"]
 related:
@@ -13,6 +13,8 @@ related:
   - ../standards/contributing.md
   - deployment.md
   - troubleshooting.md
+  - knowledge-memory-backup.md
+  - ../decisions/ADR-0006-knowledge-memory-protocol.md
   - ../../SECURITY.md
 ---
 
@@ -22,8 +24,8 @@ related:
 
 | Tool | Version in repo                                           |
 | ---- | --------------------------------------------------------- |
-| Node | `>=24.22.2 <25` ([`.nvmrc`](../../.nvmrc) pins `24.22.2`) |
-| pnpm | `>=12.15.0 <13` (`packageManager` in `package.json`)      |
+| Node | `>=26.13.1 <27` ([`.nvmrc`](../../.nvmrc) pins `26.13.1`) |
+| pnpm | `>=12.18.0 <13` (`packageManager` in `package.json`)      |
 
 Install pnpm if needed: [pnpm installation](https://pnpm.io/installation).
 
@@ -75,15 +77,15 @@ Recommended workspace settings: format on save, ESLint fixes on save, `"eslint.w
 
 ## Agent and scratch directories (local only)
 
-| Path        | Role                                                              |
-| ----------- | ----------------------------------------------------------------- |
-| `.agent/`   | Task ledger and locks; not in git (see local `.agent/README.md`). |
-| `.cursor/`  | Cursor rules, hooks, skills; not in git.                          |
-| `.scratch/` | Throwaway probe scripts (delete when done).                       |
-| `.tmp/`     | Scratch outputs and gate logs (not product images).               |
-| `.USER/`    | Owner secrets (e.g. test-registry key); never commit or share.    |
+| Path        | Role                                                                                                |
+| ----------- | --------------------------------------------------------------------------------------------------- |
+| `.agent/`   | Task ledger and locks; not in git (see local `.agent/README.md`).                                   |
+| `.cursor/`  | Cursor rules (`memory.mdc`, `architecture.mdc`, …), hooks, skills, knowledge-memory DB; not in git. |
+| `.scratch/` | Throwaway probe scripts (delete when done).                                                         |
+| `.tmp/`     | Scratch outputs and gate logs (not product images).                                                 |
+| `.USER/`    | Owner secrets (e.g. test-registry key); never commit or share.                                      |
 
-Tracked agent entry points: [`AGENTS.md`](../../AGENTS.md), [`.cursorrules`](../../.cursorrules), and architecture docs under `docs/decisions/`. Cursor **hook sources** live in git under [`scripts/cursor-hooks/`](../../scripts/cursor-hooks/README.md); `pnpm install` runs `hooks:install` into `.cursor/`. Full `.cursor/skills` and rules stay local.
+Tracked agent entry points: [`AGENTS.md`](../../AGENTS.md), [`.cursorrules`](../../.cursorrules), and architecture docs under `docs/decisions/` (including [ADR-0006](../decisions/ADR-0006-knowledge-memory-protocol.md)). Cursor **hook sources** live in git under [`scripts/cursor-hooks/`](../../scripts/cursor-hooks/README.md); `pnpm install` runs `hooks:install` into `.cursor/`. Full `.cursor/skills` and rules stay local. Knowledge-memory MCP is configured in `.cursor/mcp.json` (`KNOWLEDGE_MEMORY_DIR` → `.cursor/memory`). After upgrading MemoryMCP, **reload/restart the MCP server in Cursor** so tools such as `list_domains` / `list_tags` appear. Biweekly backup: [knowledge-memory-backup.md](knowledge-memory-backup.md).
 
 ### Hook layers
 
