@@ -24,7 +24,7 @@ related:
 
 **Vercel** still runs `pnpm run build` by default on the host; quality parity depends on CI + local Husky, not on changing the Vercel build command unless you choose `pnpm run check` there.
 
-**Vercel:** enable Corepack for `pnpm@12.15.0`; Node **24.x** per `engines.node`.
+**Vercel:** enable Corepack for `pnpm@12.15.0`; Node **26.x** per `engines.node`.
 
 This file does **not** define a production URL or hosting dashboard steps.
 

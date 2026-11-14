@@ -18,7 +18,7 @@ The package manager is pnpm.
 
 | Piece        | Pin                                            |
 | ------------ | ---------------------------------------------- |
-| Node         | `24.22.2`                                      |
+| Node         | `26.13.1`                                      |
 | pnpm         | `12.15.0`                                      |
 | Next         | `16.4.2`                                       |
 | React        | `19.3.1`                                       |
@@ -38,4 +38,4 @@ The package manager is pnpm.
 
 **Updates:** edit `package.json`, `pnpm install`, `pnpm audit --prod`, `pnpm run check`.
 
-`packageManager` is `pnpm@12.15.0`. `engines.node` is `>=24.22.2 <25`. `engines.pnpm` is `>=12.15.0 <13`. `.nvmrc` is `24.22.2`.
+`packageManager` is `pnpm@12.15.0`. `engines.node` is `>=26.13.1 <27`. `engines.pnpm` is `>=12.15.0 <13`. `.nvmrc` is `26.13.1`.
