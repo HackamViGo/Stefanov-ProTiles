@@ -25,7 +25,7 @@ related:
 | Tool | Version in repo                                           |
 | ---- | --------------------------------------------------------- |
 | Node | `>=26.13.1 <27` ([`.nvmrc`](../../.nvmrc) pins `26.13.1`) |
-| pnpm | `>=12.15.0 <13` (`packageManager` in `package.json`)      |
+| pnpm | `>=12.18.0 <13` (`packageManager` in `package.json`)      |
 
 Install pnpm if needed: [pnpm installation](https://pnpm.io/installation).
 

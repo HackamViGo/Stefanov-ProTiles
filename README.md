@@ -13,7 +13,7 @@ Architecture uses strict **Data** (`content/`), **Logic** (`src/logic/`), **Cont
 
 ## Quick start
 
-Requirements: **Node** `>=26.13.1 <27` and **pnpm** `>=12.15.0 <13` (see [`.nvmrc`](.nvmrc) and `package.json` `engines`). [docs/runbooks/setup.md](docs/runbooks/setup.md) has the full local setup guide.
+Requirements: **Node** `>=26.13.1 <27` and **pnpm** `>=12.18.0 <13` (see [`.nvmrc`](.nvmrc) and `package.json` `engines`). [docs/runbooks/setup.md](docs/runbooks/setup.md) has the full local setup guide.
 
 ```bash
 pnpm install
