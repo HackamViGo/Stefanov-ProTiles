@@ -23,8 +23,10 @@ function assertUnderContentRoot(relativePath: string): void {
  * @returns Parsed JSON as unknown for callers to narrow.
  */
 export function readContentJson(relativePath: string): unknown {
-  assertUnderContentRoot(relativePath);
-  const file = join(process.cwd(), relativePath);
+  const normalized = relativePath.replace(/\\/g, "/");
+  assertUnderContentRoot(normalized);
+  const underContent = normalized.slice("content/".length);
+  const file = join(process.cwd(), "content", underContent);
   return JSON.parse(readFileSync(file, "utf8")) as unknown;
 }
 
