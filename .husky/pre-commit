@@ -1,2 +1,2 @@
 #!/usr/bin/env sh
-pnpm run gates -- --tier=1 --git-staged --fallback-all
+pnpm run check:commit

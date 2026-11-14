@@ -21,6 +21,7 @@
     "format:check": "prettier --check .",
     "arch": "pnpm run cruise",
     "gates": "tsx scripts/gates/run.ts",
+    "check:commit": "tsx scripts/gates/run.ts --tier=1 --git-staged --fallback-all",
     "check:light": "tsx scripts/gates/run.ts --profile=light",
     "check": "tsx scripts/gates/run.ts --tier=2",
     "check:full": "pnpm run check",
