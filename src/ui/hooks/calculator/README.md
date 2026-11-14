@@ -1,5 +1,15 @@
 # Calculator hooks
 
+<!-- brief -->
+
+- **Purpose:** client-side wizard state for `/calculator`. Import only `useCalculatorFlow.ts` from components.
+- **Key files:** `flow/{state,derived,answers,navigation,handlers,effects}/`, `channels/`, `inquiry/`, `workspace/`.
+- **Trap:** shared by every branch; branch differences live in `content/calculator/*.json`, never in per-branch hooks.
+- **Trap:** caps are 200 lines per file and 75 per function (`.ts`, ADR-0001); no barrel `index.ts`.
+- **Tests:** `pnpm exec vitest run tests/hooks tests/logic/calculator`.
+
+<!-- /brief -->
+
 @file docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
 
 Client-side wizard for `/calculator`. **Entry:** `useCalculatorFlow.ts` (import this from components).

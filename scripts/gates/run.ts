@@ -147,7 +147,7 @@ function buildInvocation(
 ): Invocation {
   const env: Record<string, string> = {};
   const fileScopedIds = new Set([
-    "prettier-write",
+    "prettier-check",
     "eslint",
     "stylelint",
     "json-parse",

@@ -2,9 +2,11 @@
 
 ## Safeguards (read first)
 
-Before editing code, read [`.cursorrules`](.cursorrules) at the repository root. When a linter, typecheck, or gate fails: fix the root cause, re-run the relevant `pnpm run` script, and stop after **three** failed attempts with a structured report (check, location, reason). Do **not** use `git commit --no-verify` or `git push --no-verify`, weaken hooks, add suppression comments, edit `scripts/bypass-allowlist.json`, or change gate thresholds unless the owner explicitly asks. New bypasses need an allowlist row with a **note** and owner review; new tests need `tests/manifest.lock.json` plus owner `pnpm run test:registry:approve`.
+Before editing code, read [`.cursorrules`](.cursorrules) at the repository root. When a linter, typecheck, or gate fails: fix the root cause, re-run the relevant `pnpm run` script, and stop after **three** failed attempts with a structured report (check, location, reason). Do **not** use `git commit --no-verify` or `git push --no-verify`, weaken hooks, add suppression comments, edit `scripts/bypass-allowlist.json`, or change gate thresholds unless the owner explicitly asks. New bypasses need an allowlist row with a **note** and owner review.
 
-When a gate fails, **never** edit safeguard files (ESLint/knip/Husky/workflows/gate scripts, allowlist, registry manifest). The owner may disable **agent** hooks (`stop hooks`) during audits; **ship** git/deploy guards stay on. See [`scripts/cursor-hooks/README.md`](scripts/cursor-hooks/README.md).
+**Test registry:** never read or edit `.USER/` (hooks deny it). When registry/hook drift blocks the gate, agents **may** run `TEST_REGISTRY_APPROVE_REASON="…" pnpm run test:registry:approve` (script loads the key file itself). Before/after approve, disclose in chat the exact reason and every added or content-changed `tests/**/*.test.ts`. Do not hand-edit `tests/manifest.lock.json` / `.sig`. See `.cursor/rules/test-registry-approve.mdc`.
+
+When a gate fails, **never** edit safeguard files (ESLint/knip/Husky/workflows/gate scripts, allowlist) by hand. The owner may disable **agent** hooks (`stop hooks`) during audits; **ship** git/deploy guards stay on. See [`scripts/cursor-hooks/README.md`](scripts/cursor-hooks/README.md).
 
 ## Source layout (target)
 

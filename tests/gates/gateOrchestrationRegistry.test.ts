@@ -164,4 +164,16 @@ describe("gate orchestration registry", () => {
     expect(pkg.scripts["check:light"]).not.toContain("rm -rf .next");
     expect(pkg.scripts["build"]).toContain("rm -rf .next");
   });
+
+  it("tier 0 prettier uses --check and never --write", () => {
+    const row = CHECKS.find((c) => c.id === "prettier-check");
+    expect(row, "prettier-check missing").toBeDefined();
+    expect(row?.tiers).toEqual(["0"]);
+    expect(row?.tier0Only).toBe(true);
+    expect(row?.fileCommand).toBeTypeOf("function");
+    const argv = row?.fileCommand?.(["src/example.ts"]) ?? [];
+    expect(argv).toContain("--check");
+    expect(argv).not.toContain("--write");
+    expect(CHECKS.some((c) => c.id === "prettier-write")).toBe(false);
+  });
 });

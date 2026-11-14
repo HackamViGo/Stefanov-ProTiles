@@ -14,10 +14,6 @@
       {
         "command": ".cursor/hooks/agent-safeguard-guard.sh",
         "failClosed": true
-      },
-      {
-        "command": ".cursor/hooks/agent-pre-tool-use.sh",
-        "failClosed": true
       }
     ],
     "beforeShellExecution": [
@@ -44,11 +40,6 @@
         "matcher": "Shell"
       }
     ],
-    "afterFileEdit": [
-      {
-        "command": ".cursor/hooks/agent-track-edits.sh"
-      }
-    ],
     "subagentStop": [
       {
         "command": ".cursor/hooks/agent-subagent-stop.sh"
@@ -62,6 +53,14 @@
       {
         "command": ".cursor/hooks/agent-track-edits.sh",
         "matcher": "Write|StrReplace|ApplyPatch|EditNotebook|Edit"
+      },
+      {
+        "command": ".cursor/hooks/agent-readme-inject.sh",
+        "matcher": "Read|Grep|Write|StrReplace"
+      },
+      {
+        "command": ".cursor/hooks/agent-mcp-flag.sh",
+        "matcher": "MCP:search_knowledge|MCP:save_learning|MCP:update_learning"
       }
     ],
     "stop": [

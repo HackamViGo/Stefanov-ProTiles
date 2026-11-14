@@ -150,10 +150,10 @@ export function shouldRunNextTypescript(
 /** Canonical gate definitions; package.json scripts must reference these ids. */
 export const CHECKS: GateCheck[] = [
   {
-    id: "prettier-write",
-    script: "format",
+    id: "prettier-check",
+    script: "format:check",
     command: ["pnpm", "exec", "prettier", "--check", "."],
-    fileCommand: (files) => ["pnpm", "exec", "prettier", "--write", ...files],
+    fileCommand: (files) => ["pnpm", "exec", "prettier", "--check", ...files],
     pathMatch: (p) => isLintableSourcePath(p) && isPrettierPath(p),
     tiers: ["0"],
     tier0Only: true,

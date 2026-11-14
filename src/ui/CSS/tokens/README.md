@@ -1,5 +1,15 @@
 # Design tokens
 
+<!-- brief -->
+
+- **Purpose:** source of truth for CSS custom properties: `primitives.css` (raw palette) → `themes.css` (semantic, light/dark) → `scale.css` (spacing, text).
+- **Key files:** `primitives.css`, `themes.css`, `scale.css`, `index.css` (imports the other three).
+- **Trap:** site CSS under `../site/` reads semantic tokens only; never hex values or `--primitive-*`.
+- **Trap:** the long token catalogue below is kept in sync by hand (see `scripts/css-audit/README.md`); skip it unless you change token semantics.
+- **Tests:** `pnpm run audit:design-tokens`, `pnpm exec vitest run tests/audit/designTokens.test.ts`.
+
+<!-- /brief -->
+
 Source of truth for CSS custom properties. Site styles under `src/ui/CSS/site/` must read **semantic** (or component) tokens — never `--primitive-*` literals from components.
 
 ## Files

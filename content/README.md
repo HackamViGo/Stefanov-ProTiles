@@ -1,12 +1,22 @@
 # Content (DATA layer)
 
+<!-- brief -->
+
+- **Purpose:** DATA layer. JSON only (copy, numbers, URLs, media paths); no logic.
+- **Key files:** nine folders (`site/` plus eight routes), registry in `project.config.json` → `data`, cross-page reads whitelisted in `cross-page-whitelist.yaml`.
+- **Trap:** change wording here, never in `.tsx` or `src/logic` string literals; no loose `*.json` at the `content/` root.
+- **Trap:** parsers throw on missing or empty required fields; match existing key shapes when adding fields.
+- **Tests:** `pnpm audit:localize`, `pnpm run check:content-layout`.
+
+<!-- /brief -->
+
 **Editors (non-developers):** start with [docs/guides/content-guide.md](../docs/guides/content-guide.md).
 
 All user-facing copy for the site lives here: Bulgarian text, numbers, URLs, and media paths. **No logic** — only JSON. Logic in `src/logic/**` reads these files via `readContentJson`, validates them in parsers, and passes view models to templates.
 
 **Layout (ADR-0002):** Nine folders — `site/` plus eight routes (`home/`, `services/`, `projects/`, `price-list/`, `about-us/`, `privacy-policy/`, `contacts/`, `calculator/`). No loose `*.json` at this directory root. Cross-page reads are listed in [`cross-page-whitelist.yaml`](./cross-page-whitelist.yaml).
 
-**Rules for editors and agents**
+## Rules for editors and agents
 
 - Change wording here, not in `.tsx` or `src/logic/**` string literals.
 - After editing, run `pnpm audit:localize` (optionally `--scope=<route>`) and `pnpm run check`.

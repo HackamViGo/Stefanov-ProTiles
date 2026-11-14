@@ -1,5 +1,15 @@
 # Page templates
 
+<!-- brief -->
+
+- **Purpose:** page layouts that arrange organisms. No state, no real copy, no `src/logic` imports; types come from `src/contracts`.
+- **Key files:** `<slug>/XPageTemplate.tsx` (one folder per page slug), `site/` for sitewide shell templates.
+- **Trap:** choose the folder by which routes render the template (one URL → `<slug>/`, every route → `site/`), not by where its JSON lives.
+- **Trap:** ESLint cap is 80 lines per file. Each `app/**/page.tsx` renders exactly one template.
+- **Tests:** `pnpm run check:template-routes`, `pnpm exec vitest run tests/ui`.
+
+<!-- /brief -->
+
 Canonical layout rules: **[ADR-0003](../../../docs/decisions/ADR-0003-src-layer-architecture.md)**. Migration file map and phases: `docs/plan/archive/src-layer-layout-refactor.md` (local snapshot, gitignored).
 
 ## Placement test

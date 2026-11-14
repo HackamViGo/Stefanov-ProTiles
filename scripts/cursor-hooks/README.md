@@ -2,10 +2,10 @@
 
 Two layers:
 
-| Layer     | Toggle                                                  | Role                                                                                      |
-| --------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| **Ship**  | Always on (even when `stop hooks`)                      | Block `--no-verify`, force push, destructive git, risky deploy via `beforeShellExecution` |
-| **Agent** | `start hooks` / `stop hooks` → `scripts/owner-hooks.sh` | Safeguard file edits, stop-hook fast validation, task locks, `.USER/` guard               |
+| Layer     | Toggle                                                  | Role                                                                                                       |
+| --------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Ship**  | Always on (even when `stop hooks`)                      | Block `--no-verify`, force push, destructive git, risky deploy via `beforeShellExecution`                  |
+| **Agent** | `start hooks` / `stop hooks` → `scripts/owner-hooks.sh` | Safeguard file edits, stop-hook fast validation, folder briefs, knowledge-memory reminders, `.USER/` guard |
 
 ## Install
 
@@ -36,6 +36,29 @@ source "/devtools/Projects/Stefanov-ProTiles/scripts/cursor-hooks/protiles-termi
 ```
 
 This wraps `git` in the ProTiles tree with the same rules as the Cursor ship hook.
+
+## Agent hooks (what runs when)
+
+All state lives in one file, `.agent/.session.json`, keyed by `conversation_id` (parallel chats stay separate). Nothing here locks files; only the secrets and safeguard guards deny.
+
+| Event                                                            | Script                                              | Behavior                                                                                                                                                                                                                                                                                                                                                                          |
+| ---------------------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sessionStart`                                                   | `agent-session-start`                               | ~10 lines (if it stays silent, `agent-readme-inject` delivers the rules on the first tool call): bug protocol, task convention, active tasks, warning when two active tasks list the same path                                                                                                                                                                                    |
+| `preToolUse`                                                     | `agent-user-secrets-guard`, `agent-safeguard-guard` | **Deny** `.USER/` access and edits to safeguard files (fail-closed)                                                                                                                                                                                                                                                                                                               |
+| `beforeShellExecution` / `beforeReadFile` / `beforeMCPExecution` | `agent-user-secrets-guard`                          | **Deny** anything referencing `.USER/`                                                                                                                                                                                                                                                                                                                                            |
+| `postToolUse` Shell (+ `postToolUseFailure`)                     | `agent-shell-scripts-track`                         | Records failed `package.json` scripts, clears them when the script passes. Cursor often reports non-zero Shell as `postToolUseFailure`; the hook parses `ELIFECYCLE` / `exit code N` from the error text (not left as `null`). Lint/format failures fill `failures` but do **not** set sticky `failed` (only `lint:types` / `test*` / `build*` / `check*` arm the save reminder). |
+| `postToolUse` Write/Edit                                         | `agent-track-edits`                                 | Records the edited path, runs gate tier 0 on it. Tier 0 Prettier is `--check` only; on failure the agent is told to run `prettier --write` (or fix by hand).                                                                                                                                                                                                                      |
+| `postToolUse` Read/Grep/Write/StrReplace                         | `agent-readme-inject`                               | First touch of a folder: injects the `<!-- brief -->` block of the nearest README (once per folder per chat)                                                                                                                                                                                                                                                                      |
+| `postToolUse` MCP                                                | `agent-mcp-flag`                                    | `search_knowledge` / `save_learning` / `update_learning` set flags (searched, hit or empty, saved); failed saves do not count                                                                                                                                                                                                                                                     |
+| `subagentStop`                                                   | `agent-subagent-stop`                               | Adds the subagent's `modified_files` to the parent chat                                                                                                                                                                                                                                                                                                                           |
+| `stop`                                                           | `agent-stop`                                        | Gate tier 1 on edited files that still exist (deleted ones are pruned), then pending failed scripts, then at most one reminder per topic per chat (below)                                                                                                                                                                                                                         |
+
+**Stop reminders** (each sent once per chat, silent otherwise):
+
+- **save:** a type, test or build failure (`lint:types`, `test*`, `build*`, `check`, or tier-1 `tsc`/`vitest`) happened in this chat; lint/format failures do not count, `save_learning` was not used, and `search_knowledge` was not called or found nothing. Names the README(s) of the edited folders for the one-line trap.
+- **archive:** an active task is `completed`/`failed`/`closed`, and this chat edited one of its `files`.
+
+Subagents: their hooks fire under their own conversation id and they do have MCP. `subagentStop` copies their edits (`modified_files`, else their own session's `edited`/`touched`) into the parent's state; the raw payload keys land in `.agent/.subagent-last.json` for debugging.
 
 ## Manifests
 
