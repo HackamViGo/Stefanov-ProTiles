@@ -24,7 +24,7 @@ related:
   - src/logic/site/loadSiteChrome.ts
 ---
 
-# Architecture
+## Architecture
 
 How the codebase is structured. Visual rules live in `DESIGN-SYSTEM.md`. Folder paths and routes live in `project.config.json` and `TREE.md`. Src layout is canonical in [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md).
 

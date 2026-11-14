@@ -15,7 +15,7 @@ related:
   - ../runbooks/setup.md
 ---
 
-# Secrets and personal data
+## Secrets and personal data
 
 A secret is not committed and is not written into a document or a UI component.
 

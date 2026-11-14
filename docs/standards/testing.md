@@ -15,7 +15,7 @@ related:
   - naming.md
 ---
 
-# Testing
+## Testing
 
 Unit and audit tests run with Vitest under `tests/`. Browser smoke runs with Playwright under `tests/e2e/` after `pnpm run build` (`pnpm run test:e2e`, also chained from `pnpm run check`).
 
@@ -65,14 +65,14 @@ Policy: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size
 3. If `.sig` is present, the approve key **must** be available (`TEST_REGISTRY_APPROVE_KEY` or `.USER/test-registry-approve-key.txt`). Missing key → exit 1 (local and CI).
 4. With the key present, recompute HMAC over manifest bytes and fail on mismatch.
 
-**Approve** (`pnpm run test:registry:approve`, owner only):
+**Approve** (`pnpm run test:registry:approve`):
 
 1. Requires `TEST_REGISTRY_APPROVE_KEY` in the environment **or** `.USER/test-registry-approve-key.txt` (same resolver as `test:registry:check`).
 2. Interactive (TTY): type `APPROVE TEST REGISTRY` and enter a short reason (stored in manifest `approval` metadata).
-3. Non-interactive: set `TEST_REGISTRY_APPROVE_KEY` and `TEST_REGISTRY_APPROVE_REASON`; skips the phrase prompt.
+3. Non-interactive (preferred for agents): set only `TEST_REGISTRY_APPROVE_REASON`; the script reads the default key file — do **not** read `.USER/` or paste the key into the shell.
 4. Rewrites `tests/manifest.lock.json` and `tests/manifest.lock.json.sig`; commit both in the same change as any test edits.
 
-Agents without the key cannot run `test:registry:approve`. Inventory drift (unregistered files or hash mismatch) still fails `check:light`. When `.sig` exists, a missing approve key or HMAC mismatch fails the check everywhere (local gates and CI). Keep the GitHub Actions secret `TEST_REGISTRY_APPROVE_KEY` identical to the local approve key.
+Agents must not touch `.USER/`. When a registry/hook failure requires approve, they may run the non-interactive command and must disclose the reason plus every added/changed `tests/**/*.test.ts` in chat (see `.cursor/rules/test-registry-approve.mdc`). Do not hand-edit the manifest or `.sig`. Inventory drift still fails `check:light`. When `.sig` exists, a missing approve key or HMAC mismatch fails the check everywhere (local gates and CI). Keep the GitHub Actions secret `TEST_REGISTRY_APPROVE_KEY` identical to the local approve key.
 
 ## Layout contract gates (`tests/gates/`)
 

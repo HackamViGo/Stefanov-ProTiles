@@ -11,7 +11,7 @@ related:
   - ../schemas/decision.schema.yaml
 ---
 
-# Title
+## Title
 
 ## Context
 

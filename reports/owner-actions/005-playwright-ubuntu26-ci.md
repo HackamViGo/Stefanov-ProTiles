@@ -8,7 +8,7 @@ updated: 2026-11-14
 owner: human
 ---
 
-# Playwright CI on Ubuntu 26.04
+## Playwright CI on Ubuntu 26.04
 
 ## Cause
 

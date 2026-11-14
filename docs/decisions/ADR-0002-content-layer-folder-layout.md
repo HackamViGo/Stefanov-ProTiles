@@ -14,7 +14,7 @@ related:
   - ../../content/cross-page-whitelist.yaml
 ---
 
-# Content layer — nine folders, page ownership, cross-page whitelist
+## Content layer — nine folders, page ownership, cross-page whitelist
 
 ## Context
 
@@ -80,7 +80,7 @@ Loaders and parsers live under **`src/logic/**`** per [ADR-0003](ADR-0003-src-la
 
 ## Reference tree
 
-```
+```text
 content/
 ├── cross-page-whitelist.yaml
 ├── site/

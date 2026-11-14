@@ -18,7 +18,7 @@ applies_to:
   ]
 ---
 
-# Architecture, project rules and boundaries — 2026-11-12
+## Architecture, project rules and boundaries — 2026-11-12
 
 Parent agent: Phase 0–6 axis audit. Parallel audit slices; consolidated findings; in-scope fixes without gate weakening; parent-verified `pnpm run check` (exit 0).
 
@@ -86,8 +86,8 @@ Walk-through: adding a ninth slug still requires coordinated edits (`pageSlugs`,
 
 ## 6. State in hooks (calculator / projects)
 
-| ID                 | Severity                                           | Summary                                   | Status |
-| ------------------ | -------------------------------------------------- | ----------------------------------------- | ------ |
+| ID                 | Summary                                            | Status                                    |
+| ------------------ | -------------------------------------------------- | ----------------------------------------- |
 | ARCH-HOOKS-001–002 | JSX / nudge UI in `ui/hooks/calculator/workspace/` | **Open** — move to organism (refactor)    |
 | ARCH-HOOKS-003     | Calculator URL lacks two-way step sync             | **Open** — product decision               |
 | ARCH-HOOKS-012–013 | Projects math/motion in hooks not contracts        | **Open** — parity with calculator pattern |
@@ -97,7 +97,7 @@ Walk-through: adding a ninth slug still requires coordinated edits (`pageSlugs`,
 
 | ID                | Summary                                        | Justified in writing          | Status                   |
 | ----------------- | ---------------------------------------------- | ----------------------------- | ------------------------ |
-| ARCH-CAVE-008/026 | Second fs module `listProjectGalleryImages.ts` | **Fixed** — `ARCHITECTURE.md` |
+| ARCH-CAVE-008/026 | Second fs module `listProjectGalleryImages.ts` | **Fixed** — `ARCHITECTURE.md` | **Fixed**                |
 | ARCH-CAVE-031     | knip calculator ignore                         | Gate report only              | **Escalation**           |
 | ARCH-CAVE-030     | Unused `*Actions.ts` depcruise paths           | Reserved pattern              | **Open** — ADR one-liner |
 | ARCH-CAVE-002–005 | Depcruise-only molecule rules                  | Depcruise comments            | **OK**                   |

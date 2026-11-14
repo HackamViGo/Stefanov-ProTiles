@@ -12,7 +12,7 @@ related:
   - ../plan/product-backlog.md
 ---
 
-# SEO and analytics
+## SEO and analytics
 
 What the codebase implements today versus what is still missing for full search and sharing visibility.
 

@@ -21,6 +21,7 @@ interface GateCheckRow {
 
 const PACKAGE_CHECK_SCRIPTS = [
   "lint:eslint",
+  "lint:md",
   "format:check",
   "lint:style",
   "lint:css-unused",
@@ -175,5 +176,15 @@ describe("gate orchestration registry", () => {
     expect(argv).toContain("--check");
     expect(argv).not.toContain("--write");
     expect(CHECKS.some((c) => c.id === "prettier-write")).toBe(false);
+  });
+
+  it("markdownlint includes README while frontmatter does not", () => {
+    const md = CHECKS.find((c) => c.id === "markdownlint");
+    const fm = CHECKS.find((c) => c.id === "frontmatter");
+    expect(md?.pathMatch("src/logic/README.md")).toBe(true);
+    expect(md?.pathMatch("scripts/gates/README.md")).toBe(true);
+    expect(fm?.pathMatch("src/logic/README.md")).toBe(false);
+    expect(fm?.pathMatch("scripts/gates/README.md")).toBe(false);
+    expect(fm?.pathMatch("docs/standards/testing.md")).toBe(true);
   });
 });

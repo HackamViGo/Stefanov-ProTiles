@@ -20,7 +20,7 @@ related:
   - naming.md
 ---
 
-# Decisions
+## Decisions
 
 A decision that is expensive to change later is an ADR. A decision that is cheap to change stays in the design system or the relevant standard. Button color and the number of cards in a grid are cheap. They are not ADRs.
 

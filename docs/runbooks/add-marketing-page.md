@@ -14,7 +14,7 @@ related:
   - ../../TREE.md
 ---
 
-# Add a new marketing page
+## Add a new marketing page
 
 One new public App Router page that follows the Data → Logic → Template → Page pattern. Folder placement for Logic and UI: [ADR-0003](../decisions/ADR-0003-src-layer-architecture.md) (`site/` vs `shared/` vs `<slug>/`).
 

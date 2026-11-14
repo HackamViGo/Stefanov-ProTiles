@@ -9,7 +9,7 @@ applies_to: ["**"]
 owner: agent
 ---
 
-# Repository hygiene and environment — 2026-11-12
+## Repository hygiene and environment — 2026-11-12
 
 Parent verification after Phase 1–5. **No git commit or push** was made.
 

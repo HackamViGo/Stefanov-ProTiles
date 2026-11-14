@@ -19,7 +19,7 @@ related:
   - ../plan/calculator-shared-stack-optimization-checklist.md
 ---
 
-# Calculator shared stack and folder-scoped size limits
+## Calculator shared stack and folder-scoped size limits
 
 ## Context
 

@@ -10,7 +10,7 @@ related:
   - ./tech-stack.md
 ---
 
-# TypeScript strictness
+## TypeScript strictness
 
 The repository uses one root `tsconfig.json` for the editor, `pnpm run lint:types`, and `check:light`.
 

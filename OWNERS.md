@@ -10,7 +10,7 @@ related:
   - docs/schemas/document.schema.yaml
 ---
 
-# Owners
+## Owners
 
 `owner` in a document frontmatter is a role from this file, or `human`.
 

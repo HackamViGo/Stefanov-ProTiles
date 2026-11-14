@@ -16,7 +16,7 @@ related:
   - ../runbooks/troubleshooting.md
 ---
 
-# Images and media
+## Images and media
 
 ## Where files live
 

@@ -81,7 +81,7 @@ related:
   - content/site/list-of-prices.json
 ---
 
-# UI, Logic, and Data
+## UI, Logic, and Data
 
 How the split is understood. Screen appearance is in `DESIGN-SYSTEM.md`. Folders are in `TREE.md`. Src layout: [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md).
 

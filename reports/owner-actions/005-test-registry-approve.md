@@ -8,7 +8,7 @@ updated: 2026-11-14
 owner: human
 ---
 
-# Owner action: register `tests/gates/gateOrchestrationRegistry.test.ts`
+## Owner action: register `tests/gates/gateOrchestrationRegistry.test.ts`
 
 A new Vitest file was added. Agents cannot rewrite `tests/manifest.lock.json` / `.sig` without your approve key.
 

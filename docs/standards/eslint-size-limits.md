@@ -20,7 +20,7 @@ related:
   - testing.md
 ---
 
-# ESLint file and function size limits
+## ESLint file and function size limits
 
 Enforced in `eslint.config.mjs`. Line counts use ESLint options `skipBlankLines: true` and `skipComments: true` unless noted.
 

@@ -8,7 +8,7 @@ updated: 2026-11-14
 owner: agent
 ---
 
-# Gate orchestration report (2026-11-14)
+## Gate orchestration report (2026-11-14)
 
 ## Verdict
 

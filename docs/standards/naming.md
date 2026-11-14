@@ -15,7 +15,7 @@ related:
   - testing.md
 ---
 
-# Names
+## Names
 
 How folders, files, and code are named. Where each folder sits is in `TREE.md`. Screen appearance and token names are in `DESIGN-SYSTEM.md`.
 

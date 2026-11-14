@@ -16,7 +16,7 @@ related:
   - ../../SECURITY.md
 ---
 
-# Local development setup
+## Local development setup
 
 ## Tool versions
 
@@ -85,7 +85,7 @@ Recommended workspace settings: format on save, ESLint fixes on save, `"eslint.w
 
 Tracked agent entry points: [`AGENTS.md`](../../AGENTS.md), [`.cursorrules`](../../.cursorrules), and architecture docs under `docs/decisions/`. Cursor **hook sources** live in git under [`scripts/cursor-hooks/`](../../scripts/cursor-hooks/README.md); `pnpm install` runs `hooks:install` into `.cursor/`. Full `.cursor/skills` and rules stay local.
 
-**Hook layers**
+### Hook layers
 
 | Layer              | Owner toggle                                                               | What it does                                                                                          |
 | ------------------ | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |

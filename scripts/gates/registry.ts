@@ -114,6 +114,7 @@ export function isPrettierPath(p: string): boolean {
 
 /**
  * Reports whether a markdown path participates in frontmatter gates.
+ * `README.md` and `AGENTS.md` stay exempt here only (not from markdownlint).
  *
  * @param p - Repo-relative path.
  * @returns True for non-exempt project markdown under lintable trees.
@@ -124,6 +125,17 @@ export function isMarkdownGatePath(p: string): boolean {
   if (p === "AGENTS.md") return false;
   if (/\/README\.md$/i.test(p) || p === "README.md") return false;
   return true;
+}
+
+/**
+ * Reports whether a markdown path participates in markdownlint gates.
+ * Includes `README.md` (unlike frontmatter).
+ *
+ * @param p - Repo-relative path.
+ * @returns True for lintable project markdown.
+ */
+export function isMarkdownLintPath(p: string): boolean {
+  return p.endsWith(".md") && isLintableSourcePath(p);
 }
 
 /**
@@ -221,6 +233,22 @@ export const CHECKS: GateCheck[] = [
     tiers: ["0"],
     tier0Only: true,
     costSec: 0.1,
+  },
+  {
+    id: "markdownlint",
+    script: "lint:md",
+    command: ["pnpm", "run", "lint:md"],
+    fileCommand: (files) => [
+      "pnpm",
+      "exec",
+      "markdownlint",
+      ...files.filter((f) => isMarkdownLintPath(f)),
+    ],
+    pathMatch: (p) => isMarkdownLintPath(p),
+    tiers: ["0", "1", "2"],
+    alwaysTier2: true,
+    tier2Group: "g2",
+    costSec: 1,
   },
   {
     id: "frontmatter-file",
@@ -542,6 +570,7 @@ export const LEGACY_CHECK_LIGHT_IDS = [
   "logic-layout",
   "contracts-layout",
   "placement-rules",
+  "markdownlint",
 ] as const;
 
 /** Gate ids that tier 2 must include beyond the legacy light set. */

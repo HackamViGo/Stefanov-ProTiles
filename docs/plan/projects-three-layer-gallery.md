@@ -15,7 +15,7 @@ related:
   - ../standards/eslint-size-limits.md
 ---
 
-# Projects — three-layer gallery (implementation record)
+## Projects — three-layer gallery (implementation record)
 
 **Status:** Greenfield **implementation is complete** in `src/` (Phases 1–5, CI gate). Routine copy and media work: **[projects-gallery-media.md](../runbooks/projects-gallery-media.md)**.
 

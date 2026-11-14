@@ -40,7 +40,7 @@ related:
   - src/ui/components/molecules/inquiryCalculatorHandoffFields.tsx
 ---
 
-# Design system
+## Design system
 
 Authoritative description of **how the site UI looks and is organized today**. Folder rules and the three columns (UI | Logic | Data) live in `TREE.md` and `ARCHITECTURE.md`. **Copy and URLs** live in `content/` JSON; components and templates stay in English and receive props from Logic at the page seam.
 
@@ -88,7 +88,7 @@ Import order in [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css):
 2. `src/ui/CSS/tokens.css` → `tokens/index.css` (primitives, themes)
 3. Site sheets: `base`, `brand`, `header`, `theme-menu`, `buttons`, `hero`, `sections`, `footer`, `pricing`, `inquiry`, `calculator`
 
-**Rules**
+### Rules
 
 - `src/ui/CSS/` is the sole CSS root (**CSS** folder name only; no `.ts` / `.tsx` here).
 - `src/ui/CSS/site/*.css` uses **semantic** tokens from `themes.css`, not `--primitive-*` literals.

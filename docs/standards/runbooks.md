@@ -12,7 +12,7 @@ related:
   - ../schemas/runbook.schema.yaml
 ---
 
-# Runbooks
+## Runbooks
 
 A runbook is `kind: runbook`. It records the steps of one operational task.
 

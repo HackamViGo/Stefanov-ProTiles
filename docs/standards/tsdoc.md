@@ -14,7 +14,7 @@ related:
   - "../../DESIGN-SYSTEM.md"
 ---
 
-# TSDoc comment standard
+## TSDoc comment standard
 
 ## Purpose
 

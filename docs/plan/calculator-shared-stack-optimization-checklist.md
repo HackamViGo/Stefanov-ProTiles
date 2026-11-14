@@ -13,7 +13,7 @@ related:
   - ../standards/eslint-size-limits.md
 ---
 
-# Calculator shared stack — execution checklist
+## Calculator shared stack — execution checklist
 
 Source: [calculator-shared-stack-optimization-plan.md](./calculator-shared-stack-optimization-plan.md)  
 Repo status: **2026-11-09** (A+B+C+§12 done; Phase D other branches + Phase E coverage open)

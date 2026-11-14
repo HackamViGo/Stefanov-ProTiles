@@ -27,11 +27,11 @@ pnpm exec tsx scripts/gates/run.ts --tier=1 --files=a.ts,b.md --fallback-all
 pnpm exec tsx scripts/gates/run.ts --tier=2
 ```
 
-| Tier | When                               | Scope                                                                                                                                                 |
-| ---- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0    | Cursor `postToolUse` after an edit | One file, cheap (≤ ~3 s target). Prettier is `--check` only (never `--write`); the agent must run `pnpm exec prettier --write <file>` or fix by hand. |
-| 1    | Agent `stop` / pre-commit          | Changed paths; parallel; all failures reported                                                                                                        |
-| 2    | pre-push / CI                      | Everything on all files, then one build, then e2e on that build                                                                                       |
+| Tier | When                               | Scope                                                                                                                                                                                                                                      |
+| ---- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 0    | Cursor `postToolUse` after an edit | One file, cheap (≤ ~3 s target). Prettier is `--check` only (never `--write`); the agent must run `pnpm exec prettier --write <file>` or fix by hand. `markdownlint` runs on `.md` including `README.md` (frontmatter still skips README). |
+| 1    | Agent `stop` / pre-commit          | Changed paths; parallel; all failures reported                                                                                                                                                                                             |
+| 2    | pre-push / CI                      | Everything on all files, then one build, then e2e on that build                                                                                                                                                                            |
 
 Package scripts: `pnpm run check:commit` → tier 1 (`--git-staged --fallback-all`, used by Husky pre-commit); `pnpm run check:light` → `--profile=light` (legacy light set, full repo, no build/e2e); `pnpm run check` → tier 2 (pre-push and CI).
 

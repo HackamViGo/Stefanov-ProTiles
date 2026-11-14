@@ -16,7 +16,7 @@ related:
   - images-and-media.md
 ---
 
-# Content editing guide
+## Content editing guide
 
 For **editors and copywriters**: change site text here, not in `.tsx` files or TypeScript under `src/logic/`.
 

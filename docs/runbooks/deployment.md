@@ -12,7 +12,7 @@ related:
   - ../standards/contributing.md
 ---
 
-# Build and deployment
+## Build and deployment
 
 ## What the repository documents
 

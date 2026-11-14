@@ -13,7 +13,7 @@ related:
   - ../decisions/ADR-0003-src-layer-architecture.md
 ---
 
-# Error handling
+## Error handling
 
 A function that can throw documents each error with `@throws`, one entry per error. The tag rules are in `tsdoc.md`.
 

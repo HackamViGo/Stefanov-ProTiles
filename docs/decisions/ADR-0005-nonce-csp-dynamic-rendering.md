@@ -14,7 +14,7 @@ related:
   - ../standards/testing.md
 ---
 
-# Per-request CSP nonces via proxy — all public routes dynamic
+## Per-request CSP nonces via proxy — all public routes dynamic
 
 ## Context
 

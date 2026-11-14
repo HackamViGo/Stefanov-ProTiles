@@ -23,7 +23,7 @@ related:
   - ../standards/testing.md
 ---
 
-# src/ layer architecture — slugs, site, shared, and exceptions
+## src/ layer architecture — slugs, site, shared, and exceptions
 
 ## Context
 

@@ -10,11 +10,11 @@ related_artefacts:
   - ../../.artefacts/ui-calculator-inquiry-atomic-violations.md
 ---
 
-# Calculator four URLs — implementation plan (TDD)
+## Calculator four URLs — implementation plan (TDD)
 
 Evolve existing calculator: **5 pages**, shared stacks. Pricing via `list-of-prices.json` → logic → contracts → page.
 
-**Audits (must align):** [.artefacts/calculator-ui-component-maps.md](../../.artefacts/calculator-ui-component-maps.md), [.artefacts/ui-calculator-inquiry-atomic-violations.md](../../.artefacts/ui-calculator-inquiry-atomic-violations.md).
+**Audits (must align):** `../../.artefacts/calculator-ui-component-maps.md`, `../../.artefacts/ui-calculator-inquiry-atomic-violations.md` (**local snapshot, gitignored** — not on a fresh clone).
 
 ---
 
@@ -140,7 +140,7 @@ Not “10 molecules at any cost” — **quality merges** per audit.
 | OptionCardMain                  | into **CalculatorOptionCard**                                                                    | ≤105                              |
 | QuantityCardMeta                | into **QuantityCard**                                                                            | ≤105                              |
 | CategoryIcon                    | into **CalculatorCategoryCard**                                                                  | ≤105                              |
-| Step types                      | **contracts/calculator/** (fix H2), not hook import in UI types file                             |
+| Step types                      | **contracts/calculator/** (fix H2), not hook import in UI types file                             | —                                 |
 | loadCalculatorPage              | **loadCalculatorHub** + **loadCalculatorBranchPage**                                             | logic ≤200 each                   |
 | Optional: motion + stepDom      | **calculatorFlowStepEffects.ts** one file                                                        | must end ≤105 or keep 2 files     |
 

@@ -16,7 +16,7 @@ applies_to:
   ]
 ---
 
-# Security and privacy — 2026-11-13
+## Security and privacy — 2026-11-13
 
 Parent agent: Phase 0–6 axis audit. Parallel audit slices; fixes in working tree (no commit). Parent-verified after `pnpm run check` (run at end of session).
 

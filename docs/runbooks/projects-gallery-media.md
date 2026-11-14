@@ -13,7 +13,7 @@ related:
   - ../plan/projects-three-layer-gallery.md
 ---
 
-# Projects gallery — copy and media
+## Projects gallery — copy and media
 
 Use this runbook when you **change project gallery images**, **add a gallery collection**, or **edit gallery copy** on `/projects`. You do **not** need to read the React tree for routine editorial work.
 

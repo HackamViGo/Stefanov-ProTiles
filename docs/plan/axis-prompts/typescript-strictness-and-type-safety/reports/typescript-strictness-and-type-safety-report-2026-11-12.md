@@ -8,7 +8,7 @@ updated: 2026-11-12
 owner: agent
 ---
 
-# TypeScript strictness and type safety — 2026-11-12
+## TypeScript strictness and type safety — 2026-11-12
 
 ## Executive summary
 

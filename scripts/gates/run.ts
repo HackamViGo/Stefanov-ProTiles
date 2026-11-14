@@ -152,6 +152,7 @@ function buildInvocation(
     "stylelint",
     "json-parse",
     "frontmatter-file",
+    "markdownlint",
     "vitest-related",
     "vitest-file",
   ]);

@@ -13,7 +13,7 @@ related:
   - ../standards/eslint-size-limits.md
 ---
 
-# Calculator shared stack — optimization plan
+## Calculator shared stack — optimization plan
 
 **Status:** Deprecated — Phases A–C implemented; superseded by [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md) for policy and `docs/plan/calculator-shared-stack-optimization-checklist.md` for open items.  
 **Scope:** Shared calculator code used by all flows (`bathroom`, `interior`, `exterior`, `staircase`)  
@@ -33,7 +33,7 @@ related:
 | Atomic Design, no barrels                             | One component per file; direct imports                                                       | Merges are selective; no `index.ts`                                                                           |
 | 400-file project, maintainable long term              | Fewer meaningless files, clearer ownership                                                   | Hook graph simplification + documented folder limits                                                          |
 
-**Explicit non-goals**
+### Explicit non-goals
 
 - Do not claim “49 saved files” from limit changes alone (measured **0** files between old/new molecule/organism bands today).
 - Do not add `interior/`, `exterior/`, `staircase/` folders under `src/components` or `src/hooks`.
@@ -54,7 +54,7 @@ ESLint line count: `skipBlankLines: true`, `skipComments: true` (same as product
 | `src/site/calculator/**`                 | 14        | 53  | 189 | 189 (`buildFlowViewModel.ts`)          | 3                   | **200** (max + 10; p95 = max)                                   |
 | `src/contracts/calculator/**`            | 24        | 33  | 196 | 244 (`estimateFlowCollect.ts`)         | 13                  | **255** (max + 10; p95 file `estimateFlowMaterialize.ts` @ 196) |
 
-**Conclusions baked into the plan**
+### Conclusions baked into the plan
 
 1. **File-level molecule limit (100) did not force** today’s split (max molecule 97 on `CalculatorStep.tsx`, median 41). Raising molecule cap alone **does not remove files**.
 2. **`max-lines-per-function: 60` on `.ts`** did shape **logic** (`site`/`contracts` multi-function files; some hook layering). Shared calculator hooks should get a **modest function cap increase** in that glob only.
@@ -149,7 +149,7 @@ Apply as **additional** `defineConfig` blocks **after** existing architecture `s
 | **Replace duplicate UI**  | `ChoiceCard.tsx` + `ToggleCard.tsx` → one `OptionSelectCard.tsx` (or `CalculatorOptionCard`) with `variant: 'choice' \| 'toggle'`         | 26 + 24                      | Same layout; differs by `mode` / handler prop  | DRY                                                                                    |
 | **Inline or delete**      | `calculatorFlowRecord.ts` (`omitStringKey` / `omitNumberKey`)                                                                             | 24                           | Only used from `useCalculatorFlowQuantity.ts`  | YAGNI                                                                                  |
 
-**Keep separate (with reasons)**
+### Keep separate (with reasons)
 
 | Keep                                                           | Reason                                                                                    |
 | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |

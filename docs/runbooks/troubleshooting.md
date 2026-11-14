@@ -12,7 +12,7 @@ related:
   - ../guides/images-and-media.md
 ---
 
-# Troubleshooting
+## Troubleshooting
 
 ## TypeScript: Next.js route types missing
 

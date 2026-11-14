@@ -8,7 +8,7 @@ updated: 2026-11-14
 owner: human
 ---
 
-# Owner action: `scripts/check-next-typescript.ts` file args (optional)
+## Owner action: `scripts/check-next-typescript.ts` file args (optional)
 
 Protected gate script. **Not required** for orchestration to ship: tier 1 already skips `check:next-typescript` unless `src/app/**` or a `"use client"` file changed; tier 2 always runs the full check (~94 s).
 

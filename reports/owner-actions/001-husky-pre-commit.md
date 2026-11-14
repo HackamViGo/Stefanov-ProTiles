@@ -8,7 +8,7 @@ updated: 2026-11-14
 owner: human
 ---
 
-# Owner action: `.husky/pre-commit`
+## Owner action: `.husky/pre-commit`
 
 Agents cannot edit Husky (safeguard). Replace the file contents with:
 

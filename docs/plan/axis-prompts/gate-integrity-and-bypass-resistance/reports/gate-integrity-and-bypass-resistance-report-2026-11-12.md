@@ -16,7 +16,7 @@ applies_to:
   ]
 ---
 
-# Gate integrity and bypass resistance — 2026-11-12
+## Gate integrity and bypass resistance — 2026-11-12
 
 Parent agent: orchestrated parallel audit slices (GATE-INV, GATE-ALLOW, GATE-REGISTRY, GATE-DETECT, GATE-EVADE, GATE-AGENT), consolidated findings, implemented fixes in-scope, re-signed test manifest (owner key on machine), verified `pnpm run check` (exit 0).
 

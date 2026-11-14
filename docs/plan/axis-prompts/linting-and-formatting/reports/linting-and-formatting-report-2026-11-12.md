@@ -9,7 +9,7 @@ applies_to: ["**"]
 owner: agent
 ---
 
-# Linting and formatting — 2026-11-12
+## Linting and formatting — 2026-11-12
 
 Parent verification after Phases 0–6. **No git commit or push.** Working tree contains fixes and this report.
 

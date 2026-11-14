@@ -8,7 +8,7 @@ updated: 2026-11-14
 owner: human
 ---
 
-# Owner action: `.github/workflows/quality-gate.yml`
+## Owner action: `.github/workflows/quality-gate.yml`
 
 Agents cannot edit GitHub workflows (safeguard). Keep checkout, pnpm, Node, install, and Playwright install steps. Replace the two quality steps with a single step:
 

@@ -8,7 +8,7 @@ updated: 2026-11-13
 owner: agent
 ---
 
-# Testing and coverage — axis report (2026-11-13)
+## Testing and coverage — axis report (2026-11-13)
 
 **Status:** Fixes applied in working tree; `pnpm run check:light` verified after Playwright/e2e adjustments. Full `pnpm run check` (includes build + `test:e2e`) should be re-run locally before merge.
 

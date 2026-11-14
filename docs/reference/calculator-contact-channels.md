@@ -12,7 +12,7 @@ related:
   - ../../src/logic/contacts/readPublicContact.ts
 ---
 
-# Calculator final screen — contact channel links
+## Calculator final screen — contact channel links
 
 Research for **T10** (Q9): how to open WhatsApp, Viber, and phone from the calculator final screen with a server-trusted summary. Email is deferred until a business domain exists.
 
@@ -33,7 +33,7 @@ Research for **T10** (Q9): how to open WhatsApp, Viber, and phone from the calcu
 | Pre-filled message          | `https://wa.me/<digits>?text=<urlencodedtext>`                                             |
 | Message only (pick contact) | `https://wa.me/?text=<urlencodedtext>`                                                     |
 
-**Implementation notes**
+### Implementation notes
 
 - Build `text` with `encodeURIComponent(summaryBg)` in the browser or when assembling href in a client hook.
 - Summary should match server recompute output (same strings as inquiry append), not the raw client total.

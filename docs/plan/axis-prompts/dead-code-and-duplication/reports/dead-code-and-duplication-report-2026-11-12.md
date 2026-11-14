@@ -18,7 +18,7 @@ applies_to:
   ]
 ---
 
-# Dead code and duplication — 2026-11-12
+## Dead code and duplication — 2026-11-12
 
 Parent agent: Phases 0–6 axis audit. Parallel audit slices; fixes without gate weakening; parent-verified `pnpm run check` (exit 0).
 

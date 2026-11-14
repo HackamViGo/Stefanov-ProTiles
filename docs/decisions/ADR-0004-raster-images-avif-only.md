@@ -13,7 +13,7 @@ related:
   - ../plan/projects-three-layer-gallery.md
 ---
 
-# Raster product images — AVIF only in the repository
+## Raster product images — AVIF only in the repository
 
 ## Context
 

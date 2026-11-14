@@ -22,7 +22,7 @@ related:
   - project.config.json
 ---
 
-# Tree
+## Tree
 
 What **belongs** in each folder — not a live file list. Route paths and JSON paths are canonical in [`project.config.json`](project.config.json).
 
@@ -32,7 +32,7 @@ The page is the seam. It calls Logic (which reads Data) and fills the template. 
 
 Excluded from this tree: `node_modules/`, `.next/`, `.git/`, coverage and build caches.
 
-```
+```text
 .
 ├── content/                              Data — nine route folders + site/ (see ADR-0002); Bulgarian copy, numbers, URLs only
 │   ├── site/                             shared chrome JSON (site-meta, nav, catalog, …)
