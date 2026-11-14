@@ -1,3 +1,1 @@
-pnpm run check:light
-pnpm exec tsx scripts/validate-frontmatter.ts
-pnpm run build
+pnpm exec tsx scripts/gates/run.ts --tier=2
