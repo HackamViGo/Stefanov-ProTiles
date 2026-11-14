@@ -1731,3 +1731,49 @@
 - **Blocked reason:** Промпт 20 още работи.
 
 ---
+
+---
+
+<!-- REMEDIATION-01 (repository hygiene) status — 2026-11-14; append-only; original HYGIENE-00x bodies above unchanged -->
+
+### [HYGIENE-001] status 2026-11-14 — still open
+
+- **Axis:** Repository hygiene, configuration and environment
+- **Type:** TECH_DEBT
+- **Severity:** LOW
+- **Complexity:** S
+- **Location:** `public/media/service-*.jpg` (5 tracked); evidence in `reports/remediation-01-report-2026-11-14.md`
+- **Problem:** Zero runtime references confirmed (`content/`, `src/`, `public/` text, `next.config.ts`); files remain tracked.
+- **Required Action:** Owner explicit delete approval, then `reports/owner-actions/006-hygiene-001-delete-service-jpgs.md`.
+- **Dependencies:** None (DEAD-002 owns other orphan media)
+- **Blocked reason:** AGENTS.md — do not delete `public/` without explicit owner request; no approval in this run.
+
+---
+
+### [HYGIENE-002] status 2026-11-14 — resolved in tree
+
+- **Axis:** Repository hygiene, configuration and environment
+- **Type:** INCOMPLETE
+- **Severity:** HIGH
+- **Complexity:** M
+- **Location:** `src/logic/contacts/deliverInquiryWebhook.ts`, `processInquiry.ts`
+- **Problem:** Original record described missing POST; parent re-verified HTTPS POST + timeout + 502/504 and processInquiry wiring (SEC-017).
+- **Required Action:** None for hygiene code. Residuals: SEC-016 (prod env), TEST-003 (testing axis).
+- **Dependencies:** SEC-016, TEST-003
+- **Evidence:** `deliverInquiryWebhook.ts` POST; `pnpm` unit file `tests/logic/contacts/deliverInquiryWebhook.test.ts` present. Report: `reports/remediation-01-report-2026-11-14.md`.
+
+---
+
+### [HYGIENE-003] status 2026-11-14 — resolved
+
+- **Axis:** Repository hygiene, configuration and environment
+- **Type:** TECH_DEBT
+- **Severity:** MEDIUM
+- **Complexity:** M
+- **Location:** tracked `*.md` markdown links; regression `tests/audit/gitignoredMarkdownLinks.test.ts`
+- **Problem:** Markdown `](...plan/archive/...)` links were already cleared (2026-11-12). Parent: `git ls-files | grep -c plan/archive` = 0; no markdown links to `plan/archive`. Fixed remaining `.artefacts/` markdown links in `docs/plan/calculator-four-url-greenfield.md`.
+- **Required Action:** Owner `reports/owner-actions/007-test-registry-approve-gitignored-md-links.md` so the new audit test enters the registry. DEAD-007 owns YAML `related:` → archive.
+- **Dependencies:** DEAD-007 (frontmatter `related:` only); test registry owner key
+- **Evidence:** `reports/remediation-01-report-2026-11-14.md`; red proof `.tmp/hygiene-003-red-proof/`.
+
+---

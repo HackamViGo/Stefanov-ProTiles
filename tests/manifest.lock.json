@@ -32,6 +32,11 @@
       "added": "2026-11-10"
     },
     {
+      "path": "tests/audit/gitignoredMarkdownLinks.test.ts",
+      "sha256": "a077b25170471375e4d4023d36f0c6fd27baadfaec760a4d9cd9fb19d0b64792",
+      "added": "2026-11-14"
+    },
+    {
       "path": "tests/audit/gitignorePolicy.test.ts",
       "sha256": "cb9724dbd2f7d30e24bfbe54fdf624d186aea4a48f9a008c1d0142b60290d143",
       "added": "2026-11-09"
@@ -463,7 +468,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-14T14:18:43.685Z",
-    "reason": "Add markdownlint gate; README included, frontmatter exempt unchanged"
+    "approvedAt": "2026-11-14T14:38:10.513Z",
+    "reason": "Add audit test gitignoredMarkdownLinks: block tracked markdown links into gitignored local-only trees (HYGIENE-003)"
   }
 }
