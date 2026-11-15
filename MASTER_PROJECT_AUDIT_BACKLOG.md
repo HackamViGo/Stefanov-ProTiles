@@ -1777,3 +1777,92 @@
 - **Evidence:** `reports/remediation-01-report-2026-11-14.md`; red proof `.tmp/hygiene-003-red-proof/`.
 
 ---
+
+---
+
+<!-- REMEDIATION-02 (linting and formatting) status — 2026-11-15; append-only; original LINT-00x bodies above unchanged -->
+
+### [LINT-002] status 2026-11-15 — resolved
+
+- **Axis:** Linting and formatting
+- **Type:** TECH_DEBT
+- **Severity:** MEDIUM
+- **Complexity:** L
+- **Location:** `scripts/validate-frontmatter.ts`, `scripts/frontmatter/**`, `docs/schemas/*.schema.yaml`
+- **Problem:** Schemas claimed consumption but validation was inline; two-way `related` lived only in `check-tsdoc`.
+- **Required Action:** Done in tree — schema-driven validation without `ajv`; related in full + tier-0 frontmatter. Residual: apply `reports/owner-actions/008-check-frontmatter-staged-repoRoot.md` (protected staged helper).
+- **Dependencies:** None for core fix; GATE-006 remains owner trade-off for `check:light`
+- **Evidence:** `pnpm run check:frontmatter` 62 files 0 failures; vitest `validateFrontmatter.test.ts` 8 pass; report `reports/remediation-02-report-2026-11-15.md`; kb:c890b338-c18b-4ba0-aa4d-8bd2641b9e32
+
+---
+
+### [LINT-003] status 2026-11-15 — resolved
+
+- **Axis:** Linting and formatting
+- **Type:** TECH_DEBT
+- **Severity:** LOW
+- **Complexity:** S
+- **Location:** `scripts/check-bypass-annotations.ts`
+- **Problem:** Bypass scan omitted `tests/` (historical).
+- **Required Action:** None — verify only.
+- **Dependencies:** None
+- **Evidence:** `SCAN_ROOTS = ["src", "scripts", "tests"]` at line 9; report `reports/remediation-02-report-2026-11-15.md`
+
+---
+
+### [LINT-004] status 2026-11-15 — resolved
+
+- **Axis:** Linting and formatting
+- **Type:** TECH_DEBT
+- **Severity:** LOW
+- **Complexity:** M
+- **Location:** `tests/gates/eslintSizeLimitsContract.test.ts`, `eslint.config.mjs` (read-only), `docs/standards/eslint-size-limits.md`
+- **Problem:** Prior gate checked a subset of size strings.
+- **Required Action:** Done — new contract test locks file/function/projects/complexity tuples + override order; mutation-in-copy proof.
+- **Dependencies:** None
+- **Evidence:** vitest 4 pass; parent mutation `200`→`199` fails equality; registry approve for new test; report `reports/remediation-02-report-2026-11-15.md`
+
+---
+
+### [LINT-005] status 2026-11-15 — resolved
+
+- **Axis:** Linting and formatting
+- **Type:** INCOMPLETE
+- **Severity:** MEDIUM
+- **Complexity:** M
+- **Location:** `.github/workflows/quality-gate.yml`
+- **Problem:** No remote CI historically.
+- **Required Action:** None in repo — workflow runs `scripts/gates/run.ts --tier=2`. Residual: GitHub branch ruleset (owner).
+- **Dependencies:** GitHub repo settings
+- **Evidence:** workflow line 43; report `reports/remediation-02-report-2026-11-15.md`
+- **Blocked reason:** (residual only) Owner must require the workflow status check in GitHub; not verifiable from the working tree alone.
+
+---
+
+### [LINT-006] status 2026-11-15 — resolved
+
+- **Axis:** Linting and formatting
+- **Type:** TECH_DEBT
+- **Severity:** LOW
+- **Complexity:** S
+- **Location:** `docs/plan/calculator-shared-stack-optimization-plan.md`
+- **Problem:** Plan cited obsolete caps.
+- **Required Action:** None — verify only (`status: deprecated` + superseded by ADR-0001).
+- **Dependencies:** None
+- **Evidence:** frontmatter `status: deprecated`; body line 18 Status Deprecated superseded by ADR-0001; report `reports/remediation-02-report-2026-11-15.md`
+
+---
+
+### [LINT-007] status 2026-11-15 — resolved
+
+- **Axis:** Linting and formatting
+- **Type:** TECH_DEBT
+- **Severity:** LOW
+- **Complexity:** S
+- **Location:** `docs/standards/contributing.md`, `docs/runbooks/setup.md`
+- **Problem:** EditorConfig not mentioned for contributors.
+- **Required Action:** Done — one line in setup + optional extension; one line in contributing.
+- **Dependencies:** None
+- **Evidence:** `rg -i editorconfig` on both files; report `reports/remediation-02-report-2026-11-15.md`
+
+---

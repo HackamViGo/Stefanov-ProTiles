@@ -38,7 +38,6 @@
     "check:tsdoc": "node scripts/check-tsdoc.ts",
     "test:tsdoc": "vitest run tests/check-tsdoc",
     "check:frontmatter": "tsx scripts/validate-frontmatter.ts",
-    "check:frontmatter-staged": "tsx scripts/check-frontmatter-staged.ts",
     "check:content-layout": "tsx scripts/check-content-layout.ts",
     "check:app-routes": "tsx scripts/check-app-routes.ts",
     "check:layout-shell": "tsx scripts/check-layout-shell.ts",

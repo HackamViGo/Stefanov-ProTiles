@@ -8,6 +8,17 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
 
+import { applyJsonSchemaSubset } from "./frontmatter/applyJsonSchemaSubset";
+import { checkOutgoingRelatedBacklinks } from "./frontmatter/checkRelatedBacklinks";
+import { isFrontmatterExempt } from "./frontmatter/exemptions";
+import {
+  defaultSchemasDir,
+  loadFrontmatterSchema,
+  resolveSchemaPath,
+} from "./frontmatter/loadKindSchema";
+
+export { isFrontmatterExempt } from "./frontmatter/exemptions";
+
 const SKIP_DIRS = new Set([
   ".git",
   ".next",
@@ -21,51 +32,13 @@ const SKIP_DIRS = new Set([
   ".superpowers",
 ]);
 
-/** Local-only plan snapshots (root `.gitignore` → `docs/plan/archive/`). */
-const DOCS_PLAN_ARCHIVE = "docs/plan/archive/";
-
-const REQUIRED = [
-  "kind",
-  "id",
-  "title",
-  "status",
-  "created",
-  "updated",
-] as const;
-
-const KINDS = new Set([
-  "index",
-  "standard",
-  "architecture",
-  "decision",
-  "component",
-  "contract",
-  "command",
-  "runbook",
-]);
-
-const STATUSES = new Set(["draft", "active", "deprecated"]);
-const DATE = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
-const ID = /^[a-z0-9-]+$/;
-/** @see docs/schemas/decision.schema.yaml — `id` is `ADR-NNNN`, not kebab-case. */
-const ADR_ID = /^ADR-[0-9]{4}$/;
-
-/**
- * Returns true when a repo-relative `.md` path is exempt from frontmatter checks.
- *
- * @param rel - Forward-slash path relative to repo root.
- * @returns Whether frontmatter validation is skipped for this path.
- */
-export function isFrontmatterExempt(rel: string): boolean {
-  if (rel === "AGENTS.md") return true;
-  if (rel === "MASTER_PROJECT_AUDIT_BACKLOG.md") return true;
-  if (path.basename(rel) === "README.md") return true;
-  if (rel === ".cursor" || rel.startsWith(".cursor/")) return true;
-  if (rel === ".artefacts" || rel.startsWith(".artefacts/")) return true;
-  return (
-    rel === DOCS_PLAN_ARCHIVE.slice(0, -1) || rel.startsWith(DOCS_PLAN_ARCHIVE)
-  );
-}
+/** Options for schema path and two-way related checks. */
+export type ValidateFrontmatterOptions = {
+  /** Repository root; when set, reciprocal `related` is checked. */
+  repoRoot?: string;
+  /** Override schemas directory (defaults to `<repoRoot|cwd>/docs/schemas`). */
+  schemasDir?: string;
+};
 
 function walk(dir: string): string[] {
   if (!fs.existsSync(dir)) return [];
@@ -84,11 +57,20 @@ function walk(dir: string): string[] {
 /**
  * Validates frontmatter for one markdown file and returns error messages.
  *
+ * Applies `docs/schemas/<kind>.schema.yaml` when that file exists, otherwise
+ * `document.schema.yaml`. When `options.repoRoot` is set, also checks that
+ * outgoing `.md` `related` entries have reciprocal backlinks.
+ *
  * @param rel - Repo-relative forward-slash path.
  * @param text - Full file body.
+ * @param options - Schema directory and optional related check root.
  * @returns Issues (empty when valid).
  */
-export function validateFrontmatterText(rel: string, text: string): string[] {
+export function validateFrontmatterText(
+  rel: string,
+  text: string,
+  options: ValidateFrontmatterOptions = {},
+): string[] {
   const errors: string[] = [];
 
   const push = (message: string): void => {
@@ -120,50 +102,30 @@ export function validateFrontmatterText(rel: string, text: string): string[] {
   }
 
   const record = data as Record<string, unknown>;
+  const schemasDir =
+    options.schemasDir ?? defaultSchemasDir(options.repoRoot ?? process.cwd());
 
-  for (const key of REQUIRED) {
-    if (!(key in record)) {
-      push(`missing required field "${key}"`);
-      continue;
+  try {
+    const schemaPath = resolveSchemaPath(schemasDir, record["kind"]);
+    const schema = loadFrontmatterSchema(schemaPath);
+    for (const message of applyJsonSchemaSubset(record, schema)) {
+      push(message);
     }
-    const value = record[key];
-    if (typeof value !== "string" || value.trim().length === 0) {
-      push(`field "${key}" must be a non-empty string`);
-    }
+  } catch (cause) {
+    push(`schema load failed: ${String(cause)}`);
+    return errors;
   }
 
-  const kind = record["kind"];
-  if (typeof kind === "string" && !KINDS.has(kind)) {
-    push(`invalid kind "${kind}"`);
-  }
-
-  const id = record["id"];
-  if (typeof id === "string") {
-    const kindForId = record["kind"];
-    const idOk = ID.test(id) || (kindForId === "decision" && ADR_ID.test(id));
-    if (!idOk) {
-      push(
-        kindForId === "decision"
-          ? `invalid id "${id}" (expected kebab-case slug or ADR-NNNN for kind decision)`
-          : `invalid id "${id}" (expected kebab-case slug)`,
+  if (options.repoRoot !== undefined) {
+    const related = record["related"];
+    const relatedEntries = Array.isArray(related)
+      ? related.filter((item): item is string => typeof item === "string")
+      : [];
+    if (relatedEntries.length > 0) {
+      errors.push(
+        ...checkOutgoingRelatedBacklinks(options.repoRoot, rel, relatedEntries),
       );
     }
-  }
-
-  const status = record["status"];
-  if (typeof status === "string" && !STATUSES.has(status)) {
-    push(`invalid status "${status}"`);
-  }
-
-  for (const key of ["created", "updated"] as const) {
-    const value = record[key];
-    if (typeof value === "string" && !DATE.test(value)) {
-      push(`invalid ${key} "${value}" (expected YYYY-MM-DD)`);
-    }
-  }
-
-  if (record["related"] !== undefined && !Array.isArray(record["related"])) {
-    push("related must be an array when present");
   }
 
   return errors;
@@ -181,6 +143,7 @@ export function collectFrontmatterIssues(repoRoot: string): {
 } {
   const errors: string[] = [];
   let checked = 0;
+  const schemasDir = defaultSchemasDir(repoRoot);
 
   for (const file of walk(repoRoot)) {
     if (path.extname(file) !== ".md") continue;
@@ -188,7 +151,9 @@ export function collectFrontmatterIssues(repoRoot: string): {
     if (isFrontmatterExempt(rel)) continue;
     checked += 1;
     const text = fs.readFileSync(file, "utf8");
-    errors.push(...validateFrontmatterText(rel, text));
+    errors.push(
+      ...validateFrontmatterText(rel, text, { repoRoot, schemasDir }),
+    );
   }
 
   return { checked, errors };

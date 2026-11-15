@@ -1,10 +1,10 @@
 ---
-kind: runbook
+kind: standard
 id: calculator-four-url-greenfield
 title: "Calculator four URLs — implementation plan"
 status: draft
 created: 2026-11-10
-updated: 2026-11-10
+updated: 2026-11-15
 related_artefacts:
   - ../../.artefacts/calculator-ui-component-maps.md
   - ../../.artefacts/ui-calculator-inquiry-atomic-violations.md

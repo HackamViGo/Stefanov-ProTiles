@@ -66,10 +66,11 @@ pnpm run check        # lint pipeline + full build
 
 ## Editor setup (VS Code / Cursor)
 
-**`.vscode/` is gitignored** so editor preferences stay on each machine; a fresh clone does not ship workspace settings. Install these extensions locally:
+**`.vscode/` is gitignored** so editor preferences stay on each machine; a fresh clone does not ship workspace settings. The repo root [`.editorconfig`](../../.editorconfig) enforces UTF-8, LF line endings, and 2-space indentation (`[*.md]` does not trim trailing whitespace). Install these extensions locally:
 
 - **ESLint** (`dbaeumer.vscode-eslint`) — flat config in `eslint.config.mjs` (`eslint.useFlatConfig`: true)
 - **Prettier** (`esbenp.prettier-vscode`) — requires [`.prettierrc.json`](../../.prettierrc.json)
+- **EditorConfig for VS Code** (`editorconfig.editorconfig`) — optional; applies [`.editorconfig`](../../.editorconfig) in the editor (Prettier still runs on save if configured).
 - **Stylelint** (`stylelint.vscode-stylelint`) — site CSS under `src/ui/CSS/`
 - **Tailwind CSS IntelliSense** (`bradlc.vscode-tailwindcss`) — entry [`src/ui/CSS/globals.css`](../../src/ui/CSS/globals.css) (imported from [`src/app/layout.tsx`](../../src/app/layout.tsx))
 

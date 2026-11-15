@@ -33,7 +33,7 @@ export function checkFrontmatterFiles(
       continue;
     }
     const text = fs.readFileSync(abs, "utf8");
-    errors.push(...validateFrontmatterText(rel, text));
+    errors.push(...validateFrontmatterText(rel, text, { repoRoot }));
     checked += 1;
   }
 

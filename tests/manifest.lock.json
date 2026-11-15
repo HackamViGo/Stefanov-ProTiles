@@ -207,9 +207,9 @@
       "added": "2026-11-10"
     },
     {
-      "path": "tests/gates/frontmatterStaged.test.ts",
-      "sha256": "12be0b1d07c8b73b3bc98dca59f0d627ff66425cd49d842f647669be80a13fa2",
-      "added": "2026-11-12"
+      "path": "tests/gates/eslintSizeLimitsContract.test.ts",
+      "sha256": "ea606f66b0ad76401ea6ca6caafc51805b88c3546b91a4bc511eb6052884dca6",
+      "added": "2026-11-15"
     },
     {
       "path": "tests/gates/gateOrchestrationRegistry.test.ts",
@@ -268,7 +268,7 @@
     },
     {
       "path": "tests/gates/validateFrontmatter.test.ts",
-      "sha256": "9e7d464c7fced48dd5c4fa0fc82a5c4399b5a68195097f73a0f42a8fac1dc890",
+      "sha256": "c73f2c763ab2c33b408c5d8d77b0efaba401c9fd534381acc15e2468e514a3cb",
       "added": "2026-11-10"
     },
     {
@@ -468,7 +468,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-14T14:40:59.642Z",
-    "reason": "Dedupe markdownHrefPaths helper used by gitignoredMarkdownLinks and setupRunbookLinks tests (jscpd)"
+    "approvedAt": "2026-11-15T00:50:38.036Z",
+    "reason": "Remove obsolete frontmatterStaged.test.ts after deleting check-frontmatter-staged.ts"
   }
 }
