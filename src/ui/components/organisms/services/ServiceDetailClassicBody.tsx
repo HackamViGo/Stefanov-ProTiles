@@ -5,6 +5,8 @@
 import type { ReactElement } from "react";
 import type { ServiceDetailPageViewModel } from "@/contracts/services/serviceDetailPage";
 import { Container } from "../../atoms/Container";
+import { MediaImage } from "../../atoms/MediaImage";
+import { BeforeAfterSlide } from "../../molecules/BeforeAfterSlide";
 import {
   ServiceDetailCta,
   ServiceDetailIntro,
@@ -12,23 +14,28 @@ import {
 } from "../../molecules/services/ServiceDetailBlocks";
 import { ServiceStoryVisual } from "../../molecules/services/ServiceStoryVisual";
 
+const STORY_COMPARE_WIDTH = 512;
+const STORY_COMPARE_HEIGHT = 683;
+
 type ServiceDetailBodyProps = Omit<
   ServiceDetailPageViewModel,
   "slug" | "chrome"
 >;
 
 /**
- * Renders copy with one sticky story photo.
+ * Renders copy with one sticky story photo or before/after box.
  *
- * @param props - Detail sections and story image.
+ * @param props - Detail sections and story visual.
  */
 export function ServiceDetailClassicBody(
   props: ServiceDetailBodyProps,
 ): ReactElement {
-  const { intro, sections, cta, storyImageSrc, storyImageAlt } = props;
+  const { intro, sections, cta, storyImageSrc, storyImageAlt, storyCompare } =
+    props;
   const hasStoryImage =
     storyImageSrc !== undefined && storyImageAlt !== undefined;
-  const layoutClass = hasStoryImage
+  const hasStoryColumn = hasStoryImage || storyCompare !== undefined;
+  const layoutClass = hasStoryColumn
     ? "about-us-story__layout"
     : "about-us-story__layout about-us-story__layout--text-only";
   return (
@@ -45,6 +52,33 @@ export function ServiceDetailClassicBody(
             ))}
             <ServiceDetailCta {...cta} />
           </div>
+          {storyCompare !== undefined ? (
+            <figure className="about-us-story__figure about-us-story__figure--compare">
+              <BeforeAfterSlide
+                sliderLabel={storyCompare.sliderLabel}
+                before={
+                  <MediaImage
+                    className="about-us-story__photo"
+                    src={storyCompare.beforeSrc}
+                    alt={storyCompare.beforeAlt}
+                    width={STORY_COMPARE_WIDTH}
+                    height={STORY_COMPARE_HEIGHT}
+                    tier="critical"
+                  />
+                }
+                after={
+                  <MediaImage
+                    className="about-us-story__photo"
+                    src={storyCompare.afterSrc}
+                    alt={storyCompare.afterAlt}
+                    width={STORY_COMPARE_WIDTH}
+                    height={STORY_COMPARE_HEIGHT}
+                    tier="critical"
+                  />
+                }
+              />
+            </figure>
+          ) : null}
           {hasStoryImage ? (
             <ServiceStoryVisual
               storyImageSrc={storyImageSrc}

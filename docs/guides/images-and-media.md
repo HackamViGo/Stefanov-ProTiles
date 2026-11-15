@@ -2,9 +2,9 @@
 kind: standard
 id: images-and-media
 title: "Images and media"
-status: draft
+status: active
 created: 2026-11-07
-updated: 2026-11-12
+updated: 2026-11-15
 owner: human
 applies_to: ["public/**", "content/**"]
 related:
@@ -22,19 +22,19 @@ related:
 
 Static assets for the public site are under **`public/media/`** (see `project.config.json` → `ui.media`).
 
-Scratch or QA images belong only under **`.tmp/`** — do not commit them (see [AGENTS.md](../AGENTS.md)).
+Scratch or QA images belong only under **`.tmp/`** — do not commit them (see [AGENTS.md](../../AGENTS.md)).
 
 ## Referencing images in content
 
 JSON fields such as `photoSrc` use **site-root paths**:
 
 ```json
-"photoSrc": "/media/hero-luxury-bathroom-tiles.jpg"
+"photoSrc": "/media/hero-luxury-bathroom-tiles.avif"
 ```
 
-The file on disk is `public/media/hero-luxury-bathroom-tiles.jpg`.
+The file on disk is `public/media/hero-luxury-bathroom-tiles.avif`.
 
-**Keep paths local.** The UI uses `next/image` in components like `Hero`, `ServiceCard`, and `ProcessSection`. [`next.config.ts`](../next.config.ts) does **not** define `images.remotePatterns`, so remote URLs will fail at build/runtime until configuration is added deliberately.
+**Keep paths local.** The UI uses `next/image` in components like `Hero`, `ServiceCard`, and `ProcessSection`. [`next.config.ts`](../../next.config.ts) does **not** define `images.remotePatterns`, so remote URLs will fail at build/runtime until configuration is added deliberately.
 
 ## Formats in use today
 
@@ -55,7 +55,7 @@ Registered collections:
 
 Optional **`cover.avif`** is the strip cover and is omitted from the masonry grid; otherwise the first sorted filename is the cover. Only **`.avif`** files count ([ADR-0004](../decisions/ADR-0004-raster-images-avif-only.md)).
 
-A manifest row without AVIF on disk does not render on `/projects`. **`/projects/<slug>`** is statically generated only when the folder has at least one AVIF.
+A manifest row without AVIF on disk does not render on `/projects`. **`/projects/<slug>`** is listed at build time via `generateStaticParams` when the folder has at least one AVIF; HTML remains dynamically rendered per [ADR-0005](../decisions/ADR-0005-nonce-csp-dynamic-rendering.md).
 
 Home teaser cards remain in [`content/projects/projects.json`](../../content/projects/projects.json) until product links them to manifest slugs (backlog).
 
@@ -63,10 +63,10 @@ Home teaser cards remain in [`content/projects/projects.json`](../../content/pro
 
 There is no automated rename gate. Existing files mix:
 
-- Descriptive kebab names: `service-bathroom-renovation.jpg`, `hero-luxury-bathroom-tiles.jpg`
-- Legacy or import names: `Interior.avif`, UUID-style `1fbd3525-15a6-4c38-8ec9-fb929175ff00.jpeg`
+- Descriptive kebab names: `service-bathroom-renovation.avif`, `hero-luxury-bathroom-tiles.jpg` (legacy)
+- Legacy or import names: `Interior.avif`, UUID-style names
 
-**Recommendation for new assets:** lowercase kebab-case + meaningful slug + correct extension, e.g. `service-waterproofing-detail.jpg`.
+**Recommendation for new product photos:** lowercase kebab-case + meaningful slug + **`.avif`**, e.g. `service-waterproofing-detail.avif`. Do not add new `.jpg` / `.png` / `.webp` product photos.
 
 After adding a file, update the matching `photoSrc` (or equivalent) in `content/*.json` and verify in `pnpm dev`.
 

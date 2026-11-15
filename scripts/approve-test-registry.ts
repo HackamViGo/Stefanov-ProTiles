@@ -1,17 +1,21 @@
 /**
- * @file owner workflow: refresh tests/manifest.lock.json and HMAC signature.
+ * @file owner workflow: refresh tests/manifest.lock.json and sign it with the owner private key.
  */
 
-import { createHmac } from "node:crypto";
 import { createInterface } from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   buildManifestFromDisk,
   listManifestDiskProblems,
+  listUnregisteredTests,
   manifestSignatureMatches,
-  resolveTestRegistryApproveKey,
+  publicKeyMatchesPrivate,
+  readTestRegistryPublicKey,
+  resolveTestRegistryPrivateKey,
+  signManifestBytes,
   writeManifestFile,
   writeSignature,
   type TestManifest,
@@ -45,11 +49,42 @@ async function promptLine(question: string): Promise<string> {
   }
 }
 
+function readOptional(path: string): Buffer | null {
+  try {
+    return readFileSync(path);
+  } catch {
+    return null;
+  }
+}
+
+function restoreOrRemove(path: string, bytes: Buffer | null): void {
+  if (bytes === null) {
+    try {
+      unlinkSync(path);
+    } catch {
+      // nothing to remove
+    }
+    return;
+  }
+  writeFileSync(path, bytes);
+}
+
 async function main(): Promise<void> {
-  const key = resolveTestRegistryApproveKey();
-  if (key === undefined) {
+  const privateKey = resolveTestRegistryPrivateKey();
+  if (privateKey === undefined) {
     console.error(
-      "test-registry: set TEST_REGISTRY_APPROVE_KEY or add .USER/test-registry-approve-key.txt",
+      "test-registry: owner private key not found — add .USER/test-registry-private-key.pem (or set TEST_REGISTRY_PRIVATE_KEY). Only the repo owner can approve.",
+    );
+    process.exit(1);
+  }
+
+  const publicKey = readTestRegistryPublicKey();
+  if (
+    publicKey === undefined ||
+    !publicKeyMatchesPrivate(privateKey, publicKey)
+  ) {
+    console.error(
+      "test-registry: private key does not match scripts/test-registry-public-key.pem",
     );
     process.exit(1);
   }
@@ -81,7 +116,8 @@ async function main(): Promise<void> {
     if (
       previous !== null &&
       listManifestDiskProblems(previous).length === 0 &&
-      manifestSignatureMatches(key)
+      listUnregisteredTests(previous).length === 0 &&
+      manifestSignatureMatches(publicKey)
     ) {
       process.stderr.write(
         "test-registry: manifest and signature already current (pass --reason= to re-sign)\n",
@@ -94,17 +130,37 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
+  const manifestFile = join(repoRoot, MANIFEST_PATH);
+  const sigFile = `${manifestFile}.sig`;
+  const oldManifestBytes = readOptional(manifestFile);
+  const oldSigBytes = readOptional(sigFile);
+
   const manifest = buildManifestFromDisk(previous, {
     approvedAt: new Date().toISOString(),
     reason,
   });
   writeManifestFile(manifest);
-  const manifestBytes = readFileSync(join(repoRoot, MANIFEST_PATH));
-  const digest = createHmac("sha256", key).update(manifestBytes).digest("hex");
-  writeSignature(digest);
+  const manifestBytes = readFileSync(manifestFile);
+  writeSignature(signManifestBytes(manifestBytes, privateKey));
 
   process.stderr.write(
-    `test-registry: wrote ${String(manifest.files.length)} entries and tests/manifest.lock.json.sig\n`,
+    "test-registry: running `pnpm run check` — the approval is kept only if it passes\n",
+  );
+  const gate = spawnSync("pnpm", ["run", "check"], {
+    cwd: repoRoot,
+    stdio: "inherit",
+  });
+  if (gate.status !== 0) {
+    restoreOrRemove(manifestFile, oldManifestBytes);
+    restoreOrRemove(sigFile, oldSigBytes);
+    console.error(
+      "test-registry: `pnpm run check` FAILED — approval rolled back (manifest and signature restored)",
+    );
+    process.exit(1);
+  }
+
+  process.stderr.write(
+    `test-registry: check passed; wrote ${String(manifest.files.length)} entries and tests/manifest.lock.json.sig\n`,
   );
 }
 

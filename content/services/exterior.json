@@ -8,11 +8,11 @@
   "storyImageAlt": "Тераса с хидроизолация и подложка — подготовка за плочки.",
   "zigzag": {
     "splitAfterSectionIndex": 0,
-    "secondStoryImageSrc": "/media/services/Exterior/20250925_131717.avif",
-    "secondStoryImageAlt": "Тераса с естествен камък и каменна облицовка.",
+    "secondStoryImageSrc": "/media/services/Exterior/Декинг.avif",
+    "secondStoryImageAlt": "Декинг на тераса — плочки, положени слой по слой.",
     "wideSecondBandImage": true,
-    "firstBandStackedImageSrc": "/media/services/Exterior/Декинг.avif",
-    "firstBandStackedImageAlt": "Декинг на тераса — плочки, положени слой по слой."
+    "firstBandStackedImageSrc": "/media/services/Exterior/20250925_131717.avif",
+    "firstBandStackedImageAlt": "Тераса с естествен камък и каменна облицовка."
   },
   "intro": {
     "paragraphs": [

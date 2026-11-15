@@ -1,5 +1,7 @@
 # Scripts
 
+- **Incident:** `stop-dev.mjs` with shebang before JSDoc → `check-tsdoc` missing `@file`; drop shebang (run via `node`), one-line `@file`, no `@type` casts
+
 ## Keep this folder tidy
 
 - **One concern → one folder** (or one root file if it is a single shared tool). Name the folder after what it does (`css-audit`, `content-audit`), not a vague word like `audit` or `utils`.
@@ -34,9 +36,13 @@ Standalone TSDoc coverage check used by `pnpm run check:tsdoc` and `pnpm run che
 
 Runs the Next.js `tsconfig` TypeScript plugin (codes `71001`–`71011`), including client-entry serializable props (`71007`). Plain `tsc` and ESLint do not surface these; the IDE does. Wired into `check:light` via `pnpm run check:next-typescript`.
 
-### `validate-frontmatter.ts` (root)
+### `frontmatter/` + `validate-frontmatter.ts` (root)
 
-Requires frontmatter on every repo `.md` except `AGENTS.md`, `README.md`, `.cursor/**`, and `.artefacts/**`: base shape from `document.schema.yaml`, then `docs/schemas/<kind>.schema.yaml` when that kind has a template pair. Run via `pnpm run check:frontmatter`.
+Requires frontmatter on every repo `.md` except `AGENTS.md`, `README.md`, `.cursor/**`, and `.artefacts/**`. Loads `docs/schemas/<kind>.schema.yaml` when present, else `document.schema.yaml`, and checks two-way `related` for `.md` targets. Helpers live in `frontmatter/`; CLI entry is root `validate-frontmatter.ts`. Run via `pnpm run check:frontmatter`.
+
+### `stop-dev.mjs` (root)
+
+Stops local Next.js / `pnpm run dev` processes for this repo (PID-based). Run via `pnpm stop`.
 
 ### `cursor-hooks/`
 
@@ -52,8 +58,4 @@ Fails on unallowlisted bypass comments in `src/`, `scripts/`, and `tests/`. The 
 
 ### `check-test-registry.ts` / `approve-test-registry.ts` (root)
 
-Inventory gate for `tests/**/*.test.ts` plus optional HMAC in `tests/manifest.lock.json.sig`. See [testing.md](../docs/standards/testing.md). Run via `pnpm run test:registry:check` and `pnpm run test:registry:approve` (owner key required).
-
-### `check-frontmatter-staged.ts` (root)
-
-Pre-commit helper: validates frontmatter only for **staged** `.md` files. Husky runs this after `check:light`. Full-repo pass: `pnpm run check:frontmatter`.
+Inventory gate for `tests/**/*.test.ts` plus an optional owner ed25519 signature in `tests/manifest.lock.json.sig` (verified with the committed public key; new tests need no approval). See [testing.md](../docs/standards/testing.md). Run via `pnpm run test:registry:check` and `pnpm run test:registry:approve` (owner private key required).

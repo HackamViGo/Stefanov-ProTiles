@@ -4,8 +4,13 @@
     "eyebrow": "УСЛУГА",
     "title": "Ремонт на баня"
   },
-  "storyImageSrc": "/media/services/bathroom-card.avif",
-  "storyImageAlt": "Баня с облицовка.",
+  "storyCompare": {
+    "beforeSrc": "/media/services/bathroom/before2-crop.avif",
+    "beforeAlt": "Баня преди ремонт — подготвени стени и инсталации.",
+    "afterSrc": "/media/services/bathroom/after.avif",
+    "afterAlt": "Баня с облицовка след ремонт.",
+    "sliderLabel": "Преди и след ремонта"
+  },
   "intro": {
     "paragraphs": [
       "Красивата баня не започва от плочките. Започва от това, което остава скрито под тях.",

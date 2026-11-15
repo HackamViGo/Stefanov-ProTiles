@@ -2,7 +2,7 @@
 kind: standard
 id: setup
 title: "Local development setup"
-status: draft
+status: active
 created: 2026-11-07
 updated: 2026-11-15
 owner: human
@@ -44,11 +44,11 @@ pnpm install
 1. Copy [`.env.example`](../../.env.example) to **`.env.local`** in the repo root.
 2. Set values as described below and in [standards/secrets.md](../standards/secrets.md).
 
-| Variable                    | Required?                                | Where it is read                                                                   |
-| --------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | No (contacts page hides values if empty) | `readPublicContactInfo()`                                                          |
-| `NEXT_PUBLIC_CONTACT_PHONE` | No                                       | same                                                                               |
-| `INQUIRY_WEBHOOK_URL`       | **Yes** for a working inquiry POST       | `processInquirySubmission()` — without it the API returns **503** `not_configured` |
+| Variable                    | Required?                                | Where it is read                                                                                       |
+| --------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | No (contacts page hides values if empty) | `readPublicContactInfo()`                                                                              |
+| `NEXT_PUBLIC_CONTACT_PHONE` | No                                       | same                                                                                                   |
+| `INQUIRY_WEBHOOK_URL`       | **Yes** for a working inquiry POST       | `processInquirySubmission()` → `deliverInquiryWebhook` HTTPS POST; without it **503** `not_configured` |
 
 Never commit real secrets. Types for these keys: [`src/env.d.ts`](../../src/env.d.ts). Tooling-only keys (test registry approval) are documented in [standards/testing.md](../standards/testing.md), not in `.env.example`.
 
@@ -66,10 +66,11 @@ pnpm run check        # lint pipeline + full build
 
 ## Editor setup (VS Code / Cursor)
 
-**`.vscode/` is gitignored** so editor preferences stay on each machine; a fresh clone does not ship workspace settings. Install these extensions locally:
+**`.vscode/` is gitignored** so editor preferences stay on each machine; a fresh clone does not ship workspace settings. The repo root [`.editorconfig`](../../.editorconfig) enforces UTF-8, LF line endings, and 2-space indentation (`[*.md]` does not trim trailing whitespace). Install these extensions locally:
 
 - **ESLint** (`dbaeumer.vscode-eslint`) — flat config in `eslint.config.mjs` (`eslint.useFlatConfig`: true)
 - **Prettier** (`esbenp.prettier-vscode`) — requires [`.prettierrc.json`](../../.prettierrc.json)
+- **EditorConfig for VS Code** (`editorconfig.editorconfig`) — optional; applies [`.editorconfig`](../../.editorconfig) in the editor (Prettier still runs on save if configured).
 - **Stylelint** (`stylelint.vscode-stylelint`) — site CSS under `src/ui/CSS/`
 - **Tailwind CSS IntelliSense** (`bradlc.vscode-tailwindcss`) — entry [`src/ui/CSS/globals.css`](../../src/ui/CSS/globals.css) (imported from [`src/app/layout.tsx`](../../src/app/layout.tsx))
 
@@ -107,13 +108,7 @@ During a multi-axis audit the owner may run **`stop hooks`** so agent stop/valid
 
 Workflow [`.github/workflows/quality-gate.yml`](../../.github/workflows/quality-gate.yml) runs `pnpm run check` on push/PR to `main`/`master`.
 
-**One-time setup (GitHub repo settings → Secrets and variables → Actions):**
-
-| Secret                      | Value                                                  |
-| --------------------------- | ------------------------------------------------------ |
-| `TEST_REGISTRY_APPROVE_KEY` | Same material as `.USER/test-registry-approve-key.txt` |
-
-Without the approve key (secret or `.USER/test-registry-approve-key.txt`), `test:registry:check` fails whenever `tests/manifest.lock.json.sig` exists — locally and in CI. Keep the GitHub secret identical to the local key.
+**No secrets are needed.** The test registry is verified with the committed public key `scripts/test-registry-public-key.pem`, so `test:registry:check` runs the same locally and in CI. The private signing key lives only in `.USER/test-registry-private-key.pem` on the owner machine.
 
 Optional: **Settings → Branches → branch protection** → require the **Quality gate** check before merge.
 

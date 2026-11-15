@@ -2,9 +2,9 @@
 kind: runbook
 id: add-marketing-page
 title: "Add a new marketing page"
-status: draft
+status: active
 created: 2026-11-07
-updated: 2026-11-10
+updated: 2026-11-15
 owner: human
 related:
   - ../templates/runbook.md
@@ -48,7 +48,7 @@ At minimum for a standard inner page:
 3. If the page should appear in the header, add a link in [`content/site/navigation.json`](../../content/site/navigation.json).
 4. Add route-specific JSON under `content/<slug>/` if the body is more than a hero — follow shapes used on similar routes.
 
-Run `pnpm audit:localize -- --scope=<slug>` after JSON edits when possible.
+Run `pnpm run audit:localize -- --scope=<slug>` after JSON edits when possible.
 
 ### 3. Contracts (`src/contracts/`)
 

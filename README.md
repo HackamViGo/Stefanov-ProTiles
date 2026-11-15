@@ -21,7 +21,9 @@ cp .env.example .env.local   # then fill values (see docs/runbooks/setup.md)
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The dev-only design preview is at `/design` (returns 404 in production).
+Open [http://localhost:3000](http://localhost:3000).
+
+**Fresh clone:** product code and Husky ship in git; local-only trees (`.cursor/`, `.USER/`, `docs/plan/archive/`, …) do not. See [AGENTS.md](AGENTS.md) (Clone reproducibility) and [docs/runbooks/setup.md](docs/runbooks/setup.md) (agent directories).
 
 ## Main scripts
 
@@ -45,6 +47,7 @@ Full list: `package.json` → `scripts`.
 | [UI-LOGIC-DATA.md](UI-LOGIC-DATA.md)                             | Data, Logic, Contracts, UI split |
 | [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)                             | Components and CSS               |
 | [TREE.md](TREE.md)                                               | Folder responsibilities          |
+| [AGENTS.md](AGENTS.md)                                           | Agent rules and clone caveats    |
 | [docs/runbooks/setup.md](docs/runbooks/setup.md)                 | Local environment                |
 | [docs/guides/content-guide.md](docs/guides/content-guide.md)     | Editing site text (no code)      |
 | [docs/standards/contributing.md](docs/standards/contributing.md) | Commits, checks, new pages       |

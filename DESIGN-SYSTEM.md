@@ -4,7 +4,7 @@ id: design-system
 title: "Design system — Stefanov ProTiles"
 status: active
 created: 2026-11-03
-updated: 2026-11-10
+updated: 2026-11-15
 owner: human
 related:
   - TREE.md
@@ -17,7 +17,7 @@ related:
   - src/app/layout.tsx
   - src/ui/hooks/site/useThemeChoice.ts
   - src/ui/hooks/site/useMobileHeaderNav.ts
-  - src/contracts/themeChoice.ts
+  - src/contracts/site/themeChoice.ts
   - src/ui/components/templates/site/SiteShellTemplate.tsx
   - src/ui/components/templates/home/HomePageTemplate.tsx
   - src/ui/components/organisms/site/SiteHeader.tsx
@@ -42,7 +42,7 @@ related:
 
 ## Design system
 
-Authoritative description of **how the site UI looks and is organized today**. Folder rules and the three columns (UI | Logic | Data) live in `TREE.md` and `ARCHITECTURE.md`. **Copy and URLs** live in `content/` JSON; components and templates stay in English and receive props from Logic at the page seam.
+Authoritative description of **how the site UI looks and is organized today**. Folder rules and the four columns (Data | Logic | Contracts | UI) live in `TREE.md` and `ARCHITECTURE.md`. **Copy and URLs** live in `content/` JSON; components and templates stay in English and receive props from Logic at the page seam.
 
 **Token values and CSS ownership:** `src/ui/CSS/tokens/` (primitives, scale, themes) and the mapping tables in [`src/ui/CSS/tokens/README.md`](src/ui/CSS/tokens/README.md). **Site presentation CSS:** `src/ui/CSS/site/*.css`, imported from [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css) (pulled in by [`src/app/layout.tsx`](src/app/layout.tsx)). Components must not introduce raw hex/rgb or ad hoc pixel literals in TSX; style with classes backed by semantic tokens (`--color-*`, `--gradient-*`, etc.).
 
@@ -78,7 +78,7 @@ Chrome is **not** part of `HomePageTemplate` or other route templates.
 
 Header active link: [`SiteHeader`](src/ui/components/organisms/site/SiteHeader.tsx) + `usePathname()`. Mobile nav: [`useMobileHeaderNav`](src/ui/hooks/site/useMobileHeaderNav.ts). A11y labels and theme menu copy: [`content/site/chrome-ui.json`](content/site/chrome-ui.json) via `parseChromeUi` / chrome loaders.
 
-Public routes (canonical paths in [`project.config.json`](project.config.json)): `/`, `/services`, `/projects`, `/price-list`, `/about-us`, `/contacts`, `/calculator`, `/privacy-policy`. Dev-only: `/design` (`notFound()` when `NODE_ENV !== "development"`).
+Public routes (canonical paths in [`project.config.json`](project.config.json)): `/`, `/services`, `/projects`, `/price-list`, `/about-us`, `/contacts`, `/calculator`, `/privacy-policy`.
 
 ## CSS layers
 
@@ -96,7 +96,7 @@ Import order in [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css):
 
 ### Theme resolution
 
-- User choice: `light` | `dark` | `system` ([`ThemeChoice`](src/contracts/themeChoice.ts)).
+- User choice: `light` | `dark` | `system` ([`ThemeChoice`](src/contracts/site/themeChoice.ts)).
 - Persistence and DOM: [`src/ui/hooks/site/useThemeChoice.ts`](src/ui/hooks/site/useThemeChoice.ts) (`localStorage` key `stefanov-theme`, `data-theme` and `data-themeChoice` on `<html>`).
 - Inline boot: `themeBootScript` in layout (avoids flash).
 - Resolved palette: [`src/ui/CSS/tokens/themes.css`](src/ui/CSS/tokens/themes.css) (`[data-theme="light"]` / `[data-theme="dark"]`).
@@ -239,8 +239,6 @@ Templates arrange organisms only. Each public route’s `page.tsx` calls one Log
 | **ContactsPageTemplate**      | `/contacts`       | PageHero, ContactsPageLayout, InquiryForm                                               |
 | **CalculatorPageTemplate**    | `/calculator`     | PageHero, CalculatorWorkspace                                                           |
 
-**`/design`:** renders `HomePageTemplate` with `loadHomePage()` in development only.
-
 ## Client hooks (UI)
 
 | Hook                   | File                                           | Role                                          |
@@ -254,7 +252,7 @@ Hooks may call fetch/API; they must not import `src/logic/` or read `content/`.
 
 ## Adding or changing UI
 
-1. Classify the piece using the five levels (see `.cursor/rules/architecture.mdc`).
+1. Classify the piece using the five levels (see local/gitignored `.cursor/rules/architecture.mdc` when present; otherwise [ARCHITECTURE.md](ARCHITECTURE.md) and [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md)).
 2. Reuse an existing atom or molecule before inventing a variant.
 3. Map visuals to semantic tokens; extend `themes.css` / `primitives.css` if a new role is needed, then wire site CSS.
 4. Register new Data paths in `project.config.json` when copy moves to JSON.

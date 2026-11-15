@@ -1,10 +1,10 @@
 ---
 kind: decision
-id: decision
+id: ADR-0000
 title: "Decision template"
 status: draft
 created: 2026-11-04
-updated: 2026-11-04
+updated: 2026-11-15
 owner: human
 related:
   - ../standards/decisions.md

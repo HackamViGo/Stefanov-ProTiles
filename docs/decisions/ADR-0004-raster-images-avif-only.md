@@ -4,7 +4,7 @@ id: ADR-0004
 title: "Raster product images — AVIF only in the repository"
 status: active
 created: 2026-11-11
-updated: 2026-11-12
+updated: 2026-11-15
 owner: human
 related:
   - ../standards/decisions.md
@@ -17,7 +17,7 @@ related:
 
 ## Context
 
-Project photos and card/hero imagery lived under `public/media/` as JPEG, PNG, and a few AVIF files. A controlled A/B on the same 2400 px master showed **AVIF ~10% smaller on disk** than WebP at matched quality, with negligible end-user load difference once `next/image` and CDN cache apply (see `.artefacts/media-format-ab-logs/RESULTS.md`).
+Project photos and card/hero imagery lived under `public/media/` as JPEG, PNG, and a few AVIF files. A controlled A/B on the same 2400 px master showed **AVIF ~10% smaller on disk** than WebP at matched quality, with negligible end-user load difference once `next/image` and CDN cache apply (see local-only, gitignored `.artefacts/media-format-ab-logs/RESULTS.md` when present on the maintainer machine).
 
 The site ships via **GitHub + Vercel**; paths in `content/*.json` stay site-root (`/media/...`) so a future domain change does not rewrite every asset URL.
 

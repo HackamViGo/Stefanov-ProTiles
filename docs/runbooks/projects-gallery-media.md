@@ -4,7 +4,7 @@ id: projects-gallery-media
 title: "Projects gallery — copy and media"
 status: active
 created: 2026-11-12
-updated: 2026-11-12
+updated: 2026-11-15
 owner: human
 related:
   - ../guides/images-and-media.md
@@ -29,7 +29,7 @@ Use this runbook when you **change project gallery images**, **add a gallery col
 | **Raster frames**    | `public/media/projects/<slug>/*.avif` | All gallery images for that slug. **Not** listed in JSON.                                                                            |
 | **Home teasers**     | `content/projects/projects.json`      | Cards on `/` only. Independent from the immersive gallery until product unifies slugs.                                               |
 
-Manifest rows without at least one `.avif` on disk **do not appear** on `/projects` (collection is dropped at build time). Routes `/projects/<slug>` are pre-rendered only for **published** slugs (manifest row **and** non-empty AVIF folder); see `listPublishedProjectGallerySlugs`.
+Manifest rows without at least one `.avif` on disk **do not appear** on `/projects` (collection is dropped at build time). `generateStaticParams` enumerates **published** slugs (manifest row **and** non-empty AVIF folder via `listPublishedProjectGallerySlugs`) so Next knows the path set. HTML for those routes is still **dynamically rendered** per request because of CSP nonces ([ADR-0005](../decisions/ADR-0005-nonce-csp-dynamic-rendering.md)) — not edge-cached static HTML.
 
 ---
 
@@ -100,7 +100,7 @@ Example manifest rows without media are intentional placeholders until real AVIF
 
 ## Implemented vs backlog (gallery product)
 
-**Shipped:** L1 accordion, L2 masonry, L3 lightbox, `/projects/<slug>`, published-slug SSG, manifest + disk discovery, motion `layoutId`.
+**Shipped:** L1 accordion, L2 masonry, L3 lightbox, `/projects/<slug>`, published-slug path enumeration (`generateStaticParams`), manifest + disk discovery, motion `layoutId`.
 
 **Not shipped (do not assume in content work):** lightbox slideshow/timer, fullscreen API, home teaser deep links to manifest slugs, masonry chunking for 30+ images per collection, depth-hint plates (removed). Track in [product-backlog.md](../plan/product-backlog.md).
 

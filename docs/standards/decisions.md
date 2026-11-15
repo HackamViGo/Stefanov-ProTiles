@@ -2,9 +2,9 @@
 kind: standard
 id: decisions
 title: "Decisions"
-status: draft
+status: active
 created: 2026-11-04
-updated: 2026-11-14
+updated: 2026-11-15
 owner: human
 applies_to: ["docs/decisions/**"]
 related:
@@ -16,7 +16,6 @@ related:
   - ../decisions/ADR-0004-raster-images-avif-only.md
   - ../decisions/ADR-0005-nonce-csp-dynamic-rendering.md
   - ../decisions/ADR-0006-knowledge-memory-protocol.md
-  - ../plan/archive/content-folder-layout-refactor.md
   - eslint-size-limits.md
   - naming.md
 ---
@@ -34,3 +33,4 @@ ADR index:
 - [ADR-0003-src-layer-architecture.md](../decisions/ADR-0003-src-layer-architecture.md) — `src/` layers, slug / `site/` / `shared/` grammar, `app/` URL tree, exceptions (active).
 - [ADR-0004-raster-images-avif-only.md](../decisions/ADR-0004-raster-images-avif-only.md) — product rasters AVIF-only in `public/media/`; SVG icons excluded (active).
 - [ADR-0005-nonce-csp-dynamic-rendering.md](../decisions/ADR-0005-nonce-csp-dynamic-rendering.md) — per-request CSP nonces via `proxy.ts`; all public HTML routes dynamic (active).
+- [ADR-0006-knowledge-memory-protocol.md](../decisions/ADR-0006-knowledge-memory-protocol.md) — knowledge-memory protocol, Incident/Trap README lines, confidence (active).

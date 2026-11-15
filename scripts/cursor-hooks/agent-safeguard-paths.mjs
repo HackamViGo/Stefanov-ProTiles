@@ -19,6 +19,33 @@ export const SAFEGUARD_PATH_PATTERNS = [
   { pattern: /^vitest\.config\.ts$/i, label: "Vitest config" },
   { pattern: /^scripts\/check-[a-z0-9-]+\.ts$/i, label: "gate scripts" },
   { pattern: /^\.cursorrules$/i, label: ".cursorrules safeguards" },
+  { pattern: /^package\.json$/i, label: "package manifest" },
+  {
+    pattern: /^scripts\/validate-frontmatter\.ts$/i,
+    label: "frontmatter validator",
+  },
+  { pattern: /^docs\/schemas\//i, label: "docs schemas" },
+  { pattern: /^scripts\/css-audit\//i, label: "CSS audit scripts" },
+  { pattern: /^scripts\/content-audit\//i, label: "content audit scripts" },
+  { pattern: /^tsconfig\.json$/i, label: "TypeScript config" },
+  { pattern: /^stylelint\.config\.mjs$/i, label: "Stylelint config" },
+  { pattern: /^\.prettierrc\.json$/i, label: "Prettier config" },
+  { pattern: /^scripts\/gates\//i, label: "gate registry and runners" },
+  { pattern: /^scripts\/cursor-hooks\//i, label: "cursor hook sources" },
+];
+
+/** Paths tests/gates/safeguardPaths.test.ts requires to be protected. */
+export const REQUIRED_SAFEGUARD_PATHS = [
+  "package.json",
+  "scripts/validate-frontmatter.ts",
+  "docs/schemas/tsdoc-tags.yaml",
+  "scripts/css-audit/check-unused.mjs",
+  "scripts/content-audit/scanContentReferences.ts",
+  "tsconfig.json",
+  "stylelint.config.mjs",
+  ".prettierrc.json",
+  "scripts/gates/registry.ts",
+  "scripts/cursor-hooks/ship-guard-lib.mjs",
 ];
 
 export function matchSafeguardPath(repoPath) {

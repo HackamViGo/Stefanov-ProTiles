@@ -10,11 +10,11 @@
 
 <!-- /brief -->
 
-Canonical layout rules: **[ADR-0003](../../../docs/decisions/ADR-0003-src-layer-architecture.md)**. Migration file map and phases: `docs/plan/archive/src-layer-layout-refactor.md` (local snapshot, gitignored).
+Canonical layout rules: **[ADR-0003](../../../../docs/decisions/ADR-0003-src-layer-architecture.md)**. Migration file map and phases: `docs/plan/archive/src-layer-layout-refactor.md` (local snapshot, gitignored).
 
 ## Placement test
 
-Same rule as logic, contracts, and organisms — see section **Folder semantics (`site/` vs `shared/` vs slug trees)** in `docs/plan/archive/src-layer-layout-refactor.md` (local snapshot, gitignored):
+Same rule as logic, contracts, and organisms — see [ADR-0003](../../../../docs/decisions/ADR-0003-src-layer-architecture.md) (`site/` vs `shared/` vs slug trees):
 
 1. **One URL** → **`<slug>/…`** (e.g. `templates/home/HomePageTemplate.tsx` for `/`).
 2. **Every** public route → **`templates/site/`** (e.g. `SiteShellTemplate` in root `layout.tsx`).
@@ -32,7 +32,7 @@ Target: one template folder per slug, plus **`templates/site/`** for sitewide sh
 
 ## Home slug and public URL `/`
 
-Per **Home slug and public URL `/`** in `docs/plan/archive/src-layer-layout-refactor.md` (local snapshot, gitignored):
+Per [ADR-0003](../../../../docs/decisions/ADR-0003-src-layer-architecture.md) (home slug and public `/`):
 
 - Implement the homepage as **`app/home/page.tsx`**, not `app/page.tsx`.
 - **`next.config.ts`:** rewrite `/` → `/home` (internal); permanently redirect `/home` → `/` so the address bar stays on `/`.
@@ -45,5 +45,5 @@ Templates live under **`src/ui/components/templates/<slug>/`** (e.g. `ui/compone
 ## Layer rules
 
 - Templates compose atoms, molecules, and organisms only — **no** imports from `src/logic`.
-- Types come from **`src/contracts/**`\*\*.
+- Types come from `src/contracts/**`.
 - Each `app/**/page.tsx` (non-`api`) loads data via logic and passes props into exactly one page template for that route.

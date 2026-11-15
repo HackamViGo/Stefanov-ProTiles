@@ -7,6 +7,7 @@ import type {
   ServiceDetailPageViewModel,
   ServiceDetailSection,
   ServiceDetailSlug,
+  ServiceDetailStoryCompare,
   ServiceDetailSubsection,
 } from "../../contracts/services/serviceDetailPage";
 import { assertNonEmptyString } from "../site/assertContentStrings";
@@ -119,15 +120,36 @@ function parseCta(raw: unknown, path: string): ServiceDetailCta {
   return cta;
 }
 
-type StoryImageFields = Pick<
+type StoryVisualFields = Pick<
   ServiceDetailPageViewModel,
-  "storyImageSrc" | "storyImageAlt"
+  "storyImageSrc" | "storyImageAlt" | "storyCompare"
 >;
+
+function parseOptionalStoryCompare(
+  raw: unknown,
+  path: string,
+): ServiceDetailStoryCompare | undefined {
+  if (raw === undefined) return undefined;
+  assertRecord(raw, path);
+  const record = raw as Record<string, unknown>;
+  assertNonEmptyString(record["beforeSrc"], `${path}.beforeSrc`);
+  assertNonEmptyString(record["beforeAlt"], `${path}.beforeAlt`);
+  assertNonEmptyString(record["afterSrc"], `${path}.afterSrc`);
+  assertNonEmptyString(record["afterAlt"], `${path}.afterAlt`);
+  assertNonEmptyString(record["sliderLabel"], `${path}.sliderLabel`);
+  return {
+    beforeSrc: record["beforeSrc"],
+    beforeAlt: record["beforeAlt"],
+    afterSrc: record["afterSrc"],
+    afterAlt: record["afterAlt"],
+    sliderLabel: record["sliderLabel"],
+  };
+}
 
 function parseOptionalStoryImages(
   record: Record<string, unknown>,
   label: string,
-): StoryImageFields {
+): StoryVisualFields {
   const storyImageSrc = record["storyImageSrc"];
   const storyImageAlt = record["storyImageAlt"];
   const hasSrc = storyImageSrc !== undefined;
@@ -136,6 +158,18 @@ function parseOptionalStoryImages(
     throw new Error(
       `${label} must set both storyImageSrc and storyImageAlt, or omit both`,
     );
+  }
+  const storyCompare = parseOptionalStoryCompare(
+    record["storyCompare"],
+    `${label}.storyCompare`,
+  );
+  if (hasSrc && storyCompare !== undefined) {
+    throw new Error(
+      `${label} must not set both storyImageSrc/storyImageAlt and storyCompare`,
+    );
+  }
+  if (storyCompare !== undefined) {
+    return { storyCompare };
   }
   if (!hasSrc) {
     return {};

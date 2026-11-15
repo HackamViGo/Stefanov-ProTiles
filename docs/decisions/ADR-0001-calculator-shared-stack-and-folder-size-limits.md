@@ -4,17 +4,15 @@ id: ADR-0001
 title: "Calculator shared stack and folder-scoped size limits"
 status: active
 created: 2026-11-08
-updated: 2026-11-10
+updated: 2026-11-15
 owner: human
 related:
   - ../../ARCHITECTURE.md
   - ../../TREE.md
   - ../../UI-LOGIC-DATA.md
-  - ../plan/archive/src-layer-layout-refactor.md
   - ../standards/decisions.md
   - ../standards/eslint-size-limits.md
   - ../standards/testing.md
-  - ../plan/archive/calculator-completion.md
   - ../plan/calculator-shared-stack-optimization-plan.md
   - ../plan/calculator-shared-stack-optimization-checklist.md
 ---

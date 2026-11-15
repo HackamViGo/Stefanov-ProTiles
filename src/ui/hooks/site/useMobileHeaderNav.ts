@@ -1,5 +1,5 @@
 /**
- * @file matches desktop nav breakpoint in site/header.css.
+ * @file matches desktop nav breakpoint in src/ui/CSS/site/header.css.
  */
 "use client";
 

@@ -2,9 +2,9 @@
 kind: standard
 id: ui-logic-data
 title: "UI, Logic, and Data — how the split is understood"
-status: draft
+status: active
 created: 2026-11-03
-updated: 2026-11-10
+updated: 2026-11-15
 owner: human
 related:
   - ARCHITECTURE.md
@@ -13,7 +13,6 @@ related:
   - docs/standards/error-handling.md
   - docs/standards/secrets.md
   - docs/standards/tsdoc.md
-  - docs/plan/archive/calculator-completion.md
   - docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - docs/decisions/ADR-0003-src-layer-architecture.md
   - docs/reference/calculator-contact-channels.md
@@ -26,6 +25,7 @@ related:
   - src/app/privacy-policy/page.tsx
   - src/app/price-list/page.tsx
   - src/app/contacts/page.tsx
+  - src/app/calculator/page.tsx
   - src/app/api/inquiry/route.ts
   - src/logic/home/loadHomePage.ts
   - src/logic/services/loadServicesPage.ts
@@ -49,7 +49,6 @@ related:
   - src/contracts/calculator/mapEstimateViewModel.ts
   - src/contracts/calculator/calculatorHandoff.ts
   - src/contracts/contacts/inquiryFormLabels.ts
-  - src/app/calculator/page.tsx
   - src/logic/calculator/loadCalculatorPage.ts
   - src/logic/calculator/buildFlowViewModel.ts
   - src/logic/calculator/parseFlow.ts
@@ -85,14 +84,14 @@ related:
 
 How the split is understood. Screen appearance is in `DESIGN-SYSTEM.md`. Folders are in `TREE.md`. Src layout: [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md).
 
-## The three columns
+## The four columns
 
 | Column    | What it holds                        | Where it lives                                                   |
 | --------- | ------------------------------------ | ---------------------------------------------------------------- |
-| UI        | What is visible and how it assembles | `src/ui/CSS/`, `src/ui/components/`, `src/ui/hooks/`, `src/app/` |
+| Data      | Texts, photos, prices, questions     | `content/` (nine folders per ADR-0002)                           |
 | Logic     | Rules and actions                    | `src/logic/` (`site/`, `shared/`, `<slug>/` — see ADR-0003)      |
 | Contracts | Types UI may import without Logic    | `src/contracts/`                                                 |
-| Data      | Texts, photos, prices, questions     | `content/` (nine folders per ADR-0002)                           |
+| UI        | What is visible and how it assembles | `src/ui/CSS/`, `src/ui/components/`, `src/ui/hooks/`, `src/app/` |
 
 The five levels (atom, molecule, organism, template, page) exist only inside UI.
 
@@ -108,7 +107,7 @@ Inquiry handling (`src/logic/contacts/`) checks the fields and sends the inquiry
 
 The contacts form stays UI; submission rules live in Logic and the `/api/inquiry` route is only a thin door.
 
-`src/app/api/inquiry/route.ts` is a door to Logic. There are no rules inside it.
+`src/app/api/inquiry/route.ts` holds **HTTP boundary** checks (Content-Type, body size, JSON parse). **Domain validation** and sending live in `src/logic/contacts/`.
 
 ## Direction
 

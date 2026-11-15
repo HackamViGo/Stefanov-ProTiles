@@ -66,6 +66,20 @@ export type ServiceDetailCta = {
   projectsLabel?: string;
 };
 
+/** Before/after story column (slider) for a service detail page. */
+export type ServiceDetailStoryCompare = {
+  /** Before image path under `/media/…`. */
+  beforeSrc: string;
+  /** Alt text for the before image. */
+  beforeAlt: string;
+  /** After image path under `/media/…`. */
+  afterSrc: string;
+  /** Alt text for the after image. */
+  afterAlt: string;
+  /** Accessible name for the slider control. */
+  sliderLabel: string;
+};
+
 /** Props for the service detail template. */
 export type ServiceDetailPageViewModel = {
   /** Route slug matching JSON filename. */
@@ -82,6 +96,8 @@ export type ServiceDetailPageViewModel = {
   storyImageSrc?: string;
   /** Story image alt text when a photo is used. */
   storyImageAlt?: string;
+  /** Before/after slider story column (mutually exclusive with storyImage*). */
+  storyCompare?: ServiceDetailStoryCompare;
   /** Optional zigzag story bands; omit for single-column layout. */
   zigzag?: ServiceDetailZigzagLayout;
 };

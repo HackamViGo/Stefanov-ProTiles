@@ -2,9 +2,9 @@
 kind: standard
 id: tech-stack
 title: "Tech stack"
-status: draft
+status: active
 created: 2026-11-04
-updated: 2026-11-14
+updated: 2026-11-15
 owner: human
 applies_to: ["**"]
 related:
@@ -24,18 +24,18 @@ The package manager is pnpm.
 | React        | `19.3.1`                                       |
 | React DOM    | `19.3.1`                                       |
 | TypeScript   | `6.0.3` ([strictness policy](./typescript.md)) |
-| Tailwind CSS | `4.3.3`                                        |
+| Tailwind CSS | `4.3.5`                                        |
 | Stylelint    | `16.26.1`                                      |
-| ESLint       | `10.13.0`                                      |
-| Knip         | `6.42.1`                                       |
-| jscpd        | `5.4.2`                                        |
+| ESLint       | `10.15.0`                                      |
+| Knip         | `6.45.1`                                       |
+| jscpd        | `5.4.3`                                        |
 | Vitest       | `3.2.6`                                        |
 | Playwright   | `1.65.1` (`@playwright/test`)                  |
-| image-size   | `2.0.3` (production)                           |
-| motion       | `12.23.24` (production)                        |
+| image-size   | `2.1.0` (production)                           |
+| motion       | `14.14.0` (production)                         |
 
-**Pin rule:** exact versions only — `tests/gates/toolingConfigContract.test.ts`.
+**Pin rule:** exact versions only in `package.json` — enforced by `tests/gates/toolingConfigContract.test.ts`. **This table must match `package.json`** (and is checked by a drift test against those pins).
 
-**Updates:** edit `package.json`, `pnpm install`, `pnpm audit --prod`, `pnpm run check`.
+**Updates:** edit `package.json`, `pnpm install`, `pnpm audit --prod`, `pnpm run check`, then sync this table.
 
 `packageManager` is `pnpm@12.18.0`. `engines.node` is `>=26.13.1 <27`. `engines.pnpm` is `>=12.18.0 <13`. `.nvmrc` is `26.13.1`.

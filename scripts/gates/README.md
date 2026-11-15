@@ -4,7 +4,7 @@ id: scripts-gates
 title: "Gate registry and runner"
 status: active
 created: 2026-11-14
-updated: 2026-11-14
+updated: 2026-11-15
 owner: agent
 ---
 
@@ -35,4 +35,19 @@ pnpm exec tsx scripts/gates/run.ts --tier=2
 
 Package scripts: `pnpm run check:commit` → tier 1 (`--git-staged --fallback-all`, used by Husky pre-commit); `pnpm run check:light` → `--profile=light` (legacy light set, full repo, no build/e2e); `pnpm run check` → tier 2 (pre-push and CI).
 
+## Light profile and frontmatter (GATE-006 / ESC-04 B)
+
+`--profile=light` and `pnpm run check:light` intentionally omit full-repo `check:frontmatter`. The light profile is `LEGACY_CHECK_LIGHT_IDS` in `registry.ts` (no `frontmatter` id, no build, no e2e). That is ESC-04 option (B): keep the full-repo frontmatter sweep out of the legacy light set because of cost. Record: [`reports/owner-actions/008-gate-006-frontmatter-light-esc04.md`](../../reports/owner-actions/008-gate-006-frontmatter-light-esc04.md).
+
+Frontmatter still runs outside that profile:
+
+| When             | What runs                                                                                                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tier 0           | File-scoped `frontmatter-file` (`scripts/gates/frontmatter-files.ts`) on the edited markdown path                                                                               |
+| Tier 1, path     | Registry id `frontmatter` when a non-exempt `.md` path matches (`isMarkdownGatePath`). The command is full-repo `pnpm run check:frontmatter` (this id has no file-scoped argv). |
+| Tier 1, fallback | The same full-repo `check:frontmatter` when the file list is empty and `--fallback-all` is set (`pnpm run check:commit`)                                                        |
+| Tier 2           | Always (`pnpm run check`, pre-push and CI). `frontmatter` is in `TIER2_EXTRA_IDS`.                                                                                              |
+
 Protected Husky / GitHub workflow files must call this runner; ready-to-apply text lives under `reports/owner-actions/`.
+
+- **Trap:** tier-1 prettier fails on unrelated files after a single content edit → `prettier --write` each path from the gate output, then re-run the same tier-1 command (kb:7ed59124-e4a2-47f9-bb75-e2d0f07d4b84)

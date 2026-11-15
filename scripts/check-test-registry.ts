@@ -1,8 +1,18 @@
 /**
- * @file verifies tests/manifest.lock.json against on-disk Vitest files and HMAC sig.
+ * @file verifies tests/manifest.lock.json against on-disk Vitest files and an ed25519 signature.
  */
 
-import { createHash, createHmac } from "node:crypto";
+// Policy: approved tests are frozen (no edit, no delete) but NEW test files need no approval.
+// Verification uses only the PUBLIC key in the repo, so anyone (agents, CI) can verify
+// and nobody but the owner (private key in `.USER/`) can sign.
+
+import {
+  createHash,
+  createPrivateKey,
+  createPublicKey,
+  sign,
+  verify,
+} from "node:crypto";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,21 +23,37 @@ function getRepoRoot(): string {
 const MANIFEST_PATH = join("tests", "manifest.lock.json");
 const SIG_PATH = `${MANIFEST_PATH}.sig`;
 
-/** Local owner key file (gitignored under `.USER/`). */
-const DEFAULT_APPROVE_KEY_FILE = join(".USER", "test-registry-approve-key.txt");
+/** Public verification key (committed, protected path — never writable by agents). */
+const PUBLIC_KEY_PATH = join("scripts", "test-registry-public-key.pem");
+
+/** Local owner private key file (gitignored under `.USER/`). */
+const DEFAULT_PRIVATE_KEY_FILE = join(".USER", "test-registry-private-key.pem");
 
 /**
- * Resolves the HMAC key from env or owner key file.
- * @returns key material or undefined when unavailable
+ * Reads the committed public key used to verify the manifest signature.
+ * @returns PEM text or undefined when the file is missing or empty
  */
-export function resolveTestRegistryApproveKey(): string | undefined {
-  const fromEnv = process.env["TEST_REGISTRY_APPROVE_KEY"]?.trim();
+export function readTestRegistryPublicKey(): string | undefined {
+  const full = join(getRepoRoot(), PUBLIC_KEY_PATH);
+  if (!existsSync(full)) {
+    return undefined;
+  }
+  const text = readFileSync(full, "utf8").trim();
+  return text.length > 0 ? text : undefined;
+}
+
+/**
+ * Resolves the owner private key from env or the owner key file (approve only).
+ * @returns PEM text or undefined when unavailable
+ */
+export function resolveTestRegistryPrivateKey(): string | undefined {
+  const fromEnv = process.env["TEST_REGISTRY_PRIVATE_KEY"]?.trim();
   if (fromEnv !== undefined && fromEnv.length > 0) {
     return fromEnv;
   }
   const keyFile =
-    process.env["TEST_REGISTRY_APPROVE_KEY_FILE"]?.trim() ??
-    DEFAULT_APPROVE_KEY_FILE;
+    process.env["TEST_REGISTRY_PRIVATE_KEY_FILE"]?.trim() ??
+    DEFAULT_PRIVATE_KEY_FILE;
   if (!existsSync(keyFile)) {
     return undefined;
   }
@@ -45,7 +71,7 @@ type ManifestEntry = {
 export type TestManifest = {
   /** Manifest format version. */
   schemaVersion: 1;
-  /** One row per Vitest file. */
+  /** One row per approved Vitest file. */
   files: ManifestEntry[];
   /** Present after owner approve. */
   approval?: {
@@ -95,18 +121,19 @@ function fail(message: string): never {
 
 /**
  * Compares the committed manifest to on-disk `*.test.ts` files.
+ * Approved tests must still exist and keep their hash. New unregistered
+ * test files are allowed (see {@link listUnregisteredTests}).
  *
  * @param manifest - Parsed manifest.
- * @returns Problem messages; empty when inventory matches disk.
+ * @returns Problem messages; empty when every approved test is intact.
  */
 export function listManifestDiskProblems(manifest: TestManifest): string[] {
   const onDisk = new Set(discoverTestFiles());
-  const inManifest = new Map(manifest.files.map((row) => [row.path, row]));
   const problems: string[] = [];
 
   for (const row of manifest.files) {
     if (!onDisk.has(row.path)) {
-      problems.push(`manifest lists missing file: ${row.path}`);
+      problems.push(`approved test missing: ${row.path}`);
       continue;
     }
     const actual = sha256HexFile(join(getRepoRoot(), row.path));
@@ -114,30 +141,84 @@ export function listManifestDiskProblems(manifest: TestManifest): string[] {
       problems.push(`hash mismatch ${row.path}`);
     }
   }
-  for (const path of onDisk) {
-    if (!inManifest.has(path)) {
-      problems.push(`unregistered test file: ${path}`);
-    }
-  }
   return problems;
 }
 
 /**
- * Whether the committed manifest bytes match the stored HMAC signature.
+ * Lists test files on disk that the manifest does not know yet (allowed, informational).
  *
- * @param key - Owner approve key material.
- * @returns True when `tests/manifest.lock.json.sig` matches the manifest bytes.
+ * @param manifest - Parsed manifest.
+ * @returns Repo-relative paths of new, not yet approved test files.
  */
-export function manifestSignatureMatches(key: string): boolean {
+export function listUnregisteredTests(manifest: TestManifest): string[] {
+  const inManifest = new Set(manifest.files.map((row) => row.path));
+  return discoverTestFiles().filter((path) => !inManifest.has(path));
+}
+
+/**
+ * Whether the committed manifest bytes match the stored ed25519 signature.
+ *
+ * @param publicKeyPem - Public key in PEM form.
+ * @returns True when `tests/manifest.lock.json.sig` is a valid signature of the manifest bytes.
+ */
+export function manifestSignatureMatches(publicKeyPem: string): boolean {
   const sig = readSig();
   if (sig === null) {
     return false;
   }
   const manifestBytes = readFileSync(join(getRepoRoot(), MANIFEST_PATH));
-  const expected = createHmac("sha256", key)
-    .update(manifestBytes)
-    .digest("hex");
-  return expected === sig;
+  try {
+    return verify(
+      null,
+      manifestBytes,
+      createPublicKey(publicKeyPem),
+      Buffer.from(sig, "hex"),
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Signs manifest bytes with the owner private key.
+ *
+ * @param manifestBytes - Exact bytes of the manifest file.
+ * @param privateKeyPem - Owner private key in PEM form.
+ * @returns hex ed25519 signature
+ */
+export function signManifestBytes(
+  manifestBytes: Buffer,
+  privateKeyPem: string,
+): string {
+  return sign(null, manifestBytes, createPrivateKey(privateKeyPem)).toString(
+    "hex",
+  );
+}
+
+/**
+ * Whether a private key belongs to a public key.
+ *
+ * @param privateKeyPem - Owner private key in PEM form.
+ * @param publicKeyPem - Repo public key in PEM form.
+ * @returns True when the public halves are identical.
+ */
+export function publicKeyMatchesPrivate(
+  privateKeyPem: string,
+  publicKeyPem: string,
+): boolean {
+  try {
+    const derived = createPublicKey(createPrivateKey(privateKeyPem)).export({
+      type: "spki",
+      format: "der",
+    });
+    const stored = createPublicKey(publicKeyPem).export({
+      type: "spki",
+      format: "der",
+    });
+    return derived.equals(stored);
+  } catch {
+    return false;
+  }
 }
 
 function main(): void {
@@ -147,26 +228,34 @@ function main(): void {
   const problems = listManifestDiskProblems(manifest);
   if (problems.length > 0) fail(problems.join("\n"));
 
+  const unregistered = listUnregisteredTests(manifest);
+
   const sig = readSig();
   if (!sig) {
     process.stderr.write(
-      `test-registry: no HMAC in ${SIG_PATH} — owner must run pnpm run test:registry:approve\n`,
+      `test-registry: no signature in ${SIG_PATH} — owner must run pnpm run test:registry:approve\n`,
     );
     process.exit(0);
   }
 
-  const key = resolveTestRegistryApproveKey();
-  if (key === undefined) {
+  const publicKey = readTestRegistryPublicKey();
+  if (publicKey === undefined) {
     fail(
-      `manifest has HMAC in ${SIG_PATH} but approve key is missing (set TEST_REGISTRY_APPROVE_KEY or ${DEFAULT_APPROVE_KEY_FILE})`,
+      `manifest has a signature in ${SIG_PATH} but the public key is missing (${PUBLIC_KEY_PATH})`,
     );
   }
 
-  if (!manifestSignatureMatches(key)) {
-    fail("HMAC does not match manifest bytes (re-approve or fix tampering)");
+  if (!manifestSignatureMatches(publicKey)) {
+    fail(
+      "signature does not match manifest bytes (owner must re-approve, or tampering)",
+    );
   }
 
-  process.stderr.write("test-registry: manifest and signature OK\n");
+  const note =
+    unregistered.length > 0
+      ? ` (${String(unregistered.length)} new unregistered test file(s) allowed)`
+      : "";
+  process.stderr.write(`test-registry: manifest and signature OK${note}\n`);
 }
 
 const isCliEntry =
@@ -206,7 +295,7 @@ export function buildManifestFromDisk(
 /**
  * Writes manifest JSON to disk.
  * @param manifest inventory to persist
- * @returns manifest bytes as written (for HMAC)
+ * @returns manifest bytes as written (for signing)
  */
 export function writeManifestFile(manifest: TestManifest): Buffer {
   const body = `${JSON.stringify(manifest, null, 2)}\n`;
@@ -215,8 +304,8 @@ export function writeManifestFile(manifest: TestManifest): Buffer {
 }
 
 /**
- * Persists the HMAC digest next to the manifest.
- * @param digest hex HMAC-SHA256 of manifest bytes
+ * Persists the signature next to the manifest.
+ * @param digest hex ed25519 signature of manifest bytes
  */
 export function writeSignature(digest: string): void {
   writeFileSync(join(getRepoRoot(), SIG_PATH), `${digest}\n`, "utf8");

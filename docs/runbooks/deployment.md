@@ -2,9 +2,9 @@
 kind: standard
 id: deployment
 title: "Build and deployment"
-status: draft
+status: active
 created: 2026-11-07
-updated: 2026-11-14
+updated: 2026-11-15
 owner: human
 related:
   - ../plan/product-backlog.md
@@ -20,7 +20,7 @@ related:
 - **Quality gate before merge (local):** `pnpm run check` = gate runner tier 2 (all checks, frontmatter, audits, one clean `build`, e2e) (see [contributing.md](../standards/contributing.md) and Husky in [setup.md](setup.md)).
 - **Planned hosting:** Decision **D1 — Vercel** (see archived checklist). Domain (**D2**) and dev/preview/prod layout (**D4**) — [product-backlog.md](../plan/product-backlog.md).
 
-**CI:** GitHub Actions workflow `.github/workflows/quality-gate.yml` runs `pnpm run check` on push/PR (see [setup.md](setup.md) for `TEST_REGISTRY_APPROVE_KEY`).
+**CI:** GitHub Actions workflow `.github/workflows/quality-gate.yml` runs `pnpm run check` on push/PR (no secrets required, see [setup.md](setup.md)).
 
 **Vercel** still runs `pnpm run build` by default on the host; quality parity depends on CI + local Husky, not on changing the Vercel build command unless you choose `pnpm run check` there.
 
@@ -48,7 +48,7 @@ Use this until a host-specific runbook exists:
 1. Merge only after `pnpm run check` passes on the release branch.
 2. Set or verify production env vars (`INQUIRY_WEBHOOK_URL`, public contact vars).
 3. Trigger the host’s production deploy from the chosen branch (convention not defined in-repo).
-4. Smoke-test `/`, `/contacts`, and inquiry submission (today `INQUIRY_WEBHOOK_URL` is a configuration gate only — setting it enables **200 accepted**, not outbound webhook HTTP yet).
+4. Smoke-test `/`, `/contacts`, and inquiry submission. With `INQUIRY_WEBHOOK_URL` set, Logic delivers a validated HTTPS POST via `deliverInquiryWebhook` (missing URL → **503** `not_configured`; delivery failures → **502** / **504**).
 
 ## Rollback
 
@@ -56,4 +56,4 @@ Use this until a host-specific runbook exists:
 
 ## When this doc should grow
 
-After domain and environments are chosen, add: branch → preview → production mapping, secret storage, and a step-by-step rollback section. Follow [templates/runbook.md](templates/runbook.md) and store host-specific steps under `docs/runbooks/`.
+After domain and environments are chosen, add: branch → preview → production mapping, secret storage, and a step-by-step rollback section. Follow [templates/runbook.md](../templates/runbook.md) and store host-specific steps under `docs/runbooks/`.

@@ -1,15 +1,18 @@
 # Documentation index
 
-| Folder                                   | Purpose                                                |
-| ---------------------------------------- | ------------------------------------------------------ |
-| [guides/](guides/)                       | Copy, media, and SEO for editors.                      |
-| [plan/](plan/)                           | Checklists, refactor notes, calculator execution plan. |
-| [reference/](reference/)                 | Stable technical references (no procedures).           |
-| [runbooks/](runbooks/)                   | Setup, deploy, troubleshoot, add routes.               |
-| [schemas/](schemas/)                     | YAML schemas for doc frontmatter and TSDoc tags.       |
-| [standards/](standards/)                 | Engineering rules (naming, tests, contributing).       |
-| [superpowers/plans/](superpowers/plans/) | Dated one-off implementation plans.                    |
-| [templates/](templates/)                 | Frontmatter templates for new docs.                    |
+| Folder                   | Purpose                                                |
+| ------------------------ | ------------------------------------------------------ |
+| [guides/](guides/)       | Copy, media, and SEO for editors.                      |
+| [plan/](plan/)           | Checklists, refactor notes, calculator execution plan. |
+| [reference/](reference/) | Stable technical references (no procedures).           |
+| [runbooks/](runbooks/)   | Setup, deploy, troubleshoot, add routes.               |
+| [schemas/](schemas/)     | YAML schemas for doc frontmatter and TSDoc tags.       |
+| [standards/](standards/) | Engineering rules (naming, tests, contributing).       |
+| [templates/](templates/) | Frontmatter templates for new docs.                    |
+
+`docs/superpowers/plans/` is **absent** in this repository (no dated one-off plan tree under docs).
+
+**Reports:** repo-root `reports/` holds remediation / gate notes. Axis audit write-ups live under `docs/plan/axis-prompts/*/reports/` (per-axis folders).
 
 ## guides/
 
@@ -21,10 +24,10 @@
 
 - [product-backlog.md](plan/product-backlog.md) — Open product, SEO, inquiry, and process items.
 - `plan/archive/src-layer-layout-refactor.md` — **local snapshot (gitignored)**; Phases 0–7 complete (see ADR-0003).
-- `plan/archive/checklist.md` — **local snapshot**; superseded by product-backlog.
+- `plan/archive/checklist.md` — **local snapshot**; superseded by product-backlog (do not treat as open Phase D/E).
 - `plan/archive/calculator-completion.md` — **local snapshot**; calculator execution complete (2026-11-10).
-- [calculator-shared-stack-optimization-plan.md](plan/calculator-shared-stack-optimization-plan.md) — Deprecated optimization spec (ADR-0001 is policy).
-- [calculator-shared-stack-optimization-checklist.md](plan/calculator-shared-stack-optimization-checklist.md) — Open Phase D/E items.
+- [calculator-shared-stack-optimization-plan.md](plan/calculator-shared-stack-optimization-plan.md) — Deprecated optimization spec ([ADR-0001](decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md) is policy).
+- [calculator-shared-stack-optimization-checklist.md](plan/calculator-shared-stack-optimization-checklist.md) — Historical checklist; remaining product/process work is in [product-backlog.md](plan/product-backlog.md) and ADR-0001.
 - `plan/archive/content-folder-layout-refactor.md` — **local snapshot**; layout enforced via ADR-0002 + `check-content-layout`.
 - [projects-three-layer-gallery.md](plan/projects-three-layer-gallery.md) — deprecated; implementation record; editorial runbook is `runbooks/projects-gallery-media.md`.
 - Completed plan snapshots: `plan/archive/` (gitignored, local only), including the full gallery plan.
@@ -70,6 +73,7 @@
 - [tech-stack.md](standards/tech-stack.md) — Framework and tooling versions.
 - [testing.md](standards/testing.md) — Vitest, audits, and what to run when.
 - [tsdoc.md](standards/tsdoc.md) — `@file` and tag rules for TypeScript.
+- [typescript.md](standards/typescript.md) — TypeScript strictness policy.
 
 ## templates/
 
