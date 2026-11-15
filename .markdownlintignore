@@ -1,0 +1,27 @@
+# Markdownlint ignore file (used by `pnpm run lint:md` and by file-scoped
+# markdownlint when no --ignore-path is passed).
+#
+# Keep gitignore-equivalent rows here so full-repo lint stays aligned with
+# `.gitignore`, then ignore every directory whose name starts with a dot
+# (covers .tmp, .artefacts, .cursor, .superpowers, and any future .*).
+
+# --- same as .gitignore (md-relevant / directory trees) ---
+.USER/
+node_modules/
+.next/
+out/
+dist/
+coverage/
+test-results/
+playwright-report/
+.agent/
+.cursor/
+.vscode/
+.scratch/
+.tmp/
+.artefacts/
+docs/plan/archive/
+.vercel/
+
+# --- all directories starting with a dot ---
+.*/**

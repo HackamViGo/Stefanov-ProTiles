@@ -13,6 +13,7 @@
   },
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
+    "stop": "node scripts/stop-dev.mjs",
     "build": "rm -rf .next && next build",
     "typecheck": "pnpm run lint:types",
     "check:next-typescript": "tsx scripts/check-next-typescript.ts",
@@ -28,7 +29,7 @@
     "cruise": "depcruise src --config .dependency-cruiser.cjs --output-type err",
     "lint:gate": "pnpm run check:light",
     "lint:eslint": "eslint . --max-warnings 0",
-    "lint:md": "markdownlint \"**/*.md\" --ignore-path .gitignore",
+    "lint:md": "markdownlint \"**/*.md\" --ignore-path .markdownlintignore",
     "lint:style": "stylelint \"src/**/*.css\" --allow-empty-input --max-warnings 0",
     "lint:css-unused": "node scripts/css-audit/check-unused.mjs",
     "lint:css": "pnpm run lint:style && pnpm run lint:css-unused",

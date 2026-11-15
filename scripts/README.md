@@ -38,6 +38,10 @@ Runs the Next.js `tsconfig` TypeScript plugin (codes `71001`–`71011`), includi
 
 Requires frontmatter on every repo `.md` except `AGENTS.md`, `README.md`, `.cursor/**`, and `.artefacts/**`. Loads `docs/schemas/<kind>.schema.yaml` when present, else `document.schema.yaml`, and checks two-way `related` for `.md` targets. Helpers live in `frontmatter/`; CLI entry is root `validate-frontmatter.ts`. Run via `pnpm run check:frontmatter`.
 
+### `stop-dev.mjs` (root)
+
+Stops local Next.js / `pnpm run dev` processes for this repo (PID-based). Run via `pnpm stop`.
+
 ### `cursor-hooks/`
 
 Tracked Cursor hook sources (ship git guard + agent safeguard guard). Install: `pnpm run hooks:install`. See [cursor-hooks/README.md](cursor-hooks/README.md).
