@@ -1,11 +1,5 @@
-#!/usr/bin/env node
 /**
- * Stop local Next.js / pnpm dev processes for this repository.
- *
- * Kills by numeric PID only (never `pkill -f` with package-script text — that
- * leaves sticky agent-hook failures for `dev`). Idempotent: exit 0 when none.
- *
- * Usage: pnpm stop
+ * @file Stops local Next.js / pnpm dev processes for this repository by PID.
  */
 
 import { execFileSync } from "node:child_process";
@@ -53,13 +47,17 @@ function listCandidatePids() {
 /**
  * @param {number} pid
  * @param {NodeJS.Signals} signal
+ * @returns {boolean}
  */
 function signalPid(pid, signal) {
   try {
     process.kill(pid, signal);
     return true;
   } catch (err) {
-    const code = /** @type {NodeJS.ErrnoException} */ (err).code;
+    const code =
+      err !== null && typeof err === "object" && "code" in err
+        ? String(err.code)
+        : undefined;
     if (code === "ESRCH") return false;
     throw err;
   }

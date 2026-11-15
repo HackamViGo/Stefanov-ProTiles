@@ -39,5 +39,4 @@ jobs:
       - name: Quality gate (tier 2)
         env:
           CI: "true"
-          TEST_REGISTRY_APPROVE_KEY: ${{ secrets.TEST_REGISTRY_APPROVE_KEY }}
         run: pnpm exec tsx scripts/gates/run.ts --tier=2

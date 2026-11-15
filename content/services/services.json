@@ -8,7 +8,7 @@
       "href": "/services/bathroom",
       "title": "Ремонт на бани",
       "summary": "Красивата баня започва от скритото под плочките. Основа, хидроизолация и детайли.",
-      "photoSrc": "/media/services/bathroom-card.avif",
+      "photoSrc": "/media/services/cards/bathroom-card.avif",
       "photoAlt": "Баня с положени плочки."
     },
     {
@@ -16,7 +16,7 @@
       "href": "/services/interior",
       "title": "Интериор",
       "summary": "Бързо, без изненади и без компромис с качеството. Дори когато не сте на място.",
-      "photoSrc": "/media/services/Interior/interior-card.avif",
+      "photoSrc": "/media/services/cards/interior-card.avif",
       "photoAlt": "Интериор с положени плочки."
     },
     {
@@ -24,7 +24,7 @@
       "href": "/services/exterior",
       "title": "Екстериор",
       "summary": "Докато другите къртят, Вие пиете кафето си. Декинг и естествен камък.",
-      "photoSrc": "/media/services/Exterior/20250925_131717.avif",
+      "photoSrc": "/media/services/cards/exterior-card.avif",
       "photoAlt": "Тераса с естествен камък и каменна облицовка."
     },
     {
@@ -32,8 +32,8 @@
       "href": "/services/stairs",
       "title": "Стълбища",
       "summary": "Ние не строим евтино, ние строим вечно.",
-      "photoSrc": "/media/services/stairs-card.avif",
-      "photoAlt": "Облицовани стъпала."
+      "photoSrc": "/media/services/cards/stairs-card.avif",
+      "photoAlt": "Облицовано стълбище."
     }
   ]
 }

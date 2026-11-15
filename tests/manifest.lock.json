@@ -257,6 +257,11 @@
       "added": "2026-11-13"
     },
     {
+      "path": "tests/gates/safeguardPaths.test.ts",
+      "sha256": "da5082ac27cbffccf448c47e82f7ecd90c1bf5720500b5bd88722c3c3796ccb0",
+      "added": "2026-11-15"
+    },
+    {
       "path": "tests/gates/securityHeadersContract.test.ts",
       "sha256": "39ad0f60e9bdd5fc8ff80420a68d1dffaa708ba3e585c00b07626f1b7505d99a",
       "added": "2026-11-13"
@@ -268,12 +273,12 @@
     },
     {
       "path": "tests/gates/testRegistryCiGate.test.ts",
-      "sha256": "cebe4404aa8cf0d1ad2704a6d89051a882366c358dbd46daa983411e4b7270ad",
+      "sha256": "b9e6e6e38b6e8484ff028feb756a4e7be1ced7df8e50fcad8fc7a7c1279eda3a",
       "added": "2026-11-12"
     },
     {
       "path": "tests/gates/testRegistryIntegrity.test.ts",
-      "sha256": "4128468941d91bfe4b19b9a8a7852c48af4d730a9b923aae85c6de04327b5559",
+      "sha256": "17e2438bc1d72d4f497989599ad4d239060c4380eb905dfcb88db03051bea46a",
       "added": "2026-11-12"
     },
     {
@@ -423,7 +428,7 @@
     },
     {
       "path": "tests/logic/services/parseServiceDetailData.test.ts",
-      "sha256": "953e7c93dd1cb9a867f094f5ee8eb657ca1fe23df218b3b60cd697c9d2f3180c",
+      "sha256": "4f91c504d69166c3bf7bc4020ae921a5ee4af74cf215158123217a62f5711184",
       "added": "2026-11-12"
     },
     {
@@ -483,7 +488,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-15T10:54:03.520Z",
-    "reason": "Documentation axis commit: refresh registry hash after shipGuard restored to HEAD"
+    "approvedAt": "2026-11-15T21:23:27.052Z",
+    "reason": "Migrate registry signature HMAC->ed25519; new tests need no approval (owner request)"
   }
 }

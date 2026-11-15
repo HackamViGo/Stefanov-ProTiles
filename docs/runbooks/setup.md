@@ -108,13 +108,7 @@ During a multi-axis audit the owner may run **`stop hooks`** so agent stop/valid
 
 Workflow [`.github/workflows/quality-gate.yml`](../../.github/workflows/quality-gate.yml) runs `pnpm run check` on push/PR to `main`/`master`.
 
-**One-time setup (GitHub repo settings → Secrets and variables → Actions):**
-
-| Secret                      | Value                                                  |
-| --------------------------- | ------------------------------------------------------ |
-| `TEST_REGISTRY_APPROVE_KEY` | Same material as `.USER/test-registry-approve-key.txt` |
-
-Without the approve key (secret or `.USER/test-registry-approve-key.txt`), `test:registry:check` fails whenever `tests/manifest.lock.json.sig` exists — locally and in CI. Keep the GitHub secret identical to the local key.
+**No secrets are needed.** The test registry is verified with the committed public key `scripts/test-registry-public-key.pem`, so `test:registry:check` runs the same locally and in CI. The private signing key lives only in `.USER/test-registry-private-key.pem` on the owner machine.
 
 Optional: **Settings → Branches → branch protection** → require the **Quality gate** check before merge.
 

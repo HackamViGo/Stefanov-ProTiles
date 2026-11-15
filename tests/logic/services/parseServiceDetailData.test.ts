@@ -27,7 +27,15 @@ describe("parseServiceDetailData", () => {
     );
     expect(model.chrome.title).toContain("баня");
     expect(model.sections.length).toBeGreaterThan(0);
-    expect(model.storyImageSrc).toMatch(/^\/media\/services\//);
+    expect(model.storyImageSrc).toBeUndefined();
+    expect(model.storyCompare).toEqual({
+      beforeSrc: "/media/services/bathroom/before2-crop.avif",
+      beforeAlt: "Баня преди ремонт — подготвени стени и инсталации.",
+      afterSrc: "/media/services/bathroom/after.avif",
+      afterAlt: "Баня с облицовка след ремонт.",
+      sliderLabel: "Преди и след ремонта",
+    });
+    expect(model.zigzag).toBeUndefined();
   });
 
   it("parses interior.json with optional CTA links", () => {
@@ -56,8 +64,8 @@ describe("parseServiceDetailData", () => {
       "/media/services/Exterior/pasted-image.avif",
     );
     expect(model.zigzag?.splitAfterSectionIndex).toBe(0);
-    expect(model.zigzag?.secondStoryImageSrc).toContain("20250925_131717");
-    expect(model.zigzag?.firstBandStackedImageSrc).toContain("Декинг.avif");
+    expect(model.zigzag?.secondStoryImageSrc).toContain("Декинг.avif");
+    expect(model.zigzag?.firstBandStackedImageSrc).toContain("20250925_131717");
   });
 
   it("parses stairs.json", () => {

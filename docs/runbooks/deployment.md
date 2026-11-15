@@ -20,7 +20,7 @@ related:
 - **Quality gate before merge (local):** `pnpm run check` = gate runner tier 2 (all checks, frontmatter, audits, one clean `build`, e2e) (see [contributing.md](../standards/contributing.md) and Husky in [setup.md](setup.md)).
 - **Planned hosting:** Decision **D1 — Vercel** (see archived checklist). Domain (**D2**) and dev/preview/prod layout (**D4**) — [product-backlog.md](../plan/product-backlog.md).
 
-**CI:** GitHub Actions workflow `.github/workflows/quality-gate.yml` runs `pnpm run check` on push/PR (see [setup.md](setup.md) for `TEST_REGISTRY_APPROVE_KEY`).
+**CI:** GitHub Actions workflow `.github/workflows/quality-gate.yml` runs `pnpm run check` on push/PR (no secrets required, see [setup.md](setup.md)).
 
 **Vercel** still runs `pnpm run build` by default on the host; quality parity depends on CI + local Husky, not on changing the Vercel build command unless you choose `pnpm run check` there.
 

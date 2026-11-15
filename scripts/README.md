@@ -1,5 +1,7 @@
 # Scripts
 
+- **Incident:** `stop-dev.mjs` with shebang before JSDoc → `check-tsdoc` missing `@file`; drop shebang (run via `node`), one-line `@file`, no `@type` casts
+
 ## Keep this folder tidy
 
 - **One concern → one folder** (or one root file if it is a single shared tool). Name the folder after what it does (`css-audit`, `content-audit`), not a vague word like `audit` or `utils`.
@@ -56,4 +58,4 @@ Fails on unallowlisted bypass comments in `src/`, `scripts/`, and `tests/`. The 
 
 ### `check-test-registry.ts` / `approve-test-registry.ts` (root)
 
-Inventory gate for `tests/**/*.test.ts` plus optional HMAC in `tests/manifest.lock.json.sig`. See [testing.md](../docs/standards/testing.md). Run via `pnpm run test:registry:check` and `pnpm run test:registry:approve` (owner key required).
+Inventory gate for `tests/**/*.test.ts` plus an optional owner ed25519 signature in `tests/manifest.lock.json.sig` (verified with the committed public key; new tests need no approval). See [testing.md](../docs/standards/testing.md). Run via `pnpm run test:registry:check` and `pnpm run test:registry:approve` (owner private key required).

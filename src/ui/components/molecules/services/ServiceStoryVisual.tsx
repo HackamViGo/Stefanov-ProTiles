@@ -2,8 +2,8 @@
  * @file single-photo story column for service detail pages.
  */
 
-import Image from "next/image";
 import type { ReactElement } from "react";
+import { MediaImage } from "../../atoms/MediaImage";
 
 type ServiceStoryVisualProps = {
   storyImageSrc: string;
@@ -35,20 +35,22 @@ export function ServiceStoryVisual(
 
   return (
     <figure className={figureClass}>
-      <Image
+      <MediaImage
         className="about-us-story__photo"
         src={props.storyImageSrc}
         alt={props.storyImageAlt}
         width={720}
         height={960}
+        tier="near-fold"
       />
       {stacked !== undefined ? (
-        <Image
+        <MediaImage
           className="about-us-story__photo about-us-story__photo--stacked"
           src={stacked.src}
           alt={stacked.alt}
           width={720}
           height={960}
+          tier="lazy"
         />
       ) : null}
     </figure>

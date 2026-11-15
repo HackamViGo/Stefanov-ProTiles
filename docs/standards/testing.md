@@ -42,37 +42,38 @@ Policy: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size
 
 ## Test registry (owner-approved manifest)
 
-`pnpm run test:registry:check` is part of **`check:light`** and of Husky **pre-commit** via `pnpm run check:commit` (tier 1, staged paths). Every file matching `tests/**/*.test.ts` must appear in `tests/manifest.lock.json` before merge.
+`pnpm run test:registry:check` is part of **`check:light`** and of Husky **pre-commit** via `pnpm run check:commit` (tier 1, staged paths). The registry **freezes approved tests**: every test listed in `tests/manifest.lock.json` must still exist with the same hash. **New test files need no approval.**
 
-| Field / artifact                 | Role                                                                                                                                                                                        |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `path`                           | Repo-relative POSIX path to the test file                                                                                                                                                   |
-| `sha256`                         | SHA-256 hex digest of file bytes                                                                                                                                                            |
-| `added`                          | ISO date (`YYYY-MM-DD`) when the row first entered the manifest                                                                                                                             |
-| `tests/manifest.lock.json`       | Canonical inventory (committed)                                                                                                                                                             |
-| `tests/manifest.lock.json.sig`   | HMAC-SHA256 hex over the **committed manifest file bytes** (committed after owner approve)                                                                                                  |
-| `TEST_REGISTRY_APPROVE_KEY`      | **Not in repo.** Export in env, or read from gitignored `.USER/test-registry-approve-key.txt` (default for registry scripts)                                                                |
-| `TEST_REGISTRY_APPROVE_KEY_FILE` | Optional override path for the approve key file (default `.USER/test-registry-approve-key.txt` in `check-test-registry.ts`)                                                                 |
-| `TEST_REGISTRY_APPROVE_REASON`   | Non-interactive reason string for `test:registry:approve`                                                                                                                                   |
-| `CHECK_TSDOC_ROOT`               | Optional repo root override for `scripts/check-tsdoc.ts`                                                                                                                                    |
-| `CHECK_TSDOC_PATHS`              | Optional comma-separated paths to limit TSDoc check scope                                                                                                                                   |
-| `.USER/`                         | Gitignored owner secrets; excluded from ESLint/jscpd/Prettier/IDE search and doc walks; **agent** Cursor hooks block reads/edits when enabled (`start hooks`) — ship git guard is always on |
+| Field / artifact                       | Role                                                                                                                                                                                        |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `path`                                 | Repo-relative POSIX path to the test file                                                                                                                                                   |
+| `sha256`                               | SHA-256 hex digest of file bytes                                                                                                                                                            |
+| `added`                                | ISO date (`YYYY-MM-DD`) when the row first entered the manifest                                                                                                                             |
+| `tests/manifest.lock.json`             | Canonical inventory of approved tests (committed)                                                                                                                                           |
+| `tests/manifest.lock.json.sig`         | ed25519 signature (hex) over the **committed manifest file bytes** (committed after owner approve)                                                                                          |
+| `scripts/test-registry-public-key.pem` | **Public** verification key (committed, protected path). Anyone can verify; nobody can sign with it                                                                                         |
+| `.USER/test-registry-private-key.pem`  | **Owner private key.** Never in repo, never readable by agents. Used only by `test:registry:approve`                                                                                        |
+| `TEST_REGISTRY_PRIVATE_KEY(_FILE)`     | Optional owner-only overrides for the private key (PEM text / file path)                                                                                                                    |
+| `TEST_REGISTRY_APPROVE_REASON`         | Non-interactive reason string for `test:registry:approve` (owner only)                                                                                                                      |
+| `CHECK_TSDOC_ROOT`                     | Optional repo root override for `scripts/check-tsdoc.ts`                                                                                                                                    |
+| `CHECK_TSDOC_PATHS`                    | Optional comma-separated paths to limit TSDoc check scope                                                                                                                                   |
+| `.USER/`                               | Gitignored owner secrets; excluded from ESLint/jscpd/Prettier/IDE search and doc walks; **agent** Cursor hooks block reads/edits when enabled (`start hooks`) — ship git guard is always on |
 
 **Check** (`pnpm run test:registry:check`):
 
-1. Hash every test file on disk and compare to the manifest (missing, extra, or changed digest → exit 1).
-2. If `.sig` is missing or empty, print a warning and exit 0 when the manifest matches disk (bootstrap until owner signs).
-3. If `.sig` is present, the approve key **must** be available (`TEST_REGISTRY_APPROVE_KEY` or `.USER/test-registry-approve-key.txt`). Missing key → exit 1 (local and CI).
-4. With the key present, recompute HMAC over manifest bytes and fail on mismatch.
+1. Every test in the manifest must exist on disk with the same digest (missing or changed approved test → exit 1).
+2. New, unregistered `*.test.ts` files are allowed; the check prints a note and passes.
+3. If `.sig` is missing or empty, print a warning and exit 0 (bootstrap until owner signs).
+4. If `.sig` is present, verify it with `scripts/test-registry-public-key.pem`. Missing public key or invalid signature → exit 1 (local and CI). **No secret is needed to verify.**
 
-**Approve** (`pnpm run test:registry:approve`):
+**Approve** (`pnpm run test:registry:approve`, owner only):
 
-1. Requires `TEST_REGISTRY_APPROVE_KEY` in the environment **or** `.USER/test-registry-approve-key.txt` (same resolver as `test:registry:check`).
+1. Requires the owner private key (`.USER/test-registry-private-key.pem` or `TEST_REGISTRY_PRIVATE_KEY`) and checks that it matches the committed public key.
 2. Interactive (TTY): type `APPROVE TEST REGISTRY` and enter a short reason (stored in manifest `approval` metadata).
-3. Non-interactive (preferred for agents): set only `TEST_REGISTRY_APPROVE_REASON`; the script reads the default key file — do **not** read `.USER/` or paste the key into the shell.
-4. Rewrites `tests/manifest.lock.json` and `tests/manifest.lock.json.sig`; commit both in the same change as any test edits.
+3. Rewrites `tests/manifest.lock.json` (registers every test currently on disk) and `tests/manifest.lock.json.sig`.
+4. Runs `pnpm run check`. If it fails, the approval is **rolled back** (old manifest and signature restored) and the command exits 1. Only a green check keeps the approval; then commit both files with the test changes.
 
-Agents must not touch `.USER/`. When a registry/hook failure requires approve, they may run the non-interactive command and must disclose the reason plus every added/changed `tests/**/*.test.ts` in chat (see `.cursor/rules/test-registry-approve.mdc`). Do not hand-edit the manifest or `.sig`. Inventory drift still fails `check:light`. When `.sig` exists, a missing approve key or HMAC mismatch fails the check everywhere (local gates and CI). Keep the GitHub Actions secret `TEST_REGISTRY_APPROVE_KEY` identical to the local approve key.
+Agents may add new tests freely. They must not edit, rename or delete approved tests, must not run approve, and must not touch `.USER/`, the manifest, the `.sig` or the public key (see `.cursor/rules/test-registry-approve.mdc`). If an approved test must change, the agent stops and asks the owner.
 
 ## Layout contract gates (`tests/gates/`)
 
