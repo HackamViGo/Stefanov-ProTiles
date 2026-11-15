@@ -62,7 +62,7 @@ Replace the "Quality gates" paragraph in `scripts/cursor-hooks/README.md` with:
 ```markdown
 ## Quality gates
 
-Path→check tiers live in `scripts/gates/` (see [gates/README.md](../gates/README.md)). Agent stop / postToolUse call `tsx scripts/gates/run.ts`.
+Path→check tiers live in `scripts/gates/` (see [gates/README.md](../../scripts/gates/README.md)). Agent stop / postToolUse call `tsx scripts/gates/run.ts`.
 
 `pnpm run hooks:install` copies only ship guards and `agent-safeguard-*` into `.cursor/hooks/`. The rest of the agent suite is local-only under gitignored `.cursor/hooks/` and is absent on a fresh clone. Inventory and the track-versus-local choice: `reports/owner-actions/012-gate-hook-01-agent-suite-track.md` (ESC-03 / GATE-HOOK-01).
 ```
@@ -74,7 +74,7 @@ Use this only after the files above live under `scripts/cursor-hooks/` and `inst
 ```markdown
 ## Quality gates
 
-Path→check tiers live in `scripts/gates/` (see [gates/README.md](../gates/README.md)). Agent stop / postToolUse call `tsx scripts/gates/run.ts`.
+Path→check tiers live in `scripts/gates/` (see [gates/README.md](../../scripts/gates/README.md)). Agent stop / postToolUse call `tsx scripts/gates/run.ts`.
 
 `pnpm run hooks:install` copies the ship guards, `agent-safeguard-*`, and the tracked agent suite into `.cursor/hooks/`. Do not keep a second unpublished copy only under `.cursor/hooks/`.
 ```

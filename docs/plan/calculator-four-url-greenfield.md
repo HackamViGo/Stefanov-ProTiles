@@ -2,19 +2,18 @@
 kind: standard
 id: calculator-four-url-greenfield
 title: "Calculator four URLs — implementation plan"
-status: draft
+status: deprecated
 created: 2026-11-10
 updated: 2026-11-15
-related_artefacts:
-  - ../../.artefacts/calculator-ui-component-maps.md
-  - ../../.artefacts/ui-calculator-inquiry-atomic-violations.md
 ---
 
 ## Calculator four URLs — implementation plan (TDD)
 
-Evolve existing calculator: **5 pages**, shared stacks. Pricing via `list-of-prices.json` → logic → contracts → page.
+> **Deprecated.** Canonical product shape is a **single** `/calculator` route with category query (and redirects from old `/calculator/<branch>` paths in `next.config.ts`). See [ADR-0003](../decisions/ADR-0003-src-layer-architecture.md). Do not execute this multi-URL greenfield plan.
 
-**Audits (must align):** `../../.artefacts/calculator-ui-component-maps.md`, `../../.artefacts/ui-calculator-inquiry-atomic-violations.md` (**local snapshot, gitignored** — not on a fresh clone).
+Historical audit notes (local-only, gitignored — not on a fresh clone): `.artefacts/calculator-ui-component-maps.md`, `.artefacts/ui-calculator-inquiry-atomic-violations.md`.
+
+Evolve existing calculator: shared stacks under one URL. Pricing via `list-of-prices.json` → logic → contracts → page.
 
 ---
 

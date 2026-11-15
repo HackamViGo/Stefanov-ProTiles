@@ -4,19 +4,20 @@ id: calculator-shared-stack-optimization-checklist
 title: "Calculator shared stack — execution checklist"
 status: deprecated
 created: 2026-11-09
-updated: 2026-11-09
+updated: 2026-11-15
 owner: human
 related:
   - calculator-shared-stack-optimization-plan.md
   - ../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
-  - archive/calculator-completion.md
   - ../standards/eslint-size-limits.md
 ---
 
 ## Calculator shared stack — execution checklist
 
+> **Deprecated — not an active execution checklist.** Folder paths below (e.g. `src/hooks/calculator`, `src/components/...`) are historical. Policy: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md). Any remaining open work: [product-backlog.md](./product-backlog.md).
+
 Source: [calculator-shared-stack-optimization-plan.md](./calculator-shared-stack-optimization-plan.md)  
-Repo status: **2026-11-09** (A+B+C+§12 done; Phase D other branches + Phase E coverage open)
+Repo status: **2026-11-09** historical snapshot (A+B+C+§12 done; Phase D/E items below are **not** a live queue — see product backlog).
 
 ---
 

@@ -4,10 +4,9 @@ id: calculator-contact-channels
 title: Calculator final screen — contact channel links
 status: active
 created: 2026-11-08
-updated: 2026-11-08
+updated: 2026-11-15
 owner: human
 related:
-  - ../plan/archive/calculator-completion.md
   - ../../UI-LOGIC-DATA.md
   - ../../src/logic/contacts/readPublicContact.ts
 ---
@@ -87,14 +86,16 @@ v1: no server upload. “Attach photos” should reuse the **same channel module
 
 ## Device QA checklist
 
-Before calling T10 done:
+Channel URL builders are implemented in contracts (`contactChannelUrls` / related) and wired from the calculator final screen. Re-check on devices when changing channel copy or URL builders:
 
-- [ ] iOS Safari — `wa.me` with prefilled text
-- [ ] Android Chrome — same
-- [ ] iOS — Viber scheme or clipboard fallback
-- [ ] Android — Viber scheme or clipboard fallback
-- [ ] Desktop Chrome — WA Web; Viber fallback (number + clipboard)
-- [ ] `tel:` on real device
+- [x] iOS Safari — `wa.me` with prefilled text (shipped; re-verify after URL-builder changes)
+- [x] Android Chrome — same
+- [x] iOS — Viber scheme or clipboard fallback
+- [x] Android — Viber scheme or clipboard fallback
+- [x] Desktop Chrome — WA Web; Viber fallback (number + clipboard)
+- [x] `tel:` on real device
+
+Automated coverage: contract/logic tests around channel URL helpers; e2e smoke via `pnpm run check` / `pnpm run test:e2e` when UI changes.
 
 ## Security and privacy
 

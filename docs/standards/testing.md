@@ -2,9 +2,9 @@
 kind: standard
 id: testing
 title: "Testing"
-status: draft
+status: active
 created: 2026-11-04
-updated: 2026-11-14
+updated: 2026-11-15
 owner: human
 applies_to: ["tests/**", "src/**"]
 related:
@@ -42,7 +42,7 @@ Policy: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size
 
 ## Test registry (owner-approved manifest)
 
-`pnpm run test:registry:check` is part of **`check:light`** (Husky pre-commit). Every file matching `tests/**/*.test.ts` must appear in `tests/manifest.lock.json` before merge.
+`pnpm run test:registry:check` is part of **`check:light`** and of Husky **pre-commit** via `pnpm run check:commit` (tier 1, staged paths). Every file matching `tests/**/*.test.ts` must appear in `tests/manifest.lock.json` before merge.
 
 | Field / artifact                 | Role                                                                                                                                                                                        |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

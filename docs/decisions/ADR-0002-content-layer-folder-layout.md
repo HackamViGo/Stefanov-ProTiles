@@ -4,12 +4,11 @@ id: ADR-0002
 title: "Content layer — nine folders, page ownership, cross-page whitelist"
 status: active
 created: 2026-11-09
-updated: 2026-11-10
+updated: 2026-11-15
 owner: human
 related:
   - ../standards/decisions.md
   - ADR-0003-src-layer-architecture.md
-  - ../plan/archive/content-folder-layout-refactor.md
   - ../guides/content-guide.md
   - ../../content/cross-page-whitelist.yaml
 ---
@@ -18,9 +17,7 @@ related:
 
 ## Context
 
-All user copy lives under `content/` as JSON. Files today sit mostly in the flat `content/` root, which blurs site chrome, main routes, and features.
-
-We want **nine top-level directories only**: `site/` plus **eight main routes** (`home`, `services`, `projects`, `price-list`, `about-us`, `privacy-policy`, `contacts`, `calculator`). **Filenames stay descriptive** (`calculator-page.json`, not `main.json`). Loaders change path strings only.
+All user copy lives under `content/` as JSON. The tree uses **nine top-level directories only**: `site/` plus **eight main routes** (`home`, `services`, `projects`, `price-list`, `about-us`, `privacy-policy`, `contacts`, `calculator`). That keeps site chrome, main routes, and features separate. **Filenames stay descriptive** (`calculator-page.json`, not `main.json`). Loaders change path strings only.
 
 A file may **belong** to one route folder but be **read** from another loader (e.g. home reads `services/services.json`). That is allowed **only** when registered in `content/cross-page-whitelist.yaml`, with a short reason. A separate ADR per entry is **not** required — only when the exception sets policy beyond one shared JSON.
 
@@ -66,7 +63,7 @@ A check script (see refactor plan) runs in CI:
 3. Any read of `content/{page}/…` from a loader outside `owner` or `also_loaded_by` → **fail**.
 4. Reads under `content/site/` are allowed from any page loader that needs them.
 
-`project.config.json` `contentPaths` stays the registry for tooling; paths must match the layout above.
+`project.config.json` `data` stays the registry for tooling; paths must match the layout above.
 
 ### Logic location (src layout)
 

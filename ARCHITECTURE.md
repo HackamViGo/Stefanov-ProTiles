@@ -2,9 +2,9 @@
 kind: standard
 id: architecture
 title: "Architecture — Stefanov ProTiles"
-status: draft
+status: active
 created: 2026-11-04
-updated: 2026-11-14
+updated: 2026-11-15
 owner: human
 related:
   - TREE.md
@@ -12,8 +12,6 @@ related:
   - UI-LOGIC-DATA.md
   - docs/standards/contributing.md
   - docs/runbooks/add-marketing-page.md
-  - docs/plan/archive/calculator-completion.md
-  - docs/plan/archive/src-layer-layout-refactor.md
   - docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - docs/decisions/ADR-0003-src-layer-architecture.md
   - docs/decisions/ADR-0005-nonce-csp-dynamic-rendering.md
@@ -26,7 +24,7 @@ related:
 
 ## Architecture
 
-How the codebase is structured. Visual rules live in `DESIGN-SYSTEM.md`. Folder paths and routes live in `project.config.json` and `TREE.md`. Src layout is canonical in [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md).
+How the codebase is structured. Visual rules live in `DESIGN-SYSTEM.md`. Folder responsibilities live in `TREE.md`. Canonical route paths and Data path registry live in `project.config.json`. Src layout is canonical in [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md).
 
 ## Columns (UI, Logic, Contracts, Data)
 
@@ -54,15 +52,21 @@ Each route’s `page.tsx`:
 
 Pages may import Logic and templates. They must not import `content/` as a module or embed business rules.
 
-`src/app/api/inquiry/route.ts` is a thin HTTP door: parse request, delegate to `src/logic/contacts/`, return response. No validation rules in the route file.
+`src/app/api/inquiry/route.ts` is a thin HTTP door: **HTTP boundary** checks (Content-Type, body size, JSON parse) stay in the route; **domain validation** and sending live in `src/logic/contacts/` (`parseInquiryJson`, `processInquirySubmission`).
+
+**Limited server-actions exception:** where dependency-cruiser allows, a small `actions.ts` next to an `app/` route may call Logic so other app files (for example `not-found.tsx` → `app/home/actions.ts`) do not import `src/logic/` directly. Prefer page → loader for normal pages; do not treat this as a general UI→Logic path.
 
 ## Site shell (every route)
 
-- **`SiteHeader`** and **`SiteFooter`** once in `src/app/layout.tsx`, inside `<main id="main">` for page content only between them.
+- **`SiteHeader`** and **`SiteFooter`** once via `SiteShellTemplate` in `src/app/layout.tsx`, **outside** `<main id="main">`. Only page children render inside `main`.
 - **Logic:** `loadSiteChrome()` in `src/logic/site/` reads navigation and footer copy from Data and supplies header/footer props.
 - **Header** resolves the active nav link with `usePathname()` (client), not per-page `currentPath` props.
 
 Home and every inner route share chrome via `layout.tsx`, `loadSiteChrome()`, and `SiteShellTemplate`.
+
+## Subpages
+
+Shipped dynamic detail routes: `app/services/[slug]/page.tsx` and `app/projects/[slug]/page.tsx`. Data stays under the owning top-level `content/<slug>/`. Logic, contracts, templates, organisms, and hooks mirror the same folder trail under that slug when the route needs them. Flow-only JSON under one route (for example `content/calculator/bathroom.json`) is not a subpage.
 
 ## Rendering and CSP
 
@@ -114,6 +118,6 @@ Folder-scoped ESLint size limits for calculator paths are policy [ADR-0001](docs
 ## Related documents (not architecture)
 
 - `DESIGN-SYSTEM.md` — look and component inventory.
-- `UI-LOGIC-DATA.md` — narrative on the three columns.
-- `TREE.md` — directory tree and route list.
+- `UI-LOGIC-DATA.md` — narrative on the four columns (Data, Logic, Contracts, UI).
+- `TREE.md` — folder responsibilities (routes: `project.config.json`).
 - `docs/plan/product-backlog.md` — open product work; `docs/runbooks/add-marketing-page.md` — new route checklist.

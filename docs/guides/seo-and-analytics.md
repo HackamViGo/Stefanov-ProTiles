@@ -2,19 +2,22 @@
 kind: standard
 id: seo-and-analytics
 title: "SEO and analytics"
-status: draft
+status: active
 created: 2026-11-07
-updated: 2026-11-10
+updated: 2026-11-15
 owner: human
 related:
   - ../../content/site/site-meta.json
   - ../../src/app/layout.tsx
   - ../plan/product-backlog.md
+  - content-guide.md
 ---
 
 ## SEO and analytics
 
 What the codebase implements today versus what is still missing for full search and sharing visibility.
+
+Editors changing tab titles and the default description: start in [content-guide.md](content-guide.md) (`site/site-meta.json`).
 
 ## Implemented
 

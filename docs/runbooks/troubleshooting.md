@@ -2,7 +2,7 @@
 kind: standard
 id: troubleshooting
 title: "Troubleshooting"
-status: draft
+status: active
 created: 2026-11-07
 updated: 2026-11-15
 owner: human
@@ -63,13 +63,13 @@ If the editor still lints the wrong cwd, set `"eslint.workingDirectories": [{ "m
 
 **Cause:** A content parser rejected a missing or empty field.
 
-**Fix:** Compare your JSON to a sibling route file and [content/README.md](../content/README.md). Run `pnpm audit:localize` and `pnpm dev` to see the stack trace.
+**Fix:** Compare your JSON to a sibling route file and [content/README.md](../../content/README.md). Run `pnpm run audit:localize` and `pnpm dev` to see the stack trace.
 
 ## Pre-commit hook is slow
 
-**Cause:** `check:light` runs ESLint, Stylelint, `tsc`, knip, jscpd, depcruise, test registry, Vitest gates, coverage floor, TSDoc, and placement scripts on every commit.
+**Cause:** Husky **pre-commit** runs `pnpm run check:commit` (gate runner **tier 1**, staged paths; falls back to all files when nothing is staged). That still includes heavy checks such as ESLint and `check:next-typescript` for touched paths.
 
-**Fix:** Run `pnpm run check:light` before committing so the hook is a confirmation. Do not skip hooks with `--no-verify` unless the repo owner explicitly allows it for an emergency.
+**Fix:** Run `pnpm run check:commit` (or `pnpm run check:light` for a full-repo dry run without build/e2e) before committing so the hook is a confirmation. **Agents must never** use `--no-verify`. Humans may skip hooks only in a true owner-approved emergency.
 
 ## Knowledge-memory MCP missing `list_domains` / `list_tags`
 

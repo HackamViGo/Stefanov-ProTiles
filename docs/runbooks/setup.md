@@ -2,7 +2,7 @@
 kind: standard
 id: setup
 title: "Local development setup"
-status: draft
+status: active
 created: 2026-11-07
 updated: 2026-11-15
 owner: human
@@ -44,11 +44,11 @@ pnpm install
 1. Copy [`.env.example`](../../.env.example) to **`.env.local`** in the repo root.
 2. Set values as described below and in [standards/secrets.md](../standards/secrets.md).
 
-| Variable                    | Required?                                | Where it is read                                                                   |
-| --------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | No (contacts page hides values if empty) | `readPublicContactInfo()`                                                          |
-| `NEXT_PUBLIC_CONTACT_PHONE` | No                                       | same                                                                               |
-| `INQUIRY_WEBHOOK_URL`       | **Yes** for a working inquiry POST       | `processInquirySubmission()` — without it the API returns **503** `not_configured` |
+| Variable                    | Required?                                | Where it is read                                                                                       |
+| --------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | No (contacts page hides values if empty) | `readPublicContactInfo()`                                                                              |
+| `NEXT_PUBLIC_CONTACT_PHONE` | No                                       | same                                                                                                   |
+| `INQUIRY_WEBHOOK_URL`       | **Yes** for a working inquiry POST       | `processInquirySubmission()` → `deliverInquiryWebhook` HTTPS POST; without it **503** `not_configured` |
 
 Never commit real secrets. Types for these keys: [`src/env.d.ts`](../../src/env.d.ts). Tooling-only keys (test registry approval) are documented in [standards/testing.md](../standards/testing.md), not in `.env.example`.
 

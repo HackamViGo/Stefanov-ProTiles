@@ -4,18 +4,19 @@ id: calculator-shared-stack-optimization-plan
 title: "Calculator shared stack — optimization plan"
 status: deprecated
 created: 2026-11-08
-updated: 2026-11-09
+updated: 2026-11-15
 owner: human
 related:
   - ../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - calculator-shared-stack-optimization-checklist.md
-  - archive/calculator-completion.md
   - ../standards/eslint-size-limits.md
 ---
 
 ## Calculator shared stack — optimization plan
 
-**Status:** Deprecated — Phases A–C implemented; superseded by [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md) for policy and `docs/plan/calculator-shared-stack-optimization-checklist.md` for open items.  
+> **Deprecated — historical record only.** Paths such as `src/hooks/calculator`, `src/components/.../calculator`, and `src/site/calculator` predate the `src/ui` / `src/logic` layout. Policy lives in [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md). Remaining open product work is tracked in [product-backlog.md](./product-backlog.md) — do **not** treat this plan or its checklist as an active execution queue.
+
+**Status:** Deprecated — Phases A–C implemented; superseded by [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md) for policy.  
 **Scope:** Shared calculator code used by all flows (`bathroom`, `interior`, `exterior`, `staircase`)  
 **Sources:** Code review (Nov 2025), ESLint-equivalent line stats, architecture rules in `eslint.config.mjs` and `.cursor/rules/architecture.mdc`
 

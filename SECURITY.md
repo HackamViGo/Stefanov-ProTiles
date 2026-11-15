@@ -2,9 +2,9 @@
 kind: standard
 id: security
 title: "Security"
-status: draft
+status: active
 created: 2026-11-07
-updated: 2026-11-14
+updated: 2026-11-15
 owner: human
 related:
   - docs/standards/secrets.md

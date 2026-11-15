@@ -2,7 +2,7 @@
 kind: standard
 id: contributing
 title: "Contributing"
-status: draft
+status: active
 created: 2026-11-07
 updated: 2026-11-15
 owner: human
@@ -58,7 +58,7 @@ Exact pins in `package.json`; after bump: `pnpm install`, `pnpm audit --prod`, `
 
 ## Code structure (developers)
 
-- **New marketing route:** [runbooks/add-marketing-page.md](runbooks/add-marketing-page.md).
+- **New marketing route:** [add-marketing-page.md](../runbooks/add-marketing-page.md).
 - **Layers and imports:** [ARCHITECTURE.md](../../ARCHITECTURE.md), [ADR-0003](../decisions/ADR-0003-src-layer-architecture.md), `.dependency-cruiser.cjs`. Optional local mirror: `.cursor/rules/architecture.mdc` (gitignored — not on a fresh clone).
 - **Copy:** never hardcode Bulgarian in `.tsx`; use `content/`.
 - **Docs:** non-`README` Markdown under the repo needs YAML frontmatter (see `scripts/validate-frontmatter.ts`).
@@ -69,4 +69,4 @@ Pull request templates and mandatory human review steps are **not** defined in t
 
 ## Documentation
 
-When you add operational steps, prefer a `kind: runbook` file under `docs/runbooks/` using [templates/runbook.md](templates/runbook.md).
+When you add operational steps, prefer a `kind: runbook` file under `docs/runbooks/` using [templates/runbook.md](../templates/runbook.md).

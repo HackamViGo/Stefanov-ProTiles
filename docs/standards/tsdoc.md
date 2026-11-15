@@ -2,9 +2,9 @@
 kind: standard
 id: tsdoc
 title: TSDoc comment standard
-status: draft
+status: active
 created: 2026-09-27
-updated: 2026-11-07
+updated: 2026-11-15
 owner: human
 applies_to: ["src/**", "scripts/**", "tests/**"]
 related:
@@ -36,7 +36,8 @@ the registry wins and this file is updated.
    `@file`.
 2. Every exported function or method carries a summary line plus
    `@param` for each parameter and `@returns` (`@returns` may be omitted
-   on `void`/self-evident returns).
+   on `void`/self-evident returns such as `ReactElement` or Next.js
+   `Metadata`).
 3. A function that can throw documents each error type/condition with
    `@throws` — one entry per error.
 4. Exported types and classes carry a summary line; members are
@@ -112,7 +113,9 @@ export async function loadPriceListPage(): Promise<PriceListPageViewModel> { ...
 
 Machine checks implement rules **1–16** and **20** via
 [tsdoc-tags.yaml](../schemas/tsdoc-tags.yaml) (`writing_rules` block). Human
-review covers rules **17–19** (prose quality not covered by regex).
+review covers rules **17–19** (prose quality — third-person summary intent,
+failure modes/side effects, no signature restatement — **not** machine-checked
+by regex).
 
 `scripts/check-tsdoc.ts` reads the registry and **exits non-zero** on:
 

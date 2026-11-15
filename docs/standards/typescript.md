@@ -2,9 +2,9 @@
 kind: standard
 id: typescript-strictness
 title: "TypeScript strictness"
-status: draft
+status: active
 created: 2026-11-12
-updated: 2026-11-12
+updated: 2026-11-15
 owner: agent
 related:
   - ./tech-stack.md

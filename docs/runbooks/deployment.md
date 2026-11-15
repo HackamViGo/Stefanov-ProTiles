@@ -2,9 +2,9 @@
 kind: standard
 id: deployment
 title: "Build and deployment"
-status: draft
+status: active
 created: 2026-11-07
-updated: 2026-11-14
+updated: 2026-11-15
 owner: human
 related:
   - ../plan/product-backlog.md
@@ -48,7 +48,7 @@ Use this until a host-specific runbook exists:
 1. Merge only after `pnpm run check` passes on the release branch.
 2. Set or verify production env vars (`INQUIRY_WEBHOOK_URL`, public contact vars).
 3. Trigger the host’s production deploy from the chosen branch (convention not defined in-repo).
-4. Smoke-test `/`, `/contacts`, and inquiry submission (today `INQUIRY_WEBHOOK_URL` is a configuration gate only — setting it enables **200 accepted**, not outbound webhook HTTP yet).
+4. Smoke-test `/`, `/contacts`, and inquiry submission. With `INQUIRY_WEBHOOK_URL` set, Logic delivers a validated HTTPS POST via `deliverInquiryWebhook` (missing URL → **503** `not_configured`; delivery failures → **502** / **504**).
 
 ## Rollback
 
@@ -56,4 +56,4 @@ Use this until a host-specific runbook exists:
 
 ## When this doc should grow
 
-After domain and environments are chosen, add: branch → preview → production mapping, secret storage, and a step-by-step rollback section. Follow [templates/runbook.md](templates/runbook.md) and store host-specific steps under `docs/runbooks/`.
+After domain and environments are chosen, add: branch → preview → production mapping, secret storage, and a step-by-step rollback section. Follow [templates/runbook.md](../templates/runbook.md) and store host-specific steps under `docs/runbooks/`.

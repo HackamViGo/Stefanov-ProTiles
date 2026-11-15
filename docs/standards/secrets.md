@@ -2,9 +2,9 @@
 kind: standard
 id: secrets
 title: "Secrets and personal data"
-status: draft
+status: active
 created: 2026-11-04
-updated: 2026-11-12
+updated: 2026-11-15
 owner: human
 applies_to: ["**"]
 related:

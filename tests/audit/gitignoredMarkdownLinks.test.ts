@@ -2,12 +2,15 @@
  * @file audit gate: tracked markdown must not link to gitignored local-only trees.
  */
 
-import { execSync } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { dirname, relative, resolve, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { markdownHrefPaths } from "./markdownHrefPaths";
+import {
+  listTrackedMarkdownFiles,
+  readTrackedMarkdown,
+  repoRelativeMarkdownHref,
+  stripHtmlComments,
+} from "./markdownLinkScan";
 
 /** Repo roots that must stay out of git (see root .gitignore and gitignorePolicy.test.ts). */
 export const LOCAL_ONLY_DIRS = [
@@ -23,31 +26,7 @@ export const LOCAL_ONLY_DIRS = [
   "docs/plan/archive/",
 ] as const;
 
-const REPO_ROOT = process.cwd();
-
-/**
- * Removes HTML comments so example archive paths in comments do not fail the gate.
- *
- * @param markdown - Raw markdown source.
- * @returns Markdown with HTML comment blocks removed.
- */
-export function stripHtmlComments(markdown: string): string {
-  return markdown.replace(/<!--[\s\S]*?-->/g, "");
-}
-
-function posixPath(pathValue: string): string {
-  return pathValue.split(sep).join("/");
-}
-
-function repoRelativePath(mdRelPath: string, href: string): string {
-  const mdDir = dirname(mdRelPath);
-  const abs = resolve(REPO_ROOT, mdDir, href);
-  const rel = relative(REPO_ROOT, abs);
-  if (rel.startsWith(`..${sep}`) || rel === "..") {
-    return href.replace(/\\/g, "/");
-  }
-  return posixPath(rel);
-}
+export { listTrackedMarkdownFiles, stripHtmlComments };
 
 function hrefPointsAtLocalOnly(mdRelPath: string, href: string): boolean {
   const normalizedHref = href.replace(/\\/g, "/");
@@ -57,7 +36,7 @@ function hrefPointsAtLocalOnly(mdRelPath: string, href: string): boolean {
     }
   }
 
-  const resolved = repoRelativePath(mdRelPath, href);
+  const resolved = repoRelativeMarkdownHref(mdRelPath, href);
   for (const dir of LOCAL_ONLY_DIRS) {
     const dirTrimmed = dir.endsWith("/") ? dir.slice(0, -1) : dir;
     if (resolved === dirTrimmed || resolved.startsWith(dir)) {
@@ -97,19 +76,6 @@ export function scanMarkdownGitignoredLinks(
 }
 
 /**
- * Lists tracked `*.md` paths via git.
- *
- * @returns Repo-relative markdown paths registered in the index.
- */
-export function listTrackedMarkdownFiles(): string[] {
-  const out = execSync("git ls-files '*.md'", { encoding: "utf8" });
-  return out
-    .trim()
-    .split("\n")
-    .filter((line) => line.length > 0);
-}
-
-/**
  * Full-repo scan of tracked markdown link hygiene (HYGIENE-003 regression).
  *
  * @returns All violations across tracked markdown files.
@@ -117,8 +83,9 @@ export function listTrackedMarkdownFiles(): string[] {
 export function findGitignoredMarkdownLinkViolations(): GitignoredMarkdownLinkViolation[] {
   const violations: GitignoredMarkdownLinkViolation[] = [];
   for (const file of listTrackedMarkdownFiles()) {
-    const source = readFileSync(resolve(REPO_ROOT, file), "utf8");
-    violations.push(...scanMarkdownGitignoredLinks(file, source));
+    violations.push(
+      ...scanMarkdownGitignoredLinks(file, readTrackedMarkdown(file)),
+    );
   }
   return violations;
 }

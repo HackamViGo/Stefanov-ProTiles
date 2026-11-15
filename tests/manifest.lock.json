@@ -32,8 +32,13 @@
       "added": "2026-11-10"
     },
     {
+      "path": "tests/audit/frontmatterRelatedNoArchive.test.ts",
+      "sha256": "0784aaf43c4405d9d6ca04e9ef26f4f7c466d1d4e6cc67792a0c237057716b44",
+      "added": "2026-11-15"
+    },
+    {
       "path": "tests/audit/gitignoredMarkdownLinks.test.ts",
-      "sha256": "5791d4a739aee06a65b5c61964576eb2b29a3f0abaf62a2382af1e8cb5328655",
+      "sha256": "a9a0043d470be779d4ce309257c2a533a8de3dcfd4dafcf8b72774d365c8a563",
       "added": "2026-11-14"
     },
     {
@@ -55,6 +60,16 @@
       "path": "tests/audit/setupRunbookLinks.test.ts",
       "sha256": "137ac714cb721084bb27d37528068d1c892828afdda484a1c81acaf9f01f199e",
       "added": "2026-11-12"
+    },
+    {
+      "path": "tests/audit/techStackPins.test.ts",
+      "sha256": "7fe6de9c4f2e1c4250ee936e28b91bb1f89dc548ab9d3481c677f78cfd27046b",
+      "added": "2026-11-15"
+    },
+    {
+      "path": "tests/audit/trackedMarkdownLinks.test.ts",
+      "sha256": "6f3e04c21f3e570dfeb8614ec1c722176bdac73a35623d0aa9e084464579d381",
+      "added": "2026-11-15"
     },
     {
       "path": "tests/check-tsdoc/registry.test.ts",
@@ -468,7 +483,7 @@
     }
   ],
   "approval": {
-    "approvedAt": "2026-11-15T00:50:38.036Z",
-    "reason": "Remove obsolete frontmatterStaged.test.ts after deleting check-frontmatter-staged.ts"
+    "approvedAt": "2026-11-15T10:54:03.520Z",
+    "reason": "Documentation axis commit: refresh registry hash after shipGuard restored to HEAD"
   }
 }

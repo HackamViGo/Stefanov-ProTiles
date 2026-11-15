@@ -4,14 +4,13 @@ id: ADR-0003
 title: "src/ layer architecture — slugs, site, shared, and exceptions"
 status: active
 created: 2026-11-10
-updated: 2026-11-14
+updated: 2026-11-15
 owner: human
 related:
   - ../standards/decisions.md
   - ADR-0002-content-layer-folder-layout.md
   - ADR-0005-nonce-csp-dynamic-rendering.md
   - ADR-0006-knowledge-memory-protocol.md
-  - ../plan/archive/src-layer-layout-refactor.md
   - ../../ARCHITECTURE.md
   - ../../TREE.md
   - ../../UI-LOGIC-DATA.md
@@ -98,33 +97,34 @@ Do not place code under `site/` because its Data file lives under `content/site/
 
 All **Route Handlers** live under **`app/api/`** — the App Router location for non-page HTTP endpoints. There is **no** parallel `src/api/` tree.
 
-| Rule                | Detail                                                                                                                                                               |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Path**            | `app/api/<segment>/route.ts` (add segments only when a new endpoint ships).                                                                                          |
-| **Not a page slug** | API segments do not use the eight page-slug grammar, `templates/`, or `page.tsx`.                                                                                    |
-| **Thin handler**    | `route.ts` validates the request, calls **`logic/`**, returns the response. No business rules or persistent I/O inlined in the route file beyond what Next requires. |
-| **Logic ownership** | Domain work lives under **`logic/`** (e.g. inquiry under `logic/contacts/`). Types in **`contracts/`** on the owning page slug.                                      |
-| **UI**              | Handlers do not import templates, organisms, or molecules. Client forms may `fetch` the API from hooks on the relevant page slug.                                    |
-| **Layout**          | Routes under `app/api/` are outside the HTML shell; they do not use page templates.                                                                                  |
+| Rule                | Detail                                                                                                                                                                                                                                 |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Path**            | `app/api/<segment>/route.ts` (add segments only when a new endpoint ships).                                                                                                                                                            |
+| **Not a page slug** | API segments do not use the eight page-slug grammar, `templates/`, or `page.tsx`.                                                                                                                                                      |
+| **Thin handler**    | `route.ts` holds **HTTP boundary** checks (Content-Type, size, JSON parse), calls **`logic/`** for domain validation and work, returns the response. No domain rules or persistent I/O inlined in the route beyond what Next requires. |
+| **Logic ownership** | Domain work lives under **`logic/`** (e.g. inquiry under `logic/contacts/`). Types in **`contracts/`** on the owning page slug.                                                                                                        |
+| **UI**              | Handlers do not import templates, organisms, or molecules. Client forms may `fetch` the API from hooks on the relevant page slug.                                                                                                      |
+| **Layout**          | Routes under `app/api/` are outside the HTML shell; they do not use page templates.                                                                                                                                                    |
 
 New endpoints: add `app/api/<name>/route.ts` plus logic (and contracts if needed) in the same change. Do not pre-create empty `app/api/*` folders.
 
 ### Subpages
 
-There are **no** nested `page.tsx` routes under a main slug until product adds them.
+**Shipped dynamic detail routes:** `app/services/[slug]/page.tsx` (e.g. `/services/bathroom`) and `app/projects/[slug]/page.tsx` (e.g. `/projects/<gallery-slug>`). Data stays under the owning top-level `content/<slug>/`. Logic, contracts, templates, organisms, and hooks use the **same path trail** as `app/` under that slug when the route needs them.
 
-When a nested route ships, logic, contracts, templates, organisms, and hooks use the **same path trail** as `app/` (e.g. `/services/tile-installation` → `app/services/tile-installation/page.tsx` and parallel paths in other layers). Add `content/` JSON under the **owning** top-level slug when copy for that URL exists.
+Future **static** nested segments (e.g. `app/services/tile-installation/page.tsx`) must mirror the same folder trail in logic, contracts, templates, organisms, and hooks when product ships that URL. Add `content/` JSON under the **owning** top-level slug when copy for that URL exists.
 
 A JSON file such as `content/calculator/bathroom.json` is **calculator flow data** for the single route `/calculator`, not a separate URL and not a subpage.
 
 ### Layer exceptions
 
-| Path                                 | Rule                                                                                                                                                                                                       |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ui/CSS/`                            | Sole CSS root: `globals.css`, `tokens/`, `site/*.css`. The directory name **`CSS`** is the only PascalCase folder segment under `src/`; CSS file names remain kebab-case. No per-route CSS directory tree. |
-| `ui/components/atoms/`, `molecules/` | Flat. One grouped subtree: `molecules/calculator/` for the shared calculator wizard UI.                                                                                                                    |
-| Inquiry (example API)                | `app/api/inquiry/route.ts` — see **HTTP API** above. Not a page slug. Logic: `logic/contacts/` (+ calculator append in `logic/calculator/`). Types on owning slugs in `contracts/`.                        |
-| Calculator route                     | One wizard UI stack; branch differences live in `content/calculator/*.json`, not in per-branch component trees under `src/`.                                                                               |
+| Path                                 | Rule                                                                                                                                                                                                             |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ui/CSS/`                            | Sole CSS root: `globals.css`, `tokens/`, `site/*.css`. The directory name **`CSS`** is the only PascalCase folder segment under `src/`; CSS file names remain kebab-case. No per-route CSS directory tree.       |
+| `ui/components/atoms/`, `molecules/` | Flat. One grouped subtree: `molecules/calculator/` for the shared calculator wizard UI.                                                                                                                          |
+| Inquiry (example API)                | `app/api/inquiry/route.ts` — see **HTTP API** above. Not a page slug. Logic: `logic/contacts/` (+ calculator append in `logic/calculator/`). Types on owning slugs in `contracts/`.                              |
+| Server actions (limited)             | Where dependency-cruiser allows, a small `actions.ts` under `app/` may call Logic so other app files (e.g. `not-found.tsx` → `app/home/actions.ts`) avoid a direct `logic/` import. Not a general UI→Logic path. |
+| Calculator route                     | One wizard UI stack; branch differences live in `content/calculator/*.json`, not in per-branch component trees under `src/`.                                                                                     |
 
 ### Checkers
 

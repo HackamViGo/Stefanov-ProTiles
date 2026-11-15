@@ -2,9 +2,9 @@
 kind: standard
 id: tree
 title: "Project tree — Stefanov ProTiles"
-status: draft
+status: active
 created: 2026-11-03
-updated: 2026-11-10
+updated: 2026-11-15
 owner: human
 related:
   - ARCHITECTURE.md
@@ -15,7 +15,6 @@ related:
   - docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - docs/decisions/ADR-0003-src-layer-architecture.md
   - docs/runbooks/add-marketing-page.md
-  - docs/plan/archive/src-layer-layout-refactor.md
   - docs/schemas/document.schema.yaml
   - scripts/validate-frontmatter.ts
   - .dependency-cruiser.cjs
@@ -41,11 +40,13 @@ Excluded from this tree: `node_modules/`, `.next/`, `.git/`, coverage and build 
 │
 ├── src/
 │   ├── app/                              Pages and API — App Router (one page.tsx per slug under app/<slug>/)
-│   │   ├── layout.tsx                    global shell: header, main#main, footer
+│   │   ├── layout.tsx                    global shell: header + footer outside main#main (page children inside)
 │   │   ├── home/page.tsx                 public `/` (via rewrite from `/` → home; see ADR-0003)
 │   │   ├── <slug>/page.tsx               one folder per public route from project.config ui.routes
+│   │   ├── services/[slug]/page.tsx      service detail subpage (shipped)
+│   │   ├── projects/[slug]/page.tsx      project gallery detail subpage (shipped)
 │   │   └── api/
-│   │       └── inquiry/route.ts          thin HTTP door → logic/contacts; no rules in the route file
+│   │       └── inquiry/route.ts          HTTP boundary checks in route; domain validation in logic/contacts
 │   │
 │   ├── logic/                            Logic — plain TypeScript; no React, Next, or UI imports
 │   │   ├── shared/readContentJson.ts     only module that reads JSON from disk under content/
@@ -80,9 +81,8 @@ Excluded from this tree: `node_modules/`, `.next/`, `.git/`, coverage and build 
     ├── standards/                        architecture and engineering standards
     ├── schemas/                          doc frontmatter and tooling schemas
     ├── plan/                             human checklists and execution plans
-    ├── superpowers/plans/                dated implementation plans
-    ├── templates/                        doc templates
-    └── diagrams/                         optional architecture diagrams
+    ├── superpowers/plans/                optional local planning scratch (often empty)
+    └── templates/                        doc templates
 ```
 
 ## Historical (removed)

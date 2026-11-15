@@ -2,9 +2,9 @@
 kind: standard
 id: naming
 title: "Names — files, folders, code"
-status: draft
+status: active
 created: 2026-11-04
-updated: 2026-11-10
+updated: 2026-11-15
 owner: human
 applies_to: ["**"]
 related:
@@ -36,7 +36,9 @@ The old workspace folder name `StefanovBlueprint` is retired and must not appear
 
 ## Folders
 
-kebab-case. Names already given are not renamed: `content`, `src`, `theme`, `components`, `atoms`, `molecules`, `organisms`, `templates`, `app`, `site`, `inquiry`, `docs`, `standards`, `schemas`.
+kebab-case. Names already given are not renamed: `content`, `src`, `components`, `atoms`, `molecules`, `organisms`, `templates`, `app`, `site`, `inquiry`, `docs`, `standards`, `schemas`.
+
+**Legacy:** the old top-level `theme/` folder name is retired after the src-layer refactor; theme UI lives under `src/ui/` (e.g. `ThemeMenu`, `ThemeBootInlineScript`). Do not recreate `src/**/theme/` folders.
 
 A new folder carries one concept. `utils`, `helpers`, `common`, and `misc` are not used.
 

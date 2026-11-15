@@ -4,19 +4,18 @@ id: product-backlog
 title: "Product backlog — open work"
 status: active
 created: 2026-11-10
-updated: 2026-11-12
+updated: 2026-11-15
 owner: human
 related:
   - ../guides/seo-and-analytics.md
   - ../guides/images-and-media.md
   - ../runbooks/deployment.md
   - projects-three-layer-gallery.md
-  - archive/checklist.md
 ---
 
 ## Product backlog — open work
 
-Carry-over from archived `plan/archive/checklist.md` (**local snapshot, gitignored**). **Only items not yet shipped.** Omitted: resolved decisions, calculator (live at `/calculator`), and inquiry **acceptance gate** (`INQUIRY_WEBHOOK_URL` + honeypot); outbound webhook HTTP is still open work (not nodemailer).
+Carry-over from archived `plan/archive/checklist.md` (**local snapshot, gitignored**). **Only items not yet shipped.** Omitted: resolved decisions, calculator (live at `/calculator`), and inquiry delivery already shipped (`INQUIRY_WEBHOOK_URL` gate + honeypot + outbound HTTPS via `deliverInquiryWebhook`; not nodemailer).
 
 ## Product / content
 

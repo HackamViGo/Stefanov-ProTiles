@@ -5,7 +5,8 @@
 - **Purpose:** Schema-driven markdown frontmatter validation and two-way `related` checks.
 - **Key files:** `applyJsonSchemaSubset.ts`, `loadKindSchema.ts`, `checkRelatedBacklinks.ts`, `exemptions.ts`; CLI is `scripts/validate-frontmatter.ts`.
 - **Incident:** kind `runbook`/`decision` schemas reject placeholder ids and extra fields → use `standard` for plans with custom keys; template ADR id `ADR-0000` (kb:c890b338-c18b-4ba0-aa4d-8bd2641b9e32)
-- **Tests:** `pnpm exec vitest run tests/gates/validateFrontmatter.test.ts`, `pnpm run check:frontmatter`
+- **Incident:** `related:` → `docs/plan/archive/` looked green on fresh clone → prose backticks only; guard `tests/audit/frontmatterRelatedNoArchive.test.ts` (kb:88bb72f5-ed1c-4b54-9acd-7ed92991e895)
+- **Tests:** `pnpm exec vitest run tests/gates/validateFrontmatter.test.ts tests/audit/frontmatterRelatedNoArchive.test.ts`, `pnpm run check:frontmatter`
 
 <!-- /brief -->
 
