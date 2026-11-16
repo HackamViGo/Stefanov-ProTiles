@@ -102,7 +102,7 @@ Recommended workspace settings: format on save, ESLint fixes on save,
 | `.cursor/`  | Cursor rules (`memory.mdc`, `architecture.mdc`, …), hooks, skills, knowledge-memory DB; not in git. |
 | `.scratch/` | Throwaway probe scripts (delete when done).                                                         |
 | `.tmp/`     | Scratch outputs and gate logs (not product images).                                                 |
-| `.USER/`    | Owner secrets (e.g. test-registry key); never commit or share.                                      |
+| `.USER/`    | Owner secrets (e.g. owner-hooks key); never commit or share.                                        |
 
 Tracked agent entry points: [`AGENTS.md`](../../AGENTS.md),
 [`.cursorrules`](../../.cursorrules), and architecture docs under

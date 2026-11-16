@@ -19,7 +19,8 @@ Runs on `pnpm install` via `prepare`. Copies `ship-git-guard` +
 
 ## Owner toggle (agent layer only)
 
-From repo root (interactive owner TTY + `.USER/test-registry-approve-key.txt`):
+From repo root (interactive owner TTY + owner key file under the local
+secrets dir):
 
 ```bash
 /path/to/.USER/owner-hooks.sh stop hooks   # agent off, ship on
@@ -63,9 +64,9 @@ kill by PID; clear session `failures.dev` then stub-`next` `pnpm run 'dev'` exit
 0 without ELIFECYCLE (`|| true` is not enough)
 (kb:e5e97119-aa2c-4065-b5e9-96a62ec78b7f).
 
-**Incident:** sticky `test:registry:approve` / owner-key merry-go-round → owner
-removed manual approve and hash manifest; gate is now
-`check:test-assertion-floor` (it/expect must not drop vs HEAD)
+**Incident:** sticky manual test-inventory approve / owner-key
+merry-go-round → owner removed that approve path and hash manifest; gate is
+now `check:test-assertion-floor` (it/expect must not drop vs HEAD)
 (kb:100abbc5-d33b-485f-974c-3d6cd0432a43).
 
 **Stop reminders** (each sent once per chat, silent otherwise):
