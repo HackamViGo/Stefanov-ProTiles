@@ -3,6 +3,7 @@
  */
 
 import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -39,7 +40,8 @@ describe("check script CLIs", () => {
   it("check-contracts-layout.ts exits non-zero when src/contracts is missing", () => {
     const repoRoot = mkdtempSync(join(tmpdir(), "contracts-cli-fail-"));
     const script = path.join(root, "scripts", "check-contracts-layout.ts");
-    const result = spawnSync("pnpm", ["exec", "tsx", script], {
+    const tsxCli = createRequire(import.meta.url).resolve("tsx/cli");
+    const result = spawnSync(process.execPath, [tsxCli, script], {
       cwd: repoRoot,
       encoding: "utf8",
     });
