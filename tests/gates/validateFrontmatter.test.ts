@@ -2,7 +2,8 @@
  * @file gate: project markdown frontmatter matches document schema.
  */
 
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -162,6 +163,36 @@ related:
     expect(
       errors.some((e) => e.includes("has no related back to docs/a.md")),
     ).toBe(true);
+  });
+
+  it("fails tracked invalid markdown but ignores gitignored invalid markdown", () => {
+    const repoRoot = mkdtempSync(join(tmpdir(), "fm-git-scope-"));
+    execFileSync("git", ["init"], { cwd: repoRoot });
+    writeFileSync(join(repoRoot, ".gitignore"), "ignored/\n");
+    mkdirSync(join(repoRoot, "docs", "schemas"), { recursive: true });
+    cpSync(
+      join(process.cwd(), "docs", "schemas"),
+      join(repoRoot, "docs", "schemas"),
+      {
+        recursive: true,
+      },
+    );
+    writeFileSync(
+      join(repoRoot, "tracked-bad.md"),
+      "# tracked without frontmatter\n",
+    );
+    mkdirSync(join(repoRoot, "ignored"), { recursive: true });
+    writeFileSync(
+      join(repoRoot, "ignored", "ignored-bad.md"),
+      "# ignored without frontmatter\n",
+    );
+    execFileSync("git", ["add", "tracked-bad.md", ".gitignore", "docs"], {
+      cwd: repoRoot,
+    });
+
+    const { errors } = collectFrontmatterIssues(repoRoot);
+    expect(errors.some((e) => e.includes("tracked-bad.md"))).toBe(true);
+    expect(errors.some((e) => e.includes("ignored-bad.md"))).toBe(false);
   });
 
   // Full-repo walk and CLI stderr counters are covered via collectFrontmatterIssues on cwd.

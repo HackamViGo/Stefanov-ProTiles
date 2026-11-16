@@ -2,6 +2,7 @@
  * @file fails when a project .md file lacks valid document frontmatter.
  */
 
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
@@ -18,19 +19,6 @@ import {
 
 export { isFrontmatterExempt } from "./frontmatter/exemptions";
 
-const SKIP_DIRS = new Set([
-  ".git",
-  ".next",
-  "node_modules",
-  "dist",
-  "coverage",
-  /** Scratch, review, and agent task trees — not project docs. */
-  ".tmp",
-  ".USER",
-  ".scratch",
-  ".superpowers",
-]);
-
 /** Options for schema path and two-way related checks. */
 export type ValidateFrontmatterOptions = {
   /** Repository root; when set, reciprocal `related` is checked. */
@@ -39,18 +27,23 @@ export type ValidateFrontmatterOptions = {
   schemasDir?: string;
 };
 
-function walk(dir: string): string[] {
-  if (!fs.existsSync(dir)) return [];
-  const files: string[] = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.isDirectory()) {
-      if (SKIP_DIRS.has(entry.name)) continue;
-      files.push(...walk(path.join(dir, entry.name)));
-    } else {
-      files.push(path.join(dir, entry.name));
-    }
-  }
-  return files;
+/**
+ * Lists tracked and untracked non-ignored `.md` paths via git (respects
+ * `.gitignore`).
+ *
+ * @param repoRoot - Repository root.
+ * @returns Repo-relative forward-slash paths.
+ */
+function listProjectMarkdownFiles(repoRoot: string): string[] {
+  const out = execFileSync(
+    "git",
+    ["-C", repoRoot, "ls-files", "-co", "--exclude-standard"],
+    { encoding: "utf8" },
+  );
+  return out
+    .split("\n")
+    .map((line) => line.replace(/\\/g, "/").trim())
+    .filter((line) => line.length > 0 && line.endsWith(".md"));
 }
 
 /**
@@ -144,12 +137,11 @@ export function collectFrontmatterIssues(repoRoot: string): {
   let checked = 0;
   const schemasDir = defaultSchemasDir(repoRoot);
 
-  for (const file of walk(repoRoot)) {
-    if (path.extname(file) !== ".md") continue;
-    const rel = path.relative(repoRoot, file).split(path.sep).join("/");
+  for (const rel of listProjectMarkdownFiles(repoRoot)) {
     if (isFrontmatterExempt(rel)) continue;
     checked += 1;
-    const text = fs.readFileSync(file, "utf8");
+    const absolute = path.join(repoRoot, rel);
+    const text = fs.readFileSync(absolute, "utf8");
     errors.push(
       ...validateFrontmatterText(rel, text, { repoRoot, schemasDir }),
     );
