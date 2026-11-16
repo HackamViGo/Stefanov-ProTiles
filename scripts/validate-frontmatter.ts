@@ -37,13 +37,14 @@ export type ValidateFrontmatterOptions = {
 function listProjectMarkdownFiles(repoRoot: string): string[] {
   const out = execFileSync(
     "git",
-    ["-C", repoRoot, "ls-files", "-co", "--exclude-standard"],
+    ["-C", repoRoot, "ls-files", "-co", "--exclude-standard", "--deduplicate"],
     { encoding: "utf8" },
   );
   return out
     .split("\n")
     .map((line) => line.replace(/\\/g, "/").trim())
-    .filter((line) => line.length > 0 && line.endsWith(".md"));
+    .filter((line) => line.length > 0 && line.endsWith(".md"))
+    .filter((rel) => fs.existsSync(path.join(repoRoot, rel)));
 }
 
 /**

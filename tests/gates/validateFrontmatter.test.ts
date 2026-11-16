@@ -3,7 +3,7 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -193,6 +193,40 @@ related:
     const { errors } = collectFrontmatterIssues(repoRoot);
     expect(errors.some((e) => e.includes("tracked-bad.md"))).toBe(true);
     expect(errors.some((e) => e.includes("ignored-bad.md"))).toBe(false);
+  });
+
+  it("skips tracked markdown deleted from disk without git rm", () => {
+    const repoRoot = mkdtempSync(join(tmpdir(), "fm-deleted-tracked-"));
+    execFileSync("git", ["init"], { cwd: repoRoot });
+    mkdirSync(join(repoRoot, "docs", "schemas"), { recursive: true });
+    cpSync(
+      join(process.cwd(), "docs", "schemas"),
+      join(repoRoot, "docs", "schemas"),
+      {
+        recursive: true,
+      },
+    );
+    writeFileSync(join(repoRoot, "tracked.md"), VALID);
+    execFileSync("git", ["add", "tracked.md", "docs"], { cwd: repoRoot });
+    execFileSync(
+      "git",
+      [
+        "-c",
+        "user.name=tmp",
+        "-c",
+        "user.email=tmp@test",
+        "commit",
+        "-m",
+        "add",
+      ],
+      { cwd: repoRoot },
+    );
+    rmSync(join(repoRoot, "tracked.md"));
+
+    const { checked, errors } = collectFrontmatterIssues(repoRoot);
+    expect(errors.some((e) => e.includes("ENOENT"))).toBe(false);
+    expect(errors.some((e) => e.includes("tracked.md"))).toBe(false);
+    expect(checked).toBe(0);
   });
 
   // Full-repo walk and CLI stderr counters are covered via collectFrontmatterIssues on cwd.
