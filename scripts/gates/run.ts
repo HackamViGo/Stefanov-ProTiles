@@ -25,6 +25,7 @@ import {
   type Tier,
   type Tier2Group,
 } from "./registry";
+import { applyPlaywrightBrowsersPathOverride } from "./resolvePlaywrightBrowsersPath";
 
 const repoRoot = process.cwd();
 
@@ -547,6 +548,7 @@ async function runGrouped(
   }
 
   if (byGroup.e2e.length > 0) {
+    applyPlaywrightBrowsersPathOverride();
     process.stderr.write("gates: e2e (same build)\n");
     all.push(...(await runParallel(byGroup.e2e, files, "2")));
   }

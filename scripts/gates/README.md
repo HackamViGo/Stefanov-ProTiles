@@ -14,12 +14,18 @@ owner: agent
 
 - **Purpose:** Single source of truth for when quality checks run (tiers,
   profiles, path triggers).
-- **Key files:** `registry.ts`, `run.ts`, `frontmatter-files.ts`.
+- **Key files:** `registry.ts`, `run.ts`, `frontmatter-files.ts`,
+  `resolvePlaywrightBrowsersPath.ts`.
 - **Incident:** empty file-scoped eslint/stylelint argv used `--cache` and
   `process.exit(0)` shim → removed; tier 0/1 skip invoke when no files; pre-commit
   refuses dirty trees then runs full `pnpm run check`
   (kb:0235b03c-c6ed-4ea3-b8e5-23c0dd17e0b1)
+- **Incident:** agent `PLAYWRIGHT_BROWSERS_PATH` under
+  `/tmp/cursor-sandbox-cache` re-downloads Chromium → remap to
+  `$HOME/.cache/ms-playwright` when that cache has the installed revision
+  (kb:d601850c-ce62-4762-a822-6293412085a2)
 - **Tests:** `pnpm exec vitest run tests/gates/gateOrchestrationRegistry.test.ts`
+  `pnpm exec vitest run tests/gates/resolvePlaywrightBrowsersPath.test.ts`
 
 <!-- /brief -->
 
