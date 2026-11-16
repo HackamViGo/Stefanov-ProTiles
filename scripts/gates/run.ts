@@ -7,6 +7,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  collectReportsForSuccessfulTools,
+  listTrackedFiles,
+  type ArgvToolEvidence,
+} from "../lint-matrix/collect-reports";
+import { findCoverageHoles, type MatrixToolId } from "../lint-matrix/coverage";
+import {
+  DEFAULT_PASS_LOG_REL,
+  writePassLogIfComplete,
+} from "../lint-matrix/write-pass-log";
+import {
   CHECKS,
   LEGACY_CHECK_LIGHT_IDS,
   normalizeGateFiles,
@@ -22,6 +32,8 @@ interface GateResult {
   id: string;
   exitCode: number;
   output: string;
+  /** File paths passed on argv when the check was file-scoped. */
+  argvFiles?: string[];
 }
 
 interface ParsedArgs {
@@ -42,7 +54,27 @@ interface SelectChecksOpts {
 interface Invocation {
   argv: string[];
   env: Record<string, string>;
+  skip?: boolean;
 }
+
+const MATRIX_TOOL_BY_CHECK: Record<string, MatrixToolId[]> = {
+  eslint: ["eslint"],
+  prettier: ["prettier"],
+  "prettier-check": ["prettier"],
+  tsc: ["tsc"],
+  knip: ["knip"],
+  jscpd: ["jscpd"],
+  cruise: ["cruise"],
+  stylelint: ["stylelint"],
+  markdownlint: ["markdownlint"],
+  frontmatter: ["frontmatter"],
+  "frontmatter-file": ["frontmatter"],
+  "json-parse": ["json-parse", "jsonc-parse"],
+  editorconfig: ["editorconfig"],
+  secrets: ["secrets"],
+  bypass: ["bypass"],
+  actionlint: ["actionlint"],
+};
 
 function runCommand(
   id: string,
@@ -140,6 +172,45 @@ function gitStagedFiles(): string[] {
     .filter(Boolean);
 }
 
+/**
+ * Refuses pre-commit when the worktree has unstaged or untracked paths.
+ * Full tier-2 check must see a clean index matching HEAD for non-staged noise.
+ */
+function assertPreCommitWorktreeClean(): void {
+  if (process.env["GIT_HOOK"] !== "pre-commit") return;
+
+  const unstaged = spawnSync("git", ["diff", "--name-only"], {
+    cwd: repoRoot,
+    encoding: "utf8",
+  });
+  const untracked = spawnSync(
+    "git",
+    ["ls-files", "--others", "--exclude-standard"],
+    { cwd: repoRoot, encoding: "utf8" },
+  );
+  const dirty = [
+    ...(unstaged.stdout || "").split("\n"),
+    ...(untracked.stdout || "").split("\n"),
+  ]
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (dirty.length === 0) return;
+
+  process.stderr.write(
+    "gates: pre-commit refused — unstaged or untracked paths present:\n",
+  );
+  for (const line of dirty.slice(0, 40)) {
+    process.stderr.write(`  ${line}\n`);
+  }
+  if (dirty.length > 40) {
+    process.stderr.write(`  … and ${String(dirty.length - 40)} more\n`);
+  }
+  process.stderr.write(
+    "Stage or discard them, then re-run the commit (full `pnpm run check`).\n",
+  );
+  process.exit(1);
+}
+
 function buildInvocation(
   check: GateCheck,
   files: string[],
@@ -162,11 +233,15 @@ function buildInvocation(
     (tier === "0" || (tier === "1" && fileScopedIds.has(check.id)))
   ) {
     const argv = check.fileCommand(files);
+    // No silent process.exit(0): skip invoke when the filtered file list is empty.
+    if (argv.length === 0) {
+      return { argv: [], env, skip: true };
+    }
     if (argv.length > 0 && argv[argv.length - 1]?.startsWith("-")) {
-      return { argv: ["node", "--eval", "process.exit(0)"], env };
+      return { argv: [], env, skip: true };
     }
     if (check.id === "eslint" && !argv.some((a) => /\.[cm]?[jt]sx?$/.test(a))) {
-      return { argv: ["node", "--eval", "process.exit(0)"], env };
+      return { argv: [], env, skip: true };
     }
     return { argv, env };
   }
@@ -296,15 +371,111 @@ async function runParallel(
 ): Promise<GateResult[]> {
   return Promise.all(
     checks.map(async (check) => {
-      const { argv, env } = buildInvocation(check, files, tier);
+      const { argv, env, skip } = buildInvocation(check, files, tier);
+      if (skip) {
+        process.stderr.write(`gates: skip ${check.id} (no matching files)\n`);
+        return { id: check.id, exitCode: 0, output: "skipped: no files" };
+      }
       process.stderr.write(`gates: start ${check.id}\n`);
       const result = await runCommand(check.id, argv, env);
       process.stderr.write(
         `gates: ${result.exitCode === 0 ? "ok" : "FAIL"} ${check.id}\n`,
       );
-      return result;
+      const argvFiles = argv.filter(
+        (a) => !a.startsWith("-") && /\.\w+$/.test(a),
+      );
+      return { ...result, argvFiles };
     }),
   );
+}
+
+function successfulMatrixTools(results: GateResult[]): MatrixToolId[] {
+  const successful: MatrixToolId[] = [];
+  for (const result of results) {
+    if (result.exitCode !== 0) continue;
+    const tools = MATRIX_TOOL_BY_CHECK[result.id];
+    if (tools) successful.push(...tools);
+  }
+  return successful;
+}
+
+function argvEvidenceFromResults(
+  results: GateResult[],
+): Partial<Record<MatrixToolId, ArgvToolEvidence>> {
+  const evidence: Partial<Record<MatrixToolId, ArgvToolEvidence>> = {};
+  for (const result of results) {
+    if (result.exitCode !== 0) continue;
+    const tools = MATRIX_TOOL_BY_CHECK[result.id];
+    if (!tools) continue;
+    for (const tool of tools) {
+      evidence[tool] = {
+        argvFiles: result.argvFiles ?? [],
+        output: result.output,
+      };
+    }
+  }
+  return evidence;
+}
+
+async function assertMatrixBeforeCoverage(
+  results: GateResult[],
+): Promise<GateResult | undefined> {
+  const successful = successfulMatrixTools(results);
+  const tracked = listTrackedFiles(repoRoot);
+  const reports = await collectReportsForSuccessfulTools({
+    repoRoot,
+    trackedFiles: tracked,
+    successfulTools: successful,
+    argvEvidence: argvEvidenceFromResults(results),
+  });
+  const holes = findCoverageHoles(tracked, reports);
+  const ranTools = new Set(successful);
+  const relevant = holes.filter((h) => ranTools.has(h.missingTool));
+  if (relevant.length === 0) return undefined;
+  const detail = relevant
+    .slice(0, 30)
+    .map((h) => `${h.file} missing ${h.missingTool}`)
+    .join("\n");
+  return {
+    id: "lint-matrix",
+    exitCode: 1,
+    output: `lint-matrix: ${String(relevant.length)} coverage hole(s)\n${detail}`,
+  };
+}
+
+async function writePassLogAfterSuccess(
+  results: GateResult[],
+): Promise<GateResult | undefined> {
+  const successful = successfulMatrixTools(results);
+  const tracked = listTrackedFiles(repoRoot);
+  const reports = await collectReportsForSuccessfulTools({
+    repoRoot,
+    trackedFiles: tracked,
+    successfulTools: successful,
+    argvEvidence: argvEvidenceFromResults(results),
+  });
+  try {
+    writePassLogIfComplete(tracked, reports, repoRoot);
+    process.stderr.write("gates: wrote .tmp/lint-pass-log.md\n");
+    return undefined;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return {
+      id: "lint-pass-log",
+      exitCode: 1,
+      output: `gates: pass-log failed: ${message}`,
+    };
+  }
+}
+
+function deleteStalePassLog(): void {
+  const abs = path.join(repoRoot, DEFAULT_PASS_LOG_REL);
+  try {
+    fs.unlinkSync(abs);
+    process.stderr.write("gates: deleted stale .tmp/lint-pass-log.md\n");
+  } catch {
+    // absent is fine
+  }
 }
 
 async function runGrouped(
@@ -338,6 +509,14 @@ async function runGrouped(
         (c) => c.id !== "test-coverage" && c.id !== "coverage-floor",
       );
       all.push(...(await runParallel(rest, files, "2")));
+
+      const matrixFailure = await assertMatrixBeforeCoverage(all);
+      if (matrixFailure) {
+        all.push(matrixFailure);
+        process.stderr.write("gates: FAIL lint-matrix (before vitest)\n");
+        return all;
+      }
+
       if (coverage) {
         const cov = await runParallel([coverage], files, "2");
         all.push(...cov);
@@ -372,6 +551,14 @@ async function runGrouped(
     all.push(...(await runParallel(byGroup.e2e, files, "2")));
   }
 
+  if (!all.some((r) => r.exitCode !== 0)) {
+    const passLogFailure = await writePassLogAfterSuccess(all);
+    if (passLogFailure) {
+      all.push(passLogFailure);
+      process.stderr.write("gates: FAIL lint-pass-log\n");
+    }
+  }
+
   return all;
 }
 
@@ -394,6 +581,9 @@ async function main(): Promise<void> {
     printHelp();
     process.exit(0);
   }
+
+  deleteStalePassLog();
+  assertPreCommitWorktreeClean();
 
   if (args.profile === "light") {
     const checks = selectLightProfile();
@@ -439,6 +629,21 @@ async function main(): Promise<void> {
   if (checks.length === 0) {
     process.stderr.write("gates: nothing to run\n");
     process.exit(0);
+  }
+
+  // Tier 2 matrix tools must never silently skip with an empty file list.
+  if (tier === "2") {
+    for (const check of checks) {
+      if (!MATRIX_TOOL_BY_CHECK[check.id]) continue;
+      if (!check.fileCommand) continue;
+      // Full-repo command path is used at tier 2; empty argv is not expected.
+      if (check.command.length === 0) {
+        process.stderr.write(
+          `gates: matrix tool ${check.id} has empty command at tier 2\n`,
+        );
+        process.exit(1);
+      }
+    }
   }
 
   const results =

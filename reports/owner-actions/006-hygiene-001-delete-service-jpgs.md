@@ -10,9 +10,12 @@ owner: human
 
 ## Owner action: remove five orphan `public/media/service-*.jpg` files
 
-`content/services/services.json` points at `/media/services/*.avif`. These five tracked JPGs have **no** references in `content/`, `src/`, or runtime paths (only naming examples in `docs/guides/images-and-media.md`).
+`content/services/services.json` points at `/media/services/*.avif`. These five
+tracked JPGs have **no** references in `content/`, `src/`, or runtime paths
+(only naming examples in `docs/guides/images-and-media.md`).
 
-**Do not run until you explicitly approve deletion** (AGENTS.md: no `public/` deletes without owner request).
+**Do not run until you explicitly approve deletion** (AGENTS.md: no `public/`
+deletes without owner request).
 
 ## Files to remove (exact paths)
 
@@ -37,11 +40,13 @@ git rm \
 
 ## Verify (when safe)
 
-If `next dev` or another process is using `.next`, wait until it is stopped before running a full build (`pnpm run build` removes `.next`).
+If `next dev` or another process is using `.next`, wait until it is stopped
+before running a full build (`pnpm run build` removes `.next`).
 
 ```bash
 pnpm run build
 pnpm run audit:localize
 ```
 
-Recommend **one dedicated commit** by the owner (e.g. `chore(media): drop orphan service JPGs after AVIF migration`).
+Recommend **one dedicated commit** by the owner (e.g.
+`chore(media): drop orphan service JPGs after AVIF migration`).

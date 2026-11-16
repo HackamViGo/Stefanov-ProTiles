@@ -10,7 +10,11 @@ owner: agent
 
 ## Remediation 03 — gate integrity and bypass resistance (2026-11-15)
 
-Parent orchestration only. **No git stage / commit / push.** Stop-hook tier 1 required green checks, so ready-to-apply **009/010** were applied to `scripts/cursor-hooks/ship-guard-lib.mjs` and `agent-safeguard-paths.mjs`, then `hooks:install` + registry approve. `next dev` was active, so full `pnpm run check` / production build were **not** run.
+Parent orchestration only. **No git stage / commit / push.** Stop-hook tier 1
+required green checks, so ready-to-apply **009/010** were applied to
+`scripts/cursor-hooks/ship-guard-lib.mjs` and `agent-safeguard-paths.mjs`, then
+`hooks:install` + registry approve. `next dev` was active, so full
+`pnpm run check` / production build were **not** run.
 
 ## 1. What changed
 
@@ -28,48 +32,71 @@ Parent orchestration only. **No git stage / commit / push.** Stop-hook tier 1 re
 | `reports/owner-actions/014-test-registry-approve-ship-safeguard.md`  | Exact `test:registry:approve` command.                                         |
 | `reports/owner-actions/015-gate-doc-001-architecture-mdc.md`         | Local `architecture.mdc` already correct; copy for stale machines.             |
 
-Scratch (gitignored `.tmp/`): `.tmp/remediation-03/scratch/*` — NEW libs + probes proving fail-on-old / pass-on-new.
+Scratch (gitignored `.tmp/`): `.tmp/remediation-03/scratch/*` — NEW libs +
+probes proving fail-on-old / pass-on-new.
 
 ## 2. Records (original IDs)
 
 ### GATE-HOOK-01 — Agent hook suite only under gitignored `.cursor/hooks/`
 
 - **Final status:** **still open** (blocked on owner ESC-03).
-- **Evidence:** `install-cursor-hooks.mjs` `COPY_FILES` = ship + safeguard only; `hooks.agent.json` references local `.cursor/hooks/agent-*.sh` not produced by install; README already notes the gap.
-- **Owner next step:** Decide track suite **(A)** vs local-only **(C)** via `reports/owner-actions/012-gate-hook-01-agent-suite-track.md`. Do not implement A until chosen.
+- **Evidence:** `install-cursor-hooks.mjs` `COPY_FILES` = ship + safeguard only;
+  `hooks.agent.json` references local `.cursor/hooks/agent-*.sh` not produced by
+  install; README already notes the gap.
+- **Owner next step:** Decide track suite **(A)** vs local-only **(C)** via
+  `reports/owner-actions/012-gate-hook-01-agent-suite-track.md`. Do not
+  implement A until chosen.
 
 ### GATE-SHIP-001 — ship-guard misses git evasions
 
-- **Final status:** **resolved** (applied in working tree 2026-11-15 after stop-hook required green tier 1).
+- **Final status:** **resolved** (applied in working tree 2026-11-15 after
+  stop-hook required green tier 1).
 - **Evidence (parent, 2026-11-15):**
-  - Applied `reports/owner-actions/009-ship-guard-git-bypass-regexes.md` → `scripts/cursor-hooks/ship-guard-lib.mjs` + `pnpm run hooks:install` + Prettier write.
-  - Vitest `shipGuard.test.ts` green under tier-1 re-run (`.tmp/remediation-03/tier1-rerun2.txt`: `gates: ok vitest-related`).
+  - Applied `reports/owner-actions/009-ship-guard-git-bypass-regexes.md` →
+    `scripts/cursor-hooks/ship-guard-lib.mjs` + `pnpm run hooks:install` +
+    Prettier write.
+  - Vitest `shipGuard.test.ts` green under tier-1 re-run
+    (`.tmp/remediation-03/tier1-rerun2.txt`: `gates: ok vitest-related`).
 - **Residual:** None for the six evasions.
 
 ### GATE-SAFEGUARD-001 — Unprotected configs
 
-- **Final status:** **resolved** (applied in working tree 2026-11-15 after stop-hook required green tier 1).
-- **Evidence:** Applied `010-agent-safeguard-path-patterns.md` → `agent-safeguard-paths.mjs` + `REQUIRED_SAFEGUARD_PATHS` + `hooks:install`. `safeguardPaths.test.ts` green; registry approve 014 reason run successfully.
+- **Final status:** **resolved** (applied in working tree 2026-11-15 after
+  stop-hook required green tier 1).
+- **Evidence:** Applied `010-agent-safeguard-path-patterns.md` →
+  `agent-safeguard-paths.mjs` + `REQUIRED_SAFEGUARD_PATHS` + `hooks:install`.
+  `safeguardPaths.test.ts` green; registry approve 014 reason run successfully.
 
 ### GATE-006 — Full frontmatter in `check:light`
 
 - **Final status:** **resolved** (document ESC-04 **B**, no registry change).
-- **Evidence:** `scripts/gates/README.md` section “Light profile and frontmatter (GATE-006 / ESC-04 B)”; `LEGACY_CHECK_LIGHT_IDS` has no `frontmatter`; tier 1/2 still include it. Owner-action `008-gate-006-frontmatter-light-esc04.md`.
+- **Evidence:** `scripts/gates/README.md` section “Light profile and frontmatter
+  (GATE-006 / ESC-04 B)”; `LEGACY_CHECK_LIGHT_IDS` has no `frontmatter`; tier
+  1/2 still include it. Owner-action `008-gate-006-frontmatter-light-esc04.md`.
 
 ### GATE-ALLOW-001 — Signed bypass allowlist
 
 - **Final status:** **still open** (blocked on owner ESC-02).
-- **Evidence:** No HMAC/CODEOWNERS; allowlist already agent-safeguarded; detector orphan/note checks remain. Escalation: `011-gate-allow-001-esc02-bypass-allowlist.md` (report recommends **B** short-term).
+- **Evidence:** No HMAC/CODEOWNERS; allowlist already agent-safeguarded;
+  detector orphan/note checks remain. Escalation:
+  `011-gate-allow-001-esc02-bypass-allowlist.md` (report recommends **B**
+  short-term).
 
 ### GATE-DETECT-003 — knip ignoreIssues + CSS suppressions
 
-- **Final status:** **partial** — knip slice **resolved**; CSS safelist **still open**.
-- **Evidence:** Live `knip.jsonc` has no `ignoreIssues`, `"ignore": []`; `tests/gates/toolingConfigContract.test.ts` “knip has no issue suppressions”. PurgeCSS safelist still in `scripts/css-audit/check-unused.mjs` → ESC-DEAD-002 via `013-gate-detect-003-knip-and-css.md`.
+- **Final status:** **partial** — knip slice **resolved**; CSS safelist **still
+  open**.
+- **Evidence:** Live `knip.jsonc` has no `ignoreIssues`, `"ignore": []`;
+  `tests/gates/toolingConfigContract.test.ts` “knip has no issue suppressions”.
+  PurgeCSS safelist still in `scripts/css-audit/check-unused.mjs` → ESC-DEAD-002
+  via `013-gate-detect-003-knip-and-css.md`.
 
 ### GATE-DOC-001 — Stale `.cursor/rules/architecture.mdc`
 
 - **Final status:** **resolved** on this workspace (local gitignored file).
-- **Evidence:** Line 78 already documents `check:commit` (tier 1) / `check` (tier 2) and points at `scripts/gates/README.md`. Husky matches. Owner-action `015` for other machines only.
+- **Evidence:** Line 78 already documents `check:commit` (tier 1) / `check`
+  (tier 2) and points at `scripts/gates/README.md`. Husky matches. Owner-action
+  `015` for other machines only.
 
 ## 3. Checks and tests run
 
@@ -85,7 +112,10 @@ Scratch (gitignored `.tmp/`): `.tmp/remediation-03/scratch/*` — NEW libs + pro
 
 No production deploy and no real-browser pass claimed (tooling axis).
 
-**Registry approve disclosure:** reason `GATE-SHIP-001/GATE-SAFEGUARD-001 negative ship evasions + safeguard path enumeration`; tests `tests/gates/shipGuard.test.ts` (changed), `tests/gates/safeguardPaths.test.ts` (added).
+**Registry approve disclosure:** reason
+`GATE-SHIP-001/GATE-SAFEGUARD-001 negative ship evasions + safeguard path enumeration`;
+tests `tests/gates/shipGuard.test.ts` (changed),
+`tests/gates/safeguardPaths.test.ts` (added).
 
 ## 4. Unresolved / uncertain
 
@@ -118,4 +148,5 @@ No production deploy and no real-browser pass claimed (tooling axis).
 | `014-test-registry-approve-ship-safeguard.md`  | Registry              | **Done** (approve run)                                                      |
 | `015-gate-doc-001-architecture-mdc.md`         | GATE-DOC-001          | Copy correct paragraph to stale machines                                    |
 
-**Suggested owner order:** stop `next dev` → `pnpm run check` → decide 011/012/013.
+**Suggested owner order:** stop `next dev` → `pnpm run check` → decide
+011/012/013.

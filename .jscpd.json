@@ -1,7 +1,10 @@
 {
   "threshold": 0,
-  "reporters": ["console"],
   "exitCode": 1,
+  "mode": "strict",
+  "reporters": ["console"],
+  "minLines": 3,
+  "minTokens": 60,
   "ignore": [
     "**/node_modules/**",
     "**/.next/**",
@@ -16,7 +19,5 @@
     "**/content/**",
     "**/.USER/**"
   ],
-  "minLines": 8,
-  "minTokens": 70,
   "pattern": "**/*.{ts,tsx,js,mjs,css}"
 }

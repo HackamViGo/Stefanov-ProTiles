@@ -3,11 +3,11 @@
  */
 
 import { existsSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join, relative } from "node:path";
 
 import { PAGE_SLUGS } from "./architecture/pageSlugs";
 import { listTypeScriptFiles } from "./listTypeScriptFiles";
+import { runCheckMain, invokeIfCli } from "./cli/runCheckCli";
 
 /** Pricing catalog stack — must stay under logic/shared (calculator + price-list). */
 const LOGIC_ROUTE_SLUGS = new Set<string>(PAGE_SLUGS);
@@ -69,19 +69,9 @@ export function assertLogicLayout(repoRoot: string = process.cwd()): void {
 }
 
 function main(): void {
-  try {
+  runCheckMain("check-logic-layout: OK\n", () => {
     assertLogicLayout();
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    console.error(message);
-    process.exit(1);
-  }
-  process.stderr.write("check-logic-layout: OK\n");
+  });
 }
 
-const isCliEntry =
-  process.argv[1] !== undefined &&
-  resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1]);
-if (isCliEntry) {
-  main();
-}
+invokeIfCli(import.meta.url, main);

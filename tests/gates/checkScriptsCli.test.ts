@@ -20,7 +20,7 @@ const CHECK_SCRIPTS = [
   "check-logic-layout.ts",
   "check-placement-rules.ts",
   "check-template-routes.ts",
-  "check-test-registry.ts",
+  "check-test-assertion-floor.ts",
   "validate-frontmatter.ts",
 ] as const;
 
@@ -32,10 +32,7 @@ describe("check script CLIs", () => {
       encoding: "utf8",
     });
     expect(result.status, result.stderr).toBe(0);
-    const stderrMarker =
-      scriptName === "check-test-registry.ts"
-        ? "test-registry"
-        : scriptName.replace(".ts", "");
+    const stderrMarker = scriptName.replace(".ts", "");
     expect(result.stderr).toContain(stderrMarker);
   });
 

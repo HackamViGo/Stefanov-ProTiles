@@ -2,25 +2,40 @@
 
 <!-- brief -->
 
-- **Purpose:** DATA layer. JSON only (copy, numbers, URLs, media paths); no logic.
-- **Key files:** nine folders (`site/` plus eight routes), registry in `project.config.json` → `data`, cross-page reads whitelisted in `cross-page-whitelist.yaml`.
-- **Trap:** change wording here, never in `.tsx` or `src/logic` string literals; no loose `*.json` at the `content/` root.
-- **Trap:** parsers throw on missing or empty required fields; match existing key shapes when adding fields.
+- **Purpose:** DATA layer. JSON only (copy, numbers, URLs, media paths); no
+  logic.
+- **Key files:** nine folders (`site/` plus eight routes), registry in
+  `project.config.json` → `data`, cross-page reads whitelisted in
+  `cross-page-whitelist.yaml`.
+- **Trap:** change wording here, never in `.tsx` or `src/logic` string literals;
+  no loose `*.json` at the `content/` root.
+- **Trap:** parsers throw on missing or empty required fields; match existing
+  key shapes when adding fields.
 - **Tests:** `pnpm audit:localize`, `pnpm run check:content-layout`.
 
 <!-- /brief -->
 
-**Editors (non-developers):** start with [docs/guides/content-guide.md](../docs/guides/content-guide.md).
+**Editors (non-developers):** start with
+[docs/guides/content-guide.md](../docs/guides/content-guide.md).
 
-All user-facing copy for the site lives here: Bulgarian text, numbers, URLs, and media paths. **No logic** — only JSON. Logic in `src/logic/**` reads these files via `readContentJson`, validates them in parsers, and passes view models to templates.
+All user-facing copy for the site lives here: Bulgarian text, numbers, URLs, and
+media paths. **No logic** — only JSON. Logic in `src/logic/**` reads these files
+via `readContentJson`, validates them in parsers, and passes view models to
+templates.
 
-**Layout (ADR-0002):** Nine folders — `site/` plus eight routes (`home/`, `services/`, `projects/`, `price-list/`, `about-us/`, `privacy-policy/`, `contacts/`, `calculator/`). No loose `*.json` at this directory root. Cross-page reads are listed in [`cross-page-whitelist.yaml`](./cross-page-whitelist.yaml).
+**Layout (ADR-0002):** Nine folders — `site/` plus eight routes (`home/`,
+`services/`, `projects/`, `price-list/`, `about-us/`, `privacy-policy/`,
+`contacts/`, `calculator/`). No loose `*.json` at this directory root.
+Cross-page reads are listed in
+[`cross-page-whitelist.yaml`](./cross-page-whitelist.yaml).
 
 ## Rules for editors and agents
 
 - Change wording here, not in `.tsx` or `src/logic/**` string literals.
-- After editing, run `pnpm audit:localize` (optionally `--scope=<route>`) and `pnpm run check`.
-- Parsers throw on missing or empty required fields; match existing key shapes when adding fields.
+- After editing, run `pnpm audit:localize` (optionally `--scope=<route>`) and
+  `pnpm run check`.
+- Parsers throw on missing or empty required fields; match existing key shapes
+  when adding fields.
 
 **Registry:** `project.config.json` → `data` lists the same paths for tooling.
 
@@ -49,7 +64,8 @@ All user-facing copy for the site lives here: Bulgarian text, numbers, URLs, and
 | `trust-points.json` | Trust strip items                               | `loadHomePage()` → `parseTrustData()`        | `TrustStrip`       |
 | `testimonials.json` | Testimonial quotes                              | `loadHomePage()` → `parseTestimonialsData()` | `Testimonials`     |
 
-Home also reads **`services/services.json`** and **`projects/projects.json`** (whitelisted cross-page).
+Home also reads **`services/services.json`** and **`projects/projects.json`**
+(whitelisted cross-page).
 
 ---
 
@@ -60,7 +76,8 @@ Home also reads **`services/services.json`** and **`projects/projects.json`** (w
 | `services.json` | Service cards | `loadServicesPage()`; home grid via whitelist    |
 | `<slug>.json`   | Detail body   | `loadServiceDetailPage()` for `/services/<slug>` |
 
-Uses `site/page-hero.json` → `services` hero. Detail slugs: `bathroom`, `interior`, `exterior`, `stairs`.
+Uses `site/page-hero.json` → `services` hero. Detail slugs: `bathroom`,
+`interior`, `exterior`, `stairs`.
 
 ---
 
@@ -72,7 +89,10 @@ Uses `site/page-hero.json` → `services` hero. Detail slugs: `bathroom`, `inter
 | `manifest.schema.yaml` | Machine-readable manifest shape                              | (documentation)                |
 | `projects.json`        | Teaser cards (home)                                          | `loadHomePage()` via whitelist |
 
-See [content/projects/README.md](projects/README.md) and [projects-gallery-media.md](../docs/runbooks/projects-gallery-media.md). Raster frames: `public/media/projects/<slug>/*.avif`. Uses `site/page-hero.json` → `projects` `emptyMessage` only.
+See [content/projects/README.md](projects/README.md) and
+[projects-gallery-media.md](../docs/runbooks/projects-gallery-media.md). Raster
+frames: `public/media/projects/<slug>/*.avif`. Uses `site/page-hero.json` →
+`projects` `emptyMessage` only.
 
 ---
 
@@ -125,4 +145,5 @@ Each uses the matching key in `site/page-hero.json`.
 | `loadContactsPage`         | `site/page-hero.json`, `contacts/contacts.json`                                          |
 | `loadCalculatorPage`       | `calculator/calculator-page.json`, `calculator/{branch}.json`, `site/` catalog           |
 
-Smoke: `scripts/content-audit/smokeSiteLoaders.ts` + `pnpm test:audit`. Layout gate: `pnpm run check:content-layout`.
+Smoke: `scripts/content-audit/smokeSiteLoaders.ts` + `pnpm test:audit`. Layout
+gate: `pnpm run check:content-layout`.

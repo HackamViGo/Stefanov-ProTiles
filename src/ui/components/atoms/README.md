@@ -1,8 +1,12 @@
 # atoms/
 
 - **Purpose:** one HTML element, no site content, no copy. Props only.
-- **Key files:** `Button.tsx`, `Container.tsx`, `NavLink.tsx`, `Panel.tsx`, `Badge.tsx`, `ProgressBar.tsx`.
-- **Trap:** atoms import no other components. ESLint caps: 60 lines per file, complexity 10.
-- **Trap:** no Bulgarian text, no `fs`/`process.env`/data fetching, no barrel `index.ts`.
-- **Trap:** no new "universal" atom with more than 5 props or variants before its third use.
+- **Key files:** `Button.tsx`, `Container.tsx`, `NavLink.tsx`, `Panel.tsx`,
+  `Badge.tsx`, `ProgressBar.tsx`.
+- **Trap:** atoms import no other components. ESLint caps: 60 lines per file,
+  complexity 10.
+- **Trap:** no Bulgarian text, no `fs`/`process.env`/data fetching, no barrel
+  `index.ts`.
+- **Trap:** no new "universal" atom with more than 5 props or variants before
+  its third use.
 - **Tests:** `pnpm run lint:eslint`, `pnpm run cruise`.

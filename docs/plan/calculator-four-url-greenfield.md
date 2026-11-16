@@ -9,11 +9,18 @@ updated: 2026-11-15
 
 ## Calculator four URLs — implementation plan (TDD)
 
-> **Deprecated.** Canonical product shape is a **single** `/calculator` route with category query (and redirects from old `/calculator/<branch>` paths in `next.config.ts`). See [ADR-0003](../decisions/ADR-0003-src-layer-architecture.md). Do not execute this multi-URL greenfield plan.
+> **Deprecated.** Canonical product shape is a **single** `/calculator` route
+> with category query (and redirects from old `/calculator/<branch>` paths in
+> `next.config.ts`). See
+> [ADR-0003](../decisions/ADR-0003-src-layer-architecture.md). Do not execute
+> this multi-URL greenfield plan.
 
-Historical audit notes (local-only, gitignored — not on a fresh clone): `.artefacts/calculator-ui-component-maps.md`, `.artefacts/ui-calculator-inquiry-atomic-violations.md`.
+Historical audit notes (local-only, gitignored — not on a fresh clone):
+`.artefacts/calculator-ui-component-maps.md`,
+`.artefacts/ui-calculator-inquiry-atomic-violations.md`.
 
-Evolve existing calculator: shared stacks under one URL. Pricing via `list-of-prices.json` → logic → contracts → page.
+Evolve existing calculator: shared stacks under one URL. Pricing via
+`list-of-prices.json` → logic → contracts → page.
 
 ---
 
@@ -50,7 +57,8 @@ Evolve existing calculator: shared stacks under one URL. Pricing via `list-of-pr
 | `hooks/calculator/**.ts`      |         105 |                       75 |
 | `logic/calculator/**.ts`      |         200 |                       70 |
 
-**Phase 7:** every calculator UI/hook file must pass `pnpm run check:light` size rules — no “split for lint” without a **named job** per file.
+**Phase 7:** every calculator UI/hook file must pass `pnpm run check:light` size
+rules — no “split for lint” without a **named job** per file.
 
 ---
 
@@ -65,7 +73,8 @@ Evolve existing calculator: shared stacks under one URL. Pricing via `list-of-pr
 | **BranchWorkspace** ~90–120 lines: context + switch step / final + mount **PromptDialog**          | Paste full `CalculatorStep` (107 lines) + body (87) into one file |
 | Hook merges only when **combined ≤ 105** (e.g. clipboard → channels)                               | `navigation + promptAdvance + handlers` in one ~380-line file     |
 
-**Today over cap:** `CalculatorStep.tsx` (107) — fix by **trim** or **split by job** (e.g. `StepChrome` + `StepFields`), not a useless wrapper.
+**Today over cap:** `CalculatorStep.tsx` (107) — fix by **trim** or **split by
+job** (e.g. `StepChrome` + `StepFields`), not a useless wrapper.
 
 ---
 
@@ -83,7 +92,9 @@ Evolve existing calculator: shared stacks under one URL. Pricing via `list-of-pr
 
 ### Hub
 
-`T-Hero` + **CalculatorPicker** (organism: intro + grid of **CalculatorCategoryCard** + footnote `Button`). **No** PickWrap / PickGrid split.
+`T-Hero` + **CalculatorPicker** (organism: intro + grid of
+**CalculatorCategoryCard** + footnote `Button`). **No** PickWrap / PickGrid
+split.
 
 ### Branch (each step)
 
@@ -100,7 +111,8 @@ Template → composeCalculatorBranchTemplate
       OfferLineGroup, OfferLine, OfferTotal (molecules — keep files)
 ```
 
-**vs audit C1/C2:** no `CalculatorWorkspace` + `CalculatorWorkspaceBody`; **template** owns layout; **two organisms** as siblings (D5).
+**vs audit C1/C2:** no `CalculatorWorkspace` + `CalculatorWorkspaceBody`;
+**template** owns layout; **two organisms** as siblings (D5).
 
 ### File-count goal (realistic)
 
@@ -116,13 +128,25 @@ Not “10 molecules at any cost” — **quality merges** per audit.
 
 ## DELETE (wrappers & dead code first)
 
-**Wrapper / audit targets:** `CalculatorWorkspaceBody.tsx`, `calculatorWorkspaceBodyTypes.ts`, `CalculatorWorkspacePicker.tsx`, `OfferBar.tsx`, `useOfferBarPanelInView.ts`, `useCalculatorFlowBranchNav.ts`, `OptionCardMain.tsx`, scaffold `.gitkeep` trees.
+**Wrapper / audit targets:** `CalculatorWorkspaceBody.tsx`,
+`calculatorWorkspaceBodyTypes.ts`, `CalculatorWorkspacePicker.tsx`,
+`OfferBar.tsx`, `useOfferBarPanelInView.ts`, `useCalculatorFlowBranchNav.ts`,
+`OptionCardMain.tsx`, scaffold `.gitkeep` trees.
 
-**After compose wired:** `CalculatorWorkspace.tsx`, `CalculatorPageTemplate.tsx`, `CalculatorCategoryPicker.tsx` (logic in **CalculatorPicker**), `calculatorWorkspaceFinal.tsx` (merge into **CalculatorFinalScreen** or **FinalOffer** with hook lifted to **BranchWorkspace** per H1).
+**After compose wired:** `CalculatorWorkspace.tsx`,
+`CalculatorPageTemplate.tsx`, `CalculatorCategoryPicker.tsx` (logic in
+**CalculatorPicker**), `calculatorWorkspaceFinal.tsx` (merge into
+**CalculatorFinalScreen** or **FinalOffer** with hook lifted to
+**BranchWorkspace** per H1).
 
-**Hooks (safe deletes):** `calculatorChannelClipboard.ts` (fold into channels **if** ≤105), `calculatorFlowClearQuantityFields.ts` (inline into answers module **if** ≤105).
+**Hooks (safe deletes):** `calculatorChannelClipboard.ts` (fold into channels
+**if** ≤105), `calculatorFlowClearQuantityFields.ts` (inline into answers module
+**if** ≤105).
 
-**Do NOT delete** (stay as molecules inside organisms): `OfferLine.tsx`, `OfferLineGroup.tsx`, `OfferTotal.tsx`, `OptionGroup.tsx`, `StepNavigation.tsx`, `calculatorStepOptionCards.tsx`, `QuantityCard.tsx`, `PromptDialog.tsx`, `ContactChooser.tsx`.
+**Do NOT delete** (stay as molecules inside organisms): `OfferLine.tsx`,
+`OfferLineGroup.tsx`, `OfferTotal.tsx`, `OptionGroup.tsx`, `StepNavigation.tsx`,
+`calculatorStepOptionCards.tsx`, `QuantityCard.tsx`, `PromptDialog.tsx`,
+`ContactChooser.tsx`.
 
 **Logic:** `loadCalculatorPage.ts` after hub/branch loaders green.
 
@@ -143,7 +167,8 @@ Not “10 molecules at any cost” — **quality merges** per audit.
 | loadCalculatorPage              | **loadCalculatorHub** + **loadCalculatorBranchPage**                                             | logic ≤200 each                   |
 | Optional: motion + stepDom      | **calculatorFlowStepEffects.ts** one file                                                        | must end ≤105 or keep 2 files     |
 
-**Explicitly rejected merges** (would break D19): all-offer-in-one-file, all-navigation-in-one-file, Workspace+Step+Body in one organism.
+**Explicitly rejected merges** (would break D19): all-offer-in-one-file,
+all-navigation-in-one-file, Workspace+Step+Body in one organism.
 
 ---
 
@@ -151,7 +176,8 @@ Not “10 molecules at any cost” — **quality merges** per audit.
 
 ### `content/calculator/`
 
-`calculator-page.json`, `inquiry-calculator-append.json`, `{branch}/{branch}.json` ×4.
+`calculator-page.json`, `inquiry-calculator-append.json`,
+`{branch}/{branch}.json` ×4.
 
 ### `app/calculator/`
 
@@ -159,11 +185,13 @@ Not “10 molecules at any cost” — **quality merges** per audit.
 
 ### `logic/calculator/`
 
-Existing parse/build modules + `loadCalculatorHub.ts`, `loadCalculatorBranchPage.ts` − `loadCalculatorPage.ts`.
+Existing parse/build modules + `loadCalculatorHub.ts`,
+`loadCalculatorBranchPage.ts` − `loadCalculatorPage.ts`.
 
 ### `templates/calculator/`
 
-`CalculatorHubTemplate.tsx`, `composeCalculatorBranchTemplate.tsx`, 4× thin branch templates.
+`CalculatorHubTemplate.tsx`, `composeCalculatorBranchTemplate.tsx`, 4× thin
+branch templates.
 
 ### `organisms/calculator/` (3)
 
@@ -171,35 +199,54 @@ Existing parse/build modules + `loadCalculatorHub.ts`, `loadCalculatorBranchPage
 
 ### `molecules/calculator/` (12–14)
 
-`CalculatorCategoryCard.tsx`, `CalculatorBranchLayout.tsx`, `CalculatorStepScreen.tsx` (rename/slim from CalculatorStep), `CalculatorFinalScreen.tsx` (optional name), `OptionGroup.tsx`, `CalculatorStepOptionCards.tsx`, `CalculatorOptionCard.tsx`, `QuantityCard.tsx`, `StepNavigation.tsx`, `OfferLineGroup.tsx`, `OfferLine.tsx`, `OfferTotal.tsx`, `PromptDialog.tsx`, `ContactChooser.tsx` (or final-only inside FinalScreen).
+`CalculatorCategoryCard.tsx`, `CalculatorBranchLayout.tsx`,
+`CalculatorStepScreen.tsx` (rename/slim from CalculatorStep),
+`CalculatorFinalScreen.tsx` (optional name), `OptionGroup.tsx`,
+`CalculatorStepOptionCards.tsx`, `CalculatorOptionCard.tsx`, `QuantityCard.tsx`,
+`StepNavigation.tsx`, `OfferLineGroup.tsx`, `OfferLine.tsx`, `OfferTotal.tsx`,
+`PromptDialog.tsx`, `ContactChooser.tsx` (or final-only inside FinalScreen).
 
 ### `hooks/calculator/` (14–16)
 
-`useCalculatorFlow.ts`, `session/calculatorBranchSession.tsx`, `flow/state/*` (2), `flow/derived/*` (2, no separate LiveEstimate if merged into context ≤105), `flow/answers/useCalculatorFlowAnswers.ts`, `flow/navigation/useCalculatorFlowNavigation.ts`, `flow/navigation/calculatorFlowPromptAdvance.ts` (keep separate if merge >105), `flow/handlers/useCalculatorFlowHandlers.ts`, `flow/effects/*` (1–2), `channels/useCalculatorContactChannels.ts`, `inquiry/calculatorInquiryNavigation.ts`, `workspace/calculatorResolveStepScreen.ts`.
+`useCalculatorFlow.ts`, `session/calculatorBranchSession.tsx`, `flow/state/*`
+(2), `flow/derived/*` (2, no separate LiveEstimate if merged into context ≤105),
+`flow/answers/useCalculatorFlowAnswers.ts`,
+`flow/navigation/useCalculatorFlowNavigation.ts`,
+`flow/navigation/calculatorFlowPromptAdvance.ts` (keep separate if merge >105),
+`flow/handlers/useCalculatorFlowHandlers.ts`, `flow/effects/*` (1–2),
+`channels/useCalculatorContactChannels.ts`,
+`inquiry/calculatorInquiryNavigation.ts`,
+`workspace/calculatorResolveStepScreen.ts`.
 
 ### `tests/`
 
-+`loadCalculatorHub.test.ts`, +`loadCalculatorBranchPage.test.ts`, +`calculatorBranchContext.test.tsx`; update paths; no 4× duplicate suites.
++`loadCalculatorHub.test.ts`, +`loadCalculatorBranchPage.test.ts`, +`calculatorBranchContext.test.tsx`;
+update paths; no 4× duplicate suites.
 
 ---
 
 ## TDD phases (abbrev.)
 
-0. Baseline: file counts + audit checklist C1–H2 as **exit criteria** for Phase 5.
+0. Baseline: file counts + audit checklist C1–H2 as **exit criteria** for
+   Phase 5.
 1. Content paths (tests first).
 2. Hub/branch loaders; delete `loadCalculatorPage`.
 3. Five routes + pairing.
 4. Session + hook deletes; **run ESLint on touched hooks after each merge**.
-5. UI: fix **wrappers** (Body, PickWrap) → organisms; **trim/split StepScreen** to ≤105; **CalculatorOffer** thin compose; delete OfferBar; contracts types for body props.
+5. UI: fix **wrappers** (Body, PickWrap) → organisms; **trim/split StepScreen**
+   to ≤105; **CalculatorOffer** thin compose; delete OfferBar; contracts types
+   for body props.
 6. Docs / redirect.
-7. `pnpm run check`, vitest, visual, **no file over ESLint cap**, re-export audit doc.
+7. `pnpm run check`, vitest, visual, **no file over ESLint cap**, re-export
+   audit doc.
 
 ---
 
 ## Atomic reference
 
 **Hub:** `PageHero` + **CalculatorPicker**.  
-**Branch:** `PageHero` + session + layout + **BranchWorkspace** + **CalculatorOffer** (siblings).
+**Branch:** `PageHero` + session + layout + **BranchWorkspace** +
+**CalculatorOffer** (siblings).
 
 ---
 

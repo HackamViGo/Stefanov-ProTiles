@@ -10,11 +10,23 @@ owner: human
 
 ## Owner action: `scripts/cursor-hooks/agent-safeguard-paths.mjs`
 
-Agents must not edit `scripts/cursor-hooks/`. Replace the tracked file with the full contents below. Do not hand-edit gitignored `.cursor/hooks/agent-safeguard-paths.mjs`.
+Agents must not edit `scripts/cursor-hooks/`. Replace the tracked file with the
+full contents below. Do not hand-edit gitignored
+`.cursor/hooks/agent-safeguard-paths.mjs`.
 
-**Why (GATE-SAFEGUARD-001):** `matchSafeguardPath` returns null for `package.json`, `scripts/validate-frontmatter.ts`, `docs/schemas/`, `scripts/css-audit/`, `scripts/content-audit/`, `tsconfig.json`, `stylelint.config.mjs`, `.prettierrc.json`, and `scripts/gates/`. `scripts/check-*.ts` is already protected; `scripts/gates/` is not. `scripts/cursor-hooks/` is owner-only in policy but missing from the pattern list, so an agent can edit the ship guard itself.
+**Why (GATE-SAFEGUARD-001):** `matchSafeguardPath` returns null for
+`package.json`, `scripts/validate-frontmatter.ts`, `docs/schemas/`,
+`scripts/css-audit/`, `scripts/content-audit/`, `tsconfig.json`,
+`stylelint.config.mjs`, `.prettierrc.json`, and `scripts/gates/`.
+`scripts/check-*.ts` is already protected; `scripts/gates/` is not.
+`scripts/cursor-hooks/` is owner-only in policy but missing from the pattern
+list, so an agent can edit the ship guard itself.
 
-Existing rows stay (allowlist, test registry manifest, Husky, GitHub workflows, ESLint, dependency-cruiser, jscpd, knip, coverage policy, Vitest, `scripts/check-*.ts`, `.cursorrules`). New rows are appended. `REQUIRED_SAFEGUARD_PATHS` is the list `tests/gates/safeguardPaths.test.ts` imports: the nine backlog paths plus `scripts/cursor-hooks/ship-guard-lib.mjs`.
+Existing rows stay (allowlist, test registry manifest, Husky, GitHub workflows,
+ESLint, dependency-cruiser, jscpd, knip, coverage policy, Vitest,
+`scripts/check-*.ts`, `.cursorrules`). New rows are appended.
+`REQUIRED_SAFEGUARD_PATHS` is the list `tests/gates/safeguardPaths.test.ts`
+imports: the nine backlog paths plus `scripts/cursor-hooks/ship-guard-lib.mjs`.
 
 ## Replacement (full file)
 
@@ -81,14 +93,16 @@ export function matchSafeguardPath(repoPath) {
 
 ## Apply
 
-1. Replace `scripts/cursor-hooks/agent-safeguard-paths.mjs` with the block above.
+1. Replace `scripts/cursor-hooks/agent-safeguard-paths.mjs` with the block
+   above.
 2. From the repo root:
 
 ```bash
 pnpm run hooks:install
 ```
 
-That copies this file (and `ship-guard-lib.mjs` if you already applied 009) into `.cursor/hooks/`.
+That copies this file (and `ship-guard-lib.mjs` if you already applied 009) into
+`.cursor/hooks/`.
 
 ## Verify
 
@@ -131,6 +145,8 @@ console.log("safeguard paths ok");
 pnpm exec vitest run tests/gates/safeguardPaths.test.ts
 ```
 
-Expect `safeguard paths ok` and a passing Vitest file. Run Vitest once `tests/gates/safeguardPaths.test.ts` is in the tree.
+Expect `safeguard paths ok` and a passing Vitest file. Run Vitest once
+`tests/gates/safeguardPaths.test.ts` is in the tree.
 
-**Until you apply this:** those paths stay editable by agents. The current rows stay protected.
+**Until you apply this:** those paths stay editable by agents. The current rows
+stay protected.

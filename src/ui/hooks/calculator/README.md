@@ -2,23 +2,35 @@
 
 <!-- brief -->
 
-- **Purpose:** client-side wizard state for `/calculator`. Import only `useCalculatorFlow.ts` from components.
-- **Key files:** `flow/{state,derived,answers,navigation,handlers,effects}/`, `channels/`, `inquiry/`, `workspace/`.
-- **Trap:** shared by every branch; branch differences live in `content/calculator/*.json`, never in per-branch hooks.
-- **Trap:** caps are 200 lines per file and 75 per function (`.ts`, ADR-0001); no barrel `index.ts`.
+- **Purpose:** client-side wizard state for `/calculator`. Import only
+  `useCalculatorFlow.ts` from components.
+- **Key files:** `flow/{state,derived,answers,navigation,handlers,effects}/`,
+  `channels/`, `inquiry/`, `workspace/`.
+- **Trap:** shared by every branch; branch differences live in
+  `content/calculator/*.json`, never in per-branch hooks.
+- **Trap:** caps are 200 lines per file and 75 per function (`.ts`, ADR-0001);
+  no barrel `index.ts`.
 - **Tests:** `pnpm exec vitest run tests/hooks tests/logic/calculator`.
 
 <!-- /brief -->
 
-**Related:** [ADR-0001](../../../../docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md) — shared calculator stack and folder size limits.
+**Related:**
+[ADR-0001](../../../../docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md)
+— shared calculator stack and folder size limits.
 
-Client-side wizard for `/calculator`. **Entry:** `useCalculatorFlow.ts` (import this from components).
+Client-side wizard for `/calculator`. **Entry:** `useCalculatorFlow.ts` (import
+this from components).
 
 ## Layout vs folder limits
 
-Hooks are grouped by **domain** (answers, navigation, estimate, channels), not by ESLint line count alone. Thin facades and micro-hooks were merged where they only forwarded state (see [ADR-0001](../../../../docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md) and [eslint-size-limits.md](../../../../docs/standards/eslint-size-limits.md)).
+Hooks are grouped by **domain** (answers, navigation, estimate, channels), not
+by ESLint line count alone. Thin facades and micro-hooks were merged where they
+only forwarded state (see
+[ADR-0001](../../../../docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md)
+and [eslint-size-limits.md](../../../../docs/standards/eslint-size-limits.md)).
 
-Folder-scoped **file** and **function** caps apply only under calculator paths (other UI stays at default limits):
+Folder-scoped **file** and **function** caps apply only under calculator paths
+(other UI stays at default limits):
 
 | Glob                                        | `max-lines` (file) | `max-lines-per-function` |
 | ------------------------------------------- | ------------------ | ------------------------ |
@@ -28,7 +40,8 @@ Folder-scoped **file** and **function** caps apply only under calculator paths (
 | `src/logic/calculator/**`                   | 200                | 70                       |
 | `src/contracts/calculator/**`               | 255                | 80                       |
 
-Flow JSON differs per branch (`bathroom`, `interior`, …); **shared** hooks live here — not four copies per branch.
+Flow JSON differs per branch (`bathroom`, `interior`, …); **shared** hooks live
+here — not four copies per branch.
 
 ## Layout
 

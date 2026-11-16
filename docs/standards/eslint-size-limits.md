@@ -22,7 +22,8 @@ related:
 
 ## ESLint file and function size limits
 
-Enforced in `eslint.config.mjs`. Line counts use ESLint options `skipBlankLines: true` and `skipComments: true` unless noted.
+Enforced in `eslint.config.mjs`. Line counts use ESLint options
+`skipBlankLines: true` and `skipComments: true` unless noted.
 
 ## Global defaults (architecture block)
 
@@ -43,7 +44,8 @@ Enforced in `eslint.config.mjs`. Line counts use ESLint options `skipBlankLines:
 | `max-params`           | 4                                                  |
 | `max-nested-callbacks` | 3 (tests: 4 under `tests/**`)                      |
 
-Calculator paths below are **additional** overrides; they do not relax limits outside their globs.
+Calculator paths below are **additional** overrides; they do not relax limits
+outside their globs.
 
 ## Projects gallery stack
 
@@ -51,7 +53,8 @@ Calculator paths below are **additional** overrides; they do not relax limits ou
 | -------------------------- | ------------------ | ------------------------ |
 | `src/ui/hooks/projects/**` | 200                | 85 (`.ts` only)          |
 
-Related plan: [projects-three-layer-gallery.md](../plan/projects-three-layer-gallery.md).
+Related plan:
+[projects-three-layer-gallery.md](../plan/projects-three-layer-gallery.md).
 
 ## Calculator stack overrides
 
@@ -63,13 +66,19 @@ Related plan: [projects-three-layer-gallery.md](../plan/projects-three-layer-gal
 | `src/logic/calculator/**`                   | 200                | 70                       |
 | `src/contracts/calculator/**`               | 255                | 80                       |
 
-Policy authority: [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md).
+Policy authority:
+[ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md).
 
 ## Auditing and changing caps
 
-1. Measure per-file ESLint line counts for the folder (same options as production config).
-2. Compute p95 and max; apply [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md) derivation (p95 + 10 vs max + 10).
-3. Update this table and `eslint.config.mjs` together; run `pnpm run check:light`.
+1. Measure per-file ESLint line counts for the folder (same options as
+   production config).
+2. Compute p95 and max; apply
+   [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md)
+   derivation (p95 + 10 vs max + 10).
+3. Update this table and `eslint.config.mjs` together; run
+   `pnpm run check:light`.
 4. Re-audit when file count or p95 shifts by more than 15%.
 
-**Do not** raise global molecule/organism caps to fit a single outlier file (YAGNI). Widen only the folder glob that owns the outlier.
+**Do not** raise global molecule/organism caps to fit a single outlier file
+(YAGNI). Widen only the folder glob that owns the outlier.

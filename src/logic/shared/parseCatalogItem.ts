@@ -4,6 +4,7 @@
 
 import { assertNonEmptyString } from "../site/assertContentStrings";
 import { assertSafeSiteHref, assertSiteMediaPath } from "./assertSafeSiteHref";
+import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
 
 /**
  * One service or project card row from marketing JSON.
@@ -25,12 +26,6 @@ export type MarketingCatalogItem = {
   tall?: boolean;
 };
 
-function assertRecord(value: unknown, label: string): void {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`${label} must be a JSON object`);
-  }
-}
-
 /**
  * Parses one catalog item after required-field checks.
  *
@@ -43,8 +38,7 @@ export function parseCatalogItem(
   raw: unknown,
   path: string,
 ): MarketingCatalogItem {
-  assertRecord(raw, path);
-  const record = raw as Record<string, unknown>;
+  const record = assertJsonRecord(raw, path);
   assertNonEmptyString(record["id"], `${path}.id`);
   assertNonEmptyString(record["href"], `${path}.href`);
   assertSafeSiteHref(record["href"], `${path}.href`);

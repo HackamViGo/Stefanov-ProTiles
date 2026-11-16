@@ -4,6 +4,7 @@
  */
 
 import { assertNonEmptyString } from "../site/assertContentStrings";
+import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
 
 /** One raster row discovered on disk or merged into the view model. */
 export type ManifestGalleryImage = {
@@ -56,13 +57,6 @@ export type ProjectsManifest = {
 
 const SLUG_PATTERN = /^[a-z][a-z0-9-]*$/;
 
-function assertRecord(value: unknown, label: string): Record<string, unknown> {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`${label} must be a JSON object`);
-  }
-  return value as Record<string, unknown>;
-}
-
 function assertOnlyKeys(
   record: Record<string, unknown>,
   allowed: readonly string[],
@@ -77,7 +71,7 @@ function assertOnlyKeys(
 
 function parseChrome(raw: unknown): ManifestGalleryChrome {
   const path = "manifest.json chrome";
-  const record = assertRecord(raw, path);
+  const record = assertJsonRecord(raw, path);
   assertOnlyKeys(
     record,
     ["backLabel", "closeLightboxLabel", "prevImageLabel", "nextImageLabel"],
@@ -101,7 +95,7 @@ function parseChrome(raw: unknown): ManifestGalleryChrome {
 
 function parseProjectEntry(raw: unknown, index: number): ManifestProjectEntry {
   const path = `manifest.json projects[${String(index)}]`;
-  const record = assertRecord(raw, path);
+  const record = assertJsonRecord(raw, path);
   assertOnlyKeys(record, ["id", "slug", "title", "subtitle", "coverAlt"], path);
   assertNonEmptyString(record["id"], `${path}.id`);
   assertNonEmptyString(record["slug"], `${path}.slug`);
@@ -128,7 +122,7 @@ function parseProjectEntry(raw: unknown, index: number): ManifestProjectEntry {
  * @throws {Error} When shape or required strings are invalid.
  */
 export function parseProjectsManifest(raw: unknown): ProjectsManifest {
-  const root = assertRecord(raw, "manifest.json");
+  const root = assertJsonRecord(raw, "manifest.json");
   assertOnlyKeys(root, ["chrome", "projects"], "manifest.json");
   const chrome = parseChrome(root["chrome"]);
   const projectsRaw = root["projects"];

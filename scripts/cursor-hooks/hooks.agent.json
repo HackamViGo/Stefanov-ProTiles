@@ -67,7 +67,8 @@
       {
         "command": ".cursor/hooks/agent-stop.sh",
         "loop_limit": 5,
-        "timeout": 900
+        "timeout": 900,
+        "failClosed": true
       }
     ]
   }

@@ -3,9 +3,9 @@
  */
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join, relative } from "node:path";
 
+import { invokeIfCli } from "./cli/runCheckCli";
 import { pathMatchesGlob } from "./globMatch";
 
 const POLICY_PATH = join("coverage-policy.json");
@@ -188,9 +188,4 @@ function main(): void {
   process.stderr.write("check-coverage-floor: OK\n");
 }
 
-const isCliEntry =
-  process.argv[1] !== undefined &&
-  resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1]);
-if (isCliEntry) {
-  main();
-}
+invokeIfCli(import.meta.url, main);

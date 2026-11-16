@@ -1,14 +1,16 @@
 /**
- * @file fails on bypass annotations in src/ and scripts/ outside owner allowlist.
+ * @file Fails on bypass annotations outside the owner allowlist (tracked sources).
  */
 
-import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import { join, relative } from "node:path";
 
-const SCAN_ROOTS = ["src", "scripts", "tests"] as const;
-const EXTENSIONS = new Set([".ts", ".tsx", ".mjs", ".cjs", ".js"]);
+import { invokeIfCli, runCheckMain } from "./cli/runCheckCli";
+import { walkDirectory } from "./cli/walkDirectory";
+
 const ALLOWLIST_PATH = join("scripts", "bypass-allowlist.json");
+const SCAN_ROOTS = ["src", "scripts", "tests"] as const;
 
 /** Meta scripts that mention bypass terms when enforcing rules, not when bypassing. */
 const SKIP_FILES = new Set([
@@ -16,15 +18,38 @@ const SKIP_FILES = new Set([
   "scripts/check-tsdoc.ts",
 ]);
 
+const SCAN_EXTENSIONS = new Set([
+  ".ts",
+  ".tsx",
+  ".js",
+  ".mjs",
+  ".cjs",
+  ".css",
+  ".md",
+]);
+
 const BYPASS_PATTERNS: { name: string; regex: RegExp }[] = [
   { name: "eslint-disable", regex: /eslint-disable(?:-next-line|-line)?/ },
   { name: "@ts-ignore", regex: /@ts-ignore\b/ },
   { name: "@ts-expect-error", regex: /@ts-expect-error\b/ },
+  { name: "@ts-nocheck", regex: /@ts-nocheck\b/ },
   {
     name: "depcruise-ignore",
     regex: /(?:dependency-cruiser|cruise)\s+ignore/i,
   },
   { name: "knip-ignore", regex: /@knipignore|knip-ignore/i },
+  {
+    name: "stylelint-disable",
+    regex: /stylelint-disable(?:-next-line|-line)?/,
+  },
+  { name: "prettier-ignore", regex: /prettier-ignore\b/ },
+  {
+    name: "markdownlint-disable",
+    regex: /markdownlint-disable(?:-file|-line)?/,
+  },
+  { name: "istanbul-ignore", regex: /istanbul\s+ignore\b/ },
+  { name: "c8-ignore", regex: /c8\s+ignore\b/ },
+  { name: "v8-ignore", regex: /v8\s+ignore\b/ },
 ];
 
 type AllowlistEntry = {
@@ -36,6 +61,7 @@ type AllowlistEntry = {
 
 type AllowlistFile = {
   entries: AllowlistEntry[];
+  skippedPaths?: string[];
 };
 
 function fail(message: string): never {
@@ -52,19 +78,48 @@ function isBypassCommentLine(text: string): boolean {
   );
 }
 
-function walkFiles(dir: string, acc: string[]): void {
-  if (!existsSync(dir)) return;
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const full = join(dir, entry.name);
-    if (entry.isDirectory()) {
-      walkFiles(full, acc);
-    } else if (entry.isFile()) {
-      const ext = entry.name.includes(".")
-        ? entry.name.slice(entry.name.lastIndexOf("."))
-        : "";
-      if (EXTENSIONS.has(ext)) acc.push(full);
-    }
+function hasScanExtension(rel: string): boolean {
+  const base = rel.split("/").pop() ?? rel;
+  const dot = base.lastIndexOf(".");
+  if (dot < 0) return false;
+  return SCAN_EXTENSIONS.has(base.slice(dot));
+}
+
+function walkScanRoots(repoRoot: string): string[] {
+  const out: string[] = [];
+  for (const root of SCAN_ROOTS) {
+    const absRoot = join(repoRoot, root);
+    if (!existsSync(absRoot)) continue;
+    walkDirectory(absRoot, (full, name) => {
+      const dot = name.lastIndexOf(".");
+      const ext = dot >= 0 ? name.slice(dot) : "";
+      if (!SCAN_EXTENSIONS.has(ext)) return;
+      out.push(relative(repoRoot, full).replace(/\\/g, "/"));
+    });
   }
+  return out;
+}
+
+/**
+ * Lists scan targets via `git ls-files` (ts/tsx/js/mjs/cjs/css/md).
+ * Falls back to walking src/scripts/tests for fixture repos without git.
+ *
+ * @param repoRoot - Repository root.
+ * @returns Repo-relative paths.
+ */
+export function listTrackedBypassScanFiles(repoRoot: string): string[] {
+  const result = spawnSync("git", ["ls-files", "-z"], {
+    cwd: repoRoot,
+    encoding: "utf8",
+  });
+  if (result.status === 0) {
+    const tracked = (result.stdout || "")
+      .split("\0")
+      .map((p) => p.replace(/\\/g, "/"))
+      .filter((rel) => rel && hasScanExtension(rel));
+    if (tracked.length > 0) return tracked;
+  }
+  return walkScanRoots(repoRoot);
 }
 
 function loadAllowlistFile(repoRoot: string): AllowlistFile {
@@ -104,33 +159,28 @@ function collectBypassHits(repoRoot: string): {
   const keys = new Set<string>();
   const findings: BypassFinding[] = [];
 
-  for (const root of SCAN_ROOTS) {
-    const files: string[] = [];
-    walkFiles(join(repoRoot, root), files);
-    for (const file of files) {
-      const rel = relative(repoRoot, file).replace(/\\/g, "/");
-      if (rel === ALLOWLIST_PATH.replace(/\\/g, "/")) continue;
-      if (SKIP_FILES.has(rel)) continue;
+  for (const rel of listTrackedBypassScanFiles(repoRoot)) {
+    if (rel === ALLOWLIST_PATH.replace(/\\/g, "/")) continue;
+    if (SKIP_FILES.has(rel)) continue;
 
-      const lines = readFileSync(file, "utf8").split(/\r?\n/);
-      lines.forEach((text, index) => {
-        const lineNo = index + 1;
-        if (!isBypassCommentLine(text)) return;
-        for (const pattern of BYPASS_PATTERNS) {
-          if (!pattern.regex.test(text)) continue;
-          const key = `${rel}:${String(lineNo)}`;
-          keys.add(key);
-          if (!allowlisted.has(key)) {
-            findings.push({
-              file: rel,
-              line: lineNo,
-              kind: pattern.name,
-              text: text.trim(),
-            });
-          }
+    const lines = readFileSync(join(repoRoot, rel), "utf8").split(/\r?\n/);
+    lines.forEach((text, index) => {
+      const lineNo = index + 1;
+      if (!isBypassCommentLine(text)) return;
+      for (const pattern of BYPASS_PATTERNS) {
+        if (!pattern.regex.test(text)) continue;
+        const key = `${rel}:${String(lineNo)}`;
+        keys.add(key);
+        if (!allowlisted.has(key)) {
+          findings.push({
+            file: rel,
+            line: lineNo,
+            kind: pattern.name,
+            text: text.trim(),
+          });
         }
-      });
-    }
+      }
+    });
   }
 
   return { keys, findings };
@@ -145,6 +195,8 @@ function collectBypassHits(repoRoot: string): {
 export function listAllowlistIntegrityProblems(repoRoot: string): string[] {
   const parsed = loadAllowlistFile(repoRoot);
   const problems: string[] = [];
+  // skippedPaths schema is enforced by tests/gates/skippedPathsContract.test.ts
+  // on the live allowlist (approved registry fixtures omit the field).
   const { keys: hits } = collectBypassHits(repoRoot);
 
   for (const row of parsed.entries) {
@@ -162,7 +214,7 @@ export function listAllowlistIntegrityProblems(repoRoot: string): string[] {
 }
 
 /**
- * Scans configured trees for bypass annotations.
+ * Scans tracked sources for bypass annotations.
  *
  * @param repoRoot - Repository root (defaults to cwd).
  * @returns Findings not covered by the allowlist.
@@ -194,19 +246,9 @@ export function assertBypassAnnotations(
 }
 
 function main(): void {
-  try {
+  runCheckMain("check-bypass-annotations: OK\n", () => {
     assertBypassAnnotations();
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    console.error(message);
-    process.exit(1);
-  }
-  process.stderr.write("check-bypass-annotations: OK\n");
+  });
 }
 
-const isCliEntry =
-  process.argv[1] !== undefined &&
-  resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1]);
-if (isCliEntry) {
-  main();
-}
+invokeIfCli(import.meta.url, main);

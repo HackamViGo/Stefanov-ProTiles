@@ -54,9 +54,28 @@ export const SHIP_VIOLATIONS = [
   },
   {
     id: "deploy-bypass",
-    test: (c) =>
-      /\b(vercel|npx\s+vercel)\b[\s\S]*(?:--force|--prod)\b/i.test(c) &&
-      !/\bpnpm\s+run\s+check\b/i.test(c),
+    // DEFAULTED: no exception for a `pnpm run check` substring. Cover --prod,
+    // --force, --target=production, promote, redeploy, npx/pnpm dlx vercel,
+    // bash -c wrappers, and curl to deploy hooks.
+    test: (c) => {
+      if (
+        /\b(vercel|npx\s+vercel|pnpm\s+dlx\s+vercel|pnpm\s+exec\s+vercel)\b/i.test(
+          c,
+        ) &&
+        /(?:--force|--prod|--target\s*=\s*production|\bpromote\b|\bredeploy\b)/i.test(
+          c,
+        )
+      ) {
+        return true;
+      }
+      if (/\bbash\s+-c\b[\s\S]*\bvercel\b/i.test(c)) return true;
+      if (
+        /\bcurl\b[\s\S]*(?:vercel\.com|deploy\.hook|deployment.?hook)/i.test(c)
+      ) {
+        return true;
+      }
+      return false;
+    },
     agentMessage:
       "СПРИ ВЕДНАГА. Deploy без минаване на quality gate е забранен. Пусни pnpm run check първо; чакай owner за deploy.",
     userMessage: "БЛОКИРАНО: vercel deploy — виж docs/runbooks/deployment.md.",

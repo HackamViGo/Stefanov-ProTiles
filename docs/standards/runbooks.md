@@ -15,9 +15,14 @@ related:
 
 ## Runbooks
 
-A runbook records the steps of one operational task. Prefer `kind: runbook` with `docs/templates/runbook.md` and `docs/schemas/runbook.schema.yaml`. New runbook files live under `docs/runbooks/`.
+A runbook records the steps of one operational task. Prefer `kind: runbook` with
+`docs/templates/runbook.md` and `docs/schemas/runbook.schema.yaml`. New runbook
+files live under `docs/runbooks/`.
 
-**Exception:** some files under `docs/runbooks/` intentionally use `kind: standard` when they need the base document schema’s flexibility (for example shared setup/deploy guidance that is not a single procedure). That is allowed; do not mass-rekind them without an owner decision.
+**Exception:** some files under `docs/runbooks/` intentionally use
+`kind: standard` when they need the base document schema’s flexibility (for
+example shared setup/deploy guidance that is not a single procedure). That is
+allowed; do not mass-rekind them without an owner decision.
 
 ## Active runbooks
 

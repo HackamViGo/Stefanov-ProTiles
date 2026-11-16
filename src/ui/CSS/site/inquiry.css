@@ -26,6 +26,8 @@
 
 .inquiry-form__field input[type="text"],
 .inquiry-form__field input[type="email"],
+.inquiry-form__field input[type="tel"],
+.inquiry-form__field select,
 .inquiry-form__field textarea {
   width: 100%;
   padding: 0.65rem 0.75rem;
@@ -78,17 +80,6 @@
   .inquiry-form__field-row {
     grid-template-columns: 1fr 1fr;
   }
-}
-
-.inquiry-form__field input[type="tel"],
-.inquiry-form__field select {
-  width: 100%;
-  padding: 0.65rem 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
 }
 
 .contact-layout {

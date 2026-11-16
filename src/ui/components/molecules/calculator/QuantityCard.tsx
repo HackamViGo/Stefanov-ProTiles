@@ -10,7 +10,7 @@ import type {
   FlowViewModel,
   OptionViewModel,
 } from "@/contracts/calculator/viewModels";
-import { optionCardNudge } from "./calculatorOptionNudge";
+import { optionCardNudge, toGroupNudgeContext } from "./calculatorOptionNudge";
 import { shouldUnmarkQuantityOnBlur } from "@/contracts/calculator/quantityBlur";
 import { Badge } from "../../atoms/Badge";
 import { NumberField } from "../../atoms/NumberField";
@@ -170,36 +170,29 @@ export function CalculatorQuantityCards(props: {
   nudgePromptBg?: string;
   onQuantityAction: (optionId: string, value: string | null) => void;
 }): ReactElement {
-  return (
-    <>
-      {props.group.options.map((option) => {
-        if (option.kind !== "quantity") {
-          return null;
-        }
-        const { selected, requiredErrorBg } = optionCardNudge({
-          group: props.group,
-          option,
-          answers: props.answers,
-          quantityValues: props.quantityValues,
-          showNudge: props.showNudge,
-          ...(props.nudgePromptBg !== undefined
-            ? { nudgePromptBg: props.nudgePromptBg }
-            : {}),
-        });
-        return (
-          <QuantityCard
-            key={option.id}
-            option={option}
-            selected={selected}
-            value={props.quantityValues[option.id] ?? ""}
-            quantityErrorBg={props.quantityErrorBg}
-            {...(requiredErrorBg !== undefined ? { requiredErrorBg } : {})}
-            onChange={(value) => {
-              props.onQuantityAction(option.id, value);
-            }}
-          />
-        );
-      })}
-    </>
-  );
+  const nudgeContext = toGroupNudgeContext(props);
+  const cards: ReactElement[] = [];
+  for (const option of nudgeContext.group.options) {
+    if (option.kind !== "quantity") {
+      continue;
+    }
+    const { selected, requiredErrorBg } = optionCardNudge({
+      ...nudgeContext,
+      option,
+    });
+    cards.push(
+      <QuantityCard
+        key={option.id}
+        option={option}
+        selected={selected}
+        value={props.quantityValues[option.id] ?? ""}
+        quantityErrorBg={props.quantityErrorBg}
+        {...(requiredErrorBg !== undefined ? { requiredErrorBg } : {})}
+        onChange={(value) => {
+          props.onQuantityAction(option.id, value);
+        }}
+      />,
+    );
+  }
+  return <>{cards}</>;
 }

@@ -11,7 +11,8 @@ owner: agent
 
 ## Dependencies and supply chain — 2026-11-13
 
-Parent agent: Phases 0–6. **No git commit or push.** Parent-verified; `pnpm run test:registry:approve` + `pnpm run check` **pass** (2026-11-13).
+Parent agent: Phases 0–6. **No git commit or push.** Parent-verified;
+`pnpm run test:registry:approve` + `pnpm run check` **pass** (2026-11-13).
 
 ## Summary
 
@@ -51,11 +52,12 @@ Parent agent: Phases 0–6. **No git commit or push.** Parent-verified; `pnpm ru
 
 ## 3. Dev toolchain size (deep zone)
 
-| ID | Severity | Status |
-| ----------- | ----------- | ------------ | ------------------------------------------------------------------ |
-| DEV-001–018 | info–medium | **Accepted** | Large `check:light` intentional; overlap depcruise/knip documented |
-| DEV-010 | medium | **Fixed** | `contributing.md` pre-push row aligned with `.husky/pre-push` |
-| DEV-012 | low | **Open** | Duplicate `test:registry:check` in CI — workflow edit owner-only |
+| ID | Severity | Status | | ----------- | ----------- | ------------ |
+------------------------------------------------------------------ | |
+DEV-001–018 | info–medium | **Accepted** | Large `check:light` intentional;
+overlap depcruise/knip documented | | DEV-010 | medium | **Fixed** |
+`contributing.md` pre-push row aligned with `.husky/pre-push` | | DEV-012 | low
+| **Open** | Duplicate `test:registry:check` in CI — workflow edit owner-only |
 
 ---
 
@@ -81,39 +83,41 @@ Parent agent: Phases 0–6. **No git commit or push.** Parent-verified; `pnpm ru
 
 ## 6. Third-party resources (deep zone)
 
-| ID | Status |
-| ------- | ------------ | ------------------------------------------------------- |
-| EXT-001 | **Verified** | `next/font/google` → self-hosted; no runtime Google CDN |
-| EXT-005 | **Verified** | No analytics scripts; CSP first-party |
+| ID | Status | | ------- | ------------ |
+------------------------------------------------------- | | EXT-001 |
+**Verified** | `next/font/google` → self-hosted; no runtime Google CDN | |
+EXT-005 | **Verified** | No analytics scripts; CSP first-party |
 
 ---
 
 ## 7. Animation / UI (deep zone)
 
-| ID | Status |
-| -------------- | ------------ | --------------------------------------------------------- |
-| MOTION-001–002 | **Verified** | `motion` only on `/projects*`; re-exports `framer-motion` |
-| MOTION-003–004 | **Verified** | Tailwind build-time; minimal utilities in product CSS |
+| ID | Status | | -------------- | ------------ |
+--------------------------------------------------------- | | MOTION-001–002 |
+**Verified** | `motion` only on `/projects*`; re-exports `framer-motion` | |
+MOTION-003–004 | **Verified** | Tailwind build-time; minimal utilities in
+product CSS |
 
 ---
 
 ## 8. Vulnerabilities
 
-| ID | Severity | Status |
-| --------------------- | ----------------- | -------------- | -------------------------------------------------------------------------- |
-| VULN-001 | critical | **Fixed** | Vitest 3.2.6 |
-| VULN-004 | high | **Fixed** | Playwright 1.55.1 |
-| VULN-002–003, 005–009 | critical/moderate | **Open (dev)** | Tinypool/minimatch/glob — need **Vitest 4.1.12+** or owner override policy |
+| ID | Severity | Status | | --------------------- | ----------------- |
+-------------- |
+-------------------------------------------------------------------------- | |
+VULN-001 | critical | **Fixed** | Vitest 3.2.6 | | VULN-004 | high | **Fixed** |
+Playwright 1.55.1 | | VULN-002–003, 005–009 | critical/moderate | **Open (dev)**
+| Tinypool/minimatch/glob — need **Vitest 4.1.12+** or owner override policy |
 
 ---
 
 ## 9. Update process
 
-| ID | Status |
-| ----------- | -------------- | --------------------------------------------------------- |
-| UPD-003–005 | **Fixed** | Docs in `SECURITY.md`, `contributing.md`, `tech-stack.md` |
-| UPD-001 | **Escalation** | Add `.github/dependabot.yml` (template below) |
-| UPD-006 | **Escalation** | Optional CI `pnpm audit` job — workflow safeguard |
+| ID | Status | | ----------- | -------------- |
+--------------------------------------------------------- | | UPD-003–005 |
+**Fixed** | Docs in `SECURITY.md`, `contributing.md`, `tech-stack.md` | |
+UPD-001 | **Escalation** | Add `.github/dependabot.yml` (template below) | |
+UPD-006 | **Escalation** | Optional CI `pnpm audit` job — workflow safeguard |
 
 **Dependabot template (owner adds file):**
 
@@ -132,17 +136,21 @@ updates:
 
 ## 10. Guards added
 
-- `tests/gates/toolingConfigContract.test.ts`: exact pins, `pnpm audit --prod`, prod license allowlist
-- Registry: **`pnpm run test:registry:approve`** run; `tests/manifest.lock.json` + `.sig` updated
+- `tests/gates/toolingConfigContract.test.ts`: exact pins, `pnpm audit --prod`,
+  prod license allowlist
+- Registry: **`pnpm run test:registry:approve`** run;
+  `tests/manifest.lock.json` + `.sig` updated
 
 ---
 
 ## Escalations
 
 1. **Vercel Node 24.x** — Confirm project setting (not Node 26 default).
-2. **Vitest 4 migration** — Resolve remaining **critical** dev advisories (tinypool) vs accepting dev-only risk.
+2. **Vitest 4 migration** — Resolve remaining **critical** dev advisories
+   (tinypool) vs accepting dev-only risk.
 3. **Dependabot file** — Commit `.github/dependabot.yml` (template §9).
-4. **CI audit gate** — Owner-only workflow change if PRs should fail on dev `pnpm audit`.
+4. **CI audit gate** — Owner-only workflow change if PRs should fail on dev
+   `pnpm audit`.
 
 ---
 

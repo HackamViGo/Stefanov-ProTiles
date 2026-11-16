@@ -16,6 +16,12 @@ Agents cannot edit Husky (safeguard). Replace the file contents with:
 pnpm exec tsx scripts/gates/run.ts --tier=1 --git-staged --fallback-all
 ```
 
-**Why:** Tier 1 runs path-mapped checks in parallel from the gate registry. `--fallback-all` keeps a full light-equivalent set when the staged list is empty (manual runs). Frontmatter for staged markdown is included via the registry (`frontmatter` on `.md` paths); the old separate `check-frontmatter-staged` line is no longer needed once this is applied.
+**Why:** Tier 1 runs path-mapped checks in parallel from the gate registry.
+`--fallback-all` keeps a full light-equivalent set when the staged list is empty
+(manual runs). Frontmatter for staged markdown is included via the registry
+(`frontmatter` on `.md` paths); the old separate `check-frontmatter-staged` line
+is no longer needed once this is applied.
 
-**Until you apply this:** `pnpm run check:light` still runs `--profile=light` (full legacy light set via the same registry), so today’s hook line `pnpm run check:light` remains safe.
+**Until you apply this:** `pnpm run check:light` still runs `--profile=light`
+(full legacy light set via the same registry), so today’s hook line
+`pnpm run check:light` remains safe.

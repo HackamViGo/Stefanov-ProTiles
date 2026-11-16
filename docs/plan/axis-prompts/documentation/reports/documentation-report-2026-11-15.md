@@ -22,11 +22,17 @@ applies_to:
 
 ## Documentation — 2026-11-15
 
-Parent agent: Phases 0–6. Parallel audit slices; fixes in working tree (**no commit/push**). Parent verifies every point after fix waves.
+Parent agent: Phases 0–6. Parallel audit slices; fixes in working tree (**no
+commit/push**). Parent verifies every point after fix waves.
 
 ## Executive summary
 
-Docs are mostly structured and frontmatter-valid (`check:frontmatter` 63/0), but **status is meaningless** (canonical standards/runbooks still `draft`), **hand-maintained pins and routes drift** (`tech-stack.md`, `/design`, ADR-0003 “no nested pages”), **broken relative links** in guides/standards/folder READMEs, and **agent always-apply rules live only in gitignored `.cursor/`**. TSDoc gate noise is real; **loosening is escalated**, not applied.
+Docs are mostly structured and frontmatter-valid (`check:frontmatter` 63/0), but
+**status is meaningless** (canonical standards/runbooks still `draft`),
+**hand-maintained pins and routes drift** (`tech-stack.md`, `/design`, ADR-0003
+“no nested pages”), **broken relative links** in guides/standards/folder
+READMEs, and **agent always-apply rules live only in gitignored `.cursor/`**.
+TSDoc gate noise is real; **loosening is escalated**, not applied.
 
 ## Audit slices
 
@@ -182,31 +188,48 @@ Owner decisions recorded **2026-11-15** (chat).
 
 ### E1 — Fresh-clone agent enforcement (DOC-AGENT-002, 003, 006, 008)
 
-- **Owner:** Not a priority. Leave `.cursor/` / hooks as they are (local-only status quo). No change.
+- **Owner:** Not a priority. Leave `.cursor/` / hooks as they are (local-only
+  status quo). No change.
 
 ### E2 — TSDoc noise / loosening (DOC-CODE-001–003, 007–008)
 
-- **Owner:** **No loosening.** Do not shrink files or weaken `@file`/export TSDoc just to pass the gate. Keep strict checks; fix real code/docs quality when needed.
+- **Owner:** **No loosening.** Do not shrink files or weaken `@file`/export
+  TSDoc just to pass the gate. Keep strict checks; fix real code/docs quality
+  when needed.
 
 ### E3 — Language policy (DOC-AGENT-016) / skill strictness (DOC-AGENT-013)
 
-- **Owner question answered in chat:** not a live breakage — see summary below. No policy rewrite required now.
-- **What the audit meant:** (1) Language — `.cursorrules` says reply to the **user in Bulgarian**; project **files** stay English. Audit notes / `TEST_REGISTRY_APPROVE_REASON` / commits are already English in practice; nothing was “wrong language” in the repo. (2) Skills — local `.cursor/skills/**` (especially `using-superpowers`) tell agents to invoke skills before almost every response; that can add noise vs a narrow audit brief. Not a product defect.
+- **Owner question answered in chat:** not a live breakage — see summary below.
+  No policy rewrite required now.
+- **What the audit meant:** (1) Language — `.cursorrules` says reply to the
+  **user in Bulgarian**; project **files** stay English. Audit notes /
+  `TEST_REGISTRY_APPROVE_REASON` / commits are already English in practice;
+  nothing was “wrong language” in the repo. (2) Skills — local
+  `.cursor/skills/**` (especially `using-superpowers`) tell agents to invoke
+  skills before almost every response; that can add noise vs a narrow audit
+  brief. Not a product defect.
 
 ### E4 — Product: restore `/design` preview? (DOC-GEN-003)
 
-- **Owner:** **No `/design`.** Docs already match the forbid gate; do not reintroduce.
+- **Owner:** **No `/design`.** Docs already match the forbid gate; do not
+  reintroduce.
 
 ### E5 — MASTER_PROJECT_AUDIT_BACKLOG hygiene (DOC-NAV-007 / late nav)
 
-- **Owner:** Mark documentation-axis work done; leave the backlog file as-is (append-only, no rewrite/index).
+- **Owner:** Mark documentation-axis work done; leave the backlog file as-is
+  (append-only, no rewrite/index).
 
 ## Out of scope observations
 
-- Security/rate-limit / Turnstile product items remain in backlog (not doc-only).
-- Historical axis reports under other axes may still cite old Husky wiring (accepted stale).
-- `MASTER_PROJECT_AUDIT_BACKLOG.md` Bulgarian agent instructions — process file; not rewritten this axis except append at close.
-- Unfinished WIP briefly appeared as `tests/gates/safeguardPaths.test.ts` + extra `shipGuard` cases (not shipped patterns); restored HEAD `shipGuard` and removed the untracked file so `check:light` could pass.
+- Security/rate-limit / Turnstile product items remain in backlog (not
+  doc-only).
+- Historical axis reports under other axes may still cite old Husky wiring
+  (accepted stale).
+- `MASTER_PROJECT_AUDIT_BACKLOG.md` Bulgarian agent instructions — process file;
+  not rewritten this axis except append at close.
+- Unfinished WIP briefly appeared as `tests/gates/safeguardPaths.test.ts` +
+  extra `shipGuard` cases (not shipped patterns); restored HEAD `shipGuard` and
+  removed the untracked file so `check:light` could pass.
 
 ## Regression protection (added)
 
@@ -217,14 +240,19 @@ Owner decisions recorded **2026-11-15** (chat).
 | `related:` must not cite `plan/archive/` | `tests/audit/frontmatterRelatedNoArchive.test.ts` (kb:88bb72f5-ed1c-4b54-9acd-7ed92991e895) |
 | `@file` unit fixtures                    | **Deferred** — in-tree fixtures raced with full-tree `check-tsdoc` (see E2)                 |
 
-**Verified:** `pnpm run check:frontmatter` (0 failures); `pnpm run check:light` (pass, 2026-11-15).
+**Verified:** `pnpm run check:frontmatter` (0 failures); `pnpm run check:light`
+(pass, 2026-11-15).
 
 ## Fix waves
 
-- Wave A: [guides/runbooks](e7b70950-e58a-4603-ad3e-f96a9e12f009) — links, tech-stack, statuses, owner guide, runbooks/env
-- Wave B: [architecture](089c4468-b544-4534-bd00-54e69b88c29d) — ARCHITECTURE/ADR/TREE/DESIGN/ULD + `src/**` READMEs
-- Wave C: [agents/tests](07596a2e-923a-4c5f-900f-b846288e08bb) — AGENTS, architecture.mdc, plans, drift tests
-- Parent: README AGENTS (001b), archive `related:` cleanup, flaky tsdoc fixture removal, shipGuard restore
+- Wave A: [guides/runbooks](e7b70950-e58a-4603-ad3e-f96a9e12f009) — links,
+  tech-stack, statuses, owner guide, runbooks/env
+- Wave B: [architecture](089c4468-b544-4534-bd00-54e69b88c29d) —
+  ARCHITECTURE/ADR/TREE/DESIGN/ULD + `src/**` READMEs
+- Wave C: [agents/tests](07596a2e-923a-4c5f-900f-b846288e08bb) — AGENTS,
+  architecture.mdc, plans, drift tests
+- Parent: README AGENTS (001b), archive `related:` cleanup, flaky tsdoc fixture
+  removal, shipGuard restore
 
 ## Final status
 

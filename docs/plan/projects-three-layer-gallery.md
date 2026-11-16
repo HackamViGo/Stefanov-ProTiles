@@ -17,17 +17,23 @@ related:
 
 ## Projects — three-layer gallery (implementation record)
 
-**Status:** Greenfield **implementation is complete** in `src/` (Phases 1–5, CI gate). Routine copy and media work: **[projects-gallery-media.md](../runbooks/projects-gallery-media.md)**.
+**Status:** Greenfield **implementation is complete** in `src/` (Phases 1–5, CI
+gate). Routine copy and media work:
+**[projects-gallery-media.md](../runbooks/projects-gallery-media.md)**.
 
-**Full plan snapshot (local only):** `docs/plan/archive/projects-three-layer-gallery.md` (gitignored).
+**Full plan snapshot (local only):**
+`docs/plan/archive/projects-three-layer-gallery.md` (gitignored).
 
 ---
 
 ## Done (code)
 
-- Contracts, state math, manifest parser, AVIF discovery, view model, hooks (accordion, route, lightbox, preload).
-- L1/L2/L3 UI, `src/ui/CSS/projects/gallery.css`, `ProjectsGalleryWorkspace`, no `PageHero` on `/projects`.
-- `app/projects/[slug]/page.tsx` with `generateStaticParams` from published slugs.
+- Contracts, state math, manifest parser, AVIF discovery, view model, hooks
+  (accordion, route, lightbox, preload).
+- L1/L2/L3 UI, `src/ui/CSS/projects/gallery.css`, `ProjectsGalleryWorkspace`, no
+  `PageHero` on `/projects`.
+- `app/projects/[slug]/page.tsx` with `generateStaticParams` from published
+  slugs.
 - `pnpm run check` passes with gallery tests registered.
 
 ---
@@ -50,4 +56,6 @@ Add backlog items to [product-backlog.md](product-backlog.md) when prioritised.
 
 ## Agent pointer
 
-Do **not** re-open this plan for image or manifest edits. Follow [projects-gallery-media.md](../runbooks/projects-gallery-media.md) and [`manifest.schema.yaml`](../../content/projects/manifest.schema.yaml).
+Do **not** re-open this plan for image or manifest edits. Follow
+[projects-gallery-media.md](../runbooks/projects-gallery-media.md) and
+[`manifest.schema.yaml`](../../content/projects/manifest.schema.yaml).

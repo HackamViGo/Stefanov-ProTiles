@@ -43,7 +43,7 @@ function extractEditPath(hookInput) {
 function deny(label, repoPath) {
   const agentMessage = [
     "СПРИ ВЕДНАГА — НЕ ПИПАЙ ЗАЩИТИ.",
-    `Опит за промяна на ${label}: ${repoPath}.`,
+    `Забранено е четенето и промяната на ${label}: ${repoPath}.`,
     "Gate failure = поправи ПРОДУКТОВИЯ код или тестове, НЕ eslint/knip/allowlist/husky/workflows.",
     "Спрени всички команди и чакай owner как да продължиш.",
   ].join(" ");
@@ -51,7 +51,7 @@ function deny(label, repoPath) {
     JSON.stringify({
       permission: "deny",
       agent_message: agentMessage,
-      user_message: `Блокирана редакция на safeguard: ${label}.`,
+      user_message: `Блокирани четене/промяна на safeguard: ${label}.`,
     }),
   );
   process.exit(2);

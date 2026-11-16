@@ -18,3 +18,27 @@ export function assertNonEmptyString(
     throw new Error(`${field} must be a non-empty string`);
   }
 }
+
+/**
+ * Reads a fixed list of required non-empty string fields from a JSON record.
+ *
+ * @typeParam T - Tuple of required string field names.
+ * @param record - Object already checked as a JSON record.
+ * @param path - Field path prefix for error messages.
+ * @param fields - Required string keys.
+ * @returns A record containing only the requested string fields.
+ * @throws {Error} When any listed field is missing or blank.
+ */
+export function readRequiredStrings<const T extends readonly string[]>(
+  record: Record<string, unknown>,
+  path: string,
+  fields: T,
+): { [K in T[number]]: string } {
+  const out = {} as { [K in T[number]]: string };
+  for (const field of fields) {
+    const value = record[field];
+    assertNonEmptyString(value, `${path}.${field}`);
+    out[field as T[number]] = value;
+  }
+  return out;
+}

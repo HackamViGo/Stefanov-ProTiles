@@ -2,7 +2,11 @@
  * @file validates inner-page hero copy from page-hero.json.
  */
 
-import { assertNonEmptyString } from "../site/assertContentStrings";
+import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
+import {
+  assertNonEmptyString,
+  readRequiredStrings,
+} from "../site/assertContentStrings";
 
 type PageHeroCopy = {
   eyebrow: string;
@@ -20,23 +24,13 @@ type PagesData = {
   contacts: PageHeroCopy;
 };
 
-function assertRecord(value: unknown, label: string): void {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`${label} must be a JSON object`);
-  }
-}
-
 function parsePageHeroBlock(raw: unknown, path: string): PageHeroCopy {
-  assertRecord(raw, path);
-  const record = raw as Record<string, unknown>;
-  assertNonEmptyString(record["eyebrow"], `${path}.eyebrow`);
-  assertNonEmptyString(record["title"], `${path}.title`);
-  assertNonEmptyString(record["lead"], `${path}.lead`);
-  const hero: PageHeroCopy = {
-    eyebrow: record["eyebrow"],
-    title: record["title"],
-    lead: record["lead"],
-  };
+  const record = assertJsonRecord(raw, path);
+  const hero: PageHeroCopy = readRequiredStrings(record, path, [
+    "eyebrow",
+    "title",
+    "lead",
+  ] as const);
   if (record["emptyMessage"] !== undefined) {
     assertNonEmptyString(record["emptyMessage"], `${path}.emptyMessage`);
     hero.emptyMessage = record["emptyMessage"];
@@ -51,8 +45,7 @@ function parsePageHeroBlock(raw: unknown, path: string): PageHeroCopy {
  * @returns Route hero copy keyed by route id.
  */
 export function parsePagesData(raw: unknown): PagesData {
-  assertRecord(raw, "page-hero.json");
-  const record = raw as Record<string, unknown>;
+  const record = assertJsonRecord(raw, "page-hero.json");
   const services = parsePageHeroBlock(
     record["services"],
     "page-hero.json services",

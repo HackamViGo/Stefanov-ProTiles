@@ -10,14 +10,9 @@ import type {
   ServiceDetailStoryCompare,
   ServiceDetailSubsection,
 } from "../../contracts/services/serviceDetailPage";
+import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
 import { assertNonEmptyString } from "../site/assertContentStrings";
 import { attachServiceDetailStoryLayouts } from "./parseServiceDetailLayouts";
-
-function assertRecord(value: unknown, label: string): void {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`${label} must be a JSON object`);
-  }
-}
 
 function parseStringArray(raw: unknown, path: string): string[] {
   if (!Array.isArray(raw)) {
@@ -30,8 +25,7 @@ function parseStringArray(raw: unknown, path: string): string[] {
 }
 
 function parseSubsection(raw: unknown, path: string): ServiceDetailSubsection {
-  assertRecord(raw, path);
-  const record = raw as Record<string, unknown>;
+  const record = assertJsonRecord(raw, path);
   assertNonEmptyString(record["title"], `${path}.title`);
   const paragraphs = parseStringArray(
     record["paragraphs"],
@@ -70,8 +64,7 @@ function sectionHasBody(section: ServiceDetailSection): boolean {
 }
 
 function parseSection(raw: unknown, path: string): ServiceDetailSection {
-  assertRecord(raw, path);
-  const record = raw as Record<string, unknown>;
+  const record = assertJsonRecord(raw, path);
   assertNonEmptyString(record["title"], `${path}.title`);
   const section: ServiceDetailSection = { title: record["title"] };
   const paragraphs = optionalStringArray(
@@ -93,8 +86,7 @@ function parseSection(raw: unknown, path: string): ServiceDetailSection {
 }
 
 function parseCta(raw: unknown, path: string): ServiceDetailCta {
-  assertRecord(raw, path);
-  const record = raw as Record<string, unknown>;
+  const record = assertJsonRecord(raw, path);
   assertNonEmptyString(record["heading"], `${path}.heading`);
   assertNonEmptyString(record["body"], `${path}.body`);
   assertNonEmptyString(record["calculatorHref"], `${path}.calculatorHref`);
@@ -130,8 +122,7 @@ function parseOptionalStoryCompare(
   path: string,
 ): ServiceDetailStoryCompare | undefined {
   if (raw === undefined) return undefined;
-  assertRecord(raw, path);
-  const record = raw as Record<string, unknown>;
+  const record = assertJsonRecord(raw, path);
   assertNonEmptyString(record["beforeSrc"], `${path}.beforeSrc`);
   assertNonEmptyString(record["beforeAlt"], `${path}.beforeAlt`);
   assertNonEmptyString(record["afterSrc"], `${path}.afterSrc`);
@@ -213,12 +204,10 @@ function buildServiceDetailBase(
   label: string,
 ): ServiceDetailPageViewModel {
   assertSlugMatches(record, slug, label);
-  assertRecord(record["chrome"], `${label}.chrome`);
-  const chrome = record["chrome"] as Record<string, unknown>;
+  const chrome = assertJsonRecord(record["chrome"], `${label}.chrome`);
   assertNonEmptyString(chrome["eyebrow"], `${label}.chrome.eyebrow`);
   assertNonEmptyString(chrome["title"], `${label}.chrome.title`);
-  assertRecord(record["intro"], `${label}.intro`);
-  const introRaw = record["intro"] as Record<string, unknown>;
+  const introRaw = assertJsonRecord(record["intro"], `${label}.intro`);
   const introParagraphs = parseStringArray(
     introRaw["paragraphs"],
     `${label}.intro.paragraphs`,
@@ -251,8 +240,7 @@ export function parseServiceDetailData(
   slug: ServiceDetailSlug,
 ): ServiceDetailPageViewModel {
   const label = `services/${slug}.json`;
-  assertRecord(raw, label);
-  const record = raw as Record<string, unknown>;
+  const record = assertJsonRecord(raw, label);
   const base = buildServiceDetailBase(record, slug, label);
   return attachServiceDetailStoryLayouts(record, label, base);
 }

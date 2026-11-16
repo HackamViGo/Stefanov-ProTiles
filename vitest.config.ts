@@ -29,8 +29,6 @@ export default defineConfig({
         "src/app/**/page.tsx",
         "src/app/api/**/route.ts",
         "src/ui/**",
-        "scripts/check-test-registry.ts",
-        "scripts/approve-test-registry.ts",
         "scripts/check-tsdoc.ts",
         "scripts/check-next-typescript.ts",
         "scripts/content-audit/run-localize.ts",

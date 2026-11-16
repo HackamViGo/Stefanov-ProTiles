@@ -3,9 +3,9 @@
  */
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join, relative } from "node:path";
 import { parse as parseYaml } from "yaml";
+import { invokeIfCli, runCheckMain } from "./cli/runCheckCli";
 import {
   CONTENT_ROOT_ALLOWLIST,
   CONTENT_TOP_DIRS,
@@ -191,19 +191,9 @@ export function assertContentLayout(repoRoot: string = process.cwd()): void {
 }
 
 function main(): void {
-  try {
+  runCheckMain("check-content-layout: OK\n", () => {
     assertContentLayout();
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    console.error(message);
-    process.exit(1);
-  }
-  process.stderr.write("check-content-layout: OK\n");
+  });
 }
 
-const isCliEntry =
-  process.argv[1] !== undefined &&
-  resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1]);
-if (isCliEntry) {
-  main();
-}
+invokeIfCli(import.meta.url, main);

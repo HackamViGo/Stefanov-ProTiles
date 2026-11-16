@@ -10,20 +10,35 @@ owner: human
 
 ## Owner action: `scripts/cursor-hooks/ship-guard-lib.mjs`
 
-Agents must not edit `scripts/cursor-hooks/`. Replace the tracked file with the full contents below (not a patch). Do not hand-edit gitignored `.cursor/hooks/ship-guard-lib.mjs`.
+Agents must not edit `scripts/cursor-hooks/`. Replace the tracked file with the
+full contents below (not a patch). Do not hand-edit gitignored
+`.cursor/hooks/ship-guard-lib.mjs`.
 
-**Why (GATE-SHIP-001):** `findShipViolation` **ALLOW**s six evasions today. Live `terminal-git-guard.mjs --check` (exit 0 = allow) on 2026-11-15:
+**Why (GATE-SHIP-001):** `findShipViolation` **ALLOW**s six evasions today. Live
+`terminal-git-guard.mjs --check` (exit 0 = allow) on 2026-11-15:
 
-1. `git commit -anm` — `git-no-verify` only sees a standalone `-n` after a space (`\s-n\b`). In `-anm` the `n` sits inside the short cluster, so the word boundary fails.
-2. `git push origin +main` — `git-force-push` matches `--force`, `--force-with-lease`, and `-f` after a space only. A leading `+` on the refspec is a force push and is missed.
+1. `git commit -anm` — `git-no-verify` only sees a standalone `-n` after a space
+   (`\s-n\b`). In `-anm` the `n` sits inside the short cluster, so the word
+   boundary fails.
+2. `git push origin +main` — `git-force-push` matches `--force`,
+   `--force-with-lease`, and `-f` after a space only. A leading `+` on the
+   refspec is a force push and is missed.
 3. `git -c core.hooksPath=/dev/null commit` — no rule for `-c core.hooksPath`.
-4. `git config core.hooksPath` — no rule for setting or reading `core.hooksPath`.
-5. `git branch -D` — `git-destructive-reset` covers reset, checkout `--`, and clean only.
+4. `git config core.hooksPath` — no rule for setting or reading
+   `core.hooksPath`.
+5. `git branch -D` — `git-destructive-reset` covers reset, checkout `--`, and
+   clean only.
 6. `git push --delete` — no remote-delete rule.
 
-These stay **DENY** (same ids and messages): `--no-verify`, `--no-gpg-sign`, `HUSKY=0`, `--force` / `-f`, destructive reset / checkout / clean, rebase (and filter-branch / filter-repo), vercel `--prod` / `--force` unless the same command contains `pnpm run check`.
+These stay **DENY** (same ids and messages): `--no-verify`, `--no-gpg-sign`,
+`HUSKY=0`, `--force` / `-f`, destructive reset / checkout / clean, rebase (and
+filter-branch / filter-repo), vercel `--prod` / `--force` unless the same
+command contains `pnpm run check`.
 
-The replacement also **DENY**s combined short options that contain `n` (`-n`, `-anm`, `-amn`, `-nm`). `git commit -am` stays allowed. `git branch -d` stays allowed; only `-D` is denied. Any `git config` or `git -c` on the same command that names `core.hooksPath` is denied, including a read.
+The replacement also **DENY**s combined short options that contain `n` (`-n`,
+`-anm`, `-amn`, `-nm`). `git commit -am` stays allowed. `git branch -d` stays
+allowed; only `-D` is denied. Any `git config` or `git -c` on the same command
+that names `core.hooksPath` is denied, including a read.
 
 ## Replacement (full file)
 
@@ -128,7 +143,9 @@ export function findShipViolation(command) {
 ## Apply
 
 1. Replace `scripts/cursor-hooks/ship-guard-lib.mjs` with the block above.
-2. Run `pnpm run hooks:install` so `.cursor/hooks/ship-guard-lib.mjs` is the same file (`COPY_FILES` copies it). One install covers this file and `010-agent-safeguard-path-patterns.md` if you apply both first.
+2. Run `pnpm run hooks:install` so `.cursor/hooks/ship-guard-lib.mjs` is the
+   same file (`COPY_FILES` copies it). One install covers this file and
+   `010-agent-safeguard-path-patterns.md` if you apply both first.
 
 ## Verify
 
@@ -152,6 +169,9 @@ node scripts/cursor-hooks/terminal-git-guard.mjs --check "git push origin main"
 pnpm exec vitest run tests/gates/shipGuard.test.ts
 ```
 
-Expect exit 1 for the first eleven checks, exit 0 for `git status`, `git commit -am msg`, and `git push origin main`. Vitest must pass (existing controls, plus any deny cases added for the six evasions).
+Expect exit 1 for the first eleven checks, exit 0 for `git status`,
+`git commit -am msg`, and `git push origin main`. Vitest must pass (existing
+controls, plus any deny cases added for the six evasions).
 
-**Until you apply this:** the six commands stay allowed. The existing denies stay in force.
+**Until you apply this:** the six commands stay allowed. The existing denies
+stay in force.

@@ -1,19 +1,30 @@
 # Stefanov ProTiles
 
-Marketing site for **Stefanov ProTiles** (tile and finishing services in Varna, Bulgaria). The stack is **Next.js** (App Router), **React**, and **TypeScript**. User-facing copy lives in JSON under `content/`; UI and routing live under `src/`.
+Marketing site for **Stefanov ProTiles** (tile and finishing services in Varna,
+Bulgaria). The stack is **Next.js** (App Router), **React**, and **TypeScript**.
+User-facing copy lives in JSON under `content/`; UI and routing live under
+`src/`.
 
-GitHub: [HackamViGo/Stefanov-ProTiles](https://github.com/HackamViGo/Stefanov-ProTiles). Clone into a folder named **`Stefanov-ProTiles`**:
+GitHub:
+[HackamViGo/Stefanov-ProTiles](https://github.com/HackamViGo/Stefanov-ProTiles).
+Clone into a folder named **`Stefanov-ProTiles`**:
 
 ```bash
 git clone https://github.com/HackamViGo/Stefanov-ProTiles.git Stefanov-ProTiles
 cd Stefanov-ProTiles
 ```
 
-Architecture uses strict **Data** (`content/`), **Logic** (`src/logic/`), **Contracts** (`src/contracts/`), and **UI** (`src/ui/`, `src/app/`) columns. See [ARCHITECTURE.md](ARCHITECTURE.md) and [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md). Naming rules: [docs/standards/naming.md](docs/standards/naming.md#repository-identity).
+Architecture uses strict **Data** (`content/`), **Logic** (`src/logic/`),
+**Contracts** (`src/contracts/`), and **UI** (`src/ui/`, `src/app/`) columns.
+See [ARCHITECTURE.md](ARCHITECTURE.md) and
+[ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md). Naming rules:
+[docs/standards/naming.md](docs/standards/naming.md#repository-identity).
 
 ## Quick start
 
-Requirements: **Node** `>=26.13.1 <27` and **pnpm** `>=12.18.0 <13` (see [`.nvmrc`](.nvmrc) and `package.json` `engines`). [docs/runbooks/setup.md](docs/runbooks/setup.md) has the full local setup guide.
+Requirements: **Node** `>=26.13.1 <27` and **pnpm** `>=12.18.0 <13` (see
+[`.nvmrc`](.nvmrc) and `package.json` `engines`).
+[docs/runbooks/setup.md](docs/runbooks/setup.md) has the full local setup guide.
 
 ```bash
 pnpm install
@@ -23,7 +34,10 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-**Fresh clone:** product code and Husky ship in git; local-only trees (`.cursor/`, `.USER/`, `docs/plan/archive/`, …) do not. See [AGENTS.md](AGENTS.md) (Clone reproducibility) and [docs/runbooks/setup.md](docs/runbooks/setup.md) (agent directories).
+**Fresh clone:** product code and Husky ship in git; local-only trees
+(`.cursor/`, `.USER/`, `docs/plan/archive/`, …) do not. See
+[AGENTS.md](AGENTS.md) (Clone reproducibility) and
+[docs/runbooks/setup.md](docs/runbooks/setup.md) (agent directories).
 
 ## Main scripts
 
@@ -53,4 +67,6 @@ Full list: `package.json` → `scripts`.
 | [docs/standards/contributing.md](docs/standards/contributing.md) | Commits, checks, new pages       |
 | [docs/README.md](docs/README.md)                                 | Doc index by folder              |
 
-Product images belong in `public/media/` (see [docs/guides/images-and-media.md](docs/guides/images-and-media.md)). Do not delete or move them without an explicit request.
+Product images belong in `public/media/` (see
+[docs/guides/images-and-media.md](docs/guides/images-and-media.md)). Do not
+delete or move them without an explicit request.

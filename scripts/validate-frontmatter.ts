@@ -4,10 +4,9 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
 
+import { invokeIfCli } from "./cli/runCheckCli";
 import { applyJsonSchemaSubset } from "./frontmatter/applyJsonSchemaSubset";
 import { checkOutgoingRelatedBacklinks } from "./frontmatter/checkRelatedBacklinks";
 import { isFrontmatterExempt } from "./frontmatter/exemptions";
@@ -187,9 +186,4 @@ function main(): void {
   }
 }
 
-const isCliEntry =
-  process.argv[1] !== undefined &&
-  resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1]);
-if (isCliEntry) {
-  main();
-}
+invokeIfCli(import.meta.url, main);

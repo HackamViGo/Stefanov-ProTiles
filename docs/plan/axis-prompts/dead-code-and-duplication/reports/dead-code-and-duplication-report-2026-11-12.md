@@ -20,16 +20,26 @@ applies_to:
 
 ## Dead code and duplication — 2026-11-12
 
-Parent agent: Phases 0–6 axis audit. Parallel audit slices; fixes without gate weakening; parent-verified `pnpm run check` (exit 0).
+Parent agent: Phases 0–6 axis audit. Parallel audit slices; fixes without gate
+weakening; parent-verified `pnpm run check` (exit 0).
 
 ## Executive summary
 
-- **Knip:** Removed `ignoreIssues` for `src/contracts/calculator/**`; cleared six false-positive **exports** by making symbols file-local. **Verified** green knip in `check:light`.
-- **Content:** Removed orphan calculator hero block from `page-hero.json`, dead `path` / `calculatorBranch` on service detail JSON, and aligned content-audit hero keys with `parsePagesData`.
-- **CSS:** Removed dead `.button--text[aria-disabled="true"]` rule; fixed stale ownership table in `tokens/README.md`.
-- **Guards:** `tests/gates/toolingConfigContract.test.ts` (no knip suppressions); `tests/audit/pageHeroDataContract.test.ts` (hero key parity).
-- **Duplication (jscpd):** **0 clones** at configured thresholds; near-duplicate `assertRecord` boilerplate **deferred** (ADR sizing).
-- **Open:** PurgeCSS greedy safelist blind spot; unreferenced `public/media/` assets (report only); catalog metadata fields; projects hero copy in JSON but not rendered; documentation archive drift.
+- **Knip:** Removed `ignoreIssues` for `src/contracts/calculator/**`; cleared
+  six false-positive **exports** by making symbols file-local. **Verified**
+  green knip in `check:light`.
+- **Content:** Removed orphan calculator hero block from `page-hero.json`, dead
+  `path` / `calculatorBranch` on service detail JSON, and aligned content-audit
+  hero keys with `parsePagesData`.
+- **CSS:** Removed dead `.button--text[aria-disabled="true"]` rule; fixed stale
+  ownership table in `tokens/README.md`.
+- **Guards:** `tests/gates/toolingConfigContract.test.ts` (no knip
+  suppressions); `tests/audit/pageHeroDataContract.test.ts` (hero key parity).
+- **Duplication (jscpd):** **0 clones** at configured thresholds; near-duplicate
+  `assertRecord` boilerplate **deferred** (ADR sizing).
+- **Open:** PurgeCSS greedy safelist blind spot; unreferenced `public/media/`
+  assets (report only); catalog metadata fields; projects hero copy in JSON but
+  not rendered; documentation archive drift.
 
 ## 1. Detector ignores and configuration
 
@@ -119,18 +129,26 @@ Parent agent: Phases 0–6 axis audit. Parallel audit slices; fixes without gate
 ### ESC-DEAD-001 — `list-of-prices.json` metadata
 
 - **Fields:** `vatStatus`, `effectiveFrom`
-- **Owner (2026-11-12):** Да — `vatStatus` описва ДДС режима (днес `"included"`), `effectiveFrom` — от кога важи тарифата (`"2026-10-27"`). **И двете остават в JSON** за по-късен етап; **няма** UI/loader употреба засега. Не махаме; knip/content одитът ги третира като резервирани ключове (parser ги игнорира умишлено).
+- **Owner (2026-11-12):** Да — `vatStatus` описва ДДС режима (днес
+  `"included"`), `effectiveFrom` — от кога важи тарифата (`"2026-10-27"`). **И
+  двете остават в JSON** за по-късен етап; **няма** UI/loader употреба засега.
+  Не махаме; knip/content одитът ги третира като резервирани ключове (parser ги
+  игнорира умишлено).
 - **Status:** **Resolved** — keep, future wire-up
 
 ### ESC-DEAD-002 — PurgeCSS greedy safelist
 
-- **Options:** (A) Keep safelist (status quo, dead CSS risk); (B) Replace with TS-derived class extractors; (C) Narrow safelist + accept occasional FP fixes
+- **Options:** (A) Keep safelist (status quo, dead CSS risk); (B) Replace with
+  TS-derived class extractors; (C) Narrow safelist + accept occasional FP fixes
 - **Recommendation:** (B) phased for calculator + buttons only
 - **Status:** Unanswered
 
 ### ESC-DEAD-003 — Unreferenced `public/media/` files
 
-- **Owner (2026-11-12):** Без промени, докато не се провери дали **ADR-0004 (само AVIF в repo)** още важи спрямо `next/image` (автоматична оптимизация/конверсия при подаване на JPG и др.). ADR **не** се отменя преди тази проверка. Orphan JPEG/PNG в §6 остават на място.
+- **Owner (2026-11-12):** Без промени, докато не се провери дали **ADR-0004
+  (само AVIF в repo)** още важи спрямо `next/image` (автоматична
+  оптимизация/конверсия при подаване на JPG и др.). ADR **не** се отменя преди
+  тази проверка. Orphan JPEG/PNG в §6 остават на място.
 - **Status:** **Deferred** — owner verification pending
 
 ## Regression protection added this run
@@ -153,8 +171,10 @@ Parent agent: Phases 0–6 axis audit. Parallel audit slices; fixes without gate
 
 ## Out of scope observations
 
-- Next.js Turbopack warning on dynamic `readContentJson` path tracing (build only).
-- `MASTER_PROJECT_AUDIT_BACKLOG.md` HYGIENE-003 narrative vs comment (DEAD-DOC-001).
+- Next.js Turbopack warning on dynamic `readContentJson` path tracing (build
+  only).
+- `MASTER_PROJECT_AUDIT_BACKLOG.md` HYGIENE-003 narrative vs comment
+  (DEAD-DOC-001).
 
 ## Final status summary
 
@@ -201,5 +221,6 @@ Parent agent: Phases 0–6 axis audit. Parallel audit slices; fixes without gate
 
 ### Намерено, но извън този run (без промяна)
 
-- Gate **parser ↔ JSON shape** за произволни ключове в content (освен strict manifests).
+- Gate **parser ↔ JSON shape** за произволни ключове в content (освен strict
+  manifests).
 - Консолидация **DEAD-MOD-\*** под jscpd gate (min 8 lines) — нарочно под прага.

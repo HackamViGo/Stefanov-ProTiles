@@ -18,21 +18,37 @@ related:
 
 ## Content editing guide
 
-For **editors and copywriters**: change site text here, not in `.tsx` files or TypeScript under `src/logic/`.
+For **editors and copywriters**: change site text here, not in `.tsx` files or
+TypeScript under `src/logic/`.
 
-All files in [`content/`](../../content/) are **JSON** with Bulgarian user-facing strings, numbers, and paths (for example image URLs). The Logic layer (`src/logic/**`) reads them at build/request time, checks required fields, and passes clean props to the UI. See [ADR-0003](../decisions/ADR-0003-src-layer-architecture.md) for how Logic is organized.
+All files in [`content/`](../../content/) are **JSON** with Bulgarian
+user-facing strings, numbers, and paths (for example image URLs). The Logic
+layer (`src/logic/**`) reads them at build/request time, checks required fields,
+and passes clean props to the UI. See
+[ADR-0003](../decisions/ADR-0003-src-layer-architecture.md) for how Logic is
+organized.
 
-Layout: **nine folders** (`site/` + eight main routes) per [ADR-0002](../decisions/ADR-0002-content-layer-folder-layout.md).
+Layout: **nine folders** (`site/` + eight main routes) per
+[ADR-0002](../decisions/ADR-0002-content-layer-folder-layout.md).
 
 ## Rules
 
 1. **Edit JSON only** for wording, links, and media paths.
-2. **Keep the JSON shape** — missing keys or empty required strings cause loaders to throw when the site builds or loads.
+2. **Keep the JSON shape** — missing keys or empty required strings cause
+   loaders to throw when the site builds or loads.
 3. After substantive edits, run from the repo root:
-   - `pnpm run audit:localize` (optionally `pnpm run audit:localize -- --scope=<route>`)
-   - Spot-check in `pnpm dev`. Before merge, developers run `pnpm run check` (see [contributing.md](../standards/contributing.md)).
-4. **Phone and email on `/contacts`** come from environment variables ([setup.md](../runbooks/setup.md)), not from JSON. Labels for those fields are in `content/contacts/contacts.json`.
-5. **Inquiry form activation:** set `INQUIRY_WEBHOOK_URL` in `.env.local` (or the host env). Without it the API returns **503** and the form shows the not-configured message from JSON. When set, Logic POSTs validated submissions over HTTPS (`deliverInquiryWebhook`). Details: [setup.md](../runbooks/setup.md).
+   - `pnpm run audit:localize` (optionally
+     `pnpm run audit:localize -- --scope=<route>`)
+   - Spot-check in `pnpm dev`. Before merge, developers run `pnpm run check`
+     (see [contributing.md](../standards/contributing.md)).
+4. **Phone and email on `/contacts`** come from environment variables
+   ([setup.md](../runbooks/setup.md)), not from JSON. Labels for those fields
+   are in `content/contacts/contacts.json`.
+5. **Inquiry form activation:** set `INQUIRY_WEBHOOK_URL` in `.env.local` (or
+   the host env). Without it the API returns **503** and the form shows the
+   not-configured message from JSON. When set, Logic POSTs validated submissions
+   over HTTPS (`deliverInquiryWebhook`). Details:
+   [setup.md](../runbooks/setup.md).
 
 Technical registry for developers: [content/README.md](../../content/README.md).
 
@@ -50,7 +66,11 @@ SEO / tab titles: [seo-and-analytics.md](seo-and-analytics.md).
 
 ## Page heroes (inner routes)
 
-[`site/page-hero.json`](../../content/site/page-hero.json) holds one block per route key: `eyebrow`, `title`, `lead`. Used on `/services`, `/projects`, `/price-list`, `/about-us`, `/privacy-policy`, `/contacts`. The home page hero is **not** here — it lives in `home/home-hero.json`. Calculator hero copy lives in `calculator/calculator-page.json`, not here.
+[`site/page-hero.json`](../../content/site/page-hero.json) holds one block per
+route key: `eyebrow`, `title`, `lead`. Used on `/services`, `/projects`,
+`/price-list`, `/about-us`, `/privacy-policy`, `/contacts`. The home page hero
+is **not** here — it lives in `home/home-hero.json`. Calculator hero copy lives
+in `calculator/calculator-page.json`, not here.
 
 ## Home page (`/`)
 
@@ -76,16 +96,25 @@ SEO / tab titles: [seo-and-analytics.md](seo-and-analytics.md).
 
 ## Price list specifics
 
-- **`site/list-of-prices.json`** — catalog codes, Bulgarian titles, section ids, amounts. Do not duplicate this file elsewhere.
-- **`site/pricing-display-labels.json`** — how prices read on screen (“from”, “per m²”, gift labor, etc.).
-- **`price-list/pricing-page.json`** — extra copy on the price-list page (silicone note, table column headers, hero lead pattern).
+- **`site/list-of-prices.json`** — catalog codes, Bulgarian titles, section ids,
+  amounts. Do not duplicate this file elsewhere.
+- **`site/pricing-display-labels.json`** — how prices read on screen (“from”,
+  “per m²”, gift labor, etc.).
+- **`price-list/pricing-page.json`** — extra copy on the price-list page
+  (silicone note, table column headers, hero lead pattern).
 
 ## Images in JSON
 
-Prefer paths like `"/media/photo-name.avif"` for **new** product photos. Files must exist under [`public/media/`](../../public/media/). Legacy `.jpg` paths may still appear until replaced — do not add new non-AVIF product photos. See [images-and-media.md](images-and-media.md).
+Prefer paths like `"/media/photo-name.avif"` for **new** product photos. Files
+must exist under [`public/media/`](../../public/media/). Legacy `.jpg` paths may
+still appear until replaced — do not add new non-AVIF product photos. See
+[images-and-media.md](images-and-media.md).
 
 ## What editors should not change
 
 - Files under `src/`, `scripts/`, or config — request a developer.
-- [`project.config.json`](../../project.config.json) — route and tooling map; updated when routes are added ([runbooks/add-marketing-page.md](../runbooks/add-marketing-page.md)).
-- [`content/cross-page-whitelist.yaml`](../../content/cross-page-whitelist.yaml) — developer-owned list of which page loaders may read another route’s JSON.
+- [`project.config.json`](../../project.config.json) — route and tooling map;
+  updated when routes are added
+  ([runbooks/add-marketing-page.md](../runbooks/add-marketing-page.md)).
+- [`content/cross-page-whitelist.yaml`](../../content/cross-page-whitelist.yaml)
+  — developer-owned list of which page loaders may read another route’s JSON.
