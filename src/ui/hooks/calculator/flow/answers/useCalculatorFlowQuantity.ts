@@ -10,16 +10,24 @@ import { applyQuantityGroupSelection } from "./calculatorFlowExclusiveQuantity";
 import { omitNumberKey, omitStringKey } from "./calculatorFlowOmitKeys";
 import type { FlowViewModel } from "@/contracts/calculator/viewModels";
 
-type CurrentStep = FlowViewModel["steps"][number] | null;
+/** Active wizard step, or null before a branch is chosen. */
+export type CalculatorFlowCurrentStep = FlowViewModel["steps"][number] | null;
 
-type QuantityHookInput = {
-  currentStep: CurrentStep;
-  flowDefinition: FlowDefinition | null;
+/** Shared answer and quantity state setters used by flow answer hooks. */
+export type CalculatorFlowAnswerState = {
+  /** Replaces calculator answers from a previous-state updater. */
   setAnswers: (update: (prev: FlowAnswers) => FlowAnswers) => void;
+  /** Replaces quantity draft strings from a previous-state updater. */
   setQuantityValues: (
     update: (prev: Record<string, string>) => Record<string, string>,
   ) => void;
+  /** Syncs prompt answers after a selection or quantity change. */
   syncPromptAnswers: (next: FlowAnswers) => FlowAnswers;
+};
+
+type QuantityHookInput = CalculatorFlowAnswerState & {
+  currentStep: CalculatorFlowCurrentStep;
+  flowDefinition: FlowDefinition | null;
 };
 
 /**

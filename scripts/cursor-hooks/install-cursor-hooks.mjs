@@ -14,6 +14,7 @@ const COPY_FILES = [
   "ship-git-guard.mjs",
   "agent-safeguard-paths.mjs",
   "agent-safeguard-guard.mjs",
+  "agent-stop-decision.mjs",
   "agent-stop.mjs",
 ];
 

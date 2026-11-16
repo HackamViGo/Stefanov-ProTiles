@@ -77,6 +77,25 @@ const MATRIX_TOOL_BY_CHECK: Record<string, MatrixToolId[]> = {
   actionlint: ["actionlint"],
 };
 
+/**
+ * Builds env for a gate child without inherited git-hook directory overrides.
+ *
+ * @param extraEnv - Check-specific overrides.
+ * @returns Env for spawn.
+ */
+function gateChildEnv(
+  extraEnv: Record<string, string> = {},
+): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = { ...process.env, ...extraEnv };
+  delete env["GIT_DIR"];
+  delete env["GIT_WORK_TREE"];
+  delete env["GIT_INDEX_FILE"];
+  delete env["GIT_COMMON_DIR"];
+  delete env["GIT_OBJECT_DIRECTORY"];
+  delete env["GIT_ALTERNATE_OBJECT_DIRECTORIES"];
+  return env;
+}
+
 function runCommand(
   id: string,
   argv: string[],
@@ -85,7 +104,7 @@ function runCommand(
   return new Promise((resolve) => {
     const child = spawn(argv[0] ?? "false", argv.slice(1), {
       cwd: repoRoot,
-      env: { ...process.env, ...extraEnv },
+      env: gateChildEnv(extraEnv),
       shell: false,
     });
     let output = "";
@@ -418,9 +437,11 @@ function argvEvidenceFromResults(
   return evidence;
 }
 
-async function assertMatrixBeforeCoverage(
-  results: GateResult[],
-): Promise<GateResult | undefined> {
+async function collectMatrixCoverageContext(results: GateResult[]): Promise<{
+  successful: MatrixToolId[];
+  tracked: string[];
+  reports: Awaited<ReturnType<typeof collectReportsForSuccessfulTools>>;
+}> {
   const successful = successfulMatrixTools(results);
   const tracked = listTrackedFiles(repoRoot);
   const reports = await collectReportsForSuccessfulTools({
@@ -429,6 +450,14 @@ async function assertMatrixBeforeCoverage(
     successfulTools: successful,
     argvEvidence: argvEvidenceFromResults(results),
   });
+  return { successful, tracked, reports };
+}
+
+async function assertMatrixBeforeCoverage(
+  results: GateResult[],
+): Promise<GateResult | undefined> {
+  const { successful, tracked, reports } =
+    await collectMatrixCoverageContext(results);
   const holes = findCoverageHoles(tracked, reports);
   const ranTools = new Set(successful);
   const relevant = holes.filter((h) => ranTools.has(h.missingTool));
@@ -447,14 +476,7 @@ async function assertMatrixBeforeCoverage(
 async function writePassLogAfterSuccess(
   results: GateResult[],
 ): Promise<GateResult | undefined> {
-  const successful = successfulMatrixTools(results);
-  const tracked = listTrackedFiles(repoRoot);
-  const reports = await collectReportsForSuccessfulTools({
-    repoRoot,
-    trackedFiles: tracked,
-    successfulTools: successful,
-    argvEvidence: argvEvidenceFromResults(results),
-  });
+  const { tracked, reports } = await collectMatrixCoverageContext(results);
   try {
     writePassLogIfComplete(tracked, reports, repoRoot);
     process.stderr.write("gates: wrote .tmp/lint-pass-log.md\n");

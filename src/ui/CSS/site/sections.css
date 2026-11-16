@@ -196,9 +196,13 @@
 }
 
 @media (min-width: 900px) {
-  .about-us-story__layout {
+  .about-us-story__layout,
+  .service-detail__band--text-image {
     grid-template-columns: minmax(0, 1fr) clamp(18rem, 34vw, 32rem);
     gap: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .about-us-story__layout {
     align-items: start;
   }
 
@@ -466,11 +470,6 @@
 }
 
 @media (min-width: 900px) {
-  .service-detail__band--text-image {
-    grid-template-columns: minmax(0, 1fr) clamp(18rem, 34vw, 32rem);
-    gap: clamp(2rem, 4vw, 3.5rem);
-  }
-
   .service-detail__band--text-image:has(.about-us-story__figure--stacked) {
     align-items: stretch;
   }

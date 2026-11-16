@@ -25,13 +25,30 @@ function capIndexWhenEscape(
 }
 
 /**
- * Returns the earliest step index forced by a group's selection.
+ * Visits each group on each defined step; stops when the visitor returns true.
  *
- * @param group - Option group.
- * @param answers - Current answers.
- * @param stepIndex - Index of the step containing the group.
- * @returns Step index to cap at, or undefined.
+ * @param flow - Branch flow definition.
+ * @param visit - Callback per group; return true to stop.
+ * @returns True when a visitor requested an early stop.
  */
+export function findInFlowStepGroups(
+  flow: FlowDefinition,
+  visit: (group: GroupDefinition, stepIndex: number) => boolean,
+): boolean {
+  for (let stepIndex = 0; stepIndex < flow.steps.length; stepIndex += 1) {
+    const step = flow.steps[stepIndex];
+    if (step === undefined) {
+      continue;
+    }
+    for (const group of step.groups) {
+      if (visit(group, stepIndex)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 /**
  * Whether any selected option on the flow requests jump to final.
  *
@@ -43,19 +60,9 @@ export function selectionRequestsFinal(
   flow: FlowDefinition,
   answers: FlowAnswers,
 ): boolean {
-  for (let stepIndex = 0; stepIndex < flow.steps.length; stepIndex += 1) {
-    const step = flow.steps[stepIndex];
-    if (step === undefined) {
-      continue;
-    }
-    for (const group of step.groups) {
-      const cap = capIndexFromGroupSelection(group, answers, stepIndex);
-      if (cap !== undefined) {
-        return true;
-      }
-    }
-  }
-  return false;
+  return findInFlowStepGroups(flow, (group, stepIndex) => {
+    return capIndexFromGroupSelection(group, answers, stepIndex) !== undefined;
+  });
 }
 
 function capIndexFromGroupSelection(

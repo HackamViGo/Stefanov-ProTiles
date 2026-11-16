@@ -3,38 +3,31 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { stubInquiryWebhookFetch } from "./inquiryTestFetch";
 import {
   parseInquiryJson,
   processInquirySubmission,
 } from "../../../src/logic/contacts/processInquiry";
+import { inquiryTestEnv, inquiryValidBody } from "./inquiryTestFixtures";
+import { stubInquiryWebhookFetch } from "./inquiryTestFetch";
 
-const env = {
-  ...process.env,
-  INQUIRY_WEBHOOK_URL: "https://example.test/hook",
-};
+const env = inquiryTestEnv();
 
 function validBody(overrides: Record<string, unknown> = {}) {
-  return {
-    name: "Test",
-    phone: "0888000000",
-    email: "a@example.com",
-    serviceCategory: "bathroom",
-    location: "Varna",
-    message: "",
-    consent: true,
-    companyWebsite: "",
-    ...overrides,
-  };
+  return inquiryValidBody(overrides);
+}
+
+async function submitValidBody(
+  envArg: NodeJS.ProcessEnv,
+  overrides: Record<string, unknown> = {},
+) {
+  const payload = parseInquiryJson(validBody(overrides));
+  const result = await processInquirySubmission(payload, envArg);
+  return result;
 }
 
 describe("processInquirySubmission validation", () => {
   it("returns not_configured when INQUIRY_WEBHOOK_URL is unset", async () => {
-    const payload = parseInquiryJson(validBody());
-    const result = await processInquirySubmission(payload, {
-      ...process.env,
-      INQUIRY_WEBHOOK_URL: "",
-    });
+    const result = await submitValidBody(inquiryTestEnv(""));
     expect(result.ok).toBe(false);
     if (result.ok) {
       return;
@@ -44,30 +37,28 @@ describe("processInquirySubmission validation", () => {
   });
 
   it("returns not_configured when INQUIRY_WEBHOOK_URL is undefined", async () => {
-    const payload = parseInquiryJson(validBody());
     const envCopy = { ...process.env };
     delete envCopy.INQUIRY_WEBHOOK_URL;
-    const result = await processInquirySubmission(payload, envCopy);
+    const result = await submitValidBody(envCopy);
     expect(result.ok).toBe(false);
     if (result.ok) {
       return;
     }
-    expect(result.status).toBe(503);
+    const notConfiguredStatus = result.status;
+    expect(notConfiguredStatus).toBe(503);
     expect(result.message).toBe("not_configured");
   });
 
   it("returns not_configured when INQUIRY_WEBHOOK_URL is whitespace only", async () => {
-    const payload = parseInquiryJson(validBody());
-    const result = await processInquirySubmission(payload, {
-      ...process.env,
-      INQUIRY_WEBHOOK_URL: "   ",
-    });
+    const result = await submitValidBody(inquiryTestEnv("   "));
     expect(result.ok).toBe(false);
-    if (result.ok) {
+    const shouldStop = result.ok;
+    if (shouldStop) {
       return;
     }
     expect(result.status).toBe(503);
-    expect(result.message).toBe("not_configured");
+    const notConfiguredMessage = result.message;
+    expect(notConfiguredMessage).toBe("not_configured");
   });
 
   it("accepts honeypot submissions without validating other fields", async () => {

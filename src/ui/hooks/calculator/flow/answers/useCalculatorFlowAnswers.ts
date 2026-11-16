@@ -6,23 +6,19 @@ import { useCallback } from "react";
 import type { BranchId, FlowDefinition } from "@/contracts/calculator/flow";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
 import { runCalculatorGroupSelect } from "./calculatorFlowSelectAdvance";
-import { useCalculatorFlowQuantity } from "./useCalculatorFlowQuantity";
-import type { FlowViewModel } from "@/contracts/calculator/viewModels";
+import {
+  type CalculatorFlowAnswerState,
+  type CalculatorFlowCurrentStep,
+  useCalculatorFlowQuantity,
+} from "./useCalculatorFlowQuantity";
 import type { CalculatorAutoAdvancePick } from "../navigation/calculatorAutoAdvanceSchedule";
 
-type CurrentStep = FlowViewModel["steps"][number] | null;
-
-type FlowAnswersHookInput = {
+type FlowAnswersHookInput = CalculatorFlowAnswerState & {
   branchId: BranchId | null;
   answers: FlowAnswers;
-  currentStep: CurrentStep;
+  currentStep: CalculatorFlowCurrentStep;
   flowDefinition: FlowDefinition | null;
   flowDefinitions: Record<BranchId, FlowDefinition>;
-  setAnswers: (update: (prev: FlowAnswers) => FlowAnswers) => void;
-  setQuantityValues: (
-    update: (prev: Record<string, string>) => Record<string, string>,
-  ) => void;
-  syncPromptAnswers: (next: FlowAnswers) => FlowAnswers;
   scheduleAutoAdvance: (pick: CalculatorAutoAdvancePick) => void;
 };
 
