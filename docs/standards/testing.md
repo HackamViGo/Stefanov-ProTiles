@@ -59,11 +59,11 @@ Policy:
 fails the gate. **New test files** (no HEAD blob) are allowed. There is no hash
 manifest and no owner approve step.
 
-| Field / artifact   | Role                                                                                                                                                                                        |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CHECK_TSDOC_ROOT` | Optional repo root override for `scripts/check-tsdoc.ts`                                                                                                                                    |
-| `CHECK_TSDOC_PATHS`| Optional comma-separated paths to limit TSDoc check scope                                                                                                                                   |
-| `.USER/`           | Gitignored owner secrets; excluded from ESLint/jscpd/Prettier/IDE search and doc walks; **agent** Cursor hooks block reads/edits when enabled (`start hooks`) — ship git guard is always on |
+| Field / artifact    | Role                                                                                                                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CHECK_TSDOC_ROOT`  | Optional repo root override for `scripts/check-tsdoc.ts`                                                                                                                                    |
+| `CHECK_TSDOC_PATHS` | Optional comma-separated paths to limit TSDoc check scope                                                                                                                                   |
+| `.USER/`            | Gitignored owner secrets; excluded from ESLint/jscpd/Prettier/IDE search and doc walks; **agent** Cursor hooks block reads/edits when enabled (`start hooks`) — ship git guard is always on |
 
 ## Layout contract gates (`tests/gates/`)
 

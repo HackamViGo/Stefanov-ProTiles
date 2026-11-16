@@ -2,7 +2,7 @@
 kind: runbook
 id: owner-action-test-registry-approve-ship-safeguard
 title: "Owner action: test registry approve for ship/safeguard (SUPERSEDED)"
-status: superseded
+status: deprecated
 created: 2026-11-15
 updated: 2026-11-16
 owner: human

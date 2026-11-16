@@ -2,7 +2,7 @@
 kind: runbook
 id: owner-action-test-registry-approve-gitignored-md-links
 title: "Owner action: registry approve for gitignored md links (SUPERSEDED)"
-status: superseded
+status: deprecated
 created: 2026-11-14
 updated: 2026-11-16
 owner: human

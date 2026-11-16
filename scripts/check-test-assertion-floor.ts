@@ -12,15 +12,23 @@ import { walkDirectory } from "./cli/walkDirectory";
 const IT_RE = /\bit\s*\(/g;
 const EXPECT_RE = /\bexpect\s*\(/g;
 
+/** Count of Vitest `it(` and `expect(` calls in one source file. */
 export type AssertionCounts = {
+  /** Number of `it(` occurrences. */
   it: number;
+  /** Number of `expect(` occurrences. */
   expect: number;
 };
 
+/** One test file whose assertion counts fell below HEAD. */
 export type AssertionFloorDrop = {
+  /** Repo-relative Vitest path under `tests/`. */
   path: string;
+  /** Assertion counts on HEAD. */
   head: AssertionCounts;
+  /** Assertion counts on disk. */
   disk: AssertionCounts;
+  /** Whether the file was deleted or only counts dropped. */
   reason: "deleted" | "counts-dropped";
 };
 
@@ -99,7 +107,7 @@ export function readHeadFile(
   if (result.status !== 0) {
     return null;
   }
-  return result.stdout ?? "";
+  return result.stdout;
 }
 
 /**
@@ -168,6 +176,7 @@ export function formatAssertionFloorDrops(drops: AssertionFloorDrop[]): string {
  * Asserts assertion floor; throws when any HEAD test lost it()/expect().
  *
  * @param repoRoot - Repository root.
+ * @throws When any HEAD test file lost `it(` or `expect(` counts on disk.
  */
 export function assertTestAssertionFloor(
   repoRoot: string = process.cwd(),
