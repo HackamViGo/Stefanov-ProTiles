@@ -9,34 +9,35 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { assertCommitlint } from "../../scripts/check-commitlint";
+import {
+  commitWithIdentity,
+  expectOuterGitConfigUnchanged,
+  gitInTempRepo,
+  scrubGitEnv,
+} from "./gitTempRepoHarness";
 
 const TMP_ROOT = join(process.cwd(), ".tmp");
 
-function git(repoRoot: string, args: string[]): void {
-  const result = spawnSync("git", args, { cwd: repoRoot, encoding: "utf8" });
-  if (result.status !== 0) {
-    throw new Error(
-      `git ${args.join(" ")} failed: ${result.stderr || result.stdout}`,
-    );
-  }
-}
+const SEED_NAME = "Test";
+const SEED_EMAIL = "test@example.com";
 
 function seedRepoWithOriginMain(dirName: string): string {
   mkdirSync(TMP_ROOT, { recursive: true });
   const repoRoot = join(TMP_ROOT, dirName);
   rmSync(repoRoot, { recursive: true, force: true });
   mkdirSync(repoRoot, { recursive: true });
-  git(repoRoot, ["init"]);
-  git(repoRoot, ["config", "user.email", "test@example.com"]);
-  git(repoRoot, ["config", "user.name", "Test"]);
-  git(repoRoot, ["commit", "--allow-empty", "-m", "chore: seed"]);
-  git(repoRoot, ["branch", "-M", "main"]);
+  gitInTempRepo(repoRoot, ["init"]);
+  commitWithIdentity(repoRoot, SEED_NAME, SEED_EMAIL, "chore: seed", [
+    "--allow-empty",
+  ]);
+  gitInTempRepo(repoRoot, ["branch", "-M", "main"]);
   mkdirSync(join(repoRoot, ".git", "refs", "remotes", "origin"), {
     recursive: true,
   });
   const head = spawnSync("git", ["rev-parse", "HEAD"], {
     cwd: repoRoot,
     encoding: "utf8",
+    env: scrubGitEnv(),
   });
   writeFileSync(
     join(repoRoot, ".git", "refs", "remotes", "origin", "main"),
@@ -56,6 +57,10 @@ describe("check-commitlint", () => {
       force: true,
     });
     rmSync(join(TMP_ROOT, "commitlint-fail"), {
+      recursive: true,
+      force: true,
+    });
+    rmSync(join(TMP_ROOT, "commitlint-guard"), {
       recursive: true,
       force: true,
     });
@@ -83,7 +88,9 @@ describe("check-commitlint", () => {
 
   it("passes when commitlint exits zero for a non-empty range", () => {
     const repoRoot = seedRepoWithOriginMain("commitlint-pass");
-    git(repoRoot, ["commit", "--allow-empty", "-m", "chore: ahead"]);
+    commitWithIdentity(repoRoot, SEED_NAME, SEED_EMAIL, "chore: ahead", [
+      "--allow-empty",
+    ]);
     expect(() => {
       assertCommitlint(repoRoot);
     }).not.toThrow();
@@ -91,9 +98,19 @@ describe("check-commitlint", () => {
 
   it("throws when commitlint exits non-zero", () => {
     const repoRoot = seedRepoWithOriginMain("commitlint-fail");
-    git(repoRoot, ["commit", "--allow-empty", "-m", "bad message"]);
+    commitWithIdentity(repoRoot, SEED_NAME, SEED_EMAIL, "bad message", [
+      "--allow-empty",
+    ]);
     expect(() => {
       assertCommitlint(repoRoot);
     }).toThrow(/check-commitlint/);
+  });
+
+  it("does not mutate outer .git/config user.* under GIT_DIR", () => {
+    expect(() => {
+      expectOuterGitConfigUnchanged(() => {
+        seedRepoWithOriginMain("commitlint-guard");
+      });
+    }).not.toThrow();
   });
 });

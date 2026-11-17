@@ -2,7 +2,6 @@
  * @file gate: it()/expect() floor vs HEAD must fail when counts drop.
  */
 
-import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -13,6 +12,11 @@ import {
   countAssertions,
   listAssertionFloorDrops,
 } from "../../scripts/check-test-assertion-floor";
+import {
+  commitWithIdentity,
+  expectOuterGitConfigUnchanged,
+  gitInTempRepo,
+} from "./gitTempRepoHarness";
 
 const SAMPLE_TWO = `import { expect, it } from "vitest";
 it("a", () => { expect(1).toBe(1); });
@@ -23,24 +27,21 @@ const SAMPLE_ONE = `import { expect, it } from "vitest";
 it("a", () => { expect(1).toBe(1); });
 `;
 
-function git(cwd: string, args: string[]): void {
-  const result = spawnSync("git", args, { cwd, encoding: "utf8" });
-  if (result.status !== 0) {
-    throw new Error(
-      `git ${args.join(" ")} failed:\n${result.stdout || ""}${result.stderr || ""}`,
-    );
-  }
-}
+const SEED_NAME = "Floor Test";
+const SEED_EMAIL = "floor@example.com";
 
 function seedRepo(prefix: string): string {
   const repoRoot = mkdtempSync(join(tmpdir(), prefix));
-  git(repoRoot, ["init"]);
-  git(repoRoot, ["config", "user.email", "floor@example.com"]);
-  git(repoRoot, ["config", "user.name", "Floor Test"]);
+  gitInTempRepo(repoRoot, ["init"]);
   mkdirSync(join(repoRoot, "tests", "gates"), { recursive: true });
   writeFileSync(join(repoRoot, "tests", "gates", "sample.test.ts"), SAMPLE_TWO);
-  git(repoRoot, ["add", "tests/gates/sample.test.ts"]);
-  git(repoRoot, ["commit", "-m", "test: seed assertion floor fixture"]);
+  gitInTempRepo(repoRoot, ["add", "tests/gates/sample.test.ts"]);
+  commitWithIdentity(
+    repoRoot,
+    SEED_NAME,
+    SEED_EMAIL,
+    "test: seed assertion floor fixture",
+  );
   return repoRoot;
 }
 
@@ -83,7 +84,7 @@ describe("test assertion floor", () => {
 
   it("flags when a HEAD test file is deleted", () => {
     const repoRoot = seedRepo("floor-del-");
-    git(repoRoot, ["rm", "-f", "tests/gates/sample.test.ts"]);
+    gitInTempRepo(repoRoot, ["rm", "-f", "tests/gates/sample.test.ts"]);
     const drops = listAssertionFloorDrops(repoRoot);
     expect(drops.some((d) => d.reason === "deleted")).toBe(true);
     expect(() => {
@@ -98,5 +99,13 @@ describe("test assertion floor", () => {
       SAMPLE_ONE,
     );
     expect(listAssertionFloorDrops(repoRoot)).toEqual([]);
+  });
+
+  it("does not mutate outer .git/config user.* under GIT_DIR", () => {
+    expect(() => {
+      expectOuterGitConfigUnchanged(() => {
+        seedRepo("floor-guard-");
+      });
+    }).not.toThrow();
   });
 });
