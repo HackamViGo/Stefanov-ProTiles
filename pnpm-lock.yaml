@@ -248,6 +248,9 @@ importers:
       markdownlint-cli:
         specifier: 0.50.0
         version: 0.50.0(supports-color@7.2.0)
+      postcss:
+        specifier: 8.5.32
+        version: 8.5.32
       prettier:
         specifier: 3.10.1
         version: 3.10.1

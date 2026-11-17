@@ -2,6 +2,7 @@
 
 - **Incident:** `stop-dev.mjs` with shebang before JSDoc → `check-tsdoc` missing
   `@file`; drop shebang (run via `node`), one-line `@file`, no `@type` casts
+  (kb:4fb504f1-f1d8-4716-bb50-edd593afccf6)
 - **Incident:** jscpd CLI bootstrap clones across `check-*.ts` →
   `scripts/cli/runCheckCli.ts` (kb:0764b05f-dace-45c4-86d4-e3ed69d6cc78)
 - **Incident:** jscpd walkFiles bypass ↔ registry →
