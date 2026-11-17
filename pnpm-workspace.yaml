@@ -7,6 +7,7 @@ minimumReleaseAgeExclude:
   - "@playwright/test@1.65.1"
   - playwright-core@1.65.1
   - playwright@1.65.1
+  - dependency-cruiser@18.8.0
 
 peerDependencyRules:
   allowedVersions:
