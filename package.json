@@ -68,7 +68,7 @@
     "prepare": "husky && pnpm run hooks:install"
   },
   "devDependencies": {
-    "@commitlint/cli": "19.8.1",
+    "@commitlint/cli": "21.2.4",
     "@commitlint/types": "19.8.1",
     "@eslint/js": "10.0.1",
     "@next/eslint-plugin-next": "16.4.6",
