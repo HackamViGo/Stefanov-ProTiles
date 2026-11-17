@@ -4,21 +4,13 @@
 
 import type { ContactsPageViewModel } from "../../contracts/contacts/contactsPage";
 import { assertNonEmptyString } from "../site/assertContentStrings";
-
-function assertRecord(
-  value: unknown,
-  label: string,
-): asserts value is Record<string, unknown> {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`${label} must be a JSON object`);
-  }
-}
+import { assertIsJsonRecord } from "../../contracts/shared/assertJsonRecord";
 
 function parseServiceCategory(
   raw: unknown,
   path: string,
 ): ContactsPageViewModel["serviceCategories"][number] {
-  assertRecord(raw, path);
+  assertIsJsonRecord(raw, path);
   const record = raw;
   assertNonEmptyString(record["value"], `${path}.value`);
   assertNonEmptyString(record["label"], `${path}.label`);
@@ -26,7 +18,7 @@ function parseServiceCategory(
 }
 
 function parseFormCopy(raw: unknown): ContactsPageViewModel["form"] {
-  assertRecord(raw, "contacts.json form");
+  assertIsJsonRecord(raw, "contacts.json form");
   const record = raw;
   const keys = [
     "nameLabel",
@@ -65,9 +57,9 @@ export function parseContactsJson(raw: unknown): {
   serviceCategories: ContactsPageViewModel["serviceCategories"];
   form: ContactsPageViewModel["form"];
 } {
-  assertRecord(raw, "contacts.json");
+  assertIsJsonRecord(raw, "contacts.json");
   const root = raw;
-  assertRecord(root["details"], "contacts.json details");
+  assertIsJsonRecord(root["details"], "contacts.json details");
   const detailsRaw = root["details"];
   assertNonEmptyString(detailsRaw["title"], "contacts.json details.title");
   assertNonEmptyString(

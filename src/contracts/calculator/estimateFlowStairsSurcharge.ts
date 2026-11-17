@@ -5,6 +5,7 @@
 import type { FlowAnswers } from "./answers";
 import type { FlowDefinition } from "./flow";
 import type { CalculatorCatalog, StairsPricingRules } from "./catalog";
+import { findInFlowStepGroups } from "./estimateFlowNavigation";
 import { formatMinorEur } from "./formatMinorEur";
 import type {
   CalculatorDisplayLabels,
@@ -46,19 +47,17 @@ function findStairShapeSelection(
   flow: FlowDefinition,
   answers: FlowAnswers,
 ): { shapeKey: ShapeKey; stepIndex: number; labelBg: string } | undefined {
-  for (let stepIndex = 0; stepIndex < flow.steps.length; stepIndex += 1) {
-    const step = flow.steps[stepIndex];
-    if (step === undefined) {
-      continue;
+  let found:
+    { shapeKey: ShapeKey; stepIndex: number; labelBg: string } | undefined;
+  findInFlowStepGroups(flow, (group, stepIndex) => {
+    const picked = shapeSelectionFromGroup(group, stepIndex, answers);
+    if (picked !== undefined) {
+      found = picked;
+      return true;
     }
-    for (const group of step.groups) {
-      const picked = shapeSelectionFromGroup(group, stepIndex, answers);
-      if (picked !== undefined) {
-        return picked;
-      }
-    }
-  }
-  return undefined;
+    return false;
+  });
+  return found;
 }
 
 /** Inputs for appending stair shape surcharge lines. */

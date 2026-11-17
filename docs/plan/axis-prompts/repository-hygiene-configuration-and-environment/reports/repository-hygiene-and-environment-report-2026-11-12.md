@@ -24,7 +24,8 @@ Parent verification after Phase 1–5. **No git commit or push** was made.
 | Full `check:light` on this workspace | **Pass** (after service commit + hygiene fixes, 2026-11-12)                                 |
 | Hygiene-specific gates               | **Pass** (`tests/audit/envExampleContract`, `setupRunbookLinks`, updated `gitignorePolicy`) |
 
-Report path: next to axis prompt under `docs/plan/axis-prompts/repository-hygiene-configuration-and-environment/reports/`.
+Report path: next to axis prompt under
+`docs/plan/axis-prompts/repository-hygiene-configuration-and-environment/reports/`.
 
 ---
 
@@ -33,8 +34,10 @@ Report path: next to axis prompt under `docs/plan/axis-prompts/repository-hygien
 ### 1.1 Git index vs `.gitignore`
 
 - **Status:** Verified.
-- **Evidence:** `git ls-files` empty under `.next/`, `coverage/`, `.cursor/`, `.agent/`, `.vscode/`, `.vercel/`, `docs/plan/archive/`.
-- **Guards:** `tests/audit/gitignorePolicy.test.ts` — added `.vercel/`, `.vscode/` (GIT-09/10).
+- **Evidence:** `git ls-files` empty under `.next/`, `coverage/`, `.cursor/`,
+  `.agent/`, `.vscode/`, `.vercel/`, `docs/plan/archive/`.
+- **Guards:** `tests/audit/gitignorePolicy.test.ts` — added `.vercel/`,
+  `.vscode/` (GIT-09/10).
 
 ### 1.2 Local build artefacts
 
@@ -58,13 +61,16 @@ Report path: next to axis prompt under `docs/plan/axis-prompts/repository-hygien
 ### 2.1 Policy compliance
 
 - **Status:** Verified.
-- **Evidence:** `.scratch/` only `README.md`; `.tmp/` holds gate logs and review copies (47 files); rules in `AGENTS.md` and `.scratch/README.md`.
+- **Evidence:** `.scratch/` only `README.md`; `.tmp/` holds gate logs and review
+  copies (47 files); rules in `AGENTS.md` and `.scratch/README.md`.
 
 ### 2.2 `.cursor/` and `.agent/`
 
 - **Status:** Documented; not tracked by design.
-- **Finding (AGT-01):** Rich hooks/rules exist only locally; `.agent/README.md` references `.cursor/hooks.json` which does not travel with clone.
-- **Action:** `docs/runbooks/setup.md` + `AGENTS.md` — clone reproducibility table and tracked vs local agent entry points.
+- **Finding (AGT-01):** Rich hooks/rules exist only locally; `.agent/README.md`
+  references `.cursor/hooks.json` which does not travel with clone.
+- **Action:** `docs/runbooks/setup.md` + `AGENTS.md` — clone reproducibility
+  table and tracked vs local agent entry points.
 - **User decision:** Whether to back up `.cursor/` separately (see Escalations).
 
 ---
@@ -72,7 +78,8 @@ Report path: next to axis prompt under `docs/plan/axis-prompts/repository-hygien
 ## 3. Root clutter
 
 - **Status:** Accepted.
-- **Decision:** Pillar Markdown + `project.config.json` at repo root are intentional (GIT-05).
+- **Decision:** Pillar Markdown + `project.config.json` at repo root are
+  intentional (GIT-05).
 
 ---
 
@@ -88,19 +95,22 @@ Report path: next to axis prompt under `docs/plan/axis-prompts/repository-hygien
 
 ### 4.2 Tooling keys
 
-Documented in `docs/standards/testing.md` only (`TEST_REGISTRY_*`, `CHECK_TSDOC_*`) — not in `.env.example` by design.
+Documented in `docs/standards/testing.md` only (`TEST_REGISTRY_*`,
+`CHECK_TSDOC_*`) — not in `.env.example` by design.
 
 ### 4.3 Documentation drift (webhook delivery)
 
 - **Status:** Doc fix only (in axis).
 - **Evidence:** `processInquiry.ts` gates on URL but does not `fetch` webhook.
-- **Action:** `.env.example`, `SECURITY.md`, `docs/plan/product-backlog.md` — configuration gate vs outbound HTTP.
+- **Action:** `.env.example`, `SECURITY.md`, `docs/plan/product-backlog.md` —
+  configuration gate vs outbound HTTP.
 - **Out of axis:** Implementing webhook POST (ENV-01 product work).
 
 ### 4.4 Runbook link paths (ENV/DOC-01)
 
 - **Status:** Fixed + guarded.
-- **Action:** `docs/runbooks/setup.md`, `docs/runbooks/troubleshooting.md`; `tests/audit/setupRunbookLinks.test.ts`.
+- **Action:** `docs/runbooks/setup.md`, `docs/runbooks/troubleshooting.md`;
+  `tests/audit/setupRunbookLinks.test.ts`.
 
 ### 4.5 Contract test
 
@@ -111,7 +121,8 @@ Documented in `docs/standards/testing.md` only (`TEST_REGISTRY_*`, `CHECK_TSDOC_
 ## 5. Toolchain pinning
 
 - **Status:** Verified (TC-01–TC-06).
-- **Evidence:** Node 24.22.2, pnpm 12.15.0, frozen lockfile install on GitHub clone, `pnpm run build` succeeded.
+- **Evidence:** Node 24.22.2, pnpm 12.15.0, frozen lockfile install on GitHub
+  clone, `pnpm run build` succeeded.
 
 ---
 
@@ -119,7 +130,8 @@ Documented in `docs/standards/testing.md` only (`TEST_REGISTRY_*`, `CHECK_TSDOC_
 
 ### 6.1 History scan
 
-- **Status:** No committed webhook URLs found (`git log -S 'INQUIRY_WEBHOOK_URL=https'` → example/docs only).
+- **Status:** No committed webhook URLs found
+  (`git log -S 'INQUIRY_WEBHOOK_URL=https'` → example/docs only).
 - **`.USER/`:** Not read; gitignored; hook guards documented.
 
 ### 6.2 Husky
@@ -145,7 +157,8 @@ Documented in `docs/standards/testing.md` only (`TEST_REGISTRY_*`, `CHECK_TSDOC_
 | ------------------------------------------------------------- | ------------------------------- |
 | `AGENTS.md`, `.cursorrules`, `ARCHITECTURE.md`, ADRs, `docs/` | `.cursor/`, `.agent/`, `.USER/` |
 
-Committed docs still **mention** `.cursor/rules/architecture.mdc` as optional local mirror (DOC-03) — canonical source remains ADR-0003 + `ARCHITECTURE.md`.
+Committed docs still **mention** `.cursor/rules/architecture.mdc` as optional
+local mirror (DOC-03) — canonical source remains ADR-0003 + `ARCHITECTURE.md`.
 
 ---
 
@@ -168,7 +181,8 @@ Committed docs still **mention** `.cursor/rules/architecture.mdc` as optional lo
 | `pnpm dev`                         | Not run (time)                                              | Assumed same as build                   |
 | Setup doc accuracy                 | **Was broken** on `origin` (setup links); **fixed locally** | Fixed                                   |
 
-**Note:** Local `--local` clone failed (cross-device link); verification used public GitHub clone.
+**Note:** Local `--local` clone failed (cross-device link); verification used
+public GitHub clone.
 
 ---
 
@@ -184,7 +198,8 @@ Documented only — **not modified** by this axis (feature in flight):
 | WT-05 | Medium   | `skills-lock.json` restore applied         |
 | WT-09 | Low      | Smoke loader only covers `bathroom` slug   |
 
-These block full `check:light` / `contentReferences` until the owner commits the feature set.
+These block full `check:light` / `contentReferences` until the owner commits the
+feature set.
 
 ---
 
@@ -192,19 +207,24 @@ These block full `check:light` / `contentReferences` until the owner commits the
 
 ### E-1 — Service detail worktree (owner action)
 
-**Options:** (A) Single commit: content + `public/media/services/` + `src/app/services/[slug]/` + tests; (B) Revert JSON href changes until routes ship.  
+**Options:** (A) Single commit: content + `public/media/services/` +
+`src/app/services/[slug]/` + tests; (B) Revert JSON href changes until routes
+ship.  
 **Recommendation:** A — avoids broken routes and lost AVIF assets.  
 **Status:** Open.
 
 ### E-2 — Inquiry webhook HTTP (owner / product)
 
-**Options:** (A) Implement POST to `INQUIRY_WEBHOOK_URL`; (B) Keep gate-only and update marketing copy.  
-**Recommendation:** A for production inquiries; docs now describe current gate-only behavior.  
+**Options:** (A) Implement POST to `INQUIRY_WEBHOOK_URL`; (B) Keep gate-only and
+update marketing copy.  
+**Recommendation:** A for production inquiries; docs now describe current
+gate-only behavior.  
 **Status:** Open (out of hygiene axis implementation).
 
 ### E-3 — `.cursor/` backup policy
 
-**Options:** (A) Personal backup of `.cursor/`; (B) Selectively track rules/hooks (would relax gitignore — needs owner approval).  
+**Options:** (A) Personal backup of `.cursor/`; (B) Selectively track
+rules/hooks (would relax gitignore — needs owner approval).  
 **Recommendation:** A aligned with f9c3042-style local editor policy.  
 **Status:** Open.
 
@@ -225,7 +245,8 @@ These block full `check:light` / `contentReferences` until the owner commits the
 
 - Orphan legacy `public/media/service-*.jpg` after AVIF migration (WT-04).
 - `lint:gate` / `check:full` script aliases still in `package.json`.
-- Archive markdown links in `ARCHITECTURE.md`, `TREE.md`, template READMEs still point at gitignored paths (documented pattern).
+- Archive markdown links in `ARCHITECTURE.md`, `TREE.md`, template READMEs still
+  point at gitignored paths (documented pattern).
 
 ---
 
@@ -242,7 +263,8 @@ These block full `check:light` / `contentReferences` until the owner commits the
 | AGT-02 (hooks disabled)                                                 | Document in setup agent table; owner decides re-enable — **open**                            |
 | [WT audit](a0ea8e2b-5dd8-4c54-aea9-ef3b0d90f52e) WT-01…WT-03            | **Unchanged** — owner commit slice (E-1)                                                     |
 
-`contributing.md` also fixed broken `../ARCHITECTURE.md` → `../../ARCHITECTURE.md`.
+`contributing.md` also fixed broken `../ARCHITECTURE.md` →
+`../../ARCHITECTURE.md`.
 
 ---
 

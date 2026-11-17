@@ -6,7 +6,10 @@ import type { ReactElement } from "react";
 import { Container } from "../../atoms/Container";
 import { SectionHeading } from "../../molecules/SectionHeading";
 import { Panel } from "../../atoms/Panel";
-import { ServiceCard } from "../../molecules/ServiceCard";
+import {
+  ServiceCardsGrid,
+  type ServiceCardItem,
+} from "../../molecules/ServiceCard";
 
 /**
  * Renders the project preview.
@@ -18,14 +21,7 @@ export function ProjectGallery(props: {
   label: string;
   title: string;
   empty: string;
-  items: {
-    href: string;
-    number: string;
-    title: string;
-    text: string;
-    photoSrc: string;
-    photoAlt: string;
-  }[];
+  items: ServiceCardItem[];
 }): ReactElement {
   return (
     <section className="section" aria-labelledby="projects-heading">
@@ -38,19 +34,7 @@ export function ProjectGallery(props: {
         {props.items.length === 0 ? (
           <Panel>{props.empty}</Panel>
         ) : (
-          <div className="services-grid">
-            {props.items.map((item, index) => (
-              <ServiceCard
-                key={item.number}
-                href={item.href}
-                index={index}
-                title={item.title}
-                text={item.text}
-                photoSrc={item.photoSrc}
-                photoAlt={item.photoAlt}
-              />
-            ))}
-          </div>
+          <ServiceCardsGrid items={props.items} />
         )}
       </Container>
     </section>

@@ -2,6 +2,7 @@
  * @file contacts route view model shared by Logic and templates.
  */
 
+import type { InquiryFormLabels } from "./inquiryFormLabels";
 import type { PageHeroViewModel } from "../site/pageHero";
 
 /** Props for the contacts route template. */
@@ -19,20 +20,5 @@ export type ContactsPageViewModel = {
   /** Inquiry form service category options. */
   serviceCategories: { value: string; label: string }[];
   /** Inquiry form field and validation copy. */
-  form: {
-    nameLabel: string;
-    phoneLabel: string;
-    emailLabel: string;
-    serviceLabel: string;
-    locationLabel: string;
-    messageLabel: string;
-    consentLabel: string;
-    submitLabel: string;
-    submittingLabel: string;
-    servicePlaceholder: string;
-    successMessage: string;
-    notConfiguredMessage: string;
-    requiredError: string;
-    consentError: string;
-  };
+  form: InquiryFormLabels;
 };

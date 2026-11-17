@@ -82,7 +82,9 @@ related:
 
 ## UI, Logic, and Data
 
-How the split is understood. Screen appearance is in `DESIGN-SYSTEM.md`. Folders are in `TREE.md`. Src layout: [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md).
+How the split is understood. Screen appearance is in `DESIGN-SYSTEM.md`. Folders
+are in `TREE.md`. Src layout:
+[ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md).
 
 ## The four columns
 
@@ -97,17 +99,27 @@ The five levels (atom, molecule, organism, template, page) exist only inside UI.
 
 ## Why Data is separate
 
-Services, projects, prices, and page copy change without touching a button, a card, or the header. That is why they are files under `content/{slug}/` and `content/site/`, for example service cards, project gallery, and the pricing catalog.
+Services, projects, prices, and page copy change without touching a button, a
+card, or the header. That is why they are files under `content/{slug}/` and
+`content/site/`, for example service cards, project gallery, and the pricing
+catalog.
 
-The price-list page reads the catalog through Logic (`src/logic/shared/` and `src/logic/price-list/`). Totals and validation are not written inside a component.
+The price-list page reads the catalog through Logic (`src/logic/shared/` and
+`src/logic/price-list/`). Totals and validation are not written inside a
+component.
 
 ## Why Logic is not a screen level
 
-Inquiry handling (`src/logic/contacts/`) checks the fields and sends the inquiry. Personal data and mail access live there. They do not enter an atom or a card.
+Inquiry handling (`src/logic/contacts/`) checks the fields and sends the
+inquiry. Personal data and mail access live there. They do not enter an atom or
+a card.
 
-The contacts form stays UI; submission rules live in Logic and the `/api/inquiry` route is only a thin door.
+The contacts form stays UI; submission rules live in Logic and the
+`/api/inquiry` route is only a thin door.
 
-`src/app/api/inquiry/route.ts` holds **HTTP boundary** checks (Content-Type, body size, JSON parse). **Domain validation** and sending live in `src/logic/contacts/`.
+`src/app/api/inquiry/route.ts` holds **HTTP boundary** checks (Content-Type,
+body size, JSON parse). **Domain validation** and sending live in
+`src/logic/contacts/`.
 
 ## Direction
 
@@ -115,17 +127,25 @@ The page is the seam. It calls Logic (which reads Data) and fills the template.
 
 Logic reads Data and does not paint a screen.
 
-An atom, molecule, organism, and template do not read Data and do not call Logic. The button does not know the price. The card does not send email.
+An atom, molecule, organism, and template do not read Data and do not call
+Logic. The button does not know the price. The card does not send email.
 
 UI imports **`src/contracts/`** only, not Logic.
 
 ## Calculator route and inquiry hand-off
 
-- **Data:** branch flows and calculator page copy under `content/calculator/` (see `project.config.json`).
-- **Contracts:** `src/contracts/calculator/` hold flow shapes, pure `estimateFlow`, and view-model types; UI imports contracts only, not Logic.
-- **Logic:** `src/logic/calculator/` parses flow JSON, builds view models, and loads the page; inquiry append copy lives in loader modules on the contacts/calculator slug tree.
-- **Inquiry:** `calculatorHandoff` parses query params on `/contacts`; Logic recomputes estimates server-side on POST and appends trusted lines to the message.
-- **TSDoc:** calculator logic and contract files use `@see` to this document; related paths in frontmatter must stay reciprocal (`docs/standards/tsdoc.md`).
+- **Data:** branch flows and calculator page copy under `content/calculator/`
+  (see `project.config.json`).
+- **Contracts:** `src/contracts/calculator/` hold flow shapes, pure
+  `estimateFlow`, and view-model types; UI imports contracts only, not Logic.
+- **Logic:** `src/logic/calculator/` parses flow JSON, builds view models, and
+  loads the page; inquiry append copy lives in loader modules on the
+  contacts/calculator slug tree.
+- **Inquiry:** `calculatorHandoff` parses query params on `/contacts`; Logic
+  recomputes estimates server-side on POST and appends trusted lines to the
+  message.
+- **TSDoc:** calculator logic and contract files use `@see` to this document;
+  related paths in frontmatter must stay reciprocal (`docs/standards/tsdoc.md`).
 
 ## Loader index (`src/logic/`)
 

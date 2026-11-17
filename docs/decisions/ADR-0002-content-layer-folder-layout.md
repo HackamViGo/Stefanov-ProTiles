@@ -17,9 +17,18 @@ related:
 
 ## Context
 
-All user copy lives under `content/` as JSON. The tree uses **nine top-level directories only**: `site/` plus **eight main routes** (`home`, `services`, `projects`, `price-list`, `about-us`, `privacy-policy`, `contacts`, `calculator`). That keeps site chrome, main routes, and features separate. **Filenames stay descriptive** (`calculator-page.json`, not `main.json`). Loaders change path strings only.
+All user copy lives under `content/` as JSON. The tree uses **nine top-level
+directories only**: `site/` plus **eight main routes** (`home`, `services`,
+`projects`, `price-list`, `about-us`, `privacy-policy`, `contacts`,
+`calculator`). That keeps site chrome, main routes, and features separate.
+**Filenames stay descriptive** (`calculator-page.json`, not `main.json`).
+Loaders change path strings only.
 
-A file may **belong** to one route folder but be **read** from another loader (e.g. home reads `services/services.json`). That is allowed **only** when registered in `content/cross-page-whitelist.yaml`, with a short reason. A separate ADR per entry is **not** required — only when the exception sets policy beyond one shared JSON.
+A file may **belong** to one route folder but be **read** from another loader
+(e.g. home reads `services/services.json`). That is allowed **only** when
+registered in `content/cross-page-whitelist.yaml`, with a short reason. A
+separate ADR per entry is **not** required — only when the exception sets policy
+beyond one shared JSON.
 
 ## Decision
 
@@ -39,41 +48,58 @@ Under `content/` there are **only**:
 | `contacts/`       | Data for `/contacts`                                                                             |
 | `calculator/`     | Data for `/calculator`                                                                           |
 
-No other subdirectories. **No loose `*.json` at `content/` root** (except `README.md`, `cross-page-whitelist.yaml`).
+No other subdirectories. **No loose `*.json` at `content/` root** (except
+`README.md`, `cross-page-whitelist.yaml`).
 
-**Site folder (initial):** `site-meta.json`, `chrome-ui.json`, `navigation.json`, `footer.json`, `page-hero.json`, `list-of-prices.json`, `pricing-display-labels.json`.
+**Site folder (initial):** `site-meta.json`, `chrome-ui.json`,
+`navigation.json`, `footer.json`, `page-hero.json`, `list-of-prices.json`,
+`pricing-display-labels.json`.
 
-**Page folders:** each route’s JSON files live only under its folder (e.g. `home/home-hero.json`, `services/services.json`, `calculator/calculator-page.json`, branch flows under `calculator/`).
+**Page folders:** each route’s JSON files live only under its folder (e.g.
+`home/home-hero.json`, `services/services.json`,
+`calculator/calculator-page.json`, branch flows under `calculator/`).
 
 ### Ownership rule
 
-Every `content/{page}/*.json` file is **owned** by `{page}`. Loaders for **other** pages must **not** read it unless the path appears in **`content/cross-page-whitelist.yaml`** with:
+Every `content/{page}/*.json` file is **owned** by `{page}`. Loaders for
+**other** pages must **not** read it unless the path appears in
+**`content/cross-page-whitelist.yaml`** with:
 
 - `owner` — home folder name
 - `also_loaded_by` — route ids that may load it
 - `reason` — one or two sentences (English in repo files)
-- `adr` — optional; use only when the exception changes global policy, not for routine shared catalogs
+- `adr` — optional; use only when the exception changes global policy, not for
+  routine shared catalogs
 
 ### Enforcement
 
 A check script (see refactor plan) runs in CI:
 
 1. Disk layout matches the nine-folder invariant.
-2. Static scan of `readContentJson("content/...")` in `src/logic/**` (and tests) maps each path to loading route(s).
-3. Any read of `content/{page}/…` from a loader outside `owner` or `also_loaded_by` → **fail**.
+2. Static scan of `readContentJson("content/...")` in `src/logic/**` (and tests)
+   maps each path to loading route(s).
+3. Any read of `content/{page}/…` from a loader outside `owner` or
+   `also_loaded_by` → **fail**.
 4. Reads under `content/site/` are allowed from any page loader that needs them.
 
-`project.config.json` `data` stays the registry for tooling; paths must match the layout above.
+`project.config.json` `data` stays the registry for tooling; paths must match
+the layout above.
 
 ### Logic location (src layout)
 
-Loaders and parsers live under **`src/logic/**`** per [ADR-0003](ADR-0003-src-layer-architecture.md). ADR-0001 is unchanged (calculator code is still one stack; branch data stays JSON under `calculator/`).
+Loaders and parsers live under **`src/logic/**`** per
+[ADR-0003](ADR-0003-src-layer-architecture.md). ADR-0001 is unchanged
+(calculator code is still one stack; branch data stays JSON under
+`calculator/`).
 
 ## Consequences
 
-- New route JSON: create or extend `content/{page}/`; never add a tenth top-level folder without a new ADR.
-- New cross-page read: add a whitelist entry **before** merging the loader change.
-- `content/README.md` and content-guide document the tree and point to the whitelist.
+- New route JSON: create or extend `content/{page}/`; never add a tenth
+  top-level folder without a new ADR.
+- New cross-page read: add a whitelist entry **before** merging the loader
+  change.
+- `content/README.md` and content-guide document the tree and point to the
+  whitelist.
 
 ## Reference tree
 
@@ -91,4 +117,5 @@ content/
 └── calculator/
 ```
 
-Historical execution log: `docs/plan/archive/content-folder-layout-refactor.md` (local snapshot, gitignored).
+Historical execution log: `docs/plan/archive/content-folder-layout-refactor.md`
+(local snapshot, gitignored).

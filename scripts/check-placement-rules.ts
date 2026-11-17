@@ -3,8 +3,8 @@
  */
 
 import { existsSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { runCheckMain, invokeIfCli } from "./cli/runCheckCli";
 
 export const FORBIDDEN_PLACEMENT_PATHS = [
   join("src", "ui", "components", "organisms", "shared", "CtaBanner.tsx"),
@@ -44,19 +44,9 @@ export function assertPlacementRules(repoRoot: string = process.cwd()): void {
 
 /** CLI entry (also invoked from tests for coverage). */
 export function main(): void {
-  try {
+  runCheckMain("check-placement-rules: OK\n", () => {
     assertPlacementRules();
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    console.error(message);
-    process.exit(1);
-  }
-  process.stderr.write("check-placement-rules: OK\n");
+  });
 }
 
-const isCliEntry =
-  process.argv[1] !== undefined &&
-  resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1]);
-if (isCliEntry) {
-  main();
-}
+invokeIfCli(import.meta.url, main);

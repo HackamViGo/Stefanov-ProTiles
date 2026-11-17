@@ -29,6 +29,7 @@ properties:
       - contract
       - command
       - runbook
+      - report
     description: >-
       Registered document type. A templated kind is registered only as a pair:
       docs/templates/<kind>.md and docs/schemas/<kind>.schema.yaml.

@@ -40,6 +40,9 @@ module.exports = {
           "\\.config\\.(js|cjs|mjs|ts)$",
           "^src/app/",
           "^src/contracts/",
+          // ARCH-001 expansion: Playwright entry specs and CLI stop helper.
+          "^tests/e2e/",
+          "^scripts/stop-dev\\.mjs$",
         ],
       },
       to: {},
@@ -199,8 +202,9 @@ module.exports = {
     {
       name: "only-logic-reads-content-json",
       severity: SEV,
-      comment: "Only Logic may import readContentJson.",
-      from: { pathNot: "^src/logic/" },
+      comment:
+        "Only Logic (and tests exercising that module) may import readContentJson.",
+      from: { pathNot: "^src/logic/|^tests/" },
       to: { path: "^src/logic/shared/readContentJson" },
     },
     {
@@ -269,9 +273,11 @@ module.exports = {
   ],
 
   options: {
-    // content/ and the fs/path core modules must stay in the graph, otherwise the
-    // data/IO rules above (only-logic-reads-*, no-content-json-in-ui) can never match.
-    includeOnly: "^(src/|content/|(node:)?(fs|path)(/|$))",
+    // ARCH-001 (revision 3): expand graph beyond src/ to tests/, scripts/, and
+    // root *.config.ts so tooling/tests cannot silently bypass layer rules.
+    // content/ and fs/path stay so data/IO rules can match.
+    includeOnly:
+      "^(src/|tests/|scripts/|content/|[^/]+\\.config\\.ts$|(node:)?(fs|path)(/|$))",
     doNotFollow: { path: "node_modules" },
     tsPreCompilationDeps: true,
     tsConfig: { fileName: "tsconfig.json" },

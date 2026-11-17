@@ -4,15 +4,7 @@
 
 import { readContentJson } from "../shared/readContentJson";
 import { assertNonEmptyString } from "../site/assertContentStrings";
-
-function assertRecord(
-  value: unknown,
-  label: string,
-): asserts value is Record<string, unknown> {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`${label} must be a JSON object`);
-  }
-}
+import { assertIsJsonRecord } from "../../contracts/shared/assertJsonRecord";
 
 /** Templates appended to inquiry messages after server recompute. */
 export type InquiryCalculatorAppendCopy = {
@@ -48,7 +40,7 @@ export function loadInquiryCalculatorAppend(): InquiryCalculatorAppendCopy {
   const raw = readContentJson(
     "content/calculator/inquiry-calculator-append.json",
   );
-  assertRecord(raw, "inquiry-calculator-append.json");
+  assertIsJsonRecord(raw, "inquiry-calculator-append.json");
   const headerLine = raw["headerLine"];
   assertNonEmptyString(headerLine, "inquiry-calculator-append.json headerLine");
   const trustedTotalLine = raw["trustedTotalLine"];

@@ -8,7 +8,10 @@ import type {
   FlowViewModel,
   OptionViewModel,
 } from "@/contracts/calculator/viewModels";
-import { optionCardNudge } from "./calculatorOptionNudge";
+import {
+  mapNudgedGroupOptions,
+  toGroupNudgeContext,
+} from "./calculatorOptionNudge";
 import { Badge } from "../../atoms/Badge";
 import { OptionButton } from "../../atoms/OptionButton";
 import { calculatorOptionWrapClass } from "./calculatorOptionWrapClass";
@@ -94,42 +97,33 @@ export function CalculatorChoiceCards(props: {
   nudgePromptBg?: string;
   onSelect: (groupId: string, optionId: string, exclusive: boolean) => void;
 }): ReactElement {
-  return (
-    <>
-      {props.group.options.map((option) => {
-        if (option.kind !== "choice" && option.kind !== "toggle") {
-          return null;
-        }
-        const { selected, requiredErrorBg } = optionCardNudge({
-          group: props.group,
-          option,
-          answers: props.answers,
-          quantityValues: props.quantityValues,
-          showNudge: props.showNudge,
-          ...(props.nudgePromptBg !== undefined
-            ? { nudgePromptBg: props.nudgePromptBg }
-            : {}),
-        });
-        return (
-          <CalculatorOptionCard
-            key={option.id}
-            option={option}
-            selected={selected}
-            variant={option.kind}
-            {...(option.kind === "choice"
-              ? { mode: props.step.advance === "auto" ? "action" : "radio" }
-              : {})}
-            {...(requiredErrorBg !== undefined ? { requiredErrorBg } : {})}
-            onActivate={() => {
-              props.onSelect(
-                props.group.id,
-                option.id,
-                props.group.mode === "exclusive",
-              );
-            }}
-          />
-        );
-      })}
-    </>
+  const cards = mapNudgedGroupOptions(
+    toGroupNudgeContext(props),
+    (option) => option.kind === "choice" || option.kind === "toggle",
+    (option, { selected, requiredErrorBg }) => {
+      if (option.kind !== "choice" && option.kind !== "toggle") {
+        return null;
+      }
+      return (
+        <CalculatorOptionCard
+          key={option.id}
+          option={option}
+          selected={selected}
+          variant={option.kind}
+          {...(option.kind === "choice"
+            ? { mode: props.step.advance === "auto" ? "action" : "radio" }
+            : {})}
+          {...(requiredErrorBg !== undefined ? { requiredErrorBg } : {})}
+          onActivate={() => {
+            props.onSelect(
+              props.group.id,
+              option.id,
+              props.group.mode === "exclusive",
+            );
+          }}
+        />
+      );
+    },
   );
+  return <>{cards}</>;
 }

@@ -11,7 +11,8 @@ owner: agent
 
 ## Linting and formatting — 2026-11-12
 
-Parent verification after Phases 0–6. **No git commit or push.** Working tree contains fixes and this report.
+Parent verification after Phases 0–6. **No git commit or push.** Working tree
+contains fixes and this report.
 
 ## Summary
 
@@ -24,7 +25,8 @@ Parent verification after Phases 0–6. **No git commit or push.** Working tree 
 | Drift guards added                                       | `tests/gates/pathListDrift.test.ts`, `tests/gates/toolingConfigContract.test.ts` |
 | Report path                                              | `docs/plan/axis-prompts/linting-and-formatting/reports/`                         |
 
-**Pre-commit timing (recorded):** dominant step `check:next-typescript` (~81 s); full `check:light` ~109–116 s on this machine (see §8).
+**Pre-commit timing (recorded):** dominant step `check:next-typescript` (~81 s);
+full `check:light` ~109–116 s on this machine (see §8).
 
 ---
 
@@ -54,7 +56,8 @@ Parent verification after Phases 0–6. **No git commit or push.** Working tree 
 | Unused selectors | `scripts/css-audit/check-unused.mjs`    | `src/ui/CSS/site` + `projects` | `lint:css-unused`                     |
 | Design tokens    | `scripts/css-audit/scanDesignTokens.ts` | tokens + presentation CSS      | `audit:design-tokens` + `tests/audit` |
 
-**Status:** Verified — `lint:css` pass; token scan 0 findings after gallery fix (§3.2).
+**Status:** Verified — `lint:css` pass; token scan 0 findings after gallery fix
+(§3.2).
 
 ### 1.3 Documentation comments and Markdown
 
@@ -63,11 +66,15 @@ Parent verification after Phases 0–6. **No git commit or push.** Working tree 
 | TSDoc gate  | `scripts/check-tsdoc.ts`, `docs/schemas/tsdoc-tags.yaml` | `src`, `scripts`, `tests`           | Yes                             |
 | Frontmatter | `scripts/validate-frontmatter.ts`                        | all tracked `.md` except exemptions | No (manual `check:frontmatter`) |
 
-**Status:** Verified for in-hook gates; frontmatter documented as optional pre-merge (§7.3).
+**Status:** Verified for in-hook gates; frontmatter documented as optional
+pre-merge (§7.3).
 
 ### 1.4 Custom layout / placement scripts
 
-Wired in `check:light`: `check-app-routes`, `layout-shell`, `template-routes`, `logic-layout`, `contracts-layout`, `placement-rules`, `content-layout`, `check-bypass-annotations`, `test:registry:check`, Vitest buckets, `check-coverage-floor`.
+Wired in `check:light`: `check-app-routes`, `layout-shell`, `template-routes`,
+`logic-layout`, `contracts-layout`, `placement-rules`, `content-layout`,
+`check-bypass-annotations`, `test:registry:check`, Vitest buckets,
+`check-coverage-floor`.
 
 **Status:** Verified.
 
@@ -77,16 +84,20 @@ Wired in `check:light`: `check-app-routes`, `layout-shell`, `template-routes`, `
 
 ### 2.1 Formatter vs linters
 
-- **Decision:** `eslint-config-prettier` is last block in `eslint.config.mjs` — correct.
-- **Stylelint** nulls formatting rules with comment delegating to Prettier — no fix-loop observed.
-- **Evidence:** `pnpm run lint:eslint` + `format:check` both pass; no conflicting autofix reported.
+- **Decision:** `eslint-config-prettier` is last block in `eslint.config.mjs` —
+  correct.
+- **Stylelint** nulls formatting rules with comment delegating to Prettier — no
+  fix-loop observed.
+- **Evidence:** `pnpm run lint:eslint` + `format:check` both pass; no
+  conflicting autofix reported.
 
 **Status:** Verified (TOOL-01–04).
 
 ### 2.2 Editor alignment
 
 - `.editorconfig`: LF, 2 spaces, UTF-8; matches Prettier `endOfLine: "lf"`.
-- **Gap (minor):** `contributing.md` / `setup.md` do not mention `.editorconfig` (EDITOR-02). Accepted — low impact.
+- **Gap (minor):** `contributing.md` / `setup.md` do not mention `.editorconfig`
+  (EDITOR-02). Accepted — low impact.
 
 ---
 
@@ -94,21 +105,29 @@ Wired in `check:light`: `check-app-routes`, `layout-shell`, `template-routes`, `
 
 ### 3.1 Size, complexity, nesting (ESL-01)
 
-- **Evidence:** `pnpm run lint:eslint` exit 0; caps in `eslint.config.mjs` match `docs/standards/eslint-size-limits.md` for calculator + global file limits.
-- **Fix applied:** Documented **projects** hook caps and **global complexity/nesting** in `eslint-size-limits.md` (DOC-01/02 resolved without rule change).
-- **Near-cap files (monitoring):** `estimateFlowCollect.ts` 255/255; `MobileNavDrawer.tsx` 100/100; several calculator files &gt;90% of cap.
-- **Bypass scan:** 2 allowlisted `eslint-disable` in `src/` only; no size/complexity suppressions.
+- **Evidence:** `pnpm run lint:eslint` exit 0; caps in `eslint.config.mjs` match
+  `docs/standards/eslint-size-limits.md` for calculator + global file limits.
+- **Fix applied:** Documented **projects** hook caps and **global
+  complexity/nesting** in `eslint-size-limits.md` (DOC-01/02 resolved without
+  rule change).
+- **Near-cap files (monitoring):** `estimateFlowCollect.ts` 255/255;
+  `MobileNavDrawer.tsx` 100/100; several calculator files &gt;90% of cap.
+- **Bypass scan:** 2 allowlisted `eslint-disable` in `src/` only; no
+  size/complexity suppressions.
 
 **Status:** Verified lint-clean; calibration escalations remain (§9).
 
 ### 3.2 Design tokens in CSS (CSS-01–03)
 
-- **Finding:** `scanDesignTokens` and PurgeCSS scoped only to `site/`; `projects/gallery.css` used primitives and `[data-theme]` overrides.
+- **Finding:** `scanDesignTokens` and PurgeCSS scoped only to `site/`;
+  `projects/gallery.css` used primitives and `[data-theme]` overrides.
 - **Fix applied:**
   - Extended scanners to `site/` + `projects/`.
   - Added semantic tokens `--color-gallery-*` in `themes.css`.
-  - Refactored `gallery.css` to tokens (no primitives, no `[data-theme]` in presentation CSS).
-- **Evidence:** `pnpm run audit:design-tokens` → 0 findings; `tests/audit/designTokens.test.ts` pass.
+  - Refactored `gallery.css` to tokens (no primitives, no `[data-theme]` in
+    presentation CSS).
+- **Evidence:** `pnpm run audit:design-tokens` → 0 findings;
+  `tests/audit/designTokens.test.ts` pass.
 
 **Status:** Verified.
 
@@ -116,32 +135,44 @@ Wired in `check:light`: `check-app-routes`, `layout-shell`, `template-routes`, `
 
 - **Gate:** `check-tsdoc` 0 failures on full tree.
 - **Gaps (documented, not fixed — no rule loosening):**
-  - `writing_rules` / rule 20 in YAML not enforced mechanically; boilerplate `@returns The … atom` common in UI.
+  - `writing_rules` / rule 20 in YAML not enforced mechanically; boilerplate
+    `@returns The … atom` common in UI.
   - Frontmatter JSON schemas not loaded by `validate-frontmatter.ts` (FM-01).
   - `check:frontmatter` not in `check:light` (FM-07 / EXCL-07).
 
-**Status:** Verified for enforced gates; quality gaps logged (§9 optional follow-up).
+**Status:** Verified for enforced gates; quality gaps logged (§9 optional
+follow-up).
 
 ### 3.4 Configuration exclusions (EXCL-01–12)
 
-- **`content/`, `docs/`, `public/`** excluded from ESLint/jscpd — justified (DATA, docs, static assets).
+- **`content/`, `docs/`, `public/`** excluded from ESLint/jscpd — justified
+  (DATA, docs, static assets).
 - **Prettier** formats `content/` and `docs/` — intentional.
-- **Fix applied:** `.jscpd.json` ignore aligned with ESLint scratch roots (`.agent`, `.scratch`, `.artefacts`).
-- **`tests/`** not in bypass-annotation scan — accepted policy unless extended (EXCL-04).
+- **Fix applied:** `.jscpd.json` ignore aligned with ESLint scratch roots
+  (`.agent`, `.scratch`, `.artefacts`).
+- **`tests/`** not in bypass-annotation scan — accepted policy unless extended
+  (EXCL-04).
 
-**Status:** Verified; `tests/gates/toolingConfigContract.test.ts` guards scratch-root parity.
+**Status:** Verified; `tests/gates/toolingConfigContract.test.ts` guards
+scratch-root parity.
 
 ### 3.5 Duplicated path lists (DRIFT-01)
 
-- **Fix applied:** `scripts/architecture/pageSlugs.ts` as SSoT; importers: app/template/logic/contracts layout scripts.
-- **Guard:** `tests/gates/pathListDrift.test.ts` (content dirs, contracts slugs, import wiring).
+- **Fix applied:** `scripts/architecture/pageSlugs.ts` as SSoT; importers:
+  app/template/logic/contracts layout scripts.
+- **Guard:** `tests/gates/pathListDrift.test.ts` (content dirs, contracts slugs,
+  import wiring).
 
 **Status:** Verified.
 
 ### 3.6 Tool interaction / hooks (HOOK / TOOL)
 
-- **Finding:** Vitest runs twice in `check:light` (`test:contracts` + `test:coverage`) — ~7 s overhead; optimization candidate, not changed (scope: no perf refactor without request).
-- **Doc fix:** `contributing.md`, `setup.md`, `css-audit/README.md` updated to list Prettier, `check:next-typescript`, presentation CSS paths, audit in `check:light`.
+- **Finding:** Vitest runs twice in `check:light` (`test:contracts` +
+  `test:coverage`) — ~7 s overhead; optimization candidate, not changed (scope:
+  no perf refactor without request).
+- **Doc fix:** `contributing.md`, `setup.md`, `css-audit/README.md` updated to
+  list Prettier, `check:next-typescript`, presentation CSS paths, audit in
+  `check:light`.
 
 **Status:** Verified.
 
@@ -170,9 +201,12 @@ Wired in `check:light`: `check-app-routes`, `layout-shell`, `template-routes`, `
 | pre-commit | `pnpm run check:light` | **~109–116 s** full pipeline |
 | pre-push   | `pnpm run build`       | not re-measured this run     |
 
-**Partial timings (subagent + parent):** `lint:eslint` ~10 s; `format:check` ~4 s; `lint:css` ~2 s; `tsc` ~4 s; `check:next-typescript` **~81 s**; Vitest portions ~14 s combined.
+**Partial timings (subagent + parent):** `lint:eslint` ~10 s; `format:check` ~4
+s; `lint:css` ~2 s; `tsc` ~4 s; `check:next-typescript` **~81 s**; Vitest
+portions ~14 s combined.
 
-**Risk:** Long pre-commit may invite `--no-verify` under time pressure — mitigated by accurate docs, not by weakening gates.
+**Risk:** Long pre-commit may invite `--no-verify` under time pressure —
+mitigated by accurate docs, not by weakening gates.
 
 **Status:** Verified and recorded.
 
@@ -203,7 +237,8 @@ Wired in `check:light`: `check-app-routes`, `layout-shell`, `template-routes`, `
 | PLACEMENT       | Export `FORBIDDEN_PLACEMENT_PATHS`      | `check-placement-rules.ts`, placement test                                    | Yes      |
 | COV             | Coverage for contracts CLI `main()`     | `check-contracts-layout.ts`, tests                                            | Yes      |
 
-**Guards added:** `pathListDrift.test.ts`, `toolingConfigContract.test.ts`; extended `designTokens` coverage via scanner scope (existing test).
+**Guards added:** `pathListDrift.test.ts`, `toolingConfigContract.test.ts`;
+extended `designTokens` coverage via scanner scope (existing test).
 
 ---
 
@@ -212,7 +247,8 @@ Wired in `check:light`: `check-app-routes`, `layout-shell`, `template-routes`, `
 - [x] `pnpm run check:light` exit 0 after all changes
 - [x] `pnpm run audit:design-tokens` exit 0
 - [x] No new eslint-disable / bypass additions
-- [x] Gallery CSS: no `primitive` reads, no `[data-theme]` selectors (presentation layer)
+- [x] Gallery CSS: no `primitive` reads, no `[data-theme]` selectors
+      (presentation layer)
 - [x] Test registry signed (`manifest.lock.json` 63 entries)
 - [x] Report saved under axis `reports/`
 
@@ -222,20 +258,23 @@ Wired in `check:light`: `check-app-routes`, `layout-shell`, `template-routes`, `
 
 ### ESC-01 — `estimateFlowCollect.ts` at 255/255 file cap (SIZE-01)
 
-- **Options:** (A) Split collect/materialize helpers before next feature; (B) Raise `contracts/calculator` `max-lines` with ADR + table update.
+- **Options:** (A) Split collect/materialize helpers before next feature; (B)
+  Raise `contracts/calculator` `max-lines` with ADR + table update.
 - **Recommendation:** (A) unless a near-term feature must land in the same file.
 - **Status:** Open — no cap loosening applied.
 
 ### ESC-02 — TSDoc rule 20 / boilerplate UI `@returns` (TSDOC-02)
 
-- **Options:** (A) Extend `check-tsdoc` + YAML `writing_rules`; (B) Keep as human review only.
+- **Options:** (A) Extend `check-tsdoc` + YAML `writing_rules`; (B) Keep as
+  human review only.
 - **Recommendation:** (B) until a third UI route adds more atoms — then (A).
 - **Status:** Open.
 
 ### ESC-03 — Include `check:frontmatter` in `check:light`? (EXCL-07)
 
 - **Options:** (A) Add to hook (~38 files, fast); (B) Keep optional pre-merge.
-- **Recommendation:** (A) if doc churn is frequent; (B) if hook time is already painful.
+- **Recommendation:** (A) if doc churn is frequent; (B) if hook time is already
+  painful.
 - **Status:** Open — not changed.
 
 ### ESC-04 — Merge Vitest `test:contracts` + `test:coverage` (TOOL-09)
@@ -248,13 +287,18 @@ Wired in `check:light`: `check-app-routes`, `layout-shell`, `template-routes`, `
 
 ## 10. Out of scope observations
 
-- No GitHub Actions / remote CI in repo (hosting gates remain local Husky + Vercel deploy).
-- Historical calculator optimization plan still cites legacy caps (DOC-03) — informational only.
+- No GitHub Actions / remote CI in repo (hosting gates remain local Husky +
+  Vercel deploy).
+- Historical calculator optimization plan still cites legacy caps (DOC-03) —
+  informational only.
 
 ---
 
 ## 11. Final status
 
-**Axis Definition of Done:** met for enforced tooling — all lint/format commands in `check:light` pass with zero warnings; config drift partially guarded; documentation updated; hook duration recorded; escalations listed without hidden rule relaxations.
+**Axis Definition of Done:** met for enforced tooling — all lint/format commands
+in `check:light` pass with zero warnings; config drift partially guarded;
+documentation updated; hook duration recorded; escalations listed without hidden
+rule relaxations.
 
 **Remaining open items:** ESC-01–04 only (no blockers for current green tree).

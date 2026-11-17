@@ -12,7 +12,8 @@ owner: human
 
 ## Cause
 
-GitHub `ubuntu-latest` is Ubuntu **26.04**. `@playwright/test@1.55.1` cannot install Chromium for `ubuntu26.04-x64`, so `pnpm run test:e2e:install` fails.
+GitHub `ubuntu-latest` is Ubuntu **26.04**. `@playwright/test@1.55.1` cannot
+install Chromium for `ubuntu26.04-x64`, so `pnpm run test:e2e:install` fails.
 
 ## Fix already applied (no workflow edit)
 
@@ -22,4 +23,5 @@ GitHub `ubuntu-latest` is Ubuntu **26.04**. `@playwright/test@1.55.1` cannot ins
 
 ## Optional workflow stopgap (safeguard — owner only)
 
-If you must keep an older Playwright: in `.github/workflows/quality-gate.yml` set `runs-on: ubuntu-24.04`. Prefer the dependency bump above.
+If you must keep an older Playwright: in `.github/workflows/quality-gate.yml`
+set `runs-on: ubuntu-24.04`. Prefer the dependency bump above.

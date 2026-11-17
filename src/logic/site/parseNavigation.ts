@@ -4,6 +4,7 @@
 
 import { assertNonEmptyString } from "./assertContentStrings";
 import { assertSafeSiteHref } from "../shared/assertSafeSiteHref";
+import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
 
 type NavigationData = {
   links: { href: string; label: string }[];
@@ -16,18 +17,11 @@ type FooterData = {
   companyName: string;
 };
 
-function assertRecord(value: unknown, label: string): Record<string, unknown> {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`${label} must be a JSON object`);
-  }
-  return value as Record<string, unknown>;
-}
-
 function parseNavLink(
   raw: unknown,
   path: string,
 ): { href: string; label: string } {
-  const record = assertRecord(raw, path);
+  const record = assertJsonRecord(raw, path);
   assertNonEmptyString(record["href"], `${path}.href`);
   assertSafeSiteHref(record["href"], `${path}.href`);
   assertNonEmptyString(record["label"], `${path}.label`);
@@ -42,7 +36,7 @@ function parseNavLink(
  * @throws {Error} When links or contact fields are invalid.
  */
 export function parseNavigationData(raw: unknown): NavigationData {
-  const record = assertRecord(raw, "navigation.json");
+  const record = assertJsonRecord(raw, "navigation.json");
   if (!Array.isArray(record["links"])) {
     throw new Error("navigation.json links must be an array");
   }
@@ -67,7 +61,7 @@ export function parseNavigationData(raw: unknown): NavigationData {
  * @throws {Error} When required strings are missing.
  */
 export function parseFooterData(raw: unknown): FooterData {
-  const record = assertRecord(raw, "footer.json");
+  const record = assertJsonRecord(raw, "footer.json");
   assertNonEmptyString(record["sentence"], "footer.json sentence");
   assertNonEmptyString(record["companyName"], "footer.json companyName");
   return {

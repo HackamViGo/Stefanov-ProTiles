@@ -3,6 +3,7 @@
  */
 
 import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -20,7 +21,7 @@ const CHECK_SCRIPTS = [
   "check-logic-layout.ts",
   "check-placement-rules.ts",
   "check-template-routes.ts",
-  "check-test-registry.ts",
+  "check-test-assertion-floor.ts",
   "validate-frontmatter.ts",
 ] as const;
 
@@ -32,17 +33,15 @@ describe("check script CLIs", () => {
       encoding: "utf8",
     });
     expect(result.status, result.stderr).toBe(0);
-    const stderrMarker =
-      scriptName === "check-test-registry.ts"
-        ? "test-registry"
-        : scriptName.replace(".ts", "");
+    const stderrMarker = scriptName.replace(".ts", "");
     expect(result.stderr).toContain(stderrMarker);
   });
 
   it("check-contracts-layout.ts exits non-zero when src/contracts is missing", () => {
     const repoRoot = mkdtempSync(join(tmpdir(), "contracts-cli-fail-"));
     const script = path.join(root, "scripts", "check-contracts-layout.ts");
-    const result = spawnSync("pnpm", ["exec", "tsx", script], {
+    const tsxCli = createRequire(import.meta.url).resolve("tsx/cli");
+    const result = spawnSync(process.execPath, [tsxCli, script], {
       cwd: repoRoot,
       encoding: "utf8",
     });

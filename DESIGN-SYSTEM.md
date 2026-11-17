@@ -42,13 +42,27 @@ related:
 
 ## Design system
 
-Authoritative description of **how the site UI looks and is organized today**. Folder rules and the four columns (Data | Logic | Contracts | UI) live in `TREE.md` and `ARCHITECTURE.md`. **Copy and URLs** live in `content/` JSON; components and templates stay in English and receive props from Logic at the page seam.
+Authoritative description of **how the site UI looks and is organized today**.
+Folder rules and the four columns (Data | Logic | Contracts | UI) live in
+`TREE.md` and `ARCHITECTURE.md`. **Copy and URLs** live in `content/` JSON;
+components and templates stay in English and receive props from Logic at the
+page seam.
 
-**Token values and CSS ownership:** `src/ui/CSS/tokens/` (primitives, scale, themes) and the mapping tables in [`src/ui/CSS/tokens/README.md`](src/ui/CSS/tokens/README.md). **Site presentation CSS:** `src/ui/CSS/site/*.css`, imported from [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css) (pulled in by [`src/app/layout.tsx`](src/app/layout.tsx)). Components must not introduce raw hex/rgb or ad hoc pixel literals in TSX; style with classes backed by semantic tokens (`--color-*`, `--gradient-*`, etc.).
+**Token values and CSS ownership:** `src/ui/CSS/tokens/` (primitives, scale,
+themes) and the mapping tables in
+[`src/ui/CSS/tokens/README.md`](src/ui/CSS/tokens/README.md). **Site
+presentation CSS:** `src/ui/CSS/site/*.css`, imported from
+[`src/ui/CSS/globals.css`](src/ui/CSS/globals.css) (pulled in by
+[`src/app/layout.tsx`](src/app/layout.tsx)). Components must not introduce raw
+hex/rgb or ad hoc pixel literals in TSX; style with classes backed by semantic
+tokens (`--color-*`, `--gradient-*`, etc.).
 
-**Quality gate:** `pnpm run audit:design-tokens` and `tests/audit/designTokens.test.ts` (unused tokens, tier leaks). Run `pnpm run check` before merging UI changes.
+**Quality gate:** `pnpm run audit:design-tokens` and
+`tests/audit/designTokens.test.ts` (unused tokens, tier leaks). Run
+`pnpm run check` before merging UI changes.
 
-Target: **WCAG 2.2 AA** (focus rings, 16px minimum on form inputs, contrast via semantic tokens).
+Target: **WCAG 2.2 AA** (focus rings, 16px minimum on form inputs, contrast via
+semantic tokens).
 
 ## Five UI levels
 
@@ -64,21 +78,34 @@ Import direction is strict (see `.dependency-cruiser.cjs`):
 | **Template** | Arranges organisms; no Bulgarian strings; no Logic              | `src/ui/components/templates/`          |
 | **Page**     | One route; calls `load*Page()`; passes view model to a template | `src/app/**/page.tsx`                   |
 
-Lower levels never import higher levels. Templates and organisms never read `content/` or import `src/logic/`.
+Lower levels never import higher levels. Templates and organisms never read
+`content/` or import `src/logic/`.
 
 ## Global shell (every route)
 
 Chrome is **not** part of `HomePageTemplate` or other route templates.
 
-1. [`src/app/layout.tsx`](src/app/layout.tsx) loads fonts, theme boot script, `loadSiteMeta()`, and `loadSiteChrome()`.
-2. [`SiteShellTemplate`](src/ui/components/templates/site/SiteShellTemplate.tsx) renders `SiteHeader`, `<main id="main">`, and `SiteFooter`.
+1. [`src/app/layout.tsx`](src/app/layout.tsx) loads fonts, theme boot script,
+   `loadSiteMeta()`, and `loadSiteChrome()`.
+2. [`SiteShellTemplate`](src/ui/components/templates/site/SiteShellTemplate.tsx)
+   renders `SiteHeader`, `<main id="main">`, and `SiteFooter`.
 3. Route `page.tsx` children render **inside** `main` only.
 
-**Home** uses full-bleed [`Hero`](src/ui/components/organisms/home/Hero.tsx). **Inner routes** start with [`PageHero`](src/ui/components/organisms/shared/PageHero.tsx) (eyebrow, H1, lead).
+**Home** uses full-bleed [`Hero`](src/ui/components/organisms/home/Hero.tsx).
+**Inner routes** start with
+[`PageHero`](src/ui/components/organisms/shared/PageHero.tsx) (eyebrow, H1,
+lead).
 
-Header active link: [`SiteHeader`](src/ui/components/organisms/site/SiteHeader.tsx) + `usePathname()`. Mobile nav: [`useMobileHeaderNav`](src/ui/hooks/site/useMobileHeaderNav.ts). A11y labels and theme menu copy: [`content/site/chrome-ui.json`](content/site/chrome-ui.json) via `parseChromeUi` / chrome loaders.
+Header active link:
+[`SiteHeader`](src/ui/components/organisms/site/SiteHeader.tsx) +
+`usePathname()`. Mobile nav:
+[`useMobileHeaderNav`](src/ui/hooks/site/useMobileHeaderNav.ts). A11y labels and
+theme menu copy: [`content/site/chrome-ui.json`](content/site/chrome-ui.json)
+via `parseChromeUi` / chrome loaders.
 
-Public routes (canonical paths in [`project.config.json`](project.config.json)): `/`, `/services`, `/projects`, `/price-list`, `/about-us`, `/contacts`, `/calculator`, `/privacy-policy`.
+Public routes (canonical paths in [`project.config.json`](project.config.json)):
+`/`, `/services`, `/projects`, `/price-list`, `/about-us`, `/contacts`,
+`/calculator`, `/privacy-policy`.
 
 ## CSS layers
 
@@ -86,37 +113,59 @@ Import order in [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css):
 
 1. Tailwind (`@import "tailwindcss"`)
 2. `src/ui/CSS/tokens.css` → `tokens/index.css` (primitives, themes)
-3. Site sheets: `base`, `brand`, `header`, `theme-menu`, `buttons`, `hero`, `sections`, `footer`, `pricing`, `inquiry`, `calculator`
+3. Site sheets: `base`, `brand`, `header`, `theme-menu`, `buttons`, `hero`,
+   `sections`, `footer`, `pricing`, `inquiry`, `calculator`
 
 ### Rules
 
-- `src/ui/CSS/` is the sole CSS root (**CSS** folder name only; no `.ts` / `.tsx` here).
-- `src/ui/CSS/site/*.css` uses **semantic** tokens from `themes.css`, not `--primitive-*` literals.
-- New route-specific styling: add or extend a sheet under `site/` and import it from `globals.css` when the feature ships.
+- `src/ui/CSS/` is the sole CSS root (**CSS** folder name only; no `.ts` /
+  `.tsx` here).
+- `src/ui/CSS/site/*.css` uses **semantic** tokens from `themes.css`, not
+  `--primitive-*` literals.
+- New route-specific styling: add or extend a sheet under `site/` and import it
+  from `globals.css` when the feature ships.
 
 ### Theme resolution
 
-- User choice: `light` | `dark` | `system` ([`ThemeChoice`](src/contracts/site/themeChoice.ts)).
-- Persistence and DOM: [`src/ui/hooks/site/useThemeChoice.ts`](src/ui/hooks/site/useThemeChoice.ts) (`localStorage` key `stefanov-theme`, `data-theme` and `data-themeChoice` on `<html>`).
+- User choice: `light` | `dark` | `system`
+  ([`ThemeChoice`](src/contracts/site/themeChoice.ts)).
+- Persistence and DOM:
+  [`src/ui/hooks/site/useThemeChoice.ts`](src/ui/hooks/site/useThemeChoice.ts)
+  (`localStorage` key `stefanov-theme`, `data-theme` and `data-themeChoice` on
+  `<html>`).
 - Inline boot: `themeBootScript` in layout (avoids flash).
-- Resolved palette: [`src/ui/CSS/tokens/themes.css`](src/ui/CSS/tokens/themes.css) (`[data-theme="light"]` / `[data-theme="dark"]`).
+- Resolved palette:
+  [`src/ui/CSS/tokens/themes.css`](src/ui/CSS/tokens/themes.css)
+  (`[data-theme="light"]` / `[data-theme="dark"]`).
 
-Semantic groups include: page background/surface, text/muted, accent and accent-text, borders, header and footer chrome, hero foreground on photo scrim, gradients (`--gradient-gold`, `--gradient-gold-text`, `--gradient-hero-overlay`), shadows, focus/selection, form/textarea, danger.
+Semantic groups include: page background/surface, text/muted, accent and
+accent-text, borders, header and footer chrome, hero foreground on photo scrim,
+gradients (`--gradient-gold`, `--gradient-gold-text`,
+`--gradient-hero-overlay`), shadows, focus/selection, form/textarea, danger.
 
-Primitives (palette, radii, container, header height): [`src/ui/CSS/tokens/primitives.css`](src/ui/CSS/tokens/primitives.css).
+Primitives (palette, radii, container, header height):
+[`src/ui/CSS/tokens/primitives.css`](src/ui/CSS/tokens/primitives.css).
 
 ### Typography and global layout
 
 From [`src/ui/CSS/site/base.css`](src/ui/CSS/site/base.css) and section sheets:
 
-- Body: `1rem`, Inter (`--font-sans`), line-height **1.6**; `padding-top: var(--header-height)` (**6rem**).
-- Headings (h1–h3, `.section-heading`, `.page-hero h1`, feature/CTA titles): Playfair (`--font-serif`), weight **600**, letter-spacing **-0.02em**, line-height **1.12**.
-- Container (`.container` / `Container` atom): `min(var(--container-max), calc(100% - clamp(1.5rem, 4vw, 3rem)))`, max **1440px**.
+- Body: `1rem`, Inter (`--font-sans`), line-height **1.6**;
+  `padding-top: var(--header-height)` (**6rem**).
+- Headings (h1–h3, `.section-heading`, `.page-hero h1`, feature/CTA titles):
+  Playfair (`--font-serif`), weight **600**, letter-spacing **-0.02em**,
+  line-height **1.12**.
+- Container (`.container` / `Container` atom):
+  `min(var(--container-max), calc(100% - clamp(1.5rem, 4vw, 3rem)))`, max
+  **1440px**.
 - Section vertical rhythm: `--section-padding-y: clamp(3.75rem, 6vw, 6rem)`.
-- Focus: `--focus-ring-width` **2px**, offset **3px**, `:focus-visible` only, color `--color-focus`.
-- `prefers-reduced-motion`: no transitions; button hover lift disabled in `buttons.css` / `sections.css`.
+- Focus: `--focus-ring-width` **2px**, offset **3px**, `:focus-visible` only,
+  color `--color-focus`.
+- `prefers-reduced-motion`: no transitions; button hover lift disabled in
+  `buttons.css` / `sections.css`.
 
-Detailed type scale and per-component sizes live in `sections.css`, `hero.css`, `header.css`, etc.; see token README consumer tables when touching a sheet.
+Detailed type scale and per-component sizes live in `sections.css`, `hero.css`,
+`header.css`, etc.; see token README consumer tables when touching a sheet.
 
 ### Breakpoints (in site CSS)
 
@@ -143,9 +192,11 @@ Detailed type scale and per-component sizes live in `sections.css`, `hero.css`, 
 | **Badge**         | `atoms/Badge.tsx`         | Calculator inspection / quotation / included / gift labels                 |
 | **ProgressBar**   | `atoms/ProgressBar.tsx`   | Calculator step segments                                                   |
 
-Calculator **CategoryIcon** lives under `molecules/calculator/CategoryIcon.tsx` (decorative branch icon).
+Calculator **CategoryIcon** lives under `molecules/calculator/CategoryIcon.tsx`
+(decorative branch icon).
 
-Form controls for contacts use **`InquiryFormFields`** (molecule) + `site/inquiry.css`; there is no separate Input atom yet.
+Form controls for contacts use **`InquiryFormFields`** (molecule) +
+`site/inquiry.css`; there is no separate Input atom yet.
 
 ## Molecules
 
@@ -225,7 +276,8 @@ Grouped by folder under `src/ui/components/organisms/`.
 
 ## Templates and pages
 
-Templates arrange organisms only. Each public route’s `page.tsx` calls one Logic loader and spreads the result into one template (target ≤60 lines).
+Templates arrange organisms only. Each public route’s `page.tsx` calls one Logic
+loader and spreads the result into one template (target ≤60 lines).
 
 | Template                      | Route             | Main organisms                                                                          |
 | ----------------------------- | ----------------- | --------------------------------------------------------------------------------------- |
@@ -252,10 +304,15 @@ Hooks may call fetch/API; they must not import `src/logic/` or read `content/`.
 
 ## Adding or changing UI
 
-1. Classify the piece using the five levels (see local/gitignored `.cursor/rules/architecture.mdc` when present; otherwise [ARCHITECTURE.md](ARCHITECTURE.md) and [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md)).
+1. Classify the piece using the five levels (see local/gitignored
+   `.cursor/rules/architecture.mdc` when present; otherwise
+   [ARCHITECTURE.md](ARCHITECTURE.md) and
+   [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md)).
 2. Reuse an existing atom or molecule before inventing a variant.
-3. Map visuals to semantic tokens; extend `themes.css` / `primitives.css` if a new role is needed, then wire site CSS.
+3. Map visuals to semantic tokens; extend `themes.css` / `primitives.css` if a
+   new role is needed, then wire site CSS.
 4. Register new Data paths in `project.config.json` when copy moves to JSON.
 5. Run `pnpm run check` and design-token audit tests.
 
-When this document and the codebase disagree, **the codebase wins** until this file is updated deliberately.
+When this document and the codebase disagree, **the codebase wins** until this
+file is updated deliberately.

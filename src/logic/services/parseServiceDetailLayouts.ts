@@ -6,13 +6,8 @@ import type {
   ServiceDetailPageViewModel,
   ServiceDetailZigzagLayout,
 } from "../../contracts/services/serviceDetailPage";
+import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
 import { assertNonEmptyString } from "../site/assertContentStrings";
-
-function assertRecord(value: unknown, label: string): void {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`${label} must be a JSON object`);
-  }
-}
 
 function parseSplitIndex(
   raw: unknown,
@@ -36,8 +31,7 @@ function parseZigzag(
   sectionCount: number,
 ): ServiceDetailZigzagLayout | undefined {
   if (raw === undefined) return undefined;
-  assertRecord(raw, path);
-  const record = raw as Record<string, unknown>;
+  const record = assertJsonRecord(raw, path);
   const splitAfterSectionIndex = parseSplitIndex(
     record["splitAfterSectionIndex"],
     `${path}.splitAfterSectionIndex`,

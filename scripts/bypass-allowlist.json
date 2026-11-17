@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "skippedPaths": [],
   "entries": [
     {
       "file": "src/ui/components/molecules/ThemeMenu.tsx",
@@ -12,6 +13,44 @@
       "line": 31,
       "kind": "eslint-disable-next-line",
       "note": "category PNG from public/media/categories"
+    },
+    {
+      "file": "reports/owner-actions/009-ship-guard-git-bypass-regexes.md",
+      "line": 45,
+      "kind": "prettier-ignore",
+      "note": "owner-action sample keeps literal prettier-ignore fence for copy-paste"
+    },
+    {
+      "file": "reports/owner-actions/010-agent-safeguard-path-patterns.md",
+      "line": 33,
+      "kind": "prettier-ignore",
+      "note": "owner-action sample keeps literal prettier-ignore fence for copy-paste"
+    }
+  ],
+  "secretAllowlist": [
+    {
+      "file": "tests/gates/secretsScan.test.ts",
+      "line": 20,
+      "kind": "secret-aws",
+      "note": "negative fixture uses AWS documented EXAMPLE access key id"
+    },
+    {
+      "file": "tests/gates/secretsScan.test.ts",
+      "line": 30,
+      "kind": "secret-pem",
+      "note": "negative fixture embeds PEM header string for scanner coverage"
+    },
+    {
+      "file": "tests/gates/secretsScan.test.ts",
+      "line": 43,
+      "kind": "secret-aws",
+      "note": "allowlist positive fixture documents EXAMPLE key with note requirement"
+    },
+    {
+      "file": "docs/reports/guardrails-post-refactor.md",
+      "line": 594,
+      "kind": "secret-aws",
+      "note": "historical report quotes EXAMPLE key evidence from secrets scan fixture"
     }
   ]
 }

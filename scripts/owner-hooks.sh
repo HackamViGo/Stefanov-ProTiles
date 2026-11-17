@@ -5,7 +5,7 @@
 
 set -euo pipefail
 
-readonly KEY_REL=".USER/test-registry-approve-key.txt"
+readonly KEY_REL=".USER/owner-hooks-key.txt"
 readonly MARKER_REL=".cursor/.hooks-owner-disabled"
 readonly INSTALL="node scripts/cursor-hooks/install-cursor-hooks.mjs"
 

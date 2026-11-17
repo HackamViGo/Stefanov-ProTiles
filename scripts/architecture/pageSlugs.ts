@@ -19,3 +19,6 @@ export type PageSlug = (typeof PAGE_SLUGS)[number];
 
 /** Slug directories allowed under `src/contracts/` (includes shared `site/`). */
 export const CONTRACTS_SLUG_DIRS = ["site", ...PAGE_SLUGS] as const;
+
+/** Non-slug root folders allowed under `src/contracts/` (multi-route helpers). */
+export const CONTRACTS_EXTRA_ROOT_DIRS = ["shared"] as const;

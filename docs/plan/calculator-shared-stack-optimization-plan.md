@@ -14,11 +14,21 @@ related:
 
 ## Calculator shared stack — optimization plan
 
-> **Deprecated — historical record only.** Paths such as `src/hooks/calculator`, `src/components/.../calculator`, and `src/site/calculator` predate the `src/ui` / `src/logic` layout. Policy lives in [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md). Remaining open product work is tracked in [product-backlog.md](./product-backlog.md) — do **not** treat this plan or its checklist as an active execution queue.
+> **Deprecated — historical record only.** Paths such as `src/hooks/calculator`,
+> `src/components/.../calculator`, and `src/site/calculator` predate the
+> `src/ui` / `src/logic` layout. Policy lives in
+> [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md).
+> Remaining open product work is tracked in
+> [product-backlog.md](./product-backlog.md) — do **not** treat this plan or its
+> checklist as an active execution queue.
 
-**Status:** Deprecated — Phases A–C implemented; superseded by [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md) for policy.  
-**Scope:** Shared calculator code used by all flows (`bathroom`, `interior`, `exterior`, `staircase`)  
-**Sources:** Code review (Nov 2025), ESLint-equivalent line stats, architecture rules in `eslint.config.mjs` and `.cursor/rules/architecture.mdc`
+**Status:** Deprecated — Phases A–C implemented; superseded by
+[ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md)
+for policy.  
+**Scope:** Shared calculator code used by all flows (`bathroom`, `interior`,
+`exterior`, `staircase`)  
+**Sources:** Code review (Nov 2025), ESLint-equivalent line stats, architecture
+rules in `eslint.config.mjs` and `.cursor/rules/architecture.mdc`
 
 ---
 
@@ -36,16 +46,20 @@ related:
 
 ### Explicit non-goals
 
-- Do not claim “49 saved files” from limit changes alone (measured **0** files between old/new molecule/organism bands today).
-- Do not add `interior/`, `exterior/`, `staircase/` folders under `src/components` or `src/hooks`.
+- Do not claim “49 saved files” from limit changes alone (measured **0** files
+  between old/new molecule/organism bands today).
+- Do not add `interior/`, `exterior/`, `staircase/` folders under
+  `src/components` or `src/hooks`.
 - Do not disable `max-lines`, `complexity`, or `max-depth` globally.
 
 ---
 
 ## 2. Evidence summary (why limits are set this way)
 
-ESLint line count: `skipBlankLines: true`, `skipComments: true` (same as production config).  
-**p95 index:** `ceil(0.95 × n) − 1` on sorted per-file counts (audited 2026-11-08).
+ESLint line count: `skipBlankLines: true`, `skipComments: true` (same as
+production config).  
+**p95 index:** `ceil(0.95 × n) − 1` on sorted per-file counts (audited
+2026-11-08).
 
 | Folder                                   | Files (n) | p50 | p95 | max (largest file)                     | Files &lt; 35 lines | Suggested cap                                                   |
 | ---------------------------------------- | --------- | --- | --- | -------------------------------------- | ------------------- | --------------------------------------------------------------- |
@@ -57,11 +71,26 @@ ESLint line count: `skipBlankLines: true`, `skipComments: true` (same as product
 
 ### Conclusions baked into the plan
 
-1. **File-level molecule limit (100) did not force** today’s split (max molecule 97 on `CalculatorStep.tsx`, median 41). Raising molecule cap alone **does not remove files**.
-2. **`max-lines-per-function: 60` on `.ts`** did shape **logic** (`site`/`contracts` multi-function files; some hook layering). Shared calculator hooks should get a **modest function cap increase** in that glob only.
-3. **`src/**/\*.tsx`** already uses **`max-lines-per-function: 150`** — any proposal of **80 for all TSX** would break cohesive components; see **§2 conclusion 5** (`SiteHeader.tsx`). **Keep a TSX override ≥ 120** for calculator UI.
-4. **`contracts` cap cannot be p95 + 10 only:** `estimateFlowCollect.ts` (244 ESLint lines) exceeds p95; cap must track **folder max + 10** (KISS), not split a tested collect module without a domain reason (SRP).
-5. **TSX function-limit example (non-calculator):** `src/components/organisms/layout/SiteHeader.tsx` — **153 physical** lines (`wc -l`), **137 ESLint** file lines (`skipBlankLines` / `skipComments`). Illustrates why a blanket **80** `max-lines-per-function` on TSX is unsafe; calculator UI keeps **≥ 120** in §3.2 (stats in §2/§3 are **calculator globs only**, not marketing organisms).
+1. **File-level molecule limit (100) did not force** today’s split (max molecule
+   97 on `CalculatorStep.tsx`, median 41). Raising molecule cap alone **does not
+   remove files**.
+2. **`max-lines-per-function: 60` on `.ts`** did shape **logic**
+   (`site`/`contracts` multi-function files; some hook layering). Shared
+   calculator hooks should get a **modest function cap increase** in that glob
+   only.
+3. **`src/**/\*.tsx`** already uses **`max-lines-per-function: 150`** — any
+   proposal of **80 for all TSX** would break cohesive components; see **§2
+   conclusion 5** (`SiteHeader.tsx`). **Keep a TSX override ≥ 120** for
+   calculator UI.
+4. **`contracts` cap cannot be p95 + 10 only:** `estimateFlowCollect.ts` (244
+   ESLint lines) exceeds p95; cap must track **folder max + 10** (KISS), not
+   split a tested collect module without a domain reason (SRP).
+5. **TSX function-limit example (non-calculator):**
+   `src/components/organisms/layout/SiteHeader.tsx` — **153 physical** lines
+   (`wc -l`), **137 ESLint** file lines (`skipBlankLines` / `skipComments`).
+   Illustrates why a blanket **80** `max-lines-per-function` on TSX is unsafe;
+   calculator UI keeps **≥ 120** in §3.2 (stats in §2/§3 are **calculator globs
+   only**, not marketing organisms).
 
 ### 2.4 Cap derivation (folder `max-lines`)
 
@@ -73,13 +102,16 @@ Apply per audited folder (ESLint line count, §2 table):
 | **max − p95 &gt; 15** or **p95 = max** | **max + 10**                             | `site` 200, `contracts` 255             |
 | **n = 1** file in folder               | **max + 10** (p95 undefined)             | `organisms/calculator` 130              |
 
-Do **not** raise global caps to fit one outlier file (YAGNI); widen the **folder glob** only.
+Do **not** raise global caps to fit one outlier file (YAGNI); widen the **folder
+glob** only.
 
 ---
 
 ## 3. Decision record — ESLint folder overrides
 
-Apply as **additional** `defineConfig` blocks **after** existing architecture `size()` rules (flat config replaces rule options per match; later blocks must repeat full rule option objects where needed).
+Apply as **additional** `defineConfig` blocks **after** existing architecture
+`size()` rules (flat config replaces rule options per match; later blocks must
+repeat full rule option objects where needed).
 
 ### 3.1 `src/hooks/calculator/**/*.{ts,tsx}`
 
@@ -89,7 +121,8 @@ Apply as **additional** `defineConfig` blocks **after** existing architecture `s
 | `max-lines-per-function` | **75**                       | Largest hook bodies ~51–59 today; room for 3 flows without new files | KISS: one hook file can grow slightly; YAGNI: not 150 |
 | `complexity`             | **12** (unchanged) or **10** | Optional tighten if files grow                                       | SOLID: complexity catches real branching              |
 
-**Why not 140 here:** hooks median 33; high cap would allow god-hooks without forcing tests; **105 matches actual distribution**.
+**Why not 140 here:** hooks median 33; high cap would allow god-hooks without
+forcing tests; **105 matches actual distribution**.
 
 ### 3.2 `src/components/molecules/calculator/**/*.{ts,tsx}`
 
@@ -98,7 +131,8 @@ Apply as **additional** `defineConfig` blocks **after** existing architecture `s
 | `max-lines`              | **105**                                           | p95 = 92; max = 97 (`CalculatorStep.tsx`) | Same UI pattern for all flows; JSX-heavy steps need air |
 | `max-lines-per-function` | _(inherit TSX block)_ **120–130** for `.tsx` only | 9 components &gt; 60 lines; 3 &gt; 80     | Do not apply global 80 to TSX                           |
 
-**Why not merge molecules into one file:** Atomic Design; offer/step/cards are **reused composition** — DRY via components, not one mega-TSX.
+**Why not merge molecules into one file:** Atomic Design; offer/step/cards are
+**reused composition** — DRY via components, not one mega-TSX.
 
 ### 3.3 `src/components/organisms/calculator/**/*.{ts,tsx}`
 
@@ -114,7 +148,8 @@ Apply as **additional** `defineConfig` blocks **after** existing architecture `s
 | `max-lines`              | **200** | max = 189 (`buildFlowViewModel.ts`); `parseFlow*.ts` top out ~156 | Logic layer; view-model build + incremental parse — not UI god files |
 | `max-lines-per-function` | **70**  | Functions already &lt; 60; small bump for maintenance             | Matches your 60→80 intent for non-UI TS                              |
 
-**Do not merge `parseFlowOption`, `parseFlowValidate`, etc.:** each maps to test files and clear error paths — **SRP**, not lint artifact.
+**Do not merge `parseFlowOption`, `parseFlowValidate`, etc.:** each maps to test
+files and clear error paths — **SRP**, not lint artifact.
 
 ### 3.5 `src/contracts/calculator/**/*.ts`
 
@@ -132,13 +167,15 @@ Apply as **additional** `defineConfig` blocks **after** existing architecture `s
 | Atoms / templates           | **60** / **80**                                                       |
 | Global `src/**` ceiling     | **300**                                                               |
 
-**Mapping:** “restrict certain folders, raise limits there” = calculator globs only; marketing site stays tight.
+**Mapping:** “restrict certain folders, raise limits there” = calculator globs
+only; marketing site stays tight.
 
 ---
 
 ## 4. Decision record — file merges (reduce YAGNI, keep SOLID)
 
-**Principle:** Merge only **facades, glue, and near-duplicate UI**. Never merge unrelated parse/estimate domains.
+**Principle:** Merge only **facades, glue, and near-duplicate UI**. Never merge
+unrelated parse/estimate domains.
 
 | Action                    | Files involved                                                                                                                            | ESLint lines (audited)       | Reason                                         | Principle                                                                              |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------- |
@@ -162,9 +199,11 @@ Apply as **additional** `defineConfig` blocks **after** existing architecture `s
 | All `site/calculator/parseFlow*.ts`                            | Validated incremental parse; `flowContent.test.ts`                                        |
 | All `contracts/calculator/estimateFlow*.ts`                    | Pure estimate pipeline; heavy unit tests                                                  |
 
-**Expected outcome:** **~8–10 fewer files** under `hooks/calculator` and **1 fewer** molecule (net **~9–11**), not ~49.
+**Expected outcome:** **~8–10 fewer files** under `hooks/calculator` and **1
+fewer** molecule (net **~9–11**), not ~49.
 
-**Architecture compliance:** No barrels; imports updated one-by-one; UI still does not import `site/`.
+**Architecture compliance:** No barrels; imports updated one-by-one; UI still
+does not import `site/`.
 
 ---
 
@@ -178,13 +217,15 @@ Apply as **additional** `defineConfig` blocks **after** existing architecture `s
 | Parser changes                       | `src/site/calculator/`                                                          | **Only if** JSON shape is new                         | Rare if schemas match bathroom                                                       |
 | UI                                   | `components/**/calculator`                                                      | **Only if** new option **kind** (not just more steps) | YAGNI                                                                                |
 
-**Acceptance for “flow done”:** parse test + estimate regression for that JSON (mirror `bathroomRegression.test.ts` pattern).
+**Acceptance for “flow done”:** parse test + estimate regression for that JSON
+(mirror `bathroomRegression.test.ts` pattern).
 
 ---
 
 ## 6. Per-file test coverage gate (proposal)
 
-**Your intent:** raising limits on shared code must be paired with **minimum coverage per file**.
+**Your intent:** raising limits on shared code must be paired with **minimum
+coverage per file**.
 
 | Phase | Scope                                    | Suggested threshold                              | Notes                                                               |
 | ----- | ---------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------- |
@@ -193,11 +234,15 @@ Apply as **additional** `defineConfig` blocks **after** existing architecture `s
 | 3     | `src/contracts/calculator/**`            | Already strong; **80%** or enforce no regression | Primary business rules                                              |
 | 4     | `src/site/calculator/**`                 | **70%** on parse modules                         | Complement `flowContent.test.ts`                                    |
 
-**Exclusions (document in config):** types-only files (`flow/state/calculatorFlowTypes.ts`, `calculatorWorkspaceBodyTypes.ts`); **not** `viewModels.ts` (runtime view-model shapes used across UI/hooks).
+**Exclusions (document in config):** types-only files
+(`flow/state/calculatorFlowTypes.ts`, `calculatorWorkspaceBodyTypes.ts`);
+**not** `viewModels.ts` (runtime view-model shapes used across UI/hooks).
 
-**Tooling:** Vitest coverage (`v8`); add script e.g. `test:coverage:calculator` before wiring into `check:light` (your call on gate strictness).
+**Tooling:** Vitest coverage (`v8`); add script e.g. `test:coverage:calculator`
+before wiring into `check:light` (your call on gate strictness).
 
-**Mapping:** Optimization without tests on shared wizard = violates your “minimum % per file” requirement.
+**Mapping:** Optimization without tests on shared wizard = violates your
+“minimum % per file” requirement.
 
 ---
 
@@ -207,46 +252,65 @@ Apply as **additional** `defineConfig` blocks **after** existing architecture `s
 
 1. Add ESLint blocks from §3 (calculator globs).
 2. Leave non-calculator limits unchanged.
-3. Update `src/hooks/calculator/README.md` — remove implication that **file** limits require one-file-per-concern; clarify **function** limits + **domain** boundaries.
+3. Update `src/hooks/calculator/README.md` — remove implication that **file**
+   limits require one-file-per-concern; clarify **function** limits + **domain**
+   boundaries.
 4. Run `pnpm run check:light` — expect **zero** new violations if caps match §2.
 
-**Verification:** `pnpm run check:light` — no new `max-lines` / `max-lines-per-function` violations on calculator globs from §3.
+**Verification:** `pnpm run check:light` — no new `max-lines` /
+`max-lines-per-function` violations on calculator globs from §3.
 
 ### Phase B — Hook consolidation
 
 Order matters (leaf → root):
 
-1. Inline `useCoercedCalculatorAnswers` + `useCalculatorStepCanGoNext` into `useCalculatorFlowContext.ts`.
-2. Merge `useCalculatorWizardStepEffects` into `useCalculatorFlowStepEffects.ts`; update call site in `useCalculatorFlowState.ts`.
-3. Merge `useCalculatorFlowSelect` + `calculatorFlowHandlersSelection` into handlers/answers.
+1. Inline `useCoercedCalculatorAnswers` + `useCalculatorStepCanGoNext` into
+   `useCalculatorFlowContext.ts`.
+2. Merge `useCalculatorWizardStepEffects` into
+   `useCalculatorFlowStepEffects.ts`; update call site in
+   `useCalculatorFlowState.ts`.
+3. Merge `useCalculatorFlowSelect` + `calculatorFlowHandlersSelection` into
+   handlers/answers.
 4. Inline `assembleCalculatorWizardReturn` into `useCalculatorFlowState.ts`.
-5. Collapse `useCalculatorFlow.ts` into single public `useCalculatorFlow` export (delete duplicate file).
+5. Collapse `useCalculatorFlow.ts` into single public `useCalculatorFlow` export
+   (delete duplicate file).
 6. Remove `calculatorFlowRecord.ts` usages / inline.
 
-**Verification:** `pnpm exec vitest run tests/site/calculator tests/contracts/calculator` (preserves wizard/estimate behavior after hook graph change).
+**Verification:**
+`pnpm exec vitest run tests/site/calculator tests/contracts/calculator`
+(preserves wizard/estimate behavior after hook graph change).
 
 ### Phase C — UI DRY
 
 1. Replace `ChoiceCard` + `ToggleCard` with single variant component.
 2. Update `calculatorStepOptionCards.tsx` imports only.
 
-**Verification:** `pnpm exec vitest run tests/components/calculator` (or existing component tests touching option cards); bathroom flow unchanged in `tests/site/calculator/bathroomRegression.test.ts`.
+**Verification:** `pnpm exec vitest run tests/components/calculator` (or
+existing component tests touching option cards); bathroom flow unchanged in
+`tests/site/calculator/bathroomRegression.test.ts`.
 
 ### Phase D — Three flows (data-first)
 
-1. For each branch: validate JSON → extend/fix `contracts` only if estimate differs.
+1. For each branch: validate JSON → extend/fix `contracts` only if estimate
+   differs.
 2. Add/adjust tests: `tests/site/calculator/*`, `tests/contracts/calculator/*`.
 3. No new molecules unless new option kind.
 
-**Verification:** `pnpm exec vitest run tests/site/calculator/flowContent.test.ts` + per-branch regression/snapshot tests under `tests/site/calculator` and `tests/contracts/calculator` for `interior`, `exterior`, `staircase` (mirror `bathroomRegression.test.ts`).
+**Verification:**
+`pnpm exec vitest run tests/site/calculator/flowContent.test.ts` + per-branch
+regression/snapshot tests under `tests/site/calculator` and
+`tests/contracts/calculator` for `interior`, `exterior`, `staircase` (mirror
+`bathroomRegression.test.ts`).
 
 ### Phase E — Coverage gate
 
 1. Add coverage config scoped to calculator paths.
 2. Set failing threshold to current baseline, then raise to target from §6.
-3. Optional: husky only on calculator paths in pre-push (lighter than full repo).
+3. Optional: husky only on calculator paths in pre-push (lighter than full
+   repo).
 
-**Verification:** `pnpm run test:coverage:calculator` (when added) fails only when calculator-scoped per-file % drops below §6 thresholds.
+**Verification:** `pnpm run test:coverage:calculator` (when added) fails only
+when calculator-scoped per-file % drops below §6 thresholds.
 
 ---
 
@@ -313,7 +377,10 @@ Order matters (leaf → root):
 +  },
 ```
 
-**Note:** Existing `size()` for generic `molecules`/`organisms` still applies to non-calculator paths under those trees. Calculator paths need **more specific globs listed after** generic ones so they win in flat config (verify order when implementing).
+**Note:** Existing `size()` for generic `molecules`/`organisms` still applies to
+non-calculator paths under those trees. Calculator paths need **more specific
+globs listed after** generic ones so they win in flat config (verify order when
+implementing).
 
 ---
 
@@ -324,23 +391,29 @@ Order matters (leaf → root):
 - [ ] `ChoiceCard`/`ToggleCard` consolidated
 - [ ] `interior`, `exterior`, `staircase` JSON validated + tests
 - [ ] Coverage gate on calculator paths meets agreed %
-- [ ] README updated (hooks calculator + optional ARCHITECTURE note on folder limits)
+- [ ] README updated (hooks calculator + optional ARCHITECTURE note on folder
+      limits)
 
 ---
 
 ## 11. References in repo
 
-- `eslint.config.mjs` — current `size()` and `max-lines-per-function` (60 / 150 TSX)
+- `eslint.config.mjs` — current `size()` and `max-lines-per-function` (60 / 150
+  TSX)
 - `src/hooks/calculator/README.md` — stated rationale for many hook files
 - `.cursor/rules/architecture.mdc` — layers, no barrels, import direction
 - `AGENTS.md` — pnpm, `pnpm run check`, no barrels
-- Prior analysis: molecules p95 92 / organisms calculator max 117; **0** molecules in 101–140 band (ESLint lines)
+- Prior analysis: molecules p95 92 / organisms calculator max 117; **0**
+  molecules in 101–140 band (ESLint lines)
 
 ---
 
 ## 12. Documentation, ADR, and follow-up artifacts
 
-**When:** After **Phase A** is accepted in principle (even before all merges), or immediately after **Phase A + B** land on `main` — whichever the owner prefers. Do not leave ESLint glob overrides or coverage gates without a durable record.
+**When:** After **Phase A** is accepted in principle (even before all merges),
+or immediately after **Phase A + B** land on `main` — whichever the owner
+prefers. Do not leave ESLint glob overrides or coverage gates without a durable
+record.
 
 **Why document (mapping to your criteria):**
 
@@ -353,19 +426,33 @@ Order matters (leaf → root):
 
 ### 12.1 ADR (required)
 
-**File:** `docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md`  
-(First ADR in repo per `docs/standards/decisions.md`; adjust `NNNN` if another ADR lands first.)
+**File:**
+`docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md`  
+(First ADR in repo per `docs/standards/decisions.md`; adjust `NNNN` if another
+ADR lands first.)
 
-**Template / schema:** `docs/templates/decision.md` + `docs/schemas/decision.schema.yaml`  
-**Validate:** `pnpm run check:frontmatter` (when ADR schema is wired per `docs/README.md`).
+**Template / schema:** `docs/templates/decision.md` +
+`docs/schemas/decision.schema.yaml`  
+**Validate:** `pnpm run check:frontmatter` (when ADR schema is wired per
+`docs/README.md`).
 
 **ADR must capture:**
 
-1. **Context** — Four calculator branches share one UI/hook stack; line-limit audit (Nov 2025); goal: no god files, no living on limits, no per-branch TS duplication; rejection of “+49 files” from limit relax alone.
-2. **Decision** — (a) Data-first branch extension in `content/calculator/*.json`; (b) folder-scoped ESLint caps from §3 (derivation §2.4); (c) selective hook/UI consolidation from §4; (d) per-file coverage thresholds from §6; (e) TSX function limits stay above 80 for calculator UI.
-3. **Consequences** — `eslint.config.mjs` glob order matters; non-calculator molecules/organisms stay at 100/160; this plan file is superseded by ADR-0001 plus `calculator-shared-stack-optimization-checklist.md` for execution status.
+1. **Context** — Four calculator branches share one UI/hook stack; line-limit
+   audit (Nov 2025); goal: no god files, no living on limits, no per-branch TS
+   duplication; rejection of “+49 files” from limit relax alone.
+2. **Decision** — (a) Data-first branch extension in
+   `content/calculator/*.json`; (b) folder-scoped ESLint caps from §3
+   (derivation §2.4); (c) selective hook/UI consolidation from §4; (d) per-file
+   coverage thresholds from §6; (e) TSX function limits stay above 80 for
+   calculator UI.
+3. **Consequences** — `eslint.config.mjs` glob order matters; non-calculator
+   molecules/organisms stay at 100/160; this plan file is superseded by ADR-0001
+   plus `calculator-shared-stack-optimization-checklist.md` for execution
+   status.
 
-**Optional:** Link ADR from `eslint.config.mjs` file header or a one-line `@see` in a small `docs/standards/eslint-size-limits.md` (see §12.3).
+**Optional:** Link ADR from `eslint.config.mjs` file header or a one-line `@see`
+in a small `docs/standards/eslint-size-limits.md` (see §12.3).
 
 ### 12.2 Living docs to update (required)
 
@@ -386,12 +473,18 @@ Order matters (leaf → root):
 
 - Global defaults (atoms/molecules/organisms/templates, `src/**` 300).
 - **Calculator override table** (copy §3 numbers and globs).
-- Rule: caps from **ESLint line count** (skip blank/comments); **default `p95 + ~10`**; when **`max − p95 &gt; 15`**, or **`p95 = max`**, or **`n = 1`**, use **`max + 10`** (same as §2.4). Re-audit when folder file count or p95 shifts by &gt;15%.
+- Rule: caps from **ESLint line count** (skip blank/comments); **default
+  `p95 + ~10`**; when **`max − p95 &gt; 15`**, or **`p95 = max`**, or
+  **`n = 1`**, use **`max + 10`** (same as §2.4). Re-audit when folder file
+  count or p95 shifts by &gt;15%.
 - Explicit: do **not** raise global caps to “fit one file.”
 
-**Schema:** Use existing `document.schema.yaml` base frontmatter (not `decision.schema.yaml` — this is living standard, not ADR).
+**Schema:** Use existing `document.schema.yaml` base frontmatter (not
+`decision.schema.yaml` — this is living standard, not ADR).
 
-**Mapping:** Cheaper to change than ADR for numeric tweaks; ADR remains the **policy** (“we use folder-scoped limits for shared calculator”); standard holds the **numbers**.
+**Mapping:** Cheaper to change than ADR for numeric tweaks; ADR remains the
+**policy** (“we use folder-scoped limits for shared calculator”); standard holds
+the **numbers**.
 
 ### 12.4 Testing / coverage documentation (required if Phase E ships)
 
@@ -400,7 +493,9 @@ Order matters (leaf → root):
 | `docs/standards/testing.md` or new `docs/standards/test-coverage.md` | Define calculator path globs, minimum % per file, exclusions (types-only files listed in §6). |
 | `package.json` script comment or `docs/runbooks/ci.md`               | How to run `test:coverage:calculator` and what fails the gate.                                |
 
-**Schema:** Only if you add a machine-readable coverage config manifest — e.g. `docs/schemas/coverage-gate.schema.yaml` — **optional YAGNI** until a second feature needs the same gate. Until then, Vitest config + Markdown is enough.
+**Schema:** Only if you add a machine-readable coverage config manifest — e.g.
+`docs/schemas/coverage-gate.schema.yaml` — **optional YAGNI** until a second
+feature needs the same gate. Until then, Vitest config + Markdown is enough.
 
 ### 12.5 What does **not** need a new document
 
@@ -412,10 +507,12 @@ Order matters (leaf → root):
 
 ### 12.6 Documentation phase checklist
 
-- [ ] `ADR-0001-…md` created from template; `pnpm run check:frontmatter` passes (when applicable).
+- [ ] `ADR-0001-…md` created from template; `pnpm run check:frontmatter` passes
+      (when applicable).
 - [ ] `src/hooks/calculator/README.md` updated; links to ADR.
 - [x] `ARCHITECTURE.md` + archived calculator completion plan cross-linked.
-- [ ] `docs/standards/eslint-size-limits.md` added (recommended) or ADR embeds full table.
+- [ ] `docs/standards/eslint-size-limits.md` added (recommended) or ADR embeds
+      full table.
 - [ ] Coverage policy documented before enabling CI fail (Phase E).
 - [x] Plan and checklist live under `docs/plan/`; ADR **active** (2026-11-09).
 

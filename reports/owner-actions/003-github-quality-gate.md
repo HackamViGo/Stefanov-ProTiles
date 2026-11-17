@@ -10,7 +10,9 @@ owner: human
 
 ## Owner action: `.github/workflows/quality-gate.yml`
 
-Agents cannot edit GitHub workflows (safeguard). Keep checkout, pnpm, Node, install, and Playwright install steps. Replace the two quality steps with a single step:
+Agents cannot edit GitHub workflows (safeguard). Keep checkout, pnpm, Node,
+install, and Playwright install steps. Replace the two quality steps with a
+single step:
 
 ```yaml
 - name: Quality gate (tier 2)
@@ -20,6 +22,9 @@ Agents cannot edit GitHub workflows (safeguard). Keep checkout, pnpm, Node, inst
   run: pnpm exec tsx scripts/gates/run.ts --tier=2
 ```
 
-**Why:** Same runner as pre-push. Drops the duplicate standalone `test:registry:check` (still runs inside tier 2). Adds full frontmatter + localize + design-token audits to CI (coverage gap fix).
+**Why:** Same runner as pre-push. Drops the duplicate standalone
+`test:registry:check` (still runs inside tier 2). Adds full frontmatter +
+localize + design-token audits to CI (coverage gap fix).
 
-Optional: change Playwright install to `pnpm run test:e2e:install` for script parity.
+Optional: change Playwright install to `pnpm run test:e2e:install` for script
+parity.

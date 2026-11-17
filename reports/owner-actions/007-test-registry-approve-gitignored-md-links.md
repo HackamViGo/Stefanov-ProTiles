@@ -1,19 +1,14 @@
 ---
 kind: runbook
 id: owner-action-test-registry-approve-gitignored-md-links
-title: "Owner action: register gitignored markdown links audit test"
+title: "Owner action: registry approve for gitignored md links (SUPERSEDED)"
 status: deprecated
 created: 2026-11-14
-updated: 2026-11-14
+updated: 2026-11-16
 owner: human
 ---
 
-## Owner action: register `tests/audit/gitignoredMarkdownLinks.test.ts`
+## Superseded 2026-11-16
 
-**Done 2026-11-14** — `test:registry:approve` wrote `tests/manifest.lock.json` + `.sig` (93 entries). Leave uncommitted for the owner to commit when ready.
-
-Original command used:
-
-```bash
-TEST_REGISTRY_APPROVE_REASON="HYGIENE-003 gitignored markdown link regression" pnpm run test:registry:approve
-```
+`test:registry:approve` removed. Assertion floor replaces the hash manifest
+(kb:100abbc5-d33b-485f-974c-3d6cd0432a43).

@@ -12,7 +12,12 @@ owner: agent
 
 ## Verdict
 
-One registry (`scripts/gates/registry.ts`) and one runner (`scripts/gates/run.ts`) now define when checks run. `pnpm run check:light` / `pnpm run check` call the runner. Agent tier 0/1 hooks call the same runner. Husky and GitHub Actions need **owner** apply of ready-to-apply files under `reports/owner-actions/`. New Vitest gate test awaits **owner** `test:registry:approve`.
+One registry (`scripts/gates/registry.ts`) and one runner
+(`scripts/gates/run.ts`) now define when checks run. `pnpm run check:light` /
+`pnpm run check` call the runner. Agent tier 0/1 hooks call the same runner.
+Husky and GitHub Actions need **owner** apply of ready-to-apply files under
+`reports/owner-actions/`. New Vitest gate test awaits **owner**
+`test:registry:approve`.
 
 ## Decisions (logged)
 
@@ -41,12 +46,17 @@ Source: `scripts/gates/registry.ts`.
 
 ## Before / after matrix (wiring)
 
-| Check family | Agent stop (before → after) | pre-commit | pre-push | CI |
-| -------------------------------------- | -------------------------------- | ------------------------------------ | ------------------------------------------ | --------------------------- | ---------------------------- |
-| ESLint / Prettier / types / layout / … | narrow map → **tier 1 registry** | `check:light` → owner: tier 1 staged | `check:light`+fm+build → owner: **tier 2** | `check` → owner: **tier 2** |
-| Frontmatter | staged (broken) → **file/full** | staged helper | full | **none → tier 2** |
-| audit:localize / design-tokens | path / dead theme → **registry** | no | no | **no → tier 2** |
-| next-typescript | no | always in light | always in light | always | tier1 trigger / tier2 always |
+| Check family | Agent stop (before → after) | pre-commit | pre-push | CI | |
+-------------------------------------- | -------------------------------- |
+------------------------------------ |
+------------------------------------------ | --------------------------- |
+---------------------------- | | ESLint / Prettier / types / layout / … | narrow
+map → **tier 1 registry** | `check:light` → owner: tier 1 staged |
+`check:light`+fm+build → owner: **tier 2** | `check` → owner: **tier 2** | |
+Frontmatter | staged (broken) → **file/full** | staged helper | full | **none →
+tier 2** | | audit:localize / design-tokens | path / dead theme → **registry** |
+no | no | **no → tier 2** | | next-typescript | no | always in light | always in
+light | always | tier1 trigger / tier2 always |
 
 ## Measured timings (Phase 0, `LC_ALL=C`, warm then cold)
 
@@ -68,9 +78,14 @@ Method: two timed runs per command after one warm-up; `TIMEFORMAT=%R`.
 | layout checks (each)           | ~0.23       | ~0.23                  |
 | audit:localize / design-tokens | ~0.4 / ~0.3 | same                   |
 
-**After (new runner):** `pnpm run check:light` (`--profile=light`) wall ~109 s on this machine (parallel groups; still dominated by next-typescript ~94 s + vitest). Tier 0 single-file eslint+prettier ~2–3 s. Tier 1 path-scoped skips next-typescript when unused (saves ~94 s).
+**After (new runner):** `pnpm run check:light` (`--profile=light`) wall ~109 s
+on this machine (parallel groups; still dominated by next-typescript ~94 s +
+vitest). Tier 0 single-file eslint+prettier ~2–3 s. Tier 1 path-scoped skips
+next-typescript when unused (saves ~94 s).
 
-**next-typescript subset (audit NTS):** filtering diagnostics to 42 client-boundary files ~19 s after ~1.4 s bind — program still full; optional owner CLI.
+**next-typescript subset (audit NTS):** filtering diagnostics to 42
+client-boundary files ~19 s after ~1.4 s bind — program still full; optional
+owner CLI.
 
 ## Phase 4 evidence
 
@@ -87,23 +102,33 @@ Recorded in `reports/phase4-evidence.txt`:
 ## Package.json de-dupe
 
 - Canonical scripts only; aliases are `pnpm run <canonical>`.
-- `check:light` / `check` are runner compositions (no inlined eslint/tsc/knip strings).
+- `check:light` / `check` are runner compositions (no inlined eslint/tsc/knip
+  strings).
 - Single `rm -rf .next` in `build`.
 
 ## Escalations (owner must act)
 
-1. **`reports/owner-actions/001-husky-pre-commit.md`** — replace `.husky/pre-commit`.
-2. **`reports/owner-actions/002-husky-pre-push.md`** — replace `.husky/pre-push` with tier 2.
-3. **`reports/owner-actions/003-github-quality-gate.md`** — single CI tier 2 step.
-4. **`reports/owner-actions/005-test-registry-approve.md`** — approve `tests/gates/gateOrchestrationRegistry.test.ts`.
-5. **Optional:** `004-check-next-typescript-file-args.md` for faster tier-1 subset.
-6. **HOOK-01 (optional):** track full agent hook suite under `scripts/cursor-hooks/` so fresh clones get stop/tier0 (today only ship+safeguard install).
+1. **`reports/owner-actions/001-husky-pre-commit.md`** — replace
+   `.husky/pre-commit`.
+2. **`reports/owner-actions/002-husky-pre-push.md`** — replace `.husky/pre-push`
+   with tier 2.
+3. **`reports/owner-actions/003-github-quality-gate.md`** — single CI tier 2
+   step.
+4. **`reports/owner-actions/005-test-registry-approve.md`** — approve
+   `tests/gates/gateOrchestrationRegistry.test.ts`.
+5. **Optional:** `004-check-next-typescript-file-args.md` for faster tier-1
+   subset.
+6. **HOOK-01 (optional):** track full agent hook suite under
+   `scripts/cursor-hooks/` so fresh clones get stop/tier0 (today only
+   ship+safeguard install).
 
-Until 1–4 are done: `pnpm run check:light` fails on **unregistered test** (expected). Ship guard / secrets guard / owner toggle untouched.
+Until 1–4 are done: `pnpm run check:light` fails on **unregistered test**
+(expected). Ship guard / secrets guard / owner toggle untouched.
 
 ## Out of scope observations
 
-- Frontmatter validator still does not read `docs/schemas/*.yaml` as the sole source (unchanged).
+- Frontmatter validator still does not read `docs/schemas/*.yaml` as the sole
+  source (unchanged).
 - No new product tests (calculator, inquiry, axe, route sweep).
 - Protected-path list not widened; ship-guard regexes untouched.
 - GitHub rulesets / Vercel settings / leaked `next start` processes untouched.

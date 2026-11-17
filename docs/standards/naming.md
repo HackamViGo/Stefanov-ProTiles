@@ -17,13 +17,16 @@ related:
 
 ## Names
 
-How folders, files, and code are named. Where each folder sits is in `TREE.md`. Screen appearance and token names are in `DESIGN-SYSTEM.md`.
+How folders, files, and code are named. Where each folder sits is in `TREE.md`.
+Screen appearance and token names are in `DESIGN-SYSTEM.md`.
 
-Names are English. No spaces, no Cyrillic, no underscores. No abbreviations: not `btn`, not `calc`.
+Names are English. No spaces, no Cyrillic, no underscores. No abbreviations: not
+`btn`, not `calc`.
 
 ## Repository identity
 
-Use the right name in the right layer. Do not rename the public marketing brand to match the GitHub slug.
+Use the right name in the right layer. Do not rename the public marketing brand
+to match the GitHub slug.
 
 | Layer                     | Canonical name                 | Example                                           |
 | ------------------------- | ------------------------------ | ------------------------------------------------- |
@@ -32,15 +35,21 @@ Use the right name in the right layer. Do not rename the public marketing brand 
 | npm `package.json` `name` | `stefanov-protiles`            | lowercase; not the GitHub display casing          |
 | Public site / JSON copy   | `Stefanov ProTiles`            | `content/site/site-meta.json` → `siteName`        |
 
-The old workspace folder name `StefanovBlueprint` is retired and must not appear in new docs or tooling paths.
+The old workspace folder name `StefanovBlueprint` is retired and must not appear
+in new docs or tooling paths.
 
 ## Folders
 
-kebab-case. Names already given are not renamed: `content`, `src`, `components`, `atoms`, `molecules`, `organisms`, `templates`, `app`, `site`, `inquiry`, `docs`, `standards`, `schemas`.
+kebab-case. Names already given are not renamed: `content`, `src`, `components`,
+`atoms`, `molecules`, `organisms`, `templates`, `app`, `site`, `inquiry`,
+`docs`, `standards`, `schemas`.
 
-**Legacy:** the old top-level `theme/` folder name is retired after the src-layer refactor; theme UI lives under `src/ui/` (e.g. `ThemeMenu`, `ThemeBootInlineScript`). Do not recreate `src/**/theme/` folders.
+**Legacy:** the old top-level `theme/` folder name is retired after the
+src-layer refactor; theme UI lives under `src/ui/` (e.g. `ThemeMenu`,
+`ThemeBootInlineScript`). Do not recreate `src/**/theme/` folders.
 
-A new folder carries one concept. `utils`, `helpers`, `common`, and `misc` are not used.
+A new folder carries one concept. `utils`, `helpers`, `common`, and `misc` are
+not used.
 
 ## Files
 
@@ -57,21 +66,32 @@ A new folder carries one concept. `utils`, `helpers`, `common`, and `misc` are n
 | Decision         | `ADR-NNNN-kebab-title.md`                                  | `docs/decisions/ADR-0001-naming.md`                                      |
 | Test             | the code file's name plus `.test.ts`, under `tests/`       | `tests/audit/designTokens.test.ts`                                       |
 
-Every repo `.md` file (except exemptions in `document.schema.yaml`) carries YAML frontmatter that satisfies `docs/schemas/document.schema.yaml`.
+Every repo `.md` file (except exemptions in `document.schema.yaml`) carries YAML
+frontmatter that satisfies `docs/schemas/document.schema.yaml`.
 
-A document type that people fill from a template is a pair: `docs/templates/<kind>.md` and `docs/schemas/<kind>.schema.yaml`. The per-kind schema is stricter (fixed `kind`, no unknown frontmatter keys). Example: ADRs use `decision.md` and `decision.schema.yaml` (see `decisions.md`).
+A document type that people fill from a template is a pair:
+`docs/templates/<kind>.md` and `docs/schemas/<kind>.schema.yaml`. The per-kind
+schema is stricter (fixed `kind`, no unknown frontmatter keys). Example: ADRs
+use `decision.md` and `decision.schema.yaml` (see `decisions.md`).
 
-The TSDoc standard pairs `docs/standards/tsdoc.md` with `docs/schemas/tsdoc-tags.yaml` for code comments (`check-tsdoc.ts`), not frontmatter on `.md` files.
+The TSDoc standard pairs `docs/standards/tsdoc.md` with
+`docs/schemas/tsdoc-tags.yaml` for code comments (`check-tsdoc.ts`), not
+frontmatter on `.md` files.
 
-`page.tsx`, `route.ts`, `layout.tsx`, `loading.tsx`, `error.tsx`, and `not-found.tsx` are reserved Next names. They have a default export. Every other file has a named export and no default export.
+`page.tsx`, `route.ts`, `layout.tsx`, `loading.tsx`, `error.tsx`, and
+`not-found.tsx` are reserved Next names. They have a default export. Every other
+file has a named export and no default export.
 
-The prices route is `price-list`. The prices file is `pricelist.json`. There is no third spelling.
+The prices route is `price-list`. The prices file is `pricelist.json`. There is
+no third spelling.
 
-An `index.ts` that re-exports a folder is not used. The import path shows the level.
+An `index.ts` that re-exports a folder is not used. The import path shows the
+level.
 
 ## Code
 
-A component is named as in the design system: `Button`, `FieldError`, `BrandLockup`, `PriceRow`. The file, the type, and the export carry that name.
+A component is named as in the design system: `Button`, `FieldError`,
+`BrandLockup`, `PriceRow`. The file, the type, and the export carry that name.
 
 A function is camelCase and starts with a verb. `readPricelist`, `sendInquiry`.
 
@@ -79,8 +99,11 @@ A type and an interface are PascalCase. A prop is camelCase.
 
 A constant is camelCase. It is not written in capitals with underscores.
 
-A JSON key is camelCase. A nested Data file name matches its folder (e.g. branch files under a feature folder use the same kebab-case stem as the file).
+A JSON key is camelCase. A nested Data file name matches its folder (e.g. branch
+files under a feature folder use the same kebab-case stem as the file).
 
 ## Tokens
 
-A color, type, radius, shadow, and spacing name is kebab-case and is recorded in `DESIGN-SYSTEM.md`. The Tailwind class carries the same name. Which of two names remains the only one, when they duplicate, is decided there, not here.
+A color, type, radius, shadow, and spacing name is kebab-case and is recorded in
+`DESIGN-SYSTEM.md`. The Tailwind class carries the same name. Which of two names
+remains the only one, when they duplicate, is decided there, not here.

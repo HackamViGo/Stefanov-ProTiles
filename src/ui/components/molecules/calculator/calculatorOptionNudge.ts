@@ -87,3 +87,73 @@ export function optionCardNudge(input: {
     }),
   };
 }
+
+/** Shared nudge context for every option in one group. */
+export type GroupNudgeContext = {
+  /** Option group under evaluation. */
+  group: OptionGroup;
+  /** Current calculator answers. */
+  answers: FlowAnswers;
+  /** Quantity field values keyed by option id. */
+  quantityValues: Record<string, string>;
+  /** Whether required-field nudges should show. */
+  showNudge: boolean;
+  /** Optional prompt copy for the nudge. */
+  nudgePromptBg?: string;
+};
+
+/**
+ * Picks nudge fields from a card-list props bag.
+ *
+ * @param input - Group answers and optional nudge prompt.
+ * @returns Context object shared by option mappers.
+ */
+export function toGroupNudgeContext(input: {
+  group: OptionGroup;
+  answers: FlowAnswers;
+  quantityValues: Record<string, string>;
+  showNudge: boolean;
+  nudgePromptBg?: string;
+}): GroupNudgeContext {
+  const context: GroupNudgeContext = {
+    group: input.group,
+    answers: input.answers,
+    quantityValues: input.quantityValues,
+    showNudge: input.showNudge,
+  };
+  if (input.nudgePromptBg !== undefined) {
+    context.nudgePromptBg = input.nudgePromptBg;
+  }
+  return context;
+}
+
+/**
+ * Maps accepted group options through {@link optionCardNudge} once.
+ *
+ * @typeParam T - Mapped result type per option.
+ * @param context - Group answers and nudge flags.
+ * @param accept - Whether this option belongs in the current card list.
+ * @param render - Builds one result from option + nudge state.
+ * @returns Non-null mapped results in group order.
+ */
+export function mapNudgedGroupOptions<T>(
+  context: GroupNudgeContext,
+  accept: (option: OptionViewModel) => boolean,
+  render: (
+    option: OptionViewModel,
+    nudge: { selected: boolean; requiredErrorBg: string | undefined },
+  ) => T | null,
+): T[] {
+  const results: T[] = [];
+  for (const option of context.group.options) {
+    if (!accept(option)) {
+      continue;
+    }
+    const nudge = optionCardNudge({ ...context, option });
+    const node = render(option, nudge);
+    if (node !== null) {
+      results.push(node);
+    }
+  }
+  return results;
+}

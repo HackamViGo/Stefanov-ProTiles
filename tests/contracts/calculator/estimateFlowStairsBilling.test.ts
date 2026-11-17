@@ -4,72 +4,57 @@
 
 import { describe, expect, it } from "vitest";
 import type { FlowAnswers } from "../../../src/contracts/calculator/answers";
-import type { FlowDefinition } from "../../../src/contracts/calculator/flow";
 import { estimateFlow } from "../../../src/contracts/calculator/estimateFlow";
-import { contractEstimateLabels as labels, stairCatalog } from "./fixtures";
+import {
+  contractEstimateLabels as labels,
+  makeStairsFlow,
+  stairCatalog,
+} from "./fixtures";
 
 describe("estimateFlow stair tread billing", () => {
-  const flow: FlowDefinition = {
-    id: "staircase",
-    titleBg: "stairs",
-    finalBg: {
-      titleBg: "f",
-      inquiryCtaBg: "c",
-      offerTitleBg: "o",
-      emptyOfferBg: "e",
-      includedGroupBg: "i",
-      afterVisitGroupBg: "a",
-      totalLabelBg: "t",
-      disclaimerBg: "d",
-      restartBg: "r",
-      eyebrowBg: "b",
-      photosHintBg: "p",
-      priorityOfferBg: "priority",
+  const flow = makeStairsFlow([
+    {
+      id: "dimensions",
+      questionBg: "q",
+      advance: "manual",
+      requiredGroups: [],
+      groups: [
+        {
+          id: "measures",
+          mode: "multiple",
+          options: [
+            {
+              id: "treadCount",
+              kind: "quantity",
+              titleBg: "Count",
+              unit: "item",
+              measureId: "treadCount",
+            },
+            {
+              id: "treadWidth",
+              kind: "quantity",
+              titleBg: "Width",
+              measureId: "treadWidth",
+              step: 0.01,
+            },
+          ],
+        },
+        {
+          id: "material",
+          mode: "exclusive",
+          options: [
+            {
+              id: "tile",
+              kind: "choice",
+              catalogCode: "D13",
+              quantityFrom: "treadCount",
+              titleBg: "Tile tread",
+            },
+          ],
+        },
+      ],
     },
-    steps: [
-      {
-        id: "dimensions",
-        questionBg: "q",
-        advance: "manual",
-        requiredGroups: [],
-        groups: [
-          {
-            id: "measures",
-            mode: "multiple",
-            options: [
-              {
-                id: "treadCount",
-                kind: "quantity",
-                titleBg: "Count",
-                unit: "item",
-                measureId: "treadCount",
-              },
-              {
-                id: "treadWidth",
-                kind: "quantity",
-                titleBg: "Width",
-                measureId: "treadWidth",
-                step: 0.01,
-              },
-            ],
-          },
-          {
-            id: "material",
-            mode: "exclusive",
-            options: [
-              {
-                id: "tile",
-                kind: "choice",
-                catalogCode: "D13",
-                quantityFrom: "treadCount",
-                titleBg: "Tile tread",
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  };
+  ]);
 
   const catalog = stairCatalog([
     {

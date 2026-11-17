@@ -137,23 +137,29 @@ function collectUsages(
   for (const absolutePath of absolutePaths) {
     const text = readFileSync(absolutePath, "utf8");
     const file = rel(rootDir, absolutePath);
-    let match: RegExpExecArray | null;
-    while ((match = varRe.exec(text)) !== null) {
-      const name = match[1];
-      if (!name) continue;
-      const list = usages.get(name) ?? [];
-      list.push({ file, line: lineAt(text, match.index) });
-      usages.set(name, list);
-    }
-    while ((match = fontVarRe.exec(text)) !== null) {
-      const name = match[1];
-      if (!name) continue;
-      const list = usages.get(name) ?? [];
-      list.push({ file, line: lineAt(text, match.index) });
-      usages.set(name, list);
-    }
+    recordTokenUsages(text, file, varRe, usages);
+    recordTokenUsages(text, file, fontVarRe, usages);
   }
   return usages;
+}
+
+function recordTokenUsages(
+  text: string,
+  file: string,
+  pattern: RegExp,
+  usages: Map<string, { file: string; line: number }[]>,
+): void {
+  pattern.lastIndex = 0;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(text)) !== null) {
+    const name = match[1];
+    if (name === undefined || name.length === 0) {
+      continue;
+    }
+    const list = usages.get(name) ?? [];
+    list.push({ file, line: lineAt(text, match.index) });
+    usages.set(name, list);
+  }
 }
 
 function findUnusedTokens(

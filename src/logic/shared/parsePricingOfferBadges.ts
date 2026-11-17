@@ -4,15 +4,7 @@
 
 import { assertNonEmptyString } from "../site/assertContentStrings";
 import type { PricingDisplayLabels } from "./pricingDisplayLabels";
-
-function assertRecord(
-  value: unknown,
-  label: string,
-): asserts value is Record<string, unknown> {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`${label} must be a JSON object`);
-  }
-}
+import { assertIsJsonRecord } from "../../contracts/shared/assertJsonRecord";
 
 /**
  * Parses offer badge labels for the calculator.
@@ -23,7 +15,7 @@ function assertRecord(
 export function parsePricingOfferBadges(
   raw: unknown,
 ): PricingDisplayLabels["offerBadges"] {
-  assertRecord(raw, "pricing-display-labels.json offerBadges");
+  assertIsJsonRecord(raw, "pricing-display-labels.json offerBadges");
   const badgeKeys = ["inspection", "quotation", "included", "gift"] as const;
   const offerBadges = {} as PricingDisplayLabels["offerBadges"];
   for (const key of badgeKeys) {

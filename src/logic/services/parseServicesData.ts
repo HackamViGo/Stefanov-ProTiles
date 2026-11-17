@@ -4,6 +4,7 @@
 
 import { parseCatalogItem } from "../shared/parseCatalogItem";
 import { assertNonEmptyString } from "../site/assertContentStrings";
+import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
 
 /**
  * Parsed services.json payload for the services route and home grid.
@@ -19,12 +20,6 @@ export type ServicesData = {
   items: ReturnType<typeof parseCatalogItem>[];
 };
 
-function assertRecord(value: unknown, label: string): void {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`${label} must be a JSON object`);
-  }
-}
-
 /**
  * Parses services.json after required-field checks.
  *
@@ -33,8 +28,7 @@ function assertRecord(value: unknown, label: string): void {
  * @throws {Error} When required fields or item rows are invalid.
  */
 export function parseServicesData(raw: unknown): ServicesData {
-  assertRecord(raw, "services.json");
-  const record = raw as Record<string, unknown>;
+  const record = assertJsonRecord(raw, "services.json");
   assertNonEmptyString(record["sectionLabel"], "services.json sectionLabel");
   assertNonEmptyString(record["title"], "services.json title");
   assertNonEmptyString(record["lead"], "services.json lead");

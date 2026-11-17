@@ -12,9 +12,15 @@ owner: agent
 
 ## Executive summary
 
-Eight parallel audit slices found **no sanctioned type bypasses** (`any`, `@ts-*`, non-null `!` in product code) and a **sound three-layer gate** (`eslint` typed rules → `tsc` → Next plugin `71001–71011`). The main debt was **blind JSON casts** at Data and trust boundaries (pricing catalog, home/chrome copy, inquiry `FlowAnswers`, API response parsing).
+Eight parallel audit slices found **no sanctioned type bypasses** (`any`,
+`@ts-*`, non-null `!` in product code) and a **sound three-layer gate**
+(`eslint` typed rules → `tsc` → Next plugin `71001–71011`). The main debt was
+**blind JSON casts** at Data and trust boundaries (pricing catalog, home/chrome
+copy, inquiry `FlowAnswers`, API response parsing).
 
-This run **implemented** parsers and guards for the critical boundaries, documented compiler policy, and extended tests. `pnpm run check` passes (verified parent).
+This run **implemented** parsers and guards for the critical boundaries,
+documented compiler policy, and extended tests. `pnpm run check` passes
+(verified parent).
 
 ## Escalations
 
@@ -52,51 +58,51 @@ This run **implemented** parsers and guards for the critical boundaries, documen
 
 ## 3. Content-to-type boundary (CONTENT)
 
-| ID | Status |
-| --------------------- | --------------------------- | ----------------------------------------------------------------------------------------- |
-| CONTENT-01–06, 09, 12 | **Verified fixed** (see §2) |
-| CONTENT-07 | **Open** | Marketing types remain logic-local; move to `contracts/` is a larger ADR-aligned refactor |
-| CONTENT-08 | **Open** | Duplicate assert helpers — tech debt |
-| CONTENT-10 | **Open** | `parseSiteMeta` extra keys in runtime object |
-| CONTENT-11 | **Open** | `readContentJson` path prefix not enforced |
+| ID                    | Status             | Notes                                        |
+| --------------------- | ------------------ | -------------------------------------------- |
+| CONTENT-01–06, 09, 12 | **Verified fixed** | See §2                                       |
+| CONTENT-07            | **Open**           | Marketing types remain logic-local           |
+| CONTENT-08            | **Open**           | Duplicate assert helpers — tech debt         |
+| CONTENT-10            | **Open**           | `parseSiteMeta` extra keys in runtime object |
+| CONTENT-11            | **Open**           | `readContentJson` path prefix not enforced   |
 
 ## 4. Inquiry path (INQ)
 
-| ID | Status |
-| ---------------------- | ------------------ | ------------------------------------------------------------------------------------- |
-| INQ-02, INQ-03, INQ-08 | **Verified fixed** |
-| INQ-04–06, INQ-09–10 | **Partial** | Server rules (email format, serviceCategory) and hook e2e still thin; not regressions |
-| INQ-01, INQ-07 | **Deferred** | Webhook delivery / honeypot behaviour unchanged |
+| ID                     | Status             | Notes                                |
+| ---------------------- | ------------------ | ------------------------------------ |
+| INQ-02, INQ-03, INQ-08 | **Verified fixed** |                                      |
+| INQ-04–06, INQ-09–10   | **Partial**        | Server rules and hook e2e still thin |
+| INQ-01, INQ-07         | **Deferred**       | Webhook / honeypot unchanged         |
 
 ## 5. Server/client props (RSC)
 
-| ID | Status |
-| ---------------------- | ----------------- | -------------------------------------------------- |
-| RSC violations in tree | **Verified none** | `check:next-typescript` OK |
-| RSC-001–003 gaps | **Open** | Documented; contract-alias pattern outside TS71007 |
+| ID                     | Status            | Notes                                  |
+| ---------------------- | ----------------- | -------------------------------------- |
+| RSC violations in tree | **Verified none** | `check:next-typescript` OK             |
+| RSC-001–003 gaps       | **Open**          | Contract-alias pattern outside TS71007 |
 
 ## 6. Calculator domain (CALC)
 
-| ID | Status |
-| ----------------------------------- | ------------------ | --------------------------------------------------------------------------- |
-| CALC-02, CALC-08, CALC-12 (partial) | **Verified fixed** | `parseFlowAnswers`, `branchIds.ts`, finite quantity checks in parser |
-| CALC-03, CALC-04, CALC-09–11 | **Open** | Normalization parity, visibility in caps, tamper policy, estimate hardening |
-| CALC-05–07 | **Open** | Exhaustive switches / discriminated options — quality, not blocking |
+| ID                                  | Status             | Notes                                       |
+| ----------------------------------- | ------------------ | ------------------------------------------- |
+| CALC-02, CALC-08, CALC-12 (partial) | **Verified fixed** | Parser quantity checks                      |
+| CALC-03, CALC-04, CALC-09–11        | **Open**           | Normalization / tamper / estimate           |
+| CALC-05–07                          | **Open**           | Exhaustive switches — quality, not blocking |
 
 ## 7. Environment (ENV)
 
-| ID | Status |
-| ---------------------------- | ------------ | ------------------------------------------------------- |
-| ENV-01–04, ENV-06, ENV-08–10 | **Verified** | No code change required |
-| ENV-05, ENV-07 | **Open** | Copy vs empty contact env; no `readPublicContact` tests |
+| ID                           | Status       | Notes                                                |
+| ---------------------------- | ------------ | ---------------------------------------------------- |
+| ENV-01–04, ENV-06, ENV-08–10 | **Verified** | No code change required                              |
+| ENV-05, ENV-07               | **Open**     | Empty contact env; missing `readPublicContact` tests |
 
 ## 8. Strict-flag friction (FLAG)
 
-| ID | Status |
-| ------------------------------------- | ------------------ | ----------------------------------------------------------------- |
-| FLAG-02, FLAG-03, FLAG-06, FLAG-01/07 | **Verified fixed** | See parsers above |
-| FLAG-05, FLAG-08 | **Open** | Shared read helpers / reduce duplicate `assertRecord` |
-| FLAG-10 | **Partial** | Some tests still `as PricingCatalog`; production path uses loader |
+| ID                                    | Status             | Notes                                           |
+| ------------------------------------- | ------------------ | ----------------------------------------------- |
+| FLAG-02, FLAG-03, FLAG-06, FLAG-01/07 | **Verified fixed** | See parsers above                               |
+| FLAG-05, FLAG-08                      | **Open**           | Shared read helpers / less `assertRecord` dupes |
+| FLAG-10                               | **Partial**        | Some tests still `as PricingCatalog`            |
 
 ## Regression protection added
 
@@ -111,8 +117,10 @@ This run **implemented** parsers and guards for the critical boundaries, documen
 
 ## Verification
 
-- **Parent inspection:** All items marked **Verified fixed** were read in the working tree after implementation.
-- **Gate:** `pnpm run check` exit 0 at end of run (lint, tsc, Next plugin, tests, coverage floor, tsdoc, build).
+- **Parent inspection:** All items marked **Verified fixed** were read in the
+  working tree after implementation.
+- **Gate:** `pnpm run check` exit 0 at end of run (lint, tsc, Next plugin,
+  tests, coverage floor, tsdoc, build).
 
 ## Out of scope observations
 

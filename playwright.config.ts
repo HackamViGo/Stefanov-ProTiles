@@ -4,6 +4,10 @@
 
 import { defineConfig, devices } from "@playwright/test";
 
+import { applyPlaywrightBrowsersPathOverride } from "./scripts/gates/resolvePlaywrightBrowsersPath";
+
+applyPlaywrightBrowsersPathOverride();
+
 const host = "127.0.0.1";
 const port = process.env["PLAYWRIGHT_PORT"] ?? "3099";
 const baseURL = `http://${host}:${port}`;

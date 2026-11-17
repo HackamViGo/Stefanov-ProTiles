@@ -7,6 +7,7 @@ import type {
   AboutUsStandardIconId,
   AboutUsStandardItem,
 } from "../../contracts/about-us/aboutUsPage";
+import { assertIsJsonRecord } from "../../contracts/shared/assertJsonRecord";
 import { assertNonEmptyString } from "../site/assertContentStrings";
 
 const STANDARD_ICONS = new Set<AboutUsStandardIconId>([
@@ -14,15 +15,6 @@ const STANDARD_ICONS = new Set<AboutUsStandardIconId>([
   "substrate",
   "silicone",
 ]);
-
-function assertRecord(
-  value: unknown,
-  label: string,
-): asserts value is Record<string, unknown> {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`${label} must be a JSON object`);
-  }
-}
 
 function parseParagraphs(raw: unknown, path: string): string[] {
   if (!Array.isArray(raw)) {
@@ -42,7 +34,7 @@ function parseTitledBlock(
   raw: unknown,
   path: string,
 ): { title: string; paragraphs: string[] } {
-  assertRecord(raw, path);
+  assertIsJsonRecord(raw, path);
   assertNonEmptyString(raw["title"], `${path}.title`);
   return {
     title: raw["title"],
@@ -51,7 +43,7 @@ function parseTitledBlock(
 }
 
 function parseStandardItem(raw: unknown, path: string): AboutUsStandardItem {
-  assertRecord(raw, path);
+  assertIsJsonRecord(raw, path);
   assertNonEmptyString(raw["icon"], `${path}.icon`);
   const icon = raw["icon"];
   if (!STANDARD_ICONS.has(icon as AboutUsStandardIconId)) {
@@ -78,12 +70,12 @@ function parseStandardItem(raw: unknown, path: string): AboutUsStandardItem {
 export function parseAboutUsData(
   raw: unknown,
 ): Omit<AboutUsPageViewModel, "hero"> {
-  assertRecord(raw, "about-us.json");
+  assertIsJsonRecord(raw, "about-us.json");
   assertNonEmptyString(raw["storyImageSrc"], "about-us.json storyImageSrc");
   assertNonEmptyString(raw["storyImageAlt"], "about-us.json storyImageAlt");
   assertNonEmptyString(raw["quote"], "about-us.json quote");
   const standardsRaw = raw["standards"];
-  assertRecord(standardsRaw, "about-us.json standards");
+  assertIsJsonRecord(standardsRaw, "about-us.json standards");
   assertNonEmptyString(standardsRaw["title"], "about-us.json standards.title");
   const itemsRaw = standardsRaw["items"];
   if (!Array.isArray(itemsRaw)) {

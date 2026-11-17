@@ -2,10 +2,6 @@
 
 export const SAFEGUARD_PATH_PATTERNS = [
   { pattern: /^scripts\/bypass-allowlist\.json$/i, label: "bypass allowlist" },
-  {
-    pattern: /^tests\/manifest\.lock\.json(\.sig)?$/i,
-    label: "test registry manifest",
-  },
   { pattern: /^\.husky\//i, label: "Husky hooks" },
   { pattern: /^\.github\/workflows\//i, label: "GitHub Actions" },
   { pattern: /^eslint\.config\.mjs$/i, label: "ESLint config" },

@@ -18,11 +18,19 @@ applies_to:
 
 ## Security and privacy — 2026-11-13
 
-Parent agent: Phase 0–6 axis audit. Parallel audit slices; fixes in working tree (no commit). Parent-verified after `pnpm run check` (run at end of session).
+Parent agent: Phase 0–6 axis audit. Parallel audit slices; fixes in working tree
+(no commit). Parent-verified after `pnpm run check` (run at end of session).
 
 ## Executive summary
 
-The marketing surface is small: one write API (`POST /api/inquiry`), public contact env vars, static/RSC pages, self-hosted fonts, no analytics. Largest gaps were **missing webhook delivery**, **no HTTP hardening in repo**, **weak inquiry validation**, and **latent FS helpers**. This run implemented **https webhook POST**, **field limits and allowlists**, **security headers + CSP (with theme-boot hash)**, **content path/href guards**, **`dynamicParams = false`**, and **image-size 2.0.3**. Rate limiting, Turnstile, and **full GDPR privacy copy** remain **escalations**.
+The marketing surface is small: one write API (`POST /api/inquiry`), public
+contact env vars, static/RSC pages, self-hosted fonts, no analytics. Largest
+gaps were **missing webhook delivery**, **no HTTP hardening in repo**, **weak
+inquiry validation**, and **latent FS helpers**. This run implemented **https
+webhook POST**, **field limits and allowlists**, **security headers + CSP (with
+theme-boot hash)**, **content path/href guards**, **`dynamicParams = false`**,
+and **image-size 2.0.3**. Rate limiting, Turnstile, and **full GDPR privacy
+copy** remain **escalations**.
 
 ## Threat model (surfaces)
 
@@ -51,7 +59,8 @@ The marketing surface is small: one write API (`POST /api/inquiry`), public cont
 | SEC-INQ-009     | Low      | Content-Type                  | **Fixed** — 415 on non-JSON                                  |
 | SEC-INQ-011–027 | Low/Info | Honeypot, CORS, logging       | **Verified** — documented; no PII logs                       |
 
-**Tests:** `deliverInquiryWebhook.test.ts`, updated `inquiryRoutePost.test.ts`, `processInquiryValidation.test.ts`.
+**Tests:** `deliverInquiryWebhook.test.ts`, updated `inquiryRoutePost.test.ts`,
+`processInquiryValidation.test.ts`.
 
 ## 2. Client-supplied calculator data
 
@@ -107,7 +116,8 @@ The marketing surface is small: one write API (`POST /api/inquiry`), public cont
 | SEC-HEADERS-011     | Info      | No header gate         | **Fixed** — `securityHeadersContract.test.ts`          |
 | SEC-3P-001–008      | Info/Pass | No third-party at load | **Verified**                                           |
 
-Production build emits headers via Next config; **re-verify** on deployed URL after deploy.
+Production build emits headers via Next config; **re-verify** on deployed URL
+after deploy.
 
 ## 7. Secrets, privacy, dependencies
 
@@ -125,12 +135,20 @@ Production build emits headers via Next config; **re-verify** on deployed URL af
 
 ## Escalations (owner / hosting)
 
-1. **Anti-abuse (SEC-INQ-003, SEC-PRIV-007):** Vercel firewall, edge rate limits, and/or Cloudflare Turnstile (C6). **Recommend:** Turnstile on inquiry + modest IP rate limit.
-2. **Privacy policy (SEC-PRIV-001–003):** Remove “attachments” claim until feature exists; publish retention/rights/controller contact; link consent to `/privacy-policy`.
-3. **503 copy (SEC-CONTACT-010):** Align `notConfiguredMessage` when public channels hidden (TS-018).
-4. **CI contact env (SEC-CONTACT-011):** Set test `NEXT_PUBLIC_CONTACT_PHONE` in workflow or relax smoke assertion.
-5. **Custom domain HSTS:** Confirm Vercel HSTS end-to-end when primary domain leaves `*.vercel.app`.
-6. **Calculator answer normalization (SEC-CALC-006):** Product/tech decision to share UI normalize with `recomputeEstimate` (TS-013).
+1. **Anti-abuse (SEC-INQ-003, SEC-PRIV-007):** Vercel firewall, edge rate
+   limits, and/or Cloudflare Turnstile (C6). **Recommend:** Turnstile on
+   inquiry + modest IP rate limit.
+2. **Privacy policy (SEC-PRIV-001–003):** Remove “attachments” claim until
+   feature exists; publish retention/rights/controller contact; link consent to
+   `/privacy-policy`.
+3. **503 copy (SEC-CONTACT-010):** Align `notConfiguredMessage` when public
+   channels hidden (TS-018).
+4. **CI contact env (SEC-CONTACT-011):** Set test `NEXT_PUBLIC_CONTACT_PHONE` in
+   workflow or relax smoke assertion.
+5. **Custom domain HSTS:** Confirm Vercel HSTS end-to-end when primary domain
+   leaves `*.vercel.app`.
+6. **Calculator answer normalization (SEC-CALC-006):** Product/tech decision to
+   share UI normalize with `recomputeEstimate` (TS-013).
 
 ## Regression guards added
 
@@ -145,13 +163,19 @@ Production build emits headers via Next config; **re-verify** on deployed URL af
 
 ## Verification
 
-- Parent inspected: webhook delivery, validation module, headers in `next.config.ts`, FS guards, `dynamicParams`, docs `SECURITY.md` / `secrets.md`.
+- Parent inspected: webhook delivery, validation module, headers in
+  `next.config.ts`, FS guards, `dynamicParams`, docs `SECURITY.md` /
+  `secrets.md`.
 - `pnpm run check`: **exit 0** (parent-verified 2026-11-13).
 
 ## Out of scope observations
 
-- **Testing axis report** missing frontmatter blocked `validate-frontmatter`; minimal frontmatter added to `docs/plan/axis-prompts/testing-and-coverage/reports/testing-and-coverage-report-2026-11-13.md` (gate only, not security content).
-- **Dev dependency** advisories (vitest/playwright) — not visitor exploit surface.
+- **Testing axis report** missing frontmatter blocked `validate-frontmatter`;
+  minimal frontmatter added to
+  `docs/plan/axis-prompts/testing-and-coverage/reports/testing-and-coverage-report-2026-11-13.md`
+  (gate only, not security content).
+- **Dev dependency** advisories (vitest/playwright) — not visitor exploit
+  surface.
 
 ## Final status
 

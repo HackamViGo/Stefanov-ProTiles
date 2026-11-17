@@ -4,24 +4,18 @@
 
 import { describe, expect, it, vi } from "vitest";
 import { POST } from "../../../src/app/api/inquiry/route";
+import {
+  INQUIRY_TEST_WEBHOOK_URL,
+  inquiryValidBody,
+} from "./inquiryTestFixtures";
 
 const env = {
   ...process.env,
-  INQUIRY_WEBHOOK_URL: "https://example.test/hook",
+  INQUIRY_WEBHOOK_URL: INQUIRY_TEST_WEBHOOK_URL,
 };
 
 function validBody(overrides: Record<string, unknown> = {}) {
-  return {
-    name: "Test",
-    phone: "0888000000",
-    email: "a@example.com",
-    serviceCategory: "bathroom",
-    location: "Varna",
-    message: "Hello",
-    consent: true,
-    companyWebsite: "",
-    ...overrides,
-  };
+  return inquiryValidBody({ message: "Hello", ...overrides });
 }
 
 function stubWebhookFetch(): void {
@@ -29,6 +23,29 @@ function stubWebhookFetch(): void {
     "fetch",
     vi.fn().mockResolvedValue(new Response(null, { status: 200 })),
   );
+}
+
+function inquiryJsonRequest(body: BodyInit): Request {
+  return new Request("http://localhost/api/inquiry", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body,
+  });
+}
+
+async function postInquiryJson(body: BodyInit): Promise<Response> {
+  return POST(inquiryJsonRequest(body));
+}
+
+async function withWebhookConfigured<T>(run: () => Promise<T>): Promise<T> {
+  vi.stubEnv("INQUIRY_WEBHOOK_URL", env.INQUIRY_WEBHOOK_URL);
+  stubWebhookFetch();
+  try {
+    return await run();
+  } finally {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  }
 }
 
 describe("inquiry POST", () => {
@@ -46,37 +63,22 @@ describe("inquiry POST", () => {
   });
 
   it("returns 400 invalid_body when JSON parsing fails", async () => {
-    const request = new Request("http://localhost/api/inquiry", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: "{",
-    });
-    const response = await POST(request);
+    const response = await postInquiryJson("{");
     expect(response.status).toBe(400);
     await expect(response.json()).resolves.toEqual({ message: "invalid_body" });
   });
 
   it("returns 400 invalid_body when parseInquiryJson throws", async () => {
-    const request = new Request("http://localhost/api/inquiry", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(null),
-    });
-    const response = await POST(request);
+    const response = await postInquiryJson(JSON.stringify(null));
     expect(response.status).toBe(400);
     await expect(response.json()).resolves.toEqual({ message: "invalid_body" });
   });
 
   it("returns 400 validation_failed with fieldErrors", async () => {
-    vi.stubEnv("INQUIRY_WEBHOOK_URL", env.INQUIRY_WEBHOOK_URL);
-    stubWebhookFetch();
-    try {
-      const request = new Request("http://localhost/api/inquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(validBody({ name: "", consent: false })),
-      });
-      const response = await POST(request);
+    await withWebhookConfigured(async () => {
+      const response = await postInquiryJson(
+        JSON.stringify(validBody({ name: "", consent: false })),
+      );
       expect(response.status).toBe(400);
       const json = (await response.json()) as {
         message: string;
@@ -85,39 +87,21 @@ describe("inquiry POST", () => {
       expect(json.message).toBe("validation_failed");
       expect(json.fieldErrors["name"]).toBe("required");
       expect(json.fieldErrors["consent"]).toBe("required");
-    } finally {
-      vi.unstubAllEnvs();
-      vi.unstubAllGlobals();
-    }
+    });
   });
 
   it("returns 200 accepted for a valid body when webhook is configured", async () => {
-    vi.stubEnv("INQUIRY_WEBHOOK_URL", env.INQUIRY_WEBHOOK_URL);
-    stubWebhookFetch();
-    try {
-      const request = new Request("http://localhost/api/inquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(validBody()),
-      });
-      const response = await POST(request);
+    await withWebhookConfigured(async () => {
+      const response = await postInquiryJson(JSON.stringify(validBody()));
       expect(response.status).toBe(200);
       await expect(response.json()).resolves.toEqual({ message: "accepted" });
-    } finally {
-      vi.unstubAllEnvs();
-      vi.unstubAllGlobals();
-    }
+    });
   });
 
   it("returns 503 not_configured when webhook env is blank", async () => {
     vi.stubEnv("INQUIRY_WEBHOOK_URL", "   ");
     try {
-      const request = new Request("http://localhost/api/inquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(validBody()),
-      });
-      const response = await POST(request);
+      const response = await postInquiryJson(JSON.stringify(validBody()));
       expect(response.status).toBe(503);
       await expect(response.json()).resolves.toEqual({
         message: "not_configured",

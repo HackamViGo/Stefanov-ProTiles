@@ -15,9 +15,12 @@ related:
 
 ## Error handling
 
-A function that can throw documents each error with `@throws`, one entry per error. The tag rules are in `tsdoc.md`.
+A function that can throw documents each error with `@throws`, one entry per
+error. The tag rules are in `tsdoc.md`.
 
-Field checks and sending for an inquiry live in `src/logic/contacts/`. Personal data and webhook delivery live there. An atom, a molecule, an organism, and a template do not hold them.
+Field checks and sending for an inquiry live in `src/logic/contacts/`. Personal
+data and webhook delivery live there. An atom, a molecule, an organism, and a
+template do not hold them.
 
 `src/app/api/inquiry/route.ts` is a door to that logic. It contains no rules.
 
@@ -30,6 +33,8 @@ Field checks and sending for an inquiry live in `src/logic/contacts/`. Personal 
 | 503    | `not_configured`    | `INQUIRY_WEBHOOK_URL` missing or empty                       |
 | 504    | `delivery_timeout`  | Webhook POST timed out                                       |
 
-Successful accept returns **200** with `accepted` (honeypot bots may also get a success-shaped response without delivery).
+Successful accept returns **200** with `accepted` (honeypot bots may also get a
+success-shaped response without delivery).
 
-A broader error-type list and user-facing message catalog for UI copy remain open; do not invent parallel status maps outside Logic.
+A broader error-type list and user-facing message catalog for UI copy remain
+open; do not invent parallel status maps outside Logic.

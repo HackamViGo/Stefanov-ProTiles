@@ -2,8 +2,10 @@
  * @file validates home-related Data JSON before mapping.
  */
 
+import type { HomePageViewModel } from "../../contracts/home/homePage";
+import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
 import { parseCatalogItem } from "../shared/parseCatalogItem";
-import { assertNonEmptyString } from "../site/assertContentStrings";
+import { readRequiredStrings } from "../site/assertContentStrings";
 
 type TrustData = {
   sectionLabel: string;
@@ -24,65 +26,70 @@ type TestimonialsData = {
 };
 
 type HomeData = {
-  hero: {
-    label: string;
-    titleLead: string;
-    titleItalic: string;
-    text: string;
-    primaryLabel: string;
-    primaryHref: string;
-    secondaryLabel: string;
-    secondaryHref: string;
-    chip: string;
-    photoSrc: string;
-    photoAlt: string;
-  };
-  process: {
-    label: string;
-    title: string;
-    text: string;
-    photoSrc: string;
-    photoAlt: string;
+  hero: Omit<HomePageViewModel["hero"], "id">;
+  process: Omit<
+    HomePageViewModel["process"],
+    "id" | "steps" | "moreHref" | "moreLabel"
+  > & {
     moreHref: string;
     moreLabel: string;
     steps: { title: string; text: string }[];
   };
-  finalCta: {
-    label: string;
-    title: string;
-    text: string;
-    primaryLabel: string;
-    primaryHref: string;
-    secondaryLabel: string;
-    secondaryHref: string;
-  };
+  finalCta: Omit<HomePageViewModel["finalCta"], "id">;
 };
 
-function assertRecord(value: unknown, label: string): Record<string, unknown> {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`${label} must be a JSON object`);
-  }
-  return value as Record<string, unknown>;
-}
+const CTA_FIELDS = [
+  "label",
+  "title",
+  "text",
+  "primaryLabel",
+  "primaryHref",
+  "secondaryLabel",
+  "secondaryHref",
+] as const;
+
+const HERO_FIELDS = [
+  "label",
+  "titleLead",
+  "titleItalic",
+  "text",
+  "primaryLabel",
+  "primaryHref",
+  "secondaryLabel",
+  "secondaryHref",
+  "chip",
+  "photoSrc",
+  "photoAlt",
+] as const;
+
+const PROCESS_FIELDS = [
+  "label",
+  "title",
+  "text",
+  "photoSrc",
+  "photoAlt",
+  "moreHref",
+  "moreLabel",
+] as const;
 
 function parseTitleTextPoint(
   raw: unknown,
   path: string,
 ): { title: string; text: string } {
-  const record = assertRecord(raw, path);
-  assertNonEmptyString(record["title"], `${path}.title`);
-  assertNonEmptyString(record["text"], `${path}.text`);
-  return { title: record["title"], text: record["text"] };
+  return readRequiredStrings(assertJsonRecord(raw, path), path, [
+    "title",
+    "text",
+  ] as const);
 }
 
 function parseQuoteSource(
   raw: unknown,
   path: string,
 ): { quote: string; source: string } {
-  const record = assertRecord(raw, path);
-  assertNonEmptyString(record["quote"], `${path}.quote`);
-  assertNonEmptyString(record["source"], `${path}.source`);
-  return { quote: record["quote"], source: record["source"] };
+  return readRequiredStrings(assertJsonRecord(raw, path), path, [
+    "quote",
+    "source",
+  ] as const);
 }
 
 /**
@@ -93,18 +100,17 @@ function parseQuoteSource(
  * @throws {Error} When required fields are invalid.
  */
 export function parseTrustData(raw: unknown): TrustData {
-  const record = assertRecord(raw, "trust-points.json");
-  assertNonEmptyString(
-    record["sectionLabel"],
-    "trust-points.json sectionLabel",
-  );
+  const record = assertJsonRecord(raw, "trust-points.json");
+  const { sectionLabel } = readRequiredStrings(record, "trust-points.json", [
+    "sectionLabel",
+  ] as const);
   if (!Array.isArray(record["points"])) {
     throw new Error("trust-points.json points must be an array");
   }
   const points = record["points"].map((entry, index) =>
     parseTitleTextPoint(entry, `trust-points.json points[${String(index)}]`),
   );
-  return { sectionLabel: record["sectionLabel"], points };
+  return { sectionLabel, points };
 }
 
 /**
@@ -115,23 +121,19 @@ export function parseTrustData(raw: unknown): TrustData {
  * @throws {Error} When required fields or item rows are invalid.
  */
 export function parseProjectsData(raw: unknown): ProjectsData {
-  assertRecord(raw, "projects.json");
-  const record = raw as Record<string, unknown>;
-  assertNonEmptyString(record["sectionLabel"], "projects.json sectionLabel");
-  assertNonEmptyString(record["title"], "projects.json title");
-  assertNonEmptyString(record["emptyMessage"], "projects.json emptyMessage");
+  const record = assertJsonRecord(raw, "projects.json");
+  const strings = readRequiredStrings(record, "projects.json", [
+    "sectionLabel",
+    "title",
+    "emptyMessage",
+  ] as const);
   if (!Array.isArray(record["items"])) {
     throw new Error("projects.json items must be an array");
   }
   const items = record["items"].map((entry, index) =>
     parseCatalogItem(entry, `projects.json items[${String(index)}]`),
   );
-  return {
-    sectionLabel: record["sectionLabel"],
-    title: record["title"],
-    emptyMessage: record["emptyMessage"],
-    items,
-  };
+  return { ...strings, items };
 }
 
 /**
@@ -142,109 +144,38 @@ export function parseProjectsData(raw: unknown): ProjectsData {
  * @throws {Error} When required fields are invalid.
  */
 export function parseTestimonialsData(raw: unknown): TestimonialsData {
-  const record = assertRecord(raw, "testimonials.json");
-  assertNonEmptyString(
-    record["sectionLabel"],
-    "testimonials.json sectionLabel",
-  );
-  assertNonEmptyString(record["title"], "testimonials.json title");
+  const record = assertJsonRecord(raw, "testimonials.json");
+  const strings = readRequiredStrings(record, "testimonials.json", [
+    "sectionLabel",
+    "title",
+  ] as const);
   if (!Array.isArray(record["items"])) {
     throw new Error("testimonials.json items must be an array");
   }
   const items = record["items"].map((entry, index) =>
     parseQuoteSource(entry, `testimonials.json items[${String(index)}]`),
   );
-  return {
-    sectionLabel: record["sectionLabel"],
-    title: record["title"],
-    items,
-  };
+  return { ...strings, items };
 }
 
-function parseCtaBlock(
-  raw: unknown,
-  path: string,
-): {
-  label: string;
-  title: string;
-  text: string;
-  primaryLabel: string;
-  primaryHref: string;
-  secondaryLabel: string;
-  secondaryHref: string;
-} {
-  const record = assertRecord(raw, path);
-  assertNonEmptyString(record["label"], `${path}.label`);
-  assertNonEmptyString(record["title"], `${path}.title`);
-  assertNonEmptyString(record["text"], `${path}.text`);
-  assertNonEmptyString(record["primaryLabel"], `${path}.primaryLabel`);
-  assertNonEmptyString(record["primaryHref"], `${path}.primaryHref`);
-  assertNonEmptyString(record["secondaryLabel"], `${path}.secondaryLabel`);
-  assertNonEmptyString(record["secondaryHref"], `${path}.secondaryHref`);
-  return {
-    label: record["label"],
-    title: record["title"],
-    text: record["text"],
-    primaryLabel: record["primaryLabel"],
-    primaryHref: record["primaryHref"],
-    secondaryLabel: record["secondaryLabel"],
-    secondaryHref: record["secondaryHref"],
-  };
+function parseCtaBlock(raw: unknown, path: string): HomeData["finalCta"] {
+  return readRequiredStrings(assertJsonRecord(raw, path), path, CTA_FIELDS);
 }
 
 function parseHero(raw: unknown, path: string): HomeData["hero"] {
-  const record = assertRecord(raw, path);
-  assertNonEmptyString(record["label"], `${path}.label`);
-  assertNonEmptyString(record["titleLead"], `${path}.titleLead`);
-  assertNonEmptyString(record["titleItalic"], `${path}.titleItalic`);
-  assertNonEmptyString(record["text"], `${path}.text`);
-  assertNonEmptyString(record["primaryLabel"], `${path}.primaryLabel`);
-  assertNonEmptyString(record["primaryHref"], `${path}.primaryHref`);
-  assertNonEmptyString(record["secondaryLabel"], `${path}.secondaryLabel`);
-  assertNonEmptyString(record["secondaryHref"], `${path}.secondaryHref`);
-  assertNonEmptyString(record["chip"], `${path}.chip`);
-  assertNonEmptyString(record["photoSrc"], `${path}.photoSrc`);
-  assertNonEmptyString(record["photoAlt"], `${path}.photoAlt`);
-  return {
-    label: record["label"],
-    titleLead: record["titleLead"],
-    titleItalic: record["titleItalic"],
-    text: record["text"],
-    primaryLabel: record["primaryLabel"],
-    primaryHref: record["primaryHref"],
-    secondaryLabel: record["secondaryLabel"],
-    secondaryHref: record["secondaryHref"],
-    chip: record["chip"],
-    photoSrc: record["photoSrc"],
-    photoAlt: record["photoAlt"],
-  };
+  return readRequiredStrings(assertJsonRecord(raw, path), path, HERO_FIELDS);
 }
 
 function parseProcess(raw: unknown, path: string): HomeData["process"] {
-  const record = assertRecord(raw, path);
-  assertNonEmptyString(record["label"], `${path}.label`);
-  assertNonEmptyString(record["title"], `${path}.title`);
-  assertNonEmptyString(record["text"], `${path}.text`);
-  assertNonEmptyString(record["photoSrc"], `${path}.photoSrc`);
-  assertNonEmptyString(record["photoAlt"], `${path}.photoAlt`);
-  assertNonEmptyString(record["moreHref"], `${path}.moreHref`);
-  assertNonEmptyString(record["moreLabel"], `${path}.moreLabel`);
+  const record = assertJsonRecord(raw, path);
+  const strings = readRequiredStrings(record, path, PROCESS_FIELDS);
   if (!Array.isArray(record["steps"])) {
     throw new Error(`${path}.steps must be an array`);
   }
   const steps = record["steps"].map((entry, index) =>
     parseTitleTextPoint(entry, `${path}.steps[${String(index)}]`),
   );
-  return {
-    label: record["label"],
-    title: record["title"],
-    text: record["text"],
-    photoSrc: record["photoSrc"],
-    photoAlt: record["photoAlt"],
-    moreHref: record["moreHref"],
-    moreLabel: record["moreLabel"],
-    steps,
-  };
+  return { ...strings, steps };
 }
 
 /**
@@ -255,7 +186,7 @@ function parseProcess(raw: unknown, path: string): HomeData["process"] {
  * @throws {Error} When required nested fields are invalid.
  */
 export function parseHomeData(raw: unknown): HomeData {
-  const record = assertRecord(raw, "home-hero.json");
+  const record = assertJsonRecord(raw, "home-hero.json");
   return {
     hero: parseHero(record["hero"], "home-hero.json hero"),
     process: parseProcess(record["process"], "home-hero.json process"),

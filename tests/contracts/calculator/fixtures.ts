@@ -227,3 +227,47 @@ export function tileChoiceFromAreaStep(): StepDefinition {
     ],
   };
 }
+
+/**
+ * Later-step priced choice used to assert early final/escape stops billing.
+ *
+ * @param stepId - Step id in the flow under test.
+ * @returns Exclusive group with catalog LATE option.
+ */
+export function latePricedChoiceStep(stepId: string): StepDefinition {
+  return {
+    id: stepId,
+    questionBg: "q2",
+    advance: "manual",
+    requiredGroups: [],
+    groups: [
+      {
+        id: "g2",
+        mode: "exclusive",
+        options: [
+          {
+            id: "lateOpt",
+            kind: "choice",
+            catalogCode: "LATE",
+            titleBg: "Late",
+          },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Builds a staircase-shaped flow wrapper for P13 billing tests.
+ *
+ * @param steps - Flow steps under test.
+ * @returns Flow definition with shared empty final copy.
+ */
+export function makeStairsFlow(steps: FlowDefinition["steps"]): FlowDefinition {
+  return {
+    id: "staircase",
+    titleBg: "stairs",
+    steps,
+    finalBg: contractEmptyFinal,
+  };
+}

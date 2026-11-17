@@ -27,6 +27,15 @@ export function Hero(props: {
   photoSrc: string;
   photoAlt: string;
 }): ReactElement {
+  const primaryAction = {
+    href: props.primaryHref,
+    label: props.primaryLabel,
+  };
+  const secondaryAction = {
+    href: props.secondaryHref,
+    label: props.secondaryLabel,
+  };
+
   return (
     <section className="hero" id={props.id}>
       <div className="hero__media">
@@ -49,11 +58,11 @@ export function Hero(props: {
         </h1>
         <p>{props.text}</p>
         <div className="hero-actions">
-          <Button href={props.primaryHref} isCta>
-            {props.primaryLabel}
+          <Button href={primaryAction.href} isCta>
+            {primaryAction.label}
           </Button>
-          <Button href={props.secondaryHref} variant="secondary">
-            {props.secondaryLabel}
+          <Button href={secondaryAction.href} variant="secondary">
+            {secondaryAction.label}
           </Button>
         </div>
       </Container>

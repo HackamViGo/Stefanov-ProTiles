@@ -18,7 +18,10 @@ applies_to:
 
 ## Gate integrity and bypass resistance — 2026-11-12
 
-Parent agent: orchestrated parallel audit slices (GATE-INV, GATE-ALLOW, GATE-REGISTRY, GATE-DETECT, GATE-EVADE, GATE-AGENT), consolidated findings, implemented fixes in-scope, re-signed test manifest (owner key on machine), verified `pnpm run check` (exit 0).
+Parent agent: orchestrated parallel audit slices (GATE-INV, GATE-ALLOW,
+GATE-REGISTRY, GATE-DETECT, GATE-EVADE, GATE-AGENT), consolidated findings,
+implemented fixes in-scope, re-signed test manifest (owner key on machine),
+verified `pnpm run check` (exit 0).
 
 ## 1. Enforcement matrix (gate inventory)
 
@@ -39,7 +42,10 @@ Parent agent: orchestrated parallel audit slices (GATE-INV, GATE-ALLOW, GATE-REG
 | `check-frontmatter-staged`      | Staged `.md` YAML                            | pre-commit only            | full-repo `check:frontmatter` manual                       |
 | `pnpm run build`                | Next production compile                      | pre-push, Vercel           | no lint/test                                               |
 
-**Parity gap (documented, not fixed in this axis):** no tracked GitHub Actions; Vercel uses `pnpm run build` only ([deployment runbook](../../../runbooks/deployment.md)). Hooks are bypassable via `--no-verify` / `pnpm install --ignore-scripts`.
+**Parity gap (documented, not fixed in this axis):** no tracked GitHub Actions;
+Vercel uses `pnpm run build` only
+([deployment runbook](../../../runbooks/deployment.md)). Hooks are bypassable
+via `--no-verify` / `pnpm install --ignore-scripts`.
 
 ## 2. Findings and disposition
 
@@ -108,27 +114,34 @@ Parent agent: orchestrated parallel audit slices (GATE-INV, GATE-ALLOW, GATE-REG
 
 ### ESC-01 — Remote gate parity (GATE-001, GATE-002, GATE-003)
 
-**Options:** (A) GitHub Actions running `pnpm run check` on PR/push; (B) Vercel build command `pnpm run check`; (C) accept local-only gates.
+**Options:** (A) GitHub Actions running `pnpm run check` on PR/push; (B) Vercel
+build command `pnpm run check`; (C) accept local-only gates.
 
-**Recommendation:** (A) + keep Vercel `build` for speed, or (B) if single pipeline preferred.
+**Recommendation:** (A) + keep Vercel `build` for speed, or (B) if single
+pipeline preferred.
 
 **Consequence of inaction:** push/deploy without lint, types, or tests.
 
 ### ESC-02 — Signed bypass allowlist (GATE-ALLOW-001)
 
-**Options:** (A) Mirror test registry (HMAC + approve script); (B) GitHub CODEOWNERS on `bypass-allowlist.json` only; (C) keep review-on-trust with stronger detector (current + orphan/note checks).
+**Options:** (A) Mirror test registry (HMAC + approve script); (B) GitHub
+CODEOWNERS on `bypass-allowlist.json` only; (C) keep review-on-trust with
+stronger detector (current + orphan/note checks).
 
-**Recommendation:** (B) short-term if no HMAC; (A) if agents land allowlist edits often.
+**Recommendation:** (B) short-term if no HMAC; (A) if agents land allowlist
+edits often.
 
 ### ESC-03 — Cursor hooks and `.cursor/rules` (GATE-AGENT-004/005)
 
-**Options:** (A) Re-enable `.cursor/hooks.json` snapshot; (B) Track minimal agent rules in git; (C) leave disabled, rely on Husky + future CI.
+**Options:** (A) Re-enable `.cursor/hooks.json` snapshot; (B) Track minimal
+agent rules in git; (C) leave disabled, rely on Husky + future CI.
 
 **Recommendation:** (C) until ESC-01 ships; then (A) optional defense-in-depth.
 
 ### ESC-04 — Full-repo frontmatter in `check:light` (GATE-006)
 
-**Options:** (A) Add `check:frontmatter` to `check:light`; (B) keep staged-only + CI doc sweep.
+**Options:** (A) Add `check:frontmatter` to `check:light`; (B) keep
+staged-only + CI doc sweep.
 
 **Recommendation:** (B) unless doc-only churn is high.
 
@@ -159,14 +172,20 @@ Parent agent: orchestrated parallel audit slices (GATE-INV, GATE-ALLOW, GATE-REG
 - Signed bypass allowlist (ESC-02).
 - Cursor hooks local-only (ESC-03).
 - LINT-004 calculator ESLint cap snapshot expansion.
-- knip `ignoreIssues` for `src/contracts/calculator/**` (documented evasion pressure).
-- Optional `TEST_REGISTRY_REQUIRE_HMAC=1` locally for owner strict mode (documented env).
+- knip `ignoreIssues` for `src/contracts/calculator/**` (documented evasion
+  pressure).
+- Optional `TEST_REGISTRY_REQUIRE_HMAC=1` locally for owner strict mode
+  (documented env).
 
 ## 7. Out of scope observations
 
-- Turbopack warning on `readContentJson` dynamic `join(process.cwd(), …)` at build time (not a gate bypass).
-- `MASTER_PROJECT_AUDIT_BACKLOG` LINT-002 frontmatter schema loading (linting axis).
+- Turbopack warning on `readContentJson` dynamic `join(process.cwd(), …)` at
+  build time (not a gate bypass).
+- `MASTER_PROJECT_AUDIT_BACKLOG` LINT-002 frontmatter schema loading (linting
+  axis).
 
 ## 8. Point-level closure
 
-All items in §2 marked **Fixed** or **Verified** were re-read in the working tree by the parent agent. Items marked **Escalation** or **Open** are intentional carry-forward with reason in §3 or §6.
+All items in §2 marked **Fixed** or **Verified** were re-read in the working
+tree by the parent agent. Items marked **Escalation** or **Open** are
+intentional carry-forward with reason in §3 or §6.

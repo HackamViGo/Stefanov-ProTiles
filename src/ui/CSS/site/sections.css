@@ -196,9 +196,13 @@
 }
 
 @media (min-width: 900px) {
-  .about-us-story__layout {
+  .about-us-story__layout,
+  .service-detail__band--text-image {
     grid-template-columns: minmax(0, 1fr) clamp(18rem, 34vw, 32rem);
     gap: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .about-us-story__layout {
     align-items: start;
   }
 
@@ -413,14 +417,18 @@
   text-align: center;
 }
 
-.about-us-story__quote p {
-  margin: 0;
+.about-us-story__quote p,
+.service-detail__mid-prompt {
   font-family: var(--font-serif);
   font-size: clamp(1.45rem, 3.2vw, 1.9rem);
   font-style: italic;
   font-weight: 500;
   line-height: 1.45;
   color: var(--color-accent-text);
+}
+
+.about-us-story__quote p {
+  margin: 0;
 }
 
 .service-detail__bullets {
@@ -458,18 +466,11 @@
 .service-detail__mid-prompt {
   margin: clamp(2.5rem, 5vw, 3.75rem) auto;
   max-width: 22rem;
-  font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 3.2vw, 1.9rem);
-  font-style: italic;
-  font-weight: 500;
-  line-height: 1.45;
   text-align: center;
-  color: var(--color-accent-text);
 }
 
 @media (min-width: 900px) {
   .service-detail__band--text-image {
-    grid-template-columns: minmax(0, 1fr) clamp(18rem, 34vw, 32rem);
     gap: clamp(2rem, 4vw, 3.5rem);
   }
 

@@ -30,7 +30,7 @@ const PACKAGE_CHECK_SCRIPTS = [
   "lint:knip",
   "lint:dup",
   "cruise",
-  "test:registry:check",
+  "check:test-assertion-floor",
   "check:bypass-annotations",
   "test:coverage",
   "check:coverage-floor",

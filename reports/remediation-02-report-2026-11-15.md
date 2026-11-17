@@ -10,7 +10,10 @@ owner: agent
 
 ## Remediation 02 — linting and formatting (2026-11-15)
 
-Parent orchestration only. **No git stage / commit / push.** `next dev` was active (PID ~743560), so full `pnpm run check` / production build were **not** run (tier 2 build deletes `.next`). Axis acceptance checks below were run by the parent.
+Parent orchestration only. **No git stage / commit / push.** `next dev` was
+active (PID ~743560), so full `pnpm run check` / production build were **not**
+run (tier 2 build deletes `.next`). Axis acceptance checks below were run by the
+parent.
 
 ## 1. What changed
 
@@ -29,7 +32,9 @@ Parent orchestration only. **No git stage / commit / push.** `next dev` was acti
 | `docs/standards/contributing.md`                                 | One-line EditorConfig pointer.                                                                              |
 | `reports/owner-actions/008-check-frontmatter-staged-repoRoot.md` | Protected staged helper still omits `repoRoot` for related.                                                 |
 
-**Untouched (verify-only):** `scripts/check-bypass-annotations.ts`, `.github/workflows/quality-gate.yml`, `docs/plan/calculator-shared-stack-optimization-plan.md`, `eslint.config.mjs`.
+**Untouched (verify-only):** `scripts/check-bypass-annotations.ts`,
+`.github/workflows/quality-gate.yml`,
+`docs/plan/calculator-shared-stack-optimization-plan.md`, `eslint.config.mjs`.
 
 ## 2. Records (original IDs)
 
@@ -38,38 +43,56 @@ Parent orchestration only. **No git stage / commit / push.** `next dev` was acti
 - **Final status:** **resolved** (with residual owner action for staged helper).
 - **Evidence (parent, 2026-11-15):**
   - `pnpm run check:frontmatter` → `checked 62 file(s), 0 failure(s)`.
-  - `pnpm exec tsx scripts/gates/frontmatter-files.ts …` → exit 0 with `{ repoRoot }`.
-  - Vitest `tests/gates/validateFrontmatter.test.ts` → 8 pass (unknown kind, bad decision id, `extraProp`, one-way related).
-  - Scratch negatives: `invalid kind "not-a-kind"`; `invalid id "ADR-12"` + `unexpected field "extraProp"`; `has no related back to docs/a.md`.
-  - No `ajv` dependency added — YAML schema subset in `scripts/frontmatter/applyJsonSchemaSubset.ts`.
-- **Residual:** `scripts/check-frontmatter-staged.ts` still calls `validateFrontmatterText` without `{ repoRoot }` → `reports/owner-actions/008-check-frontmatter-staged-repoRoot.md`.
-- **Memory:** `kb:c890b338-c18b-4ba0-aa4d-8bd2641b9e32` (runbook schema extra props).
+  - `pnpm exec tsx scripts/gates/frontmatter-files.ts …` → exit 0 with
+    `{ repoRoot }`.
+  - Vitest `tests/gates/validateFrontmatter.test.ts` → 8 pass (unknown kind, bad
+    decision id, `extraProp`, one-way related).
+  - Scratch negatives: `invalid kind "not-a-kind"`; `invalid id "ADR-12"` +
+    `unexpected field "extraProp"`; `has no related back to docs/a.md`.
+  - No `ajv` dependency added — YAML schema subset in
+    `scripts/frontmatter/applyJsonSchemaSubset.ts`.
+- **Residual:** `scripts/check-frontmatter-staged.ts` still calls
+  `validateFrontmatterText` without `{ repoRoot }` →
+  `reports/owner-actions/008-check-frontmatter-staged-repoRoot.md`.
+- **Memory:** `kb:c890b338-c18b-4ba0-aa4d-8bd2641b9e32` (runbook schema extra
+  props).
 
 ### LINT-003 — bypass scan skips `tests/`
 
 - **Final status:** **resolved** (verify only).
-- **Evidence:** `scripts/check-bypass-annotations.ts:9` — `SCAN_ROOTS = ["src", "scripts", "tests"]`.
+- **Evidence:** `scripts/check-bypass-annotations.ts:9` —
+  `SCAN_ROOTS = ["src", "scripts", "tests"]`.
 
 ### LINT-004 — stronger ESLint size-cap drift guard
 
 - **Final status:** **resolved**.
-- **Evidence:** `tests/gates/eslintSizeLimitsContract.test.ts` — 4 tests pass; EXPECTED tuples match live `eslint.config.mjs` and `eslint-size-limits.md`; override order `architectureRules` → calculator fn caps → Prettier; mutation copy `200`→`199` fails equality (parent re-proved extract inequality without editing working-tree eslint).
+- **Evidence:** `tests/gates/eslintSizeLimitsContract.test.ts` — 4 tests pass;
+  EXPECTED tuples match live `eslint.config.mjs` and `eslint-size-limits.md`;
+  override order `architectureRules` → calculator fn caps → Prettier; mutation
+  copy `200`→`199` fails equality (parent re-proved extract inequality without
+  editing working-tree eslint).
 
 ### LINT-005 — remote CI (GitHub Actions)
 
 - **Final status:** **resolved** (verify only; residual owner GitHub ruleset).
-- **Evidence:** `.github/workflows/quality-gate.yml:43` — `pnpm exec tsx scripts/gates/run.ts --tier=2`.
-- **Residual:** Branch protection / required check is an owner GitHub setting. `reports/owner-actions/003-github-quality-gate.md` is stale (workflow already matches).
+- **Evidence:** `.github/workflows/quality-gate.yml:43` —
+  `pnpm exec tsx scripts/gates/run.ts --tier=2`.
+- **Residual:** Branch protection / required check is an owner GitHub setting.
+  `reports/owner-actions/003-github-quality-gate.md` is stale (workflow already
+  matches).
 
 ### LINT-006 — historical calculator plan caps
 
 - **Final status:** **resolved** (verify only).
-- **Evidence:** `docs/plan/calculator-shared-stack-optimization-plan.md:5` `status: deprecated`; line 18 **Status: Deprecated … superseded by ADR-0001**.
+- **Evidence:** `docs/plan/calculator-shared-stack-optimization-plan.md:5`
+  `status: deprecated`; line 18 **Status: Deprecated … superseded by ADR-0001**.
 
 ### LINT-007 — EditorConfig in contributor docs
 
 - **Final status:** **resolved**.
-- **Evidence:** `rg -i editorconfig` hits in `docs/runbooks/setup.md` (body + optional extension) and `docs/standards/contributing.md`; frontmatter-files check exit 0.
+- **Evidence:** `rg -i editorconfig` hits in `docs/runbooks/setup.md` (body +
+  optional extension) and `docs/standards/contributing.md`; frontmatter-files
+  check exit 0.
 
 ## 3. Checks and tests run
 
@@ -106,11 +129,22 @@ No production deploy and no real-browser pass claimed (tooling/docs axis).
 | `tests/gates/eslintSizeLimitsContract.test.ts`                   | Any size/complexity tuple or calculator override-order drift vs doc; mutation-in-copy fails |
 | Docs EditorConfig lines                                          | Contributors see LF/indent + optional plugin                                                |
 
-**Red proofs:** vitest negatives; parent scratch `validateFrontmatterText` errors; size extract after `200`→`199` on a copy.
+**Red proofs:** vitest negatives; parent scratch `validateFrontmatterText`
+errors; size extract after `200`→`199` on a copy.
 
 ## 6. Escalations
 
-1. **Protected:** `scripts/check-frontmatter-staged.ts` — ready-to-apply in `reports/owner-actions/008-check-frontmatter-staged-repoRoot.md`. **Recommend:** apply in the next owner safeguard pass so pre-commit related matches tier 0/full.
-2. **GitHub ruleset** for LINT-005 — **Recommend:** mark the quality-gate workflow as a required status check.
-3. **No new dependency:** `ajv` was **not** added (axis 09 unused). Schema subset is enough for current YAML schemas.
-4. **Test registry:** LINT-004 agent already ran `TEST_REGISTRY_APPROVE_REASON="LINT-004: add eslintSizeLimitsContract gate locking all size tuples vs eslint-size-limits.md" pnpm run test:registry:approve` covering the new size-cap test; manifest includes updated `validateFrontmatter.test.ts` hash. Parent: `test:registry:check` OK.
+1. **Protected:** `scripts/check-frontmatter-staged.ts` — ready-to-apply in
+   `reports/owner-actions/008-check-frontmatter-staged-repoRoot.md`.
+   **Recommend:** apply in the next owner safeguard pass so pre-commit related
+   matches tier 0/full.
+2. **GitHub ruleset** for LINT-005 — **Recommend:** mark the quality-gate
+   workflow as a required status check.
+3. **No new dependency:** `ajv` was **not** added (axis 09 unused). Schema
+   subset is enough for current YAML schemas.
+4. **Test registry:** LINT-004 agent already ran
+   `TEST_REGISTRY_APPROVE_REASON="LINT-004: add eslintSizeLimitsContract gate
+locking all size tuples vs eslint-size-limits.md" pnpm run
+test:registry:approve`
+   covering the new size-cap test; manifest includes updated
+   `validateFrontmatter.test.ts` hash. Parent: `test:registry:check` OK.

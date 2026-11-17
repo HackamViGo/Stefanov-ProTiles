@@ -3,13 +3,7 @@
  */
 
 import type { FlowAnswers } from "./answers";
-
-function assertRecord(value: unknown, label: string): Record<string, unknown> {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`${label} must be a JSON object`);
-  }
-  return value as Record<string, unknown>;
-}
+import { assertJsonRecord } from "../shared/assertJsonRecord";
 
 function parseStringArray(raw: unknown, path: string): string[] {
   if (!Array.isArray(raw)) {
@@ -27,7 +21,7 @@ function parseStringArray(raw: unknown, path: string): string[] {
 }
 
 function parseSelected(raw: unknown, path: string): Record<string, string[]> {
-  const record = assertRecord(raw, path);
+  const record = assertJsonRecord(raw, path);
   const selected: Record<string, string[]> = {};
   for (const [key, value] of Object.entries(record)) {
     selected[key] = parseStringArray(value, `${path}.${key}`);
@@ -36,7 +30,7 @@ function parseSelected(raw: unknown, path: string): Record<string, string[]> {
 }
 
 function parseQuantities(raw: unknown, path: string): Record<string, number> {
-  const record = assertRecord(raw, path);
+  const record = assertJsonRecord(raw, path);
   const quantities: Record<string, number> = {};
   for (const [key, value] of Object.entries(record)) {
     if (typeof value !== "number" || !Number.isFinite(value)) {
@@ -51,7 +45,7 @@ function parsePrompts(
   raw: unknown,
   path: string,
 ): Record<string, "yes" | "no"> {
-  const record = assertRecord(raw, path);
+  const record = assertJsonRecord(raw, path);
   const prompts: Record<string, "yes" | "no"> = {};
   for (const [key, value] of Object.entries(record)) {
     if (value !== "yes" && value !== "no") {
@@ -70,7 +64,7 @@ function parsePrompts(
  * @throws {Error} When shape or value kinds are invalid.
  */
 export function parseFlowAnswers(raw: unknown): FlowAnswers {
-  const record = assertRecord(raw, "FlowAnswers");
+  const record = assertJsonRecord(raw, "FlowAnswers");
   return {
     selected:
       record["selected"] === undefined

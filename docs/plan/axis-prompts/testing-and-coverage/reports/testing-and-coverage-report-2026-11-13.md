@@ -10,7 +10,9 @@ owner: agent
 
 ## Testing and coverage — axis report (2026-11-13)
 
-**Status:** Fixes applied in working tree; `pnpm run check:light` verified after Playwright/e2e adjustments. Full `pnpm run check` (includes build + `test:e2e`) should be re-run locally before merge.
+**Status:** Fixes applied in working tree; `pnpm run check:light` verified after
+Playwright/e2e adjustments. Full `pnpm run check` (includes build + `test:e2e`)
+should be re-run locally before merge.
 
 ## 1. Test inventory
 
@@ -70,8 +72,11 @@ owner: agent
 
 ## 6. Out of scope observations
 
-- Turbopack warning on `readContentJson` dynamic `join(process.cwd(), …)` during build (tracing).
-- Concurrent inquiry hardening (`inquiryValidatePayload`, `deliverInquiryWebhook`) landed during axis — covered by expanding logic tests where present.
+- Turbopack warning on `readContentJson` dynamic `join(process.cwd(), …)` during
+  build (tracing).
+- Concurrent inquiry hardening (`inquiryValidatePayload`,
+  `deliverInquiryWebhook`) landed during axis — covered by expanding logic tests
+  where present.
 
 ## 7. Commands
 

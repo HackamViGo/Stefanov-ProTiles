@@ -6,6 +6,33 @@ import type { ReactElement } from "react";
 import { Button } from "../../atoms/Button";
 import { Container } from "../../atoms/Container";
 
+type DualCtaProps = {
+  className: string;
+  primaryLabel: string;
+  primaryHref: string;
+  secondaryLabel: string;
+  secondaryHref: string;
+};
+
+/**
+ * Builds the primary and secondary CTA button pair.
+ *
+ * @param actions - Wrapper class and primary/secondary labels and hrefs.
+ * @returns Button pair for section CTA actions.
+ */
+function renderDualCtaButtons(actions: DualCtaProps): ReactElement {
+  return (
+    <div className={actions.className}>
+      <Button href={actions.primaryHref} isCta>
+        {actions.primaryLabel}
+      </Button>
+      <Button href={actions.secondaryHref} variant="secondary">
+        {actions.secondaryLabel}
+      </Button>
+    </div>
+  );
+}
+
 /**
  * Renders a section CTA with primary and secondary actions.
  *
@@ -30,14 +57,13 @@ export function CtaBanner(props: {
           <h2>{props.title}</h2>
           <p>{props.text}</p>
         </div>
-        <div className="cta-panel__actions">
-          <Button href={props.primaryHref} isCta>
-            {props.primaryLabel}
-          </Button>
-          <Button href={props.secondaryHref} variant="secondary">
-            {props.secondaryLabel}
-          </Button>
-        </div>
+        {renderDualCtaButtons({
+          className: "cta-panel__actions",
+          primaryHref: props.primaryHref,
+          primaryLabel: props.primaryLabel,
+          secondaryHref: props.secondaryHref,
+          secondaryLabel: props.secondaryLabel,
+        })}
       </Container>
     </section>
   );

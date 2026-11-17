@@ -4,15 +4,7 @@
 
 import type { PrivacyPolicyPageViewModel } from "../../contracts/privacy-policy/privacyPolicyPage";
 import { assertNonEmptyString } from "../site/assertContentStrings";
-
-function assertRecord(
-  value: unknown,
-  label: string,
-): asserts value is Record<string, unknown> {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`${label} must be a JSON object`);
-  }
-}
+import { assertIsJsonRecord } from "../../contracts/shared/assertJsonRecord";
 
 /**
  * Parses privacy-policy.json after required-field checks.
@@ -24,7 +16,7 @@ function assertRecord(
 export function parsePrivacyPolicyData(
   raw: unknown,
 ): Pick<PrivacyPolicyPageViewModel, "paragraphs"> {
-  assertRecord(raw, "privacy-policy.json");
+  assertIsJsonRecord(raw, "privacy-policy.json");
   const paragraphsRaw = raw["paragraphs"];
   if (!Array.isArray(paragraphsRaw)) {
     throw new Error("privacy-policy.json paragraphs must be an array");

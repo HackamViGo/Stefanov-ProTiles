@@ -10,4 +10,6 @@ owner: human
 
 ## Documentation
 
-Canonical axis prompt lives in the chat that launched this run. Objective: make project documentation accurate, minimal, navigable, and kept in sync with the code, with agent instructions agents can trust. Reports go under `reports/`.
+Canonical axis prompt lives in the chat that launched this run. Objective: make
+project documentation accurate, minimal, navigable, and kept in sync with the
+code, with agent instructions agents can trust. Reports go under `reports/`.

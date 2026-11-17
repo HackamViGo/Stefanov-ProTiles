@@ -23,13 +23,21 @@ related:
 
 ## Tree
 
-What **belongs** in each folder — not a live file list. Route paths and JSON paths are canonical in [`project.config.json`](project.config.json).
+What **belongs** in each folder — not a live file list. Route paths and JSON
+paths are canonical in [`project.config.json`](project.config.json).
 
-Canonical columns per [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md): **UI** (`src/ui/`, `src/app/`), **Logic** (`src/logic/`), **Contracts** (`src/contracts/`), **Data** (`content/`). Docs in `docs/`. Scripts in `scripts/`. Static assets in `public/`. Look and feel in `DESIGN-SYSTEM.md`.
+Canonical columns per
+[ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md): **UI**
+(`src/ui/`, `src/app/`), **Logic** (`src/logic/`), **Contracts**
+(`src/contracts/`), **Data** (`content/`). Docs in `docs/`. Scripts in
+`scripts/`. Static assets in `public/`. Look and feel in `DESIGN-SYSTEM.md`.
 
-The page is the seam. It calls Logic (which reads Data) and fills the template. Logic reads Data and does not paint a screen. An atom, molecule, organism, and template do not read Data and do not call Logic.
+The page is the seam. It calls Logic (which reads Data) and fills the template.
+Logic reads Data and does not paint a screen. An atom, molecule, organism, and
+template do not read Data and do not call Logic.
 
-Excluded from this tree: `node_modules/`, `.next/`, `.git/`, coverage and build caches.
+Excluded from this tree: `node_modules/`, `.next/`, `.git/`, coverage and build
+caches.
 
 ```text
 .
@@ -95,11 +103,13 @@ Excluded from this tree: `node_modules/`, `.next/`, `.git/`, coverage and build 
 | `src/theme/**`            | `src/ui/CSS/**`         |
 | `src/app/page.tsx` (home) | `src/app/home/page.tsx` |
 
-Details: `docs/plan/archive/src-layer-layout-refactor.md` (local snapshot, gitignored).
+Details: `docs/plan/archive/src-layer-layout-refactor.md` (local snapshot,
+gitignored).
 
 ## UI levels (same column only)
 
-Atom → molecule → organism → template → **page**. Lower levels never import higher levels. Templates do not call Logic or read Data.
+Atom → molecule → organism → template → **page**. Lower levels never import
+higher levels. Templates do not call Logic or read Data.
 
 ## Logic layout (by job, under `src/logic/`)
 
@@ -111,13 +121,20 @@ Atom → molecule → organism → template → **page**. Lower levels never imp
 
 ## Data layout (by job)
 
-Nine top-level folders under `content/` per [ADR-0002](docs/decisions/ADR-0002-content-layer-folder-layout.md). Single source for **prices**: `content/site/list-of-prices.json` (and route-owned display copy under `price-list/`).
+Nine top-level folders under `content/` per
+[ADR-0002](docs/decisions/ADR-0002-content-layer-folder-layout.md). Single
+source for **prices**: `content/site/list-of-prices.json` (and route-owned
+display copy under `price-list/`).
 
 ## Config and enforcement
 
 - Paths and routes: `project.config.json`
-- Import boundaries: `.dependency-cruiser.cjs` (single config; paths aligned with `project.config.json`)
+- Import boundaries: `.dependency-cruiser.cjs` (single config; paths aligned
+  with `project.config.json`)
 - Naming: `docs/standards/naming.md`
-- Src layer policy: [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md)
+- Src layer policy:
+  [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md)
 
-Direction inside UI: an atom does not know a molecule. A molecule uses only atoms. An organism uses atoms and molecules. A template arranges organisms. The page fills the template.
+Direction inside UI: an atom does not know a molecule. A molecule uses only
+atoms. An organism uses atoms and molecules. A template arranges organisms. The
+page fills the template.

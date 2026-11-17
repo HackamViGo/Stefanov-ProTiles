@@ -13,11 +13,14 @@ Two layers:
 pnpm run hooks:install
 ```
 
-Runs on `pnpm install` via `prepare`. Copies `ship-git-guard` + `agent-safeguard-guard` into `.cursor/hooks/` and writes merged `.cursor/hooks.json`.
+Runs on `pnpm install` via `prepare`. Copies `ship-git-guard` +
+`agent-safeguard-guard` into `.cursor/hooks/` and writes merged
+`.cursor/hooks.json`.
 
 ## Owner toggle (agent layer only)
 
-From repo root (interactive owner TTY + `.USER/test-registry-approve-key.txt`):
+From repo root (interactive owner TTY + owner key file under the local
+secrets dir):
 
 ```bash
 /path/to/.USER/owner-hooks.sh stop hooks   # agent off, ship on
@@ -35,11 +38,14 @@ Add to `~/.bash_aliases` after `_protiles_in_repo`:
 source "/devtools/Projects/Stefanov-ProTiles/scripts/cursor-hooks/protiles-terminal-git-guard.sh"
 ```
 
-This wraps `git` in the ProTiles tree with the same rules as the Cursor ship hook.
+This wraps `git` in the ProTiles tree with the same rules as the Cursor ship
+hook.
 
 ## Agent hooks (what runs when)
 
-All state lives in one file, `.agent/.session.json`, keyed by `conversation_id` (parallel chats stay separate). Nothing here locks files; only the secrets and safeguard guards deny.
+All state lives in one file, `.agent/.session.json`, keyed by `conversation_id`
+(parallel chats stay separate). Nothing here locks files; only the secrets and
+safeguard guards deny.
 
 | Event                                                            | Script                                              | Behavior                                                                                                                                                                                                                                                                                                                                                                          |
 | ---------------------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -53,14 +59,30 @@ All state lives in one file, `.agent/.session.json`, keyed by `conversation_id` 
 | `subagentStop`                                                   | `agent-subagent-stop`                               | Adds the subagent's `modified_files` to the parent chat                                                                                                                                                                                                                                                                                                                           |
 | `stop`                                                           | `agent-stop`                                        | Gate tier 1 on edited files that still exist (deleted ones are pruned), then pending failed scripts, then at most one reminder per topic per chat (below)                                                                                                                                                                                                                         |
 
-**Trap:** `pkill -f` matching `pnpm run` / `next` sticky-fails script `dev` → kill by PID; clear session `failures.dev` then stub-`next` `pnpm run 'dev'` exit 0 without ELIFECYCLE (`|| true` is not enough) (kb:e5e97119-aa2c-4065-b5e9-96a62ec78b7f).
+**Trap:** `pkill -f` matching `pnpm run` / `next` sticky-fails script `dev` →
+kill by PID; clear session `failures.dev` then stub-`next` `pnpm run 'dev'` exit
+0 without ELIFECYCLE (`|| true` is not enough)
+(kb:e5e97119-aa2c-4065-b5e9-96a62ec78b7f).
+
+**Incident:** sticky manual test-inventory approve / owner-key
+merry-go-round → owner removed that approve path and hash manifest; gate is
+now `check:test-assertion-floor` (it/expect must not drop vs HEAD)
+(kb:100abbc5-d33b-485f-974c-3d6cd0432a43).
 
 **Stop reminders** (each sent once per chat, silent otherwise):
 
-- **save:** a type, test or build failure (`lint:types`, `test*`, `build*`, `check`, or tier-1 `tsc`/`vitest`) happened in this chat; lint/format failures do not count, no memory was saved (`save_learning` / `update_learning`), and `search_knowledge` was not called or found nothing. Names the README(s) of the edited folders for the Incident/Trap line (`kb:<id>`).
-- **archive:** an active task is `completed`/`failed`/`closed`, and this chat edited one of its `files`.
+- **save:** a type, test or build failure (`lint:types`, `test*`, `build*`,
+  `check`, or tier-1 `tsc`/`vitest`) happened in this chat; lint/format failures
+  do not count, no memory was saved (`save_learning` / `update_learning`), and
+  `search_knowledge` was not called or found nothing. Names the README(s) of the
+  edited folders for the Incident/Trap line (`kb:<id>`).
+- **archive:** an active task is `completed`/`failed`/`closed`, and this chat
+  edited one of its `files`.
 
-Subagents: their hooks fire under their own conversation id and they do have MCP. `subagentStop` copies their edits (`modified_files`, else their own session's `edited`/`touched`) into the parent's state; the raw payload keys land in `.agent/.subagent-last.json` for debugging.
+Subagents: their hooks fire under their own conversation id and they do have
+MCP. `subagentStop` copies their edits (`modified_files`, else their own
+session's `edited`/`touched`) into the parent's state; the raw payload keys land
+in `.agent/.subagent-last.json` for debugging.
 
 ## Manifests
 
@@ -69,4 +91,8 @@ Subagents: their hooks fire under their own conversation id and they do have MCP
 
 ## Quality gates
 
-Path→check tiers live in `scripts/gates/` (see [gates/README.md](../gates/README.md)). Agent stop / postToolUse call `tsx scripts/gates/run.ts`. Install still copies only ship + safeguard into `.cursor/hooks/`; other agent hook scripts remain local under `.cursor/hooks/` until a future track-all install.
+Path→check tiers live in `scripts/gates/` (see
+[gates/README.md](../gates/README.md)). Agent stop / postToolUse call
+`tsx scripts/gates/run.ts`. Install still copies only ship + safeguard into
+`.cursor/hooks/`; other agent hook scripts remain local under `.cursor/hooks/`
+until a future track-all install.

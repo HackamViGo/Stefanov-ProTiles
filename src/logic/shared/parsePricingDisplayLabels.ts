@@ -6,6 +6,7 @@ import { assertNonEmptyString } from "../site/assertContentStrings";
 import type { PricingDisplayLabels } from "./pricingDisplayLabels";
 import { parsePricingOfferBadges } from "./parsePricingOfferBadges";
 import { PRICING_SECTION_ORDER } from "./pricingTypes";
+import { assertIsJsonRecord } from "../../contracts/shared/assertJsonRecord";
 
 const UNIT_KEYS = ["m2", "linear_m", "item", "cm", "fixed", "percent"] as const;
 
@@ -21,15 +22,6 @@ const CATALOG_KEYS = [
   "perUnitSeparator",
 ] as const;
 
-function assertRecord(
-  value: unknown,
-  label: string,
-): asserts value is Record<string, unknown> {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`${label} must be a JSON object`);
-  }
-}
-
 /**
  * Validates a string map under {@link assertNonEmptyString}.
  *
@@ -43,7 +35,7 @@ function parseStringMap(
   path: string,
   keys: readonly string[],
 ): Record<string, string> {
-  assertRecord(raw, path);
+  assertIsJsonRecord(raw, path);
   const record = raw;
   const out: Record<string, string> = {};
   for (const key of keys) {
@@ -61,7 +53,7 @@ function parseStringMap(
  * @returns Display labels for catalog formatters.
  */
 export function parsePricingDisplayLabels(raw: unknown): PricingDisplayLabels {
-  assertRecord(raw, "pricing-display-labels.json");
+  assertIsJsonRecord(raw, "pricing-display-labels.json");
   const root = raw;
 
   const units = parseStringMap(
@@ -75,7 +67,7 @@ export function parsePricingDisplayLabels(raw: unknown): PricingDisplayLabels {
     CATALOG_KEYS,
   ) as PricingDisplayLabels["catalog"];
 
-  assertRecord(
+  assertIsJsonRecord(
     root["sectionLabels"],
     "pricing-display-labels.json sectionLabels",
   );

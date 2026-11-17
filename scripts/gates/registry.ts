@@ -189,7 +189,6 @@ export const CHECKS: GateCheck[] = [
       "pnpm",
       "exec",
       "eslint",
-      "--cache",
       "--max-warnings",
       "0",
       ...files.filter((f) => isLintableSourcePath(f) && isEslintPath(f)),
@@ -208,7 +207,6 @@ export const CHECKS: GateCheck[] = [
       "pnpm",
       "exec",
       "stylelint",
-      "--cache",
       "--allow-empty-input",
       "--max-warnings",
       "0",
@@ -222,17 +220,24 @@ export const CHECKS: GateCheck[] = [
   },
   {
     id: "json-parse",
-    command: ["node", "--eval", "void 0"],
-    fileCommand: (files) => [
-      "node",
-      "--input-type=module",
-      "--eval",
-      `import fs from "node:fs"; for (const f of ${JSON.stringify(files)}) { JSON.parse(fs.readFileSync(f, "utf8")); }`,
-    ],
-    pathMatch: (p) => p.startsWith("content/") && p.endsWith(".json"),
-    tiers: ["0"],
-    tier0Only: true,
-    costSec: 0.1,
+    script: "check:json-parse",
+    command: ["pnpm", "run", "check:json-parse"],
+    fileCommand: (files) => {
+      const targets = files.filter(
+        (p) =>
+          (p.endsWith(".json") || p.endsWith(".jsonc")) &&
+          isLintableSourcePath(p),
+      );
+      if (targets.length === 0) return [];
+      // Full-repo checker (strict JSON + JSONC strip) — avoid naive JSON.parse on tsconfig.
+      return ["pnpm", "run", "check:json-parse"];
+    },
+    pathMatch: (p) =>
+      (p.endsWith(".json") || p.endsWith(".jsonc")) && isLintableSourcePath(p),
+    tiers: ["0", "1", "2"],
+    alwaysTier2: true,
+    tier2Group: "g1",
+    costSec: 0.2,
   },
   {
     id: "markdownlint",
@@ -402,10 +407,10 @@ export const CHECKS: GateCheck[] = [
     script: "cruise",
     command: ["pnpm", "run", "cruise"],
     pathMatch: (p) =>
-      p.startsWith("src/app/") ||
-      p.startsWith("src/logic/") ||
-      p.startsWith("src/contracts/") ||
-      p.startsWith("src/ui/"),
+      p.startsWith("src/") ||
+      p.startsWith("tests/") ||
+      p.startsWith("scripts/") ||
+      /\.config\.ts$/.test(p),
     tiers: ["1", "2"],
     alwaysTier2: true,
     tier2Group: "g2",
@@ -496,10 +501,50 @@ export const CHECKS: GateCheck[] = [
     costSec: 0.26,
   },
   {
-    id: "registry",
-    script: "test:registry:check",
-    command: ["pnpm", "run", "test:registry:check"],
-    pathMatch: (p) => p.startsWith("tests/") || p.includes("manifest.lock"),
+    id: "secrets",
+    script: "check:secrets",
+    command: ["pnpm", "run", "check:secrets"],
+    pathMatch: () => false,
+    tiers: ["2"],
+    alwaysTier2: true,
+    tier2Group: "g1",
+    costSec: 0.4,
+  },
+  {
+    id: "editorconfig",
+    script: "check:editorconfig",
+    command: ["pnpm", "run", "check:editorconfig"],
+    pathMatch: () => false,
+    tiers: ["2"],
+    alwaysTier2: true,
+    tier2Group: "g1",
+    costSec: 0.4,
+  },
+  {
+    id: "actionlint",
+    script: "check:actionlint",
+    command: ["pnpm", "run", "check:actionlint"],
+    pathMatch: (p) => p.startsWith(".github/workflows/"),
+    tiers: ["1", "2"],
+    alwaysTier2: true,
+    tier2Group: "g1",
+    costSec: 1.5,
+  },
+  {
+    id: "commitlint",
+    script: "check:commitlint",
+    command: ["pnpm", "run", "check:commitlint"],
+    pathMatch: () => false,
+    tiers: ["2"],
+    alwaysTier2: true,
+    tier2Group: "g1",
+    costSec: 0.3,
+  },
+  {
+    id: "test-assertion-floor",
+    script: "check:test-assertion-floor",
+    command: ["pnpm", "run", "check:test-assertion-floor"],
+    pathMatch: (p) => p.startsWith("tests/"),
     tiers: ["1", "2"],
     alwaysTier2: true,
     tier2Group: "g1",
@@ -558,7 +603,7 @@ export const LEGACY_CHECK_LIGHT_IDS = [
   "knip",
   "jscpd",
   "cruise",
-  "registry",
+  "test-assertion-floor",
   "bypass",
   "test-coverage",
   "coverage-floor",
@@ -578,6 +623,11 @@ export const TIER2_EXTRA_IDS = [
   "frontmatter",
   "audit-localize",
   "audit-design-tokens",
+  "json-parse",
+  "secrets",
+  "editorconfig",
+  "actionlint",
+  "commitlint",
   "build",
   "e2e",
 ] as const;

@@ -3,10 +3,10 @@
  */
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join, relative } from "node:path";
 
 import { PAGE_SLUGS } from "./architecture/pageSlugs";
+import { runCheckMain, invokeIfCli } from "./cli/runCheckCli";
 
 function appRoot(repoRoot: string): string {
   return join(repoRoot, "src", "app");
@@ -216,19 +216,9 @@ export function assertTemplateRoutes(repoRoot: string = process.cwd()): void {
 }
 
 function main(): void {
-  try {
+  runCheckMain("check-template-routes: OK\n", () => {
     assertTemplateRoutes();
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    console.error(message);
-    process.exit(1);
-  }
-  process.stderr.write("check-template-routes: OK\n");
+  });
 }
 
-const isCliEntry =
-  process.argv[1] !== undefined &&
-  resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1]);
-if (isCliEntry) {
-  main();
-}
+invokeIfCli(import.meta.url, main);

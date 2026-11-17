@@ -3,10 +3,10 @@
  */
 
 import { existsSync, readdirSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
 import { PAGE_SLUGS } from "./architecture/pageSlugs";
+import { invokeIfCli, runCheckMain } from "./cli/runCheckCli";
 
 function fail(message: string): never {
   throw new Error(`check-app-routes: ${message}`);
@@ -46,19 +46,9 @@ export function assertAppRouteLayout(repoRoot: string = process.cwd()): void {
 }
 
 function main(): void {
-  try {
+  runCheckMain("check-app-routes: OK\n", () => {
     assertAppRouteLayout();
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    console.error(message);
-    process.exit(1);
-  }
-  process.stderr.write("check-app-routes: OK\n");
+  });
 }
 
-const isCliEntry =
-  process.argv[1] !== undefined &&
-  resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1]);
-if (isCliEntry) {
-  main();
-}
+invokeIfCli(import.meta.url, main);

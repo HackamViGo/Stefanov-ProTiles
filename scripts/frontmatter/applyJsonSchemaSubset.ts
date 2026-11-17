@@ -83,12 +83,13 @@ export function applyJsonSchemaSubset(
         errors.push(`invalid ${label} "${data}" (pattern ${schema.pattern})`);
       }
     }
-    if (schema.const !== undefined && data !== schema.const) {
-      errors.push(`field "${label}" must be ${JSON.stringify(schema.const)}`);
-    }
-    if (schema.enum !== undefined && !schema.enum.includes(data)) {
-      errors.push(`invalid ${label} "${data}"`);
-    }
+    pushConstEnumErrors(
+      errors,
+      label,
+      data,
+      schema,
+      (value) => `"${String(value)}"`,
+    );
     return errors;
   }
 
@@ -107,12 +108,24 @@ export function applyJsonSchemaSubset(
     return errors;
   }
 
+  pushConstEnumErrors(errors, label, data, schema, (value) =>
+    JSON.stringify(value),
+  );
+
+  return errors;
+}
+
+function pushConstEnumErrors(
+  errors: string[],
+  label: string,
+  data: unknown,
+  schema: JsonSchemaSubset,
+  formatEnumValue: (value: unknown) => string,
+): void {
   if (schema.const !== undefined && data !== schema.const) {
     errors.push(`field "${label}" must be ${JSON.stringify(schema.const)}`);
   }
   if (schema.enum !== undefined && !schema.enum.includes(data)) {
-    errors.push(`invalid ${label} ${JSON.stringify(data)}`);
+    errors.push(`invalid ${label} ${formatEnumValue(data)}`);
   }
-
-  return errors;
 }

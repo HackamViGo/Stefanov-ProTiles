@@ -20,15 +20,25 @@ applies_to:
 
 ## Architecture, project rules and boundaries — 2026-11-12
 
-Parent agent: Phase 0–6 axis audit. Parallel audit slices; consolidated findings; in-scope fixes without gate weakening; parent-verified `pnpm run check` (exit 0).
+Parent agent: Phase 0–6 axis audit. Parallel audit slices; consolidated
+findings; in-scope fixes without gate weakening; parent-verified
+`pnpm run check` (exit 0).
 
 ## Executive summary
 
-The four-layer model (`content/` → `logic/` → `contracts/` → `ui/` + `app/` seam) is **coherent and enforced in `src/`**: `depcruise` reports 0 violations; eight marketing slugs stay aligned via `pageSlugs.ts`, layout scripts, and `pathListDrift` tests.
+The four-layer model (`content/` → `logic/` → `contracts/` → `ui/` + `app/`
+seam) is **coherent and enforced in `src/`**: `depcruise` reports 0 violations;
+eight marketing slugs stay aligned via `pageSlugs.ts`, layout scripts, and
+`pathListDrift` tests.
 
-Gaps were **documentation drift** (page seam wording, subpages, `contracts/shared`, agent entrypoints), **incomplete gates** (nested `page.tsx` import rules), and **optional consolidation** (calculator fragmentation is policy-driven per ADR-0001).
+Gaps were **documentation drift** (page seam wording, subpages,
+`contracts/shared`, agent entrypoints), **incomplete gates** (nested `page.tsx`
+import rules), and **optional consolidation** (calculator fragmentation is
+policy-driven per ADR-0001).
 
-This run tightened `check-template-routes` for all `app/**/page.tsx`, refreshed canonical docs/runbooks, merged project slug list logic, added `project.config` route drift test, and fixed minor contract duplication.
+This run tightened `check-template-routes` for all `app/**/page.tsx`, refreshed
+canonical docs/runbooks, merged project slug list logic, added `project.config`
+route drift test, and fixed minor contract duplication.
 
 ## 1. Layer model and enforcement
 
@@ -62,7 +72,9 @@ This run tightened `check-template-routes` for all `app/**/page.tsx`, refreshed 
 | ARCH-ROUTE-004–005 | Title key triple SSoT          | **Open** — future drift test |
 | ARCH-ROUTE-008     | `smokeSiteLoaders` manual list | **Open** — monitor           |
 
-Walk-through: adding a ninth slug still requires coordinated edits (`pageSlugs`, `contentLayoutContract`, four layout scripts, content JSON, loaders, template, page). Automated gates **catch omissions** after step 1 updates.
+Walk-through: adding a ninth slug still requires coordinated edits (`pageSlugs`,
+`contentLayoutContract`, four layout scripts, content JSON, loaders, template,
+page). Automated gates **catch omissions** after step 1 updates.
 
 ## 4. Contracts duplication
 
@@ -137,14 +149,17 @@ Walk-through: adding a ninth slug still requires coordinated edits (`pageSlugs`,
 
 ## Fixes applied (this run)
 
-1. `scripts/check-template-routes.ts` — all `page.tsx` import rules; allow `next/*`.
+1. `scripts/check-template-routes.ts` — all `page.tsx` import rules; allow
+   `next/*`.
 2. `tests/ui/templates/templateRouteContract.test.ts` — nested page contract.
 3. `tests/gates/pathListDrift.test.ts` — `project.config` top-level routes.
 4. `src/logic/projects/projectsManifestSlugs.ts` — merged slug helpers.
 5. `estimateFlowMaterialize.ts` — shared `LineDraftInput`.
 6. `loadCalculatorPage.ts` — `BRANCH_IDS`.
-7. Docs: `AGENTS.md`, `ARCHITECTURE.md`, `TREE.md`, `UI-LOGIC-DATA.md`, `add-marketing-page.md`, ADR-0003 dates, `architecture.mdc` subpages.
-8. Frontmatter fix on unrelated axis report blocking `validate-frontmatter` in `check:light`.
+7. Docs: `AGENTS.md`, `ARCHITECTURE.md`, `TREE.md`, `UI-LOGIC-DATA.md`,
+   `add-marketing-page.md`, ADR-0003 dates, `architecture.mdc` subpages.
+8. Frontmatter fix on unrelated axis report blocking `validate-frontmatter` in
+   `check:light`.
 
 ## Regression protection
 
@@ -163,7 +178,8 @@ Walk-through: adding a ninth slug still requires coordinated edits (`pageSlugs`,
 
 ## Out of scope observations
 
-- Pre-existing `typescript-strictness` report frontmatter corrected to satisfy `validate-frontmatter` (not architecture content).
+- Pre-existing `typescript-strictness` report frontmatter corrected to satisfy
+  `validate-frontmatter` (not architecture content).
 - CI/Vercel parity gaps remain in gate-integrity axis.
 
 ## Open items (not blocked)

@@ -11,7 +11,7 @@ import type { ReactElement } from "react";
  *
  * @param props - Link target, display index, title, text, and photo metadata.
  */
-export function ServiceCard(props: {
+function ServiceCard(props: {
   href: string;
   index: number;
   title: string;
@@ -42,12 +42,19 @@ export function ServiceCard(props: {
   );
 }
 
-type ServiceCardItem = {
+/** One linked card row for {@link ServiceCardsGrid}. */
+export type ServiceCardItem = {
+  /** Destination URL. */
   href: string;
+  /** Stable display key / number label. */
   number: string;
+  /** Card title. */
   title: string;
+  /** Short supporting line. */
   text: string;
+  /** Photo path under public/. */
   photoSrc: string;
+  /** Accessible photo description. */
   photoAlt: string;
 };
 

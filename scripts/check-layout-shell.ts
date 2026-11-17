@@ -3,8 +3,8 @@
  */
 
 import { existsSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { runCheckMain, invokeIfCli } from "./cli/runCheckCli";
 
 const LAYOUT_PATH = join("src", "app", "layout.tsx");
 
@@ -112,19 +112,9 @@ export function assertLayoutShell(): void {
 }
 
 function main(): void {
-  try {
+  runCheckMain("check-layout-shell: OK\n", () => {
     assertLayoutShell();
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    console.error(message);
-    process.exit(1);
-  }
-  process.stderr.write("check-layout-shell: OK\n");
+  });
 }
 
-const isCliEntry =
-  process.argv[1] !== undefined &&
-  resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1]);
-if (isCliEntry) {
-  main();
-}
+invokeIfCli(import.meta.url, main);

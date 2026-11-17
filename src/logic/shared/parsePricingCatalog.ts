@@ -4,6 +4,7 @@
 
 import type { StairsPricingRules } from "../../contracts/calculator/catalog";
 import { assertNonEmptyString } from "../site/assertContentStrings";
+import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
 import type {
   CatalogItem,
   LaborPriceKind,
@@ -29,13 +30,6 @@ const LABOR_PRICE_KINDS = [
   "included_in_package",
 ] as const satisfies readonly LaborPriceKind[];
 
-function assertRecord(value: unknown, label: string): Record<string, unknown> {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`${label} must be a JSON object`);
-  }
-  return value as Record<string, unknown>;
-}
-
 function isCatalogUnit(value: string): value is CatalogItem["unit"] {
   return (CATALOG_UNITS as readonly string[]).includes(value);
 }
@@ -56,7 +50,7 @@ function assertFiniteNumber(value: unknown, path: string): number {
 }
 
 function parsePricingCatalogItem(raw: unknown, path: string): CatalogItem {
-  const record = assertRecord(raw, path);
+  const record = assertJsonRecord(raw, path);
   assertNonEmptyString(record["code"], `${path}.code`);
   assertNonEmptyString(record["titleBg"], `${path}.titleBg`);
   const unitRaw = record["unit"];
@@ -102,12 +96,12 @@ function parseStairsPricingRules(
   raw: unknown,
   path: string,
 ): StairsPricingRules {
-  const record = assertRecord(raw, path);
+  const record = assertJsonRecord(raw, path);
   const minimumBillableMetersPerTread = assertFiniteNumber(
     record["minimumBillableMetersPerTread"],
     `${path}.minimumBillableMetersPerTread`,
   );
-  const shapeRecord = assertRecord(
+  const shapeRecord = assertJsonRecord(
     record["shapeSurchargePercent"],
     `${path}.shapeSurchargePercent`,
   );
@@ -135,7 +129,7 @@ function parsePricingRules(
   raw: unknown,
   path: string,
 ): PricingCatalog["pricingRules"] {
-  const record = assertRecord(raw, path);
+  const record = assertJsonRecord(raw, path);
   if (record["stairs"] === undefined) {
     return undefined;
   }
@@ -152,7 +146,7 @@ function parsePricingRules(
  * @throws {Error} When required fields or item rows are invalid.
  */
 export function parsePricingCatalog(raw: unknown): PricingCatalog {
-  const record = assertRecord(raw, "list-of-prices.json");
+  const record = assertJsonRecord(raw, "list-of-prices.json");
   assertNonEmptyString(
     record["tariffVersion"],
     "list-of-prices.json tariffVersion",

@@ -14,11 +14,14 @@ const COPY_FILES = [
   "ship-git-guard.mjs",
   "agent-safeguard-paths.mjs",
   "agent-safeguard-guard.mjs",
+  "agent-stop-decision.mjs",
+  "agent-stop.mjs",
 ];
 
 const WRAPPERS = [
   ["ship-git-guard.sh", "ship-git-guard.mjs"],
   ["agent-safeguard-guard.sh", "agent-safeguard-guard.mjs"],
+  ["agent-stop.sh", "agent-stop.mjs"],
 ];
 
 fs.mkdirSync(destDir, { recursive: true });

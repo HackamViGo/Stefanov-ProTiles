@@ -3,13 +3,19 @@
  */
 
 import { existsSync, readdirSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join, relative } from "node:path";
 
-import { CONTRACTS_SLUG_DIRS } from "./architecture/pageSlugs";
+import {
+  CONTRACTS_EXTRA_ROOT_DIRS,
+  CONTRACTS_SLUG_DIRS,
+} from "./architecture/pageSlugs";
 import { listTypeScriptFiles } from "./listTypeScriptFiles";
+import { runCheckMain, invokeIfCli } from "./cli/runCheckCli";
 
-const SLUG_DIRS = new Set<string>(CONTRACTS_SLUG_DIRS);
+const SLUG_DIRS = new Set<string>([
+  ...CONTRACTS_SLUG_DIRS,
+  ...CONTRACTS_EXTRA_ROOT_DIRS,
+]);
 
 const FORBIDDEN_RELS = [
   join("src", "contracts", "marketingPages.ts"),
@@ -65,19 +71,9 @@ export function assertContractsLayout(repoRoot: string = process.cwd()): void {
 
 /** CLI entry (also invoked from tests for coverage). */
 export function main(): void {
-  try {
+  runCheckMain("check-contracts-layout: OK\n", () => {
     assertContractsLayout();
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    console.error(message);
-    process.exit(1);
-  }
-  process.stderr.write("check-contracts-layout: OK\n");
+  });
 }
 
-const isCliEntry =
-  process.argv[1] !== undefined &&
-  resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1]);
-if (isCliEntry) {
-  main();
-}
+invokeIfCli(import.meta.url, main);

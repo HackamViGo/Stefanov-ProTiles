@@ -20,11 +20,19 @@ applies_to:
 
 ## React and Next.js rendering and data flow — 2026-11-13
 
-Parent agent: Phases 0–6 axis audit. Parallel audit slices (S1–S7); fixes in working tree (no commit). Parent verified after `pnpm run check` (2026-11-13).
+Parent agent: Phases 0–6 axis audit. Parallel audit slices (S1–S7); fixes in
+working tree (no commit). Parent verified after `pnpm run check` (2026-11-13).
 
 ## Executive summary
 
-The public marketing surface is overwhelmingly **static/SSG**; only **`/calculator`** (query-driven category) and **`POST /api/inquiry`** opt into **dynamic** rendering. This run hardened **content FS resolution**, **branded global 404**, **invalid calculator `?category=` redirects**, **CSP alignment with theme boot**, **client-boundary gates**, **Playwright isolation from `next dev`**, and **theme hydration smoke**. Remaining work is mostly **product choice**: full calculator mid-flow URL sync, optional RSC split of site chrome, and **project deep links** when AVIF assets are missing on clone.
+The public marketing surface is overwhelmingly **static/SSG**; only
+**`/calculator`** (query-driven category) and **`POST /api/inquiry`** opt into
+**dynamic** rendering. This run hardened **content FS resolution**, **branded
+global 404**, **invalid calculator `?category=` redirects**, **CSP alignment
+with theme boot**, **client-boundary gates**, **Playwright isolation from
+`next dev`**, and **theme hydration smoke**. Remaining work is mostly **product
+choice**: full calculator mid-flow URL sync, optional RSC split of site chrome,
+and **project deep links** when AVIF assets are missing on clone.
 
 ## Production rendering map (from `next build`)
 
@@ -50,7 +58,8 @@ The public marketing surface is overwhelmingly **static/SSG**; only **`/calculat
 | S1-007 | Info     | `/api/inquiry` dynamic by design                                        | **Verified**                                                                        |
 | S1-008 | Med      | Project SSG depends on AVIF under `public/media`                        | **Escalation** — fresh clone without assets may fail build or omit slugs            |
 
-**Guards:** `tests/gates/renderingModesContract.test.ts`, `tests/logic/calculator/sanitizeCalculatorCategory.test.ts`.
+**Guards:** `tests/gates/renderingModesContract.test.ts`,
+`tests/logic/calculator/sanitizeCalculatorCategory.test.ts`.
 
 ## 2. Client component boundaries (S2)
 
@@ -103,7 +112,8 @@ The public marketing surface is overwhelmingly **static/SSG**; only **`/calculat
 | S6-004 | Low      | E2E for branded 404 + `/home` redirect                  | **Fixed** — `core-smoke.spec.ts`                                       |
 | S6-005 | Med      | `notFound()` wiring via `home/actions.ts` for depcruise | **Verified** — `loadNotFoundPageAction`                                |
 
-**Tests:** `tests/logic/site/parseNotFoundPage.test.ts`, `loadNotFoundPage.test.ts`, E2E not-found cases.
+**Tests:** `tests/logic/site/parseNotFoundPage.test.ts`,
+`loadNotFoundPage.test.ts`, E2E not-found cases.
 
 ## 7. Home route aliasing (S7)
 
@@ -150,14 +160,18 @@ The public marketing surface is overwhelmingly **static/SSG**; only **`/calculat
 
 ## Out of scope observations
 
-- Inquiry API validation and CSP header details — covered in security axis report.
+- Inquiry API validation and CSP header details — covered in security axis
+  report.
 - SEO metadata/canonical tags — SEO axis.
 - Calculator estimate tamper policy — security + owner policy.
 
 ## Final status summary
 
-- **Fixed and verified:** S1-001, S1-002, S1-005, S1-006; S2-002, S2-003; S3-001–S3-005; S4-003, S4-005; S6-001, S6-004, S6-005; S7-001, S7-002; RND-E2E-001.
-- **Verified unchanged:** S1-003, S1-004, S1-007; S2-004; S3-004; S4-004; S5-001, S5-002; S6-002; S6-003 (accepted).
+- **Fixed and verified:** S1-001, S1-002, S1-005, S1-006; S2-002, S2-003;
+  S3-001–S3-005; S4-003, S4-005; S6-001, S6-004, S6-005; S7-001, S7-002;
+  RND-E2E-001.
+- **Verified unchanged:** S1-003, S1-004, S1-007; S2-004; S3-004; S4-004;
+  S5-001, S5-002; S6-002; S6-003 (accepted).
 - **Open / monitor:** S5-003 (bundle budgets).
 - **Escalation (owner):** S1-008, S2-001, S4-001, S4-002.
 - **Documented dev quirk:** RND-DEV-001.

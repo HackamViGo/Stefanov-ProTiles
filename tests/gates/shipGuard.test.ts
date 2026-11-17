@@ -28,4 +28,10 @@ describe("ship guard patterns", () => {
   it("blocks force push", () => {
     expect(check("git push origin main --force")).toBe(1);
   });
+
+  it("blocks vercel --prod even when pnpm run check appears in the line", () => {
+    expect(check("pnpm run check && vercel --prod")).toBe(1);
+    expect(check("npx vercel --force")).toBe(1);
+    expect(check("pnpm dlx vercel --target=production")).toBe(1);
+  });
 });

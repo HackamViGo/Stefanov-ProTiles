@@ -3,6 +3,7 @@
  */
 
 import type { SiteChromeViewModel } from "../../contracts/site/siteChrome";
+import { assertIsJsonRecord } from "../../contracts/shared/assertJsonRecord";
 
 function assertNonEmptyString(
   value: unknown,
@@ -10,15 +11,6 @@ function assertNonEmptyString(
 ): asserts value is string {
   if (typeof value !== "string" || value.trim() === "") {
     throw new Error(`chrome-ui.json ${field} must be a non-empty string`);
-  }
-}
-
-function assertRecord(
-  value: unknown,
-  label: string,
-): asserts value is Record<string, unknown> {
-  if (typeof value !== "object" || value === null) {
-    throw new Error(`${label} must be a JSON object`);
   }
 }
 
@@ -47,7 +39,7 @@ type ChromeUiData = Pick<
  * @returns Chrome UI labels for header and footer.
  */
 export function parseChromeUi(raw: unknown): ChromeUiData {
-  assertRecord(raw, "chrome-ui.json");
+  assertIsJsonRecord(raw, "chrome-ui.json");
   const record = raw;
   assertNonEmptyString(record["skipToContent"], "skipToContent");
   assertNonEmptyString(record["mainNavLabel"], "mainNavLabel");
@@ -58,7 +50,7 @@ export function parseChromeUi(raw: unknown): ChromeUiData {
   assertNonEmptyString(record["themeMenuLabel"], "themeMenuLabel");
   assertNonEmptyString(record["themeChoiceLabel"], "themeChoiceLabel");
 
-  assertRecord(record["themeOptions"], "themeOptions");
+  assertIsJsonRecord(record["themeOptions"], "themeOptions");
   const themeOptions = record["themeOptions"];
   assertNonEmptyString(themeOptions["light"], "themeOptions.light");
   assertNonEmptyString(themeOptions["dark"], "themeOptions.dark");

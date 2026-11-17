@@ -11,6 +11,7 @@ import {
   contractDemoCatalog as demoCatalog,
   contractEstimateLabels as labels,
   demolitionWallsQuantityStep,
+  latePricedChoiceStep,
   makeFlow,
   tileChoiceFromAreaStep,
 } from "./fixtures";
@@ -224,26 +225,7 @@ describe("estimateFlow", () => {
           },
         ],
       },
-      {
-        id: "late",
-        questionBg: "q2",
-        advance: "manual",
-        requiredGroups: [],
-        groups: [
-          {
-            id: "g2",
-            mode: "exclusive",
-            options: [
-              {
-                id: "lateOpt",
-                kind: "choice",
-                catalogCode: "LATE",
-                titleBg: "Late",
-              },
-            ],
-          },
-        ],
-      },
+      latePricedChoiceStep("late"),
     ]);
     const answers: FlowAnswers = {
       selected: { g1: ["jump"], g2: ["lateOpt"] },
@@ -283,26 +265,7 @@ describe("estimateFlow", () => {
           effect: "skip_to_final",
         },
       },
-      {
-        id: "s2",
-        questionBg: "q2",
-        advance: "manual",
-        requiredGroups: [],
-        groups: [
-          {
-            id: "g2",
-            mode: "exclusive",
-            options: [
-              {
-                id: "lateOpt",
-                kind: "choice",
-                catalogCode: "LATE",
-                titleBg: "Late",
-              },
-            ],
-          },
-        ],
-      },
+      latePricedChoiceStep("s2"),
     ]);
     const answers: FlowAnswers = {
       selected: { g2: ["lateOpt"] },
