@@ -1,11 +1,100 @@
 /* Shared patterns for ship/git/deploy protection (agents + terminal). */
 
+/**
+ * Rough shell statement split. Enough to keep `rg -n pre-commit` in a later
+ * statement from poisoning an earlier `git status` (and vice versa).
+ */
+function splitShellStatements(command) {
+  return command
+    .split(/(?:&&|\|\||;|\n)+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/** Strip leading ENV=value prefixes so `HUSKY=0 git …` / `FOO=1 git commit` parse. */
+function stripLeadingEnvAssignments(statement) {
+  return statement.replace(
+    /^(?:[A-Za-z_][\w]*=(?:'[^']*'|"[^"]*"|[^\s]*)\s+)+/,
+    "",
+  );
+}
+
+/**
+ * Whitespace tokenize; keep simple quoted spans as one token.
+ * Agents rarely need nested quotes for the bypass patterns we care about.
+ */
+function tokenize(statement) {
+  const tokens = [];
+  const re = /(?:'[^']*'|"[^"]*"|\S+)/g;
+  let match;
+  while ((match = re.exec(statement)) !== null) {
+    tokens.push(match[0]);
+  }
+  return tokens;
+}
+
+/**
+ * Walk git global options; return { subcommand, argsFromSubcommand } or null.
+ * Does not treat tokens inside `pre-commit` / `check:commit` as subcommands —
+ * those never appear as standalone argv tokens after `git`.
+ */
+function parseGitInvocation(tokens) {
+  const gitIndex = tokens.findIndex(
+    (t) => t === "git" || /(?:^|\/)git$/.test(t),
+  );
+  if (gitIndex < 0) return null;
+
+  const after = tokens.slice(gitIndex + 1);
+  let i = 0;
+  while (i < after.length) {
+    const t = after[i];
+    if (!t.startsWith("-")) {
+      return {
+        subcommand: t,
+        argsFromSubcommand: after.slice(i),
+      };
+    }
+    // Global opts that take a separate value argument
+    if (
+      t === "-C" ||
+      t === "-c" ||
+      t === "--git-dir" ||
+      t === "--work-tree" ||
+      t === "--namespace"
+    ) {
+      i += 2;
+      continue;
+    }
+    i += 1;
+  }
+  return null;
+}
+
+function shortFlagClusterHasN(token) {
+  // Match `-n`, `-an`, etc. Not long opts (`--no-verify` handled separately).
+  if (!/^-[A-Za-z]+$/.test(token)) return false;
+  return token.slice(1).includes("n");
+}
+
 function skipsGitHooks(command) {
   if (/\bHUSKY\s*=\s*0\b/i.test(command)) return true;
-  if (!/\bgit\b[\s\S]*\b(commit|push)\b/i.test(command)) return false;
-  if (/--no-verify|--no-gpg-sign/i.test(command)) return true;
-  const clusters = command.match(/(?:^|\s)-(?!-)[A-Za-z]+/g) ?? [];
-  return clusters.some((token) => token.slice(1).includes("n"));
+
+  for (const raw of splitShellStatements(command)) {
+    const statement = stripLeadingEnvAssignments(raw);
+    const parsed = parseGitInvocation(tokenize(statement));
+    if (!parsed) continue;
+    if (parsed.subcommand !== "commit" && parsed.subcommand !== "push") {
+      continue;
+    }
+    const args = parsed.argsFromSubcommand;
+    if (args.some((t) => t === "--no-verify" || t === "--no-gpg-sign")) {
+      return true;
+    }
+    if (args.some((t) => shortFlagClusterHasN(t))) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function disablesHooksPath(command) {

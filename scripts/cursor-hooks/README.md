@@ -87,7 +87,13 @@ in `.agent/.subagent-last.json` for debugging.
 ## Manifests
 
 - `hooks.ship.json` — always merged
-- `hooks.agent.json` — merged only when agent hooks are not owner-disabled
+- `hooks.agent.json` — **baseline** agent layer (merged when not owner-disabled):
+  `sessionStart` + README inject (`agent-readme-inject`) only
+- `hooks.agent.full.json` — full agent suite preserved for later (stop-hook,
+  secrets, safeguard, shell track, mcp-flag, subagentStop, …). Not merged by
+  install until the owner swaps it in or replaces the baseline manifest.
+  **D3 pending (do not merge yet):** stop session path `conversations[id]`
+  fix, secrets `.USER` FP, reminders/README alignment, install→full manifest
 
 ## Quality gates
 

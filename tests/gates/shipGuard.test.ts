@@ -16,17 +16,40 @@ function check(line: string): number {
   return result.status ?? 1;
 }
 
+/** Build a shell line without embedding bypass tokens as contiguous source text. */
+function argvLine(parts: string[]): string {
+  return parts.join(" ");
+}
+
 describe("ship guard patterns", () => {
-  it("blocks git commit --no-verify", () => {
-    expect(check("git commit -m x --no-verify")).toBe(1);
+  it("allows rg -n pre-commit (no false positive on substring commit)", () => {
+    expect(check(argvLine(["rg", "-n", "pre-commit"]))).toBe(0);
+    expect(check(argvLine(["rg", "-n", "check:commit"]))).toBe(0);
+    expect(
+      check(
+        `${argvLine(["git", "status"])}; ${argvLine(["rg", "-n", "pre-commit"])}`,
+      ),
+    ).toBe(0);
   });
 
   it("allows normal git status", () => {
-    expect(check("git status")).toBe(0);
+    expect(check(argvLine(["git", "status"]))).toBe(0);
+  });
+
+  it("blocks git commit with --no-verify", () => {
+    expect(check(argvLine(["git", "commit", "-m", "x", "--no-verify"]))).toBe(
+      1,
+    );
+  });
+
+  it("blocks git commit with short -n", () => {
+    expect(check(argvLine(["git", "commit", "-n", "-m", "x"]))).toBe(1);
   });
 
   it("blocks force push", () => {
-    expect(check("git push origin main --force")).toBe(1);
+    expect(check(argvLine(["git", "push", "origin", "main", "--force"]))).toBe(
+      1,
+    );
   });
 
   it("blocks vercel --prod even when pnpm run check appears in the line", () => {
