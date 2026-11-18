@@ -4,7 +4,7 @@ id: scripts-gates
 title: "Gate registry and runner"
 status: active
 created: 2026-11-14
-updated: 2026-11-16
+updated: 2026-11-18
 owner: agent
 ---
 
@@ -53,11 +53,13 @@ pnpm exec tsx scripts/gates/run.ts --tier=2
 | 2    | pre-commit / pre-push / CI         | Everything on all files, then one build, then e2e on that build                                                                                                                                                                            |
 
 Package scripts: `pnpm run check:commit` → tier 1
-(`--git-staged --fallback-all`); Husky **pre-commit** sets `GIT_HOOK=pre-commit`
-and runs full `pnpm run check` after refusing unstaged/untracked paths;
-`pnpm run check:light` → `--profile=light` (legacy light set without
-frontmatter, full repo, no build/e2e); `pnpm run check` → tier 2 (pre-push and
-CI). `check:github-protection` is **not** part of tier 2.
+(`--git-staged --fallback-all`) for selective / agent use — **not** the Husky
+pre-commit command; Husky **pre-commit** sets `GIT_HOOK=pre-commit` and runs
+full `pnpm run check` after refusing unstaged/untracked paths; Husky
+**pre-push** and CI also run `pnpm run check`; `pnpm run check:light` →
+`--profile=light` (legacy light set without frontmatter, full repo, no
+build/e2e); `pnpm run check` → tier 2 (pre-commit, pre-push, and CI).
+`check:github-protection` is **not** part of tier 2.
 
 ## Light profile and frontmatter (GATE-006 / ESC-04 B)
 
@@ -75,7 +77,7 @@ Frontmatter still runs outside that profile:
 | Tier 0           | File-scoped `frontmatter-file` (`scripts/gates/frontmatter-files.ts`) on the edited markdown path                                                                               |
 | Tier 1, path     | Registry id `frontmatter` when a non-exempt `.md` path matches (`isMarkdownGatePath`). The command is full-repo `pnpm run check:frontmatter` (this id has no file-scoped argv). |
 | Tier 1, fallback | The same full-repo `check:frontmatter` when the file list is empty and `--fallback-all` is set (`pnpm run check:commit`)                                                        |
-| Tier 2           | Always (`pnpm run check`, pre-push and CI). `frontmatter` is in `TIER2_EXTRA_IDS`.                                                                                              |
+| Tier 2           | Always (`pnpm run check` — Husky pre-commit, pre-push, and CI). `frontmatter` is in `TIER2_EXTRA_IDS`.                                                                          |
 
 Protected Husky / GitHub workflow files must call this runner; ready-to-apply
 text lives under `reports/owner-actions/`.

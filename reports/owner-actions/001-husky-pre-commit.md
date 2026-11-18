@@ -1,27 +1,25 @@
 ---
 kind: runbook
 id: owner-action-husky-pre-commit
-title: "Owner action: update .husky/pre-commit"
-status: active
+title: "Owner action: update .husky/pre-commit (SUPERSEDED)"
+status: deprecated
 created: 2026-11-14
-updated: 2026-11-14
+updated: 2026-11-18
 owner: human
 ---
 
-## Owner action: `.husky/pre-commit`
+## Superseded 2026-11-18
 
-Agents cannot edit Husky (safeguard). Replace the file contents with:
+Do **not** apply the old tier-1 `check:commit` / `run.ts --tier=1` instructions
+from earlier drafts of this file. Live `.husky/pre-commit` already runs full
+tier 2:
 
-```bash
-pnpm exec tsx scripts/gates/run.ts --tier=1 --git-staged --fallback-all
+```sh
+GIT_HOOK=pre-commit pnpm run check
 ```
 
-**Why:** Tier 1 runs path-mapped checks in parallel from the gate registry.
-`--fallback-all` keeps a full light-equivalent set when the staged list is empty
-(manual runs). Frontmatter for staged markdown is included via the registry
-(`frontmatter` on `.md` paths); the old separate `check-frontmatter-staged` line
-is no longer needed once this is applied.
-
-**Until you apply this:** `pnpm run check:light` still runs `--profile=light`
-(full legacy light set via the same registry), so today’s hook line
-`pnpm run check:light` remains safe.
+Owner decision **D1** (2026-11-18): keep that full `pnpm run check` on
+pre-commit. Docs are aligned in task
+`.agent/tasks/active/052-docs-husky-align.json`. See
+[`scripts/gates/README.md`](../../scripts/gates/README.md) and
+[`docs/runbooks/setup.md`](../../docs/runbooks/setup.md#husky-hooks).

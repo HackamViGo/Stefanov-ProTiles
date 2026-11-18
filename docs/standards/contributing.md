@@ -4,7 +4,7 @@ id: contributing
 title: "Contributing"
 status: active
 created: 2026-11-07
-updated: 2026-11-15
+updated: 2026-11-18
 owner: human
 related:
   - ../runbooks/setup.md
@@ -44,25 +44,26 @@ Write commit messages in **English**. User-facing site copy stays in
 
 Minimum bar enforced locally:
 
-| Stage        | Command                                                                           |
-| ------------ | --------------------------------------------------------------------------------- |
-| Every commit | `pnpm run check:commit` (gate runner tier 1, staged paths; Husky **pre-commit**)  |
-| Push         | `pnpm run check` (gate runner tier 2: all checks, build, e2e; Husky **pre-push**) |
+| Stage        | Command                                                                             |
+| ------------ | ----------------------------------------------------------------------------------- |
+| Every commit | `pnpm run check` (gate runner tier 2: all checks, build, e2e; Husky **pre-commit**) |
+| Push         | `pnpm run check` (gate runner tier 2: all checks, build, e2e; Husky **pre-push**)   |
 
-Recommended before merging a feature branch: **`pnpm run check`** (tier 2: full
-gate, frontmatter, audits, one clean production build, Playwright on that
-build). `pnpm run check:light` is the lighter full-repo set without build and
-e2e.
+Recommended before merging a feature branch: **`pnpm run check`** (same tier 2
+gate as the hooks: frontmatter, audits, one clean production build, Playwright
+on that build). `pnpm run check:light` is the lighter full-repo set without
+build and e2e. `pnpm run check:commit` is tier 1 (staged paths) for selective /
+agent use — it is **not** what Husky pre-commit runs.
 
 `check:light` includes ESLint (zero warnings), **Prettier** (`format:check`),
 Stylelint + unused presentation CSS scan, plain `tsc`, **Next.js TypeScript
 plugin** (`check:next-typescript`), knip, jscpd, dependency-cruiser, test
-registry + bypass gates, Vitest layout/contract buckets with coverage
+assertion floor + bypass gates, Vitest layout/contract buckets with coverage
 (`test:coverage` + floor), TSDoc, content-layout, and src-layer placement
 scripts (see `package.json` script `check:light` and ADR-0003 enforcement).
-Staged `.md` frontmatter runs via the gate runner (`frontmatter` /
-`frontmatter-file`). On a typical dev machine, pre-commit takes on the order of
-**two minutes**, dominated by `check:next-typescript`.
+Full `check` (pre-commit / pre-push / CI) adds frontmatter, remaining audits,
+one clean `build`, and e2e. On a typical dev machine, pre-commit takes on the
+order of **three minutes**, dominated by build and `check:next-typescript`.
 
 Indentation and line endings follow the root
 [`.editorconfig`](../../.editorconfig) (2 spaces, LF); editor extensions are

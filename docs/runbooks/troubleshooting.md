@@ -4,7 +4,7 @@ id: troubleshooting
 title: "Troubleshooting"
 status: active
 created: 2026-11-07
-updated: 2026-11-15
+updated: 2026-11-18
 owner: human
 related:
   - setup.md
@@ -86,13 +86,14 @@ official ESLint 10 support (see comment in `pnpm-workspace.yaml`).
 
 ## Pre-commit hook is slow
 
-**Cause:** Husky **pre-commit** runs `pnpm run check:commit` (gate runner **tier
-1**, staged paths; falls back to all files when nothing is staged). That still
-includes heavy checks such as ESLint and `check:next-typescript` for touched
-paths.
+**Cause:** Husky **pre-commit** runs full `pnpm run check` (gate runner **tier
+2**: all checks, one clean production `build`, then Playwright e2e). It also
+refuses a dirty unstaged/untracked worktree before that gate. Expect several
+minutes on a typical machine.
 
-**Fix:** Run `pnpm run check:commit` (or `pnpm run check:light` for a full-repo
-dry run without build/e2e) before committing so the hook is a confirmation.
+**Fix:** Keep the tree clean for the commit, then run `pnpm run check` yourself
+before committing so the hook is a confirmation. `pnpm run check:light` is a
+faster full-repo dry run **without** build/e2e and does **not** match the hook.
 **Agents must never** use `--no-verify`. Humans may skip hooks only in a true
 owner-approved emergency.
 

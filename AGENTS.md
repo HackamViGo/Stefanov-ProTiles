@@ -4,7 +4,7 @@ id: agents
 title: "Agent rules"
 status: active
 created: 2026-11-04
-updated: 2026-11-15
+updated: 2026-11-18
 owner: human
 related:
   - docs/decisions/ADR-0006-knowledge-memory-protocol.md
@@ -56,6 +56,9 @@ gitignored).
 
 Use **pnpm** for this repository (`pnpm install`, `pnpm run <script>`). See
 `package.json` `packageManager` and `engines.pnpm`.
+
+**Husky:** **pre-commit** and **pre-push** both run full `pnpm run check` (tier
+2). `pnpm run check:commit` is tier 1 only — not the pre-commit hook.
 
 ## Clone reproducibility (local-only paths)
 

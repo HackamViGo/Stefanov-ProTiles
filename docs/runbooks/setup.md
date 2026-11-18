@@ -4,7 +4,7 @@ id: setup
 title: "Local development setup"
 status: active
 created: 2026-11-07
-updated: 2026-11-15
+updated: 2026-11-18
 owner: human
 applies_to: ["**"]
 related:
@@ -131,10 +131,10 @@ blocked from weakening safeguards again.
 
 ## Husky hooks
 
-| Hook           | Command                                                    | Effect                                                                                                            |
-| -------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| **pre-commit** | `pnpm run check:commit` (gate runner tier 1, staged paths) | Path-scoped checks run in parallel; all failures reported at once. Falls back to all files when nothing is staged |
-| **pre-push**   | `pnpm run check` (gate runner tier 2)                      | Everything on all files, one clean `build`, then Playwright on that build                                         |
+| Hook           | Command                                                                       | Effect                                                                                    |
+| -------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| **pre-commit** | `GIT_HOOK=pre-commit pnpm run check` (gate runner tier 2; refuses dirty tree) | Full gate on all files: checks, one clean `build`, then Playwright on that build          |
+| **pre-push**   | `pnpm run check` (gate runner tier 2)                                         | Same full gate: everything on all files, one clean `build`, then Playwright on that build |
 
 ## GitHub Actions
 
