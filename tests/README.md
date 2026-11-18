@@ -12,10 +12,18 @@
 - **Trap:** jscpd clone across audit tests on duplicated `markdownHrefPaths` →
   share `tests/audit/markdownHrefPaths.ts`
   (kb:51b54049-dc11-45af-9970-ac439537daa3).
+- **Incident:** jscpd 3/50 package deps merge + gate
+  gitInit/frontmatter clones →
+  `tests/helpers/readPackageDependencyMap.ts` + gate harness helpers
+  (kb:f6883cb8-2870-44dc-9e9e-a27eab8594d5).
 - **Incident:** jscpd calculator contract finalBg / late-step clones →
   helpers in `tests/contracts/calculator/fixtures.ts`
   (kb:08cc6ac2-f71d-484c-8483-c5bd1bd4cf73,
   kb:3efe8b28-fad0-437c-a5c6-5233e6e01b62).
+- **Incident:** jscpd parseFlow D5/D6 step/group fixture clones →
+  `manualFlowStep` / `optionsGroup` / `catalogChoiceOption` in
+  `tests/logic/calculator/fixtures.ts`
+  (kb:a1b2f2aa-67a9-490f-8eb7-0f11908914ff).
 - **Incident:** exterior zigzag image expects swapped vs content → align
   `parseServiceDetailData.test.ts` to `content/services/exterior.json`
   (kb:bbd042b1-e1a7-4d44-a6c9-398e0ee68871)

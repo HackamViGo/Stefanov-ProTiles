@@ -30,19 +30,19 @@
   "secretAllowlist": [
     {
       "file": "tests/gates/secretsScan.test.ts",
-      "line": 20,
+      "line": 15,
       "kind": "secret-aws",
       "note": "negative fixture uses AWS documented EXAMPLE access key id"
     },
     {
       "file": "tests/gates/secretsScan.test.ts",
-      "line": 30,
+      "line": 25,
       "kind": "secret-pem",
       "note": "negative fixture embeds PEM header string for scanner coverage"
     },
     {
       "file": "tests/gates/secretsScan.test.ts",
-      "line": 43,
+      "line": 38,
       "kind": "secret-aws",
       "note": "allowlist positive fixture documents EXAMPLE key with note requirement"
     },

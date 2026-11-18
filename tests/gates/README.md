@@ -18,6 +18,9 @@
   `mode: "strict"` (kb:028e3fc0-2fc2-47e7-b205-fd16f4163191)
 - **Incident:** owner removed hash-manifest approve; assertion floor vs HEAD
   replaces `test:registry:*` (kb:100abbc5-d33b-485f-974c-3d6cd0432a43)
+- **Incident:** jscpd 3/50 gitInit / frontmatter schema-seed clones across gate
+  fixtures → `gitInitTempRepo` + same-file
+  `seedRepoWithFrontmatterSchemas` (kb:f6883cb8-2870-44dc-9e9e-a27eab8594d5)
 - **Tests:** `pnpm exec vitest run tests/gates`
 
 <!-- /brief -->

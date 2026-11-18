@@ -29,6 +29,22 @@ updated: 2026-11-10
 
 const schemasDir = join(process.cwd(), "docs", "schemas");
 
+/**
+ * Seeds a temp repo with a copy of docs/schemas for frontmatter validation.
+ *
+ * @param repoRoot - Temporary repository root (already `git init`'d).
+ */
+function seedRepoWithFrontmatterSchemas(repoRoot: string): void {
+  mkdirSync(join(repoRoot, "docs", "schemas"), { recursive: true });
+  cpSync(
+    join(process.cwd(), "docs", "schemas"),
+    join(repoRoot, "docs", "schemas"),
+    {
+      recursive: true,
+    },
+  );
+}
+
 describe("validate-frontmatter", () => {
   it("passes on the live repository", () => {
     const { errors } = collectFrontmatterIssues(process.cwd());
@@ -169,14 +185,7 @@ related:
     const repoRoot = mkdtempSync(join(tmpdir(), "fm-git-scope-"));
     execFileSync("git", ["init"], { cwd: repoRoot });
     writeFileSync(join(repoRoot, ".gitignore"), "ignored/\n");
-    mkdirSync(join(repoRoot, "docs", "schemas"), { recursive: true });
-    cpSync(
-      join(process.cwd(), "docs", "schemas"),
-      join(repoRoot, "docs", "schemas"),
-      {
-        recursive: true,
-      },
-    );
+    seedRepoWithFrontmatterSchemas(repoRoot);
     writeFileSync(
       join(repoRoot, "tracked-bad.md"),
       "# tracked without frontmatter\n",
@@ -198,14 +207,7 @@ related:
   it("skips tracked markdown deleted from disk without git rm", () => {
     const repoRoot = mkdtempSync(join(tmpdir(), "fm-deleted-tracked-"));
     execFileSync("git", ["init"], { cwd: repoRoot });
-    mkdirSync(join(repoRoot, "docs", "schemas"), { recursive: true });
-    cpSync(
-      join(process.cwd(), "docs", "schemas"),
-      join(repoRoot, "docs", "schemas"),
-      {
-        recursive: true,
-      },
-    );
+    seedRepoWithFrontmatterSchemas(repoRoot);
     writeFileSync(join(repoRoot, "tracked.md"), VALID);
     execFileSync("git", ["add", "tracked.md", "docs"], { cwd: repoRoot });
     execFileSync(

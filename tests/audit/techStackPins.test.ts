@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { readPackageDependencyMap } from "../helpers/readPackageDependencyMap";
 
 const REPO_ROOT = process.cwd();
 
@@ -42,13 +43,7 @@ function pinVersionForLabel(markdown: string, label: string): string | null {
 describe("tech-stack.md pin table drift", () => {
   it("matches package.json dependency pins for every table package row", () => {
     const markdown = readTechStack();
-    const pkg = JSON.parse(
-      readFileSync(join(REPO_ROOT, "package.json"), "utf8"),
-    ) as {
-      dependencies?: Record<string, string>;
-      devDependencies?: Record<string, string>;
-    };
-    const merged = { ...pkg.dependencies, ...pkg.devDependencies };
+    const merged = readPackageDependencyMap(REPO_ROOT);
     const mismatches: string[] = [];
 
     for (const { label, packageName } of TABLE_PACKAGE_PINS) {

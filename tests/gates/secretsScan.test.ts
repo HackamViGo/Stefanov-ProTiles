@@ -5,20 +5,15 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { spawnSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import { scanSecrets } from "../../scripts/secrets-scan/scan-secrets";
-
-function gitInit(repoRoot: string): void {
-  spawnSync("git", ["init"], { cwd: repoRoot, encoding: "utf8" });
-  spawnSync("git", ["add", "-A"], { cwd: repoRoot, encoding: "utf8" });
-}
+import { gitInitTempRepo } from "./gitTempRepoHarness";
 
 describe("secrets scan", () => {
   it("flags a fake AKIA key in a tracked fixture", () => {
     const repoRoot = mkdtempSync(join(tmpdir(), "secrets-akia-"));
     writeFileSync(join(repoRoot, "leak.txt"), "key=AKIAIOSFODNN7EXAMPLE\n");
-    gitInit(repoRoot);
+    gitInitTempRepo(repoRoot);
     const findings = scanSecrets(repoRoot);
     expect(findings.some((f) => f.kind === "aws-access-key")).toBe(true);
   });
@@ -29,7 +24,7 @@ describe("secrets scan", () => {
       join(repoRoot, "id_rsa.txt"),
       "-----BEGIN RSA PRIVATE KEY-----\nMIIE\n",
     );
-    gitInit(repoRoot);
+    gitInitTempRepo(repoRoot);
     expect(scanSecrets(repoRoot).some((f) => f.kind === "private-key")).toBe(
       true,
     );
@@ -56,7 +51,7 @@ describe("secrets scan", () => {
         ],
       }),
     );
-    gitInit(repoRoot);
+    gitInitTempRepo(repoRoot);
     expect(scanSecrets(repoRoot)).toEqual([]);
   });
 });

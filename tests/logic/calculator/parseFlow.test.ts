@@ -7,7 +7,14 @@ import { describe, expect, it } from "vitest";
 import { parseFlow } from "../../../src/logic/calculator/parseFlow";
 import { buildCalculatorCatalog } from "../../../src/logic/calculator/buildCalculatorCatalog";
 import type { PricingCatalog } from "../../../src/logic/shared/pricingTypes";
-import { demoCatalog, fillerChoice, minimalFlowRaw } from "./fixtures";
+import {
+  catalogChoiceOption,
+  demoCatalog,
+  fillerChoice,
+  manualFlowStep,
+  minimalFlowRaw,
+  optionsGroup,
+} from "./fixtures";
 
 const liveCatalog = buildCalculatorCatalog(
   JSON.parse(
@@ -62,38 +69,18 @@ describe("parseFlow", () => {
   it("rejects duplicate step ids", () => {
     const raw = minimalFlowRaw({
       steps: [
-        {
-          id: "dup",
-          questionBg: "Q1",
-          advance: "manual",
-          requiredGroups: [],
-          groups: [
-            {
-              id: "g1",
-              mode: "exclusive",
-              options: [
-                { id: "a", kind: "choice", catalogCode: "B06", titleBg: "A" },
-                fillerChoice("b", "B"),
-              ],
-            },
-          ],
-        },
-        {
-          id: "dup",
-          questionBg: "Q2",
-          advance: "manual",
-          requiredGroups: [],
-          groups: [
-            {
-              id: "g2",
-              mode: "exclusive",
-              options: [
-                { id: "c", kind: "choice", catalogCode: "B06", titleBg: "C" },
-                fillerChoice("d", "D"),
-              ],
-            },
-          ],
-        },
+        manualFlowStep("dup", "Q1", [
+          optionsGroup("g1", [
+            catalogChoiceOption("a", "B06", "A"),
+            fillerChoice("b", "B"),
+          ]),
+        ]),
+        manualFlowStep("dup", "Q2", [
+          optionsGroup("g2", [
+            catalogChoiceOption("c", "B06", "C"),
+            fillerChoice("d", "D"),
+          ]),
+        ]),
       ],
     });
     expect(() => parseFlow(raw, demoCatalog)).toThrow(/duplicate step id dup/);
@@ -194,30 +181,17 @@ describe("parseFlow", () => {
   it("rejects two groups without titleBg on each group", () => {
     const raw = minimalFlowRaw({
       steps: [
-        {
-          id: "twoGroups",
-          questionBg: "Q",
-          advance: "manual",
-          requiredGroups: [],
-          groups: [
-            {
-              id: "g1",
-              mode: "exclusive",
-              options: [
-                { id: "a", kind: "choice", catalogCode: "B06", titleBg: "A" },
-                fillerChoice("b", "B"),
-              ],
-            },
-            {
-              id: "g2",
-              mode: "multiple",
-              options: [
-                { id: "c", kind: "choice", catalogCode: "B06", titleBg: "C" },
-                fillerChoice("d", "D"),
-              ],
-            },
-          ],
-        },
+        manualFlowStep("twoGroups", "Q", [
+          optionsGroup("g1", [
+            catalogChoiceOption("a", "B06", "A"),
+            fillerChoice("b", "B"),
+          ]),
+          optionsGroup(
+            "g2",
+            [catalogChoiceOption("c", "B06", "C"), fillerChoice("d", "D")],
+            "multiple",
+          ),
+        ]),
       ],
     });
     expect(() => parseFlow(raw, demoCatalog)).toThrow(/needs titleBg/);

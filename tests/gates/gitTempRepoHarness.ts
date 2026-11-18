@@ -43,6 +43,17 @@ export function gitInTempRepo(repoRoot: string, args: string[]): void {
 }
 
 /**
+ * `git init` then stage every file (`git add -A`) in a temp fixture repo.
+ *
+ * @param repoRoot - Temporary repository root.
+ * @throws When either git command exits non-zero.
+ */
+export function gitInitTempRepo(repoRoot: string): void {
+  gitInTempRepo(repoRoot, ["init"]);
+  gitInTempRepo(repoRoot, ["add", "-A"]);
+}
+
+/**
  * Commit with identity via `-c` (never writes user.* into any config).
  *
  * @param repoRoot - Temporary repository root.

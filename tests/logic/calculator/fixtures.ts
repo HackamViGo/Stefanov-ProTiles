@@ -155,6 +155,27 @@ export function fillerChoice(id: string, titleBg: string) {
 }
 
 /**
+ * Priced catalog choice option for parseFlow raw fixtures.
+ *
+ * @param id - Option id.
+ * @param catalogCode - Catalog row code.
+ * @param titleBg - Visible title copy.
+ * @returns Raw choice option with catalogCode.
+ */
+export function catalogChoiceOption(
+  id: string,
+  catalogCode: string,
+  titleBg: string,
+) {
+  return {
+    id,
+    kind: "choice" as const,
+    catalogCode,
+    titleBg,
+  };
+}
+
+/**
  * Toggle filler with a real catalog row when a choice would be decorative.
  *
  * @param id - Option id.
@@ -167,6 +188,49 @@ export function fillerToggle(id: string, titleBg: string) {
     kind: "toggle" as const,
     catalogCode: "INCL",
     titleBg,
+  };
+}
+
+type RawOption =
+  | ReturnType<typeof catalogChoiceOption>
+  | ReturnType<typeof fillerChoice>
+  | ReturnType<typeof fillerToggle>;
+
+/**
+ * Group fixture with exclusive or multiple mode.
+ *
+ * @param id - Group id.
+ * @param options - Raw options (at least two for non-measure groups).
+ * @param mode - Group selection mode.
+ * @returns Raw group object.
+ */
+export function optionsGroup(
+  id: string,
+  options: RawOption[],
+  mode: "exclusive" | "multiple" = "exclusive",
+) {
+  return { id, mode, options };
+}
+
+/**
+ * Manual-advance step with empty requiredGroups.
+ *
+ * @param id - Step id.
+ * @param questionBg - Question copy.
+ * @param groups - Raw groups for the step.
+ * @returns Raw step object.
+ */
+export function manualFlowStep(
+  id: string,
+  questionBg: string,
+  groups: ReturnType<typeof optionsGroup>[],
+) {
+  return {
+    id,
+    questionBg,
+    advance: "manual" as const,
+    requiredGroups: [] as string[],
+    groups,
   };
 }
 

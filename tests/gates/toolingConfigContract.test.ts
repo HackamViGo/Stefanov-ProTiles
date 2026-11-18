@@ -8,6 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import ts from "typescript";
+import { readPackageDependencyMap } from "../helpers/readPackageDependencyMap";
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -88,13 +89,7 @@ describe("tooling config contract", () => {
   });
 
   it("package.json direct dependencies use exact version pins", () => {
-    const pkg = JSON.parse(
-      readFileSync(join(REPO_ROOT, "package.json"), "utf8"),
-    ) as {
-      dependencies?: Record<string, string>;
-      devDependencies?: Record<string, string>;
-    };
-    const merged = { ...pkg.dependencies, ...pkg.devDependencies };
+    const merged = readPackageDependencyMap(REPO_ROOT);
     for (const [name, version] of Object.entries(merged)) {
       expect(
         version.startsWith("^") || version.startsWith("~"),
