@@ -18,6 +18,16 @@ type CalculatorCategoryCard = {
   enabled: boolean;
 };
 
+/** Final-screen layout copy from calculator-page.json. */
+export type CalculatorFinalLayoutCopy = {
+  /** Ready badge above the final offer title. */
+  readyBadgeBg: string;
+  /** Accordion summary for included lines (`{count}` in Data). */
+  includedToggleBg: string;
+  /** Accordion summary for after-visit lines (`{count}` in Data). */
+  afterToggleBg: string;
+};
+
 /** Final-screen messenger and photos copy. */
 export type CalculatorFinalChannelsCopy = {
   /** WhatsApp button label. */
@@ -74,6 +84,8 @@ type CalculatorPageCopy = {
   categories: CalculatorCategoryCard[];
   /** Direct contact labels and photo hand-off copy. */
   finalChannels: CalculatorFinalChannelsCopy;
+  /** Final offer accordion and ready-badge copy. */
+  finalLayout: CalculatorFinalLayoutCopy;
 };
 
 /** Loaded calculator page props. */

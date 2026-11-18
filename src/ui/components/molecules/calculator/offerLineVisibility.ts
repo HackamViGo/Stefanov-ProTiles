@@ -1,0 +1,49 @@
+/**
+ * @file collapse rules for sticky offer line lists.
+ */
+
+import type { EstimateLineViewModel } from "@/contracts/calculator/viewModels";
+
+/** Max visible lines before “+N more” appears (question screens). */
+export const OFFER_COLLAPSE_THRESHOLD = 6;
+
+/**
+ * Slices offer lines when the list is collapsed on question screens.
+ *
+ * @param lines - Group lines to show.
+ * @param expanded - User expanded the full list.
+ * @param finalMode - Final screen shows every line.
+ * @returns Visible lines and how many remain hidden.
+ */
+export function visibleOfferLines(
+  lines: EstimateLineViewModel[],
+  expanded: boolean,
+  finalMode: boolean,
+): { lines: EstimateLineViewModel[]; hiddenCount: number } {
+  if (finalMode || expanded || lines.length <= OFFER_COLLAPSE_THRESHOLD) {
+    return { lines, hiddenCount: 0 };
+  }
+  const shown = OFFER_COLLAPSE_THRESHOLD - 1;
+  return {
+    lines: lines.slice(0, shown),
+    hiddenCount: lines.length - shown,
+  };
+}
+
+/**
+ * Modifier class for final-screen after-visit chips layout.
+ *
+ * @param finalMode - Final offer panel.
+ * @param groupKey - Line group id.
+ * @returns BEM modifier segment or empty string.
+ */
+export function offerLinesClassName(
+  finalMode: boolean,
+  groupKey: string,
+): string {
+  const base = "calculator-offer__lines";
+  if (finalMode && groupKey === "after") {
+    return `${base} ${base}--chips`;
+  }
+  return base;
+}

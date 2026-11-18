@@ -46,6 +46,21 @@ function parseCategories(
   });
 }
 
+function parseFinalLayout(
+  record: Record<string, unknown>,
+): CalculatorPageViewModel["copy"]["finalLayout"] {
+  const block = record["finalLayout"];
+  if (typeof block !== "object" || block === null) {
+    throw new Error("calculator-page.json finalLayout must be an object");
+  }
+  const layout = block as Record<string, unknown>;
+  return {
+    readyBadgeBg: requireString(layout, "readyBadgeBg"),
+    includedToggleBg: requireString(layout, "includedToggleBg"),
+    afterToggleBg: requireString(layout, "afterToggleBg"),
+  };
+}
+
 function parseFinalChannels(
   record: Record<string, unknown>,
 ): CalculatorPageViewModel["copy"]["finalChannels"] {
@@ -95,5 +110,6 @@ export function parseCalculatorPageCopy(
     stepProgressAnnounceBg: str("stepProgressAnnounceBg"),
     categories: parseCategories(record),
     finalChannels: parseFinalChannels(record),
+    finalLayout: parseFinalLayout(record),
   };
 }

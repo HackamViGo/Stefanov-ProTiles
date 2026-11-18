@@ -4,6 +4,7 @@
 
 import type { ReactElement, ReactNode } from "react";
 import type { CalculatorPageViewModel } from "@/contracts/calculator/calculatorPage";
+import { buildOfferToggleLabels } from "@/contracts/calculator/offerToggleLabels";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
 import type {
   FlowDefinition,
@@ -182,6 +183,13 @@ export function calculatorWorkspacePanels(
               moreLinesSuffixBg={props.copy.offerMoreLinesSuffixBg}
               finalMode
               footerActions={footer}
+              groupLayout="static"
+              toggleLabels={buildOfferToggleLabels(
+                props.copy.finalLayout,
+                estimate.lines.filter((line) => line.group === "included")
+                  .length,
+                estimate.lines.filter((line) => line.group === "after").length,
+              )}
             />
           )}
         />

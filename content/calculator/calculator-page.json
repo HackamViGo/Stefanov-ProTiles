@@ -14,6 +14,11 @@
   "nextLabelBg": "Продължи",
   "offerJumpLabelBg": "Виж офертата",
   "stepProgressAnnounceBg": "Стъпка {current} от {total}",
+  "finalLayout": {
+    "readyBadgeBg": "Калкулацията е готова",
+    "includedToggleBg": "Какво включва ({count})",
+    "afterToggleBg": "Обсъждаме при оглед ({count})"
+  },
   "channelWhatsAppLabelBg": "WhatsApp",
   "channelViberLabelBg": "Viber",
   "channelPhoneLabelBg": "Обади се",
