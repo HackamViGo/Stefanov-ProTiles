@@ -3,8 +3,9 @@
  */
 "use client";
 
-import type { ReactElement, ReactNode } from "react";
+import type { ReactElement } from "react";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
+import type { CalculatorDisplayLabels } from "@/contracts/calculator/catalog";
 import type { FlowDefinition } from "@/contracts/calculator/flow";
 import { finalOfferEmptyMessageBg } from "@/contracts/calculator/finalOfferEmptyMessage";
 import type {
@@ -13,8 +14,10 @@ import type {
 } from "@/contracts/calculator/viewModels";
 import type {
   CalculatorFinalChannelsCopy,
+  CalculatorFinalLayoutCopy,
   CalculatorPageViewModel,
 } from "@/contracts/calculator/calculatorPage";
+import { CalculatorFinalOfferPanel } from "@/ui/hooks/calculator/workspace/calculatorFinalOfferPanel";
 import { useCalculatorContactChannels } from "@/ui/hooks/calculator/channels/useCalculatorContactChannels";
 import { Button } from "../../atoms/Button";
 
@@ -60,7 +63,7 @@ function ContactChooser(props: {
 /**
  * Renders the final offer screen when the wizard completes.
  *
- * @param props - Flow, estimate, labels, channels, and the offer panel slot.
+ * @param props - Flow, estimate, labels, channels, and footer actions.
  */
 export function CalculatorWorkspaceFinal(props: {
   flow: FlowViewModel;
@@ -68,12 +71,10 @@ export function CalculatorWorkspaceFinal(props: {
   answers: FlowAnswers;
   estimate: EstimateViewModel;
   moreLinesSuffixBg: string;
+  finalLayout: CalculatorFinalLayoutCopy;
   finalChannels: CalculatorFinalChannelsCopy;
   contactPhone: CalculatorPageViewModel["contactPhone"];
-  renderOfferAction: (
-    estimate: EstimateViewModel,
-    footer: ReactNode,
-  ) => ReactNode;
+  badgeLabels: CalculatorDisplayLabels["badges"];
   onRestartAction: () => void;
   onInquiryAction: () => void;
 }): ReactElement {
@@ -114,16 +115,6 @@ export function CalculatorWorkspaceFinal(props: {
         >
           {props.flow.finalBg.inquiryCtaBg}
         </Button>
-        <Button
-          variant="secondary"
-          type="button"
-          disabled={disabled}
-          onClick={() => {
-            channels.openPhotosHandoff();
-          }}
-        >
-          {props.finalChannels.photosSendLabelBg}
-        </Button>
       </div>
       <ContactChooser
         whatsAppLabelBg={props.finalChannels.channelWhatsAppLabelBg}
@@ -140,6 +131,16 @@ export function CalculatorWorkspaceFinal(props: {
           channels.openPhone();
         }}
       />
+      <Button
+        variant="text"
+        type="button"
+        disabled={disabled}
+        onClick={() => {
+          channels.openPhotosHandoff();
+        }}
+      >
+        {props.finalChannels.photosSendLabelBg}
+      </Button>
       <div className="calculator-final__restart">
         <Button variant="text" type="button" onClick={props.onRestartAction}>
           {props.flow.finalBg.restartBg}
@@ -151,10 +152,19 @@ export function CalculatorWorkspaceFinal(props: {
   return (
     <div className="calculator-layout calculator-layout--final">
       <div className="calculator-final__shell">
+        <p className="calculator-final__ready">
+          {props.finalLayout.readyBadgeBg}
+        </p>
         <h1 className="calculator-final__title" id="calculator-final-heading">
           {props.flow.finalBg.titleBg}
         </h1>
-        {props.renderOfferAction(estimateForPanel, footer)}
+        <CalculatorFinalOfferPanel
+          estimate={estimateForPanel}
+          badgeLabels={props.badgeLabels}
+          moreLinesSuffixBg={props.moreLinesSuffixBg}
+          finalLayout={props.finalLayout}
+          footerActions={footer}
+        />
       </div>
     </div>
   );

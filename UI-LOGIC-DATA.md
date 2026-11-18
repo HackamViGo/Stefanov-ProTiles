@@ -150,6 +150,11 @@ UI imports **`src/contracts/`** only, not Logic.
   `quantityTimesSeparator` from `content/site/pricing-display-labels.json`.
 - **TSDoc:** calculator logic and contract files use `@see` to this document;
   related paths in frontmatter must stay reciprocal (`docs/standards/tsdoc.md`).
+- **Final screen layout:** `src/ui/hooks/site/useMediaQuery.ts` drives
+  `(min-width: 1024px)` for static line groups on desktop vs collapsed
+  accordions on mobile; `calculatorFinalOfferPanel.tsx` wires `OfferPanel`
+  `groupLayout` / `accordionOpen`. Copy `finalLayout` in
+  `content/calculator/calculator-page.json`.
 
 ## Loader index (`src/logic/`)
 

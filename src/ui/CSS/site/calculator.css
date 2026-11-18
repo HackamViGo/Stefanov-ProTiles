@@ -28,6 +28,45 @@
   margin-inline: auto;
 }
 
+@media (width >= 1024px) {
+  .calculator-final__shell {
+    max-width: 68rem;
+  }
+}
+
+.calculator-final__ready {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 var(--space-3);
+  padding-inline: var(--space-5);
+  color: var(--color-accent-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+}
+
+.calculator-final__ready::before {
+  content: "";
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--radius-full);
+  background: var(--gradient-gold);
+}
+
+.calculator-final__ready::after {
+  content: "";
+  width: 0.3rem;
+  height: 0.6rem;
+  margin-inline: calc(-1.25rem - var(--space-2)) var(--space-2);
+  border: solid var(--color-text-on-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  flex: none;
+}
+
 /* Shared declaration groups (jscpd: keep one copy of repeated chrome). */
 .calculator-picker__label,
 .calculator-picker__duration,
@@ -79,6 +118,12 @@
   line-height: 1.35;
   text-align: center;
   text-wrap: balance;
+}
+
+@media (width >= 1024px) {
+  .calculator-final__title {
+    margin-bottom: var(--space-3);
+  }
 }
 
 /* ---------- Category picker (entry) ---------- */
@@ -628,12 +673,89 @@
 }
 
 /* sticky only when the screen is tall enough: on short screens the footer (total + disclaimer + CTAs) would cover too much */
-@media (height >= 44rem) {
+@media (height >= 44rem) and (width < 1024px) {
   .calculator-offer--final .calculator-offer__footer {
     position: sticky;
     bottom: 0;
     z-index: 1;
     box-shadow: 0 -1px 0 var(--color-border);
+  }
+}
+
+@media (width >= 1024px) {
+  .calculator-offer--final {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    align-items: start;
+  }
+
+  .calculator-offer--final .calculator-offer__body {
+    grid-column: 1;
+  }
+
+  .calculator-offer--final .calculator-offer__footer {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+    bottom: auto;
+    padding-bottom: var(--space-4);
+    border-top: 0;
+    border-left: 1px solid var(--color-border);
+    border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+    box-shadow: none;
+  }
+
+  .calculator-offer--final .calculator-offer__line {
+    padding-block: var(--space-1);
+  }
+}
+
+.calculator-offer__lines--chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.calculator-offer__lines--chips .calculator-offer__line {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  border-bottom: 0;
+}
+
+@media (width < 1024px) {
+  .calculator-offer--final {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .calculator-offer--final .calculator-offer__footer {
+    order: -1;
+    position: static;
+    border-top: 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    box-shadow: none;
+  }
+
+  .calculator-offer--final .calculator-offer__body {
+    order: 1;
+  }
+
+  .calculator-offer__group > summary {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    cursor: pointer;
+  }
+
+  .calculator-offer__group > summary:focus-visible {
+    outline: 2px solid var(--color-accent-text);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
   }
 }
 

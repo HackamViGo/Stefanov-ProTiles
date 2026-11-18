@@ -2,9 +2,8 @@
  * @file picker, step, and final columns inside the calculator workspace.
  */
 
-import type { ReactElement, ReactNode } from "react";
+import type { ReactElement } from "react";
 import type { CalculatorPageViewModel } from "@/contracts/calculator/calculatorPage";
-import { buildOfferToggleLabels } from "@/contracts/calculator/offerToggleLabels";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
 import type {
   FlowDefinition,
@@ -12,7 +11,6 @@ import type {
 } from "@/contracts/calculator/flow";
 import { isGroupSatisfied } from "@/contracts/calculator/stepGroupSatisfaction";
 import { resolveCalculatorWorkspaceStepProgress } from "./resolveCalculatorWorkspaceStepProgress";
-import type { EstimateViewModel } from "@/contracts/calculator/viewModels";
 import { CalculatorCategoryPicker } from "@/ui/components/molecules/calculator/CalculatorCategoryPicker";
 import { CalculatorChoiceCards } from "@/ui/components/molecules/calculator/CalculatorOptionCard";
 import { CalculatorQuantityCards } from "@/ui/components/molecules/calculator/QuantityCard";
@@ -169,29 +167,12 @@ export function calculatorWorkspacePanels(
           answers={flow.answers}
           estimate={flow.estimate}
           moreLinesSuffixBg={props.copy.offerMoreLinesSuffixBg}
+          finalLayout={props.copy.finalLayout}
           finalChannels={props.copy.finalChannels}
           contactPhone={props.contactPhone}
+          badgeLabels={props.displayLabels.badges}
           onRestartAction={flow.restart}
           onInquiryAction={chrome.handleInquiry}
-          renderOfferAction={(
-            estimate: EstimateViewModel,
-            footer: ReactNode,
-          ) => (
-            <OfferPanel
-              estimate={estimate}
-              badgeLabels={props.displayLabels.badges}
-              moreLinesSuffixBg={props.copy.offerMoreLinesSuffixBg}
-              finalMode
-              footerActions={footer}
-              groupLayout="static"
-              toggleLabels={buildOfferToggleLabels(
-                props.copy.finalLayout,
-                estimate.lines.filter((line) => line.group === "included")
-                  .length,
-                estimate.lines.filter((line) => line.group === "after").length,
-              )}
-            />
-          )}
         />
       ) : null}
     </div>

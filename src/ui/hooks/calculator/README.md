@@ -57,4 +57,8 @@ here — not four copies per branch.
 | `inquiry/`         | Hand-off to `/contacts` with encoded answers        |
 | `workspace/`       | Step screen resolution, mobile offer bar visibility |
 
+Final-screen breakpoints use `src/ui/hooks/site/useMediaQuery.ts` via
+`workspace/calculatorFinalOfferPanel.tsx` (shared `site/` hook for contacts
+handoff UI later).
+
 No barrel `index.ts` — import concrete modules (see project architecture rules).
