@@ -67,7 +67,7 @@ describe("bathroom estimate regressions", () => {
     const estimate = estimateFlow(flow, catalog, labels, answers);
     const epoxy = estimate.lines.find((line) => line.id === "groutEpoxy");
     expect(epoxy).toBeDefined();
-    expect(epoxy?.noteBg).toBe("25 m²");
+    expect(epoxy?.noteBg).toBe("25 m² × 16 € / m²");
   });
 
   it("coerces duplicate exclusive grout to last pick in the estimate", () => {

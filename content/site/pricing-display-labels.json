@@ -16,7 +16,8 @@
     "complimentaryLabor": "подарък (труд)",
     "includedInPackage": "включено в пакета",
     "missingPrice": "—",
-    "perUnitSeparator": " / "
+    "perUnitSeparator": " / ",
+    "quantityTimesSeparator": " × "
   },
   "offerBadges": {
     "inspection": "Оглед",

@@ -208,6 +208,8 @@ describe("calculator enforcement coverage", () => {
       4,
     );
     expect(line.amountMinor).toBe(4000);
+    expect(line.line.priceLabelBg).toBe("40 €");
+    expect(line.line.priceLabelBg).not.toContain("m²");
     const quote = materializeCatalogLine(
       { id: "q", labelBg: "quote" },
       quoteItem,
@@ -215,7 +217,13 @@ describe("calculator enforcement coverage", () => {
       1,
     );
     expect(quote.line.badge).toBe("quotation");
-    expect(buildQuantityNote("m2", 2, labels.units.m2)).toContain("m²");
+    expect(
+      buildQuantityNote("m2", 2, labels.units.m2, {
+        labels,
+        unitPriceMinor: 1000,
+      }),
+    ).toBe("2 m² × 10 € / m²");
+    expect(buildQuantityNote("m2", 2, labels.units.m2)).toBe("2 m²");
   });
 
   it("appends stair shape surcharge after tread total", () => {
@@ -371,5 +379,8 @@ describe("calculator enforcement coverage", () => {
       stepIndex: 1,
     });
     expect(premium?.amountMinor).toBe(5000);
+    expect(premium?.priceLabelBg).toBe("50 €");
+    expect(premium?.priceLabelBg).not.toContain("m²");
+    expect(premium?.noteBg).toBe("10 m² × 5 € / m²");
   });
 });

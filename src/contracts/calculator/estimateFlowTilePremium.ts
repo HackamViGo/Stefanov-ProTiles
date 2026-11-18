@@ -4,12 +4,14 @@
 
 import type { CalculatorCatalog } from "./catalog";
 import type { OptionDefinition } from "./flow";
-import { formatMinorEur } from "./formatMinorEur";
+import {
+  buildQuantityNote,
+  formatPricedLineLabel,
+} from "./estimateFlowPriceLabels";
 import type {
   CalculatorDisplayLabels,
   EstimateLine,
 } from "./estimateFlowTypes";
-import { buildQuantityNote } from "./estimateFlowMaterialize";
 
 /** Fallback standard tile rate when T01/T02 differ (minor EUR). */
 const TILE_STANDARD_RATE_MINOR = 3200;
@@ -116,13 +118,21 @@ export function materializePremiumCatalogLine(
     return null;
   }
   const amountMinor = Math.round(perM2 * multiplier);
-  const noteBg = buildQuantityNote("m2", multiplier, labels.units.m2);
+  const noteBg = buildQuantityNote("m2", multiplier, labels.units.m2, {
+    labels,
+    unitPriceMinor: perM2,
+  });
+  const priceLineItem = {
+    ...item,
+    laborPriceKind: "priced" as const,
+    unit: "m2" as const,
+  };
   return {
     id: option.id,
     labelBg: item.titleBg,
     ...(noteBg !== undefined ? { noteBg } : {}),
     group: "included",
-    priceLabelBg: `${formatMinorEur(amountMinor)}${labels.catalog.perUnitSeparator}${labels.units.m2}`,
+    priceLabelBg: formatPricedLineLabel(priceLineItem, labels, amountMinor),
     amountMinor,
     stepIndex,
   };

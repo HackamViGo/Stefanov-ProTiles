@@ -61,6 +61,7 @@ export function buildCalculatorDisplayLabels(
       includedInPackage: labels.catalog.includedInPackage,
       missingPrice: labels.catalog.missingPrice,
       perUnitSeparator: labels.catalog.perUnitSeparator,
+      quantityTimesSeparator: labels.catalog.quantityTimesSeparator,
     },
   };
 }

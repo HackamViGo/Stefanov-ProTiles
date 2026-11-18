@@ -38,6 +38,7 @@ export const contractEstimateLabels: CalculatorDisplayLabels = {
     includedInPackage: "включено в пакета",
     missingPrice: "—",
     perUnitSeparator: " / ",
+    quantityTimesSeparator: " × ",
   },
 };
 

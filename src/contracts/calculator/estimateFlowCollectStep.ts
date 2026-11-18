@@ -155,6 +155,9 @@ function pushResolvedCatalogLine(input: ResolvedCatalogLineInput): void {
     item.unit,
     multiplier,
     ctx.labels.units[item.unit],
+    item.amountMinor !== undefined
+      ? { labels: ctx.labels, unitPriceMinor: item.amountMinor }
+      : undefined,
   );
   if (
     noteBg === undefined &&

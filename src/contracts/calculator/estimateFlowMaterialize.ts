@@ -9,7 +9,7 @@ import {
   stairTreadBillableLinearMeters,
   usesStairTreadBilling,
 } from "./estimateFlowStairs";
-import { formatMinorEur } from "./formatMinorEur";
+import { formatPricedLineLabel } from "./estimateFlowPriceLabels";
 import type {
   CalculatorCatalogItem,
   CalculatorDisplayLabels,
@@ -103,24 +103,6 @@ export function resolveMultiplier(
   return null;
 }
 
-function pricedLineLabel(
-  item: CalculatorCatalogItem,
-  labels: CalculatorDisplayLabels,
-  amountMinor: number,
-): string {
-  if (item.laborPriceKind === "from_price") {
-    if (item.unit === "fixed") {
-      return `${labels.catalog.prefixFrom}${formatMinorEur(amountMinor)}${labels.catalog.suffixLabor}`;
-    }
-    return `${labels.catalog.prefixFrom}${formatMinorEur(amountMinor)}${labels.catalog.perUnitSeparator}${labels.units[item.unit]}`;
-  }
-  const unitSuffix =
-    item.unit === "fixed"
-      ? ""
-      : `${labels.catalog.perUnitSeparator}${labels.units[item.unit]}`;
-  return `${formatMinorEur(amountMinor)}${unitSuffix}`;
-}
-
 function badgePricedLine(
   draft: LineDraftInput,
   badge: CalculatorBadge,
@@ -192,7 +174,7 @@ function materializePricedAmountLine(
     line: {
       ...draft,
       group: "included",
-      priceLabelBg: pricedLineLabel(item, labels, resolvedAmount),
+      priceLabelBg: formatPricedLineLabel(item, labels, resolvedAmount),
     },
     ...(kindCountsInTotal(item.laborPriceKind) && factor > 0
       ? { amountMinor: resolvedAmount }
@@ -225,21 +207,4 @@ export function materializeCatalogLine(
   return materializePricedAmountLine(draft, item, labels, multiplier);
 }
 
-/**
- * Quantity note for a catalog line when multiplier is positive.
- *
- * @param unit - Catalog unit enum.
- * @param multiplier - Applied quantity factor.
- * @param unitLabel - Localized unit suffix.
- * @returns Note such as "× 12 m²" or undefined.
- */
-export function buildQuantityNote(
-  unit: CalculatorCatalogItem["unit"],
-  multiplier: number,
-  unitLabel: string,
-): string | undefined {
-  if (unit === "fixed" || multiplier <= 0) {
-    return undefined;
-  }
-  return `${String(multiplier)} ${unitLabel}`;
-}
+export { buildQuantityNote } from "./estimateFlowPriceLabels";

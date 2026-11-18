@@ -22,6 +22,7 @@ export type PricingDisplayLabels = {
     includedInPackage: string;
     missingPrice: string;
     perUnitSeparator: string;
+    quantityTimesSeparator: string;
   };
   /** Section heading per {@link PricingSectionId}. */
   sectionLabels: Record<PricingSectionId, string>;

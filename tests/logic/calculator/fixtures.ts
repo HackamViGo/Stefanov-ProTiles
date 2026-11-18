@@ -114,6 +114,7 @@ const stubPricingLabels: PricingDisplayLabels = {
     includedInPackage: "включено в пакета",
     missingPrice: "—",
     perUnitSeparator: " / ",
+    quantityTimesSeparator: " × ",
   },
   sectionLabels: {
     bathroom: "Баня",

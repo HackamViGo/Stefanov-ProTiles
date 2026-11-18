@@ -144,6 +144,10 @@ UI imports **`src/contracts/`** only, not Logic.
 - **Inquiry:** `calculatorHandoff` parses query params on `/contacts`; Logic
   recomputes estimates server-side on POST and appends trusted lines to the
   message.
+- **Offer line labels:** `priceLabelBg` shows the **line total** only (no per-unit
+  suffix on quantity-priced rows). When the catalog row has a unit price,
+  `noteBg` shows `quantity × unit price` (e.g. `15 m² × 16 € / m²`) using
+  `quantityTimesSeparator` from `content/site/pricing-display-labels.json`.
 - **TSDoc:** calculator logic and contract files use `@see` to this document;
   related paths in frontmatter must stay reciprocal (`docs/standards/tsdoc.md`).
 

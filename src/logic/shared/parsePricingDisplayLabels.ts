@@ -20,6 +20,7 @@ const CATALOG_KEYS = [
   "includedInPackage",
   "missingPrice",
   "perUnitSeparator",
+  "quantityTimesSeparator",
 ] as const;
 
 /**

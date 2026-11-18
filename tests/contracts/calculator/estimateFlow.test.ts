@@ -309,7 +309,8 @@ describe("estimateFlow", () => {
     };
     const result = estimateFlow(flow, demoCatalog, labels, answers);
     expect(result.totalMinor).toBe(1800 * 12);
-    expect(result.lines[0]?.noteBg).toContain("12");
+    expect(result.lines[0]?.priceLabelBg).toBe("216 €");
+    expect(result.lines[0]?.noteBg).toBe("12 m² × 18 € / m²");
   });
 
   it("adds R05 inspection line when debris prompt is yes", () => {
@@ -454,6 +455,7 @@ describe("estimateFlow", () => {
     const result = estimateFlow(flow, demoCatalog, labels, answers);
     const tileLine = result.lines.find((line) => line.id === "tile");
     expect(tileLine?.amountMinor).toBe(1800 * 15);
-    expect(tileLine?.noteBg).toContain("15");
+    expect(tileLine?.priceLabelBg).toBe("270 €");
+    expect(tileLine?.noteBg).toBe("15 m² × 18 € / m²");
   });
 });

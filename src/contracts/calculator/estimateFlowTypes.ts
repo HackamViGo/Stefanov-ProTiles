@@ -52,6 +52,7 @@ export type CalculatorDisplayLabels = {
     includedInPackage: string;
     missingPrice: string;
     perUnitSeparator: string;
+    quantityTimesSeparator: string;
   };
 };
 
