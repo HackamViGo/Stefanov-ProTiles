@@ -13,9 +13,18 @@ export function generateMetadata(): Metadata {
   return { title: loadDocumentTitle("contacts") };
 }
 
+type ContactsPageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
 /**
  * Renders the contacts page.
+ *
+ * @param props - Next.js route props including search params.
  */
-export default function ContactsPage(): ReactElement {
-  return <ContactsPageTemplate {...loadContactsPage()} />;
+export default async function ContactsPage(
+  props: ContactsPageProps,
+): Promise<ReactElement> {
+  const searchParams = await props.searchParams;
+  return <ContactsPageTemplate {...loadContactsPage(searchParams)} />;
 }

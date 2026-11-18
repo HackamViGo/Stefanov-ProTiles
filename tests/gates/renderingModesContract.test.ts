@@ -30,13 +30,16 @@ function listPageFiles(dir: string, prefix = ""): string[] {
 }
 
 describe("rendering mode contract", () => {
-  it("allows searchParams only on the calculator page", () => {
+  it("allows searchParams only on calculator and contacts pages", () => {
     const pages = listPageFiles(APP_ROOT);
     const withSearchParams = pages.filter((pagePath) => {
       const source = readFileSync(join(APP_ROOT, pagePath), "utf8");
       return source.includes("searchParams");
     });
-    expect(withSearchParams).toEqual(["calculator/page.tsx"]);
+    expect(withSearchParams).toEqual([
+      "calculator/page.tsx",
+      "contacts/page.tsx",
+    ]);
   });
 
   it("documents sitewide dynamic rendering via proxy nonce and theme boot headers()", () => {

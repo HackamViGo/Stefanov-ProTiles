@@ -32,6 +32,8 @@ export function InquiryFormContactFields(props: {
   labels: InquiryFormLabels;
   fieldErrors: Record<string, string>;
   serviceDefault: string;
+  serviceHintBg?: string;
+  fromCalculator?: boolean;
 }): ReactElement {
   const { labels, fieldErrors } = props;
   return (
@@ -69,6 +71,9 @@ export function InquiryFormContactFields(props: {
           id="inquiry-service"
           name="serviceCategory"
           defaultValue={props.serviceDefault}
+          {...(props.fromCalculator === true
+            ? { "data-from-calculator": true }
+            : {})}
         >
           <option value="" disabled>
             {labels.servicePlaceholder}
@@ -79,6 +84,9 @@ export function InquiryFormContactFields(props: {
             </option>
           ))}
         </select>
+        {props.serviceHintBg !== undefined && props.fromCalculator === true ? (
+          <p className="inquiry-form__hint">{props.serviceHintBg}</p>
+        ) : null}
       </div>
       <div className="inquiry-form__field">
         <label htmlFor="inquiry-location">{labels.locationLabel}</label>

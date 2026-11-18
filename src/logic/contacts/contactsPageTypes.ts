@@ -3,8 +3,10 @@
  */
 
 import type { ContactsPageViewModel } from "../../contracts/contacts/contactsPage";
+import type { ContactsHandoffCopy } from "../../contracts/contacts/contactsHandoff";
 import { assertNonEmptyString } from "../site/assertContentStrings";
 import { assertIsJsonRecord } from "../../contracts/shared/assertJsonRecord";
+import { parseContactsHandoffCopy } from "./parseContactsHandoffCopy";
 
 function parseServiceCategory(
   raw: unknown,
@@ -56,6 +58,7 @@ export function parseContactsJson(raw: unknown): {
   details: { title: string; phoneLabel: string; emailLabel: string };
   serviceCategories: ContactsPageViewModel["serviceCategories"];
   form: ContactsPageViewModel["form"];
+  handoffCopy: ContactsHandoffCopy;
 } {
   assertIsJsonRecord(raw, "contacts.json");
   const root = raw;
@@ -82,6 +85,8 @@ export function parseContactsJson(raw: unknown): {
     ),
   );
 
+  const handoffCopy = parseContactsHandoffCopy(root["handoff"]);
+
   return {
     details: {
       title: detailsRaw["title"],
@@ -90,5 +95,6 @@ export function parseContactsJson(raw: unknown): {
     },
     serviceCategories,
     form: parseFormCopy(root["form"]),
+    handoffCopy,
   };
 }

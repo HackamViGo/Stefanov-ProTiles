@@ -18,6 +18,7 @@ import { InquiryFormFields } from "../../molecules/InquiryFormFields";
 export function InquiryForm(props: {
   serviceCategories: { value: string; label: string }[];
   labels: InquiryFormLabels;
+  serviceHintBg?: string;
 }): ReactElement {
   const {
     submitting,
@@ -42,6 +43,12 @@ export function InquiryForm(props: {
           ? { defaultServiceCategory }
           : {})}
         {...(calculatorHandoff !== undefined ? { calculatorHandoff } : {})}
+        {...(props.serviceHintBg !== undefined
+          ? {
+              serviceHintBg: props.serviceHintBg,
+              fromCalculator: calculatorHandoff !== undefined,
+            }
+          : {})}
       />
       {formError ? <p className="inquiry-form__error">{formError}</p> : null}
       {success ? <p className="inquiry-form__success">{success}</p> : null}

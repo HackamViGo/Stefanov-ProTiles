@@ -139,11 +139,15 @@ UI imports **`src/contracts/`** only, not Logic.
 - **Contracts:** `src/contracts/calculator/` hold flow shapes, pure
   `estimateFlow`, and view-model types; UI imports contracts only, not Logic.
 - **Logic:** `src/logic/calculator/` parses flow JSON, builds view models, and
-  loads the page; inquiry append copy lives in loader modules on the
-  contacts/calculator slug tree.
+  loads the page; `loadBranchEstimateContext` shares catalog/flow load between
+  `recomputeEstimate` and `loadContactsHandoff`; inquiry append copy lives in
+  loader modules on the contacts/calculator slug tree.
 - **Inquiry:** `calculatorHandoff` parses query params on `/contacts`; Logic
   recomputes estimates server-side on POST and appends trusted lines to the
-  message.
+  message. The same params are read in `loadContactsPage` →
+  `loadContactsHandoff` so the inquiry page shows a server-trusted offer summary
+  (`InquiryOfferSummary`, `loadBranchEstimateContext`) beside the form; invalid
+  params fall back to the plain form.
 - **Offer line labels:** `priceLabelBg` shows the **line total** only (no per-unit
   suffix on quantity-priced rows). When the catalog row has a unit price,
   `noteBg` shows `quantity × unit price` (e.g. `15 m² × 16 € / m²`) using

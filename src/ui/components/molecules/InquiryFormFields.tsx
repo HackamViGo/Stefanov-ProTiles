@@ -18,6 +18,8 @@ export function InquiryFormFields(props: {
   fieldErrors: Record<string, string>;
   defaultServiceCategory?: string;
   calculatorHandoff?: CalculatorHandoff;
+  serviceHintBg?: string;
+  fromCalculator?: boolean;
 }): ReactElement {
   return (
     <>
@@ -55,6 +57,10 @@ export function InquiryFormFields(props: {
         labels={props.labels}
         fieldErrors={props.fieldErrors}
         serviceDefault={props.defaultServiceCategory ?? ""}
+        {...(props.serviceHintBg !== undefined
+          ? { serviceHintBg: props.serviceHintBg }
+          : {})}
+        {...(props.fromCalculator === true ? { fromCalculator: true } : {})}
       />
     </>
   );

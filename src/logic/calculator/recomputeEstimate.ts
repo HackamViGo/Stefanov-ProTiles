@@ -5,14 +5,7 @@
 import type { BranchId } from "../../contracts/calculator/flow";
 import type { FlowAnswers } from "../../contracts/calculator/answers";
 import { estimateFlow } from "../../contracts/calculator/estimateFlow";
-import { parseFlow } from "./parseFlow";
-import {
-  buildCalculatorCatalog,
-  buildCalculatorDisplayLabels,
-} from "./buildCalculatorCatalog";
-import { loadPricingCatalog } from "../shared/loadPricingCatalog";
-import { loadPricingDisplayLabels } from "../shared/loadPricingDisplayLabels";
-import { readContentJson } from "../shared/readContentJson";
+import { loadBranchEstimateContext } from "./loadBranchEstimateContext";
 
 /**
  * Payload slice sent with calculator inquiries.
@@ -38,10 +31,7 @@ export function recomputeEstimate(payload: CalculatorInquiryAnswers): {
   tariffVersion: string;
   tampered: boolean;
 } {
-  const catalog = buildCalculatorCatalog(loadPricingCatalog());
-  const labels = buildCalculatorDisplayLabels(loadPricingDisplayLabels());
-  const raw = readContentJson(`content/calculator/${payload.branchId}.json`);
-  const flow = parseFlow(raw, catalog);
+  const { catalog, labels, flow } = loadBranchEstimateContext(payload.branchId);
   const estimate = estimateFlow(flow, catalog, labels, payload.answers);
   const tampered =
     payload.clientTotalLabelBg !== undefined &&
