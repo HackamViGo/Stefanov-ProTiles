@@ -22,10 +22,12 @@ export function InquiryOfferSummary(props: {
   const isDesktop = useMediaQuery(OFFER_DETAILS_MEDIA);
   const { handoff } = props;
   return (
-    <aside className="inquiry-offer" aria-labelledby="inquiry-offer-heading">
-      <p className="calculator-final__ready inquiry-offer__badge">
-        {handoff.badgeBg}
-      </p>
+    <aside
+      className="inquiry-offer"
+      aria-labelledby="inquiry-offer-heading"
+      data-inquiry-handoff-attached="true"
+      data-inquiry-handoff-badge={handoff.badgeBg}
+    >
       <h2 id="inquiry-offer-heading" className="inquiry-offer__title">
         {handoff.branchTitleBg}
       </h2>
@@ -47,7 +49,7 @@ export function InquiryOfferSummary(props: {
           estimate={handoff.estimate}
           badgeLabels={handoff.badgeLabels}
           moreLinesSuffixBg={handoff.moreLinesSuffixBg}
-          finalMode
+          embedded
           showFooter={false}
           groupLayout="static"
         />

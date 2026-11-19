@@ -28,6 +28,7 @@ skills-lock.json
 .scratch/
 .tmp/
 .artefacts/
+reports/
 
 # Local plan snapshots
 docs/plan/archive/

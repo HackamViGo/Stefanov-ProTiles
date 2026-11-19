@@ -9,6 +9,7 @@ import {
   OfferLineGroup,
   type OfferLineGroupProps,
 } from "./offerPanelGroupFragments";
+import { offerPanelAsideClassName } from "./offerLineVisibility";
 import { partitionOfferLines } from "./offerPanelPartitions";
 
 type GroupLayout = "static" | "accordion";
@@ -22,6 +23,11 @@ type OfferPanelProps = {
   moreLinesSuffixBg: string;
   /** Final screen layout (no question-screen header). */
   finalMode?: boolean;
+  /**
+   * Contacts hand-off sidebar: same content as final (no header) but without
+   * the calculator `--final` 2-column grid that crushes lines in a narrow column.
+   */
+  embedded?: boolean;
   /** Slot inside the total footer. */
   footerActions?: ReactNode;
   /** Static headings vs `<details>` accordions. */
@@ -143,12 +149,16 @@ function offerPanelBody(
  * @returns Aside element for question or final screens.
  */
 export function OfferPanelAside(props: OfferPanelProps): ReactElement {
-  const finalMode = props.finalMode === true;
+  const embedded = props.embedded === true;
+  const finalMode = props.finalMode === true || embedded;
   const showFooter = props.showFooter !== false;
   return createElement(
     "aside",
     {
-      className: `calculator-offer${finalMode ? " calculator-offer--final" : ""}`,
+      className: offerPanelAsideClassName({
+        finalMode: props.finalMode === true,
+        embedded,
+      }),
       id: "calculator-offer-summary",
       ...(finalMode
         ? { "aria-label": props.estimate.offerTitleBg }

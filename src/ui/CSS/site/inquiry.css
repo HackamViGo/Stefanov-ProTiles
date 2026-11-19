@@ -164,7 +164,6 @@
   .contact-layout--with-offer {
     grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem);
     grid-template-areas:
-      "progress progress"
       "form offer"
       "form details";
   }
@@ -183,10 +182,21 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   background: var(--color-surface);
+  min-width: 0;
 }
 
-.inquiry-offer__badge {
-  margin-bottom: 0;
+.inquiry-offer .calculator-offer--embedded {
+  min-width: 0;
+}
+
+.inquiry-offer .calculator-offer--embedded .calculator-offer__line {
+  align-items: flex-start;
+}
+
+.inquiry-offer .calculator-offer--embedded .calculator-offer__line-label,
+.inquiry-offer .calculator-offer--embedded .calculator-offer__line-note,
+.inquiry-offer .calculator-offer--embedded .calculator-offer__line-price {
+  overflow-wrap: anywhere;
 }
 
 .inquiry-offer__title {
@@ -233,41 +243,6 @@
 
 .inquiry-offer__change {
   align-self: flex-start;
-}
-
-.handoff-steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.handoff-steps__item {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-
-.handoff-steps__item--done {
-  color: var(--color-accent-text);
-  font-weight: 600;
-}
-
-.handoff-steps__item--current {
-  color: var(--color-text);
-  font-weight: 600;
-}
-
-.handoff-steps__item--done::before {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: var(--radius-full);
-  background: var(--gradient-gold);
 }
 
 .inquiry-form__hint {

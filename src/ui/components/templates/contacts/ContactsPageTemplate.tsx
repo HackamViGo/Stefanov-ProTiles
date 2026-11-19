@@ -7,7 +7,6 @@ import type { ContactsPageViewModel } from "@/contracts/contacts/contactsPage";
 import { ContactsPageLayout } from "../../organisms/contacts/ContactsPageLayout";
 import { InquiryForm } from "../../organisms/contacts/InquiryForm";
 import { InquiryOfferSummary } from "../../organisms/contacts/InquiryOfferSummary";
-import { HandoffSteps } from "../../molecules/HandoffSteps";
 import { PageHero } from "../../organisms/shared/PageHero";
 import { Button } from "../../atoms/Button";
 
@@ -51,7 +50,6 @@ export function ContactsPageTemplate(
         form={form}
         {...(handoff !== undefined
           ? {
-              progress: <HandoffSteps steps={handoff.steps} />,
               offer: <InquiryOfferSummary handoff={handoff} />,
             }
           : {})}

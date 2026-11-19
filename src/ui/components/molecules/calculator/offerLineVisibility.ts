@@ -47,3 +47,24 @@ export function offerLinesClassName(
   }
   return base;
 }
+
+/**
+ * Builds the aside class list for calculator or contacts-embedded offer panels.
+ * Contacts hand-off must use `--embedded` so calculator `--final` 2-column
+ * grid CSS cannot crush lines in a narrow sidebar.
+ *
+ * @param input - Layout flags from OfferPanel props.
+ * @returns Space-separated class names for the offer aside.
+ */
+export function offerPanelAsideClassName(input: {
+  finalMode?: boolean;
+  embedded?: boolean;
+}): string {
+  if (input.embedded === true) {
+    return "calculator-offer calculator-offer--embedded";
+  }
+  if (input.finalMode === true) {
+    return "calculator-offer calculator-offer--final";
+  }
+  return "calculator-offer";
+}

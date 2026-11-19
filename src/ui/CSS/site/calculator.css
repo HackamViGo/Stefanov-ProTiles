@@ -658,6 +658,19 @@
   line-height: 1.5;
 }
 
+/* contacts hand-off: single column in a narrow sticky sidebar (never 2-col --final) */
+.calculator-offer--embedded {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  min-width: 0;
+}
+
+.calculator-offer--embedded .calculator-offer__body {
+  overflow: visible;
+  min-width: 0;
+}
+
 /* final screen: lines flow with the page, footer sticks to the viewport bottom */
 .calculator-offer--final {
   overflow: visible;
