@@ -3,7 +3,7 @@
 # Wraps `git` in the ProTiles repo to block hook bypass (owner terminal).
 
 _protiles_repo="${_protiles_repo:-/devtools/Projects/Stefanov-ProTiles}"
-_protiles_ship_guard_node="${_protiles_repo}/scripts/cursor-hooks/terminal-git-guard.mjs"
+_protiles_ship_guard_node="${_protiles_repo}/.cursor/hooks/terminal-git-guard.mjs"
 
 protiles__git_is_dangerous() {
   local cmdline="$*"

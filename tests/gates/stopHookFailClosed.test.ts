@@ -9,13 +9,8 @@ import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const ROOT = process.cwd();
-const TRACKED_STOP = join(ROOT, "scripts", "cursor-hooks", "agent-stop.mjs");
-const DECISION = join(
-  ROOT,
-  "scripts",
-  "cursor-hooks",
-  "agent-stop-decision.mjs",
-);
+const TRACKED_STOP = join(ROOT, ".cursor", "hooks", "agent-stop.mjs");
+const DECISION = join(ROOT, ".cursor", "hooks", "agent-stop-decision.mjs");
 
 describe("stop hook fail closed", () => {
   it("exits non-zero when stdin is not valid JSON", () => {

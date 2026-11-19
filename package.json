@@ -63,9 +63,10 @@
     "test:audit": "vitest run tests/audit",
     "test:contracts": "vitest run tests/gates tests/contracts tests/logic tests/ui tests/hooks tests/audit tests/check-tsdoc",
     "check:test-assertion-floor": "tsx scripts/check-test-assertion-floor.ts",
-    "hooks:install": "node scripts/cursor-hooks/install-cursor-hooks.mjs",
-    "hooks:merge": "node scripts/cursor-hooks/merge-cursor-hooks.mjs",
-    "prepare": "husky && pnpm run hooks:install"
+    "hooks:merge": "node scripts/archive/cursor-hooks/merge-cursor-hooks.mjs",
+    "agent:archive": "node scripts/agent-archive-task.mjs",
+    "check:hooks-untouched": "node scripts/check-hooks-untouched.mjs",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@commitlint/cli": "21.2.4",

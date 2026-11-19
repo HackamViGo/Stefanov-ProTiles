@@ -108,9 +108,10 @@ Tracked agent entry points: [`AGENTS.md`](../../AGENTS.md),
 [`.cursorrules`](../../.cursorrules), and architecture docs under
 `docs/decisions/` (including
 [ADR-0006](../decisions/ADR-0006-knowledge-memory-protocol.md)). Cursor **hook
-sources** live in git under
-[`scripts/cursor-hooks/`](../../scripts/cursor-hooks/README.md); `pnpm install`
-runs `hooks:install` into `.cursor/`. Full `.cursor/skills` and rules stay
+sources** (archived manifests) live under
+[`scripts/archive/cursor-hooks/`](../../scripts/archive/cursor-hooks/README.md);
+runtime hooks are tracked under `.cursor/hooks*`. Full `.cursor/skills` and
+rules stay
 local. Knowledge-memory MCP is configured in `.cursor/mcp.json`
 (`KNOWLEDGE_MEMORY_DIR` → `.cursor/memory`). After upgrading MemoryMCP,
 **reload/restart the MCP server in Cursor** so tools such as `list_domains` /

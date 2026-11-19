@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": ".cursor/hooks/ship-git-guard.sh",
+        "failClosed": true
+      },
+      {
+        "command": ".cursor/hooks/agent-user-secrets-guard.sh beforeShellExecution",
+        "failClosed": true
+      }
+    ],
+    "sessionStart": [
+      {
+        "command": ".cursor/hooks/agent-session-start.sh"
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": ".cursor/hooks/agent-user-secrets-guard.sh preToolUse",
+        "failClosed": true
+      },
+      {
+        "command": ".cursor/hooks/agent-safeguard-guard.sh",
+        "failClosed": true
+      }
+    ],
+    "beforeReadFile": [
+      {
+        "command": ".cursor/hooks/agent-user-secrets-guard.sh beforeReadFile",
+        "failClosed": true
+      }
+    ],
+    "beforeMCPExecution": [
+      {
+        "command": ".cursor/hooks/agent-user-secrets-guard.sh beforeMCPExecution",
+        "failClosed": true
+      }
+    ],
+    "postToolUseFailure": [
+      {
+        "command": ".cursor/hooks/agent-shell-scripts-track.sh",
+        "matcher": "Shell"
+      }
+    ],
+    "subagentStop": [
+      {
+        "command": ".cursor/hooks/agent-subagent-stop.sh"
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": ".cursor/hooks/agent-shell-scripts-track.sh",
+        "matcher": "Shell"
+      },
+      {
+        "command": ".cursor/hooks/agent-track-edits.sh",
+        "matcher": "Write|StrReplace|ApplyPatch|EditNotebook|Edit"
+      },
+      {
+        "command": ".cursor/hooks/agent-readme-inject.sh",
+        "matcher": "Read|Grep|Write|StrReplace"
+      },
+      {
+        "command": ".cursor/hooks/agent-mcp-flag.sh",
+        "matcher": "MCP:search_knowledge|MCP:save_learning|MCP:update_learning"
+      }
+    ],
+    "stop": [
+      {
+        "command": ".cursor/hooks/agent-stop.sh",
+        "loop_limit": 1,
+        "timeout": 900,
+        "failClosed": true
+      }
+    ]
+  }
+}

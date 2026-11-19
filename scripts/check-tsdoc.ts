@@ -100,7 +100,8 @@ for (const dir of sourceRoots) {
   for (const file of walk(path.join(root, dir))) {
     if (sourceExt.has(path.extname(file))) {
       const fileRel = path.relative(root, file).split(path.sep).join("/");
-      if (fileRel.startsWith("scripts/cursor-hooks/")) continue;
+      if (fileRel.startsWith("scripts/archive/cursor-hooks/")) continue;
+      if (fileRel.startsWith(".cursor/hooks/")) continue;
       if (pathFilter) {
         if (!pathFilter.has(fileRel)) continue;
       }

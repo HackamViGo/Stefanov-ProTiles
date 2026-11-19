@@ -98,7 +98,7 @@ in `.agent/.subagent-last.json` for debugging.
 ## Quality gates
 
 Path→check tiers live in `scripts/gates/` (see
-[gates/README.md](../gates/README.md)). Agent stop / postToolUse call
+[gates/README.md](../../gates/README.md)). Agent stop / postToolUse call
 `tsx scripts/gates/run.ts`. Install still copies only ship + safeguard into
 `.cursor/hooks/`; other agent hook scripts remain local under `.cursor/hooks/`
 until a future track-all install.

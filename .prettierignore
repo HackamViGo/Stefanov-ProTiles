@@ -16,7 +16,11 @@ next-env.d.ts
 # Large or generated trees
 public
 .tmp
-.cursor
+.cursor/rules
+.cursor/skills
+.cursor/memory
+.cursor/plans
+.cursor/mcp.json
 .agent
 .USER
 

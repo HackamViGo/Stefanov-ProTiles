@@ -89,7 +89,7 @@ via `pnpm stop`.
 ### `cursor-hooks/`
 
 Tracked Cursor hook sources (ship git guard + agent safeguard guard). Install:
-`pnpm run hooks:install`. See [cursor-hooks/README.md](cursor-hooks/README.md).
+`hooks:merge` (archived manifests). See [archive/cursor-hooks/README.md](archive/cursor-hooks/README.md).
 
 ### `owner-hooks.sh` (root)
 

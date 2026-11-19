@@ -38,7 +38,7 @@ no owner approve step and no hash manifest.
 When a gate fails, **never** edit safeguard files
 (ESLint/knip/Husky/workflows/gate scripts, allowlist) by hand. The owner may
 disable **agent** hooks (`stop hooks`) during audits; **ship** git/deploy guards
-stay on. See [`scripts/cursor-hooks/README.md`](scripts/cursor-hooks/README.md).
+stay on. See [`scripts/archive/cursor-hooks/README.md`](scripts/archive/cursor-hooks/README.md).
 
 ## Source layout (target)
 

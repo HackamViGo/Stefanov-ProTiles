@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 
 const root = process.cwd();
 const safeguardModule = pathToFileURL(
-  join(root, "scripts/cursor-hooks/agent-safeguard-paths.mjs"),
+  join(root, ".cursor/hooks/agent-safeguard-paths.mjs"),
 ).href;
 
 const EXPECTED_PATHS = [
@@ -22,7 +22,7 @@ const EXPECTED_PATHS = [
   "stylelint.config.mjs",
   ".prettierrc.json",
   "scripts/gates/registry.ts",
-  "scripts/cursor-hooks/ship-guard-lib.mjs",
+  ".cursor/hooks/ship-guard-lib.mjs",
 ] as const;
 
 function matchLabel(repoPath: string): string | null {

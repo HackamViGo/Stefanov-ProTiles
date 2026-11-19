@@ -5,8 +5,14 @@ import fs from "node:fs";
 import path from "node:path";
 
 const repoRoot = process.cwd();
-const shipPath = path.join(repoRoot, "scripts/cursor-hooks/hooks.ship.json");
-const agentPath = path.join(repoRoot, "scripts/cursor-hooks/hooks.agent.json");
+const hookDir = path.join(repoRoot, "scripts/archive/cursor-hooks");
+const shipPath = path.join(hookDir, "hooks.ship.json");
+const agentPath = path.join(
+  hookDir,
+  process.argv.includes("--baseline-agent")
+    ? "hooks.agent.json"
+    : "hooks.agent.full.json",
+);
 const agentOff = process.argv.includes("--agent-off");
 const outPath = path.join(repoRoot, ".cursor/hooks.json");
 

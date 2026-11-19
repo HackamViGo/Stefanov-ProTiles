@@ -43,6 +43,8 @@ module.exports = {
           // ARCH-001 expansion: Playwright entry specs and CLI stop helper.
           "^tests/e2e/",
           "^scripts/stop-dev\\.mjs$",
+          "^scripts/check-hooks-untouched\\.mjs$",
+          "^scripts/agent-archive-task\\.mjs$",
         ],
       },
       to: {},

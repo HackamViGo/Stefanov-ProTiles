@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const ROOT = process.cwd();
-const GUARD = join(ROOT, "scripts/cursor-hooks/agent-safeguard-guard.mjs");
+const GUARD = join(ROOT, ".cursor/hooks/agent-safeguard-guard.mjs");
 
 describe("safeguard denial copy", () => {
   it("mentions both reading and changing in the deny payload", () => {

@@ -7,7 +7,7 @@ set -euo pipefail
 
 readonly KEY_REL=".USER/owner-hooks-key.txt"
 readonly MARKER_REL=".cursor/.hooks-owner-disabled"
-readonly INSTALL="node scripts/cursor-hooks/install-cursor-hooks.mjs"
+readonly MERGE="node scripts/archive/cursor-hooks/merge-cursor-hooks.mjs"
 
 log() {
   printf '%s\n' "$*" >&2
@@ -90,16 +90,17 @@ owner-hooks — agent Cursor hooks toggle (ship/git guard always on)
   owner-hooks.sh start hooks    Enable agent hooks (safeguard + stop validation)
   owner-hooks.sh stop hooks     Disable agent hooks only
   owner-hooks.sh status         Agent hooks on/off; ship guard always merged
-  owner-hooks.sh install hooks  Copy tracked hook scripts + merge hooks.json
+  owner-hooks.sh install hooks  Re-merge .cursor/hooks.json from archived manifests
 
 Ship protection (--no-verify, force push, etc.) is NOT disabled by stop hooks.
 Reload Cursor after toggle if hooks do not refresh.
 EOF
 }
 
-run_install() {
+run_merge() {
   local root="$1"
-  (cd "$root" && node scripts/cursor-hooks/install-cursor-hooks.mjs)
+  local extra="${2:-}"
+  (cd "$root" && node scripts/archive/cursor-hooks/merge-cursor-hooks.mjs $extra)
 }
 
 hooks_status() {
@@ -126,7 +127,7 @@ stop_hooks() {
   confirm_phrase "STOP"
 
   printf '%s\n' "$(date -u +"%Y-%m-%dT%H:%M:%SZ")" >"$marker"
-  (cd "$root" && node scripts/cursor-hooks/install-cursor-hooks.mjs)
+  (cd "$root" && node scripts/archive/cursor-hooks/merge-cursor-hooks.mjs --agent-off)
   log "agent hooks stopped — ship git/deploy guard still active"
   log "restart or reload Cursor if agents still hit old hooks"
 }
@@ -137,14 +138,14 @@ start_hooks() {
 
   if [[ ! -f "$marker" ]]; then
     log "agent hooks already on"
-    run_install "$root"
+    run_merge "$root"
     exit 0
   fi
 
   confirm_phrase "START"
 
   rm -f "$marker"
-  run_install "$root"
+  run_merge "$root"
   log "agent hooks started"
   log "restart or reload Cursor if hooks do not resume"
 }
@@ -166,7 +167,7 @@ main() {
 
   if [[ "$action" == "install" ]]; then
     require_owner_terminal "$root"
-    run_install "$root"
+    run_merge "$root"
     exit 0
   fi
 

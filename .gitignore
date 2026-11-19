@@ -23,7 +23,9 @@ playwright-report/
 # Local agent / IDE / scratch (see AGENTS.md)
 skills-lock.json
 .agent/
-.cursor/
+.cursor/*
+!.cursor/hooks.json
+!.cursor/hooks/
 .vscode/
 .scratch/
 .tmp/

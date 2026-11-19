@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const root = process.cwd();
-const guard = join(root, "scripts/cursor-hooks/terminal-git-guard.mjs");
+const guard = join(root, ".cursor/hooks/terminal-git-guard.mjs");
 
 function check(line: string): number {
   const result = spawnSync(process.execPath, [guard, "--check", line], {
@@ -50,6 +50,13 @@ describe("ship guard patterns", () => {
     expect(check(argvLine(["git", "push", "origin", "main", "--force"]))).toBe(
       1,
     );
+  });
+
+  it("blocks cursor hook installer commands", () => {
+    expect(check("pnpm run hooks:install")).toBe(1);
+    expect(
+      check("node scripts/archive/cursor-hooks/install-cursor-hooks.mjs"),
+    ).toBe(1);
   });
 
   it("blocks vercel --prod even when pnpm run check appears in the line", () => {

@@ -10,7 +10,6 @@ import { describe, expect, it } from "vitest";
 const LOCAL_ONLY_DIRS = [
   ".agent/",
   ".artefacts/",
-  ".cursor/",
   ".scratch/",
   ".tmp/",
   ".USER/",
@@ -40,6 +39,28 @@ describe("gitignore policy", () => {
         encoding: "utf8",
       }).trim();
       expect(tracked, `tracked under ${dir}`).toBe("");
+    }
+  });
+
+  it("tracks only Cursor hook manifest and runtime under .cursor/", () => {
+    const gitignore = readFileSync(".gitignore", "utf8");
+    expect(gitignore).toMatch(/^\.cursor\/\*$/m);
+    expect(gitignore).toMatch(/^!\.cursor\/hooks\.json$/m);
+    expect(gitignore).toMatch(/^!\.cursor\/hooks\/$/m);
+
+    const tracked = execSync("git ls-files .cursor/", {
+      encoding: "utf8",
+    })
+      .trim()
+      .split("\n")
+      .filter((line) => line.length > 0);
+
+    expect(tracked.length).toBeGreaterThan(0);
+    for (const path of tracked) {
+      expect(
+        path === ".cursor/hooks.json" || path.startsWith(".cursor/hooks/"),
+        path,
+      ).toBe(true);
     }
   });
 });

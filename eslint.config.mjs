@@ -271,7 +271,11 @@ export default defineConfig([
   globalIgnores([
     ".agent/**",
     ".artefacts/**",
-    ".cursor/**",
+    ".cursor/rules/**",
+    ".cursor/skills/**",
+    ".cursor/memory/**",
+    ".cursor/plans/**",
+    ".cursor/mcp.json",
     ".next/**",
     ".scratch/**",
     ".tmp/**",
