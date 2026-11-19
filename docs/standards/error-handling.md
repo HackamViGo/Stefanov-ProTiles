@@ -36,5 +36,13 @@ template do not hold them.
 Successful accept returns **200** with `accepted` (honeypot bots may also get a
 success-shaped response without delivery).
 
-A broader error-type list and user-facing message catalog for UI copy remain
-open; do not invent parallel status maps outside Logic.
+Visitor copy for API outcomes lives in `content/contacts/contacts.json` (`form`
+keys) and maps in `contracts/contacts/mapInquiryFormErrorMessage.ts`. Do not
+invent parallel status maps outside Logic.
+
+## Inquiry server logging
+
+`logInquiryServerEvent` (`src/logic/contacts/`) writes **one** `console.error`
+line per failed configuration or delivery outcome: machine `code` and
+`httpStatus` only — no webhook URL, visitor email, phone, or message body.
+Owner observability: Vercel function logs filtered by `[inquiry]`.

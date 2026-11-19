@@ -98,6 +98,33 @@ describe("inquiry POST", () => {
     });
   });
 
+  it("returns 502 delivery_failed when webhook responds with error", async () => {
+    await withWebhookConfigured(async () => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue(new Response(null, { status: 500 })),
+      );
+      const response = await postInquiryJson(JSON.stringify(validBody()));
+      expect(response.status).toBe(502);
+      await expect(response.json()).resolves.toEqual({
+        message: "delivery_failed",
+      });
+    });
+  });
+
+  it("returns 504 delivery_timeout when webhook times out", async () => {
+    await withWebhookConfigured(async () => {
+      const abortError = new Error("The operation was aborted");
+      abortError.name = "AbortError";
+      vi.stubGlobal("fetch", vi.fn().mockRejectedValue(abortError));
+      const response = await postInquiryJson(JSON.stringify(validBody()));
+      expect(response.status).toBe(504);
+      await expect(response.json()).resolves.toEqual({
+        message: "delivery_timeout",
+      });
+    });
+  });
+
   it("returns 503 not_configured when webhook env is blank", async () => {
     vi.stubEnv("INQUIRY_WEBHOOK_URL", "   ");
     try {

@@ -57,6 +57,7 @@ export function InquiryForm(props: {
         className="inquiry-form__submit"
         variant="primary"
         isCta={true}
+        disabled={submitting}
       >
         {submitting ? props.labels.submittingLabel : props.labels.submitLabel}
       </Button>

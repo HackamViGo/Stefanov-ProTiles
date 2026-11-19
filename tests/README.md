@@ -31,5 +31,8 @@
   restore from HEAD + reinstall (kb:9e291ec5-695a-4a86-86e9-2a5babfed24d)
 - **Incident:** lint coverage must use fixtures not disk pass log →
   `lintCoverageLog.test.ts` (kb:43f7448a-552f-4286-b1f7-380851ac2bfe)
+- **Incident:** cruise ENOENT on check-tsdoc writing_rules fixture during
+  parallel tier-1 → temp `CHECK_TSDOC_ROOT` in `writingRules.test.ts`
+  (kb:92bb651b-d498-48a8-8140-8eaef1b6b53f)
 - **Tests:** `pnpm run test:contracts`, `pnpm exec vitest run tests/<dir>`,
   `pnpm run test:e2e`.

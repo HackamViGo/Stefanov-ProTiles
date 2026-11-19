@@ -35,6 +35,9 @@ function parseFormCopy(raw: unknown): ContactsPageViewModel["form"] {
     "servicePlaceholder",
     "successMessage",
     "notConfiguredMessage",
+    "deliveryFailedMessage",
+    "deliveryTimeoutMessage",
+    "networkErrorMessage",
     "requiredError",
     "consentError",
   ] as const;

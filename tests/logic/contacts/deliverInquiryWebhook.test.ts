@@ -40,6 +40,36 @@ describe("deliverInquiryToWebhook", () => {
     expect(fetchImpl).toHaveBeenCalledOnce();
   });
 
+  it("returns delivery_timeout when fetch aborts", async () => {
+    const abortError = new Error("The operation was aborted");
+    abortError.name = "AbortError";
+    const fetchImpl = vi.fn().mockRejectedValue(abortError);
+    const result = await deliverInquiryToWebhook(
+      "https://example.test/hook",
+      payload,
+      fetchImpl,
+    );
+    expect(result).toEqual({
+      ok: false,
+      status: 504,
+      message: "delivery_timeout",
+    });
+  });
+
+  it("returns delivery_failed on network errors", async () => {
+    const fetchImpl = vi.fn().mockRejectedValue(new Error("network down"));
+    const result = await deliverInquiryToWebhook(
+      "https://example.test/hook",
+      payload,
+      fetchImpl,
+    );
+    expect(result).toEqual({
+      ok: false,
+      status: 502,
+      message: "delivery_failed",
+    });
+  });
+
   it("returns delivery_failed when the webhook responds with an error", async () => {
     const fetchImpl = vi
       .fn()

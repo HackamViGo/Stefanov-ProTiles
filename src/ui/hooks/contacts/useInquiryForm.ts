@@ -7,6 +7,7 @@ import { useMemo, useState, useCallback, type SubmitEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { parseCalculatorHandoff } from "@/contracts/calculator/calculatorHandoff";
 import { parseInquiryApiResponse } from "@/contracts/contacts/inquiryApiResponse";
+import { mapInquiryFormErrorMessage } from "@/contracts/contacts/mapInquiryFormErrorMessage";
 import type { InquiryFormLabels } from "@/contracts/contacts/inquiryFormLabels";
 
 export type { InquiryFormLabels } from "@/contracts/contacts/inquiryFormLabels";
@@ -105,21 +106,16 @@ async function submitInquiryForm(
         : {}),
     };
     const response = await postInquiryJson(body);
-    if (response.status === 503 && response.message === "not_configured") {
-      setters.setFormError(labels.notConfiguredMessage);
+    if (response.ok) {
+      setters.setSuccess(labels.successMessage);
+      form.reset();
       return;
     }
-    if (!response.ok) {
-      const fieldErrors = response.fieldErrors ?? {};
-      setters.setFieldErrors(fieldErrors);
-      const hasFieldErrors = Object.keys(fieldErrors).length > 0;
-      setters.setFormError(hasFieldErrors ? null : labels.requiredError);
-      return;
-    }
-    setters.setSuccess(labels.successMessage);
-    form.reset();
+    const mapped = mapInquiryFormErrorMessage(response, labels);
+    setters.setFieldErrors(mapped.fieldErrors);
+    setters.setFormError(mapped.formError);
   } catch {
-    setters.setFormError(labels.requiredError);
+    setters.setFormError(labels.networkErrorMessage);
   } finally {
     setters.setSubmitting(false);
   }
@@ -150,7 +146,7 @@ export function useInquiryForm(labels: InquiryFormLabels) {
         setSuccess,
         setFieldErrors,
       }).catch(() => {
-        setFormError(labels.requiredError);
+        setFormError(labels.networkErrorMessage);
         setSubmitting(false);
       });
     },

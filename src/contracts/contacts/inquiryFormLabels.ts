@@ -28,6 +28,12 @@ export type InquiryFormLabels = {
   successMessage: string;
   /** Message when the inquiry API is not configured. */
   notConfiguredMessage: string;
+  /** Message when webhook delivery fails. */
+  deliveryFailedMessage: string;
+  /** Message when webhook delivery times out. */
+  deliveryTimeoutMessage: string;
+  /** Message when the browser cannot reach the inquiry API. */
+  networkErrorMessage: string;
   /** Generic message for validation or transport errors. */
   requiredError: string;
   /** Message when consent is missing. */

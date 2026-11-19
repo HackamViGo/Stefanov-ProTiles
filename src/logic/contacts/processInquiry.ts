@@ -12,6 +12,7 @@ import {
   loadInquiryCalculatorAppend,
 } from "../calculator/loadInquiryCalculatorAppend";
 import { deliverInquiryToWebhook } from "./deliverInquiryWebhook";
+import { logInquiryServerEvent } from "./logInquiryServerEvent";
 
 function jsonString(value: unknown): string {
   return typeof value === "string" ? value : "";
@@ -47,6 +48,7 @@ export async function processInquirySubmission(
 
   const webhook = env.INQUIRY_WEBHOOK_URL?.trim();
   if (!webhook) {
+    logInquiryServerEvent("not_configured", 503);
     return { ok: false, status: 503, message: "not_configured" };
   }
 
@@ -54,6 +56,7 @@ export async function processInquirySubmission(
 
   const delivery = await deliverInquiryToWebhook(webhook, payload, fetchImpl);
   if (!delivery.ok) {
+    logInquiryServerEvent(delivery.message, delivery.status);
     return {
       ok: false,
       status: delivery.status,

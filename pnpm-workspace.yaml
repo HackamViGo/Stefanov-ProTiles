@@ -9,6 +9,9 @@ minimumReleaseAgeExclude:
   - playwright@1.65.1
   - dependency-cruiser@18.8.0
 
+overrides:
+  "katex@>=0.11.0 <0.18.2": ^0.18.2
+  "minimatch@>=7.0.0 <11.0.1": ^11.0.1
 peerDependencyRules:
   allowedVersions:
     eslint-plugin-jsx-a11y>eslint: "10"
