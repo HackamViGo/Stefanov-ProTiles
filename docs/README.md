@@ -24,6 +24,8 @@ write-ups live under `docs/plan/axis-prompts/*/reports/` (per-axis folders).
   `public/media/` and JSON URLs.
 - [seo-and-analytics.md](guides/seo-and-analytics.md) — SEO metadata and
   analytics hooks.
+- [agent-reference-ui-architecture.md](guides/agent-reference-ui-architecture.md)
+  — Agent briefing: Atomic levels, tokens, cache, UX, Motion, media tiers.
 
 ## plan/
 

@@ -8,6 +8,7 @@ updated: 2026-11-15
 owner: human
 applies_to: ["public/**", "content/**"]
 related:
+  - agent-reference-ui-architecture.md
   - content-guide.md
   - ../decisions/ADR-0004-raster-images-avif-only.md
   - ../runbooks/projects-gallery-media.md

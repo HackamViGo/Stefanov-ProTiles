@@ -10,6 +10,7 @@ related:
   - TREE.md
   - ARCHITECTURE.md
   - UI-LOGIC-DATA.md
+  - docs/guides/agent-reference-ui-architecture.md
   - docs/standards/naming.md
   - project.config.json
   - stylelint.config.mjs

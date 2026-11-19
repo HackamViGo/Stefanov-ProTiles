@@ -44,5 +44,5 @@ export function useMobileNavPeekHint(enabled: boolean): boolean {
     };
   }, [enabled]);
 
-  return peeking;
+  return enabled && peeking;
 }

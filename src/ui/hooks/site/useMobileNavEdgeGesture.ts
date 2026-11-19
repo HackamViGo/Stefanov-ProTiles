@@ -9,6 +9,15 @@ const OPEN_DRAG_PX = 44;
 const CLOSE_DRAG_PX = 52;
 const TAP_MOVE_TOLERANCE_PX = 12;
 
+function isDrawerInteractiveTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false;
+  return (
+    target.closest(
+      "a, button, input, select, textarea, [role='menuitem'], [role='menuitemradio']",
+    ) !== null
+  );
+}
+
 function bindEdgeOpenGesture(
   edge: HTMLButtonElement,
   open: boolean,
@@ -70,6 +79,7 @@ function bindDrawerCloseGesture(
 
   const onPointerDown = (event: PointerEvent): void => {
     if (!open) return;
+    if (isDrawerInteractiveTarget(event.target)) return;
     startX = event.clientX;
     tracking = true;
     drawer.setPointerCapture(event.pointerId);

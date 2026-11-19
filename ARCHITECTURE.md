@@ -10,6 +10,7 @@ related:
   - TREE.md
   - DESIGN-SYSTEM.md
   - UI-LOGIC-DATA.md
+  - docs/guides/agent-reference-ui-architecture.md
   - docs/standards/contributing.md
   - docs/runbooks/add-marketing-page.md
   - docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md

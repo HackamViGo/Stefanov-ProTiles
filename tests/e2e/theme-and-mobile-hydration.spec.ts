@@ -65,4 +65,29 @@ test.describe("mobile nav hydration", () => {
     await expect(edge).toHaveAttribute("aria-expanded", "false");
     await expect(page.locator(".mobile-nav-drawer--open")).toHaveCount(0);
   });
+
+  test("opens during peek hint and navigates from a drawer link", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.evaluate(() => {
+      window.sessionStorage.clear();
+    });
+    await page.reload();
+    await page.waitForTimeout(1200);
+    await page.getByRole("button", { name: "Отвори меню" }).click();
+    await expect(page.locator(".mobile-nav-drawer--open")).toBeVisible();
+    await expect(page.locator(".mobile-nav-drawer--peek")).toHaveCount(0);
+    const linkX = await page.evaluate(() => {
+      const link = document.querySelector(
+        ".site-nav--mobile a[href='/services']",
+      );
+      return link?.getBoundingClientRect().x ?? -999;
+    });
+    expect(linkX).toBeGreaterThan(0);
+    await page
+      .locator(".site-nav--mobile a[href='/services']")
+      .click({ force: true });
+    await expect(page).toHaveURL(/\/services/);
+  });
 });

@@ -51,7 +51,7 @@ export function MobileNavDrawer(props: {
   const drawerClass = [
     "mobile-nav-drawer",
     props.open ? "mobile-nav-drawer--open" : "",
-    peeking ? "mobile-nav-drawer--peek" : "",
+    peeking && !props.open ? "mobile-nav-drawer--peek" : "",
   ]
     .filter(Boolean)
     .join(" ");
