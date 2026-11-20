@@ -5,6 +5,7 @@ title: "Architecture — Stefanov ProTiles"
 status: active
 created: 2026-11-04
 updated: 2026-11-20
+audit_commit: d1d75018301093c0225c9f8ec25e62aebe2fe592
 owner: human
 related:
   - TREE.md
@@ -24,6 +25,77 @@ related:
   - src/app/layout.tsx
   - src/ui/components/templates/site/SiteShellTemplate.tsx
   - src/logic/site/loadSiteChrome.ts
+---
+
+## Agent source of truth (audit)
+
+Full findings register and logs:
+`/devtools/Projects/review-artifacts/audit-20261120/` (outside repo; sha256 at
+end of audit report).
+
+### 1. Purpose
+
+Read this file **before** layer or import work; update **CURRENT STATE** and
+**STEP LOG** after each refactor step. Never delete **TARGET STATE** without the
+owner. Narrative sections below remain canonical for behavior; measured deltas
+live in §3.
+
+### 2. Target state
+
+- **Columns:** Data (`content/`) → Logic (`src/logic/`) → Contracts
+  (`src/contracts/`) → UI (`src/app/`, `src/ui/**`). UI does not import Logic;
+  Logic does not import React/UI.
+- **UI levels:** atom → molecule → organism → template → page; imports only
+  downward; no organism→organism, no molecule→molecule, no barrels.
+- **Reuse:** second similar markup → one molecule with props; shared algorithm →
+  `logic/shared` or `contracts/`; shared CSS → `src/ui/CSS/site/` (one selector
+  group).
+- **New shared unit:** search jscpd/knip and existing components first; lowest
+  layer that fits; composition over giant variant props.
+- **Limits:** ESLint `max-lines` (and calculator overrides per
+  [eslint-size-limits.md](docs/standards/eslint-size-limits.md)) — adjust only
+  after owner **ДА**; jscpd contract is `minTokens: 60` today (tighten to 30 only
+  with owner **ДА** + contract test update).
+- **Gates:** `pnpm run check` (tier 2) on commit/push via `.husky/`; off limits
+  for agents: hook trees, gate configs, `package.json`, lockfile,
+  `project.config.json`, `.jscpd.json`, CI workflows, `tests/gates/**`.
+- **Commits:** conventional types via `commitlint.config.mjs` (`style` not
+  allowed).
+
+### 3. Current state (2026-11-20, `d1d7501`)
+
+| Measure                                 | Value                                                                                                                                                | Evidence                                             |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Branch at audit                         | `work/audit-20261120` from `d1d7501` (local `REFACTOR` at same HEAD)                                                                                 | `git rev-parse HEAD`                                 |
+| `pnpm run check` (tier 2)               | exit **0**                                                                                                                                           | `review-artifacts/audit-20261120/check-baseline.log` |
+| jscpd `3/60` (repo config)              | **0** clones, **492** files                                                                                                                          | `pnpm run lint:dup`                                  |
+| jscpd `3/30` (CLI override)             | **232** clones, **1571** dup lines (**3.50%**)                                                                                                       | `jscpd-30/jscpd-report.json`, `clone-register.csv`   |
+| jscpd clones by area @ 3/30             | tests **87**, scripts **45**, CSS **45**, src non-UI **21**, `.cursor` **10**, UI molecules **6**, organisms **3**, templates **3**, UI other **12** | `clone-counts.json`                                  |
+| UI component files                      | atoms **13**, molecules **38**, organisms **23**, templates **11**                                                                                   | `find src/ui/components`                             |
+| Vitest                                  | **507** tests, **0** failed                                                                                                                          | `vitest-baseline.json`                               |
+| Assertions (APPROXIMATE)                | **951** `expect(`, **460** `it`/`test`                                                                                                               | `assertions-baseline.json`                           |
+| Knip / css-unused / design-tokens audit | **0** findings                                                                                                                                       | gate logs in artifacts                               |
+| Atoms over 60 lines (`wc -l`)           | **Button 65**, **ThemeMenuIcon 65**, **AboutUsStandardIcon 62**                                                                                      | **GAP** F-006                                        |
+| Molecules over 100 lines                | e.g. **QuantityCard 198**, **CalculatorStep 149**, **ThemeMenu 112**                                                                                 | **GAP** F-005                                        |
+| Largest CSS sheets                      | `calculator.css` **886**, `sections.css` **856**, `gallery.css` **403**                                                                              | `wc -l src/ui/CSS/**`                                |
+
+### 4. Open decisions and conflicts
+
+| Id     | Topic                                                            | Options                                                                        |
+| ------ | ---------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| OD-001 | Lower jscpd `minTokens` **60 → 30** in `.jscpd.json`             | Owner **ДА** + fix ~232 clones in scope first or accept gate failure           |
+| OD-002 | Raise/lower ESLint line caps per folder                          | Owner **ДА** per [eslint-size-limits.md](docs/standards/eslint-size-limits.md) |
+| OD-003 | `.cursor/hooks/**` clone register                                | OFF-LIMITS for agents; dedupe is owner/hooks policy                            |
+| OD-004 | Agent read block on `package.json` / `git config core.hooksPath` | Owner paste or unblock for future audits                                       |
+
+Conflicts (Stage 1): see artifacts `stage1-rules.md` list **B**.
+
+### 5. Step log
+
+| Step  | Date       | Commit | Change                           | Before → after                             | Verified                                    |
+| ----- | ---------- | ------ | -------------------------------- | ------------------------------------------ | ------------------------------------------- |
+| S-000 | 2026-11-20 | (none) | Read-only audit; SoT doc refresh | jscpd 3/30: **232** clones; check **pass** | `pnpm run check`, jscpd, vitest → artifacts |
+
 ---
 
 ## Architecture
