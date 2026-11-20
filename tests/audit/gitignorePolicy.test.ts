@@ -42,11 +42,12 @@ describe("gitignore policy", () => {
     }
   });
 
-  it("tracks only Cursor hook manifest and runtime under .cursor/", () => {
+  it("tracks only Cursor hooks and frontend skills under .cursor/", () => {
     const gitignore = readFileSync(".gitignore", "utf8");
     expect(gitignore).toMatch(/^\.cursor\/\*$/m);
     expect(gitignore).toMatch(/^!\.cursor\/hooks\.json$/m);
     expect(gitignore).toMatch(/^!\.cursor\/hooks\/$/m);
+    expect(gitignore).toMatch(/^!\.cursor\/skills\/frontend\/$/m);
 
     const tracked = execSync("git ls-files .cursor/", {
       encoding: "utf8",
@@ -58,7 +59,9 @@ describe("gitignore policy", () => {
     expect(tracked.length).toBeGreaterThan(0);
     for (const path of tracked) {
       expect(
-        path === ".cursor/hooks.json" || path.startsWith(".cursor/hooks/"),
+        path === ".cursor/hooks.json" ||
+          path.startsWith(".cursor/hooks/") ||
+          path.startsWith(".cursor/skills/frontend/"),
         path,
       ).toBe(true);
     }

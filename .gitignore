@@ -26,6 +26,7 @@ skills-lock.json
 .cursor/*
 !.cursor/hooks.json
 !.cursor/hooks/
+!.cursor/skills/frontend/
 .vscode/
 .scratch/
 .tmp/

@@ -272,14 +272,24 @@ module.exports = {
       from: {},
       to: { path: "^src/hooks" },
     },
+    {
+      name: "no-imports-from-cursor",
+      severity: SEV,
+      comment:
+        ".cursor/ is agent tooling (skills, blueprints, rules, hooks, memory). Project code never imports it; blueprints there are read-only for agents and never compiled into the project.",
+      from: { path: "^(src|tests|scripts|content)/|^[^/]+\\.config\\.ts$" },
+      to: { path: "^\\.cursor/" },
+    },
   ],
 
   options: {
     // ARCH-001 (revision 3): expand graph beyond src/ to tests/, scripts/, and
     // root *.config.ts so tooling/tests cannot silently bypass layer rules.
     // content/ and fs/path stay so data/IO rules can match.
+    // .cursor/ stays so the no-imports-from-cursor rule can see edges into it;
+    // nothing starts a scan there, so it never becomes an orphan.
     includeOnly:
-      "^(src/|tests/|scripts/|content/|[^/]+\\.config\\.ts$|(node:)?(fs|path)(/|$))",
+      "^(src/|tests/|scripts/|content/|\\.cursor/|[^/]+\\.config\\.ts$|(node:)?(fs|path)(/|$))",
     doNotFollow: { path: "node_modules" },
     tsPreCompilationDeps: true,
     tsConfig: { fileName: "tsconfig.json" },

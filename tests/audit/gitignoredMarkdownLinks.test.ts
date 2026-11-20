@@ -17,7 +17,10 @@ import {
 export const LOCAL_ONLY_DIRS = [
   ".agent/",
   ".artefacts/",
-  ".cursor/",
+  ".cursor/mcp.json",
+  ".cursor/memory/",
+  ".cursor/plans/",
+  ".cursor/rules/",
   ".scratch/",
   ".tmp/",
   ".USER/",

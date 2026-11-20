@@ -5,7 +5,6 @@ title: "Design system — Stefanov ProTiles"
 status: active
 created: 2026-11-03
 updated: 2026-11-20
-audit_commit: d1d75018301093c0225c9f8ec25e62aebe2fe592
 owner: human
 related:
   - TREE.md
@@ -39,59 +38,6 @@ related:
   - src/ui/hooks/calculator/useCalculatorFlow.ts
   - src/ui/hooks/contacts/useInquiryForm.ts
   - src/ui/components/molecules/inquiryCalculatorHandoffFields.tsx
----
-
-## Agent source of truth (audit)
-
-Artifacts: `/devtools/Projects/review-artifacts/audit-20261120/` (`clone-register.csv`,
-`audit-design-tokens.log`, CSS `wc` in audit report).
-
-### 1. Purpose
-
-Read before UI/CSS/token changes; update **CURRENT STATE** and **STEP LOG** after
-each design step. Visual inventory tables below stay the catalog; counts and gaps
-are in §3.
-
-### 2. Target state
-
-- **Tokens:** canonical definitions in `src/ui/CSS/tokens/`; site CSS uses
-  **semantic** `--color-*` / gradients only (no hex in `site/`).
-- **CSS entry:** single list in [`globals.css`](src/ui/CSS/globals.css) — Tailwind,
-  `tokens.css`, `site/*.css`, route sheets such as
-  [`projects/gallery.css`](src/ui/CSS/projects/gallery.css).
-- **Shared rules:** duplicate selectors merge into one group in the owning
-  `site/` sheet (or shared partial imported once); no copy-paste blocks across
-  `sections.css` / `calculator.css` / `gallery.css`.
-- **Components:** five levels per [ARCHITECTURE.md](ARCHITECTURE.md); catalog
-  tables in this file list purpose and variants; no raw literals in TSX.
-- **Gates:** `pnpm run audit:design-tokens`, `lint:css-unused`, stylelint,
-  jscpd on `*.css` (strict at 3/60 today).
-
-### 3. Current state (2026-11-20, `d1d7501`)
-
-| Measure                             | Value                                                                                                                | Evidence                                           |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| CSS files scanned (jscpd)           | **17**, **3594** lines                                                                                               | `jscpd-60-baseline.log`                            |
-| jscpd CSS clones @ 3/30             | **45** (**231** dup lines, **5.64%** tokens)                                                                         | `jscpd-30` console summary                         |
-| Hex literals in `src/ui/CSS` (grep) | **23** matches, all in `tokens/primitives.css`                                                                       | `rg '#[0-9a-fA-F]' src/ui/CSS` — **OK** (GAP none) |
-| `audit:design-tokens`               | **0** findings                                                                                                       | `audit-design-tokens.log`                          |
-| `lint:css-unused`                   | no unused site selectors                                                                                             | `css-unused-baseline.log`                          |
-| Sheet sizes (lines)                 | `calculator.css` **886**, `sections.css` **856**, `gallery.css` **403**, `inquiry.css` **260**, `header.css` **205** | `wc -l` → **GAP** F-003 (jscpd CSS clones)         |
-| Component counts                    | atoms **13**, molecules **38**, organisms **23**, templates **11**                                                   | same as ARCHITECTURE §3                            |
-
-### 4. Open decisions
-
-- **OD-001:** Tighten jscpd to 30 tokens — owner **ДА** (pairs with CSS/TS dedupe
-  steps in artifact `step-plan.md`).
-- **OD-002:** Split vs merge large sheets (`sections.css`, `calculator.css`) —
-  owner chooses file structure vs clone count.
-
-### 5. Step log
-
-| Step  | Date       | Commit | Change                    | Before → after                      | Verified           |
-| ----- | ---------- | ------ | ------------------------- | ----------------------------------- | ------------------ |
-| S-000 | 2026-11-20 | (none) | Audit baseline documented | CSS jscpd @3/30: **45** clone pairs | gates in artifacts |
-
 ---
 
 ## Design system
@@ -157,8 +103,7 @@ Import order in [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css):
 1. Tailwind (`@import "tailwindcss"`)
 2. `src/ui/CSS/tokens.css` → `tokens/index.css` (primitives, themes)
 3. Site sheets: `base`, `brand`, `header`, `theme-menu`, `buttons`, `hero`,
-   `sections`, `footer`, `pricing`, `inquiry`, `calculator`, plus
-   `projects/gallery.css`
+   `sections`, `footer`, `pricing`, `inquiry`, `calculator`
 
 ### Rules
 

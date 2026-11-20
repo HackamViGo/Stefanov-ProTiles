@@ -17,7 +17,6 @@ next-env.d.ts
 public
 .tmp
 .cursor/rules
-.cursor/skills
 .cursor/memory
 .cursor/plans
 .cursor/mcp.json

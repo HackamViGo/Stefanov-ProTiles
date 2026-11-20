@@ -162,6 +162,13 @@ describe("lint config contract", () => {
     expect(pkg.scripts["cruise"]).toMatch(/\bscripts\b/);
   });
 
+  it("forbids project code from importing .cursor and keeps it in the cruiser graph", () => {
+    const cruise = readText(".dependency-cruiser.cjs");
+    expect(cruise).toMatch(/name:\s*["']no-imports-from-cursor["']/);
+    expect(cruise).toMatch(/to:\s*\{\s*path:\s*["']\^\\\\\.cursor\/["']\s*\}/);
+    expect(cruise).toMatch(/includeOnly:\s*\n?\s*["'][^"']*\\\\\.cursor\//);
+  });
+
   it("rejects duplicate JSON object keys in locked config files", () => {
     for (const rel of [
       ".jscpd.json",
