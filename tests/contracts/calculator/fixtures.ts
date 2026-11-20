@@ -2,6 +2,8 @@
  * @file Shared fixtures for contracts/calculator tests.
  */
 
+import type { FlowAnswers } from "../../../src/contracts/calculator/answers";
+import { emptyFlowAnswers } from "../../../src/contracts/calculator/answers";
 import type { CalculatorCatalog } from "../../../src/contracts/calculator/catalog";
 import type {
   CalculatorCatalogItem,
@@ -86,6 +88,125 @@ export function makeFlow(steps: FlowDefinition["steps"]): FlowDefinition {
     titleBg: "title",
     steps,
     finalBg: contractEmptyFinal,
+  };
+}
+
+/**
+ * Builds {@link FlowAnswers} with optional field overrides for contract tests.
+ *
+ * @param overrides - Partial answers merged onto {@link emptyFlowAnswers}.
+ * @returns Flow answers snapshot.
+ */
+export function flowAnswers(overrides: Partial<FlowAnswers> = {}): FlowAnswers {
+  return { ...emptyFlowAnswers(), ...overrides };
+}
+
+/**
+ * Auto-advance band step with a single exclusive catalog choice.
+ *
+ * @param optionId - Selected option id.
+ * @param catalogCode - Catalog row code on the choice.
+ * @param titleBg - Visible title copy.
+ * @param measure - Optional area measure metadata on the choice.
+ * @returns Step definition for band-style package tests.
+ */
+export function autoBandChoiceStep(
+  optionId: string,
+  catalogCode: string,
+  titleBg: string,
+  measure?: { measureId: string; measureValue: number },
+): StepDefinition {
+  return {
+    id: "band",
+    questionBg: "q",
+    advance: "auto",
+    requiredGroups: [],
+    groups: [
+      {
+        id: "bandChoice",
+        mode: "exclusive",
+        options: [
+          {
+            id: optionId,
+            kind: "choice",
+            catalogCode,
+            titleBg,
+            ...measure,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Demolition step with an escape that adds an inspection line.
+ *
+ * @returns Step with quantity option and escape effect.
+ */
+export function demolitionInspectionEscapeStep(): StepDefinition {
+  return {
+    id: "demolition",
+    questionBg: "q",
+    advance: "manual",
+    requiredGroups: [],
+    groups: [
+      {
+        id: "g",
+        mode: "multiple",
+        options: [
+          {
+            id: "demolishWalls",
+            kind: "quantity",
+            catalogCode: "R01",
+            unit: "m2",
+            titleBg: "Walls",
+          },
+        ],
+      },
+    ],
+    escape: {
+      id: "demolitionUnknown",
+      labelBg: "Unknown",
+      lineLabelBg: "Needs visit",
+      effect: "add_inspection_line",
+    },
+  };
+}
+
+/**
+ * Flow step used by cleanEmptyQuantities dual-quantity scenarios.
+ *
+ * @returns Demolition step with two quantity options in one group.
+ */
+export function dualQuantityDemolitionStep(): StepDefinition {
+  return {
+    id: "demolition",
+    questionBg: "q",
+    advance: "manual",
+    requiredGroups: [],
+    groups: [
+      {
+        id: "g",
+        mode: "multiple",
+        options: [
+          {
+            id: "a",
+            kind: "quantity",
+            titleBg: "A",
+            catalogCode: "R01",
+            unit: "m2",
+          },
+          {
+            id: "b",
+            kind: "quantity",
+            titleBg: "B",
+            catalogCode: "R02",
+            unit: "m2",
+          },
+        ],
+      },
+    ],
   };
 }
 

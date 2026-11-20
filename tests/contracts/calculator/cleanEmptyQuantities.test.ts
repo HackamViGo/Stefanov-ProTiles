@@ -5,38 +5,9 @@
 import { describe, expect, it } from "vitest";
 import { cleanEmptyQuantitySelections } from "../../../src/contracts/calculator/cleanEmptyQuantities";
 import { emptyFlowAnswers } from "../../../src/contracts/calculator/answers";
-import { makeFlow } from "./fixtures";
+import { dualQuantityDemolitionStep, makeFlow } from "./fixtures";
 
-const flow = makeFlow([
-  {
-    id: "demolition",
-    questionBg: "q",
-    advance: "manual",
-    requiredGroups: [],
-    groups: [
-      {
-        id: "g",
-        mode: "multiple",
-        options: [
-          {
-            id: "a",
-            kind: "quantity",
-            titleBg: "A",
-            catalogCode: "R01",
-            unit: "m2",
-          },
-          {
-            id: "b",
-            kind: "quantity",
-            titleBg: "B",
-            catalogCode: "R02",
-            unit: "m2",
-          },
-        ],
-      },
-    ],
-  },
-]);
+const flow = makeFlow([dualQuantityDemolitionStep()]);
 
 describe("cleanEmptyQuantitySelections", () => {
   it("keeps filled cards and the card being opened", () => {

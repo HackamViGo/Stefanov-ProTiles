@@ -4,13 +4,15 @@
  */
 
 import { describe, expect, it } from "vitest";
-import type { FlowAnswers } from "../../../src/contracts/calculator/answers";
 import { estimateFlow } from "../../../src/contracts/calculator/estimateFlow";
 import {
+  autoBandChoiceStep,
   catalogFromItems,
   contractDemoCatalog as demoCatalog,
   contractEstimateLabels as labels,
+  demolitionInspectionEscapeStep,
   demolitionWallsQuantityStep,
+  flowAnswers,
   latePricedChoiceStep,
   makeFlow,
   tileChoiceFromAreaStep,
@@ -19,12 +21,10 @@ import {
 describe("estimateFlow", () => {
   it("sums priced quantity lines and formats total with from prefix", () => {
     const flow = makeFlow([demolitionWallsQuantityStep()]);
-    const answers: FlowAnswers = {
+    const answers = flowAnswers({
       selected: { demolitionItems: ["demolishWalls"] },
       quantities: { demolishWalls: 10 },
-      escapes: [],
-      prompts: {},
-    };
+    });
     const result = estimateFlow(flow, demoCatalog, labels, answers);
     expect(result.totalMinor).toBe(8500);
     expect(result.totalLabelBg?.startsWith(labels.catalog.prefixFrom)).toBe(
@@ -37,34 +37,8 @@ describe("estimateFlow", () => {
   });
 
   it("includes from_price fixed rows in the total at the from amount", () => {
-    const flow = makeFlow([
-      {
-        id: "band",
-        questionBg: "q",
-        advance: "auto",
-        requiredGroups: [],
-        groups: [
-          {
-            id: "bandChoice",
-            mode: "exclusive",
-            options: [
-              {
-                id: "mid",
-                kind: "choice",
-                catalogCode: "B06",
-                titleBg: "Mid band",
-              },
-            ],
-          },
-        ],
-      },
-    ]);
-    const answers: FlowAnswers = {
-      selected: { bandChoice: ["mid"] },
-      quantities: {},
-      escapes: [],
-      prompts: {},
-    };
+    const flow = makeFlow([autoBandChoiceStep("mid", "B06", "Mid band")]);
+    const answers = flowAnswers({ selected: { bandChoice: ["mid"] } });
     const result = estimateFlow(flow, demoCatalog, labels, answers);
     expect(result.totalMinor).toBe(150_000);
     expect(result.lines[0]?.priceLabelBg).toContain("от ");
@@ -100,12 +74,7 @@ describe("estimateFlow", () => {
         ],
       },
     ]);
-    const answers: FlowAnswers = {
-      selected: { g: ["quote", "inspect"] },
-      quantities: {},
-      escapes: [],
-      prompts: {},
-    };
+    const answers = flowAnswers({ selected: { g: ["quote", "inspect"] } });
     const result = estimateFlow(flow, demoCatalog, labels, answers);
     expect(result.totalMinor).toBe(0);
     expect(result.totalLabelBg).toBeUndefined();
@@ -145,12 +114,7 @@ describe("estimateFlow", () => {
         ],
       },
     ]);
-    const answers: FlowAnswers = {
-      selected: { g: ["gift", "incl"] },
-      quantities: {},
-      escapes: [],
-      prompts: {},
-    };
+    const answers = flowAnswers({ selected: { g: ["gift", "incl"] } });
     const result = estimateFlow(flow, demoCatalog, labels, answers);
     expect(result.totalMinor).toBe(0);
     expect(result.lines.map((line) => line.badge)).toEqual([
@@ -161,41 +125,8 @@ describe("estimateFlow", () => {
   });
 
   it("adds an inspection line when add_inspection_line escape is triggered", () => {
-    const flow = makeFlow([
-      {
-        id: "demolition",
-        questionBg: "q",
-        advance: "manual",
-        requiredGroups: [],
-        groups: [
-          {
-            id: "g",
-            mode: "multiple",
-            options: [
-              {
-                id: "demolishWalls",
-                kind: "quantity",
-                catalogCode: "R01",
-                unit: "m2",
-                titleBg: "Walls",
-              },
-            ],
-          },
-        ],
-        escape: {
-          id: "demolitionUnknown",
-          labelBg: "Unknown",
-          lineLabelBg: "Needs visit",
-          effect: "add_inspection_line",
-        },
-      },
-    ]);
-    const answers: FlowAnswers = {
-      selected: {},
-      quantities: {},
-      escapes: ["demolitionUnknown"],
-      prompts: {},
-    };
+    const flow = makeFlow([demolitionInspectionEscapeStep()]);
+    const answers = flowAnswers({ escapes: ["demolitionUnknown"] });
     const result = estimateFlow(flow, demoCatalog, labels, answers);
     expect(result.lines).toHaveLength(1);
     expect(result.lines[0]?.badge).toBe("inspection");
@@ -227,12 +158,9 @@ describe("estimateFlow", () => {
       },
       latePricedChoiceStep("late"),
     ]);
-    const answers: FlowAnswers = {
+    const answers = flowAnswers({
       selected: { g1: ["jump"], g2: ["lateOpt"] },
-      quantities: {},
-      escapes: [],
-      prompts: {},
-    };
+    });
     const result = estimateFlow(flow, demoCatalog, labels, answers);
     expect(result.lines).toHaveLength(0);
     expect(result.totalMinor).toBe(0);
@@ -267,12 +195,10 @@ describe("estimateFlow", () => {
       },
       latePricedChoiceStep("s2"),
     ]);
-    const answers: FlowAnswers = {
+    const answers = flowAnswers({
       selected: { g2: ["lateOpt"] },
-      quantities: {},
       escapes: ["skip"],
-      prompts: {},
-    };
+    });
     const result = estimateFlow(flow, demoCatalog, labels, answers);
     expect(result.lines).toHaveLength(0);
   });
@@ -301,12 +227,10 @@ describe("estimateFlow", () => {
       },
       tileChoiceFromAreaStep(),
     ]);
-    const answers: FlowAnswers = {
+    const answers = flowAnswers({
       selected: { tileGroup: ["tile"] },
       quantities: { areaField: 12 },
-      escapes: [],
-      prompts: {},
-    };
+    });
     const result = estimateFlow(flow, demoCatalog, labels, answers);
     expect(result.totalMinor).toBe(1800 * 12);
     expect(result.lines[0]?.priceLabelBg).toBe("216 €");
@@ -326,12 +250,11 @@ describe("estimateFlow", () => {
         yesAddsLineOf: "R05",
       }),
     ]);
-    const answers: FlowAnswers = {
+    const answers = flowAnswers({
       selected: { demolitionItems: ["demolishWalls"] },
       quantities: { demolishWalls: 3 },
-      escapes: [],
       prompts: { debris: "yes" },
-    };
+    });
     const result = estimateFlow(flow, demoCatalog, labels, answers);
     const debris = result.lines.find((line) => line.id === "prompt-debris");
     expect(debris?.badge).toBe("inspection");
@@ -385,12 +308,9 @@ describe("estimateFlow", () => {
         ],
       },
     ]);
-    const answers: FlowAnswers = {
+    const answers = flowAnswers({
       selected: { bandChoice: ["small"], tileFormat: ["format60"] },
-      quantities: {},
-      escapes: [],
-      prompts: {},
-    };
+    });
     const fullCatalog = catalogFromItems([
       {
         code: "B01",
@@ -422,36 +342,15 @@ describe("estimateFlow", () => {
 
   it("sets area measure from choice measureValue without quantity field", () => {
     const flow = makeFlow([
-      {
-        id: "band",
-        questionBg: "q",
-        advance: "auto",
-        requiredGroups: [],
-        groups: [
-          {
-            id: "bandChoice",
-            mode: "exclusive",
-            options: [
-              {
-                id: "small",
-                kind: "choice",
-                catalogCode: "B06",
-                titleBg: "Small",
-                measureId: "area",
-                measureValue: 15,
-              },
-            ],
-          },
-        ],
-      },
+      autoBandChoiceStep("small", "B06", "Small", {
+        measureId: "area",
+        measureValue: 15,
+      }),
       tileChoiceFromAreaStep(),
     ]);
-    const answers: FlowAnswers = {
+    const answers = flowAnswers({
       selected: { bandChoice: ["small"], tileGroup: ["tile"] },
-      quantities: {},
-      escapes: [],
-      prompts: {},
-    };
+    });
     const result = estimateFlow(flow, demoCatalog, labels, answers);
     const tileLine = result.lines.find((line) => line.id === "tile");
     expect(tileLine?.amountMinor).toBe(1800 * 15);
