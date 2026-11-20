@@ -59,6 +59,10 @@
         "matcher": "Write|StrReplace|ApplyPatch|EditNotebook|Edit"
       },
       {
+        "command": ".cursor/hooks/agent-ui-levels.sh",
+        "matcher": "Write|StrReplace|ApplyPatch|EditNotebook|Edit"
+      },
+      {
         "command": ".cursor/hooks/agent-readme-inject.sh",
         "matcher": "Read|Grep|Write|StrReplace"
       },
