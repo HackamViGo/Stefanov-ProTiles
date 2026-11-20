@@ -1,6 +1,6 @@
 /**
  * @file flow navigation helpers for estimate step bounds and measures.
- * @see ../../../../UI-LOGIC-DATA.md
+ * @see ../../../../ARCHITECTURE.md
  */
 
 import type { FlowAnswers } from "./answers";

@@ -1,6 +1,6 @@
 /**
  * @file rows-in rows-out tests for pure calculator estimateFlow.
- * @see ../../../UI-LOGIC-DATA.md
+ * @see ../../../ARCHITECTURE.md
  */
 
 import { describe, expect, it } from "vitest";

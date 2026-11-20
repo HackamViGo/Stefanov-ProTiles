@@ -7,7 +7,7 @@ created: 2026-11-08
 updated: 2026-11-15
 owner: human
 related:
-  - ../../UI-LOGIC-DATA.md
+  - ../../ARCHITECTURE.md
   - ../../src/logic/contacts/readPublicContact.ts
 ---
 

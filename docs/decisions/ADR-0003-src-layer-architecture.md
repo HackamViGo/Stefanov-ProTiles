@@ -13,7 +13,6 @@ related:
   - ADR-0006-knowledge-memory-protocol.md
   - ../../ARCHITECTURE.md
   - ../../TREE.md
-  - ../../UI-LOGIC-DATA.md
   - ../guides/content-guide.md
   - ../runbooks/add-marketing-page.md
   - ../standards/error-handling.md

@@ -1,6 +1,6 @@
 /**
  * @file serialisable calculator answers for estimateFlow.
- * @see ../../../../UI-LOGIC-DATA.md
+ * @see ../../../../ARCHITECTURE.md
  */
 
 /** Client-side answers for one flow run. */

@@ -1,6 +1,6 @@
 /**
  * @file contacts route view model shared by Logic and templates.
- * @see ../../../../UI-LOGIC-DATA.md
+ * @see ../../../../ARCHITECTURE.md
  */
 
 import type { InquiryFormLabels } from "./inquiryFormLabels";

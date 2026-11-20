@@ -1,6 +1,6 @@
 /**
  * @file contacts calculator hand-off view models.
- * @see ../../../../UI-LOGIC-DATA.md
+ * @see ../../../../ARCHITECTURE.md
  */
 
 import type { BranchId } from "../calculator/flow";

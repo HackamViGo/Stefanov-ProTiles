@@ -1,6 +1,6 @@
 /**
  * @file shared catalog, labels, and flow load for branch estimates.
- * @see ../../../../UI-LOGIC-DATA.md
+ * @see ../../../../ARCHITECTURE.md
  */
 
 import type { BranchId, FlowDefinition } from "../../contracts/calculator/flow";

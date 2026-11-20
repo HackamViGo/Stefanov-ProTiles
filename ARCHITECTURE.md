@@ -4,19 +4,22 @@ id: architecture
 title: "Architecture — Stefanov ProTiles"
 status: active
 created: 2026-11-04
-updated: 2026-11-15
+updated: 2026-11-20
 owner: human
 related:
   - TREE.md
   - DESIGN-SYSTEM.md
-  - UI-LOGIC-DATA.md
   - docs/guides/agent-reference-ui-architecture.md
+  - docs/reference/calculator-contact-channels.md
   - docs/standards/contributing.md
+  - docs/standards/error-handling.md
+  - docs/standards/eslint-size-limits.md
+  - docs/standards/secrets.md
+  - docs/standards/tsdoc.md
   - docs/runbooks/add-marketing-page.md
   - docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - docs/decisions/ADR-0003-src-layer-architecture.md
   - docs/decisions/ADR-0005-nonce-csp-dynamic-rendering.md
-  - docs/standards/eslint-size-limits.md
   - .dependency-cruiser.cjs
   - src/app/layout.tsx
   - src/ui/components/templates/site/SiteShellTemplate.tsx
@@ -49,7 +52,50 @@ paths aligned with `project.config.json`).
 Atom → molecule → organism → template → **page**.
 
 Import direction is strict: lower levels never import higher levels. A template
-arranges organisms; it does not call Logic or read Data.
+arranges organisms; it does not call Logic or read Data. There is no generic
+Card atom. Cards are molecules or sections built from molecules.
+
+### Imports and size
+
+| Layer                           | May import                                                         | May not import                                       | Size                                       |
+| ------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------- | ------------------------------------------ |
+| Atom                            | no other component                                                 | molecule, organism, template, `src/logic`, `src/app` | 60 lines                                   |
+| Molecule                        | atoms (local `useState` is fine)                                   | organism, template, `src/logic`, `src/app`           | 100 lines                                  |
+| Organism                        | atoms, molecules, `src/ui/hooks`                                   | other organisms, template, `src/logic`, `src/app`    | 160 lines                                  |
+| Template                        | atoms, molecules, organisms                                        | `src/logic`, `src/app`, any hook or state            | 80 lines                                   |
+| Page (`page.tsx`, `layout.tsx`) | templates, loaders from `src/logic`                                | atoms, molecules, organisms                          | `page.tsx` 25 lines, `layout.tsx` 40 lines |
+| Logic (`src/logic`)             | `content/`, `fs`, other `src/logic/**`, types from `src/contracts` | React, components, hooks, theme, `src/app`           | —                                          |
+| Data (`content/`)               | text, numbers, URLs                                                | logic, JSX                                           | —                                          |
+| Contracts (`src/contracts`)     | types and pure helpers, no I/O                                     | components, site, app, hooks, theme                  | —                                          |
+| Hooks (`src/ui/hooks`)          | client behavior; types from `src/contracts`                        | `src/logic`, reading Data                            | —                                          |
+
+Component caps in the Size column are the global ESLint `max-lines` limits
+(blank lines and comments skipped). Calculator folder overrides are in
+[eslint-size-limits.md](docs/standards/eslint-size-limits.md). The `page.tsx`
+and `layout.tsx` limits are raw `wc -l`.
+
+### Forbidden
+
+- Bulgarian copy in `.tsx`. Copy lives in `content/*.json`.
+- In components or hooks: `fs` / `node:fs`, direct `content/` imports,
+  `process.env`, data `fetch`.
+- `*PageBody*` under `organisms/`.
+- A new universal component with more than 5 props or variants before the
+  third use.
+- Barrel `index.ts` under components, and circular imports.
+- An organism importing another organism.
+- A molecule importing another molecule, including across molecule subfolders.
+- A second copy of the `ServiceCardsGrid` card map inside an organism.
+
+Only Logic (`src/logic`, typically `readContentJson`) reads files from disk or
+imports JSON from `content/`. UI receives ready props from the page.
+
+### When two blocks look alike
+
+1. Same markup and the same job on a second use: one molecule, variants via
+   props.
+2. Same algorithm: `src/logic/shared/` or a pure helper in `src/contracts/`.
+3. Same CSS: one selector group in `src/ui/CSS/site/`.
 
 ## The page is the seam
 
@@ -119,12 +165,14 @@ separate by route.
 Roots use **`site/`**, **`shared/`**, and **`<slug>/`** under `src/logic/` per
 ADR-0003.
 
-| Area            | Path                                         | Reads                                               |
-| --------------- | -------------------------------------------- | --------------------------------------------------- |
-| Shared JSON IO  | `src/logic/shared/readContentJson.ts`        | Files under `content/` (fs only)                    |
-| Marketing pages | `src/logic/<slug>/`, `src/logic/shared/`     | Route JSON under `content/{slug}/`, `content/site/` |
-| Pricing catalog | `src/logic/shared/`, `src/logic/price-list/` | `content/site/list-of-prices.json`, price-list copy |
-| Inquiry         | `src/logic/contacts/`                        | Messages/config from Data; sends via server         |
+| Area            | Modules                                                                                                        | Reads                                               |
+| --------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Shared JSON IO  | `readContentJson.ts`, `listProjectGalleryImages.ts`                                                            | `content/` and `public/media/projects/`             |
+| Marketing pages | `load*Page.ts`, `parseHomeData.ts`, `parsePagesData.ts`, `assembleHomePageViewModel.ts`, `mapCatalogItems.ts`  | `content/{slug}/`, `content/site/`                  |
+| Pricing catalog | `loadPriceListPage.ts`, `loadPricingCatalog.ts`, `listPublicCatalogBySection.ts`, `formatCatalogLaborPrice.ts` | `content/site/list-of-prices.json`, price-list copy |
+| Inquiry         | `processInquiry.ts`, `readPublicContact.ts`, `loadInquiryCalculatorAppend.ts`                                  | Messages and config from Data; sends via server     |
+| Calculator      | `loadCalculatorPage.ts`, `buildFlowViewModel.ts`, `parseFlow.ts`, `loadBranchEstimateContext`                  | `content/calculator/`                               |
+| Site chrome     | `loadSiteChrome.ts`, `loadSiteMeta.ts`                                                                         | Navigation, footer, and document titles from Data   |
 
 **Single price source:** `content/site/list-of-prices.json` (and route-owned
 labels) feeds the public price-list page.
@@ -144,7 +192,32 @@ numeric caps are in
 execution plan snapshot: `docs/plan/archive/calculator-completion.md` (local
 snapshot, gitignored); ongoing policy is ADR-0001.
 
+### Estimate hand-off onto contacts
+
+- `src/contracts/calculator/` holds flow shapes, pure `estimateFlow`, and view
+  models. UI imports those types, not Logic.
+- `loadBranchEstimateContext` shares catalog and flow loading between
+  `recomputeEstimate` and `loadContactsHandoff`.
+- `calculatorHandoff` reads query params on `/contacts`. Logic recomputes the
+  estimate on POST and appends trusted lines. `loadContactsPage` calls
+  `loadContactsHandoff`, which shows `InquiryOfferSummary` beside the form.
+  Invalid params fall back to the plain form.
+- `priceLabelBg` is the line total only. When the catalog row has a unit
+  price, `noteBg` shows `quantity × unit price` using `quantityTimesSeparator`
+  from `content/site/pricing-display-labels.json`.
+- The final screen uses `useMediaQuery` at `(min-width: 1024px)`: static line
+  groups on desktop, collapsed accordions on mobile
+  (`calculatorFinalOfferPanel.tsx`, `groupLayout` / `accordionOpen`). Copy key
+  `finalLayout` lives in `content/calculator/calculator-page.json`.
+
+Channel URLs for that screen:
+[calculator-contact-channels.md](docs/reference/calculator-contact-channels.md).
+
 ## Data conventions
+
+Services, projects, prices, and page copy change without a change to a button,
+a card, or the header. Totals and validation are not written inside a
+component. The price-list page reads the catalog through Logic.
 
 - Paths and route map: `project.config.json` → `data.*`, `ui.routes`.
 - Nine-folder `content/` layout:
@@ -164,11 +237,11 @@ snapshot, gitignored); ongoing policy is ADR-0001.
 - **Docs ↔ code:** `@file` in source points at a standard doc; that doc’s
   `related:` lists the file (see `docs/standards/tsdoc.md`).
 
-## Related documents (not architecture)
+## Related documents
 
 - `DESIGN-SYSTEM.md` — look and component inventory.
-- `UI-LOGIC-DATA.md` — narrative on the four columns (Data, Logic, Contracts,
-  UI).
 - `TREE.md` — folder responsibilities (routes: `project.config.json`).
 - `docs/plan/product-backlog.md` — open product work;
   `docs/runbooks/add-marketing-page.md` — new route checklist.
+- `docs/guides/agent-reference-ui-architecture.md` — UX, cache, and stack notes
+  that are not repeated here.

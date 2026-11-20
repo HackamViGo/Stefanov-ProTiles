@@ -8,7 +8,7 @@ updated: 2026-11-15
 owner: human
 applies_to: ["**"]
 related:
-  - ../../UI-LOGIC-DATA.md
+  - ../../ARCHITECTURE.md
   - ../../TREE.md
   - ../../SECURITY.md
   - ../decisions/ADR-0003-src-layer-architecture.md

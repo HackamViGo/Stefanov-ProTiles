@@ -9,7 +9,7 @@ owner: human
 applies_to: ["src/**", "scripts/**", "tests/**"]
 related:
   - tsdoc.md
-  - ../../UI-LOGIC-DATA.md
+  - ../../ARCHITECTURE.md
   - ../decisions/ADR-0003-src-layer-architecture.md
 ---
 

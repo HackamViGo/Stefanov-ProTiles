@@ -4,12 +4,11 @@ id: tree
 title: "Project tree — Stefanov ProTiles"
 status: active
 created: 2026-11-03
-updated: 2026-11-15
+updated: 2026-11-20
 owner: human
 related:
   - ARCHITECTURE.md
   - DESIGN-SYSTEM.md
-  - UI-LOGIC-DATA.md
   - docs/standards/naming.md
   - docs/standards/secrets.md
   - docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md

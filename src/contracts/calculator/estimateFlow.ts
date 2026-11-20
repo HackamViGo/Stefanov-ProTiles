@@ -1,6 +1,6 @@
 /**
  * @file pure offer estimate from flow answers (O1–O5, O11).
- * @see ../../../../UI-LOGIC-DATA.md
+ * @see ../../../../ARCHITECTURE.md
  */
 
 import type { FlowAnswers } from "./answers";

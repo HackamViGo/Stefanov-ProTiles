@@ -1,6 +1,6 @@
 /**
  * @file builds the trusted calculator offer view model for /contacts.
- * @see ../../../../UI-LOGIC-DATA.md
+ * @see ../../../../ARCHITECTURE.md
  */
 
 import {

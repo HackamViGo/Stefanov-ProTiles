@@ -1,6 +1,6 @@
 /**
  * @file calculator UI view models shared by Logic and templates.
- * @see ../../../../UI-LOGIC-DATA.md
+ * @see ../../../../ARCHITECTURE.md
  */
 
 import type {

@@ -4,12 +4,11 @@ id: design-system
 title: "Design system — Stefanov ProTiles"
 status: active
 created: 2026-11-03
-updated: 2026-11-15
+updated: 2026-11-20
 owner: human
 related:
   - TREE.md
   - ARCHITECTURE.md
-  - UI-LOGIC-DATA.md
   - docs/guides/agent-reference-ui-architecture.md
   - docs/standards/naming.md
   - project.config.json
@@ -67,20 +66,9 @@ semantic tokens).
 
 ## Five UI levels
 
-Import direction is strict (see `.dependency-cruiser.cjs`):
-
-**page** → **template** → **organism** → **molecule** → **atom**.
-
-| Level        | Role                                                            | Location                                |
-| ------------ | --------------------------------------------------------------- | --------------------------------------- |
-| **Atom**     | Single element; no site copy; no imports from other components  | `src/ui/components/atoms/`              |
-| **Molecule** | 2–4 atoms, one small job                                        | `src/ui/components/molecules/`          |
-| **Organism** | Self-contained block; may use client state                      | `src/ui/components/organisms/<domain>/` |
-| **Template** | Arranges organisms; no Bulgarian strings; no Logic              | `src/ui/components/templates/`          |
-| **Page**     | One route; calls `load*Page()`; passes view model to a template | `src/app/**/page.tsx`                   |
-
-Lower levels never import higher levels. Templates and organisms never read
-`content/` or import `src/logic/`.
+Level roles, import direction, and size caps are in
+[ARCHITECTURE.md](ARCHITECTURE.md). The sections below list the components
+that exist today.
 
 ## Global shell (every route)
 

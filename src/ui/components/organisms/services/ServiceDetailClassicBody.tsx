@@ -2,7 +2,7 @@
  * @file classic single-column service detail layout.
  */
 
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 import type { ServiceDetailPageViewModel } from "@/contracts/services/serviceDetailPage";
 import { Container } from "../../atoms/Container";
 import { MediaImage } from "../../atoms/MediaImage";
@@ -19,8 +19,11 @@ const STORY_COMPARE_HEIGHT = 683;
 
 type ServiceDetailBodyProps = Omit<
   ServiceDetailPageViewModel,
-  "slug" | "chrome"
->;
+  "slug" | "chrome" | "stairsReveal"
+> & {
+  /** Optional right-column visual from the page template (stairs reveal). */
+  asideVisual?: ReactNode;
+};
 
 /**
  * Renders copy with one sticky story photo or before/after box.
@@ -30,11 +33,19 @@ type ServiceDetailBodyProps = Omit<
 export function ServiceDetailClassicBody(
   props: ServiceDetailBodyProps,
 ): ReactElement {
-  const { intro, sections, cta, storyImageSrc, storyImageAlt, storyCompare } =
-    props;
+  const {
+    intro,
+    sections,
+    cta,
+    storyImageSrc,
+    storyImageAlt,
+    storyCompare,
+    asideVisual,
+  } = props;
   const hasStoryImage =
     storyImageSrc !== undefined && storyImageAlt !== undefined;
-  const hasStoryColumn = hasStoryImage || storyCompare !== undefined;
+  const hasStoryColumn =
+    hasStoryImage || storyCompare !== undefined || asideVisual !== undefined;
   const layoutClass = hasStoryColumn
     ? "about-us-story__layout"
     : "about-us-story__layout about-us-story__layout--text-only";
@@ -79,7 +90,18 @@ export function ServiceDetailClassicBody(
               />
             </figure>
           ) : null}
-          {hasStoryImage ? (
+          {asideVisual !== undefined ? (
+            <div className="service-detail__stairs-visual">
+              {asideVisual}
+              {hasStoryImage ? (
+                <ServiceStoryVisual
+                  storyImageSrc={storyImageSrc}
+                  storyImageAlt={storyImageAlt}
+                />
+              ) : null}
+            </div>
+          ) : null}
+          {asideVisual === undefined && hasStoryImage ? (
             <ServiceStoryVisual
               storyImageSrc={storyImageSrc}
               storyImageAlt={storyImageAlt}

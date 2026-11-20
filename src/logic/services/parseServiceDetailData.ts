@@ -13,6 +13,7 @@ import type {
 import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
 import { assertNonEmptyString } from "../site/assertContentStrings";
 import { attachServiceDetailStoryLayouts } from "./parseServiceDetailLayouts";
+import { parseOptionalStairsReveal } from "./parseServiceDetailStairsReveal";
 
 function parseStringArray(raw: unknown, path: string): string[] {
   if (!Array.isArray(raw)) {
@@ -217,6 +218,16 @@ function buildServiceDetailBase(
   }
   const sections = parseServiceDetailSections(record, label);
   const storyImages = parseOptionalStoryImages(record, label);
+  const stairsReveal = parseOptionalStairsReveal(
+    record["stairsReveal"],
+    `${label}.stairsReveal`,
+    slug,
+  );
+  if (stairsReveal !== undefined && record["zigzag"] !== undefined) {
+    throw new Error(
+      `${label} must not set both stairsReveal and zigzag layout fields`,
+    );
+  }
   return {
     slug,
     chrome: { eyebrow: chrome["eyebrow"], title: chrome["title"] },
@@ -224,6 +235,7 @@ function buildServiceDetailBase(
     sections,
     cta: parseCta(record["cta"], `${label}.cta`),
     ...storyImages,
+    ...(stairsReveal !== undefined ? { stairsReveal } : {}),
   };
 }
 

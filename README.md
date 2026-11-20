@@ -56,17 +56,16 @@ Full list: `package.json` → `scripts`.
 
 ## Documentation map
 
-| Doc                                                              | Audience                         |
-| ---------------------------------------------------------------- | -------------------------------- |
-| [ARCHITECTURE.md](ARCHITECTURE.md)                               | Layer model, routes, conventions |
-| [UI-LOGIC-DATA.md](UI-LOGIC-DATA.md)                             | Data, Logic, Contracts, UI split |
-| [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)                             | Components and CSS               |
-| [TREE.md](TREE.md)                                               | Folder responsibilities          |
-| [AGENTS.md](AGENTS.md)                                           | Agent rules and clone caveats    |
-| [docs/runbooks/setup.md](docs/runbooks/setup.md)                 | Local environment                |
-| [docs/guides/content-guide.md](docs/guides/content-guide.md)     | Editing site text (no code)      |
-| [docs/standards/contributing.md](docs/standards/contributing.md) | Commits, checks, new pages       |
-| [docs/README.md](docs/README.md)                                 | Doc index by folder              |
+| Doc                                                              | Audience                       |
+| ---------------------------------------------------------------- | ------------------------------ |
+| [ARCHITECTURE.md](ARCHITECTURE.md)                               | Layers, imports, sizes, routes |
+| [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)                             | Components and CSS             |
+| [TREE.md](TREE.md)                                               | Folder responsibilities        |
+| [AGENTS.md](AGENTS.md)                                           | Agent rules and clone caveats  |
+| [docs/runbooks/setup.md](docs/runbooks/setup.md)                 | Local environment              |
+| [docs/guides/content-guide.md](docs/guides/content-guide.md)     | Editing site text (no code)    |
+| [docs/standards/contributing.md](docs/standards/contributing.md) | Commits, checks, new pages     |
+| [docs/README.md](docs/README.md)                                 | Doc index by folder            |
 
 Product images belong in `public/media/` (see
 [docs/guides/images-and-media.md](docs/guides/images-and-media.md)). Do not

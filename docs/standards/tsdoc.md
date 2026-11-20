@@ -10,7 +10,7 @@ applies_to: ["src/**", "scripts/**", "tests/**"]
 related:
   - "../schemas/tsdoc-tags.yaml"
   - "error-handling.md"
-  - "../../UI-LOGIC-DATA.md"
+  - "../../ARCHITECTURE.md"
   - "../../DESIGN-SYSTEM.md"
 ---
 

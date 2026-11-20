@@ -9,7 +9,6 @@ owner: human
 related:
   - ../../ARCHITECTURE.md
   - ../../TREE.md
-  - ../../UI-LOGIC-DATA.md
   - ../standards/decisions.md
   - ../standards/eslint-size-limits.md
   - ../standards/testing.md

@@ -1,6 +1,6 @@
 /**
  * @file calculator flow definition types for content/calculator/*.json.
- * @see ../../../../UI-LOGIC-DATA.md
+ * @see ../../../../ARCHITECTURE.md
  */
 
 /** Branch identifiers for the four calculator flows. */
