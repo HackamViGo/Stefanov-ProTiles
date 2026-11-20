@@ -10,10 +10,15 @@ import type { PricingCatalog } from "../../../src/logic/shared/pricingTypes";
 import {
   catalogChoiceOption,
   demoCatalog,
+  expectParseFlowRejects,
   fillerChoice,
+  flowStep,
   manualFlowStep,
+  measureQuantityOption,
   minimalFlowRaw,
   optionsGroup,
+  quantityOption,
+  toggleOption,
 } from "./fixtures";
 
 const liveCatalog = buildCalculatorCatalog(
@@ -32,27 +37,17 @@ describe("parseFlow", () => {
   it("parses includedInPackage on choice options", () => {
     const raw = minimalFlowRaw({
       steps: [
-        {
-          id: "s1",
-          questionBg: "Q",
-          advance: "manual",
-          requiredGroups: [],
-          groups: [
+        manualFlowStep("s1", "Q", [
+          optionsGroup("g", [
             {
-              id: "g",
-              mode: "exclusive",
-              options: [
-                {
-                  id: "incl",
-                  kind: "choice",
-                  titleBg: "Included",
-                  includedInPackage: true,
-                },
-                fillerChoice("other", "Other"),
-              ],
+              id: "incl",
+              kind: "choice",
+              titleBg: "Included",
+              includedInPackage: true,
             },
-          ],
-        },
+            fillerChoice("other", "Other"),
+          ]),
+        ]),
       ],
     });
     const flow = parseFlow(raw, demoCatalog);
@@ -61,9 +56,7 @@ describe("parseFlow", () => {
   });
 
   it("rejects an invalid branch id", () => {
-    expect(() =>
-      parseFlow(minimalFlowRaw({ id: "kitchen" }), demoCatalog),
-    ).toThrow(/flow\.id/);
+    expectParseFlowRejects(minimalFlowRaw({ id: "kitchen" }), /flow\.id/);
   });
 
   it("rejects duplicate step ids", () => {
@@ -83,237 +76,161 @@ describe("parseFlow", () => {
         ]),
       ],
     });
-    expect(() => parseFlow(raw, demoCatalog)).toThrow(/duplicate step id dup/);
+    expectParseFlowRejects(raw, /duplicate step id dup/);
   });
 
   it("rejects unknown catalog codes", () => {
-    const raw = minimalFlowRaw({
-      steps: [
-        {
-          id: "priced",
-          questionBg: "Q",
-          advance: "manual",
-          requiredGroups: [],
-          groups: [
-            {
-              id: "g",
-              mode: "exclusive",
-              options: [
-                {
-                  id: "bad",
-                  kind: "quantity",
-                  catalogCode: "NOPE",
-                  unit: "m2",
-                  titleBg: "X",
-                },
-                fillerChoice("b", "B"),
-              ],
-            },
-          ],
-        },
-      ],
-    });
-    expect(() => parseFlow(raw, demoCatalog)).toThrow(
+    expectParseFlowRejects(
+      minimalFlowRaw({
+        steps: [
+          manualFlowStep("priced", "Q", [
+            optionsGroup("g", [
+              quantityOption("bad", "NOPE", "m2", "X"),
+              fillerChoice("b", "B"),
+            ]),
+          ]),
+        ],
+      }),
       /unknown catalog code NOPE/,
     );
   });
 
   it("rejects quantity unit mismatch with catalog", () => {
-    const raw = minimalFlowRaw({
-      steps: [
-        {
-          id: "priced",
-          questionBg: "Q",
-          advance: "manual",
-          requiredGroups: [],
-          groups: [
-            {
-              id: "g",
-              mode: "multiple",
-              options: [
-                {
-                  id: "walls",
-                  kind: "quantity",
-                  catalogCode: "R01",
-                  unit: "item",
-                  titleBg: "Стени",
-                },
+    expectParseFlowRejects(
+      minimalFlowRaw({
+        steps: [
+          manualFlowStep("priced", "Q", [
+            optionsGroup(
+              "g",
+              [
+                quantityOption("walls", "R01", "item", "Стени"),
                 fillerChoice("b", "B"),
               ],
-            },
-          ],
-        },
-      ],
-    });
-    expect(() => parseFlow(raw, demoCatalog)).toThrow(/unit mismatch/);
+              "multiple",
+            ),
+          ]),
+        ],
+      }),
+      /unit mismatch/,
+    );
   });
 
   it("rejects too few options in a non-measure group", () => {
-    const raw = minimalFlowRaw({
-      steps: [
-        {
-          id: "one",
-          questionBg: "Q",
-          advance: "manual",
-          requiredGroups: [],
-          groups: [
-            {
-              id: "g",
-              mode: "exclusive",
-              options: [
-                {
-                  id: "only",
-                  kind: "toggle",
-                  catalogCode: "INCL",
-                  titleBg: "Only",
-                },
-              ],
-            },
-          ],
-        },
-      ],
-    });
-    expect(() => parseFlow(raw, demoCatalog)).toThrow(
+    expectParseFlowRejects(
+      minimalFlowRaw({
+        steps: [
+          manualFlowStep("one", "Q", [
+            optionsGroup("g", [toggleOption("only", "INCL", "Only")]),
+          ]),
+        ],
+      }),
       /options count must be 2\.\.6/,
     );
   });
 
   it("rejects two groups without titleBg on each group", () => {
-    const raw = minimalFlowRaw({
-      steps: [
-        manualFlowStep("twoGroups", "Q", [
-          optionsGroup("g1", [
-            catalogChoiceOption("a", "B06", "A"),
-            fillerChoice("b", "B"),
+    expectParseFlowRejects(
+      minimalFlowRaw({
+        steps: [
+          manualFlowStep("twoGroups", "Q", [
+            optionsGroup("g1", [
+              catalogChoiceOption("a", "B06", "A"),
+              fillerChoice("b", "B"),
+            ]),
+            optionsGroup(
+              "g2",
+              [catalogChoiceOption("c", "B06", "C"), fillerChoice("d", "D")],
+              "multiple",
+            ),
           ]),
-          optionsGroup(
-            "g2",
-            [catalogChoiceOption("c", "B06", "C"), fillerChoice("d", "D")],
-            "multiple",
-          ),
-        ]),
-      ],
-    });
-    expect(() => parseFlow(raw, demoCatalog)).toThrow(/needs titleBg/);
+        ],
+      }),
+      /needs titleBg/,
+    );
   });
 
   it("rejects auto advance with quantity options", () => {
-    const raw = minimalFlowRaw({
-      steps: [
-        {
-          id: "autoQty",
-          questionBg: "Q",
-          advance: "auto",
-          requiredGroups: [],
-          groups: [
-            {
-              id: "g",
-              mode: "exclusive",
-              options: [
-                {
-                  id: "q",
-                  kind: "quantity",
-                  catalogCode: "R01",
-                  unit: "m2",
-                  titleBg: "Qty",
-                },
+    expectParseFlowRejects(
+      minimalFlowRaw({
+        steps: [
+          flowStep(
+            "autoQty",
+            "Q",
+            [
+              optionsGroup("g", [
+                quantityOption("q", "R01", "m2", "Qty"),
                 fillerChoice("b", "B"),
-              ],
-            },
-          ],
-        },
-      ],
-    });
-    expect(() => parseFlow(raw, demoCatalog)).toThrow(
+              ]),
+            ],
+            { advance: "auto" },
+          ),
+        ],
+      }),
       /auto advance cannot include quantity/,
     );
   });
 
   it("requires nextHintBg when requiredGroups is set", () => {
-    const raw = minimalFlowRaw({
-      steps: [
-        {
-          id: "req",
-          questionBg: "Q",
-          advance: "manual",
-          requiredGroups: ["g"],
-          groups: [
-            {
-              id: "g",
-              mode: "exclusive",
-              options: [
-                { id: "a", kind: "choice", catalogCode: "B06", titleBg: "A" },
+    expectParseFlowRejects(
+      minimalFlowRaw({
+        steps: [
+          flowStep(
+            "req",
+            "Q",
+            [
+              optionsGroup("g", [
+                catalogChoiceOption("a", "B06", "A"),
                 fillerChoice("b", "B"),
-              ],
-            },
-          ],
-        },
-      ],
-    });
-    expect(() => parseFlow(raw, demoCatalog)).toThrow(/nextHintBg required/);
+              ]),
+            ],
+            { requiredGroups: ["g"] },
+          ),
+        ],
+      }),
+      /nextHintBg required/,
+    );
   });
 
   it("rejects quantity with both catalogCode and measureId", () => {
-    const raw = minimalFlowRaw({
-      steps: [
-        {
-          id: "both",
-          questionBg: "Q",
-          advance: "manual",
-          requiredGroups: [],
-          groups: [
-            {
-              id: "g",
-              mode: "multiple",
-              options: [
-                {
-                  id: "bothFields",
-                  kind: "quantity",
-                  catalogCode: "R01",
+    expectParseFlowRejects(
+      minimalFlowRaw({
+        steps: [
+          manualFlowStep("both", "Q", [
+            optionsGroup(
+              "g",
+              [
+                quantityOption("bothFields", "R01", "m2", "Both", {
                   measureId: "area",
-                  unit: "m2",
-                  titleBg: "Both",
-                },
+                }),
                 fillerChoice("b", "B"),
               ],
-            },
-          ],
-        },
-      ],
-    });
-    expect(() => parseFlow(raw, demoCatalog)).toThrow(
+              "multiple",
+            ),
+          ]),
+        ],
+      }),
       /cannot have both catalogCode and measureId/,
     );
   });
 
   it("rejects quantityFrom pointing at an undefined measureId", () => {
-    const raw = minimalFlowRaw({
-      steps: [
-        {
-          id: "late",
-          questionBg: "Q",
-          advance: "manual",
-          requiredGroups: [],
-          groups: [
-            {
-              id: "g",
-              mode: "exclusive",
-              options: [
-                {
-                  id: "tile",
-                  kind: "choice",
-                  catalogCode: "T01",
-                  quantityFrom: "missingMeasure",
-                  titleBg: "Плочки",
-                },
-                fillerChoice("b", "B"),
-              ],
-            },
-          ],
-        },
-      ],
-    });
-    expect(() => parseFlow(raw, demoCatalog)).toThrow(
+    expectParseFlowRejects(
+      minimalFlowRaw({
+        steps: [
+          manualFlowStep("late", "Q", [
+            optionsGroup("g", [
+              {
+                id: "tile",
+                kind: "choice",
+                catalogCode: "T01",
+                quantityFrom: "missingMeasure",
+                titleBg: "Плочки",
+              },
+              fillerChoice("b", "B"),
+            ]),
+          ]),
+        ],
+      }),
       /quantityFrom missingMeasure/,
     );
   });
@@ -321,26 +238,11 @@ describe("parseFlow", () => {
   it("allows a measure-only group with one quantity option", () => {
     const raw = minimalFlowRaw({
       steps: [
-        {
-          id: "measure",
-          questionBg: "Q",
-          advance: "manual",
-          requiredGroups: [],
-          groups: [
-            {
-              id: "g",
-              mode: "exclusive",
-              options: [
-                {
-                  id: "area",
-                  kind: "quantity",
-                  measureId: "floorArea",
-                  titleBg: "Площ",
-                },
-              ],
-            },
-          ],
-        },
+        manualFlowStep("measure", "Q", [
+          optionsGroup("g", [
+            measureQuantityOption("area", "floorArea", "Площ"),
+          ]),
+        ]),
       ],
     });
     const flow = parseFlow(raw, demoCatalog);
@@ -348,27 +250,17 @@ describe("parseFlow", () => {
   });
 
   it("rejects decorative choices without catalogCode or routing", () => {
-    const raw = minimalFlowRaw({
-      steps: [
-        {
-          id: "decorate",
-          questionBg: "Q",
-          advance: "manual",
-          requiredGroups: [],
-          groups: [
-            {
-              id: "g",
-              mode: "exclusive",
-              options: [
-                { id: "a", kind: "choice", catalogCode: "B06", titleBg: "A" },
-                { id: "plain", kind: "choice", titleBg: "Plain" },
-              ],
-            },
-          ],
-        },
-      ],
-    });
-    expect(() => parseFlow(raw, demoCatalog)).toThrow(
+    expectParseFlowRejects(
+      minimalFlowRaw({
+        steps: [
+          manualFlowStep("decorate", "Q", [
+            optionsGroup("g", [
+              catalogChoiceOption("a", "B06", "A"),
+              { id: "plain", kind: "choice", titleBg: "Plain" },
+            ]),
+          ]),
+        ],
+      }),
       /must affect routing, pricing, or package status/,
     );
   });
@@ -376,28 +268,24 @@ describe("parseFlow", () => {
   it("parses escape effects", () => {
     const raw = minimalFlowRaw({
       steps: [
-        {
-          id: "esc",
-          questionBg: "Q",
-          advance: "manual",
-          requiredGroups: [],
-          groups: [
-            {
-              id: "g",
-              mode: "exclusive",
-              options: [
-                { id: "a", kind: "choice", catalogCode: "B06", titleBg: "A" },
-                fillerChoice("b", "B"),
-              ],
-            },
+        flowStep(
+          "esc",
+          "Q",
+          [
+            optionsGroup("g", [
+              catalogChoiceOption("a", "B06", "A"),
+              fillerChoice("b", "B"),
+            ]),
           ],
-          escape: {
-            id: "unknown",
-            labelBg: "Не знам",
-            lineLabelBg: "Оглед",
-            effect: "add_inspection_line",
+          {
+            escape: {
+              id: "unknown",
+              labelBg: "Не знам",
+              lineLabelBg: "Оглед",
+              effect: "add_inspection_line",
+            },
           },
-        },
+        ),
       ],
     });
     const flow = parseFlow(raw, demoCatalog);
@@ -423,33 +311,24 @@ describe("parseFlow", () => {
   ] as const)(
     "rejects invalid visibleWhen %s",
     (_label, visibleWhen, pattern) => {
-      const raw = minimalFlowRaw({
-        steps: [
-          {
-            id: "s1",
-            questionBg: "Q",
-            advance: "manual",
-            requiredGroups: [],
-            visibleWhen,
-            groups: [
-              {
-                id: "g",
-                mode: "exclusive",
-                options: [
-                  {
-                    id: "a",
-                    kind: "choice",
-                    catalogCode: "B06",
-                    titleBg: "A",
-                  },
+      expectParseFlowRejects(
+        minimalFlowRaw({
+          steps: [
+            flowStep(
+              "s1",
+              "Q",
+              [
+                optionsGroup("g", [
+                  catalogChoiceOption("a", "B06", "A"),
                   fillerChoice("b", "B"),
-                ],
-              },
-            ],
-          },
-        ],
-      });
-      expect(() => parseFlow(raw, demoCatalog)).toThrow(pattern);
+                ]),
+              ],
+              { visibleWhen },
+            ),
+          ],
+        }),
+        pattern,
+      );
     },
   );
 });

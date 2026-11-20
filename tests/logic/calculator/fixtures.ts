@@ -3,11 +3,13 @@
  */
 
 export { emptyFlowAnswers } from "../../../src/contracts/calculator/answers";
+import { expect } from "vitest";
 import type { CalculatorCatalogItem } from "../../../src/contracts/calculator/estimateFlowTypes";
 import type { CalculatorCatalog } from "../../../src/contracts/calculator/catalog";
 import type { FlowDefinition } from "../../../src/contracts/calculator/flow";
 import type { PricingDisplayLabels } from "../../../src/logic/shared/pricingDisplayLabels";
 import { buildCalculatorDisplayLabels } from "../../../src/logic/calculator/buildCalculatorCatalog";
+import { parseFlow } from "../../../src/logic/calculator/parseFlow";
 
 export const stubFinalBg: FlowDefinition["finalBg"] = {
   titleBg: "Край",
@@ -195,7 +197,19 @@ export function fillerToggle(id: string, titleBg: string) {
 type RawOption =
   | ReturnType<typeof catalogChoiceOption>
   | ReturnType<typeof fillerChoice>
-  | ReturnType<typeof fillerToggle>;
+  | ReturnType<typeof fillerToggle>
+  | ReturnType<typeof quantityOption>
+  | ReturnType<typeof measureQuantityOption>
+  | ReturnType<typeof toggleOption>
+  | {
+      id: string;
+      kind: "choice";
+      titleBg: string;
+      catalogCode?: string;
+      includedInPackage?: boolean;
+      quantityFrom?: string;
+      routesToFinal?: boolean;
+    };
 
 /**
  * Group fixture with exclusive or multiple mode.
@@ -226,13 +240,122 @@ export function manualFlowStep(
   questionBg: string,
   groups: ReturnType<typeof optionsGroup>[],
 ) {
+  return flowStep(id, questionBg, groups);
+}
+
+/**
+ * Catalog-backed quantity option for parseFlow raw fixtures.
+ *
+ * @param id - Option id.
+ * @param catalogCode - Catalog row code.
+ * @param unit - Quantity unit id.
+ * @param titleBg - Visible title copy.
+ * @param extra - Optional parser fields (measureId, quantityFrom, …).
+ * @returns Raw quantity option.
+ */
+export function quantityOption(
+  id: string,
+  catalogCode: string,
+  unit: string,
+  titleBg: string,
+  extra?: Record<string, unknown>,
+) {
+  return {
+    id,
+    kind: "quantity" as const,
+    catalogCode,
+    unit,
+    titleBg,
+    ...extra,
+  };
+}
+
+/**
+ * Measure-only quantity option (single-option measure groups).
+ *
+ * @param id - Option id.
+ * @param measureId - Measure id referenced by quantityFrom elsewhere.
+ * @param titleBg - Visible title copy.
+ * @returns Raw quantity option without catalogCode.
+ */
+export function measureQuantityOption(
+  id: string,
+  measureId: string,
+  titleBg: string,
+) {
+  return {
+    id,
+    kind: "quantity" as const,
+    measureId,
+    titleBg,
+  };
+}
+
+/**
+ * Toggle option bound to a catalog row.
+ *
+ * @param id - Option id.
+ * @param catalogCode - Catalog row code.
+ * @param titleBg - Visible title copy.
+ * @returns Raw toggle option.
+ */
+export function toggleOption(id: string, catalogCode: string, titleBg: string) {
+  return {
+    id,
+    kind: "toggle" as const,
+    catalogCode,
+    titleBg,
+  };
+}
+
+type FlowStepOptions = {
+  advance?: "manual" | "auto";
+  requiredGroups?: string[];
+  escape?: Record<string, unknown>;
+  visibleWhen?: Record<string, unknown>;
+};
+
+/**
+ * Raw step builder for parseFlow tests (manual advance by default).
+ *
+ * @param id - Step id.
+ * @param questionBg - Question copy.
+ * @param groups - Raw option groups.
+ * @param options - Advance mode, required groups, escape, visibility gate.
+ * @returns Raw step object.
+ */
+export function flowStep(
+  id: string,
+  questionBg: string,
+  groups: ReturnType<typeof optionsGroup>[],
+  options: FlowStepOptions = {},
+) {
   return {
     id,
     questionBg,
-    advance: "manual" as const,
-    requiredGroups: [] as string[],
+    advance: options.advance ?? ("manual" as const),
+    requiredGroups: options.requiredGroups ?? [],
     groups,
+    ...(options.escape !== undefined ? { escape: options.escape } : {}),
+    ...(options.visibleWhen !== undefined
+      ? { visibleWhen: options.visibleWhen }
+      : {}),
   };
+}
+
+/**
+ * Asserts parseFlow rejects a raw flow with the expected message.
+ *
+ * @param raw - Raw flow JSON.
+ * @param pattern - Error matcher passed to `toThrow`.
+ * @param catalog - Catalog snapshot (defaults to {@link demoCatalog}).
+ */
+export function expectParseFlowRejects(
+  raw: RawFlow,
+  pattern: RegExp | string,
+  catalog: CalculatorCatalog = demoCatalog,
+): void {
+  expect(() => parseFlow(raw, catalog)).toThrow(pattern);
 }
 
 /**
