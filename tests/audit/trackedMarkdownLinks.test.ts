@@ -3,17 +3,17 @@
  */
 
 import { existsSync, statSync } from "node:fs";
-import { dirname, relative, resolve, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { markdownHrefPaths } from "./markdownHrefPaths";
 import {
+  formatMarkdownLinkViolations,
   listTrackedMarkdownFiles,
+  posixPath,
   readTrackedMarkdown,
+  resolveMarkdownHrefAbs,
   stripHtmlComments,
 } from "./markdownLinkScan";
-
-const REPO_ROOT = process.cwd();
 
 /**
  * Skip gitignored archive trees and historical axis reports (agent UUID cites).
@@ -26,10 +26,6 @@ const EXCLUDED_PREFIXES = [
 /** Bare UUID hrefs are agent-transcript cites, not filesystem paths. */
 const BARE_UUID =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-function posixPath(pathValue: string): string {
-  return pathValue.split(sep).join("/");
-}
 
 function shouldScan(mdRelPath: string): boolean {
   const posix = posixPath(mdRelPath);
@@ -61,25 +57,6 @@ export type BrokenMarkdownLinkViolation = {
 };
 
 /**
- * Resolves a relative markdown href against the linking file.
- *
- * @param mdRelPath - Markdown path relative to repo root.
- * @param href - Relative link target.
- * @returns Absolute path, or null when the href escapes the repo.
- */
-export function resolveMarkdownHref(
-  mdRelPath: string,
-  href: string,
-): string | null {
-  const abs = resolve(REPO_ROOT, dirname(mdRelPath), href);
-  const rel = relative(REPO_ROOT, abs);
-  if (rel.startsWith(`..${sep}`) || rel === "..") {
-    return null;
-  }
-  return abs;
-}
-
-/**
  * Scans one markdown file for relative links whose targets are missing.
  *
  * @param mdRelPath - Markdown path relative to repo root.
@@ -94,7 +71,7 @@ export function scanBrokenMarkdownLinks(
   const violations: BrokenMarkdownLinkViolation[] = [];
   for (const href of markdownHrefPaths(markdown)) {
     if (isSkippableHref(href)) continue;
-    const resolved = resolveMarkdownHref(mdRelPath, href);
+    const resolved = resolveMarkdownHrefAbs(mdRelPath, href);
     if (resolved === null) continue;
     if (!existsSync(resolved)) {
       violations.push({ file: mdRelPath, href, resolved });
@@ -128,16 +105,14 @@ export function findBrokenMarkdownLinkViolations(): BrokenMarkdownLinkViolation[
   return violations;
 }
 
-function formatViolations(violations: BrokenMarkdownLinkViolation[]): string {
-  return violations.map((v) => `${v.file}: ](${v.href})`).join("\n");
-}
+export { resolveMarkdownHrefAbs as resolveMarkdownHref };
 
 describe("tracked markdown relative link existence (DOC-NAV-009)", () => {
   it("resolves relative markdown links to existing files or directories", () => {
     const violations = findBrokenMarkdownLinkViolations();
     expect(
       violations,
-      `fix relative paths (missing targets):\n${formatViolations(violations)}`,
+      `fix relative paths (missing targets):\n${formatMarkdownLinkViolations(violations)}`,
     ).toEqual([]);
   });
 });

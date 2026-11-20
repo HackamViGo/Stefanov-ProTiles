@@ -3,7 +3,11 @@
 - **Purpose:** Vitest unit, contract, and audit tests (`*.test.ts`) mirroring
   `src/` paths, plus Playwright e2e in `e2e/` (needs a build).
 - **Key files:** `gates/` (layout contracts mirroring repo-root
-  `scripts/check-*.ts`), `audit/` (content and CSS audits).
+  `scripts/check-*.ts`), `audit/` (content and CSS audits),
+  `helpers/tempRepo.ts` (shared temp-repo seeds for layout tests).
+- **Incident:** jscpd layout/route contract clones →
+  `tests/helpers/tempRepo.ts` (`createTempRepo`, `writeRepoFile`, seeds)
+  (kb:cbb8d023-230c-426e-92db-15e70bab0620).
 - **Trap:** deleting a `*.test.ts` or lowering its `it(` / `expect(` counts vs
   `HEAD` fails `check:test-assertion-floor` (see `AGENTS.md`)
   (kb:100abbc5-d33b-485f-974c-3d6cd0432a43).

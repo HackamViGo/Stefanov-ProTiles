@@ -2,25 +2,12 @@
  * @file bathroom flow content contracts (completion-plan P2).
  */
 
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { parseFlow } from "../../../src/logic/calculator/parseFlow";
-import { buildCalculatorCatalog } from "../../../src/logic/calculator/buildCalculatorCatalog";
-import type { PricingCatalog } from "../../../src/logic/shared/pricingTypes";
-
-function loadCatalog() {
-  const raw = JSON.parse(
-    readFileSync("content/site/list-of-prices.json", "utf8"),
-  ) as PricingCatalog;
-  return buildCalculatorCatalog(raw);
-}
+import { loadBathroomHarness } from "./bathroomFlowHarness";
+import { loadProductionCalculatorCatalog } from "./fixtures";
 
 describe("bathroom flow content", () => {
-  const catalog = loadCatalog();
-  const flowRaw: unknown = JSON.parse(
-    readFileSync("content/calculator/bathroom.json", "utf8"),
-  );
-  const flow = parseFlow(flowRaw, catalog);
+  const { catalog, flow } = loadBathroomHarness();
 
   it("has four question steps", () => {
     expect(flow.steps).toHaveLength(4);
@@ -91,7 +78,7 @@ describe("bathroom flow content", () => {
 });
 
 describe("catalog P1 bands", () => {
-  const catalog = loadCatalog();
+  const catalog = loadProductionCalculatorCatalog();
 
   it("exposes B08 from_price at 200000 minor", () => {
     const item = catalog.itemsByCode["B08"];

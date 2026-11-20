@@ -11,6 +11,8 @@ import type {
 } from "../../../src/contracts/calculator/estimateFlowTypes";
 import type {
   FlowDefinition,
+  GroupDefinition,
+  OptionDefinition,
   PromptDefinition,
   StepDefinition,
 } from "../../../src/contracts/calculator/flow";
@@ -272,6 +274,69 @@ export const defaultStairBillingRules: NonNullable<
   shapeSurchargePercent: { straight: 0, curved: 20, spiral: 40 },
 };
 
+/** Copy fixture for empty-offer / priority-offer final screen tests. */
+export const finalOfferMessageCopy = {
+  emptyOfferBg: "Изберете опции",
+  priorityOfferBg: "Приоритетен преглед",
+} as const;
+
+type QuantityOption = OptionDefinition & { kind: "quantity" };
+
+/**
+ * Shared tread count/width quantity options for stair billing tests.
+ *
+ * @returns Base measure options before per-test unit tweaks.
+ */
+export function stairTreadMeasureQuantityOptions(): [
+  QuantityOption,
+  QuantityOption,
+] {
+  return [
+    {
+      id: "treadCount",
+      kind: "quantity",
+      titleBg: "Count",
+      unit: "item",
+      measureId: "treadCount",
+    },
+    {
+      id: "treadWidth",
+      kind: "quantity",
+      titleBg: "Width",
+      measureId: "treadWidth",
+    },
+  ];
+}
+
+/**
+ * P13 measures group for stair estimate and satisfaction tests.
+ *
+ * @param options - Overrides on the base tread options.
+ * @param requireEveryQuantity - When set, every selected quantity must be positive.
+ * @returns Group definition for tread capture steps.
+ */
+export function stairTreadMeasuresGroup(options?: {
+  widthUnit?: OptionDefinition["unit"];
+  widthStep?: number;
+  requireEveryQuantity?: boolean;
+}): GroupDefinition {
+  const [treadCount, treadWidthBase] = stairTreadMeasureQuantityOptions();
+  const treadWidth: OptionDefinition = { ...treadWidthBase };
+  if (options?.widthUnit) {
+    treadWidth.unit = options.widthUnit;
+  }
+  if (options?.widthStep !== undefined) {
+    treadWidth.step = options.widthStep;
+  }
+  const treadOptions: OptionDefinition[] = [treadCount, treadWidth];
+  return {
+    id: "measures",
+    mode: "multiple",
+    ...(options?.requireEveryQuantity ? { requireEveryQuantity: true } : {}),
+    options: treadOptions,
+  };
+}
+
 /**
  * Catalog fixture with P13 stair billing rules attached.
  *
@@ -393,3 +458,373 @@ export function makeStairsFlow(steps: FlowDefinition["steps"]): FlowDefinition {
     finalBg: contractEmptyFinal,
   };
 }
+
+/**
+ * Status step with quotation and inspection toggles (estimateFlow totals test).
+ *
+ * @returns Manual multiple-choice step with B07 and R05 catalog rows.
+ */
+export function quotationInspectionStatusStep(): StepDefinition {
+  return {
+    id: "status",
+    questionBg: "q",
+    advance: "manual",
+    requiredGroups: [],
+    groups: [
+      {
+        id: "g",
+        mode: "multiple",
+        options: [
+          {
+            id: "quote",
+            kind: "toggle",
+            catalogCode: "B07",
+            titleBg: "Quote",
+          },
+          {
+            id: "inspect",
+            kind: "toggle",
+            catalogCode: "R05",
+            titleBg: "Inspect",
+          },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Perks step with gift and included toggles (non-priced badges).
+ *
+ * @returns Manual multiple-choice step with GIFT and INCL rows.
+ */
+export function giftIncludedPerksStep(): StepDefinition {
+  return {
+    id: "perks",
+    questionBg: "q",
+    advance: "manual",
+    requiredGroups: [],
+    groups: [
+      {
+        id: "g",
+        mode: "multiple",
+        options: [
+          {
+            id: "gift",
+            kind: "toggle",
+            catalogCode: "GIFT",
+            titleBg: "Gift",
+          },
+          {
+            id: "incl",
+            kind: "toggle",
+            catalogCode: "INCL",
+            titleBg: "Incl",
+          },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Exclusive choice that jumps to final before later priced steps run.
+ *
+ * @param stepId - Flow step id.
+ * @param groupId - Option group id.
+ * @param optionId - routesToFinal choice id.
+ * @param advance - Step advance mode.
+ * @param questionBg - Step question label (bg).
+ * @returns Early-step definition for navigation stop tests.
+ */
+export function routesToFinalExclusiveStep(
+  stepId = "early",
+  groupId = "g1",
+  optionId = "jump",
+  advance: StepDefinition["advance"] = "manual",
+  questionBg = "q",
+): StepDefinition {
+  return {
+    id: stepId,
+    questionBg,
+    advance,
+    requiredGroups: [],
+    groups: [
+      {
+        id: groupId,
+        mode: "exclusive",
+        options: [
+          {
+            id: optionId,
+            kind: "choice",
+            titleBg: "Jump",
+            routesToFinal: true,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Step with skip_to_final escape (estimate stops before later priced rows).
+ *
+ * @param stepId - Flow step id.
+ * @param groupId - Placeholder exclusive group id.
+ * @returns Step carrying skip escape metadata.
+ */
+export function skipToFinalEscapeFirstStep(
+  stepId = "s1",
+  groupId = "g1",
+): StepDefinition {
+  return {
+    id: stepId,
+    questionBg: "q",
+    advance: "manual",
+    requiredGroups: [],
+    groups: [
+      {
+        id: groupId,
+        mode: "exclusive",
+        options: [
+          {
+            id: "only",
+            kind: "choice",
+            titleBg: "Only",
+          },
+        ],
+      },
+    ],
+    escape: {
+      id: "skip",
+      labelBg: "Skip",
+      lineLabelBg: "Skipped",
+      effect: "skip_to_final",
+    },
+  };
+}
+
+/**
+ * Measure-only quantity step feeding quantityFrom on a later tile choice.
+ *
+ * @param stepId - Flow step id.
+ * @param groupId - Measure group id.
+ * @param fieldId - Quantity option id.
+ * @param measureId - Named measure id (e.g. area).
+ * @returns Area capture step for quantityFrom tests.
+ */
+export function areaMeasureExclusiveStep(
+  stepId = "area",
+  groupId = "measureGroup",
+  fieldId = "areaField",
+  measureId = "area",
+): StepDefinition {
+  return {
+    id: stepId,
+    questionBg: "q",
+    advance: "manual",
+    requiredGroups: [],
+    groups: [
+      {
+        id: groupId,
+        mode: "exclusive",
+        options: [
+          {
+            id: fieldId,
+            kind: "quantity",
+            measureId,
+            titleBg: "Area",
+          },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Band + tile format steps for P11 baseCatalogCode premium scenarios.
+ *
+ * @returns Two-step flow fragment (band auto-advance, tile format choice).
+ */
+export function tilePremiumBandAndFormatSteps(): FlowDefinition["steps"] {
+  return [
+    {
+      id: "band",
+      questionBg: "q",
+      advance: "auto",
+      requiredGroups: [],
+      groups: [
+        {
+          id: "bandChoice",
+          mode: "exclusive",
+          options: [
+            {
+              id: "small",
+              kind: "choice",
+              catalogCode: "B01",
+              titleBg: "Small",
+              measureId: "area",
+              measureValue: 15,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "tiles",
+      questionBg: "q2",
+      advance: "manual",
+      requiredGroups: [],
+      groups: [
+        {
+          id: "tileFormat",
+          mode: "exclusive",
+          options: [
+            {
+              id: "format60",
+              kind: "choice",
+              catalogCode: "T04",
+              baseCatalogCode: "T01",
+              quantityFrom: "area",
+              titleBg: "60×120",
+            },
+          ],
+        },
+      ],
+    },
+  ];
+}
+
+/** Catalog rows for {@link tilePremiumBandAndFormatSteps} premium assertions. */
+/**
+ * Demolition quantity + clearsGroup choice shared by groupSelection tests.
+ *
+ * @returns Option rows for the demolition multiple group.
+ */
+export function demolitionClearsGroupOptions(): OptionDefinition[] {
+  return [
+    {
+      id: "demolishWalls",
+      kind: "quantity",
+      titleBg: "W",
+      catalogCode: "R01",
+      unit: "m2",
+    },
+    {
+      id: "demolitionNone",
+      kind: "choice",
+      titleBg: "None",
+      clearsGroup: true,
+    },
+  ];
+}
+
+/**
+ * Step with multiple demolition picks and a clearsGroup escape option.
+ *
+ * @returns Demolition step for clearsGroup / omitGroupQuantities tests.
+ */
+export function clearsGroupDemolitionStep(): StepDefinition {
+  return {
+    id: "s1",
+    questionBg: "Q",
+    advance: "manual",
+    requiredGroups: [],
+    groups: [
+      {
+        id: "demolition",
+        mode: "multiple",
+        options: demolitionClearsGroupOptions(),
+      },
+    ],
+  };
+}
+
+/**
+ * Developed-area auto-advance step used by estimateFlowNavigation tests.
+ *
+ * @param mediumMeasure - When set, bandMedium carries catalog measure metadata.
+ * @returns Band step plus empty manual demolition placeholder step.
+ */
+export function developedAreaNavigationSteps(mediumMeasure?: {
+  measureId: string;
+  measureValue: number;
+}): FlowDefinition["steps"] {
+  return [
+    {
+      id: "developedArea",
+      questionBg: "Q",
+      advance: "auto",
+      requiredGroups: [],
+      groups: [
+        {
+          id: "developedBand",
+          mode: "exclusive",
+          options: [
+            {
+              id: "bandMedium",
+              kind: "choice",
+              titleBg: "Standard",
+              ...(mediumMeasure
+                ? {
+                    catalogCode: "B06",
+                    measureId: mediumMeasure.measureId,
+                    measureValue: mediumMeasure.measureValue,
+                  }
+                : {}),
+            },
+            {
+              id: "bandOther",
+              kind: "choice",
+              titleBg: "Other",
+              catalogCode: "B07",
+              routesToFinal: true,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "demolition",
+      questionBg: "Q2",
+      advance: "manual",
+      requiredGroups: [],
+      groups: [],
+    },
+  ];
+}
+
+/**
+ * Answers selecting bandOther on the developed-area navigation fixture.
+ *
+ * @returns Flow answers with bandOther selected.
+ */
+export function navigationBandOtherAnswers(): FlowAnswers {
+  return flowAnswers({
+    selected: { developedBand: ["bandOther"] },
+  });
+}
+
+export const tilePremiumP11CatalogItems: CalculatorCatalogItem[] = [
+  {
+    code: "B01",
+    titleBg: "Small bath",
+    unit: "fixed",
+    laborPriceKind: "from_price",
+    amountMinor: 125_000,
+  },
+  {
+    code: "T01",
+    titleBg: "Standard",
+    unit: "m2",
+    laborPriceKind: "priced",
+    amountMinor: 3200,
+  },
+  {
+    code: "T04",
+    titleBg: "60×120",
+    unit: "m2",
+    laborPriceKind: "priced",
+    amountMinor: 3500,
+  },
+];

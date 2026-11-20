@@ -6,6 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { estimateFlow } from "../../../src/contracts/calculator/estimateFlow";
 import {
+  areaMeasureExclusiveStep,
   autoBandChoiceStep,
   catalogFromItems,
   contractDemoCatalog as demoCatalog,
@@ -13,9 +14,15 @@ import {
   demolitionInspectionEscapeStep,
   demolitionWallsQuantityStep,
   flowAnswers,
+  giftIncludedPerksStep,
   latePricedChoiceStep,
   makeFlow,
+  quotationInspectionStatusStep,
+  routesToFinalExclusiveStep,
+  skipToFinalEscapeFirstStep,
   tileChoiceFromAreaStep,
+  tilePremiumBandAndFormatSteps,
+  tilePremiumP11CatalogItems,
 } from "./fixtures";
 
 describe("estimateFlow", () => {
@@ -46,34 +53,7 @@ describe("estimateFlow", () => {
   });
 
   it("excludes quotation and inspection catalog kinds from the total", () => {
-    const flow = makeFlow([
-      {
-        id: "status",
-        questionBg: "q",
-        advance: "manual",
-        requiredGroups: [],
-        groups: [
-          {
-            id: "g",
-            mode: "multiple",
-            options: [
-              {
-                id: "quote",
-                kind: "toggle",
-                catalogCode: "B07",
-                titleBg: "Quote",
-              },
-              {
-                id: "inspect",
-                kind: "toggle",
-                catalogCode: "R05",
-                titleBg: "Inspect",
-              },
-            ],
-          },
-        ],
-      },
-    ]);
+    const flow = makeFlow([quotationInspectionStatusStep()]);
     const answers = flowAnswers({ selected: { g: ["quote", "inspect"] } });
     const result = estimateFlow(flow, demoCatalog, labels, answers);
     expect(result.totalMinor).toBe(0);
@@ -86,34 +66,7 @@ describe("estimateFlow", () => {
   });
 
   it("shows included and gift lines without contributing to the total", () => {
-    const flow = makeFlow([
-      {
-        id: "perks",
-        questionBg: "q",
-        advance: "manual",
-        requiredGroups: [],
-        groups: [
-          {
-            id: "g",
-            mode: "multiple",
-            options: [
-              {
-                id: "gift",
-                kind: "toggle",
-                catalogCode: "GIFT",
-                titleBg: "Gift",
-              },
-              {
-                id: "incl",
-                kind: "toggle",
-                catalogCode: "INCL",
-                titleBg: "Incl",
-              },
-            ],
-          },
-        ],
-      },
-    ]);
+    const flow = makeFlow([giftIncludedPerksStep()]);
     const answers = flowAnswers({ selected: { g: ["gift", "incl"] } });
     const result = estimateFlow(flow, demoCatalog, labels, answers);
     expect(result.totalMinor).toBe(0);
@@ -136,26 +89,7 @@ describe("estimateFlow", () => {
 
   it("stops after routesToFinal so later priced options are omitted", () => {
     const flow = makeFlow([
-      {
-        id: "early",
-        questionBg: "q",
-        advance: "manual",
-        requiredGroups: [],
-        groups: [
-          {
-            id: "g1",
-            mode: "exclusive",
-            options: [
-              {
-                id: "jump",
-                kind: "choice",
-                titleBg: "Jump",
-                routesToFinal: true,
-              },
-            ],
-          },
-        ],
-      },
+      routesToFinalExclusiveStep(),
       latePricedChoiceStep("late"),
     ]);
     const answers = flowAnswers({
@@ -168,31 +102,7 @@ describe("estimateFlow", () => {
 
   it("stops after skip_to_final escape on a step", () => {
     const flow = makeFlow([
-      {
-        id: "s1",
-        questionBg: "q",
-        advance: "manual",
-        requiredGroups: [],
-        groups: [
-          {
-            id: "g1",
-            mode: "exclusive",
-            options: [
-              {
-                id: "only",
-                kind: "choice",
-                titleBg: "Only",
-              },
-            ],
-          },
-        ],
-        escape: {
-          id: "skip",
-          labelBg: "Skip",
-          lineLabelBg: "Skipped",
-          effect: "skip_to_final",
-        },
-      },
+      skipToFinalEscapeFirstStep(),
       latePricedChoiceStep("s2"),
     ]);
     const answers = flowAnswers({
@@ -205,26 +115,7 @@ describe("estimateFlow", () => {
 
   it("multiplies priced choices by a named measure via quantityFrom", () => {
     const flow = makeFlow([
-      {
-        id: "area",
-        questionBg: "q",
-        advance: "manual",
-        requiredGroups: [],
-        groups: [
-          {
-            id: "measureGroup",
-            mode: "exclusive",
-            options: [
-              {
-                id: "areaField",
-                kind: "quantity",
-                measureId: "area",
-                titleBg: "Area",
-              },
-            ],
-          },
-        ],
-      },
+      areaMeasureExclusiveStep(),
       tileChoiceFromAreaStep(),
     ]);
     const answers = flowAnswers({
@@ -262,78 +153,11 @@ describe("estimateFlow", () => {
   });
 
   it("adds tile premium from baseCatalogCode and band measureValue (P11)", () => {
-    const flow = makeFlow([
-      {
-        id: "band",
-        questionBg: "q",
-        advance: "auto",
-        requiredGroups: [],
-        groups: [
-          {
-            id: "bandChoice",
-            mode: "exclusive",
-            options: [
-              {
-                id: "small",
-                kind: "choice",
-                catalogCode: "B01",
-                titleBg: "Small",
-                measureId: "area",
-                measureValue: 15,
-              },
-            ],
-          },
-        ],
-      },
-      {
-        id: "tiles",
-        questionBg: "q2",
-        advance: "manual",
-        requiredGroups: [],
-        groups: [
-          {
-            id: "tileFormat",
-            mode: "exclusive",
-            options: [
-              {
-                id: "format60",
-                kind: "choice",
-                catalogCode: "T04",
-                baseCatalogCode: "T01",
-                quantityFrom: "area",
-                titleBg: "60×120",
-              },
-            ],
-          },
-        ],
-      },
-    ]);
+    const flow = makeFlow(tilePremiumBandAndFormatSteps());
     const answers = flowAnswers({
       selected: { bandChoice: ["small"], tileFormat: ["format60"] },
     });
-    const fullCatalog = catalogFromItems([
-      {
-        code: "B01",
-        titleBg: "Small bath",
-        unit: "fixed",
-        laborPriceKind: "from_price",
-        amountMinor: 125_000,
-      },
-      {
-        code: "T01",
-        titleBg: "Standard",
-        unit: "m2",
-        laborPriceKind: "priced",
-        amountMinor: 3200,
-      },
-      {
-        code: "T04",
-        titleBg: "60×120",
-        unit: "m2",
-        laborPriceKind: "priced",
-        amountMinor: 3500,
-      },
-    ]);
+    const fullCatalog = catalogFromItems(tilePremiumP11CatalogItems);
     const result = estimateFlow(flow, fullCatalog, labels, answers);
     const premium = result.lines.find((line) => line.id === "format60");
     expect(premium?.amountMinor).toBe(4500);

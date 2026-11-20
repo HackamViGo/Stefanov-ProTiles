@@ -10,11 +10,12 @@ import {
   omitGroupQuantities,
 } from "../../../src/contracts/calculator/groupSelection";
 import type { FlowAnswers } from "../../../src/contracts/calculator/answers";
-import type {
-  FlowDefinition,
-  OptionDefinition,
-} from "../../../src/contracts/calculator/flow";
-import { makeFlow } from "./fixtures";
+import type { FlowDefinition } from "../../../src/contracts/calculator/flow";
+import {
+  clearsGroupDemolitionStep,
+  demolitionClearsGroupOptions,
+  makeFlow,
+} from "./fixtures";
 
 const exclusiveGroutStep = (): FlowDefinition["steps"][number] => ({
   id: "tilesAndGrout",
@@ -35,53 +36,7 @@ const exclusiveGroutStep = (): FlowDefinition["steps"][number] => ({
 
 describe("groupSelection", () => {
   it("lists clearsGroup option ids in a group", () => {
-    const flow: FlowDefinition = {
-      id: "interior",
-      titleBg: "T",
-      finalBg: {
-        titleBg: "F",
-        inquiryCtaBg: "C",
-        offerTitleBg: "O",
-        emptyOfferBg: "E",
-        includedGroupBg: "I",
-        afterVisitGroupBg: "A",
-        totalLabelBg: "T",
-        disclaimerBg: "D",
-        restartBg: "R",
-        eyebrowBg: "B",
-        photosHintBg: "P",
-        priorityOfferBg: "priority",
-      },
-      steps: [
-        {
-          id: "s1",
-          questionBg: "Q",
-          advance: "manual" as const,
-          requiredGroups: [],
-          groups: [
-            {
-              id: "demolition",
-              mode: "multiple" as const,
-              options: [
-                {
-                  id: "demolishWalls",
-                  kind: "quantity",
-                  titleBg: "W",
-                  catalogCode: "R01",
-                  unit: "m2",
-                },
-                {
-                  id: "demolitionNone",
-                  kind: "choice",
-                  titleBg: "None",
-                  clearsGroup: true,
-                },
-              ],
-            },
-          ],
-        },
-      ],
-    };
+    const flow = makeFlow([clearsGroupDemolitionStep()]);
 
     expect(clearsGroupOptionIds(flow, 0, "demolition")).toEqual([
       "demolitionNone",
@@ -89,21 +44,7 @@ describe("groupSelection", () => {
   });
 
   it("omits quantity keys for the group", () => {
-    const options: OptionDefinition[] = [
-      {
-        id: "demolishWalls",
-        kind: "quantity",
-        titleBg: "W",
-        catalogCode: "R01",
-        unit: "m2",
-      },
-      {
-        id: "demolitionNone",
-        kind: "choice",
-        titleBg: "None",
-        clearsGroup: true,
-      },
-    ];
+    const options = demolitionClearsGroupOptions();
     const result = omitGroupQuantities(options, {
       demolishWalls: 4,
     });

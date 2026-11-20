@@ -2,15 +2,19 @@
  * @file gate: check-contracts-layout script expectations.
  */
 
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
 
 import {
   assertContractsLayout,
   main as runContractsLayoutCli,
 } from "../../scripts/check-contracts-layout";
+import {
+  createTempRepo,
+  seedContractsHomePage,
+  writeRepoFile,
+} from "../helpers/tempRepo";
 
 describe("check-contracts-layout", () => {
   it("accepts the migrated contracts tree", () => {
@@ -26,31 +30,24 @@ describe("check-contracts-layout", () => {
   });
 
   it("requires src/contracts", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "contracts-missing-"));
+    const repoRoot = createTempRepo("contracts-missing-");
     expect(() => {
       assertContractsLayout(repoRoot);
     }).toThrow(/missing src\/contracts/);
   });
 
   it("rejects forbidden marketingPages.ts at contracts root", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "contracts-marketing-"));
-    const homeDir = join(repoRoot, "src", "contracts", "home");
-    mkdirSync(homeDir, { recursive: true });
-    writeFileSync(join(homeDir, "homePage.ts"), "export {}\n");
-    writeFileSync(
-      join(repoRoot, "src", "contracts", "marketingPages.ts"),
-      "export {}\n",
-    );
+    const repoRoot = createTempRepo("contracts-marketing-");
+    seedContractsHomePage(repoRoot);
+    writeRepoFile(repoRoot, "src/contracts/marketingPages.ts");
     expect(() => {
       assertContractsLayout(repoRoot);
     }).toThrow(/forbidden path src\/contracts\/marketingPages.ts/);
   });
 
   it("rejects contracts/inquiry/", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "contracts-inquiry-"));
-    const homeDir = join(repoRoot, "src", "contracts", "home");
-    mkdirSync(homeDir, { recursive: true });
-    writeFileSync(join(homeDir, "homePage.ts"), "export {}\n");
+    const repoRoot = createTempRepo("contracts-inquiry-");
+    seedContractsHomePage(repoRoot);
     mkdirSync(join(repoRoot, "src", "contracts", "inquiry"), {
       recursive: true,
     });
@@ -60,24 +57,17 @@ describe("check-contracts-layout", () => {
   });
 
   it("rejects unexpected nested contract paths", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "contracts-bad-nest-"));
-    const rogueDir = join(repoRoot, "src", "contracts", "rogue", "types");
-    mkdirSync(rogueDir, { recursive: true });
-    writeFileSync(join(rogueDir, "roguePage.ts"), "export {}\n");
+    const repoRoot = createTempRepo("contracts-bad-nest-");
+    writeRepoFile(repoRoot, "src/contracts/rogue/types/roguePage.ts");
     expect(() => {
       assertContractsLayout(repoRoot);
     }).toThrow(/unexpected path src\/contracts/);
   });
 
   it("rejects loose TypeScript at contracts root", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "contracts-layout-"));
-    const contractsRoot = join(repoRoot, "src", "contracts", "home");
-    mkdirSync(contractsRoot, { recursive: true });
-    writeFileSync(join(contractsRoot, "homePage.ts"), "export {}\n");
-    writeFileSync(
-      join(repoRoot, "src", "contracts", "rogue.ts"),
-      "export {}\n",
-    );
+    const repoRoot = createTempRepo("contracts-layout-");
+    seedContractsHomePage(repoRoot);
+    writeRepoFile(repoRoot, "src/contracts/rogue.ts");
     expect(() => {
       assertContractsLayout(repoRoot);
     }).toThrow(/no loose .ts at src\/contracts/);

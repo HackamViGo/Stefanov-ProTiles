@@ -3,12 +3,17 @@
  */
 
 export { emptyFlowAnswers } from "../../../src/contracts/calculator/answers";
+import { readFileSync } from "node:fs";
 import { expect } from "vitest";
+import type { PricingCatalog } from "../../../src/logic/shared/pricingTypes";
+import {
+  buildCalculatorCatalog,
+  buildCalculatorDisplayLabels,
+} from "../../../src/logic/calculator/buildCalculatorCatalog";
 import type { CalculatorCatalogItem } from "../../../src/contracts/calculator/estimateFlowTypes";
 import type { CalculatorCatalog } from "../../../src/contracts/calculator/catalog";
 import type { FlowDefinition } from "../../../src/contracts/calculator/flow";
 import type { PricingDisplayLabels } from "../../../src/logic/shared/pricingDisplayLabels";
-import { buildCalculatorDisplayLabels } from "../../../src/logic/calculator/buildCalculatorCatalog";
 import { parseFlow } from "../../../src/logic/calculator/parseFlow";
 
 export const stubFinalBg: FlowDefinition["finalBg"] = {
@@ -96,6 +101,31 @@ export const demoCatalogItems: CalculatorCatalogItem[] = [
 ];
 
 export const demoCatalog = catalogFromItems(demoCatalogItems);
+
+/**
+ * Loads the production pricing JSON and builds the calculator catalog.
+ *
+ * @returns Catalog built from `content/site/list-of-prices.json`.
+ */
+export function loadProductionCalculatorCatalog(): CalculatorCatalog {
+  const raw = JSON.parse(
+    readFileSync("content/site/list-of-prices.json", "utf8"),
+  ) as PricingCatalog;
+  return buildCalculatorCatalog(raw);
+}
+
+/**
+ * Reads a calculator branch JSON fixture from disk.
+ *
+ * @param relPath - Repo-relative path under `content/calculator/`.
+ * @returns Parsed JSON value.
+ */
+export function readCalculatorFlowJson(relPath: string): unknown {
+  return JSON.parse(readFileSync(relPath, "utf8"));
+}
+
+/** Production catalog snapshot for parseFlow tests against live Data. */
+export const liveProductionCatalog = loadProductionCalculatorCatalog();
 
 const stubPricingLabels: PricingDisplayLabels = {
   units: {
@@ -233,14 +263,16 @@ export function optionsGroup(
  * @param id - Step id.
  * @param questionBg - Question copy.
  * @param groups - Raw groups for the step.
+ * @param options - Optional advance, escape, and visibility overrides.
  * @returns Raw step object.
  */
 export function manualFlowStep(
   id: string,
   questionBg: string,
   groups: ReturnType<typeof optionsGroup>[],
+  options?: FlowStepOptions,
 ) {
-  return flowStep(id, questionBg, groups);
+  return flowStep(id, questionBg, groups, options);
 }
 
 /**
@@ -363,6 +395,72 @@ export function expectParseFlowRejects(
  *
  * @param overrides - Partial flow fields to merge.
  * @returns Minimal raw flow object.
+ */
+/**
+ * Multiple-choice step covering every catalog price kind for price-hint tests.
+ *
+ * @returns Raw demolition-like step with qty, toggles, and from_price choice.
+ */
+export function catalogPriceKindsRawStep() {
+  return manualFlowStep("catalogKinds", "Q", [
+    optionsGroup(
+      "g",
+      [
+        quantityOption("pricedQty", "R01", "m2", "Къртене"),
+        toggleOption("quote", "B07", "Оферта"),
+        toggleOption("inspect", "R05", "Оглед"),
+        toggleOption("gift", "GIFT", "Подарък"),
+        toggleOption("incl", "INCL", "Вкл."),
+        catalogChoiceOption("from", "B06", "Пакет"),
+      ],
+      "multiple",
+    ),
+  ]);
+}
+
+/**
+ * Demolition + priced late step pair for buildEstimateViewModel bridge tests.
+ *
+ * @returns Raw steps with skip_to_final escape and exclusive late choice.
+ */
+export function demolitionEscapeAndLateRawSteps() {
+  return [
+    manualFlowStep(
+      "demolition",
+      "Q",
+      [
+        optionsGroup(
+          "g",
+          [
+            quantityOption("walls", "R01", "m2", "Стени"),
+            toggleOption("quote", "B07", "Оферта"),
+          ],
+          "multiple",
+        ),
+      ],
+      {
+        escape: {
+          id: "skip",
+          labelBg: "Пропусни",
+          lineLabelBg: "Пропуснато",
+          effect: "skip_to_final",
+        },
+      },
+    ),
+    manualFlowStep("late", "Q2", [
+      optionsGroup("g2", [
+        catalogChoiceOption("lateOpt", "T01", "Късно"),
+        fillerChoice("b", "B"),
+      ]),
+    ]),
+  ];
+}
+
+/**
+ * Minimal bathroom RawFlow for parser unit tests.
+ *
+ * @param overrides - Partial flow fields merged onto the default stub.
+ * @returns RawFlow payload accepted by parseFlow.
  */
 export function minimalFlowRaw(overrides: Partial<RawFlow> = {}): RawFlow {
   return {

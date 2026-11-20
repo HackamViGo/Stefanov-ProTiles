@@ -2,32 +2,13 @@
  * @file interior format step content and estimate surcharges.
  */
 
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { parseFlow } from "../../../src/logic/calculator/parseFlow";
-import {
-  buildCalculatorCatalog,
-  buildCalculatorDisplayLabels,
-} from "../../../src/logic/calculator/buildCalculatorCatalog";
-import type { PricingCatalog } from "../../../src/logic/shared/pricingTypes";
-import { loadPricingDisplayLabels } from "../../../src/logic/shared/loadPricingDisplayLabels";
 import { estimateFlow } from "../../../src/contracts/calculator/estimateFlow";
 import { emptyFlowAnswers } from "../../../src/contracts/calculator/answers";
-
-function loadCatalog() {
-  const raw = JSON.parse(
-    readFileSync("content/site/list-of-prices.json", "utf8"),
-  ) as PricingCatalog;
-  return buildCalculatorCatalog(raw);
-}
+import { loadInteriorHarness } from "./bathroomFlowHarness";
 
 describe("interior format step", () => {
-  const catalog = loadCatalog();
-  const labels = buildCalculatorDisplayLabels(loadPricingDisplayLabels());
-  const flow = parseFlow(
-    JSON.parse(readFileSync("content/calculator/interior.json", "utf8")),
-    catalog,
-  );
+  const { catalog, flow, labels } = loadInteriorHarness();
   const step = flow.steps.find((entry) => entry.id === "formatAndArea");
 
   it("adds substrate options on preparation step", () => {

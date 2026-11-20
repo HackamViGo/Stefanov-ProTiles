@@ -4,6 +4,7 @@
 
 import { expect, test } from "@playwright/test";
 import { attachConsoleErrorCollector } from "./attachConsoleErrorCollector";
+import { expectHtmlThemeDataset } from "./themeDatasetPoll";
 
 test.describe("theme hydration", () => {
   for (const theme of ["light", "dark"] as const) {
@@ -14,11 +15,7 @@ test.describe("theme hydration", () => {
       }, theme);
       await page.goto("/");
       await expect(page.locator("body")).toBeVisible();
-      await expect
-        .poll(async () =>
-          page.evaluate(() => document.documentElement.dataset["theme"]),
-        )
-        .toBe(theme);
+      await expectHtmlThemeDataset(page, "theme", theme);
       expect(consoleErrors).toEqual([]);
     });
   }

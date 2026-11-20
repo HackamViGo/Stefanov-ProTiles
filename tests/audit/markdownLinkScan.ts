@@ -9,6 +9,16 @@ import { dirname, relative, resolve, sep } from "node:path";
 const REPO_ROOT = process.cwd();
 
 /**
+ * Normalizes a path to POSIX separators for repo-relative comparisons.
+ *
+ * @param pathValue - Path segment string.
+ * @returns Path using `/` separators.
+ */
+export function posixPath(pathValue: string): string {
+  return pathValue.split(sep).join("/");
+}
+
+/**
  * Removes HTML comments so example paths in comments do not fail gates.
  *
  * @param markdown - Raw markdown source.
@@ -29,10 +39,6 @@ export function listTrackedMarkdownFiles(): string[] {
     .trim()
     .split("\n")
     .filter((line) => line.length > 0);
-}
-
-function posixPath(pathValue: string): string {
-  return pathValue.split(sep).join("/");
 }
 
 /**
@@ -63,4 +69,35 @@ export function repoRelativeMarkdownHref(
  */
 export function readTrackedMarkdown(mdRelPath: string): string {
   return readFileSync(resolve(REPO_ROOT, mdRelPath), "utf8");
+}
+
+/**
+ * Resolves a relative markdown href to an absolute path when it stays inside the repo.
+ *
+ * @param mdRelPath - Markdown path relative to repo root.
+ * @param href - Relative link target.
+ * @returns Absolute resolved path, or null when the href escapes the repo.
+ */
+export function resolveMarkdownHrefAbs(
+  mdRelPath: string,
+  href: string,
+): string | null {
+  const abs = resolve(REPO_ROOT, dirname(mdRelPath), href);
+  const rel = relative(REPO_ROOT, abs);
+  if (rel.startsWith(`..${sep}`) || rel === "..") {
+    return null;
+  }
+  return abs;
+}
+
+/**
+ * Formats markdown link violations for Vitest failure messages.
+ *
+ * @param violations - Violation rows with file and href.
+ * @returns Newline-separated human-readable lines.
+ */
+export function formatMarkdownLinkViolations(
+  violations: ReadonlyArray<{ file: string; href: string }>,
+): string {
+  return violations.map((v) => `${v.file}: ](${v.href})`).join("\n");
 }

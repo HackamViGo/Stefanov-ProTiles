@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import { markdownHrefPaths } from "./markdownHrefPaths";
 import {
+  formatMarkdownLinkViolations,
   listTrackedMarkdownFiles,
   readTrackedMarkdown,
   repoRelativeMarkdownHref,
@@ -90,18 +91,12 @@ export function findGitignoredMarkdownLinkViolations(): GitignoredMarkdownLinkVi
   return violations;
 }
 
-function formatViolations(
-  violations: GitignoredMarkdownLinkViolation[],
-): string {
-  return violations.map((v) => `${v.file}: ](${v.href})`).join("\n");
-}
-
 describe("gitignored markdown link hygiene (HYGIENE-003)", () => {
   it("does not markdown-link into local-only gitignored directories", () => {
     const violations = findGitignoredMarkdownLinkViolations();
     expect(
       violations,
-      `replace with backtick paths or tracked docs; do not link gitignored trees:\n${formatViolations(violations)}`,
+      `replace with backtick paths or tracked docs; do not link gitignored trees:\n${formatMarkdownLinkViolations(violations)}`,
     ).toEqual([]);
   });
 });

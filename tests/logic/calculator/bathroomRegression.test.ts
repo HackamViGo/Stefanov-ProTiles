@@ -5,7 +5,22 @@ import { estimateFlow } from "../../../src/contracts/calculator/estimateFlow";
 import { finalOfferEmptyMessageBg } from "../../../src/contracts/calculator/finalOfferEmptyMessage";
 import { resolveLastStepIndex } from "../../../src/contracts/calculator/estimateFlowNavigation";
 import { buildFlowViewModel } from "../../../src/logic/calculator/buildFlowViewModel";
-import { bathroomAnswers, loadBathroomHarness } from "./bathroomFlowHarness";
+import {
+  bathroomAnswers,
+  bathroomMediumBandGroutAnswers,
+  loadBathroomHarness,
+  type BathroomHarness,
+  withBathroomAnswers,
+} from "./bathroomFlowHarness";
+
+function expectEstimateExcludesF01Label(
+  estimate: ReturnType<typeof estimateFlow>,
+  catalog: BathroomHarness["catalog"],
+): void {
+  const f01Title = catalog.itemsByCode["F01"]?.titleBg;
+  expect(f01Title).toBeDefined();
+  expect(estimate.lines.some((line) => line.labelBg === f01Title)).toBe(false);
+}
 
 describe("bathroom estimate regressions", () => {
   const { flow, catalog, labels } = loadBathroomHarness();
@@ -25,10 +40,11 @@ describe("bathroom estimate regressions", () => {
   });
 
   it("bandOther (routesToFinal) caps the offer at step 1 — no demolition lines", () => {
-    const answers = bathroomAnswers();
-    answers.selected["developedBand"] = ["bandOther"];
-    answers.selected["demolitionItems"] = ["demolishWalls"];
-    answers.quantities["demolishWalls"] = 8;
+    const answers = withBathroomAnswers((draft) => {
+      draft.selected["developedBand"] = ["bandOther"];
+      draft.selected["demolitionItems"] = ["demolishWalls"];
+      draft.quantities["demolishWalls"] = 8;
+    });
 
     expect(resolveLastStepIndex(flow, answers)).toBe(0);
     const estimate = estimateFlow(flow, catalog, labels, answers);
@@ -39,17 +55,13 @@ describe("bathroom estimate regressions", () => {
   });
 
   it("cement grout never adds F01; premium tile still priced", () => {
-    const answers = bathroomAnswers();
-    answers.selected["developedBand"] = ["bandMedium"];
-    answers.selected["tileFormat"] = ["format60x120"];
-    answers.selected["grout"] = ["groutCement"];
-
-    const estimate = estimateFlow(flow, catalog, labels, answers);
-    const f01Title = catalog.itemsByCode["F01"]?.titleBg;
-    expect(f01Title).toBeDefined();
-    expect(estimate.lines.some((line) => line.labelBg === f01Title)).toBe(
-      false,
+    const answers = bathroomMediumBandGroutAnswers(
+      ["groutCement"],
+      "format60x120",
     );
+    const estimate = estimateFlow(flow, catalog, labels, answers);
+    expect(catalog.itemsByCode["F01"]?.titleBg).toBeDefined();
+    expectEstimateExcludesF01Label(estimate, catalog);
     expect(estimate.lines.some((line) => line.id === "groutCement")).toBe(
       false,
     );
@@ -59,11 +71,7 @@ describe("bathroom estimate regressions", () => {
   });
 
   it("epoxy grout adds F02 with band area note", () => {
-    const answers = bathroomAnswers();
-    answers.selected["developedBand"] = ["bandMedium"];
-    answers.selected["tileFormat"] = ["formatStandard"];
-    answers.selected["grout"] = ["groutEpoxy"];
-
+    const answers = bathroomMediumBandGroutAnswers(["groutEpoxy"]);
     const estimate = estimateFlow(flow, catalog, labels, answers);
     const epoxy = estimate.lines.find((line) => line.id === "groutEpoxy");
     expect(epoxy).toBeDefined();
@@ -71,16 +79,12 @@ describe("bathroom estimate regressions", () => {
   });
 
   it("coerces duplicate exclusive grout to last pick in the estimate", () => {
-    const answers = bathroomAnswers();
-    answers.selected["developedBand"] = ["bandMedium"];
-    answers.selected["tileFormat"] = ["formatStandard"];
-    answers.selected["grout"] = ["groutCement", "groutEpoxy"];
-
+    const answers = bathroomMediumBandGroutAnswers([
+      "groutCement",
+      "groutEpoxy",
+    ]);
     const estimate = estimateFlow(flow, catalog, labels, answers);
-    const f01Title = catalog.itemsByCode["F01"]?.titleBg;
-    expect(estimate.lines.some((line) => line.labelBg === f01Title)).toBe(
-      false,
-    );
+    expectEstimateExcludesF01Label(estimate, catalog);
     expect(
       estimate.lines.filter((line) => line.id === "groutEpoxy"),
     ).toHaveLength(1);

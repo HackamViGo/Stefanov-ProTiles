@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { isGroupSatisfied } from "../../../src/contracts/calculator/stepGroupSatisfaction";
 import type { GroupDefinition } from "../../../src/contracts/calculator/flow";
 import { emptyFlowAnswers } from "../../../src/contracts/calculator/answers";
+import { stairTreadMeasuresGroup } from "./fixtures";
 
 describe("isGroupSatisfied", () => {
   const exclusiveQuantity: GroupDefinition = {
@@ -63,27 +64,10 @@ describe("isGroupSatisfied", () => {
   });
 
   it("requires every quantity when requireEveryQuantity is set", () => {
-    const measures: GroupDefinition = {
-      id: "measures",
-      mode: "multiple",
+    const measures = stairTreadMeasuresGroup({
+      widthUnit: "cm",
       requireEveryQuantity: true,
-      options: [
-        {
-          id: "treadCount",
-          kind: "quantity",
-          titleBg: "Count",
-          unit: "item",
-          measureId: "treadCount",
-        },
-        {
-          id: "treadWidth",
-          kind: "quantity",
-          titleBg: "Width",
-          unit: "cm",
-          measureId: "treadWidth",
-        },
-      ],
-    };
+    });
     const answers = emptyFlowAnswers();
     answers.selected["measures"] = ["treadCount", "treadWidth"];
     answers.quantities["treadCount"] = 10;

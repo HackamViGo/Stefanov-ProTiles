@@ -10,9 +10,10 @@ import {
 } from "../../../src/logic/calculator/buildFlowViewModel";
 import { parseFlow } from "../../../src/logic/calculator/parseFlow";
 import {
+  catalogPriceKindsRawStep,
   demoCalculatorLabels,
   demoCatalog,
-  fillerChoice,
+  demolitionEscapeAndLateRawSteps,
   minimalFlowRaw,
 } from "./fixtures";
 import { loadPricingDisplayLabels } from "../../../src/logic/shared/loadPricingDisplayLabels";
@@ -24,59 +25,7 @@ const calculatorLabels = buildCalculatorDisplayLabels(pricingLabels);
 describe("buildFlowViewModel", () => {
   it("adds price hints for priced catalog rows and badges for non-priced kinds", () => {
     const raw = minimalFlowRaw({
-      steps: [
-        {
-          id: "catalogKinds",
-          questionBg: "Q",
-          advance: "manual",
-          requiredGroups: [],
-          groups: [
-            {
-              id: "g",
-              mode: "multiple",
-              options: [
-                {
-                  id: "pricedQty",
-                  kind: "quantity",
-                  catalogCode: "R01",
-                  unit: "m2",
-                  titleBg: "Къртене",
-                },
-                {
-                  id: "quote",
-                  kind: "toggle",
-                  catalogCode: "B07",
-                  titleBg: "Оферта",
-                },
-                {
-                  id: "inspect",
-                  kind: "toggle",
-                  catalogCode: "R05",
-                  titleBg: "Оглед",
-                },
-                {
-                  id: "gift",
-                  kind: "toggle",
-                  catalogCode: "GIFT",
-                  titleBg: "Подарък",
-                },
-                {
-                  id: "incl",
-                  kind: "toggle",
-                  catalogCode: "INCL",
-                  titleBg: "Вкл.",
-                },
-                {
-                  id: "from",
-                  kind: "choice",
-                  catalogCode: "B06",
-                  titleBg: "Пакет",
-                },
-              ],
-            },
-          ],
-        },
-      ],
+      steps: [catalogPriceKindsRawStep()],
     });
     const flow = parseFlow(raw, demoCatalog);
     const view = buildFlowViewModel(
@@ -100,62 +49,7 @@ describe("buildFlowViewModel", () => {
 
   it("maps estimateFlow line kinds and escape effects through buildEstimateViewModel", () => {
     const raw = minimalFlowRaw({
-      steps: [
-        {
-          id: "demolition",
-          questionBg: "Q",
-          advance: "manual",
-          requiredGroups: [],
-          groups: [
-            {
-              id: "g",
-              mode: "multiple",
-              options: [
-                {
-                  id: "walls",
-                  kind: "quantity",
-                  catalogCode: "R01",
-                  unit: "m2",
-                  titleBg: "Стени",
-                },
-                {
-                  id: "quote",
-                  kind: "toggle",
-                  catalogCode: "B07",
-                  titleBg: "Оферта",
-                },
-              ],
-            },
-          ],
-          escape: {
-            id: "skip",
-            labelBg: "Пропусни",
-            lineLabelBg: "Пропуснато",
-            effect: "skip_to_final",
-          },
-        },
-        {
-          id: "late",
-          questionBg: "Q2",
-          advance: "manual",
-          requiredGroups: [],
-          groups: [
-            {
-              id: "g2",
-              mode: "exclusive",
-              options: [
-                {
-                  id: "lateOpt",
-                  kind: "choice",
-                  catalogCode: "T01",
-                  titleBg: "Късно",
-                },
-                fillerChoice("b", "B"),
-              ],
-            },
-          ],
-        },
-      ],
+      steps: demolitionEscapeAndLateRawSteps(),
     });
     const flow = parseFlow(raw, demoCatalog);
     const pricedAnswers: FlowAnswers = {

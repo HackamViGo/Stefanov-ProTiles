@@ -6,9 +6,16 @@ import { describe, expect, it } from "vitest";
 import { readContentJson } from "../../../src/logic/shared/readContentJson";
 import { parseCalculatorPageCopy } from "../../../src/logic/calculator/parseCalculatorPageCopy";
 
+function calculatorPageFixture(): Record<string, unknown> {
+  return readContentJson("content/calculator/calculator-page.json") as Record<
+    string,
+    unknown
+  >;
+}
+
 describe("parseCalculatorPageCopy", () => {
   it("parses committed calculator-page.json", () => {
-    const raw = readContentJson("content/calculator/calculator-page.json");
+    const raw = calculatorPageFixture();
     expect(parseCalculatorPageCopy(raw).categories.length).toBeGreaterThan(0);
   });
 
@@ -17,18 +24,14 @@ describe("parseCalculatorPageCopy", () => {
   });
 
   it("rejects invalid finalLayout", () => {
-    const raw = readContentJson(
-      "content/calculator/calculator-page.json",
-    ) as Record<string, unknown>;
+    const raw = calculatorPageFixture();
     expect(() => parseCalculatorPageCopy({ ...raw, finalLayout: "x" })).toThrow(
       /finalLayout must be an object/,
     );
   });
 
   it("rejects invalid category rows", () => {
-    const raw = readContentJson(
-      "content/calculator/calculator-page.json",
-    ) as Record<string, unknown>;
+    const raw = calculatorPageFixture();
     expect(() =>
       parseCalculatorPageCopy({
         ...raw,

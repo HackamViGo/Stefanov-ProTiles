@@ -2,17 +2,16 @@
  * @file parseFlow validation tests (option-schema parser rules).
  */
 
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseFlow } from "../../../src/logic/calculator/parseFlow";
-import { buildCalculatorCatalog } from "../../../src/logic/calculator/buildCalculatorCatalog";
-import type { PricingCatalog } from "../../../src/logic/shared/pricingTypes";
 import {
   catalogChoiceOption,
   demoCatalog,
   expectParseFlowRejects,
   fillerChoice,
   flowStep,
+  liveProductionCatalog,
+  readCalculatorFlowJson,
   manualFlowStep,
   measureQuantityOption,
   minimalFlowRaw,
@@ -21,11 +20,7 @@ import {
   toggleOption,
 } from "./fixtures";
 
-const liveCatalog = buildCalculatorCatalog(
-  JSON.parse(
-    readFileSync("content/site/list-of-prices.json", "utf8"),
-  ) as PricingCatalog,
-);
+const liveCatalog = liveProductionCatalog;
 
 describe("parseFlow", () => {
   it("accepts a minimal valid bathroom flow", () => {
@@ -294,7 +289,7 @@ describe("parseFlow", () => {
 
   it("parses exterior material branch gates and visibility", () => {
     const flow = parseFlow(
-      JSON.parse(readFileSync("content/calculator/exterior.json", "utf8")),
+      readCalculatorFlowJson("content/calculator/exterior.json"),
       liveCatalog,
     );
     const tiles = flow.steps[0]?.groups[0]?.options.find(

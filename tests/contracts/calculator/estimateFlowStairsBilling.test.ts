@@ -3,12 +3,13 @@
  */
 
 import { describe, expect, it } from "vitest";
-import type { FlowAnswers } from "../../../src/contracts/calculator/answers";
 import { estimateFlow } from "../../../src/contracts/calculator/estimateFlow";
 import {
   contractEstimateLabels as labels,
+  flowAnswers,
   makeStairsFlow,
   stairCatalog,
+  stairTreadMeasuresGroup,
 } from "./fixtures";
 
 describe("estimateFlow stair tread billing", () => {
@@ -19,26 +20,7 @@ describe("estimateFlow stair tread billing", () => {
       advance: "manual",
       requiredGroups: [],
       groups: [
-        {
-          id: "measures",
-          mode: "multiple",
-          options: [
-            {
-              id: "treadCount",
-              kind: "quantity",
-              titleBg: "Count",
-              unit: "item",
-              measureId: "treadCount",
-            },
-            {
-              id: "treadWidth",
-              kind: "quantity",
-              titleBg: "Width",
-              measureId: "treadWidth",
-              step: 0.01,
-            },
-          ],
-        },
+        stairTreadMeasuresGroup({ widthStep: 0.01 }),
         {
           id: "material",
           mode: "exclusive",
@@ -67,23 +49,19 @@ describe("estimateFlow stair tread billing", () => {
   ]);
 
   it("multiplies treadCount × max(width, 1m) × rate", () => {
-    const answers: FlowAnswers = {
+    const answers = flowAnswers({
       selected: { measures: ["treadCount", "treadWidth"], material: ["tile"] },
       quantities: { treadCount: 14, treadWidth: 0.8 },
-      escapes: [],
-      prompts: {},
-    };
+    });
     const result = estimateFlow(flow, catalog, labels, answers);
     expect(result.totalMinor).toBe(14 * 1 * 3000);
   });
 
   it("uses width when above minimum", () => {
-    const answers: FlowAnswers = {
+    const answers = flowAnswers({
       selected: { measures: ["treadCount", "treadWidth"], material: ["tile"] },
       quantities: { treadCount: 1, treadWidth: 1.5 },
-      escapes: [],
-      prompts: {},
-    };
+    });
     const result = estimateFlow(flow, catalog, labels, answers);
     expect(result.totalMinor).toBe(4500);
   });

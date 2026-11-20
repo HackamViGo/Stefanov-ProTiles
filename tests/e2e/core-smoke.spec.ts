@@ -36,6 +36,7 @@ test.describe("core journeys", () => {
     await expect(page).toHaveURL(/\/$/);
   });
 
+  /** RESIDUAL (jscpd): e2e 404 journeys share Playwright expects — extraction would obscure per-route intent. */
   test("unknown paths render branded not-found", async ({ page }) => {
     const response = await page.goto("/not-a-real-page");
     expect(response?.status()).toBe(404);

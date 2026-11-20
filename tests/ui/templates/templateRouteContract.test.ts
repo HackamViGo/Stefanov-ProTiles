@@ -2,9 +2,6 @@
  * @file UI gate: every app page slug has a matching template under ui/components/templates/<slug>/.
  */
 
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
 
 import { PAGE_SLUGS } from "../../../scripts/architecture/pageSlugs";
@@ -16,6 +13,7 @@ import {
   listAppPageFiles,
   pascalSlug,
 } from "../../../scripts/check-template-routes";
+import { createTempRepo, writeRepoFile } from "../../helpers/tempRepo";
 
 describe("template route contract", () => {
   it("passes check-template-routes on the live tree", () => {
@@ -110,14 +108,15 @@ import z from "zod";
   });
 
   it("rejects flat PageTemplate files at templates root", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "template-flat-"));
-    const templates = join(repoRoot, "src", "ui", "components", "templates");
-    mkdirSync(join(templates, "site"), { recursive: true });
-    writeFileSync(
-      join(templates, "site", "SiteShellTemplate.tsx"),
-      "export {}\n",
+    const repoRoot = createTempRepo("template-flat-");
+    writeRepoFile(
+      repoRoot,
+      "src/ui/components/templates/site/SiteShellTemplate.tsx",
     );
-    writeFileSync(join(templates, "RoguePageTemplate.tsx"), "export {}\n");
+    writeRepoFile(
+      repoRoot,
+      "src/ui/components/templates/RoguePageTemplate.tsx",
+    );
     expect(() => {
       assertTemplateRoutes(repoRoot);
     }).toThrow(/forbid flat templates/);

@@ -4,6 +4,8 @@
 
 import { expect, test } from "@playwright/test";
 
+import { expectHtmlThemeDataset } from "./themeDatasetPoll";
+
 test.describe("theme menu hydration", () => {
   test("chooses dark, persists across reload, then light and system", async ({
     page,
@@ -14,39 +16,19 @@ test.describe("theme menu hydration", () => {
     const desktopTheme = page.locator(".header-actions__theme").first();
     await desktopTheme.getByRole("button", { name: "Тема" }).click();
     await desktopTheme.getByRole("menuitemradio", { name: "Тъмна" }).click();
-    await expect
-      .poll(async () =>
-        page.evaluate(() => document.documentElement.dataset["theme"]),
-      )
-      .toBe("dark");
-    await expect
-      .poll(async () =>
-        page.evaluate(() => document.documentElement.dataset["themeChoice"]),
-      )
-      .toBe("dark");
+    await expectHtmlThemeDataset(page, "theme", "dark");
+    await expectHtmlThemeDataset(page, "themeChoice", "dark");
 
     await page.reload();
-    await expect
-      .poll(async () =>
-        page.evaluate(() => document.documentElement.dataset["theme"]),
-      )
-      .toBe("dark");
+    await expectHtmlThemeDataset(page, "theme", "dark");
 
     await desktopTheme.getByRole("button", { name: "Тема" }).click();
     await desktopTheme.getByRole("menuitemradio", { name: "Светла" }).click();
-    await expect
-      .poll(async () =>
-        page.evaluate(() => document.documentElement.dataset["themeChoice"]),
-      )
-      .toBe("light");
+    await expectHtmlThemeDataset(page, "themeChoice", "light");
 
     await desktopTheme.getByRole("button", { name: "Тема" }).click();
     await desktopTheme.getByRole("menuitemradio", { name: "Системна" }).click();
-    await expect
-      .poll(async () =>
-        page.evaluate(() => document.documentElement.dataset["themeChoice"]),
-      )
-      .toBe("system");
+    await expectHtmlThemeDataset(page, "themeChoice", "system");
   });
 });
 

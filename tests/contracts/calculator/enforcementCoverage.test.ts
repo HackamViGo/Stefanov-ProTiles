@@ -3,7 +3,6 @@
  */
 
 import { describe, expect, it } from "vitest";
-import type { FlowAnswers } from "@/contracts/calculator/answers";
 import { joinCalculatorChannelSummary } from "@/contracts/calculator/calculatorChannelSummary";
 import {
   buildQuantityNote,
@@ -28,6 +27,8 @@ import {
 import {
   catalogFromItems,
   contractEstimateLabels as labels,
+  defaultStairBillingRules,
+  flowAnswers,
   makeFlow,
 } from "./fixtures";
 
@@ -72,19 +73,11 @@ describe("calculator enforcement coverage", () => {
         },
       },
     ]);
-    const answers: FlowAnswers = {
-      selected: {},
-      quantities: {},
-      escapes: [],
-      prompts: {},
-    };
+    const answers = flowAnswers();
     expect(skipAfterStepIndex(flow, answers)).toBeUndefined();
-    expect(
-      skipAfterStepIndex(flow, {
-        ...answers,
-        escapes: ["skip"],
-      }),
-    ).toBe(1);
+    expect(skipAfterStepIndex(flow, flowAnswers({ escapes: ["skip"] }))).toBe(
+      1,
+    );
   });
 
   it("returns skip-to-final step index when escape fired", () => {
@@ -110,13 +103,9 @@ describe("calculator enforcement coverage", () => {
         groups: [],
       },
     ]);
-    const answers: FlowAnswers = {
-      selected: {},
-      quantities: {},
-      escapes: ["skip"],
-      prompts: {},
-    };
-    expect(skipAfterStepIndex(flow, answers)).toBe(0);
+    expect(skipAfterStepIndex(flow, flowAnswers({ escapes: ["skip"] }))).toBe(
+      0,
+    );
   });
 
   it("prunes prompt answers when watched quantities are zero", () => {
@@ -139,12 +128,10 @@ describe("calculator enforcement coverage", () => {
         },
       },
     ]);
-    const answers: FlowAnswers = {
-      selected: {},
+    const answers = flowAnswers({
       quantities: { areaQty: 0 },
-      escapes: [],
       prompts: { debris: "yes" },
-    };
+    });
     const pruned = prunePromptAnswers(flow, answers);
     expect(pruned.prompts).toEqual({});
     const debrisPrompt = flow.steps[0]?.prompt;
@@ -176,12 +163,7 @@ describe("calculator enforcement coverage", () => {
         laborPriceCatalogBg: "custom quote",
       },
     ]);
-    const answers: FlowAnswers = {
-      selected: {},
-      quantities: { wallArea: 4 },
-      escapes: [],
-      prompts: {},
-    };
+    const answers = flowAnswers({ quantities: { wallArea: 4 } });
     const demolition = catalog.itemsByCode["D01"];
     const quoteItem = catalog.itemsByCode["Q01"];
     expect(demolition).toBeDefined();
@@ -228,10 +210,7 @@ describe("calculator enforcement coverage", () => {
 
   it("appends stair shape surcharge after tread total", () => {
     const catalog = catalogFromItems([]);
-    catalog.stairs = {
-      minimumBillableMetersPerTread: 1,
-      shapeSurchargePercent: { straight: 0, curved: 20, spiral: 40 },
-    };
+    catalog.stairs = defaultStairBillingRules;
     const flow = makeFlow([
       {
         id: "shape",
@@ -260,12 +239,7 @@ describe("calculator enforcement coverage", () => {
     appendStairShapeSurchargeLines({
       lines,
       flow,
-      answers: {
-        selected: { shape: ["curved"] },
-        quantities: {},
-        escapes: [],
-        prompts: {},
-      },
+      answers: flowAnswers({ selected: { shape: ["curved"] } }),
       catalog,
       labels,
     });

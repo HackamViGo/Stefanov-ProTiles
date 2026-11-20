@@ -11,49 +11,18 @@ import {
   selectionRequestsFinal,
 } from "../../../src/contracts/calculator/estimateFlowNavigation";
 import { emptyFlowAnswers } from "../../../src/contracts/calculator/answers";
-import { makeFlow } from "./fixtures";
+import {
+  developedAreaNavigationSteps,
+  makeFlow,
+  navigationBandOtherAnswers,
+} from "./fixtures";
 
 const emptyAnswers = emptyFlowAnswers();
 
 describe("estimateFlowNavigation", () => {
-  const areaStep = makeFlow([
-    {
-      id: "developedArea",
-      questionBg: "Q",
-      advance: "auto",
-      requiredGroups: [],
-      groups: [
-        {
-          id: "developedBand",
-          mode: "exclusive",
-          options: [
-            {
-              id: "bandMedium",
-              kind: "choice",
-              titleBg: "Standard",
-              catalogCode: "B06",
-              measureId: "area",
-              measureValue: 25,
-            },
-            {
-              id: "bandOther",
-              kind: "choice",
-              titleBg: "Other",
-              catalogCode: "B07",
-              routesToFinal: true,
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: "demolition",
-      questionBg: "Q2",
-      advance: "manual",
-      requiredGroups: [],
-      groups: [],
-    },
-  ]);
+  const areaStep = makeFlow(
+    developedAreaNavigationSteps({ measureId: "area", measureValue: 25 }),
+  );
 
   it("resolveAutoStepAdvance uses the clicked option, not stale answers", () => {
     expect(
@@ -77,62 +46,22 @@ describe("estimateFlowNavigation", () => {
   });
 
   it("selectionRequestsFinal is true when bandOther is selected", () => {
-    const answers: FlowAnswers = {
-      selected: { developedBand: ["bandOther"] },
-      quantities: {},
-      escapes: [],
-      prompts: {},
-    };
-    expect(selectionRequestsFinal(areaStep, answers)).toBe(true);
+    expect(selectionRequestsFinal(areaStep, navigationBandOtherAnswers())).toBe(
+      true,
+    );
   });
 
   it("resolveLastStepIndex caps at step 0 for routesToFinal", () => {
-    const answers: FlowAnswers = {
-      selected: { developedBand: ["bandOther"] },
-      quantities: {},
-      escapes: [],
-      prompts: {},
-    };
-    expect(resolveLastStepIndex(areaStep, answers)).toBe(0);
+    expect(resolveLastStepIndex(areaStep, navigationBandOtherAnswers())).toBe(
+      0,
+    );
   });
 });
 
+/** RESIDUAL (jscpd): regression flow omits catalog measure fields — intentional isolation. */
 describe("resolveAutoStepAdvance regression", () => {
   it("does not depend on React answer state (stale closure guard)", () => {
-    const flow = makeFlow([
-      {
-        id: "developedArea",
-        questionBg: "Q",
-        advance: "auto",
-        requiredGroups: [],
-        groups: [
-          {
-            id: "developedBand",
-            mode: "exclusive",
-            options: [
-              {
-                id: "bandMedium",
-                kind: "choice",
-                titleBg: "Standard",
-              },
-              {
-                id: "bandOther",
-                kind: "choice",
-                titleBg: "Other",
-                routesToFinal: true,
-              },
-            ],
-          },
-        ],
-      },
-      {
-        id: "later",
-        questionBg: "Q2",
-        advance: "manual",
-        requiredGroups: [],
-        groups: [],
-      },
-    ]);
+    const flow = makeFlow(developedAreaNavigationSteps());
 
     const staleWouldReadMedium = "bandMedium";
     expect(

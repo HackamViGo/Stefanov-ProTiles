@@ -5,7 +5,11 @@
 import { describe, expect, it } from "vitest";
 import { emptyFlowAnswers } from "../../../src/contracts/calculator/answers";
 import { estimateFlow } from "../../../src/contracts/calculator/estimateFlow";
-import { bathroomAnswers, loadBathroomHarness } from "./bathroomFlowHarness";
+import {
+  bathroomAnswers,
+  loadBathroomHarness,
+  withBathroomAnswers,
+} from "./bathroomFlowHarness";
 
 describe("estimateFlow bathroom", () => {
   const { flow, catalog, labels } = loadBathroomHarness();
@@ -27,8 +31,9 @@ describe("estimateFlow bathroom", () => {
   });
 
   it("exposes band measureValue as area measure", () => {
-    const answers = bathroomAnswers();
-    answers.selected["developedBand"] = ["bandMedium"];
+    const answers = withBathroomAnswers((draft) => {
+      draft.selected["developedBand"] = ["bandMedium"];
+    });
     const estimate = estimateFlow(flow, catalog, labels, answers);
     expect(
       estimate.lines.find((line) => line.id === "bandMedium")?.noteBg,

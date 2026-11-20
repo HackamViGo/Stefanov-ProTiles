@@ -2,9 +2,7 @@
  * @file UI placement: CtaBanner is home-only (ADR-0003 locked decision).
  */
 
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -12,6 +10,7 @@ import {
   FORBIDDEN_PLACEMENT_PATHS,
   main as runPlacementCli,
 } from "../../../scripts/check-placement-rules";
+import { createTempRepo, writeRepoFile } from "../../helpers/tempRepo";
 
 const HOME_CTA_BANNER = join(
   "src",
@@ -23,20 +22,6 @@ const HOME_CTA_BANNER = join(
 );
 
 const ALL_FORBIDDEN_LEGACY_PATHS = FORBIDDEN_PLACEMENT_PATHS;
-
-function createPlacementRepo(prefix: string): string {
-  return mkdtempSync(join(tmpdir(), prefix));
-}
-
-function writeRepoFile(
-  repoRoot: string,
-  relPath: string,
-  body = "export {}\n",
-): void {
-  const abs = join(repoRoot, relPath);
-  mkdirSync(join(abs, ".."), { recursive: true });
-  writeFileSync(abs, body);
-}
 
 function seedHomeCtaBanner(repoRoot: string): void {
   writeRepoFile(repoRoot, HOME_CTA_BANNER);
@@ -59,7 +44,7 @@ describe("CtaBanner placement contract", () => {
   });
 
   it("requires home CtaBanner", () => {
-    const repoRoot = createPlacementRepo("placement-missing-");
+    const repoRoot = createTempRepo("placement-missing-");
     expect(() => {
       assertPlacementRules(repoRoot);
     }).toThrow(/expected home-only CtaBanner/);
@@ -86,14 +71,14 @@ describe("CtaBanner placement contract", () => {
       ),
     },
   ])("$title", ({ relPath }) => {
-    const repoRoot = createPlacementRepo("placement-forbidden-");
+    const repoRoot = createTempRepo("placement-forbidden-");
     writeRepoFile(repoRoot, relPath);
     seedHomeCtaBanner(repoRoot);
     expectForbiddenPlacement(repoRoot);
   });
 
   it("rejects every forbidden legacy placement path", () => {
-    const repoRoot = createPlacementRepo("placement-all-forbidden-");
+    const repoRoot = createTempRepo("placement-all-forbidden-");
     for (const relPath of ALL_FORBIDDEN_LEGACY_PATHS) {
       writeRepoFile(repoRoot, relPath);
     }
