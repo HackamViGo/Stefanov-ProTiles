@@ -1,0 +1,43 @@
+# Protected files. Any PR touching these needs approval from the owner.
+# Replace @HackamViGo if the owner account changes.
+
+# CI and git hooks
+/.github/                          @HackamViGo
+/.husky/                           @HackamViGo
+/.cursor/hooks.json                @HackamViGo
+/.cursor/rules/                    @HackamViGo
+/scripts/cursor-hooks/             @HackamViGo
+
+# Gate runner, registry and checks
+/scripts/gates/                    @HackamViGo
+/scripts/github-protection/        @HackamViGo
+/scripts/secrets-scan/             @HackamViGo
+/scripts/check-*.ts                @HackamViGo
+/scripts/bypass-allowlist.json     @HackamViGo
+/tests/gates/                      @HackamViGo
+
+# Linter, formatter and policy config
+/eslint.config.mjs                 @HackamViGo
+/stylelint.config.mjs              @HackamViGo
+/knip.jsonc                        @HackamViGo
+/.jscpd.json                       @HackamViGo
+/.markdownlint.json                @HackamViGo
+/.markdownlintignore               @HackamViGo
+/.prettierrc.json                  @HackamViGo
+/.prettierignore                   @HackamViGo
+/.dependency-cruiser.cjs           @HackamViGo
+/commitlint.config.mjs             @HackamViGo
+/coverage-policy.json              @HackamViGo
+/tsconfig.json                     @HackamViGo
+/.editorconfig                     @HackamViGo
+
+# Build, deploy and dependencies
+/vercel.json                       @HackamViGo
+/package.json                      @HackamViGo
+/pnpm-lock.yaml                    @HackamViGo
+/pnpm-workspace.yaml               @HackamViGo
+
+# Agent instructions
+/AGENTS.md                         @HackamViGo
+/OWNERS.md                         @HackamViGo
+/SECURITY.md                       @HackamViGo
