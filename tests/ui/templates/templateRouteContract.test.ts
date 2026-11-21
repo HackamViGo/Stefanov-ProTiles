@@ -2,10 +2,11 @@
  * @file UI gate: every app page slug has a matching template under ui/components/templates/<slug>/.
  */
 
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
+
+import { makeTempDir } from "../../helpers/tempDir";
 
 import { PAGE_SLUGS } from "../../../scripts/architecture/pageSlugs";
 import {
@@ -110,7 +111,7 @@ import z from "zod";
   });
 
   it("rejects flat PageTemplate files at templates root", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "template-flat-"));
+    const repoRoot = makeTempDir("template-flat-");
     const templates = join(repoRoot, "src", "ui", "components", "templates");
     mkdirSync(join(templates, "site"), { recursive: true });
     writeFileSync(

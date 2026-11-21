@@ -3,10 +3,11 @@
  */
 
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
+
+import { makeTempDir } from "../helpers/tempDir";
 
 import { assertCommitlint } from "../../scripts/check-commitlint";
 import {
@@ -16,16 +17,11 @@ import {
   scrubGitEnv,
 } from "./gitTempRepoHarness";
 
-const TMP_ROOT = join(process.cwd(), ".tmp");
-
 const SEED_NAME = "Test";
 const SEED_EMAIL = "test@example.com";
 
 function seedRepoWithOriginMain(dirName: string): string {
-  mkdirSync(TMP_ROOT, { recursive: true });
-  const repoRoot = join(TMP_ROOT, dirName);
-  rmSync(repoRoot, { recursive: true, force: true });
-  mkdirSync(repoRoot, { recursive: true });
+  const repoRoot = makeTempDir(`commitlint-${dirName}-`);
   gitInTempRepo(repoRoot, ["init"]);
   commitWithIdentity(repoRoot, SEED_NAME, SEED_EMAIL, "chore: seed", [
     "--allow-empty",
@@ -47,27 +43,9 @@ function seedRepoWithOriginMain(dirName: string): string {
 }
 
 describe("check-commitlint", () => {
-  afterEach(() => {
-    rmSync(join(TMP_ROOT, "commitlint-empty"), {
-      recursive: true,
-      force: true,
-    });
-    rmSync(join(TMP_ROOT, "commitlint-pass"), {
-      recursive: true,
-      force: true,
-    });
-    rmSync(join(TMP_ROOT, "commitlint-fail"), {
-      recursive: true,
-      force: true,
-    });
-    rmSync(join(TMP_ROOT, "commitlint-guard"), {
-      recursive: true,
-      force: true,
-    });
-  });
-
   it("skips when origin/main is unavailable", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "commitlint-skip-"));
+    const repoRoot = makeTempDir("commitlint-skip-");
+    gitInTempRepo(repoRoot, ["init"]);
     expect(() => {
       assertCommitlint(repoRoot);
     }).not.toThrow();

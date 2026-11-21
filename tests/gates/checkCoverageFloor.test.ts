@@ -2,10 +2,11 @@
  * @file gate: per-file line coverage floors after vitest --coverage.
  */
 
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
+
+import { makeTempDir } from "../helpers/tempDir";
 
 import type { CoverageShortfall } from "../../scripts/check-coverage-floor";
 import {
@@ -32,7 +33,7 @@ type LineCoverage = {
 const SUMMARY_REL = "coverage/coverage-summary.json";
 
 function createCovFloorRepo(prefix: string): string {
-  return mkdtempSync(join(tmpdir(), prefix));
+  return makeTempDir(prefix);
 }
 
 function writeCoveragePolicy(repoRoot: string, policy: CoveragePolicy): void {

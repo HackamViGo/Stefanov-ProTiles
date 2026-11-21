@@ -2,10 +2,11 @@
  * @file listProjectGalleryImages discovery behavior.
  */
 
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
+
+import { makeTempDir } from "../helpers/tempDir";
 import { listProjectGalleryImages } from "@/logic/shared/listProjectGalleryImages";
 
 const MINIMAL_AVIF = Buffer.from([
@@ -14,7 +15,7 @@ const MINIMAL_AVIF = Buffer.from([
 
 describe("listProjectGalleryImages", () => {
   it("returns sorted avif files and ignores junk", () => {
-    const root = mkdtempSync(join(tmpdir(), "pg-media-"));
+    const root = makeTempDir("pg-media-");
     const slugDir = join(root, "media", "projects", "example-slug");
     mkdirSync(slugDir, { recursive: true });
     writeFileSync(join(slugDir, "b-frame.avif"), MINIMAL_AVIF);
@@ -26,7 +27,7 @@ describe("listProjectGalleryImages", () => {
   });
 
   it("returns empty list for missing folder", () => {
-    const root = mkdtempSync(join(tmpdir(), "pg-media-empty-"));
+    const root = makeTempDir("pg-media-empty-");
     mkdirSync(join(root, "media", "projects"), { recursive: true });
     expect(listProjectGalleryImages("missing", root)).toEqual([]);
   });

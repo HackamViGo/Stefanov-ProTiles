@@ -2,17 +2,18 @@
  * @file Fixtures for strict JSON / JSONC parse gate.
  */
 
-import { mkdtempSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+
+import { makeTempDir } from "../helpers/tempDir";
 
 import { assertJsonParse } from "../../scripts/check-json-parse";
 import { gitInitTempRepo } from "./gitTempRepoHarness";
 
 describe("check-json-parse", () => {
   it("accepts tracked strict JSON", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "json-parse-ok-"));
+    const repoRoot = makeTempDir("json-parse-ok-");
     writeFileSync(join(repoRoot, "ok.json"), '{"a":1}\n');
     gitInitTempRepo(repoRoot);
     expect(() => {
@@ -21,7 +22,7 @@ describe("check-json-parse", () => {
   });
 
   it("accepts JSONC comments, escapes, and trailing commas", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "json-parse-jsonc-"));
+    const repoRoot = makeTempDir("json-parse-jsonc-");
     writeFileSync(
       join(repoRoot, "notes.jsonc"),
       `{
@@ -41,7 +42,7 @@ describe("check-json-parse", () => {
   });
 
   it("rejects invalid tracked JSON", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "json-parse-bad-"));
+    const repoRoot = makeTempDir("json-parse-bad-");
     writeFileSync(join(repoRoot, "bad.json"), "{not-json\n");
     gitInitTempRepo(repoRoot);
     expect(() => {
@@ -50,9 +51,26 @@ describe("check-json-parse", () => {
   });
 
   it("fails when git ls-files cannot run", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "json-parse-nongit-"));
-    expect(() => {
-      assertJsonParse(repoRoot);
-    }).toThrow(/git ls-files failed/);
+    const repoRoot = makeTempDir("json-parse-nongit-");
+    const prevGitDir = process.env["GIT_DIR"];
+    const prevGitWorkTree = process.env["GIT_WORK_TREE"];
+    process.env["GIT_DIR"] = join(repoRoot, ".git");
+    process.env["GIT_WORK_TREE"] = repoRoot;
+    try {
+      expect(() => {
+        assertJsonParse(repoRoot);
+      }).toThrow(/git ls-files failed/);
+    } finally {
+      if (prevGitDir === undefined) {
+        delete process.env["GIT_DIR"];
+      } else {
+        process.env["GIT_DIR"] = prevGitDir;
+      }
+      if (prevGitWorkTree === undefined) {
+        delete process.env["GIT_WORK_TREE"];
+      } else {
+        process.env["GIT_WORK_TREE"] = prevGitWorkTree;
+      }
+    }
   });
 });

@@ -2,10 +2,11 @@
  * @file UI placement: CtaBanner is home-only (ADR-0003 locked decision).
  */
 
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
+
+import { makeTempDir } from "../../helpers/tempDir";
 
 import {
   assertPlacementRules,
@@ -25,7 +26,7 @@ const HOME_CTA_BANNER = join(
 const ALL_FORBIDDEN_LEGACY_PATHS = FORBIDDEN_PLACEMENT_PATHS;
 
 function createPlacementRepo(prefix: string): string {
-  return mkdtempSync(join(tmpdir(), prefix));
+  return makeTempDir(prefix);
 }
 
 function writeRepoFile(

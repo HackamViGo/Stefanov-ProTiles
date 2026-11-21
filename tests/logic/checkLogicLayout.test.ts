@@ -2,10 +2,11 @@
  * @file gate: check-logic-layout script expectations.
  */
 
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
+
+import { makeTempDir } from "../helpers/tempDir";
 
 import { assertLogicLayout } from "../../scripts/check-logic-layout";
 
@@ -17,14 +18,14 @@ describe("check-logic-layout", () => {
   });
 
   it("requires src/logic", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "logic-missing-"));
+    const repoRoot = makeTempDir("logic-missing-");
     expect(() => {
       assertLogicLayout(repoRoot);
     }).toThrow(/missing src\/logic/);
   });
 
   it("rejects logic files outside allowed slug folders", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "logic-bad-slug-"));
+    const repoRoot = makeTempDir("logic-bad-slug-");
     const orphan = join(repoRoot, "src", "logic", "orphan", "load.ts");
     mkdirSync(join(orphan, ".."), { recursive: true });
     writeFileSync(orphan, "export {}\n");
@@ -34,7 +35,7 @@ describe("check-logic-layout", () => {
   });
 
   it("rejects legacy src/site", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "logic-layout-"));
+    const repoRoot = makeTempDir("logic-layout-");
     mkdirSync(join(repoRoot, "src", "logic", "home"), { recursive: true });
     writeFileSync(
       join(repoRoot, "src", "logic", "home", "loadHomePage.ts"),

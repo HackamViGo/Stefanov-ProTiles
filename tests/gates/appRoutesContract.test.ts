@@ -2,10 +2,11 @@
  * @file layout gate: App Router dirs match eight slugs + api (ADR-0003).
  */
 
-import { mkdirSync, mkdtempSync, unlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
+
+import { makeTempDir } from "../helpers/tempDir";
 
 import { PAGE_SLUGS } from "../../scripts/architecture/pageSlugs";
 import { assertAppRouteLayout } from "../../scripts/check-app-routes";
@@ -34,7 +35,7 @@ describe("app route layout contract", () => {
   );
 
   it("rejects unexpected route directories", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "app-routes-"));
+    const repoRoot = makeTempDir("app-routes-");
     seedMinimalAppTree(repoRoot);
     mkdirSync(join(repoRoot, "src", "app", "rogue"), { recursive: true });
     expect(() => {
@@ -43,14 +44,14 @@ describe("app route layout contract", () => {
   });
 
   it("requires home route page", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "app-routes-no-home-"));
+    const repoRoot = makeTempDir("app-routes-no-home-");
     expect(() => {
       assertAppRouteLayout(repoRoot);
     }).toThrow(/missing src\/app\/home\/page.tsx/);
   });
 
   it("forbids the design preview route", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "app-routes-design-"));
+    const repoRoot = makeTempDir("app-routes-design-");
     seedMinimalAppTree(repoRoot);
     mkdirSync(join(repoRoot, "src", "app", "design"), { recursive: true });
     writeFileSync(
@@ -63,7 +64,7 @@ describe("app route layout contract", () => {
   });
 
   it("reports a missing slug page", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "app-routes-missing-slug-"));
+    const repoRoot = makeTempDir("app-routes-missing-slug-");
     seedMinimalAppTree(repoRoot);
     const target = join(repoRoot, "src", "app", "services", "page.tsx");
     unlinkSync(target);
@@ -73,7 +74,7 @@ describe("app route layout contract", () => {
   });
 
   it("rejects a root app page", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "app-routes-root-"));
+    const repoRoot = makeTempDir("app-routes-root-");
     seedMinimalAppTree(repoRoot);
     writeFileSync(
       join(repoRoot, "src", "app", "page.tsx"),
