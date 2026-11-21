@@ -2,16 +2,16 @@
  * @file Negative/positive fixtures for the secrets scanner.
  */
 
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
+import { makeTempDir } from "../helpers/tempDir";
 import { scanSecrets } from "../../scripts/secrets-scan/scan-secrets";
 import { gitInitTempRepo } from "./gitTempRepoHarness";
 
 describe("secrets scan", () => {
   it("flags a fake AKIA key in a tracked fixture", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "secrets-akia-"));
+    const repoRoot = makeTempDir("secrets-akia-");
     writeFileSync(join(repoRoot, "leak.txt"), "key=AKIAIOSFODNN7EXAMPLE\n");
     gitInitTempRepo(repoRoot);
     const findings = scanSecrets(repoRoot);
@@ -19,7 +19,7 @@ describe("secrets scan", () => {
   });
 
   it("flags a PEM private key header", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "secrets-pem-"));
+    const repoRoot = makeTempDir("secrets-pem-");
     writeFileSync(
       join(repoRoot, "id_rsa.txt"),
       "-----BEGIN RSA PRIVATE KEY-----\nMIIE\n",
@@ -31,7 +31,7 @@ describe("secrets scan", () => {
   });
 
   it("allows a secret line only with allowlist note", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "secrets-allow-"));
+    const repoRoot = makeTempDir("secrets-allow-");
     mkdirSync(join(repoRoot, "scripts"), { recursive: true });
     writeFileSync(
       join(repoRoot, "docs.md"),

@@ -3,10 +3,11 @@
  */
 
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+
+import { makeTempDir } from "../helpers/tempDir";
 
 import { gitInitTempRepo, gitInTempRepo } from "./gitTempRepoHarness";
 
@@ -15,7 +16,7 @@ const CHECK = join(ROOT, "scripts/check-hooks-untouched.mjs");
 const KEY_REL = join(".USER", "owner-hooks-key.txt");
 
 function stageHooksJson(withKey: boolean): string {
-  const repo = mkdtempSync(join(tmpdir(), "hooks-check-"));
+  const repo = makeTempDir("hooks-check-");
   gitInitTempRepo(repo);
   mkdirSync(join(repo, ".cursor", "hooks"), { recursive: true });
   writeFileSync(join(repo, ".cursor/hooks.json"), "{}\n", "utf8");
@@ -38,7 +39,7 @@ function runCheck(repo: string, ownerEnv: string | undefined) {
 
 describe("check-hooks-untouched", () => {
   it("exits zero when staged files omit .cursor/hooks*", () => {
-    const repo = mkdtempSync(join(tmpdir(), "hooks-check-"));
+    const repo = makeTempDir("hooks-check-");
     gitInitTempRepo(repo);
     writeFileSync(join(repo, "ok.txt"), "ok\n", "utf8");
     gitInTempRepo(repo, ["add", "ok.txt"]);

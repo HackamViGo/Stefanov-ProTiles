@@ -3,6 +3,7 @@
  */
 
 import { describe, expect, it } from "vitest";
+
 import { listProjectGalleryImages } from "@/logic/shared/listProjectGalleryImages";
 
 import { createTempRepo, writeRepoFile } from "../helpers/tempRepo";

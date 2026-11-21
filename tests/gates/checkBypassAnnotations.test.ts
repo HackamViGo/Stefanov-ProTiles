@@ -2,10 +2,11 @@
  * @file gate: bypass annotations stay allowlisted.
  */
 
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
+
+import { makeTempDir } from "../helpers/tempDir";
 
 import {
   assertBypassAnnotations,
@@ -16,7 +17,7 @@ import {
 const DISABLE = "eslint-disable";
 
 function seedEmptyAllowlistRepo(prefix: string): string {
-  const repoRoot = mkdtempSync(join(tmpdir(), prefix));
+  const repoRoot = makeTempDir(prefix);
   mkdirSync(join(repoRoot, "scripts"), { recursive: true });
   writeFileSync(
     join(repoRoot, "scripts", "bypass-allowlist.json"),
@@ -75,7 +76,7 @@ describe("check-bypass-annotations", () => {
   });
 
   it("reports orphan allowlist rows", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "bypass-orphan-"));
+    const repoRoot = makeTempDir("bypass-orphan-");
     mkdirSync(join(repoRoot, "scripts"), { recursive: true });
     writeFileSync(
       join(repoRoot, "scripts", "bypass-allowlist.json"),
@@ -97,7 +98,7 @@ describe("check-bypass-annotations", () => {
   });
 
   it("allowlisted line produces no findings", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "bypass-allowlisted-"));
+    const repoRoot = makeTempDir("bypass-allowlisted-");
     mkdirSync(join(repoRoot, "scripts"), { recursive: true });
     mkdirSync(join(repoRoot, "src"), { recursive: true });
     writeFileSync(

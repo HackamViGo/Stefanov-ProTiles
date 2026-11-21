@@ -2,10 +2,11 @@
  * @file gate: it()/expect() floor vs HEAD must fail when counts drop.
  */
 
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+
+import { makeTempDir } from "../helpers/tempDir";
 
 import {
   assertTestAssertionFloor,
@@ -31,7 +32,7 @@ const SEED_NAME = "Floor Test";
 const SEED_EMAIL = "floor@example.com";
 
 function seedRepo(prefix: string): string {
-  const repoRoot = mkdtempSync(join(tmpdir(), prefix));
+  const repoRoot = makeTempDir(prefix);
   gitInTempRepo(repoRoot, ["init"]);
   mkdirSync(join(repoRoot, "tests", "gates"), { recursive: true });
   writeFileSync(join(repoRoot, "tests", "gates", "sample.test.ts"), SAMPLE_TWO);

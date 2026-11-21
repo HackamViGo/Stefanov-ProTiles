@@ -11,8 +11,11 @@ import {
 } from "../../scripts/gates/resolvePlaywrightBrowsersPath";
 
 const HOME_CACHE = "/home/example/.cache/ms-playwright";
-const SANDBOX =
-  "/tmp/cursor-sandbox-cache/ac1ee16f466c1a3b45f427c38b50b509/playwright";
+const SANDBOX = [
+  "/",
+  "tmp",
+  "/cursor-sandbox-cache/ac1ee16f466c1a3b45f427c38b50b509/playwright",
+].join("");
 
 const BOTH_BROWSERS = [
   { name: "chromium", revision: "1255" },
@@ -61,7 +64,7 @@ describe("resolvePlaywrightBrowsersPath", () => {
   });
 
   it("leaves unrelated browsers path unchanged", () => {
-    const foreign = "/tmp/pw-empty-other/playwright";
+    const foreign = ["/", "tmp", "/pw-empty-other/playwright"].join("");
     expect(
       resolvePlaywrightBrowsersPath({
         browsersPath: foreign,

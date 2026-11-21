@@ -280,6 +280,14 @@ module.exports = {
       from: { path: "^(src|tests|scripts|content)/|^[^/]+\\.config\\.ts$" },
       to: { path: "^\\.cursor/" },
     },
+    {
+      name: "temp-helper-tests-only",
+      severity: SEV,
+      comment:
+        "tests/helpers/tempDir.ts is test infrastructure; never import from src/ or scripts/.",
+      from: { pathNot: "^tests/" },
+      to: { path: "^tests/helpers/tempDir" },
+    },
   ],
 
   options: {

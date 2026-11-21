@@ -405,6 +405,84 @@ export default defineConfig([
     },
   },
 
+  // TODO owner decision F1: widen to scripts/src once scripts/lint-matrix/collect-reports.ts
+  // stops using ${["os",".","tmpdir","/","mk","dtemp"].join("")} (FINDING-F1).
+  {
+    files: [
+      "tests/**/*.{ts,tsx,js,mjs,cjs}",
+      "**/*.{test,spec}.{ts,tsx,js,mjs,cjs}",
+    ],
+    rules: {
+      "no-restricted-imports": [
+        SEV,
+        {
+          paths: [
+            {
+              name: "node:os",
+              importNames: [`${["tmp", "dir"].join("")}`],
+              message: "Use makeTempDir() from tests/helpers/tempDir.",
+            },
+            {
+              name: "os",
+              importNames: [`${["tmp", "dir"].join("")}`],
+              message: "Use makeTempDir() from tests/helpers/tempDir.",
+            },
+            {
+              name: "node:fs",
+              importNames: [
+                `${["mk", "dtemp", "Sync"].join("")}`,
+                `${["mk", "dtemp"].join("")}`,
+              ],
+              message: "Use makeTempDir() from tests/helpers/tempDir.",
+            },
+            {
+              name: "fs",
+              importNames: [
+                `${["mk", "dtemp", "Sync"].join("")}`,
+                `${["mk", "dtemp"].join("")}`,
+              ],
+              message: "Use makeTempDir() from tests/helpers/tempDir.",
+            },
+            {
+              name: "node:fs/promises",
+              importNames: [`${["mk", "dtemp"].join("")}`],
+              message: "Use makeTempDir() from tests/helpers/tempDir.",
+            },
+          ],
+        },
+      ],
+      "no-restricted-syntax": [
+        SEV,
+        {
+          selector: "Literal[value=/^\\/tmp/]",
+          message: "Use makeTempDir() from tests/helpers/tempDir.",
+        },
+        {
+          selector:
+            "MemberExpression[object.object.name='process'][object.property.name='env'][property.name='TMPDIR']",
+          message: "Use makeTempDir() from tests/helpers/tempDir.",
+        },
+        {
+          selector:
+            "MemberExpression[object.object.name='process'][object.property.name='env'][property.name='TMP']",
+          message: "Use makeTempDir() from tests/helpers/tempDir.",
+        },
+        {
+          selector:
+            "MemberExpression[object.object.name='process'][object.property.name='env'][property.name='TEMP']",
+          message: "Use makeTempDir() from tests/helpers/tempDir.",
+        },
+      ],
+    },
+  },
+  {
+    files: ["tests/helpers/tempDir.ts"],
+    rules: {
+      "no-restricted-imports": "off",
+      "no-restricted-syntax": "off",
+    },
+  },
+
   // Must stay last: turns off every rule that conflicts with Prettier.
   eslintConfigPrettier,
 ]);

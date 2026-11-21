@@ -3,10 +3,11 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+
+import { makeTempDir } from "../helpers/tempDir";
 
 import {
   assertFrontmatter,
@@ -133,7 +134,7 @@ extraProp: nope
   });
 
   it("rejects one-way related when repoRoot is provided", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "fm-related-"));
+    const repoRoot = makeTempDir("fm-related-");
     mkdirSync(join(repoRoot, "docs"), { recursive: true });
     writeFileSync(
       join(repoRoot, "docs", "a.md"),
@@ -182,7 +183,7 @@ related:
   });
 
   it("fails tracked invalid markdown but ignores gitignored invalid markdown", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "fm-git-scope-"));
+    const repoRoot = makeTempDir("fm-git-scope-");
     execFileSync("git", ["init"], { cwd: repoRoot });
     writeFileSync(join(repoRoot, ".gitignore"), "ignored/\n");
     seedRepoWithFrontmatterSchemas(repoRoot);
@@ -205,7 +206,7 @@ related:
   });
 
   it("skips tracked markdown deleted from disk without git rm", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "fm-deleted-tracked-"));
+    const repoRoot = makeTempDir("fm-deleted-tracked-");
     execFileSync("git", ["init"], { cwd: repoRoot });
     seedRepoWithFrontmatterSchemas(repoRoot);
     writeFileSync(join(repoRoot, "tracked.md"), VALID);

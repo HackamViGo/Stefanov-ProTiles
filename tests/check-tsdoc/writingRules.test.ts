@@ -2,10 +2,11 @@
  * @file asserts writing_rules from tsdoc-tags.yaml fail the gate on violations.
  */
 
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { cpSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+
+import { makeTempDir } from "../helpers/tempDir";
 
 import { checkTsdocRepoRoot, runCheckTsdoc } from "./checkTsdocSpawn";
 
@@ -24,38 +25,31 @@ export function badWritingFixture(): null {
 
 describe("check-tsdoc writing_rules", () => {
   it("exits 1 when @returns uses atomic-design boilerplate", () => {
-    const probeRoot = mkdtempSync(path.join(tmpdir(), "check-tsdoc-wr-"));
-    try {
-      mkdirSync(path.join(probeRoot, "tests/check-tsdoc"), { recursive: true });
-      mkdirSync(path.join(probeRoot, "docs/schemas"), { recursive: true });
-      mkdirSync(path.join(probeRoot, "scripts"), { recursive: true });
-      mkdirSync(path.join(probeRoot, "src"), { recursive: true });
-      cpSync(
-        path.join(checkTsdocRepoRoot, "project.config.json"),
-        path.join(probeRoot, "project.config.json"),
-      );
-      cpSync(
-        path.join(checkTsdocRepoRoot, "docs/schemas/tsdoc-tags.yaml"),
-        path.join(probeRoot, "docs/schemas/tsdoc-tags.yaml"),
-      );
-      const fileHeader =
-        "/**" + " @file Fixture for writing_rules negative test. */\n";
-      writeFileSync(
-        path.join(probeRoot, fixtureRel),
-        fileHeader + FIXTURE_BODY,
-      );
+    const probeRoot = makeTempDir("check-tsdoc-wr-");
+    mkdirSync(path.join(probeRoot, "tests/check-tsdoc"), { recursive: true });
+    mkdirSync(path.join(probeRoot, "docs/schemas"), { recursive: true });
+    mkdirSync(path.join(probeRoot, "scripts"), { recursive: true });
+    mkdirSync(path.join(probeRoot, "src"), { recursive: true });
+    cpSync(
+      path.join(checkTsdocRepoRoot, "project.config.json"),
+      path.join(probeRoot, "project.config.json"),
+    );
+    cpSync(
+      path.join(checkTsdocRepoRoot, "docs/schemas/tsdoc-tags.yaml"),
+      path.join(probeRoot, "docs/schemas/tsdoc-tags.yaml"),
+    );
+    const fileHeader =
+      "/**" + " @file Fixture for writing_rules negative test. */\n";
+    writeFileSync(path.join(probeRoot, fixtureRel), fileHeader + FIXTURE_BODY);
 
-      const result = runCheckTsdoc({
-        ...process.env,
-        CHECK_TSDOC_ROOT: probeRoot,
-        CHECK_TSDOC_PATHS: fixtureRel,
-      });
-      expect(result.status).toBe(1);
-      expect(result.stderr).toContain(
-        "writing rule returns-atomic-design-boilerplate",
-      );
-    } finally {
-      rmSync(probeRoot, { recursive: true, force: true });
-    }
+    const result = runCheckTsdoc({
+      ...process.env,
+      CHECK_TSDOC_ROOT: probeRoot,
+      CHECK_TSDOC_PATHS: fixtureRel,
+    });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain(
+      "writing rule returns-atomic-design-boilerplate",
+    );
   });
 });

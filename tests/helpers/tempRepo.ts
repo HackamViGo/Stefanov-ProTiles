@@ -2,9 +2,10 @@
  * @file Shared temp-repo fixtures for layout and contract tests.
  */
 
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { tmpdir } from "node:os";
+
+import { makeTempDir } from "./tempDir";
 
 /**
  * Creates a unique directory under the OS temp folder.
@@ -13,7 +14,7 @@ import { tmpdir } from "node:os";
  * @returns Absolute path to the new directory.
  */
 export function createTempRepo(prefix: string): string {
-  return mkdtempSync(join(tmpdir(), prefix));
+  return makeTempDir(prefix);
 }
 
 /**

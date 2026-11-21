@@ -2,10 +2,9 @@
  * @file gate: nine-folder content layout and cross-page whitelist.
  */
 
-import { mkdtempSync } from "node:fs";
-import { join } from "node:path";
-import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
+
+import { makeTempDir } from "../helpers/tempDir";
 
 import {
   assertContentLayout,
@@ -35,7 +34,7 @@ describe("check-content-layout", () => {
   });
 
   it("reports a missing content directory", () => {
-    const repoRoot = mkdtempSync(join(tmpdir(), "content-layout-"));
+    const repoRoot = makeTempDir("content-layout-");
     expect(collectContentLayoutIssues(repoRoot)).toContain("content/ missing");
     expect(() => {
       assertContentLayout(repoRoot);
