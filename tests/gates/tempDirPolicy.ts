@@ -45,8 +45,7 @@ export const TEMP_DIR_POLICY_DOCUMENTED_NON_TEST_VIOLATIONS: readonly string[] =
  * Returns violation messages for {@link relPath} content (repo-relative POSIX path).
  *
  * @param relPath - Path from git ls-files.
- * @param content - File body.
- * @returns Non-empty when a banned pattern appears.
+ * @returns Scanner that reports banned patterns in file content.
  */
 export function listTempDirPolicyViolations(
   relPath: string,
