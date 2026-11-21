@@ -16,6 +16,18 @@ UI imports `src/contracts` only. Layer, import, and size rules are only in
 
 Read-only patterns: `assets/blueprint/` (never compiled or imported by product code).
 
+| Path                      | Role                                                          |
+| ------------------------- | ------------------------------------------------------------- |
+| `ui/`                     | `Atom`, `Molecule`, `Organism`, `Template`, `page`, `useHook` |
+| `motion/scrollReveal.tsx` | Client motion / scroll pattern                                |
+| `contracts/viewModel.ts`  | View-model types                                              |
+| `logic/loader.ts`         | Loader + parser shape                                         |
+| `content/example.json`    | Data JSON shape                                               |
+| `css/component.css`       | Semantic tokens + breakpoints                                 |
+| `test/loader.test.ts`     | Loader test pattern                                           |
+
+Blueprint map only — not a mirror of `src/`.
+
 ## Decision protocol
 
 1. Run `scripts/find-existing.sh <keyword>`. If it exists, reuse or extend it.
