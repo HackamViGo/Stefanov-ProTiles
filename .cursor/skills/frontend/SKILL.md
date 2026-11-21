@@ -14,6 +14,15 @@ UI imports `src/contracts` only. Layer, import, and size rules are only in
 [ARCHITECTURE.md](../../../ARCHITECTURE.md). Look and inventory:
 [DESIGN-SYSTEM.md](../../../DESIGN-SYSTEM.md).
 
+Read-only patterns: `assets/blueprint/` (never compiled or imported by product code).
+
+## Decision protocol
+
+1. Run `scripts/find-existing.sh <keyword>`. If it exists, reuse or extend it.
+2. If nothing matches, but a blueprint file fits, copy its shape from that pattern.
+3. If neither exists, STOP and ask the owner ONE question: "No pattern for X. What should it be?"
+4. Never ask which component or token to use; look it up with `find-existing.sh`.
+
 ## Hard rules
 
 - Bulgarian copy only in `content/*.json`.
@@ -45,6 +54,7 @@ Run from the repo root.
 
 | Script                                                  | When                                                  |
 | ------------------------------------------------------- | ----------------------------------------------------- |
+| `.cursor/skills/frontend/scripts/find-existing.sh`      | Before adding UI; locate real atoms/CSS/loaders/Data  |
 | `.cursor/skills/frontend/scripts/check-structure.sh`    | Start of write or audit                               |
 | `.cursor/skills/frontend/scripts/scan-red-flags.sh`     | During audit, and before the last todo                |
 | `.cursor/skills/frontend/scripts/run-project-verify.sh` | Last automated step (`pnpm run check` when it exists) |
