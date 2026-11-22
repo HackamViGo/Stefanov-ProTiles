@@ -8,8 +8,10 @@ import {
   useContext,
   type ReactElement,
   type ReactNode,
+  type RefObject,
 } from "react";
 import type { MotionValue } from "motion/react";
+import { useStairsScrollReveal } from "./useStairsScrollReveal";
 
 type StairsRevealScrollValue = {
   scrollYProgress: MotionValue<number>;
@@ -22,21 +24,23 @@ const StairsRevealScrollContext = createContext<StairsRevealScrollValue | null>(
 
 type StairsRevealScrollProviderProps = {
   children: ReactNode;
-  scrollYProgress: MotionValue<number>;
-  segmentSize: number;
+  trackRef: RefObject<HTMLElement | null>;
 };
 
 /**
- * Supplies scroll progress to nested step layers (avoids non-serializable props).
+ * Binds scroll on `trackRef` and supplies progress to nested step layers via context.
  *
- * @param props - Motion values and child tree.
+ * @param props - Scroll target ref and child tree.
  */
 export function StairsRevealScrollProvider(
   props: StairsRevealScrollProviderProps,
 ): ReactElement {
+  const { scrollYProgress, segmentSize } = useStairsScrollReveal(
+    props.trackRef,
+  );
   const value: StairsRevealScrollValue = {
-    scrollYProgress: props.scrollYProgress,
-    segmentSize: props.segmentSize,
+    scrollYProgress,
+    segmentSize,
   };
   return (
     <StairsRevealScrollContext.Provider value={value}>

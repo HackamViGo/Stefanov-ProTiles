@@ -1,49 +1,49 @@
 # Organism
 
-Цял самостоятелен блок от страницата. Сглобен от molecules и atoms. Може да има UI състояние.
+A full self-contained block on the page. Built from molecules and atoms. May have UI state.
 
-## Какво е
+## What it is
 
-- Хедър, футър, hero, форма за запитване, мрежа услуги, каталог цени, CTA банер.
-- Може да помни въведеното във форма, отворено меню и т.н.
-- Поведението на клиента (`localStorage`, submit, pathname→active) отива в `src/ui/hooks/`; организмът рисува.
-- Данните идват отгоре (page → template → organism). Не си зарежда JSON/API сам.
-- Групирай по **къде се ползва**: `organisms/layout|home|services|pricing|contacts|shared/`.
+- Header, footer, hero, inquiry form, services grid, price catalog, CTA banner.
+- May remember form input, open menu, and similar.
+- Client behavior (`localStorage`, submit, pathname→active) goes in `src/ui/hooks/`; the organism renders.
+- Data comes from above (page → template → organism). Does not load JSON/API on its own.
+- Group by **where it is used**: `organisms/layout|home|services|pricing|contacts|shared/`.
 
-## Примери
+## Examples
 
 `SiteHeader`, `SiteFooter`, `Hero`, `InquiryForm`, `ServicesGrid`, `PriceCatalogSection`, `PageHero`, `CtaBanner`, `ProseSection`.
 
-## Тест
+## Test
 
-Изваждаш го на друга страница — има ли смисъл сам? → organism.
+Could you drop it on another page and it still makes sense? → organism.
 
-Не знаеш дали е molecule или organism? Приложи границата по-долу.
+Unsure molecule vs organism? Apply the boundary below.
 
-## Граница molecule / organism
+## Molecule / organism boundary
 
-Това е единственото място, където е записана. `molecule.md` само препраща тук.
+This is the only place it is written down. `molecule.md` only points here.
 
-| Ако компонентът…                                                                                                             | Ниво     |
-| ---------------------------------------------------------------------------------------------------------------------------- | -------- |
-| има най-много **едно** локално UI състояние (отворено, избрано), без submit/fetch, и не е цяла секция със собствено заглавие | molecule |
-| има submit, валидация или `fetch`                                                                                            | organism |
-| е форма с повече от едно поле, управлявани заедно                                                                            | organism |
-| има повече от едно независимо състояние                                                                                      | organism |
-| е цяла секция със собствено заглавие и съдържание                                                                            | organism |
+| If the component…                                                                                                    | Level    |
+| -------------------------------------------------------------------------------------------------------------------- | -------- |
+| has at most **one** local UI state (open, selected), no submit/fetch, and is not a full section with its own heading | molecule |
+| has submit, validation, or `fetch`                                                                                   | organism |
+| is a form with more than one field managed together                                                                  | organism |
+| has more than one independent state                                                                                  | organism |
+| is a full section with its own heading and content                                                                   | organism |
 
-Едно поле с етикет и грешка е molecule. `ThemeMenu` (бутон + панел, едно състояние „отворено“) е molecule; стойността на темата му идва през props от organism-а, който ползва hook.
+One field with label and error is a molecule. `ThemeMenu` (button + panel, one “open” state) is a molecule; theme value comes via props from the organism that uses the hook.
 
-## Забрани / червени флагове
+## Bans / red flags
 
-| Виждаш                                                           | Значи                                                     |
-| ---------------------------------------------------------------- | --------------------------------------------------------- |
-| Име `*PageBody`                                                  | Не е organism — страничен код; шаблонът сглобява директно |
-| Чете `fs` / `process.env` / JSON / `content/` / `fetch` на данни | Изтекла логика → `src/logic` (+ hook за client submit)    |
-| Сам вика Logic (`src/logic`)                                     | Нарушена посока                                           |
-| Импортира друг organism                                          | Забранено — сглобявай през template или извади molecule   |
-| Седи в `molecules/`, но е форма със състояние                    | Грешно ниво (виж границата по-горе)                       |
+| You see                                                       | Means                                                    |
+| ------------------------------------------------------------- | -------------------------------------------------------- |
+| Name `*PageBody*`                                             | Not an organism — page glue; template assembles directly |
+| Reads `fs` / `process.env` / JSON / `content/` / data `fetch` | Logic leaked → `src/logic` (+ hook for client submit)    |
+| Calls Logic (`src/logic`) itself                              | Broken direction                                         |
+| Imports another organism                                      | Forbidden — assemble via template or extract a molecule  |
+| Sits in `molecules/` but is a stateful form                   | Wrong level (see boundary above)                         |
 
-## Къде
+## Where
 
-`src/ui/components/organisms/`. `"use client"` само ако има интерактивност — колкото по-ниско в дървото, толкова по-добре. Импорти и размер: матрицата в `ARCHITECTURE.md`.
+`src/ui/components/organisms/`. `"use client"` only when interactive — as low in the tree as possible. Imports and size limits: matrix in `ARCHITECTURE.md`.

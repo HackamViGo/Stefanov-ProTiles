@@ -1,51 +1,51 @@
-# Write workflow — когато пишеш код
+# Write workflow — when you write code
 
-Ползвай при нова функционалност, рефактор, пренасяне или местене на компоненти. Не скачай в кода преди картата на репото.
+Use for new functionality, refactor, porting, or moving components. Do not jump into code before you have a map of the repo.
 
-## 1. Гледай първо структурата
+## 1. Look at structure first
 
-1. Отвори дървото: `content/`, `src/app/`, `src/ui/components/{atoms,molecules,organisms,templates}/`, `src/logic/`, `src/ui/hooks/`, `src/ui/CSS/`.
-2. Потвърди къде живеят Data / Logic / UI / Page в **този** репо (имената може да варират леко — намери еквивалентите).
-3. Пусни `.cursor/skills/frontend/scripts/check-structure.sh` от корена на проекта (ако папките липсват, запиши какво липсва преди да пишеш).
+1. Open the tree: `content/`, `src/app/`, `src/ui/components/{atoms,molecules,organisms,templates}/`, `src/logic/`, `src/ui/hooks/`, `src/ui/CSS/`.
+2. Confirm where Data / Logic / UI / Page live in **this** repo (names may vary slightly — find equivalents).
+3. Run `.cursor/skills/frontend/scripts/check-structure.sh` from the repo root (if folders are missing, record what is missing before you write).
 
-## 2. Проследи бизнес пътя (atom → page или обратно)
+## 2. Trace the business path (atom → page or reverse)
 
-1. Избери засегнатия UI елемент или route.
-2. Проследи импортите **нагоре или надолу**, докато видиш цялата верига:
-   `content → logic/loader → page.tsx → template → organism → molecule → atom` (+ hook ако има).
-3. Запиши къде са групирани файловете (напр. `organisms/contacts/`, не плосък dump).
-4. Отвори съответния ниво-файл в `reference/atomic/` преди да решиш нивото. Импортите и лимитите са в матрицата в `ARCHITECTURE.md`.
-5. Реши дали visual check ще е задължителен (`reference/workflows/visual-check.md` §1). При рефактор пусни пробата върху route-а **сега**, преди промените, и запази резултата.
+1. Pick the affected UI element or route.
+2. Trace imports **up or down** until you see the full chain:
+   `content → logic/loader → page.tsx → template → organism → molecule → atom` (+ hook if any).
+3. Record where files are grouped (e.g. `organisms/contacts/`, not a flat dump).
+4. Open the matching level file in `reference/atomic/` before you decide the level. Imports and limits are in the matrix in `ARCHITECTURE.md`.
+5. Decide if visual check is mandatory (`reference/workflows/visual-check.md` §1). On refactor, run the probe on the route **now**, before changes, and save the result.
 
-## 3. To-do list (пазене на контекст)
+## 3. To-do list (hold context)
 
-Създай todo с конкретни стъпки. Примерна форма:
+Create a todo with concrete steps. Example shape:
 
-1. Класифицирай нивото / целевия път на файла
-2. Промени/създай файловете (не променяй изгледа и текстовете, освен ако са поискани)
-3. Обнови всички импорти
-4. … (междинни стъпки според задачата)
-5. **Visual check** (ако е задължителен — `reference/workflows/visual-check.md`)
-6. **Последна точка (задължителна):** проверка с релевантните линтери/скриптове на проекта + skill скриптовете по-долу
+1. Classify level / target file path
+2. Change/create files (do not change appearance or copy unless requested)
+3. Update all imports
+4. … (intermediate steps per task)
+5. **Visual check** (if mandatory — `reference/workflows/visual-check.md`)
+6. **Final step (mandatory):** project linters/scripts + skill scripts below
 
-Изгледът се доказва с visual check, не се предполага: скриптовете не го виждат.
+Appearance is proven with visual check, not assumed: scripts do not see it.
 
-## 4. Изпълнение
+## 4. Execution
 
-Следвай todo по ред. Не маркирай стъпка готова преди да е направена.
+Follow the todo in order. Do not mark a step done before it is done.
 
-## 5. Последна точка — проверка (винаги)
+## 5. Final step — verification (always)
 
-1. `.cursor/skills/frontend/scripts/scan-red-flags.sh` — антипатерни.
-2. `.cursor/skills/frontend/scripts/run-project-verify.sh` — `check` / `lint` / `arch` / `typecheck` / `build`, каквото съществува.
-3. Ръчно: отговаря ли резултатът на структурата и на планираното изпълнение? (ниво, посока на импорти, без PageBody, данни отгоре надолу.)
-4. Visual check със състояние `pass`, `n/a — причина` или `NOT VERIFIED — причина` (формат: `reference/workflows/visual-check.md` §7).
-5. Чак тогава отбелязвай последното todo като готово. При `NOT VERIFIED` отчетът започва с това и не казва „готово“ или „успех“.
-6. **Спри.** Чакай изрично съгласие преди commit.
+1. `.cursor/skills/frontend/scripts/scan-red-flags.sh` — antipatterns.
+2. `.cursor/skills/frontend/scripts/run-project-verify.sh` — `check` / `lint` / `arch` / `typecheck` / `build`, whatever exists.
+3. Manually: does the result match structure and the planned work? (level, import direction, no PageBody, data flows top-down.)
+4. Visual check with exactly one state: `pass`, `n/a — reason`, or `NOT VERIFIED — reason` (format: `reference/workflows/visual-check.md` §7).
+5. Only then close the last todo. With `NOT VERIFIED`, the report starts with that and does not say “done” or “success”.
+6. **Stop.** Wait for explicit consent before commit.
 
-## Не прави
+## Do not
 
-- Commit без съгласие.
-- Отслабване на lint/arch правила или на пробата, за да „мине“.
-- Скачане на последната проверка.
-- „Готово“ при `NOT VERIFIED`.
+- Commit without consent.
+- Weaken lint/arch rules or the probe so things “pass”.
+- Skip the final verification.
+- Say “done” with `NOT VERIFIED`.

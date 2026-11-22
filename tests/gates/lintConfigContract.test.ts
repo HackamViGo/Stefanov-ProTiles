@@ -169,6 +169,14 @@ describe("lint config contract", () => {
     expect(cruise).toMatch(/includeOnly:\s*\n?\s*["'][^"']*\\\\\.cursor\//);
   });
 
+  it("forbids skill blueprints from importing product src or content", () => {
+    const cruise = readText(".dependency-cruiser.cjs");
+    expect(cruise).toMatch(/name:\s*["']no-skill-imports-from-product["']/);
+    expect(cruise).toMatch(
+      /from:\s*\{\s*path:\s*["']\^\\\\\.cursor\/skills\/frontend\/["']\s*\}/,
+    );
+  });
+
   it("rejects duplicate JSON object keys in locked config files", () => {
     for (const rel of [
       ".jscpd.json",

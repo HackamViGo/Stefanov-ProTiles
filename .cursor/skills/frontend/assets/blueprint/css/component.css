@@ -1,0 +1,26 @@
+/* CSS (tokens) — Test: semantic var(--*) only; breakpoints per DESIGN-SYSTEM.md. */
+/* SOURCE: src/ui/CSS/site/buttons.css + mobile @media from src/ui/CSS/site/inquiry.css. */
+/* Blueprint only — never imported by globals.css. */
+
+.EXAMPLE_BLOCK {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-full);
+  background: var(--gradient-gold);
+  color: var(--color-text-on-accent);
+  transition: transform var(--transition-base);
+}
+
+@media (min-width: 768px) {
+  .EXAMPLE_BLOCK--wide {
+    max-width: min(100%, 44rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .EXAMPLE_BLOCK {
+    transition: none;
+  }
+}

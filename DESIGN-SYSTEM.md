@@ -75,9 +75,13 @@ that exist today.
 Chrome is **not** part of `HomePageTemplate` or other route templates.
 
 1. [`src/app/layout.tsx`](src/app/layout.tsx) loads fonts, theme boot script,
+
    `loadSiteMeta()`, and `loadSiteChrome()`.
+
 2. [`SiteShellTemplate`](src/ui/components/templates/site/SiteShellTemplate.tsx)
+
    renders `SiteHeader`, `<main id="main">`, and `SiteFooter`.
+
 3. Route `page.tsx` children render **inside** `main` only.
 
 **Home** uses full-bleed [`Hero`](src/ui/components/organisms/home/Hero.tsx).
@@ -102,8 +106,11 @@ Import order in [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css):
 
 1. Tailwind (`@import "tailwindcss"`)
 2. `src/ui/CSS/tokens.css` → `tokens/index.css` (primitives, themes)
-3. Site sheets: `base`, `brand`, `header`, `theme-menu`, `buttons`, `hero`,
-   `sections`, `footer`, `pricing`, `inquiry`, `calculator`
+3. Site sheets under `src/ui/CSS/site/`: `base`, `brand`, `header`,
+
+   `theme-menu`, `buttons`, `hero`, `sections`, `footer`, `pricing`, `inquiry`,
+   `calculator` (and additional `site/*.css` sheets as routes ship — each
+   imported once from `globals.css`).
 
 ### Rules
 
@@ -184,7 +191,7 @@ Detailed type scale and per-component sizes live in `sections.css`, `hero.css`,
 Calculator **CategoryIcon** lives under `molecules/calculator/CategoryIcon.tsx`
 (decorative branch icon).
 
-Form controls for contacts use **`InquiryFormFields`** (molecule) +
+Form controls for contacts use `InquiryFormFields` (molecule) +
 `site/inquiry.css`; there is no separate Input atom yet.
 
 ## Molecules
@@ -199,7 +206,7 @@ Form controls for contacts use **`InquiryFormFields`** (molecule) +
 | **InquiryFormFields**              | `molecules/InquiryFormFields.tsx`              | Named fields for inquiry form                          |
 | **PriceCatalogSection**            | `molecules/PriceCatalogSection.tsx`            | One catalog section table                              |
 | **EmptyState**                     | `molecules/EmptyState.tsx`                     | Generic empty message block                            |
-| **Calculator** (folder)            | `molecules/calculator/*`                       | Step, offer panel, option cards; `site/calculator.css` |
+| **Calculator** (folder)            | `molecules/calculator/`*                       | Step, offer panel, option cards; `site/calculator.css` |
 | **InquiryCalculatorHandoffFields** | `molecules/inquiryCalculatorHandoffFields.tsx` | Hidden calculator fields on contacts                   |
 
 ## Organisms
@@ -211,7 +218,7 @@ Grouped by folder under `src/ui/components/organisms/`.
 | Component      | Role                                                                                      |
 | -------------- | ----------------------------------------------------------------------------------------- |
 | **SiteHeader** | Fixed header, nav, contact CTA, theme menu (desktop vs mobile rules in `site/header.css`) |
-| **SiteFooter** | Footer grid, links, copyright; colors from `--color-footer-*` per theme                   |
+| **SiteFooter** | Footer grid, links, copyright; colors from `--color-footer-`* per theme                   |
 
 ### `home/` (route `/` only)
 
@@ -294,12 +301,16 @@ Hooks may call fetch/API; they must not import `src/logic/` or read `content/`.
 ## Adding or changing UI
 
 1. Classify the piece using the five levels (see local/gitignored
+
    `.cursor/rules/architecture.mdc` when present; otherwise
    [ARCHITECTURE.md](ARCHITECTURE.md) and
    [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md)).
+
 2. Reuse an existing atom or molecule before inventing a variant.
 3. Map visuals to semantic tokens; extend `themes.css` / `primitives.css` if a
+
    new role is needed, then wire site CSS.
+
 4. Register new Data paths in `project.config.json` when copy moves to JSON.
 5. Run `pnpm run check` and design-token audit tests.
 

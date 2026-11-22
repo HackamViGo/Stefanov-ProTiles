@@ -30,9 +30,6 @@ skills-lock.json
 .cursor/skills/*
 !.cursor/skills/frontend/
 !.cursor/skills/frontend/**
-.cursor/skills/frontend/assets/blueprint/**/*.ts
-.cursor/skills/frontend/assets/blueprint/**/*.tsx
-.cursor/skills/frontend/assets/blueprint/**/*.css
 .vscode/
 .scratch/
 .tmp/

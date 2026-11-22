@@ -44,6 +44,11 @@ while IFS= read -r hit; do
   printf '%s | Logic | %s\n' "$file" "$line"
 done < <(rg -n -i --no-heading -m 1 "${KW}" "$ROOT/src/logic" 2>/dev/null || true)
 
+while IFS= read -r -d '' f; do
+  line="$(basename "$f")"
+  printf '%s | Hook | %s\n' "$f" "$line"
+done < <(find "$ROOT/src/ui/hooks" -type f \( -iname "*${KW}*" \) -print0 2>/dev/null)
+
 while IFS= read -r hit; do
   [[ -z "$hit" ]] && continue
   file="${hit%%:*}"

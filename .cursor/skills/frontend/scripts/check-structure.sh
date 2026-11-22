@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Проверява очакваната Atomic Design + Data/Logic/UI структура в корена на проекта.
-# Ползвай в началото на write/audit и преди да затвориш todo.
+# Verifies expected Atomic Design + Data/Logic/UI folders at the repo root.
+# Use at the start of write/audit and before closing the last todo.
 set -euo pipefail
 
 ROOT="${1:-.}"
