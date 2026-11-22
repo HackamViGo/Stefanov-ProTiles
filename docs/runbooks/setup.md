@@ -99,6 +99,7 @@ Recommended workspace settings: format on save, ESLint fixes on save,
 | Path        | Role                                                                                                |
 | ----------- | --------------------------------------------------------------------------------------------------- |
 | `.agent/`   | Task ledger and locks; not in git (see local `.agent/README.md`).                                   |
+| `.agents/`  | Third-party agent skills (e.g. `npx skills add`); gitignored; skipped by stop-hook tier-1.          |
 | `.cursor/`  | Cursor rules (`memory.mdc`, `architecture.mdc`, …), hooks, skills, knowledge-memory DB; not in git. |
 | `.scratch/` | Throwaway probe scripts (delete when done).                                                         |
 | `.tmp/`     | Scratch outputs and gate logs (not product images).                                                 |
@@ -120,15 +121,16 @@ local. Knowledge-memory MCP is configured in `.cursor/mcp.json`
 
 ### Hook layers
 
-| Layer              | Owner toggle                                                               | What it does                                                                                          |
-| ------------------ | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Ship (git/deploy)  | **Always on** after `pnpm install`                                         | Blocks `--no-verify`, force push, destructive git in Cursor + owner `git` wrapper (`~/.bash_aliases`) |
-| Agent (safeguards) | `start hooks` / `stop hooks` → `scripts/owner-hooks.sh` (copy in `.USER/`) | Blocks edits to allowlist, Husky, workflows, lint configs; stop-hook runs targeted `pnpm run` checks  |
+| Layer              | Owner toggle                                    | What it does                                                                                          |
+| ------------------ | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Ship (git/deploy)  | **Always on** after `pnpm install`              | Blocks `--no-verify`, force push, destructive git in Cursor + owner `git` wrapper (`~/.bash_aliases`) |
+| Agent (safeguards) | `pt start` / `pt stop` (`.USER/owner-hooks.sh`) | Blocks edits to allowlist, Husky, workflows, lint configs; stop-hook runs targeted `pnpm run` checks  |
 
-During a multi-axis audit the owner may run **`stop hooks`** so agent
+During a multi-axis audit the owner may run **`pt stop`** so agent
 stop/validation does not interrupt long audits. **Ship hooks stay active**; only
-the agent layer is disabled. Re-enable with `start hooks` when you want agents
-blocked from weakening safeguards again.
+the agent layer is disabled. Re-enable with `pt start` when you want agents
+blocked from weakening safeguards again. Keep `.USER/owner-hooks.sh` synced from
+`scripts/owner-hooks.sh`.
 
 ## Husky hooks
 

@@ -184,6 +184,7 @@ function pathsFromStatus(statusShort) {
       : entry;
     if (
       pathPart.startsWith(".agent/") ||
+      pathPart.startsWith(".agents/") ||
       pathPart.startsWith(".tmp/") ||
       pathPart.startsWith(".cursor/")
     ) {

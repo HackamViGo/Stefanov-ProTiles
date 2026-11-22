@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Owner-only toggle for agent Cursor hooks (ship/git hooks stay on via merge).
 # Usage: owner-hooks.sh start hooks | stop hooks | status
-# Aliases: start hooks / stop hooks (see ~/.bash_aliases)
+# Short cmds (after sync to .USER/ + ~/.bash_aliases): pt start | pt stop | pt status
 
 set -euo pipefail
 

@@ -30,6 +30,7 @@ const SKIP_PREFIXES = [
   ".next/",
   ".git/",
   ".agent/",
+  ".agents/",
   ".cursor/",
   ".tmp/",
   ".artefacts/",
