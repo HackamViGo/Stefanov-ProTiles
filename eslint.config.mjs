@@ -291,6 +291,7 @@ const architectureRules = [
 export default defineConfig([
   globalIgnores([
     ".agent/**",
+    ".agents/**",
     ".artefacts/**",
     ".cursor/rules/**",
     ".cursor/memory/**",

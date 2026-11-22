@@ -63,7 +63,7 @@ Use **pnpm** for this repository (`pnpm install`, `pnpm run <script>`). See
 ## Clone reproducibility (local-only paths)
 
 These directories are **gitignored** and are missing on a fresh clone:
-`.agent/`, `.cursor/`, `.scratch/`, `.tmp/`, `.artefacts/`, `.USER/`,
+`.agent/`, `.agents/`, `.cursor/`, `.scratch/`, `.tmp/`, `.artefacts/`, `.USER/`,
 `.vscode/`, `docs/plan/archive/`, build outputs (`.next/`, `coverage/`). Product
 code, hooks (Husky), and docs under `docs/` are tracked.
 
@@ -123,3 +123,20 @@ step even if the task seems small. Full README brief / depth rules:
   commit scratch images.
 - “Not yet referenced in code” does **not** mean an image in `public/` is
   disposable.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in this repo's GitHub Issues (`gh` CLI). See
+`docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default triage vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`,
+`ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: root `GLOSSARY.md` + ADRs under `docs/decisions/`. See
+`docs/agents/domain.md`.

@@ -22,6 +22,7 @@ playwright-report/
 .artefacts/
 reports/
 docs/plan/archive/
+docs/agents/
 .vercel/
 
 # --- all directories starting with a dot ---

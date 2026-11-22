@@ -13,6 +13,9 @@
 - **Incident:** `related:` → `docs/plan/archive/` looked green on fresh clone →
   prose backticks only; guard `tests/audit/frontmatterRelatedNoArchive.test.ts`
   (kb:88bb72f5-ed1c-4b54-9acd-7ed92991e895)
+- **Incident:** Matt Pocock `docs/agents/*.md` failed frontmatter/MD013/MD025 →
+  exempt `docs/agents/` in exemptions + `.markdownlintignore` + registry
+  pathMatch (kb:a9cdac9e-f489-4b6f-968b-e35701db98ba)
 - **Incident:** jscpd self-clone const/enum checks in `applyJsonSchemaSubset` →
   `pushConstEnumErrors` (kb:7be67bd6-1c2b-42d7-9a51-6d95e13b2067)
 - **Tests:**

@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 /** Repo roots that must stay out of git (see root .gitignore). */
 const LOCAL_ONLY_DIRS = [
   ".agent/",
+  ".agents/",
   ".artefacts/",
   ".scratch/",
   ".tmp/",

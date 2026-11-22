@@ -39,6 +39,7 @@ export type GateCheck = {
 const SCRATCH_PREFIXES = [
   ".cursor/",
   ".agent/",
+  ".agents/",
   ".tmp/",
   ".scratch/",
   ".artefacts/",
@@ -124,6 +125,7 @@ export function isMarkdownGatePath(p: string): boolean {
   if (!isLintableSourcePath(p)) return false;
   if (p === "AGENTS.md") return false;
   if (/\/README\.md$/i.test(p) || p === "README.md") return false;
+  if (p === "docs/agents" || p.startsWith("docs/agents/")) return false;
   return true;
 }
 
@@ -135,7 +137,9 @@ export function isMarkdownGatePath(p: string): boolean {
  * @returns True for lintable project markdown.
  */
 export function isMarkdownLintPath(p: string): boolean {
-  return p.endsWith(".md") && isLintableSourcePath(p);
+  if (!p.endsWith(".md") || !isLintableSourcePath(p)) return false;
+  if (p === "docs/agents" || p.startsWith("docs/agents/")) return false;
+  return true;
 }
 
 /**

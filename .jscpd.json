@@ -19,6 +19,7 @@
     "**/scripts/archive/cursor-hooks/ship-*.mjs",
     "**/scripts/archive/cursor-hooks/terminal-*.mjs",
     "**/.agent/**",
+    "**/.agents/**",
     "**/.scratch/**",
     "**/.artefacts/**",
     "**/docs/**",
