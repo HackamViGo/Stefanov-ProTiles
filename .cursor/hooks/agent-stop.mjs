@@ -13,13 +13,12 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-import { listActiveTasks } from "./agent-lib.mjs";
-import { readSession, updateSession } from "./agent-session.mjs";
+import { HOOK_STATE_DIR } from "./agent-lib.mjs";
 import { decideStopFollowup } from "./agent-stop-decision.mjs";
 
-const SESSION_FILE = ".agent/.session.json";
-/** Under `.agent/` which is already gitignored. */
-const IDEMPOTENCY_FILE = ".agent/.stop-idempotency.json";
+const SESSION_FILE = `${HOOK_STATE_DIR}/session.json`;
+/** Under `.cursor/hook-state/` (gitignored with `.cursor/*`). */
+const IDEMPOTENCY_FILE = `${HOOK_STATE_DIR}/stop-idempotency.json`;
 
 /**
  * @returns {Record<string, unknown>}
@@ -304,37 +303,6 @@ try {
       })}\n`,
     );
     process.exit(0);
-  }
-
-  if (ok && conversationId !== "") {
-    const session = readSession(projectRoot, conversationId);
-    if (!session.sent.includes("archive")) {
-      const terminal = new Set(["completed", "failed", "closed"]);
-      const sessionPaths = editedPathsFromSession(projectRoot, conversationId);
-      const hit = listActiveTasks(projectRoot).find(
-        (task) =>
-          terminal.has(task.status) &&
-          task.files.some((f) => sessionPaths.includes(f)),
-      );
-      if (hit) {
-        updateSession(projectRoot, conversationId, (s) => {
-          if (!s.sent.includes("archive")) {
-            s.sent.push("archive");
-          }
-        });
-        const message = [
-          `Task \`${hit.stem}\` is ${hit.status} but still in \`.agent/tasks/active/\`.`,
-          "Before archiving: record learnings in knowledge-memory and add or update Incident/Trap lines in READMEs for files you changed (`kb:<id>`).",
-          `Then run \`pnpm run agent:archive -- ${hit.stem}\`.`,
-        ].join("\n");
-        process.stdout.write(
-          `${JSON.stringify({
-            followup_message: message,
-          })}\n`,
-        );
-        process.exit(0);
-      }
-    }
   }
 
   process.stdout.write("{}\n");

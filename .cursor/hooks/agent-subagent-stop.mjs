@@ -9,7 +9,7 @@
  * exists because Write calls made inside a subagent do not always reach the
  * track-edits hook.
  *
- * The raw payload keys are kept in `.agent/.subagent-last.json` (overwritten
+ * The raw payload keys are kept in `.cursor/hook-state/subagent-last.json` (overwritten
  * each time) so the real payload shape can be checked after a live run.
  */
 
@@ -96,10 +96,10 @@ try {
     recordAgentEditedPath(projectRoot, parentId, entry);
 
   try {
-    const dir = path.join(projectRoot, ".agent");
+    const dir = path.join(projectRoot, ".cursor/hook-state");
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(
-      path.join(dir, ".subagent-last.json"),
+      path.join(dir, "subagent-last.json"),
       JSON.stringify(
         {
           keys: Object.keys(input),

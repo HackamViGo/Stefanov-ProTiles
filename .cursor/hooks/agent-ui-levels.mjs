@@ -25,7 +25,7 @@ const UI_RE =
 const SKIP_RE = /\.(test|spec|stories)\.tsx$/;
 /** Hook mode skips the calculator while task 049 / lock.md owns it (CLI still reports it). */
 const HOOK_SKIP_RE = /\/calculator/i;
-const SEEN_FILE = ".agent/.ui-levels-seen.json";
+const SEEN_FILE = ".cursor/hook-state/ui-levels-seen.json";
 const MAX_CONVERSATIONS = 8;
 const MAX_KEYS = 200;
 

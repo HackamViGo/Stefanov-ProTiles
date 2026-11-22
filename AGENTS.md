@@ -63,9 +63,10 @@ Use **pnpm** for this repository (`pnpm install`, `pnpm run <script>`). See
 ## Clone reproducibility (local-only paths)
 
 These directories are **gitignored** and are missing on a fresh clone:
-`.agent/`, `.agents/`, `.cursor/`, `.scratch/`, `.tmp/`, `.artefacts/`, `.USER/`,
-`.vscode/`, `docs/plan/archive/`, build outputs (`.next/`, `coverage/`). Product
-code, hooks (Husky), and docs under `docs/` are tracked.
+`.agents/`, `.cursor/` (incl. `hook-state/`), `.scratch/`, `.tmp/`,
+`.artefacts/`, `.USER/`, `.vscode/`, `docs/plan/archive/`, build outputs
+(`.next/`, `coverage/`). Product code, hooks (Husky), and docs under `docs/`
+are tracked.
 
 A fresh clone therefore **lacks** Cursor `alwaysApply` rules under
 `.cursor/rules/` (architecture, memory, and related).
@@ -128,8 +129,8 @@ step even if the task seems small. Full README brief / depth rules:
 
 ### Issue tracker
 
-Issues live in this repo's GitHub Issues (`gh` CLI). See
-`docs/agents/issue-tracker.md`.
+Issues live in this repo's GitHub Issues (`gh` CLI). There is no local
+task ledger. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

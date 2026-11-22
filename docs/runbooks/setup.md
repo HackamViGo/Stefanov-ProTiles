@@ -96,14 +96,14 @@ Recommended workspace settings: format on save, ESLint fixes on save,
 
 ## Agent and scratch directories (local only)
 
-| Path        | Role                                                                                                |
-| ----------- | --------------------------------------------------------------------------------------------------- |
-| `.agent/`   | Task ledger and locks; not in git (see local `.agent/README.md`).                                   |
-| `.agents/`  | Third-party agent skills (e.g. `npx skills add`); gitignored; skipped by stop-hook tier-1.          |
-| `.cursor/`  | Cursor rules (`memory.mdc`, `architecture.mdc`, …), hooks, skills, knowledge-memory DB; not in git. |
-| `.scratch/` | Throwaway probe scripts (delete when done).                                                         |
-| `.tmp/`     | Scratch outputs and gate logs (not product images).                                                 |
-| `.USER/`    | Owner secrets (e.g. owner-hooks key); never commit or share.                                        |
+| Path                  | Role                                                                                                |
+| --------------------- | --------------------------------------------------------------------------------------------------- |
+| `.agents/`            | Third-party agent skills (e.g. `npx skills add`); gitignored; skipped by stop-hook tier-1.          |
+| `.cursor/hook-state/` | Ephemeral hook runtime (session/idempotency); gitignored; not a work ledger.                        |
+| `.cursor/`            | Cursor rules (`memory.mdc`, `architecture.mdc`, …), hooks, skills, knowledge-memory DB; not in git. |
+| `.scratch/`           | Throwaway probe scripts (delete when done).                                                         |
+| `.tmp/`               | Scratch outputs and gate logs (not product images).                                                 |
+| `.USER/`              | Owner secrets (e.g. owner-hooks key); never commit or share.                                        |
 
 Tracked agent entry points: [`AGENTS.md`](../../AGENTS.md),
 [`.cursorrules`](../../.cursorrules), and architecture docs under

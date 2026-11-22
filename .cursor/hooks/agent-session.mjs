@@ -15,7 +15,9 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export const SESSION_FILE = ".agent/.session.json";
+import { HOOK_STATE_DIR } from "./agent-lib.mjs";
+
+export const SESSION_FILE = `${HOOK_STATE_DIR}/session.json`;
 const MAX_CONVERSATIONS = 8;
 const MAX_TOUCHED = 40;
 
