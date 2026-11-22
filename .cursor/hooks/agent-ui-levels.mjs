@@ -23,8 +23,9 @@ import { conversationId } from "./agent-session.mjs";
 const UI_RE =
   /^src\/ui\/components\/(atoms|molecules|organisms|templates)\/.+\.tsx$/;
 const SKIP_RE = /\.(test|spec|stories)\.tsx$/;
-/** Hook mode skips the calculator while task 049 / lock.md owns it (CLI still reports it). */
-const HOOK_SKIP_RE = /\/calculator/i;
+/** ADR-0001 lets calculator molecules reach 200 lines, so the molecule size hint uses that cap there. */
+const CALCULATOR_RE = /\/calculator\//i;
+const CALCULATOR_MOLECULE_LINES = 200;
 const SEEN_FILE = ".cursor/hook-state/ui-levels-seen.json";
 const MAX_CONVERSATIONS = 8;
 const MAX_KEYS = 200;
@@ -167,13 +168,13 @@ export function analyze(repoPath, source) {
         "molecule-landmark",
         `renders <${landmark[0]}>. A page section is an organism.`,
       );
-    if (
-      m.imports.atoms > LIMITS.molecule.atoms ||
-      m.codeLines > LIMITS.molecule.lines
-    )
+    const moleculeLines = CALCULATOR_RE.test(repoPath)
+      ? CALCULATOR_MOLECULE_LINES
+      : LIMITS.molecule.lines;
+    if (m.imports.atoms > LIMITS.molecule.atoms || m.codeLines > moleculeLines)
       add(
         "molecule-size",
-        `${String(m.imports.atoms)} atoms imported, ${String(m.codeLines)} lines (typical molecule: max ${String(LIMITS.molecule.atoms)} atoms, ${String(LIMITS.molecule.lines)} lines). Looks like an organism.`,
+        `${String(m.imports.atoms)} atoms imported, ${String(m.codeLines)} lines (typical molecule: max ${String(LIMITS.molecule.atoms)} atoms, ${String(moleculeLines)} lines). Looks like an organism.`,
       );
   }
   if (level === "organism") {
@@ -265,7 +266,6 @@ function runHook() {
     if (
       repoPath &&
       isUiComponent(repoPath) &&
-      !HOOK_SKIP_RE.test(repoPath) &&
       fs.existsSync(path.join(root, repoPath))
     ) {
       const findings = analyze(

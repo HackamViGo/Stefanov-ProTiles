@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   CHECKS,
+  COMMIT_CHECK_IDS,
   LEGACY_CHECK_LIGHT_IDS,
   TIER2_EXTRA_IDS,
 } from "../../scripts/gates/registry";
@@ -164,6 +165,50 @@ describe("gate orchestration registry", () => {
     expect(pkg.scripts["check"]).toContain("scripts/gates/run.ts");
     expect(pkg.scripts["check:light"]).not.toContain("rm -rf .next");
     expect(pkg.scripts["build"]).toContain("rm -rf .next");
+  });
+
+  it("keeps the pre-commit profile fast, static and inside tier 2", () => {
+    const tier2 = new Set(
+      checks.filter((c) => c.tiers.includes("2")).map((c) => c.id),
+    );
+    const slow = new Set([
+      "build",
+      "e2e",
+      "test-coverage",
+      "coverage-floor",
+      "vitest-related",
+      "vitest-file",
+      "test-audit",
+      "next-typescript",
+    ]);
+    for (const id of COMMIT_CHECK_IDS) {
+      expect(
+        checks.some((c) => c.id === id),
+        `commit id ${id} missing from registry`,
+      ).toBe(true);
+      expect(tier2.has(id), `commit id ${id} missing from tier 2`).toBe(true);
+      expect(slow.has(id), `commit id ${id} is too slow for pre-commit`).toBe(
+        false,
+      );
+    }
+    for (const id of ["eslint", "knip", "jscpd"]) {
+      expect(
+        (COMMIT_CHECK_IDS as readonly string[]).includes(id),
+        `${id} must run on commit`,
+      ).toBe(true);
+    }
+  });
+
+  it("wires Husky pre-commit to the fast profile and pre-push to full check", () => {
+    const pkg = JSON.parse(
+      readFileSync(join(ROOT, "package.json"), "utf8"),
+    ) as { scripts: Record<string, string> };
+    expect(pkg.scripts["check:pre-commit"]).toContain("--profile=commit");
+    const preCommit = readFileSync(join(ROOT, ".husky/pre-commit"), "utf8");
+    const prePush = readFileSync(join(ROOT, ".husky/pre-push"), "utf8");
+    expect(preCommit).toContain("pnpm run check:pre-commit");
+    expect(preCommit).not.toMatch(/pnpm run check\s*$/m);
+    expect(prePush).toMatch(/pnpm run check\s*$/m);
   });
 
   it("tier 0 prettier uses --check and never --write", () => {

@@ -57,8 +57,10 @@ gitignored).
 Use **pnpm** for this repository (`pnpm install`, `pnpm run <script>`). See
 `package.json` `packageManager` and `engines.pnpm`.
 
-**Husky:** **pre-commit** and **pre-push** both run full `pnpm run check` (tier
-2). `pnpm run check:commit` is tier 1 only — not the pre-commit hook.
+**Husky:** **pre-commit** runs `pnpm run check:pre-commit` (fast static gate:
+eslint, knip, jscpd, tsc and friends; no tests, build or e2e). **pre-push**
+runs full `pnpm run check` (tier 2). `pnpm run check:commit` is tier 1 only —
+not the pre-commit hook.
 
 ## Clone reproducibility (local-only paths)
 

@@ -24,6 +24,7 @@
     "gates": "tsx scripts/gates/run.ts",
     "check:commit": "tsx scripts/gates/run.ts --tier=1 --git-staged --fallback-all",
     "check:light": "tsx scripts/gates/run.ts --profile=light",
+    "check:pre-commit": "tsx scripts/gates/run.ts --profile=commit",
     "check": "tsx scripts/gates/run.ts --tier=2",
     "all": "pnpm run check",
     "check:full": "pnpm run check",

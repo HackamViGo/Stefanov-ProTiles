@@ -53,8 +53,9 @@ Policy:
 ## Test assertion floor (no approve)
 
 `pnpm run check:test-assertion-floor` is part of **`check:light`**, of
-`pnpm run check:commit` (tier 1), and of full **`pnpm run check`** (tier 2 —
-Husky **pre-commit**, **pre-push**, and CI). For every
+`pnpm run check:commit` (tier 1), of `pnpm run check:pre-commit` (Husky
+**pre-commit**), and of full **`pnpm run check`** (tier 2 — Husky **pre-push**
+and CI). For every
 `tests/**/*.test.ts` present in `HEAD`, the on-disk file must not have fewer
 `it(` or `expect(` calls than `git show HEAD:<path>`. Deleting a HEAD test file
 fails the gate. **New test files** (no HEAD blob) are allowed. There is no hash

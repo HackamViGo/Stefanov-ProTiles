@@ -622,6 +622,30 @@ export const LEGACY_CHECK_LIGHT_IDS = [
   "markdownlint",
 ] as const;
 
+/**
+ * Fast static gates for the Husky pre-commit hook: lint, formatting, types,
+ * dead code, duplication, layering, secrets and bypass scans on the whole repo.
+ * No tests, coverage, build or e2e; pre-push and CI still run full tier 2.
+ */
+export const COMMIT_CHECK_IDS = [
+  "eslint",
+  "prettier",
+  "stylelint",
+  "css-unused",
+  "audit-design-tokens",
+  "tsc",
+  "tsdoc",
+  "knip",
+  "jscpd",
+  "cruise",
+  "markdownlint",
+  "json-parse",
+  "secrets",
+  "editorconfig",
+  "bypass",
+  "test-assertion-floor",
+] as const;
+
 /** Gate ids that tier 2 must include beyond the legacy light set. */
 export const TIER2_EXTRA_IDS = [
   "frontmatter",

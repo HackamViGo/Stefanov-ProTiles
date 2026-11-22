@@ -134,10 +134,10 @@ blocked from weakening safeguards again. Keep `.USER/owner-hooks.sh` synced from
 
 ## Husky hooks
 
-| Hook           | Command                                                                       | Effect                                                                                    |
-| -------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| **pre-commit** | `GIT_HOOK=pre-commit pnpm run check` (gate runner tier 2; refuses dirty tree) | Full gate on all files: checks, one clean `build`, then Playwright on that build          |
-| **pre-push**   | `pnpm run check` (gate runner tier 2)                                         | Same full gate: everything on all files, one clean `build`, then Playwright on that build |
+| Hook           | Command                                                                                              | Effect                                                                                                                                                         |
+| -------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **pre-commit** | `GIT_HOOK=pre-commit pnpm run check:pre-commit` (gate runner `--profile=commit`; refuses dirty tree) | Fast static gate on all files: eslint, prettier, stylelint, tsc, knip, jscpd, dependency-cruiser, TSDoc, markdownlint, secrets, bypass. No tests, build or e2e |
+| **pre-push**   | `pnpm run check` (gate runner tier 2)                                                                | Same full gate: everything on all files, one clean `build`, then Playwright on that build                                                                      |
 
 ## GitHub Actions
 
