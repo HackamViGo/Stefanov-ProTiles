@@ -1,53 +1,53 @@
-# Visual check — проверка в браузър
+# Visual check — browser verification
 
-Скриптовете виждат само файлове; никой от тях не знае как изглежда страницата. Доказано на практика: бутон с класове `btn btn-outline`, за които няма CSS, минава през `check-structure.sh`, `scan-red-flags.sh` и `run-project-verify.sh` с „core folders present“, „no red flags matched“ и „check finished“. Затова „готово“ изисква и проверка на стиловете в истински браузър.
+Scripts only see files; none of them know how the page looks. In practice: a button with classes `btn btn-outline` and no CSS passes `check-structure.sh`, `scan-red-flags.sh`, and `run-project-verify.sh` with “core folders present”, “no red flags matched”, and “check finished”. So “done” also requires checking styles in a real browser.
 
-## 1. Кога
+## 1. When
 
-Решава се механично, по списъка с променени файлове, а не по усещане:
+Decide mechanically from the changed file list, not by gut feel:
 
 ```bash
-git status --porcelain                 # staged + unstaged + нови (untracked) файлове
-git diff --name-only <base>...HEAD     # ако промяната вече е commit-ната
+git status --porcelain                 # staged + unstaged + new (untracked) files
+git diff --name-only <base>...HEAD     # if the change is already committed
 ```
 
-`git diff --name-only` сам не показва нови (untracked) файлове, а нов компонент е най-честият случай.
+`git diff --name-only` alone does not show new (untracked) files, and a new component is the most common case.
 
-Проверката е **задължителна**, ако промяната съдържа поне едно от:
+Check is **mandatory** if the change includes any of:
 
-- нов, преместен, преименуван или променен файл в `src/ui/components/**`;
-- каквато и да е промяна в `src/ui/CSS/**` или в `*.css`;
-- компонент, пренесен от друг проект. Винаги, дори стиловете му „би трябвало“ да са налице: класовете му може да нямат правила в този проект.
+- new, moved, renamed, or changed file under `src/ui/components/**`;
+- any change in `src/ui/CSS/**` or in `*.css`;
+- component ported from another project. Always, even if styles “should” be there: its classes may have no rules in this project.
 
-Пропуска се само ако целият diff е в `content/`, `src/logic/`, `src/ui/hooks/` и не пипа разметка, типове или документи. Тогава запиши `n/a — <причина>`.
+Skip only if the whole diff is in `content/`, `src/logic/`, `src/ui/hooks/` and does not touch markup, types, or docs. Then record `n/a — <reason>`.
 
-Критерият е по път, а не по „промени се className“, защото списък с имена на файлове не показва какво е вътре.
+The criterion is by path, not “className changed”, because a file name list does not show what is inside.
 
-## 2. Подготовка
+## 2. Prep
 
-1. **Route:** от веригата `content → loader → page.tsx`, която workflow-ът вече проследява. За компонент, който не е закачен към route, намери route-а, който го ползва (импортите нагоре).
-2. **Dev сървър:** върви (`pnpm run dev`) и route-ът връща 200. Ако не може да се стартира, резултатът е `NOT VERIFIED`.
-3. **Размери:** 1280 и 375 (`resize_page` в Chrome DevTools MCP, `browser_resize` в Playwright MCP).
-4. **Тема:** ако сайтът има светла и тъмна тема (`ThemeMenu`), пусни пробата и в двете. Граница, която се вижда в едната, може да изчезне в другата.
-5. **Рефактор:** пусни пробата върху същия route **преди** да пипаш кода и запази резултата (виж §6).
+1. **Route:** from the chain `content → loader → page.tsx` the workflow already traced. For a component not on a route, find the route that uses it (imports upward).
+2. **Dev server:** running (`pnpm run dev`) and route returns 200. If it cannot start, result is `NOT VERIFIED`.
+3. **Widths:** 1280 and 375 (`resize_page` in Chrome DevTools MCP, `browser_resize` in Playwright MCP).
+4. **Theme:** if the site has light and dark (`ThemeMenu`), run the probe in both. A border visible in one may disappear in the other.
+5. **Refactor:** run the probe on the same route **before** you touch code and save the result (see §6).
 
-## 3. Ред и роли на инструментите
+## 3. Tool order and roles
 
-| Инструмент (Chrome DevTools MCP / Playwright MCP)                      | Отговаря на                                                                                       | Не може                                                                               |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `navigate_page` + `wait_for` / `browser_navigate` + `browser_wait_for` | Зареден ли е route-ът                                                                             | —                                                                                     |
-| `take_snapshot` / `browser_snapshot`                                   | Има ли роля, име, `disabled`; ред на секциите                                                     | Стилове. A11y дървото ги няма: „button Баня“ изглежда наред и при бутон без очертания |
-| `evaluate_script` / `browser_evaluate`                                 | Граница, фон срещу родителя, cursor, hover/focus правила, класове без правило, хоризонтален скрол | „Красиво ли е“                                                                        |
-| `list_console_messages` / `browser_console_messages`                   | Грешки в конзолата                                                                                | —                                                                                     |
-| `take_screenshot` / `browser_take_screenshot`                          | Доказателство за човека, общ вид                                                                  | Проверка: 1px граници, hover и focus се губят, няма с какво да се сравни              |
+| Tool (Chrome DevTools MCP / Playwright MCP)                            | Answers                                                                            | Cannot                                                                    |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `navigate_page` + `wait_for` / `browser_navigate` + `browser_wait_for` | Is the route loaded?                                                               | —                                                                         |
+| `take_snapshot` / `browser_snapshot`                                   | Roles, names, `disabled`; section order                                            | Styles. A11y tree has no styles: “button Bath” looks fine with no outline |
+| `evaluate_script` / `browser_evaluate`                                 | Border, fill vs parent, cursor, hover/focus rules, dead classes, horizontal scroll | “Is it pretty?”                                                           |
+| `list_console_messages` / `browser_console_messages`                   | Console errors                                                                     | —                                                                         |
+| `take_screenshot` / `browser_take_screenshot`                          | Evidence for humans, overall look                                                  | Check: 1px borders, hover/focus lost, nothing to compare against          |
 
-Двата сървъра препоръчват snapshot пред screenshot, но snapshot е за **действия** (къде да кликнеш). За стилове се ползва `evaluate_script`. Screenshot се прави най-накрая, веднъж, за човека, и никога не решава pass/fail.
+Both servers recommend snapshot before screenshot, but snapshot is for **actions** (where to click). For styles use `evaluate_script`. Screenshot last, once, for humans; never decides pass/fail.
 
-Ред: navigate → snapshot → evaluate (пробата) → console → screenshot.
+Order: navigate → snapshot → evaluate (probe) → console → screenshot.
 
-## 4. Пробата
+## 4. Probe
 
-Подава се като `function` на `evaluate_script` / `browser_evaluate`. Само чете, нищо не променя.
+Pass as `function` to `evaluate_script` / `browser_evaluate`. Read-only; changes nothing.
 
 ```js
 () => {
@@ -293,60 +293,60 @@ git diff --name-only <base>...HEAD     # ако промяната вече е c
 };
 ```
 
-### Как се чете резултатът
+### Reading the result
 
-- `issues`: празен масив значи „чисто“. Всеки ред е `#номер роля «текст»: код, код`.
-- `rows`: по един ред за интерактивен елемент: граница, fill (фон), cursor, дали има hover правило, focus, класове. `Δ` е най-голямата разлика на RGB канал спрямо ефективния фон на родителя (0 = невидимо).
-- `page`: viewport, `hOverflow` (хоризонтален скрол), брой `h1`, `sheetsBlocked`.
+- `issues`: empty array means “clean”. Each line is `#num role «text»: code, code`.
+- `rows`: one line per interactive element: border, fill (background), cursor, hover rule present, focus, classes. `Δ` is largest RGB channel delta vs effective parent background (0 = invisible).
+- `page`: viewport, `hOverflow` (horizontal scroll), `h1` count, `sheetsBlocked`.
 
-| Код                       | Значи                                                                                            | Поправка                                                                                     |
-| ------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| `no-affordance`           | Няма граница, фон, сянка или outline: елементът прилича на текст                                 | Правило в theme с токените на проекта                                                        |
-| `ua-default-look`         | Контролът е със стила по подразбиране на браузъра (outset/inset рамка): неговите стилове липсват | Добави правилата за класа                                                                    |
-| `dead-class:x`            | Класът `x` не е в нито една stylesheet                                                           | Липсва правило или името е сгрешено. JS флагове като `is-open` са допустими, но се обясняват |
-| `no-hover-rule`           | За интерактивния елемент няма `:hover` правило                                                   | Добави                                                                                       |
-| `focus-removed`           | Focus правило маха outline без замяна                                                            | Върни видим индикатор                                                                        |
-| `cursor:…`                | Интерактивен елемент без `pointer`                                                               | `cursor: pointer`                                                                            |
-| `disabled-looks-enabled`  | Изглежда като активния си близнак                                                                | Различи го (цвят, opacity)                                                                   |
-| `disabled-cursor-pointer` | Неактивен елемент с `pointer`                                                                    | `not-allowed` или `default`                                                                  |
-| `clickable-not-semantic`  | `cursor: pointer` върху нещо без роля или tabindex                                               | Ползвай `button` / `a`                                                                       |
-| `link-no-cue`             | Връзка извън навигацията без подчертаване и без различен цвят                                    | Подчертаване или цвят                                                                        |
-| `text-clipped`            | Текстът е отрязан                                                                                | Прегледай ширината/overflow                                                                  |
+| Code                      | Means                                                                            | Fix                                                                              |
+| ------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `no-affordance`           | No border, fill, shadow, or outline: element looks like plain text               | Rule in theme with project tokens                                                |
+| `ua-default-look`         | Control uses browser default style (outset/inset border): project styles missing | Add rules for the class                                                          |
+| `dead-class:x`            | Class `x` is in no stylesheet                                                    | Missing rule or wrong name. JS flags like `is-open` are ok but explain in report |
+| `no-hover-rule`           | No `:hover` rule for the interactive element                                     | Add one                                                                          |
+| `focus-removed`           | Focus rule removes outline with no replacement                                   | Restore visible indicator                                                        |
+| `cursor:…`                | Interactive element without `pointer`                                            | `cursor: pointer`                                                                |
+| `disabled-looks-enabled`  | Looks like its enabled twin                                                      | Differentiate (color, opacity)                                                   |
+| `disabled-cursor-pointer` | Disabled element with `pointer`                                                  | `not-allowed` or `default`                                                       |
+| `clickable-not-semantic`  | `cursor: pointer` on something without role or tabindex                          | Use `button` / `a`                                                               |
+| `link-no-cue`             | Link outside nav without underline or distinct color                             | Underline or color                                                               |
+| `text-clipped`            | Text is clipped                                                                  | Check width/overflow                                                             |
 
-### Ограничения
+### Limits
 
-Пробата е евристика, затова issue не е присъда: всеки ред се поправя или се обяснява в отчета.
+The probe is heuristic; an issue is not a verdict: fix each line or explain it in the report.
 
-- Прагове: граница Δ ≥ 12, фон Δ ≥ 6.
-- Hover и focus се четат от правилата, не се симулират. Селектор с `:is(a, b)` в hover може да даде фалшиво `no-hover-rule`. Псевдо-елементи и `:has()` не се броят.
-- Stylesheet от друг origin не се чете. При `sheetsBlocked > 0` списъкът с `dead-class` е ненадежден.
+- Thresholds: border Δ ≥ 12, fill Δ ≥ 6.
+- Hover and focus are read from rules, not simulated. `:is(a, b)` in hover can false `no-hover-rule`. Pseudo-elements and `:has()` are not counted.
+- Cross-origin stylesheets are not read. With `sheetsBlocked > 0`, `dead-class` list is unreliable.
 
-## 5. Критерии по слой
+## 5. Criteria by layer
 
-| Слой     | Какво се гледа                                                                                                                                              |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| atom     | Интерактивният има видима граница или фон спрямо родителя, hover правило, focus различен от `removed`; disabled се различава от активния; няма `dead-class` |
-| molecule | Всички интерактивни деца минават критериите на атома; няма `text-clipped`                                                                                   |
-| organism | `hOverflow: false` на 375 и на 1280; децата минават горните критерии                                                                                        |
-| template | Секциите са в реда на шаблона (от snapshot)                                                                                                                 |
-| page     | Route 200, няма грешки в конзолата, `page.h1 ≥ 1`                                                                                                           |
+| Layer    | What to check                                                                                                                      |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| atom     | Interactive has visible border or fill vs parent, hover rule, focus not `removed`; disabled distinct from enabled; no `dead-class` |
+| molecule | All interactive children pass atom criteria; no `text-clipped`                                                                     |
+| organism | `hOverflow: false` at 375 and 1280; children pass above                                                                            |
+| template | Sections in template order (from snapshot)                                                                                         |
+| page     | Route 200, no console errors, `page.h1 ≥ 1`                                                                                        |
 
-**Паритет със съсед:** същата роля трябва да има същия видим вид. Сравни реда на новия елемент с вече приет елемент от същата роля (напр. `Button` в хедъра): граница, fill, cur, hover, focus. Разлика е допустима само ако е умишлена и е записана в отчета.
+**Neighbor parity:** same role should look the same. Compare the new element’s row with an accepted one of the same role (e.g. header `Button`): border, fill, cur, hover, focus. Difference only if intentional and noted in the report.
 
-## 6. Рефактор
+## 6. Refactor
 
-Пусни пробата преди и след промяната, на същия route, същия размер и същата тема. Сравнява се `issues` и `rows` **без** частта с класове (`| .клас…`) и без имената в `dead-class:`, защото при CSS Modules и хеширани класове те се менят при преместване на файл. Останалото трябва да е идентично: разликата е празна.
+Run the probe before and after on the same route, size, and theme. Compare `issues` and `rows` **without** the class tail (`| .class…`) and `dead-class:` names, because CSS Modules hashes change when files move. Everything else should match: diff empty.
 
-## 7. Формат на отчета
+## 7. Report format
 
 ```
-Visual check: pass | n/a — <причина> | NOT VERIFIED — <причина>
-Route: /price-list   Размери: 1280, 375   Тема: тъмна, светла
-Probe: issues 0 от 7 интерактивни   (или: всеки ред + поправено / обяснено)
-Паритет: ThemeMenu ≈ Button (border 1px Δ181, hover true, focus custom)
-Screenshot: <път> (само за човека)
+Visual check: pass | n/a — <reason> | NOT VERIFIED — <reason>
+Route: /price-list   Widths: 1280, 375   Theme: dark, light
+Probe: issues 0 of 7 interactive   (or: each line + fixed / explained)
+Parity: ThemeMenu ≈ Button (border 1px Δ181, hover true, focus custom)
+Screenshot: <path> (humans only)
 ```
 
-## 8. Как се поправя находка
+## 8. Fixing a finding
 
-Правилото отива в `src/ui/CSS/**/*.css` с токените на проекта (theme е само CSS/токени), не като inline стил. Не променяй и не заглушавай пробата, за да стане чисто. Ако класът е грешен в компонента, поправи класа, не добавяй правило за грешно име.
+Put the rule in `src/ui/CSS/**/*.css` with project tokens (theme is CSS/tokens only), not inline styles. Do not change or mute the probe to get clean. If the class is wrong in the component, fix the class; do not add a rule for a wrong name.

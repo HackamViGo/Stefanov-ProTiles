@@ -1,31 +1,31 @@
 # Atom
 
-Един неделим UI елемент. Знае само как изглежда. Всичко друго идва през props.
+One indivisible UI element. It only knows how it looks. Everything else comes through props.
 
-## Какво е
+## What it is
 
-- Една съставка: бутон, поле, линк, икона, контейнер, панел.
-- Без съдържание от сайта вътре (без хардкоднати текстове/цени/URL от бизнеса).
-- Без собствен живот: няма `useState`, `useEffect`, `fetch`, API, четене на файлове.
-- Не импортира други компоненти (нито molecule/organism/template).
-- `Button` не знае за „Заяви оглед“ — получава `label`.
+- One building block: button, field, link, icon, container, panel.
+- No site content inside (no hardcoded business copy/prices/URLs).
+- No lifecycle of its own: no `useState`, `useEffect`, `fetch`, API, or file reads.
+- Does not import other components (not molecule/organism/template).
+- `Button` does not know about “Book a visit” — it receives `label`.
 
-## Примери
+## Examples
 
-`Button`, `Container`, `SkipLink`, `NavLink` (`active` като prop), `Panel`.
+`Button`, `Container`, `SkipLink`, `NavLink` (`active` as a prop), `Panel`.
 
-## Тест
+## Test
 
-Един HTML-подобен елемент без съдържание от сайта? → атом.
+One HTML-like element with no site content? → atom.
 
-## Забрани / червени флагове
+## Bans / red flags
 
-| Виждаш                                 | Значи                                   |
-| -------------------------------------- | --------------------------------------- |
-| Импортира друг компонент               | Не е атом (поне молекула)               |
-| Има `useState` / `useEffect` / `fetch` | Не е атом                               |
-| Съдържа бизнес текст в `.tsx`          | Данните са изтекли — в `content/*.json` |
+| You see                                | Means                                     |
+| -------------------------------------- | ----------------------------------------- |
+| Imports another component              | Not an atom (at least a molecule)         |
+| Has `useState` / `useEffect` / `fetch` | Not an atom                               |
+| Business copy in `.tsx`                | Data leaked — belongs in `content/*.json` |
 
-## Къде
+## Where
 
-`src/ui/components/atoms/`. Импорти и размер: матрицата в `ARCHITECTURE.md`.
+`src/ui/components/atoms/`. Imports and size limits: matrix in `ARCHITECTURE.md`.

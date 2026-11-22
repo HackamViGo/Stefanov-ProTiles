@@ -24,6 +24,7 @@
     "gates": "tsx scripts/gates/run.ts",
     "check:commit": "tsx scripts/gates/run.ts --tier=1 --git-staged --fallback-all",
     "check:light": "tsx scripts/gates/run.ts --profile=light",
+    "check:pre-commit": "tsx scripts/gates/run.ts --profile=commit",
     "check": "tsx scripts/gates/run.ts --tier=2",
     "all": "pnpm run check",
     "check:full": "pnpm run check",
@@ -64,7 +65,6 @@
     "test:contracts": "vitest run tests/gates tests/contracts tests/logic tests/ui tests/hooks tests/audit tests/check-tsdoc",
     "check:test-assertion-floor": "tsx scripts/check-test-assertion-floor.ts",
     "hooks:merge": "node scripts/archive/cursor-hooks/merge-cursor-hooks.mjs",
-    "agent:archive": "node scripts/agent-archive-task.mjs",
     "check:hooks-untouched": "node scripts/check-hooks-untouched.mjs",
     "prepare": "husky"
   },

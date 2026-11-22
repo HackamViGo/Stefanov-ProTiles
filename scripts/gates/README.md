@@ -24,6 +24,9 @@ owner: agent
   `/tmp/cursor-sandbox-cache` re-downloads Chromium → remap to
   `$HOME/.cache/ms-playwright` when that cache has the installed revision
   (kb:d601850c-ce62-4762-a822-6293412085a2)
+- **Incident:** `npx skills` under `.agents/` failed stop-hook tier-1 → skip
+  `.agents/` like `.agent/` in hooks + registry + gitignore
+  (kb:54af4df1-0021-4458-a445-4cb71d6b1b3b)
 - **Tests:** `pnpm exec vitest run tests/gates/gateOrchestrationRegistry.test.ts`
   `pnpm exec vitest run tests/gates/resolvePlaywrightBrowsersPath.test.ts`
 

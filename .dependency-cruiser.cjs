@@ -45,6 +45,7 @@ module.exports = {
           "^scripts/stop-dev\\.mjs$",
           "^scripts/check-hooks-untouched\\.mjs$",
           "^scripts/agent-archive-task\\.mjs$",
+          "^\\.cursor/skills/frontend/assets/blueprint/",
         ],
       },
       to: {},
@@ -271,6 +272,14 @@ module.exports = {
       comment: "Do not import from src/hooks after Phase 5.",
       from: {},
       to: { path: "^src/hooks" },
+    },
+    {
+      name: "no-skill-imports-from-product",
+      severity: SEV,
+      comment:
+        "Skill blueprints are agent patterns; never import src/ or content/.",
+      from: { path: "^\\.cursor/skills/frontend/" },
+      to: { path: "^(src|content)/" },
     },
     {
       name: "no-imports-from-cursor",

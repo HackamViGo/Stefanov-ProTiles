@@ -39,6 +39,7 @@ export type GateCheck = {
 const SCRATCH_PREFIXES = [
   ".cursor/",
   ".agent/",
+  ".agents/",
   ".tmp/",
   ".scratch/",
   ".artefacts/",
@@ -124,6 +125,7 @@ export function isMarkdownGatePath(p: string): boolean {
   if (!isLintableSourcePath(p)) return false;
   if (p === "AGENTS.md") return false;
   if (/\/README\.md$/i.test(p) || p === "README.md") return false;
+  if (p === "docs/agents" || p.startsWith("docs/agents/")) return false;
   return true;
 }
 
@@ -135,7 +137,9 @@ export function isMarkdownGatePath(p: string): boolean {
  * @returns True for lintable project markdown.
  */
 export function isMarkdownLintPath(p: string): boolean {
-  return p.endsWith(".md") && isLintableSourcePath(p);
+  if (!p.endsWith(".md") || !isLintableSourcePath(p)) return false;
+  if (p === "docs/agents" || p.startsWith("docs/agents/")) return false;
+  return true;
 }
 
 /**
@@ -616,6 +620,30 @@ export const LEGACY_CHECK_LIGHT_IDS = [
   "contracts-layout",
   "placement-rules",
   "markdownlint",
+] as const;
+
+/**
+ * Fast static gates for the Husky pre-commit hook: lint, formatting, types,
+ * dead code, duplication, layering, secrets and bypass scans on the whole repo.
+ * No tests, coverage, build or e2e; pre-push and CI still run full tier 2.
+ */
+export const COMMIT_CHECK_IDS = [
+  "eslint",
+  "prettier",
+  "stylelint",
+  "css-unused",
+  "audit-design-tokens",
+  "tsc",
+  "tsdoc",
+  "knip",
+  "jscpd",
+  "cruise",
+  "markdownlint",
+  "json-parse",
+  "secrets",
+  "editorconfig",
+  "bypass",
+  "test-assertion-floor",
 ] as const;
 
 /** Gate ids that tier 2 must include beyond the legacy light set. */

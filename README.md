@@ -41,16 +41,17 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Main scripts
 
-| Script                             | Purpose                                                                                                                                                    |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`                         | Next.js dev server                                                                                                                                         |
-| `pnpm build`                       | Production build (clears `.next` first)                                                                                                                    |
-| `pnpm run check:light`             | Full-repo light gate (no build, no e2e); optional manual dry run                                                                                           |
-| `pnpm run check`                   | Tier 2: all checks, frontmatter, audits, one clean `build`, e2e (Husky **pre-commit**, **pre-push**, and CI) — [setup](docs/runbooks/setup.md#husky-hooks) |
-| `pnpm run check:commit`            | Tier 1 path-scoped gate (staged paths); **not** the Husky pre-commit command                                                                               |
-| `pnpm run audit:localize`          | Content audit after JSON copy changes                                                                                                                      |
-| `pnpm run format` / `format:check` | Prettier                                                                                                                                                   |
-| `pnpm cruise`                      | Dependency-cruiser architecture graph                                                                                                                      |
+| Script                             | Purpose                                                                                                                                            |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                         | Next.js dev server                                                                                                                                 |
+| `pnpm build`                       | Production build (clears `.next` first)                                                                                                            |
+| `pnpm run check:light`             | Full-repo light gate (no build, no e2e); optional manual dry run                                                                                   |
+| `pnpm run check:pre-commit`        | Fast static gate (eslint, knip, jscpd, tsc, …; no tests/build/e2e); the Husky **pre-commit** command — [setup](docs/runbooks/setup.md#husky-hooks) |
+| `pnpm run check`                   | Tier 2: all checks, frontmatter, audits, one clean `build`, e2e (Husky **pre-push** and CI) — [setup](docs/runbooks/setup.md#husky-hooks)          |
+| `pnpm run check:commit`            | Tier 1 path-scoped gate (staged paths); **not** the Husky pre-commit command                                                                       |
+| `pnpm run audit:localize`          | Content audit after JSON copy changes                                                                                                              |
+| `pnpm run format` / `format:check` | Prettier                                                                                                                                           |
+| `pnpm cruise`                      | Dependency-cruiser architecture graph                                                                                                              |
 
 Full list: `package.json` → `scripts`.
 

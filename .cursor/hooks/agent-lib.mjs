@@ -1,18 +1,19 @@
 /**
- * Shared helpers for agent hooks: paths, stdin, active-task listing.
+ * Shared helpers for agent hooks: paths, stdin, hook-state paths.
  */
 
 import fs from "node:fs";
 import path from "node:path";
 
-export const ACTIVE_DIR = ".agent/tasks/active";
+/** Ephemeral hook runtime (gitignored under `.cursor/`). Not a work ledger. */
+export const HOOK_STATE_DIR = ".cursor/hook-state";
 
 /** Short rules shown once per chat (sessionStart, or the first tool call when sessionStart stays silent). */
 export const WORKING_RULES = [
   "## Working rules",
   "- Bug or unexpected error: `search_knowledge` first (domain UI|Logic|Data and/or page tag). Hit fits → apply, run evidence checks, bump confidence if no content change. No hit → fix, then `save_learning` (new memory = experimental). Same issue already stored → `update_learning` (always experimental). Protocol: `.cursor/rules/memory.mdc`.",
   "- Folder brief injects on first touch. After a fix: nearest README `Incident:` / `Trap:` line `symptom → fix (kb:<id>)`. If the Trap already existed without kb, memory + kb is mandatory.",
-  "- Tasks live in `.agent/tasks/active/NNN-slug.json` (list the paths you change in `files`). When done: set status and git_hash, move it to `archive/`.",
+  "- Product work lives in GitHub Issues (`gh`); no local task ledger. See `docs/agents/issue-tracker.md`.",
   "- Page tags: home, services, projects, about-us, price-list, contacts, privacy-policy, calculator. Say “memory”, not “save_learning” in prose.",
 ];
 
@@ -51,37 +52,6 @@ export function findNearestReadme(projectRoot, relDir) {
     dir = path.posix.dirname(dir);
   }
   return null;
-}
-
-/**
- * Tasks in .agent/tasks/active/ (tolerates unreadable files).
- *
- * @param {string} projectRoot
- * @returns {{ stem: string; status: string; goal: string; files: string[] }[]}
- */
-export function listActiveTasks(projectRoot) {
-  const dir = path.join(projectRoot, ACTIVE_DIR);
-  if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((name) => name.endsWith(".json"))
-    .sort()
-    .map((name) => {
-      let task = {};
-      try {
-        task = JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));
-      } catch {
-        /* keep empty record */
-      }
-      return {
-        stem: name.slice(0, -5),
-        status: typeof task.status === "string" ? task.status : "",
-        goal: typeof task.goal === "string" ? task.goal : "",
-        files: Array.isArray(task.files)
-          ? task.files.map(normalizeRepoPath).filter(Boolean)
-          : [],
-      };
-    });
 }
 
 /**

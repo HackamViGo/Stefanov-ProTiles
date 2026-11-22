@@ -96,13 +96,14 @@ Recommended workspace settings: format on save, ESLint fixes on save,
 
 ## Agent and scratch directories (local only)
 
-| Path        | Role                                                                                                |
-| ----------- | --------------------------------------------------------------------------------------------------- |
-| `.agent/`   | Task ledger and locks; not in git (see local `.agent/README.md`).                                   |
-| `.cursor/`  | Cursor rules (`memory.mdc`, `architecture.mdc`, …), hooks, skills, knowledge-memory DB; not in git. |
-| `.scratch/` | Throwaway probe scripts (delete when done).                                                         |
-| `.tmp/`     | Scratch outputs and gate logs (not product images).                                                 |
-| `.USER/`    | Owner secrets (e.g. owner-hooks key); never commit or share.                                        |
+| Path                  | Role                                                                                                |
+| --------------------- | --------------------------------------------------------------------------------------------------- |
+| `.agents/`            | Third-party agent skills (e.g. `npx skills add`); gitignored; skipped by stop-hook tier-1.          |
+| `.cursor/hook-state/` | Ephemeral hook runtime (session/idempotency); gitignored; not a work ledger.                        |
+| `.cursor/`            | Cursor rules (`memory.mdc`, `architecture.mdc`, …), hooks, skills, knowledge-memory DB; not in git. |
+| `.scratch/`           | Throwaway probe scripts (delete when done).                                                         |
+| `.tmp/`               | Scratch outputs and gate logs (not product images).                                                 |
+| `.USER/`              | Owner secrets (e.g. owner-hooks key); never commit or share.                                        |
 
 Tracked agent entry points: [`AGENTS.md`](../../AGENTS.md),
 [`.cursorrules`](../../.cursorrules), and architecture docs under
@@ -120,22 +121,23 @@ local. Knowledge-memory MCP is configured in `.cursor/mcp.json`
 
 ### Hook layers
 
-| Layer              | Owner toggle                                                               | What it does                                                                                          |
-| ------------------ | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Ship (git/deploy)  | **Always on** after `pnpm install`                                         | Blocks `--no-verify`, force push, destructive git in Cursor + owner `git` wrapper (`~/.bash_aliases`) |
-| Agent (safeguards) | `start hooks` / `stop hooks` → `scripts/owner-hooks.sh` (copy in `.USER/`) | Blocks edits to allowlist, Husky, workflows, lint configs; stop-hook runs targeted `pnpm run` checks  |
+| Layer              | Owner toggle                                    | What it does                                                                                          |
+| ------------------ | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Ship (git/deploy)  | **Always on** after `pnpm install`              | Blocks `--no-verify`, force push, destructive git in Cursor + owner `git` wrapper (`~/.bash_aliases`) |
+| Agent (safeguards) | `pt start` / `pt stop` (`.USER/owner-hooks.sh`) | Blocks edits to allowlist, Husky, workflows, lint configs; stop-hook runs targeted `pnpm run` checks  |
 
-During a multi-axis audit the owner may run **`stop hooks`** so agent
+During a multi-axis audit the owner may run **`pt stop`** so agent
 stop/validation does not interrupt long audits. **Ship hooks stay active**; only
-the agent layer is disabled. Re-enable with `start hooks` when you want agents
-blocked from weakening safeguards again.
+the agent layer is disabled. Re-enable with `pt start` when you want agents
+blocked from weakening safeguards again. Keep `.USER/owner-hooks.sh` synced from
+`scripts/owner-hooks.sh`.
 
 ## Husky hooks
 
-| Hook           | Command                                                                       | Effect                                                                                    |
-| -------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| **pre-commit** | `GIT_HOOK=pre-commit pnpm run check` (gate runner tier 2; refuses dirty tree) | Full gate on all files: checks, one clean `build`, then Playwright on that build          |
-| **pre-push**   | `pnpm run check` (gate runner tier 2)                                         | Same full gate: everything on all files, one clean `build`, then Playwright on that build |
+| Hook           | Command                                                                                              | Effect                                                                                                                                                         |
+| -------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **pre-commit** | `GIT_HOOK=pre-commit pnpm run check:pre-commit` (gate runner `--profile=commit`; refuses dirty tree) | Fast static gate on all files: eslint, prettier, stylelint, tsc, knip, jscpd, dependency-cruiser, TSDoc, markdownlint, secrets, bypass. No tests, build or e2e |
+| **pre-push**   | `pnpm run check` (gate runner tier 2)                                                                | Same full gate: everything on all files, one clean `build`, then Playwright on that build                                                                      |
 
 ## GitHub Actions
 

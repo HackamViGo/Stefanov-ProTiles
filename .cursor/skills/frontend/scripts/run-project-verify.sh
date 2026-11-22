@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Стартира наличните проектни проверки: check → иначе lint/arch/typecheck/build.
-# Ползвай винаги като последна автоматична стъпка преди ръчния преглед и commit approval.
+# Runs available project checks: check → else lint/arch/typecheck/build.
+# Always use as the last automated step before manual review and commit approval.
 set -euo pipefail
 
 ROOT="${1:-.}"

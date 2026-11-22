@@ -15,6 +15,19 @@ export type MatrixExtension =
   | ".md"
   | ".yml";
 
+/** Agent skill blueprints — not product code; lighter matrix (see ADR / lint-matrix README). */
+export const SKILL_BLUEPRINT_PREFIX =
+  ".cursor/skills/frontend/assets/blueprint/";
+
+const SKILL_BLUEPRINT_TOOLS: Readonly<
+  Record<".ts" | ".tsx" | ".css" | ".json", readonly MatrixToolId[]>
+> = {
+  ".ts": ["eslint", "prettier", "editorconfig", "secrets", "bypass"],
+  ".tsx": ["eslint", "prettier", "editorconfig", "secrets", "bypass"],
+  ".css": ["prettier", "editorconfig", "secrets", "bypass"],
+  ".json": ["json-parse", "prettier", "editorconfig", "secrets"],
+};
+
 /** Tool ids that can prove a file was actually processed. */
 export type MatrixToolId =
   | "eslint"
@@ -136,8 +149,17 @@ export function requiredToolsForPath(
 ): readonly MatrixToolId[] | null {
   const extension = extensionForPath(path);
   if (extension === null) return null;
-  const base = REQUIRED_TOOLS_BY_EXTENSION[extension];
   const normalized = path.replace(/\\/g, "/");
+  if (normalized.startsWith(SKILL_BLUEPRINT_PREFIX)) {
+    if (extension === ".ts" || extension === ".tsx" || extension === ".css") {
+      return SKILL_BLUEPRINT_TOOLS[extension];
+    }
+    if (extension === ".json") {
+      return SKILL_BLUEPRINT_TOOLS[".json"];
+    }
+    return null;
+  }
+  const base = REQUIRED_TOOLS_BY_EXTENSION[extension];
   const underCodeRoots = /^(src|tests|scripts)\//.test(normalized);
   if (
     (extension === ".js" || extension === ".mjs" || extension === ".cjs") &&

@@ -7,8 +7,10 @@ import { motion } from "motion/react";
 import { useRef, type CSSProperties, type ReactElement } from "react";
 import type { ServiceDetailStairsReveal } from "@/contracts/services/serviceDetailPage";
 import { useStairsRevealFinalOpacity } from "@/ui/hooks/services/stairsRevealMotion";
-import { StairsRevealScrollProvider } from "@/ui/hooks/services/StairsRevealScrollContext";
-import { useStairsScrollReveal } from "@/ui/hooks/services/useStairsScrollReveal";
+import {
+  StairsRevealScrollProvider,
+  useStairsRevealScrollContext,
+} from "@/ui/hooks/services/StairsRevealScrollContext";
 import { MediaImage } from "../../atoms/MediaImage";
 import { StairsRevealStepLayer } from "../../molecules/services/StairsRevealStepLayer";
 
@@ -24,6 +26,48 @@ function frameStyle(reveal: ServiceDetailStairsReveal): CSSProperties {
   } as CSSProperties;
 }
 
+type StairsRevealFinalCrossfadeProps = {
+  reveal: ServiceDetailStairsReveal;
+};
+
+function StairsRevealFinalCrossfade(
+  props: StairsRevealFinalCrossfadeProps,
+): ReactElement {
+  const { scrollYProgress, segmentSize } = useStairsRevealScrollContext();
+  const finalOpacity = useStairsRevealFinalOpacity(
+    scrollYProgress,
+    props.reveal.steps.length,
+    segmentSize,
+  );
+  const { reveal } = props;
+
+  return (
+    <>
+      <motion.div
+        className="stairs-reveal__final"
+        style={{ opacity: finalOpacity }}
+      >
+        <MediaImage
+          className="stairs-reveal__final-image"
+          src={reveal.finalSrc}
+          alt={reveal.finalAlt}
+          width={reveal.frameWidth}
+          height={reveal.frameHeight}
+          tier="near-fold"
+        />
+      </motion.div>
+      <MediaImage
+        className="stairs-reveal__final-static"
+        src={reveal.finalSrc}
+        alt={reveal.finalAlt}
+        width={reveal.frameWidth}
+        height={reveal.frameHeight}
+        tier="near-fold"
+      />
+    </>
+  );
+}
+
 /**
  * Sticky scroll section: base photo, seven tile layers, final crossfade.
  *
@@ -33,12 +77,6 @@ export function StairsScrollReveal(
   props: StairsScrollRevealProps,
 ): ReactElement {
   const trackRef = useRef<HTMLElement>(null);
-  const { scrollYProgress, segmentSize } = useStairsScrollReveal(trackRef);
-  const finalOpacity = useStairsRevealFinalOpacity(
-    scrollYProgress,
-    props.reveal.steps.length,
-    segmentSize,
-  );
   const { reveal } = props;
 
   return (
@@ -51,10 +89,7 @@ export function StairsScrollReveal(
       <div className="stairs-reveal__track">
         <div className="stairs-reveal__sticky">
           <div className="stairs-reveal__frame">
-            <StairsRevealScrollProvider
-              scrollYProgress={scrollYProgress}
-              segmentSize={segmentSize}
-            >
+            <StairsRevealScrollProvider trackRef={trackRef}>
               <MediaImage
                 className="stairs-reveal__base"
                 src={reveal.baseSrc}
@@ -72,27 +107,7 @@ export function StairsScrollReveal(
                   index={index}
                 />
               ))}
-              <motion.div
-                className="stairs-reveal__final"
-                style={{ opacity: finalOpacity }}
-              >
-                <MediaImage
-                  className="stairs-reveal__final-image"
-                  src={reveal.finalSrc}
-                  alt={reveal.finalAlt}
-                  width={reveal.frameWidth}
-                  height={reveal.frameHeight}
-                  tier="near-fold"
-                />
-              </motion.div>
-              <MediaImage
-                className="stairs-reveal__final-static"
-                src={reveal.finalSrc}
-                alt={reveal.finalAlt}
-                width={reveal.frameWidth}
-                height={reveal.frameHeight}
-                tier="near-fold"
-              />
+              <StairsRevealFinalCrossfade reveal={reveal} />
             </StairsRevealScrollProvider>
           </div>
         </div>

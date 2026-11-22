@@ -14,6 +14,7 @@ const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 
 const SHARED_LOCAL_IGNORE_ROOTS = [
   ".agent",
+  ".agents",
   ".artefacts",
   ".cursor",
   ".scratch",

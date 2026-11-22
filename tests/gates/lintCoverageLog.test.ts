@@ -63,6 +63,38 @@ describe("lint coverage matrix (fixtures only)", () => {
     expect(formatPassLog(reports)).toContain("readContentJson.ts");
   });
 
+  it("uses a lighter matrix for skill blueprint paths", () => {
+    const tracked = [
+      ".cursor/skills/frontend/assets/blueprint/logic/loader.ts",
+    ];
+    const reports: ToolReport[] = [
+      {
+        tool: "eslint",
+        files: tracked,
+      },
+      {
+        tool: "prettier",
+        files: tracked,
+      },
+      {
+        tool: "editorconfig",
+        files: tracked,
+      },
+      {
+        tool: "secrets",
+        files: tracked,
+      },
+      {
+        tool: "bypass",
+        files: tracked,
+      },
+    ];
+    expect(assertCoverageComplete(tracked, reports)).toBe(true);
+    expect(
+      findCoverageHoles(tracked, reports).some((h) => h.missingTool === "tsc"),
+    ).toBe(false);
+  });
+
   it("does not treat a quiet ignore as coverage for markdown", () => {
     const tracked = ["docs/standards/contributing.md"];
     const reports: ToolReport[] = [

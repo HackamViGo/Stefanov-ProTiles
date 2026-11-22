@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
-# Сканира антипатерни: PageBody, кирилица в components, barrels, theme/*.ts, UI→fs/content, дебели page/layout.
-# Ползвай в audit и като част от последната проверка при write.
+# Scans antipatterns: PageBody, Cyrillic in components, barrels, theme/*.ts, UI→fs/content, fat page/layout.
+# Use in audit and as part of the final write verification.
 #
-# Нарочно има ЕДИН кодов път (grep -E). Преди имаше rg клон и grep клон; fallback-ът мълчаливо
-# пропускаше barrel и fs/content проверките и скриптът казваше „no red flags“ при реални нарушения.
-# Скриптът не вижда как изглежда страницата — за това е reference/workflows/visual-check.md.
+# Intentionally ONE code path (grep -E). Previously rg and grep branches; silent fallback
+# skipped barrel and fs/content checks and reported "no red flags" on real violations.
+# Scripts do not see appearance — use reference/workflows/visual-check.md for that.
 set -euo pipefail
 
 ROOT="${1:-.}"
 cd "$ROOT"
 
-# Лимити за page/layout в редове (wc -l). Трябва да съвпадат с матрицата в ARCHITECTURE.md.
+# Page/layout line limits (wc -l). Must match the matrix in ARCHITECTURE.md.
 PAGE_MAX=25
 LAYOUT_MAX=40
 
 hits=0
 flag() { echo "FLAG: $1"; hits=$((hits + 1)); }
 
-# find_in PATTERN PATH... — печата до 50 съвпадения в .ts/.tsx; връща 0, ако има поне едно.
-# Липсваща папка не е грешка (grep мълчи, резултатът е празен).
+# find_in PATTERN PATH... — prints up to 50 matches in .ts/.tsx; returns 0 if any exist.
+# Missing folder is not an error (grep is silent, result empty).
 find_in() {
   local pattern="$1"; shift
   local out
@@ -27,7 +27,7 @@ find_in() {
   printf '%s\n' "$out" | sed -n '1,50p'
 }
 
-# Кирилица като UTF-8 байтове (U+0400–U+04FF = D0..D3 + продължаващ байт): работи с всеки grep и без locale.
+# Cyrillic as UTF-8 bytes (U+0400–U+04FF): works with any grep without locale.
 CYRILLIC=$'[\xD0-\xD3][\x80-\xBF]'
 
 echo "== red-flag scan in $(pwd) =="
@@ -64,7 +64,7 @@ if find_in "from ['\"].*[/]logic[/]|from ['\"]src/logic|from ['\"].*logic/" "$CO
   flag "UI/hooks importing src/logic (use props or src/contracts)"
 fi
 
-# CSS/ = само стилове и токени
+# CSS/ = styles and tokens only
 if [[ -d src/ui/CSS ]]; then
   theme_ts=$(find src/ui/CSS -type f \( -name '*.ts' -o -name '*.tsx' \) ! -name '*.d.ts' 2>/dev/null | sed -n '1,50p' || true)
   if [[ -n "$theme_ts" ]]; then
@@ -73,7 +73,7 @@ if [[ -d src/ui/CSS ]]; then
   fi
 fi
 
-# дебели page/layout
+# fat page/layout
 if [[ -d src/app ]]; then
   while IFS= read -r f; do
     lines=$(wc -l < "$f" | tr -d ' ')

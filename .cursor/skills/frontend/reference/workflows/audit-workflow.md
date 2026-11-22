@@ -1,48 +1,48 @@
-# Audit workflow — критичен анализ на написан код
+# Audit workflow — critical analysis of written code
 
-Ползвай когато преглеждаш съществуващ код, търсиш нарушения на Atomic Design / слоевете, или валидираш чужда/собствена промяна. Това е **обратното** на write: не строиш първо — **разглобяваш и обвиняваш със доказателства**.
+Use when reviewing existing code, hunting Atomic Design / layer violations, or validating someone else’s change. This is the **opposite** of write: you do not build first — you **disassemble and accuse with evidence**.
 
-Одитът е само за четене. Завършва с регистър на проблемите и спира. Към `write-workflow.md` се минава само по желание на потребителя, защото непоискани поправки са най-трудните за преглед.
+Audit is read-only. It ends with an issue register and stops. Move to `write-workflow.md` only when the user asks, because unsolicited fixes are the hardest to review.
 
-## 1. Започни от съмнителното, не от „хубавото“
+## 1. Start from what is suspicious, not what looks fine
 
-1. Пусни `.cursor/skills/frontend/scripts/scan-red-flags.sh` и `.cursor/skills/frontend/scripts/check-structure.sh`.
-2. Събери още сигнали: `*PageBody*`, кирилица в `.tsx`, `theme/**/*.ts`, barrel `index.ts`, `fs`/`content/` импорти в UI, дебели `page.tsx`, форми в `atoms/`/`molecules/`.
-3. Ако одитът засяга UI компоненти или theme CSS, пусни и пробата от `reference/workflows/visual-check.md` върху route-овете на заподозрените файлове. Скриптовете не виждат изглед.
-4. Всяка находка = заподозрян файл.
+1. Run `.cursor/skills/frontend/scripts/scan-red-flags.sh` and `.cursor/skills/frontend/scripts/check-structure.sh`.
+2. Collect more signals: `*PageBody*`, Cyrillic in `.tsx`, `theme/**/*.ts`, barrel `index.ts`, `fs`/`content/` imports in UI, fat `page.tsx`, forms in `atoms/`/`molecules/`.
+3. If the audit touches UI components or theme CSS, run the probe from `reference/workflows/visual-check.md` on routes for suspicious files. Scripts cannot see appearance.
+4. Each finding = one suspect file.
 
-## 2. Проследи всеки съмнителен файл до корена
+## 2. Trace every suspect file to the root
 
-За всеки заподозрян:
+For each suspect:
 
-1. Отвори файла. Класифицирай реалното ниво спрямо `reference/atomic/*` (не според папката).
-2. Проследи импортите **нагоре** (кой го ползва) и **надолу** (какво вика), до page / loader / content или до цикъл.
-3. Запиши: симптом → корнева причина → нарушено правило (ниво, посока, Data/Logic/UI).
+1. Open the file. Classify the real level per `reference/atomic/*` (not by folder name).
+2. Trace imports **up** (who uses it) and **down** (what it calls), to page / loader / content or to a cycle.
+3. Record: symptom → root cause → broken rule (level, direction, Data/Logic/UI).
 
-Не спирай на първия симптом („грешна папка“) — стигни до защо е там (PageBody слой, самозареждане, изтекъл текст и т.н.).
+Do not stop at the first symptom (“wrong folder”) — reach why it is there (PageBody layer, self-loading, leaked copy, etc.).
 
-За находка от пробата (напр. `dead-class:price-catalog-row`) коренът е: кой клас няма правило → в кой компонент е → в кой `src/ui/CSS/**` файл трябва да живее правилото.
+For a probe finding (e.g. `dead-class:price-catalog-row`) the root is: which class has no rule → which component uses it → which `src/ui/CSS/**` file should own the rule.
 
-## 3. Регистър на проблемите
+## 3. Issue register
 
-Таблица или списък. За всеки проблем:
+Table or list. For each problem:
 
-| #   | Файл | Симптом | Корен | Правило              | Тежест       |
-| --- | ---- | ------- | ----- | -------------------- | ------------ |
-| 1   | …    | …       | …     | atom/import/visual/… | high/med/low |
+| #   | File | Symptom | Root | Rule                 | Severity     |
+| --- | ---- | ------- | ---- | -------------------- | ------------ |
+| 1   | …    | …       | …    | atom/import/visual/… | high/med/low |
 
-Без дубликати. Групирай свързани находки под един корен, когато е един и същ дефект.
+No duplicates. Group related findings under one root when it is the same defect.
 
-Последен ред на регистъра е състоянието на визуалната проверка: `visual: pass`, `visual: n/a — причина` или `visual: NOT VERIFIED — причина`. Без пусната проба не твърди, че UI е наред.
+The last row of the register is visual check state: `visual: pass`, `visual: n/a — reason`, or `visual: NOT VERIFIED — reason`. Without a probe run, do not claim UI is fine.
 
-## 4. Спри и предложи handoff
+## 4. Stop and propose handoff
 
-1. Покажи регистъра и спри. Не отбелязвай нищо като „fixed“: одитът не поправя.
-2. Попитай дали да се мине към `reference/workflows/write-workflow.md` с този регистър като вход (всеки ред става todo стъпка; проверките и visual check се правят там).
+1. Show the register and stop. Do not mark anything “fixed”: audit does not fix.
+2. Ask whether to switch to `reference/workflows/write-workflow.md` with this register as input (each row becomes a todo step; checks and visual check happen there).
 
-## Не прави
+## Do not
 
-- „Изглежда ок“ без проследяване до корен.
-- Тихи изключения (заглушен lint) вместо поправка.
-- Поправки без съгласие.
-- Commit без съгласие.
+- Say “looks ok” without tracing to root.
+- Silent exceptions (muted lint) instead of a fix.
+- Fixes without consent.
+- Commit without consent.

@@ -23,6 +23,7 @@ export function shouldTrackAgentEdit(repoPath) {
   if (path.isAbsolute(repoPath)) return false;
   return ![
     ".agent/",
+    ".agents/",
     ".tmp/",
     ".cursor/",
     ".artefacts/",

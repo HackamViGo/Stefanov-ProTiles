@@ -1,20 +1,20 @@
 # Template
 
-Скелет на страница. Само подрежда organisms (и при нужда molecules/atoms). Без реални текстове и без собствена логика.
+Page skeleton. Only arranges organisms (and molecules/atoms when needed). No real copy and no business logic.
 
-## Какво е
+## What it is
 
-- Планът за сервиране: „хедър, hero, 3 секции, футър“ — без реалните ястия.
-- Без `useState`, без hooks, без бизнес условия, без форматиране на данни.
-- Чете се като меню от блокове.
+- Serving plan: “header, hero, 3 sections, footer” — not the actual dishes.
+- No `useState`, no hooks, no business conditions, no data formatting.
+- Reads like a menu of blocks.
 
-## Примери
+## Examples
 
 `HomePageTemplate`, `ServicesPageTemplate`, `ContactsPageTemplate`, `SiteShellTemplate`.
 
-## Тест
+## Test
 
-Изглежда ли така?
+Does it look like this?
 
 ```tsx
 <>
@@ -24,17 +24,17 @@
 </>
 ```
 
-Ако има `.map()`, тежки `if (data.x)`, submit или state → работата е на organism, не на template.
+If it has `.map()`, heavy `if (data.x)`, submit, or state → that work belongs in an organism, not the template.
 
-## Забрани / червени флагове
+## Bans / red flags
 
-| Виждаш                             | Значи                                          |
-| ---------------------------------- | ---------------------------------------------- |
-| `useState` / `useEffect` / hook    | Не е template                                  |
-| Реални текстове в файла            | Данни изтекли                                  |
-| `if` / `.map()` върху бизнес данни | Organism работа                                |
-| Импорт от `src/logic`              | Page вика loader; template само получава props |
+| You see                          | Means                                           |
+| -------------------------------- | ----------------------------------------------- |
+| `useState` / `useEffect` / hook  | Not a template                                  |
+| Real copy in the file            | Data leaked                                     |
+| `if` / `.map()` on business data | Organism work                                   |
+| Import from `src/logic`          | Page calls loader; template only receives props |
 
-## Къде
+## Where
 
-`src/ui/components/templates/`. Импорти и размер: матрицата в `ARCHITECTURE.md`.
+`src/ui/components/templates/`. Imports and size limits: matrix in `ARCHITECTURE.md`.

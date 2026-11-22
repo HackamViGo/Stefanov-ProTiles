@@ -15,6 +15,27 @@ import tseslint from "typescript-eslint";
 
 const SEV = "error";
 
+const SKILL_NO_PRODUCT_IMPORTS = [
+  "error",
+  {
+    patterns: [
+      {
+        group: ["@/*", "@/**"],
+        message:
+          "Skill files never import product aliases; copy patterns into src/.",
+      },
+      {
+        group: ["**/src/**", "src/**", "../src/**"],
+        message: "Skill blueprints do not import from src/.",
+      },
+      {
+        group: ["**/content/**", "content/**"],
+        message: "Skill blueprints do not import from content/.",
+      },
+    ],
+  },
+];
+
 const SRC = ["src/**/*.{ts,tsx}"];
 const TYPED_FILES = [
   ...SRC,
@@ -270,9 +291,9 @@ const architectureRules = [
 export default defineConfig([
   globalIgnores([
     ".agent/**",
+    ".agents/**",
     ".artefacts/**",
     ".cursor/rules/**",
-    ".cursor/skills/**",
     ".cursor/memory/**",
     ".cursor/plans/**",
     ".cursor/mcp.json",
@@ -287,6 +308,24 @@ export default defineConfig([
     "coverage/**",
     "next-env.d.ts",
   ]),
+
+  // Skill blueprints: isolation only (not product layer rules).
+  {
+    files: [".cursor/skills/frontend/**/*.{ts,tsx}"],
+    languageOptions: {
+      parser: tseslint.parser,
+      parserOptions: {
+        ecmaVersion: "latest",
+        sourceType: "module",
+        ecmaFeatures: { jsx: true },
+      },
+      globals: { ...globals.browser },
+    },
+    plugins: { "@typescript-eslint": tseslint.plugin },
+    rules: {
+      "no-restricted-imports": SKILL_NO_PRODUCT_IMPORTS,
+    },
+  },
   { linterOptions: { reportUnusedDisableDirectives: "error" } },
 
   // Baseline for every script, config, and source file

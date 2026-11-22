@@ -7,6 +7,9 @@ import path from "node:path";
 /** Local-only plan snapshots (root `.gitignore` → `docs/plan/archive/`). */
 const DOCS_PLAN_ARCHIVE = "docs/plan/archive/";
 
+/** Matt Pocock skills config under `docs/agents/` (seed templates, not project docs). */
+const DOCS_AGENTS = "docs/agents/";
+
 /**
  * Returns true when a repo-relative `.md` path is exempt from frontmatter checks.
  *
@@ -19,6 +22,9 @@ export function isFrontmatterExempt(rel: string): boolean {
   if (path.basename(rel) === "README.md") return true;
   if (rel === ".cursor" || rel.startsWith(".cursor/")) return true;
   if (rel === ".artefacts" || rel.startsWith(".artefacts/")) return true;
+  if (rel === DOCS_AGENTS.slice(0, -1) || rel.startsWith(DOCS_AGENTS)) {
+    return true;
+  }
   return (
     rel === DOCS_PLAN_ARCHIVE.slice(0, -1) || rel.startsWith(DOCS_PLAN_ARCHIVE)
   );

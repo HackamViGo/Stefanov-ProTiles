@@ -16,6 +16,7 @@ import {
 /** Repo roots that must stay out of git (see root .gitignore and gitignorePolicy.test.ts). */
 export const LOCAL_ONLY_DIRS = [
   ".agent/",
+  ".agents/",
   ".artefacts/",
   ".cursor/mcp.json",
   ".cursor/memory/",

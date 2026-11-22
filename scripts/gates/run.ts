@@ -18,6 +18,7 @@ import {
 } from "../lint-matrix/write-pass-log";
 import {
   CHECKS,
+  COMMIT_CHECK_IDS,
   LEGACY_CHECK_LIGHT_IDS,
   normalizeGateFiles,
   shouldRunNextTypescript,
@@ -329,8 +330,8 @@ function selectChecks(
   });
 }
 
-function selectLightProfile(): GateCheck[] {
-  return LEGACY_CHECK_LIGHT_IDS.map((id) => {
+function selectProfile(ids: readonly string[]): GateCheck[] {
+  return ids.map((id) => {
     const check = CHECKS.find((c) => c.id === id);
     if (!check) throw new Error(`gates: missing registry id ${id}`);
     return check;
@@ -504,6 +505,7 @@ function deleteStalePassLog(): void {
 async function runGrouped(
   checks: GateCheck[],
   files: string[],
+  options: { writePassLog?: boolean } = {},
 ): Promise<GateResult[]> {
   const byGroup: Record<Tier2Group, GateCheck[]> = {
     g1: [],
@@ -575,7 +577,9 @@ async function runGrouped(
     all.push(...(await runParallel(byGroup.e2e, files, "2")));
   }
 
-  if (!all.some((r) => r.exitCode !== 0)) {
+  // The pass log certifies the whole lint matrix, which only the full tier-2
+  // gate covers; the fast commit profile opts out of it.
+  if ((options.writePassLog ?? true) && !all.some((r) => r.exitCode !== 0)) {
     const passLogFailure = await writePassLogAfterSuccess(all);
     if (passLogFailure) {
       all.push(passLogFailure);
@@ -593,9 +597,11 @@ function printHelp(): void {
   pnpm exec tsx scripts/gates/run.ts --tier=1 --git-staged [--fallback-all]
   pnpm exec tsx scripts/gates/run.ts --tier=2
   pnpm exec tsx scripts/gates/run.ts --profile=light
+  pnpm exec tsx scripts/gates/run.ts --profile=commit
 
 Profiles:
-  light  Former check:light members on the full repo (no build/e2e)
+  light   Former check:light members on the full repo (no build/e2e)
+  commit  Fast static gates for Husky pre-commit (eslint, knip, jscpd, tsc, …; no tests/build/e2e)
 `);
 }
 
@@ -609,19 +615,26 @@ async function main(): Promise<void> {
   deleteStalePassLog();
   assertPreCommitWorktreeClean();
 
-  if (args.profile === "light") {
-    const checks = selectLightProfile();
-    process.stderr.write(
-      `gates: profile=light checks=${checks.map((c) => c.id).join(",")}\n`,
+  if (args.profile === "light" || args.profile === "commit") {
+    const profile = args.profile;
+    const checks = selectProfile(
+      profile === "commit" ? COMMIT_CHECK_IDS : LEGACY_CHECK_LIGHT_IDS,
     );
-    const results = await runGrouped(checks, []);
+    process.stderr.write(
+      `gates: profile=${profile} checks=${checks.map((c) => c.id).join(",")}\n`,
+    );
+    const results = await runGrouped(checks, [], {
+      writePassLog: profile !== "commit",
+    });
     printFailures(results);
     process.exit(results.some((r) => r.exitCode !== 0) ? 1 : 0);
   }
 
   const tier = args.tier;
   if (tier !== "0" && tier !== "1" && tier !== "2") {
-    process.stderr.write("gates: --tier=0|1|2 or --profile=light required\n");
+    process.stderr.write(
+      "gates: --tier=0|1|2 or --profile=light|commit required\n",
+    );
     printHelp();
     process.exit(2);
   }

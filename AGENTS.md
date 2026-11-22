@@ -57,15 +57,18 @@ gitignored).
 Use **pnpm** for this repository (`pnpm install`, `pnpm run <script>`). See
 `package.json` `packageManager` and `engines.pnpm`.
 
-**Husky:** **pre-commit** and **pre-push** both run full `pnpm run check` (tier
-2). `pnpm run check:commit` is tier 1 only — not the pre-commit hook.
+**Husky:** **pre-commit** runs `pnpm run check:pre-commit` (fast static gate:
+eslint, knip, jscpd, tsc and friends; no tests, build or e2e). **pre-push**
+runs full `pnpm run check` (tier 2). `pnpm run check:commit` is tier 1 only —
+not the pre-commit hook.
 
 ## Clone reproducibility (local-only paths)
 
 These directories are **gitignored** and are missing on a fresh clone:
-`.agent/`, `.cursor/`, `.scratch/`, `.tmp/`, `.artefacts/`, `.USER/`,
-`.vscode/`, `docs/plan/archive/`, build outputs (`.next/`, `coverage/`). Product
-code, hooks (Husky), and docs under `docs/` are tracked.
+`.agents/`, `.cursor/` (incl. `hook-state/`), `.scratch/`, `.tmp/`,
+`.artefacts/`, `.USER/`, `.vscode/`, `docs/plan/archive/`, build outputs
+(`.next/`, `coverage/`). Product code, hooks (Husky), and docs under `docs/`
+are tracked.
 
 A fresh clone therefore **lacks** Cursor `alwaysApply` rules under
 `.cursor/rules/` (architecture, memory, and related).
@@ -123,3 +126,20 @@ step even if the task seems small. Full README brief / depth rules:
   commit scratch images.
 - “Not yet referenced in code” does **not** mean an image in `public/` is
   disposable.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in this repo's GitHub Issues (`gh` CLI). There is no local
+task ledger. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default triage vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`,
+`ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: root `GLOSSARY.md` + ADRs under `docs/decisions/`. See
+`docs/agents/domain.md`.

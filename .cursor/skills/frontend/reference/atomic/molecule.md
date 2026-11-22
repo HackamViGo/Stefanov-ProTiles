@@ -1,32 +1,32 @@
 # Molecule
 
-2 до 4 атома с **една** малка задача. Малка комбинация, не цял блок от страницата.
+2 to 4 atoms with **one** small job. A small combination, not a whole page block.
 
-## Какво е
+## What it is
 
-- Етикет + поле + грешка; карта със снимка + текст + линк; лого + име.
-- Може съвсем дребно UI състояние (отворено/затворено), напр. `ThemeMenu`. Къде точно свършва „дребно“: граница molecule / organism в `organism.md`.
-- Без submit + валидация + `fetch` в един файл — това е organism (+ hook).
-- Ползва само atoms.
+- Label + field + error; card with image + text + link; logo + name.
+- May hold tiny UI state (open/closed), e.g. `ThemeMenu`. Where “tiny” ends: molecule vs organism boundary in `organism.md`.
+- No submit + validation + `fetch` in one file — that is an organism (+ hook).
+- Uses only atoms.
 
-## Примери
+## Examples
 
 `SectionHeading`, `ServiceCard`, `ContactDetails`, `BrandLockup`, `ThemeMenu`, `EmptyState`.
 
-## Тест
+## Test
 
-Описваш я с едно изречение **без „и“**? („Показва карта на услуга.“) → молекула.
+Can you describe it in one sentence **without “and”**? (“Shows a service card.”) → molecule.
 
-Не минава теста или пресича границата в `organism.md` → organism.
+Fails the test or crosses the boundary in `organism.md` → organism.
 
-## Забрани / червени флагове
+## Bans / red flags
 
-| Виждаш                                  | Значи                                             |
-| --------------------------------------- | ------------------------------------------------- |
-| Submit, валидация, `fetch`              | Organism; логиката в `src/ui/hooks/`              |
-| Импортира organism/template/site        | Грешна посока                                     |
-| >5 props / варианти преди 3-та употреба | Преждевременна „универсалност“ — правило на трите |
+| You see                            | Means                                           |
+| ---------------------------------- | ----------------------------------------------- |
+| Submit, validation, `fetch`        | Organism; logic in `src/ui/hooks/`              |
+| Imports organism/template/site     | Wrong direction                                 |
+| >5 props / variants before 3rd use | Premature “universal” component — rule of three |
 
-## Къде
+## Where
 
-`src/ui/components/molecules/`. Импорти и размер: матрицата в `ARCHITECTURE.md`.
+`src/ui/components/molecules/`. Imports and size limits: matrix in `ARCHITECTURE.md`.
