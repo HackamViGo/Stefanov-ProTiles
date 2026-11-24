@@ -7,7 +7,7 @@
 - Label + field + error; card with image + text + link; logo + name.
 - May hold tiny UI state (open/closed), e.g. `ThemeMenu`. Where “tiny” ends: molecule vs organism boundary in `organism.md`.
 - No submit + validation + `fetch` in one file — that is an organism (+ hook).
-- Uses only atoms.
+- Uses only atoms (never another molecule).
 
 ## Examples
 
@@ -23,7 +23,7 @@ Fails the test or crosses the boundary in `organism.md` → organism.
 
 | You see                            | Means                                           |
 | ---------------------------------- | ----------------------------------------------- |
-| Submit, validation, `fetch`        | Organism; logic in `src/ui/hooks/`              |
+| Submit, validation, user `fetch`   | Organism + hook in `src/ui/hooks/` (mutation)   |
 | Imports organism/template/site     | Wrong direction                                 |
 | >5 props / variants before 3rd use | Premature “universal” component — rule of three |
 

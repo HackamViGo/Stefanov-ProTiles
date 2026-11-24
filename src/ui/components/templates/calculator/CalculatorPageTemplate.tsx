@@ -3,41 +3,37 @@
  */
 
 import type { ReactElement } from "react";
-import { isBranchId } from "@/contracts/calculator/branchIds";
 import type { BranchId } from "@/contracts/calculator/flow";
 import type { CalculatorPageViewModel } from "@/contracts/calculator/calculatorPage";
+import { CalculatorOffer } from "../../organisms/calculator/CalculatorOffer";
+import { CalculatorSessionProvider } from "../../organisms/calculator/CalculatorSessionProvider";
+import { CalculatorStep } from "../../organisms/calculator/CalculatorStep";
 import { PageHero } from "../../organisms/shared/PageHero";
-import { CalculatorWorkspace } from "../../organisms/calculator/CalculatorWorkspace";
-
-function parseBranch(value: string | undefined): BranchId | undefined {
-  if (value === undefined || !isBranchId(value)) {
-    return undefined;
-  }
-  return value;
-}
 
 /**
- * Arranges calculator hero and workspace.
+ * Arranges calculator hero, session, Step, and Offer.
  *
- * @param props - Page view model and optional category query.
+ * @param props - Page view model and optional initial Branch.
  */
 export function CalculatorPageTemplate(
-  props: CalculatorPageViewModel & { category?: string },
+  props: CalculatorPageViewModel & { initialBranch?: BranchId },
 ): ReactElement {
-  const { category, copy, ...pageModel } = props;
-  const initialBranch = parseBranch(category);
+  const { initialBranch, ...pageModel } = props;
   return (
     <>
-      <PageHero eyebrow={copy.heroEyebrowBg} title={copy.heroTitleBg}>
-        {copy.heroLeadBg}
+      <PageHero
+        eyebrow={pageModel.copy.heroEyebrowBg}
+        title={pageModel.copy.heroTitleBg}
+      >
+        {pageModel.copy.heroLeadBg}
       </PageHero>
-      <CalculatorWorkspace
-        copy={copy}
-        {...pageModel}
+      <CalculatorSessionProvider
+        page={pageModel}
         {...(initialBranch !== undefined ? { initialBranch } : {})}
-        backLabelBg={copy.backLabelBg}
-        nextLabelBg={copy.nextLabelBg}
-      />
+      >
+        <CalculatorStep />
+        <CalculatorOffer />
+      </CalculatorSessionProvider>
     </>
   );
 }

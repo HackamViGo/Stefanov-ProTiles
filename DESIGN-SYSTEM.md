@@ -34,7 +34,9 @@ related:
   - docs/standards/tsdoc.md
   - src/app/calculator/page.tsx
   - src/ui/components/templates/calculator/CalculatorPageTemplate.tsx
-  - src/ui/components/organisms/calculator/CalculatorWorkspace.tsx
+  - src/ui/components/organisms/calculator/CalculatorSessionProvider.tsx
+  - src/ui/components/organisms/calculator/CalculatorStep.tsx
+  - src/ui/components/organisms/calculator/CalculatorOffer.tsx
   - src/ui/hooks/calculator/useCalculatorFlow.ts
   - src/ui/hooks/contacts/useInquiryForm.ts
   - src/ui/components/molecules/inquiryCalculatorHandoffFields.tsx
@@ -266,14 +268,17 @@ Grouped by folder under `src/ui/components/organisms/`.
 
 ### `calculator/`
 
-| Component               | Role                                                          |
-| ----------------------- | ------------------------------------------------------------- |
-| **CalculatorWorkspace** | Client wizard shell (picker, steps, final offer, inquiry CTA) |
+| Component                     | Role                                              |
+| ----------------------------- | ------------------------------------------------- |
+| **CalculatorSessionProvider** | Client session shell and shared runtime state     |
+| **CalculatorStep**            | Branch picker and active Step input               |
+| **CalculatorOffer**           | Live/final Offer output and Contacts hand-off CTA |
 
 ## Templates and pages
 
 Templates arrange organisms only. Each public route’s `page.tsx` calls one Logic
-loader and spreads the result into one template (target ≤60 lines).
+loader and spreads the result into one template. Page and layout size caps:
+[ARCHITECTURE.md](ARCHITECTURE.md) and `.cursor/skills/frontend/` (`scan-red-flags.sh`).
 
 | Template                      | Route             | Main organisms                                                                          |
 | ----------------------------- | ----------------- | --------------------------------------------------------------------------------------- |
@@ -285,7 +290,7 @@ loader and spreads the result into one template (target ≤60 lines).
 | **PrivacyPolicyPageTemplate** | `/privacy-policy` | PageHero, ProseSection                                                                  |
 | **PriceListPageTemplate**     | `/price-list`     | PageHero, PriceListSiliconePanel, PriceCatalogBlocks                                    |
 | **ContactsPageTemplate**      | `/contacts`       | PageHero, ContactsPageLayout, InquiryForm                                               |
-| **CalculatorPageTemplate**    | `/calculator`     | PageHero, CalculatorWorkspace                                                           |
+| **CalculatorPageTemplate**    | `/calculator`     | PageHero, CalculatorSessionProvider, CalculatorStep, CalculatorOffer                    |
 
 ## Client hooks (UI)
 
@@ -300,11 +305,9 @@ Hooks may call fetch/API; they must not import `src/logic/` or read `content/`.
 
 ## Adding or changing UI
 
-1. Classify the piece using the five levels (see local/gitignored
-
-   `.cursor/rules/architecture.mdc` when present; otherwise
-   [ARCHITECTURE.md](ARCHITECTURE.md) and
-   [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md)).
+1. Classify the piece using the five levels:
+   [`.cursor/skills/frontend/SKILL.md`](.cursor/skills/frontend/SKILL.md)
+   (`reference/atomic/*`) and [ARCHITECTURE.md](ARCHITECTURE.md) for imports/size.
 
 2. Reuse an existing atom or molecule before inventing a variant.
 3. Map visuals to semantic tokens; extend `themes.css` / `primitives.css` if a
@@ -313,6 +316,3 @@ Hooks may call fetch/API; they must not import `src/logic/` or read `content/`.
 
 4. Register new Data paths in `project.config.json` when copy moves to JSON.
 5. Run `pnpm run check` and design-token audit tests.
-
-When this document and the codebase disagree, **the codebase wins** until this
-file is updated deliberately.

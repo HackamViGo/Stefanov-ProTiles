@@ -19,6 +19,14 @@ import type {
 } from "./estimateFlowTypes";
 import type { CalculatorBadge } from "./viewModels";
 
+/** Renderable catalog line and its optional trusted amount. */
+type MaterializedCatalogLine = {
+  /** Renderable line without its sort position. */
+  line: Omit<EstimateLine, "stepIndex">;
+  /** Trusted minor-unit amount when the line counts toward the total. */
+  amountMinor?: number;
+};
+
 /**
  * Catalog and measures passed into multiplier resolution.
  */
@@ -131,7 +139,7 @@ function materializeCatalogOverrideLine(
   item: CalculatorCatalogItem,
   multiplier: number,
   badge: CalculatorBadge | undefined,
-): { line: Omit<EstimateLine, "stepIndex">; amountMinor?: number } {
+): MaterializedCatalogLine {
   const amountMinor =
     kindCountsInTotal(item.laborPriceKind) && item.amountMinor !== undefined
       ? item.amountMinor
@@ -158,7 +166,7 @@ function materializePricedAmountLine(
   item: CalculatorCatalogItem,
   labels: CalculatorDisplayLabels,
   multiplier: number,
-): { line: Omit<EstimateLine, "stepIndex">; amountMinor?: number } {
+): MaterializedCatalogLine {
   if (item.amountMinor === undefined) {
     return {
       line: {
@@ -196,7 +204,7 @@ export function materializeCatalogLine(
   item: CalculatorCatalogItem,
   labels: CalculatorDisplayLabels,
   multiplier: number,
-): { line: Omit<EstimateLine, "stepIndex">; amountMinor?: number } {
+): MaterializedCatalogLine {
   const badge = badgeForKind(item.laborPriceKind);
   if (item.laborPriceCatalogBg !== undefined) {
     return materializeCatalogOverrideLine(draft, item, multiplier, badge);

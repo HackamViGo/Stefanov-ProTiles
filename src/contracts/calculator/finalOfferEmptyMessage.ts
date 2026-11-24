@@ -5,6 +5,7 @@
 import type { FlowAnswers } from "./answers";
 import type { FlowDefinition } from "./flow";
 import { selectionRequestsFinal } from "./estimateFlowNavigation";
+import { skipAfterStepIndex } from "./estimateFlowRouting";
 
 /**
  * Picks empty-slot copy on the final offer panel.
@@ -22,7 +23,10 @@ export function finalOfferEmptyMessageBg(input: {
   if (!input.showEmptySlot) {
     return input.emptyOfferBg;
   }
-  if (selectionRequestsFinal(input.flow, input.answers)) {
+  if (
+    selectionRequestsFinal(input.flow, input.answers) ||
+    skipAfterStepIndex(input.flow, input.answers) !== undefined
+  ) {
     return input.priorityOfferBg;
   }
   return input.emptyOfferBg;

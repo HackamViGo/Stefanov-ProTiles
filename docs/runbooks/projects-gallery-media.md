@@ -9,8 +9,7 @@ owner: human
 related:
   - ../guides/images-and-media.md
   - ../guides/content-guide.md
-  - ../decisions/ADR-0004-raster-images-avif-only.md
-  - ../plan/projects-three-layer-gallery.md
+  - ../guides/images-and-media.md
 ---
 
 ## Projects gallery — copy and media
@@ -39,7 +38,7 @@ Manifest rows without at least one `.avif` on disk **do not appear** on
 enumerates **published** slugs (manifest row **and** non-empty AVIF folder via
 `listPublishedProjectGallerySlugs`) so Next knows the path set. HTML for those
 routes is still **dynamically rendered** per request because of CSP nonces
-([ADR-0005](../decisions/ADR-0005-nonce-csp-dynamic-rendering.md)) — not
+([ARCHITECTURE.md](../../ARCHITECTURE.md) Rendering and CSP) — not
 edge-cached static HTML.
 
 ---
@@ -55,7 +54,7 @@ edge-cached static HTML.
    - `coverAlt` — Bulgarian alt for the cover frame (see below).
 3. **Create the media folder:** `public/media/projects/<slug>/`.
 4. **Add AVIF files** (see
-   [ADR-0004](../decisions/ADR-0004-raster-images-avif-only.md)). Prepare
+   [images-and-media.md](../guides/images-and-media.md)). Prepare
    masters off-repo, then import.
 5. **Optional cover file:** name one file `cover.avif`. If present, it is the
    strip/hero cover and is **excluded** from the masonry grid. If absent, the
@@ -105,7 +104,7 @@ under `public/media/` at the path after `/media/`. See
 [images-and-media.md](../guides/images-and-media.md).
 
 **Rules:** do not delete `public/` assets without explicit approval; new product
-photos should be AVIF per ADR-0004; scratch/QA files only under `.tmp/`.
+photos should be AVIF per images-and-media.md; scratch/QA files only under `.tmp/`.
 
 ---
 
@@ -124,8 +123,8 @@ folders exist.
 
 | Step       | Command / action                                                                     |
 | ---------- | ------------------------------------------------------------------------------------ |
-| JSON shape | `pnpm test tests/logic/parseProjectsManifest.test.ts`                                |
-| Loader     | `pnpm test tests/logic/loadProjectsPageGallery.test.ts`                              |
+| JSON shape | `pnpm exec vitest run tests/logic/parseProjectsManifest.test.ts`                     |
+| Loader     | `pnpm exec vitest run tests/logic/loadProjectsPageGallery.test.ts`                   |
 | Full gate  | `pnpm run check`                                                                     |
 | Manual     | Desktop hover strip, touch two-tap, `/projects/<slug>` back/forward, lightbox Escape |
 
@@ -139,9 +138,4 @@ discovery, motion `layoutId`.
 
 **Not shipped (do not assume in content work):** lightbox slideshow/timer,
 fullscreen API, home teaser deep links to manifest slugs, masonry chunking for
-30+ images per collection, depth-hint plates (removed). Track in
-[product-backlog.md](../plan/product-backlog.md).
-
-Full implementation plan snapshot (local):
-`docs/plan/archive/projects-three-layer-gallery.md` (gitignored). Summary:
-[projects-three-layer-gallery.md](../plan/projects-three-layer-gallery.md).
+30+ images per collection, depth-hint plates (removed). Track in GitHub Issues.

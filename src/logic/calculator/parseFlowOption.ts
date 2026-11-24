@@ -3,7 +3,7 @@
  */
 
 import type { OptionDefinition } from "../../contracts/calculator/flow";
-import { assertString } from "./parseFlowAssert";
+import { assertString, requireFlowObject } from "./parseFlowAssert";
 
 function readOptionKind(
   raw: Record<string, unknown>,
@@ -171,10 +171,7 @@ export function parseOption(
   path: string,
   allowAnswerOnly = false,
 ): OptionDefinition {
-  if (typeof raw !== "object" || raw === null) {
-    throw new Error(`${path} must be an object`);
-  }
-  const record = raw as Record<string, unknown>;
+  const record = requireFlowObject(raw, path);
   assertString(record["id"], `${path}.id`);
   const kind = readOptionKind(record, path);
   assertString(record["titleBg"], `${path}.titleBg`);

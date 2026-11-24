@@ -7,7 +7,6 @@ created: 2026-11-07
 updated: 2026-11-15
 owner: human
 related:
-  - ../plan/product-backlog.md
   - setup.md
   - ../standards/contributing.md
 ---
@@ -22,8 +21,7 @@ related:
   [contributing.md](../standards/contributing.md) and Husky in
   [setup.md](setup.md)).
 - **Planned hosting:** Decision **D1 — Vercel** (see archived checklist). Domain
-  (**D2**) and dev/preview/prod layout (**D4**) —
-  [product-backlog.md](../plan/product-backlog.md).
+  (**D2**) and dev/preview/prod layout (**D4**) — GitHub Issues.
 
 **CI:** GitHub Actions workflow `.github/workflows/quality-gate.yml` runs
 `pnpm run check` on push/PR (no secrets required, see [setup.md](setup.md)).

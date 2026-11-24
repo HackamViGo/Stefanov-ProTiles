@@ -26,16 +26,16 @@ Authoritative repo rules supersede generic framework blogs when they conflict.
 Product code and this doc are English. Bulgarian copy lives only in
 `content/*.json`.
 
-| Question                             | Read                                                        |
-| ------------------------------------ | ----------------------------------------------------------- |
-| Which column, import, or size        | [ARCHITECTURE.md](../../ARCHITECTURE.md)                    |
-| Which folder                         | [TREE.md](../../TREE.md) and ADR-0003                       |
-| How it looks, which component exists | [DESIGN-SYSTEM.md](../../DESIGN-SYSTEM.md)                  |
-| Token tiers and names                | `.cursor/skills/frontend/reference/tokens.md`               |
-| Where a new component file goes      | `.cursor/skills/frontend/reference/atomic/`                 |
-| How to write or audit UI             | `.cursor/skills/frontend/reference/workflows/`              |
-| Image paths and AVIF                 | [images-and-media.md](images-and-media.md) and ADR-0004     |
-| Hooks placement                      | [ADR-0003](../decisions/ADR-0003-src-layer-architecture.md) |
+| Question                             | Read                                                                  |
+| ------------------------------------ | --------------------------------------------------------------------- |
+| Which column, import, or size        | [ARCHITECTURE.md](../../ARCHITECTURE.md)                              |
+| Which folder                         | [TREE.md](../../TREE.md) and [ARCHITECTURE.md](../../ARCHITECTURE.md) |
+| How it looks, which component exists | [DESIGN-SYSTEM.md](../../DESIGN-SYSTEM.md)                            |
+| Token tiers and names                | `.cursor/skills/frontend/reference/tokens.md`                         |
+| Where a new component file goes      | `.cursor/skills/frontend/reference/atomic/`                           |
+| How to write or audit UI             | `.cursor/skills/frontend/reference/workflows/`                        |
+| Image paths and AVIF                 | [images-and-media.md](images-and-media.md)                            |
+| Hooks placement                      | [ARCHITECTURE.md](../../ARCHITECTURE.md)                              |
 
 What follows is the part those documents do not cover.
 
@@ -53,8 +53,8 @@ What follows is the part those documents do not cover.
 
 ### Caching
 
-**ADR-0005:** per-request CSP **nonce** → public **HTML is dynamic**; edge HTML
-cache is intentionally sacrificed.
+**CSP nonce (ARCHITECTURE.md):** per-request CSP **nonce** → public **HTML is
+dynamic**; edge HTML cache is intentionally sacrificed.
 
 | Cache aggressively                           | Do not cache as static HTML          |
 | -------------------------------------------- | ------------------------------------ |
@@ -75,7 +75,7 @@ dynamic nonce island — not a silent config flip.
 only if introduced deliberately in loaders (Next fetching guide pattern).
 
 **Prefetch:** `NavLink` / `next/link` — App Router prefetch; proxy matcher skips
-nonce work on `next-router-prefetch` (ADR-0005).
+nonce work on `next-router-prefetch` (ARCHITECTURE.md Rendering and CSP).
 
 ### Images
 
@@ -87,7 +87,7 @@ nonce work on `next-router-prefetch` (ADR-0005).
   Motion entrance (skill).
 - Lightbox full-size: load on intent, not at page load.
 
-See [images-and-media.md](images-and-media.md) and ADR-0004.
+See [images-and-media.md](images-and-media.md).
 
 ---
 
@@ -100,7 +100,7 @@ See [images-and-media.md](images-and-media.md) and ADR-0004.
 - **Layout animations** (`layout` prop) are expensive — use on bounded subtrees
   (e.g. projects gallery), not on global chrome.
 - Do not fight CSP: `style-src 'unsafe-inline'` is accepted for Motion/React
-  inline styles (ADR-0005 / SECURITY.md) — still minimize gratuitous motion.
+  inline styles (ARCHITECTURE.md / SECURITY.md) — still minimize gratuitous motion.
 
 ---
 
@@ -153,14 +153,14 @@ Source: [Why You Only Need to Test with 5 Users](https://www.nngroup.com/article
 
 ## Context7 vs this repo
 
-| Topic              | Context7 (Next 16.4.5, 2025 docs)                          | This repo                                        |
-| ------------------ | ---------------------------------------------------------- | ------------------------------------------------ |
-| HTML caching / PPR | `cacheComponents`, `use cache` encouraged for static parts | ADR-0005: dynamic HTML + nonce; not enabled      |
-| Image LCP          | `preload` on Image                                         | `MediaImage` + tier `critical`                   |
-| Motion branding    | motion.dev (Framer Motion successor)                       | Motion 14 in stack; follow motion.dev React docs |
+| Topic              | Context7 (Next 16.4.5, 2025 docs)                          | This repo                                           |
+| ------------------ | ---------------------------------------------------------- | --------------------------------------------------- |
+| HTML caching / PPR | `cacheComponents`, `use cache` encouraged for static parts | Dynamic HTML + nonce; not enabled (ARCHITECTURE.md) |
+| Image LCP          | `preload` on Image                                         | `MediaImage` + tier `critical`                      |
+| Motion branding    | motion.dev (Framer Motion successor)                       | Motion 14 in stack; follow motion.dev React docs    |
 
-When implementing performance work, **read ADR-0005 first**, then Next caching
-guides for **optional** future migrations.
+When implementing performance work, **read ARCHITECTURE.md (Rendering and CSP)
+first**, then Next caching guides for **optional** future migrations.
 
 ---
 
@@ -172,5 +172,4 @@ guides for **optional** future migrations.
 - [Atomic Design](https://atomicdesign.bradfrost.com)
 - [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/)
 - [WCAG 2.2 Quick Ref](https://www.w3.org/WAI/WCAG22/quickref/)
-- Repo: `ARCHITECTURE.md`, `DESIGN-SYSTEM.md`, `TREE.md`, ADR-0003, ADR-0004,
-  ADR-0005
+- Repo: `ARCHITECTURE.md`, `DESIGN-SYSTEM.md`, `TREE.md`, `images-and-media.md`

@@ -15,14 +15,12 @@
 <!-- /brief -->
 
 Canonical layout rules:
-**[ADR-0003](../../../../docs/decisions/ADR-0003-src-layer-architecture.md)**.
-Migration file map and phases: `docs/plan/archive/src-layer-layout-refactor.md`
-(local snapshot, gitignored).
+**[ARCHITECTURE.md](../../../../ARCHITECTURE.md)**.
 
 ## Placement test
 
 Same rule as logic, contracts, and organisms — see
-[ADR-0003](../../../../docs/decisions/ADR-0003-src-layer-architecture.md)
+[ARCHITECTURE.md](../../../../ARCHITECTURE.md)
 (`site/` vs `shared/` vs slug trees):
 
 1. **One URL** → **`<slug>/…`** (e.g. `templates/home/HomePageTemplate.tsx` for
@@ -47,7 +45,7 @@ shell templates. `app/api/` has no page template.
 
 ## Home slug and public URL `/`
 
-Per [ADR-0003](../../../../docs/decisions/ADR-0003-src-layer-architecture.md)
+Per [ARCHITECTURE.md](../../../../ARCHITECTURE.md)
 (home slug and public `/`):
 
 - Implement the homepage as **`app/home/page.tsx`**, not `app/page.tsx`.

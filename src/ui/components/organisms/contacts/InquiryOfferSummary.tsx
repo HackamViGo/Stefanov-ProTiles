@@ -5,7 +5,8 @@
 
 import type { ReactElement } from "react";
 import type { ContactsHandoffViewModel } from "@/contracts/contacts/contactsHandoff";
-import { OfferPanel } from "@/ui/components/molecules/calculator/OfferPanel";
+import { OfferSummaryBody } from "@/ui/components/molecules/calculator/offerSummaryBody";
+import { OfferSummaryShell } from "@/ui/components/molecules/calculator/offerSummaryShell";
 import { Button } from "@/ui/components/atoms/Button";
 import { useMediaQuery } from "@/ui/hooks/site/useMediaQuery";
 
@@ -31,6 +32,7 @@ export function InquiryOfferSummary(props: {
       <h2 id="inquiry-offer-heading" className="inquiry-offer__title">
         {handoff.branchTitleBg}
       </h2>
+      <p className="inquiry-offer__badge">{handoff.badgeBg}</p>
       {handoff.estimate.totalLabelBg !== undefined ? (
         <div className="inquiry-offer__total">
           <span className="inquiry-offer__total-label">
@@ -45,14 +47,19 @@ export function InquiryOfferSummary(props: {
         <summary className="inquiry-offer__details-toggle">
           {handoff.detailsToggleBg}
         </summary>
-        <OfferPanel
+        <OfferSummaryShell
           estimate={handoff.estimate}
-          badgeLabels={handoff.badgeLabels}
-          moreLinesSuffixBg={handoff.moreLinesSuffixBg}
           embedded
           showFooter={false}
-          groupLayout="static"
-        />
+        >
+          <OfferSummaryBody
+            estimate={handoff.estimate}
+            badgeLabels={handoff.badgeLabels}
+            moreLinesSuffixBg={handoff.moreLinesSuffixBg}
+            finalMode
+            groupLayout="static"
+          />
+        </OfferSummaryShell>
       </details>
       <Button
         href={handoff.changeHref}

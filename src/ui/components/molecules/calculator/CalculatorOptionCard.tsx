@@ -61,7 +61,9 @@ function CalculatorOptionCard(props: {
       <OptionButton
         mode={buttonMode}
         selected={props.selected}
-        onClick={props.onActivate}
+        onClick={() => {
+          props.onActivate();
+        }}
       >
         <span className="calculator-option__main">
           <span className="calculator-option__title">{option.titleBg}</span>

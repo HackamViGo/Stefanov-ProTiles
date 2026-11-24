@@ -61,7 +61,7 @@ Stylelint + unused presentation CSS scan, plain `tsc`, **Next.js TypeScript
 plugin** (`check:next-typescript`), knip, jscpd, dependency-cruiser, test
 assertion floor + bypass gates, Vitest layout/contract buckets with coverage
 (`test:coverage` + floor), TSDoc, content-layout, and src-layer placement
-scripts (see `package.json` script `check:light` and ADR-0003 enforcement).
+scripts (see `package.json` script `check:light` and layer placement gates).
 Full `check` (pre-push / CI) adds frontmatter, remaining audits, one clean
 `build`, e2e, Vitest coverage and `check:next-typescript`. The pre-commit set
 (`check:pre-commit`) leaves those out, so a commit is much faster than a push.
@@ -80,9 +80,7 @@ Exact pins in `package.json`; after bump: `pnpm install`, `pnpm audit --prod`,
 - **New marketing route:**
   [add-marketing-page.md](../runbooks/add-marketing-page.md).
 - **Layers and imports:** [ARCHITECTURE.md](../../ARCHITECTURE.md),
-  [ADR-0003](../decisions/ADR-0003-src-layer-architecture.md),
-  `.dependency-cruiser.cjs`. Optional local mirror:
-  `.cursor/rules/architecture.mdc` (gitignored — not on a fresh clone).
+  `.cursor/skills/frontend/SKILL.md`, `.dependency-cruiser.cjs`.
 - **Copy:** never hardcode Bulgarian in `.tsx`; use `content/`.
 - **Docs:** non-`README` Markdown under the repo needs YAML frontmatter (see
   `scripts/validate-frontmatter.ts`).

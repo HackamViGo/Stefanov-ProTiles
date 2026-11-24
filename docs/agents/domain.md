@@ -8,9 +8,9 @@ exploring the codebase.
 - **`GLOSSARY.md`** at the repo root, or
 - **`GLOSSARY-MAP.md`** at the repo root if it exists: it points at one
   `GLOSSARY.md` per context. Read each one relevant to the topic.
-- **`docs/decisions/`**: read ADRs that touch the area you're about to work in.
-  In multi-context repos, also check `src/<context>/docs/adr/` for
-  context-scoped decisions.
+- **`docs/adrs/`**: historical ADRs; only **active** entries apply. Layer and
+  product rules: [ARCHITECTURE.md](../../ARCHITECTURE.md). Active agent ADR:
+  `ADR-0006-knowledge-memory-protocol.md`.
 
 If any of these files don't exist, **proceed silently**. Don't flag their
 absence; don't suggest creating them upfront. The `/domain-modeling` skill
@@ -24,9 +24,8 @@ Single-context repo (this repo):
 ```text
 /
 ├── GLOSSARY.md
-├── docs/decisions/
-│   ├── ADR-0001-….md
-│   └── ADR-0002-….md
+├── docs/adrs/
+│   └── ADR-0006-….md          ← active (memory protocol)
 └── src/
 ```
 
@@ -35,7 +34,7 @@ Multi-context repo (presence of `GLOSSARY-MAP.md` at the root):
 ```text
 /
 ├── GLOSSARY-MAP.md
-├── docs/decisions/                    ← system-wide decisions
+├── docs/adrs/                         ← system-wide decisions (see status)
 └── src/
     ├── ordering/
     │   ├── GLOSSARY.md

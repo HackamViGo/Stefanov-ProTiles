@@ -7,15 +7,26 @@ import type { FlowAnswers } from "@/contracts/calculator/answers";
 import { clearsGroupOptionIds } from "@/contracts/calculator/groupSelection";
 import { omitNumberKey } from "./calculatorFlowOmitKeys";
 
-type QuantityPatchInput = {
+/** Shared inputs for exclusive and multiple quantity updates. */
+export type QuantityPatchInput = {
+  /** Active branch definition. */
   flowDefinition: FlowDefinition | null;
+  /** Active step index. */
   stepIndex: number | undefined;
+  /** Updated option id. */
   optionId: string;
+  /** Current numeric quantities. */
   quantities: FlowAnswers["quantities"];
+  /** Current selected option ids. */
   selected: FlowAnswers["selected"];
+  /** Whether to select the option without adding its value. */
   markSelectedOnly: boolean;
+  /** Parsed positive quantity value. */
   parsed: number;
 };
+
+/** Patched quantity and selection state. */
+export type QuantityPatchResult = Pick<FlowAnswers, "quantities" | "selected">;
 
 /**
  * Applies a quantity pick in an exclusive group.
@@ -27,7 +38,7 @@ type QuantityPatchInput = {
 export function applyExclusiveQuantity(
   input: QuantityPatchInput,
   group: FlowDefinition["steps"][number]["groups"][number],
-): Pick<FlowAnswers, "quantities" | "selected"> {
+): QuantityPatchResult {
   let quantities = { ...input.quantities };
   const selected = { ...input.selected };
   for (const peer of group.options) {
@@ -55,7 +66,7 @@ export function applyExclusiveQuantity(
 export function applyMultipleQuantity(
   input: QuantityPatchInput,
   group: FlowDefinition["steps"][number]["groups"][number],
-): Pick<FlowAnswers, "quantities" | "selected"> {
+): QuantityPatchResult {
   const selected = { ...input.selected };
   const current = new Set(selected[group.id] ?? []);
   const clearIds =

@@ -3,7 +3,23 @@
  */
 
 import type { FlowAnswers } from "./answers";
-import type { FlowDefinition, OptionDefinition } from "./flow";
+import type { FlowDefinition, GroupDefinition, OptionDefinition } from "./flow";
+
+/**
+ * Finds a group definition on the active step.
+ *
+ * @param flow - Branch flow definition.
+ * @param stepIndex - Active step index.
+ * @param groupId - Group id.
+ * @returns Matching group or undefined.
+ */
+export function findFlowGroup(
+  flow: FlowDefinition,
+  stepIndex: number,
+  groupId: string,
+): GroupDefinition | undefined {
+  return flow.steps[stepIndex]?.groups.find((entry) => entry.id === groupId);
+}
 
 /**
  * Finds an option definition on the active step.
@@ -20,15 +36,8 @@ export function findFlowOption(
   groupId: string,
   optionId: string,
 ): OptionDefinition | undefined {
-  const step = flow.steps[stepIndex];
-  if (step === undefined) {
-    return undefined;
-  }
-  const group = step.groups.find((entry) => entry.id === groupId);
-  if (group === undefined) {
-    return undefined;
-  }
-  return group.options.find((entry) => entry.id === optionId);
+  const group = findFlowGroup(flow, stepIndex, groupId);
+  return group?.options.find((entry) => entry.id === optionId);
 }
 
 /**
@@ -44,17 +53,37 @@ export function clearsGroupOptionIds(
   stepIndex: number,
   groupId: string,
 ): string[] {
-  const step = flow.steps[stepIndex];
-  if (step === undefined) {
-    return [];
-  }
-  const group = step.groups.find((entry) => entry.id === groupId);
+  const group = findFlowGroup(flow, stepIndex, groupId);
   if (group === undefined) {
     return [];
   }
   return group.options
     .filter((option) => option.clearsGroup === true)
     .map((option) => option.id);
+}
+
+/**
+ * Returns ids of quantity options in a group.
+ *
+ * @param groupOptions - Options in the group.
+ * @returns Quantity option ids.
+ */
+export function quantityOptionIds(groupOptions: OptionDefinition[]): string[] {
+  return groupOptions
+    .filter((option) => option.kind === "quantity")
+    .map((option) => option.id);
+}
+
+/**
+ * Returns ids of quantity options on one flow step.
+ *
+ * @param step - Flow step definition.
+ * @returns Quantity option ids across the step.
+ */
+export function flowStepQuantityOptionIds(
+  step: FlowDefinition["steps"][number],
+): string[] {
+  return step.groups.flatMap((group) => quantityOptionIds(group.options));
 }
 
 /**
@@ -68,11 +97,7 @@ export function omitGroupQuantities(
   groupOptions: OptionDefinition[],
   quantities: FlowAnswers["quantities"],
 ): FlowAnswers["quantities"] {
-  const drop = new Set(
-    groupOptions
-      .filter((option) => option.kind === "quantity")
-      .map((option) => option.id),
-  );
+  const drop = new Set(quantityOptionIds(groupOptions));
   const next: FlowAnswers["quantities"] = {};
   for (const [key, value] of Object.entries(quantities)) {
     if (!drop.has(key)) {

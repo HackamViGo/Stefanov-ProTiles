@@ -23,7 +23,7 @@ media paths. **No logic** — only JSON. Logic in `src/logic/**` reads these fil
 via `readContentJson`, validates them in parsers, and passes view models to
 templates.
 
-**Layout (ADR-0002):** Nine folders — `site/` plus eight routes (`home/`,
+**Layout:** Nine folders — `site/` plus eight routes (`home/`,
 `services/`, `projects/`, `price-list/`, `about-us/`, `privacy-policy/`,
 `contacts/`, `calculator/`). No loose `*.json` at this directory root.
 Cross-page reads are listed in

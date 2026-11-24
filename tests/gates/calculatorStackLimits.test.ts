@@ -43,6 +43,12 @@ function moleculeTsxImports(file: string): string[] {
 }
 
 describe("calculator stack limits", () => {
+  it("keeps JSX out of calculator hooks", () => {
+    const hookRoot = join("src", "ui", "hooks", "calculator");
+    const jsxHooks = walk(hookRoot).filter((file) => file.endsWith(".tsx"));
+    expect(jsxHooks).toEqual([]);
+  });
+
   it("sets calculator molecule and hook file caps to 200", () => {
     const eslint = readFileSync("eslint.config.mjs", "utf8");
     const standard = readFileSync(

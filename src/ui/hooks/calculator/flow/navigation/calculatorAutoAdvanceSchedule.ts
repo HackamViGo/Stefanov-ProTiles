@@ -5,8 +5,11 @@
 import type { FlowDefinition } from "@/contracts/calculator/flow";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
 import { resolveAutoStepAdvance } from "@/contracts/calculator/estimateFlowNavigation";
-import { resolveAdjacentVisibleStepIndex } from "@/contracts/calculator/flowStepVisibility";
 import type { FlowViewModel } from "@/contracts/calculator/viewModels";
+import {
+  advanceToNextVisibleStep,
+  type CalculatorStepAdvanceSetters,
+} from "./calculatorFlowStepAdvance";
 
 /** Pick context passed from selection handlers. */
 export type CalculatorAutoAdvancePick = {
@@ -26,11 +29,7 @@ export type CalculatorAutoAdvancePick = {
 export type ScheduleCalculatorAutoAdvanceInput = CalculatorAutoAdvancePick & {
   /** Physical index of the auto step. */
   stepIndex: number;
-  /** Opens the final screen. */
-  setIsFinal: (value: boolean) => void;
-  /** Updates wizard step index. */
-  setStepIndex: (update: (index: number) => number) => void;
-};
+} & CalculatorStepAdvanceSetters;
 
 /**
  * Applies auto-advance after the motion delay.
@@ -51,15 +50,11 @@ export function runCalculatorAutoAdvance(
     input.setIsFinal(true);
     return;
   }
-  const next = resolveAdjacentVisibleStepIndex(
-    input.definition,
-    input.answers,
-    input.stepIndex,
-    1,
-  );
-  if (next === undefined) {
-    input.setIsFinal(true);
-    return;
-  }
-  input.setStepIndex(() => next);
+  advanceToNextVisibleStep({
+    flowDefinition: input.definition,
+    answers: input.answers,
+    stepIndex: input.stepIndex,
+    setIsFinal: input.setIsFinal,
+    setStepIndex: input.setStepIndex,
+  });
 }

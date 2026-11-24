@@ -8,7 +8,7 @@ updated: 2026-11-15
 owner: human
 related:
   - ../standards/runbooks.md
-  - ../decisions/ADR-0006-knowledge-memory-protocol.md
+  - ../adrs/ADR-0006-knowledge-memory-protocol.md
   - setup.md
   - troubleshooting.md
   - ../../AGENTS.md

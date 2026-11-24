@@ -6,7 +6,11 @@ import type {
   GroupDefinition,
   OptionDefinition,
 } from "../../contracts/calculator/flow";
-import { assertString, pathAtIndex } from "./parseFlowAssert";
+import {
+  assertString,
+  pathAtIndex,
+  requireFlowObject,
+} from "./parseFlowAssert";
 import { parseOption } from "./parseFlowOption";
 
 function validateOptionCounts(options: OptionDefinition[], path: string): void {
@@ -37,10 +41,7 @@ export function parseGroup(
   path: string,
   stepAdvance?: "auto" | "manual",
 ): GroupDefinition {
-  if (typeof raw !== "object" || raw === null) {
-    throw new Error(`${path} must be an object`);
-  }
-  const record = raw as Record<string, unknown>;
+  const record = requireFlowObject(raw, path);
   assertString(record["id"], `${path}.id`);
   const mode = record["mode"];
   if (mode !== "exclusive" && mode !== "multiple") {

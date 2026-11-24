@@ -10,7 +10,6 @@ applies_to: ["**"]
 related:
   - ../../TREE.md
   - ../../DESIGN-SYSTEM.md
-  - ../decisions/ADR-0003-src-layer-architecture.md
   - decisions.md
   - testing.md
 ---
@@ -63,7 +62,7 @@ not used.
 | Standard         | kebab-case, `id` = the name without `.md`                  | `docs/standards/naming.md`                                               |
 | Schema           | kebab-case, suffix `.schema.yaml` when it is a JSON schema | `docs/schemas/document.schema.yaml`, `docs/schemas/decision.schema.yaml` |
 | Doc template     | kebab-case, name matches registered `kind`                 | `docs/templates/decision.md`                                             |
-| Decision         | `ADR-NNNN-kebab-title.md`                                  | `docs/decisions/ADR-0001-naming.md`                                      |
+| Decision         | `ADR-NNNN-kebab-title.md`                                  | `docs/adrs/ADR-0006-knowledge-memory-protocol.md`                        |
 | Test             | the code file's name plus `.test.ts`, under `tests/`       | `tests/audit/designTokens.test.ts`                                       |
 
 Every repo `.md` file (except exemptions in `document.schema.yaml`) carries YAML

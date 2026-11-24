@@ -4,26 +4,14 @@
 
 import { useCallback } from "react";
 import type { FlowDefinition } from "@/contracts/calculator/flow";
-import type { FlowAnswers } from "@/contracts/calculator/answers";
 import { cleanEmptyQuantitySelections } from "@/contracts/calculator/cleanEmptyQuantities";
 import { applyQuantityGroupSelection } from "./calculatorFlowExclusiveQuantity";
 import { omitNumberKey, omitStringKey } from "./calculatorFlowOmitKeys";
 import type { FlowViewModel } from "@/contracts/calculator/viewModels";
+import type { CalculatorFlowAnswerState } from "../state/calculatorFlowTypes";
 
 /** Active wizard step, or null before a branch is chosen. */
 export type CalculatorFlowCurrentStep = FlowViewModel["steps"][number] | null;
-
-/** Shared answer and quantity state setters used by flow answer hooks. */
-export type CalculatorFlowAnswerState = {
-  /** Replaces calculator answers from a previous-state updater. */
-  setAnswers: (update: (prev: FlowAnswers) => FlowAnswers) => void;
-  /** Replaces quantity draft strings from a previous-state updater. */
-  setQuantityValues: (
-    update: (prev: Record<string, string>) => Record<string, string>,
-  ) => void;
-  /** Syncs prompt answers after a selection or quantity change. */
-  syncPromptAnswers: (next: FlowAnswers) => FlowAnswers;
-};
 
 type QuantityHookInput = CalculatorFlowAnswerState & {
   currentStep: CalculatorFlowCurrentStep;

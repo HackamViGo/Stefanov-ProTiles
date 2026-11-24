@@ -16,7 +16,7 @@ content/*.json  →  src/logic/loadXPage  →  page.tsx  →  XPageTemplate  →
 
 ## New route
 
-`app/x/page.tsx` + `XPageTemplate` + `loadXPage` + `content/x.json`
+`app/<slug>/page.tsx` + `XPageTemplate` + `loadXPage` + JSON under `content/<slug>/`
 
 ## Test
 

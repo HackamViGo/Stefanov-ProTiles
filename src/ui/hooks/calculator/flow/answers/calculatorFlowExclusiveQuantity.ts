@@ -3,10 +3,11 @@
  */
 
 import type { FlowDefinition } from "@/contracts/calculator/flow";
-import type { FlowAnswers } from "@/contracts/calculator/answers";
 import {
   applyExclusiveQuantity,
   applyMultipleQuantity,
+  type QuantityPatchInput,
+  type QuantityPatchResult,
 } from "./calculatorFlowQuantityGroupModes";
 
 function findGroupForOption(
@@ -29,15 +30,9 @@ function findGroupForOption(
  * @param input - Flow context and parsed quantity.
  * @returns Patched quantities and selected map.
  */
-export function applyQuantityGroupSelection(input: {
-  flowDefinition: FlowDefinition | null;
-  stepIndex: number | undefined;
-  optionId: string;
-  quantities: FlowAnswers["quantities"];
-  selected: FlowAnswers["selected"];
-  markSelectedOnly: boolean;
-  parsed: number;
-}): Pick<FlowAnswers, "quantities" | "selected"> {
+export function applyQuantityGroupSelection(
+  input: QuantityPatchInput,
+): QuantityPatchResult {
   const group = findGroupForOption(
     input.flowDefinition,
     input.stepIndex,

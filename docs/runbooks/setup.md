@@ -14,7 +14,7 @@ related:
   - deployment.md
   - troubleshooting.md
   - knowledge-memory-backup.md
-  - ../decisions/ADR-0006-knowledge-memory-protocol.md
+  - ../adrs/ADR-0006-knowledge-memory-protocol.md
   - ../../SECURITY.md
 ---
 
@@ -107,8 +107,8 @@ Recommended workspace settings: format on save, ESLint fixes on save,
 
 Tracked agent entry points: [`AGENTS.md`](../../AGENTS.md),
 [`.cursorrules`](../../.cursorrules), and architecture docs under
-`docs/decisions/` (including
-[ADR-0006](../decisions/ADR-0006-knowledge-memory-protocol.md)). Cursor **hook
+`docs/adrs/` (including
+[ADR-0006](../adrs/ADR-0006-knowledge-memory-protocol.md)). Cursor **hook
 sources** (archived manifests) live under
 [`scripts/archive/cursor-hooks/`](../../scripts/archive/cursor-hooks/README.md);
 runtime hooks are tracked under `.cursor/hooks*`. Full `.cursor/skills` and

@@ -3,13 +3,98 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { emptyFlowAnswers } from "../../../src/contracts/calculator/answers";
+import {
+  emptyFlowAnswers,
+  type FlowAnswers,
+} from "../../../src/contracts/calculator/answers";
 import { estimateFlow } from "../../../src/contracts/calculator/estimateFlow";
+import { formatMinorEur } from "../../../src/contracts/calculator/formatMinorEur";
+import type { Estimate } from "../../../src/contracts/calculator/estimateFlowTypes";
+import type { BranchId } from "../../../src/contracts/calculator/flow";
+import { loadBranchEstimateContext } from "../../../src/logic/calculator/loadBranchEstimateContext";
 import {
   bathroomAnswers,
   loadBathroomHarness,
   withBathroomAnswers,
 } from "./bathroomFlowHarness";
+
+type BranchPriceScenario = {
+  branchId: BranchId;
+  answers: FlowAnswers;
+  expectedCountingLines: number;
+};
+
+function expectLinesToReconcileWithTotal(estimate: Estimate): void {
+  const countingLines = estimate.lines.filter(
+    (line) => line.amountMinor !== undefined && line.amountMinor > 0,
+  );
+  const lineTotal = countingLines.reduce(
+    (sum, line) => sum + (line.amountMinor ?? 0),
+    0,
+  );
+  expect(lineTotal).toBe(estimate.totalMinor);
+  for (const line of countingLines) {
+    expect(line.priceLabelBg).toContain(formatMinorEur(line.amountMinor ?? 0));
+  }
+  if (estimate.totalMinor > 0) {
+    expect(estimate.totalLabelBg).toContain(
+      formatMinorEur(estimate.totalMinor),
+    );
+  }
+}
+
+function interiorPriceAnswers(): FlowAnswers {
+  const answers = emptyFlowAnswers();
+  answers.selected["tileFormat"] = ["formatT04"];
+  answers.quantities["formatT04"] = 10;
+  answers.selected["layingPattern"] = ["layDiagonal"];
+  return answers;
+}
+
+function exteriorPriceAnswers(): FlowAnswers {
+  const answers = emptyFlowAnswers();
+  answers.selected["material"] = ["tiles"];
+  answers.selected["areaMeasureTiles"] = ["areaTiles"];
+  answers.quantities["areaTiles"] = 10;
+  return answers;
+}
+
+function staircasePriceAnswers(): FlowAnswers {
+  const answers = emptyFlowAnswers();
+  answers.selected["materialType"] = ["tile"];
+  answers.selected["measures"] = ["treadCount", "treadWidth"];
+  answers.selected["shape"] = ["curved"];
+  answers.quantities["treadCount"] = 14;
+  answers.quantities["treadWidth"] = 80;
+  return answers;
+}
+
+const branchPriceScenarios: BranchPriceScenario[] = [
+  {
+    branchId: "bathroom",
+    answers: withBathroomAnswers((draft) => {
+      draft.selected["developedBand"] = ["bandSmall"];
+      draft.selected["demolitionItems"] = ["demolishWalls"];
+      draft.quantities["demolishWalls"] = 4;
+    }),
+    expectedCountingLines: 2,
+  },
+  {
+    branchId: "interior",
+    answers: interiorPriceAnswers(),
+    expectedCountingLines: 1,
+  },
+  {
+    branchId: "exterior",
+    answers: exteriorPriceAnswers(),
+    expectedCountingLines: 0,
+  },
+  {
+    branchId: "staircase",
+    answers: staircasePriceAnswers(),
+    expectedCountingLines: 2,
+  },
+];
 
 describe("estimateFlow bathroom", () => {
   const { flow, catalog, labels } = loadBathroomHarness();
@@ -84,4 +169,20 @@ describe("estimateFlow bathroom", () => {
     expect(escapeLine?.badge).toBe("inspection");
     expect(escapeLine?.group).toBe("after");
   });
+});
+
+describe("estimateFlow branch price consistency", () => {
+  it.each(branchPriceScenarios)(
+    "reconciles $branchId line prices with the total",
+    ({ branchId, answers, expectedCountingLines }) => {
+      const { catalog, flow, labels } = loadBranchEstimateContext(branchId);
+      const estimate = estimateFlow(flow, catalog, labels, answers);
+      const countingLines = estimate.lines.filter(
+        (line) => line.amountMinor !== undefined && line.amountMinor > 0,
+      );
+
+      expect(countingLines).toHaveLength(expectedCountingLines);
+      expectLinesToReconcileWithTotal(estimate);
+    },
+  );
 });

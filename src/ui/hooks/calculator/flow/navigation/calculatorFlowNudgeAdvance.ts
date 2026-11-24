@@ -21,6 +21,13 @@ export function findBlockingNudge(input: {
   answers: FlowAnswers;
   consumedGroupIds: Record<string, true>;
 }): StepNudgeGroup | undefined {
+  const escape = input.step.escape;
+  if (
+    escape?.effect === "skip_to_final" &&
+    input.answers.escapes.includes(escape.id)
+  ) {
+    return undefined;
+  }
   for (const nudge of input.nudges) {
     const group = input.step.groups.find((entry) => entry.id === nudge.groupId);
     if (group === undefined) {

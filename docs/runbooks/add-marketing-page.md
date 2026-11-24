@@ -9,7 +9,6 @@ owner: human
 related:
   - ../templates/runbook.md
   - ../standards/contributing.md
-  - ../decisions/ADR-0003-src-layer-architecture.md
   - ../../ARCHITECTURE.md
   - ../../TREE.md
 ---
@@ -18,8 +17,7 @@ related:
 
 One new public App Router page that follows the Data → Logic → Template → Page
 pattern. Folder placement for Logic and UI:
-[ADR-0003](../decisions/ADR-0003-src-layer-architecture.md) (`site/` vs
-`shared/` vs `<slug>/`).
+[ARCHITECTURE.md](../../ARCHITECTURE.md) (`site/` vs `shared/` vs `<slug>/`).
 
 ## When
 
@@ -27,10 +25,10 @@ You need a new URL in the marketing site (not an API route).
 
 ## Prerequisites
 
-- Route path chosen (kebab-case folder under `src/app/`, e.g. `/warranty` →
-  `src/app/warranty/page.tsx`).
+- Route path chosen (kebab-case folder under `src/app/`, e.g. `/about-us` →
+  `src/app/<slug>/page.tsx`).
 - Copy available or stubbed in JSON under `content/<slug>/` (nine-folder layout
-  per [ADR-0002](../decisions/ADR-0002-content-layer-folder-layout.md)).
+  per [ARCHITECTURE.md](../../ARCHITECTURE.md) Data conventions).
 - You know whether the page uses **`PageHero`** (typical) or a custom layout
   (e.g. home uses `Hero` only on `/`).
 
@@ -50,14 +48,14 @@ A new **top-level** public slug must touch every shared registry in one change
    `ui.routes["/<path>"]` → `src/app/<path>/page.tsx` (use `"/"` only for
    `home`).
 4. A tenth top-level folder under `content/` requires an architecture decision
-   per [ADR-0003](../decisions/ADR-0003-src-layer-architecture.md) consequences.
+   per [ARCHITECTURE.md](../../ARCHITECTURE.md) (eight page slugs + `site/`).
 
 ### 2. Data (`content/`)
 
 At minimum for a standard inner page:
 
 1. Add hero copy (under the owning route folder or shared hero index per
-   ADR-0002).
+   ARCHITECTURE.md).
 2. Add a **`documentTitles`** entry in
    [`content/site/site-meta.json`](../../content/site/site-meta.json) (Bulgarian
    tab title).
@@ -101,7 +99,7 @@ use scoped localize audits.
    page sections.
 2. **`WarrantyPageTemplate`** under `src/ui/components/templates/<slug>/` —
    arranges organisms; no `load*` calls; no Bulgarian literals.
-3. **`src/app/warranty/page.tsx`** — target ≤ ~60 lines:
+3. **`src/app/<slug>/page.tsx`** — target ≤ ~60 lines:
    - `generateMetadata()` → `loadDocumentTitle("<slug>")` (see
      [`about-us/page.tsx`](../../src/app/about-us/page.tsx)).
    - Default export renders `<WarrantyPageTemplate {...loadWarrantyPage()} />`.

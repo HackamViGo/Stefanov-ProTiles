@@ -6,11 +6,13 @@ import { useCallback } from "react";
 import type { BranchId, FlowDefinition } from "@/contracts/calculator/flow";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
 import { runCalculatorGroupSelect } from "./calculatorFlowSelectAdvance";
+import { applyCalculatorEscapeSelection } from "./calculatorFlowEscapeSelection";
+import { clearStepQuantityFieldStrings } from "./calculatorFlowClearQuantityFields";
 import {
-  type CalculatorFlowAnswerState,
   type CalculatorFlowCurrentStep,
   useCalculatorFlowQuantity,
 } from "./useCalculatorFlowQuantity";
+import type { CalculatorFlowAnswerState } from "../state/calculatorFlowTypes";
 import type { CalculatorAutoAdvancePick } from "../navigation/calculatorAutoAdvanceSchedule";
 
 type FlowAnswersHookInput = CalculatorFlowAnswerState & {
@@ -61,12 +63,29 @@ export function useCalculatorFlowAnswers(input: FlowAnswersHookInput) {
 
   const triggerEscape = useCallback(
     (escapeId: string) => {
-      input.setAnswers((prev) => {
-        const escapes = prev.escapes.includes(escapeId)
-          ? prev.escapes.filter((id) => id !== escapeId)
-          : [...prev.escapes, escapeId];
-        return { ...prev, escapes };
-      });
+      const stepIndex = input.currentStep?.index;
+      const flowDefinition = input.flowDefinition;
+      const step =
+        stepIndex === undefined ? undefined : flowDefinition?.steps[stepIndex];
+      if (
+        stepIndex !== undefined &&
+        flowDefinition !== null &&
+        step?.escape?.effect === "skip_to_final"
+      ) {
+        input.setQuantityValues((prev) =>
+          clearStepQuantityFieldStrings(flowDefinition, stepIndex, prev),
+        );
+      }
+      if (step === undefined) {
+        return;
+      }
+      input.setAnswers((prev) =>
+        applyCalculatorEscapeSelection({
+          answers: prev,
+          step,
+          escapeId,
+        }),
+      );
     },
     [input],
   );

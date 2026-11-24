@@ -9,6 +9,7 @@ import {
   flowAnswers,
   makeFlow,
   routesToFinalExclusiveStep,
+  skipToFinalEscapeFirstStep,
 } from "./fixtures";
 
 describe("finalOfferEmptyMessageBg", () => {
@@ -23,6 +24,20 @@ describe("finalOfferEmptyMessageBg", () => {
     expect(
       finalOfferEmptyMessageBg({
         flow,
+        answers,
+        showEmptySlot: true,
+        emptyOfferBg: copy.emptyOfferBg,
+        priorityOfferBg: copy.priorityOfferBg,
+      }),
+    ).toBe(copy.priorityOfferBg);
+  });
+
+  it("shows priority copy when an escape skips to final", () => {
+    const skipFlow = makeFlow([skipToFinalEscapeFirstStep()]);
+    const answers = flowAnswers({ escapes: ["skip"] });
+    expect(
+      finalOfferEmptyMessageBg({
+        flow: skipFlow,
         answers,
         showEmptySlot: true,
         emptyOfferBg: copy.emptyOfferBg,

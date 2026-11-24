@@ -2,7 +2,7 @@
  * @file selectable calculator option control.
  */
 
-import type { ReactElement, ReactNode } from "react";
+import type { MouseEvent, ReactElement, ReactNode } from "react";
 
 /**
  * Raw button used for calculator choice and toggle cards.
@@ -11,7 +11,7 @@ import type { ReactElement, ReactNode } from "react";
  */
 export function OptionButton(props: {
   children: ReactNode;
-  onClick: () => void;
+  onClick: (event: MouseEvent<HTMLButtonElement>) => void;
   mode: "action" | "toggle" | "radio";
   selected?: boolean;
   disabled?: boolean;

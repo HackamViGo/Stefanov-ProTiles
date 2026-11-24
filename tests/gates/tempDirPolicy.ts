@@ -35,8 +35,6 @@ export const TEMP_DIR_POLICY_F1_ALLOWLIST = new Set([
  */
 export const TEMP_DIR_POLICY_DOCUMENTED_NON_TEST_VIOLATIONS: readonly string[] =
   [
-    "reports/guardrail-revision-3-2026-11-16.md: contains mkdtempSync",
-    "reports/guardrail-revision-3-2026-11-16.md: contains tmpdir(",
     'scripts/audit/final-verify.sh: contains "/tmp/',
     'scripts/gates/resolvePlaywrightBrowsersPath.ts: contains "/tmp/',
   ];

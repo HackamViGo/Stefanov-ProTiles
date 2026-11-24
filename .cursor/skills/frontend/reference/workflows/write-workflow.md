@@ -6,7 +6,7 @@ Use for new functionality, refactor, porting, or moving components. Do not jump 
 
 1. Open the tree: `content/`, `src/app/`, `src/ui/components/{atoms,molecules,organisms,templates}/`, `src/logic/`, `src/ui/hooks/`, `src/ui/CSS/`.
 2. Confirm where Data / Logic / UI / Page live in **this** repo (names may vary slightly — find equivalents).
-3. Run `.cursor/skills/frontend/scripts/check-structure.sh` from the repo root (if folders are missing, record what is missing before you write).
+3. Run `.cursor/skills/frontend/scripts/check-structure.sh` from the repo root (verifies `content/`, `src/app/`, component levels, `src/logic/`, hooks, CSS; if folders are missing, record what is missing before you write).
 
 ## 2. Trace the business path (atom → page or reverse)
 

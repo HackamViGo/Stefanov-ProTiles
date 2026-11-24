@@ -64,6 +64,7 @@ function QuantityCard(props: {
   option: OptionViewModel;
   value: string;
   selected: boolean;
+  exclusive: boolean;
   quantityErrorBg: string;
   requiredErrorBg?: string;
   onChange: (value: string | null) => void;
@@ -71,6 +72,7 @@ function QuantityCard(props: {
   const fieldId = `calculator-qty-${props.option.id}`;
   const wrapRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const focusOnSelectRef = useRef(false);
   const parsed = Number.parseFloat(props.value);
   const invalid =
     props.selected &&
@@ -78,8 +80,13 @@ function QuantityCard(props: {
     (!Number.isFinite(parsed) || parsed <= 0);
 
   useEffect(() => {
-    if (props.selected) {
+    if (!props.selected) {
+      focusOnSelectRef.current = false;
+      return;
+    }
+    if (focusOnSelectRef.current) {
       inputRef.current?.focus();
+      focusOnSelectRef.current = false;
     }
   }, [props.selected]);
 
@@ -105,16 +112,19 @@ function QuantityCard(props: {
       data-calculator-qty-wrap={props.option.id}
     >
       <OptionButton
-        mode="toggle"
+        mode={props.exclusive ? "radio" : "toggle"}
         selected={props.selected}
         ariaExpanded={props.selected}
         ariaControls={fieldId}
-        onClick={() => {
-          if (props.selected) {
+        onClick={(event) => {
+          focusOnSelectRef.current = event.detail > 0;
+          if (props.selected && !props.exclusive) {
             props.onChange(null);
             return;
           }
-          props.onChange(props.value);
+          if (!props.selected) {
+            props.onChange(props.value);
+          }
         }}
       >
         <span className="calculator-option__main">
@@ -185,6 +195,7 @@ export function CalculatorQuantityCards(props: {
         key={option.id}
         option={option}
         selected={selected}
+        exclusive={props.group.mode === "exclusive"}
         value={props.quantityValues[option.id] ?? ""}
         quantityErrorBg={props.quantityErrorBg}
         {...(requiredErrorBg !== undefined ? { requiredErrorBg } : {})}

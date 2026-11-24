@@ -11,7 +11,7 @@ related:
   - ../../ARCHITECTURE.md
   - ../../TREE.md
   - ../../SECURITY.md
-  - ../decisions/ADR-0003-src-layer-architecture.md
+  - ../../ARCHITECTURE.md
   - ../runbooks/setup.md
 ---
 

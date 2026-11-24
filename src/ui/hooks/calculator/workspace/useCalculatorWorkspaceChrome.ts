@@ -19,8 +19,6 @@ import { useOfferBarPanelInView } from "@/ui/hooks/calculator/workspace/useOffer
 
 type WorkspaceChromeProps = CalculatorPageViewModel & {
   initialBranch?: BranchId;
-  backLabelBg: string;
-  nextLabelBg: string;
 };
 
 /**
@@ -49,8 +47,8 @@ export function useCalculatorWorkspaceChrome(props: WorkspaceChromeProps) {
     ...(props.initialBranch !== undefined
       ? { initialBranch: props.initialBranch }
       : {}),
-    backLabelBg: props.backLabelBg,
-    nextLabelBg: props.nextLabelBg,
+    backLabelBg: props.copy.backLabelBg,
+    nextLabelBg: props.copy.nextLabelBg,
     stepProgressAnnounceBg: props.copy.stepProgressAnnounceBg,
   });
 

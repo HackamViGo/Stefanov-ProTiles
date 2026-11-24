@@ -16,8 +16,7 @@ cd Stefanov-ProTiles
 
 Architecture uses strict **Data** (`content/`), **Logic** (`src/logic/`),
 **Contracts** (`src/contracts/`), and **UI** (`src/ui/`, `src/app/`) columns.
-See [ARCHITECTURE.md](ARCHITECTURE.md) and
-[ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md). Naming rules:
+See [ARCHITECTURE.md](ARCHITECTURE.md). Naming rules:
 [docs/standards/naming.md](docs/standards/naming.md#repository-identity).
 
 ## Quick start
@@ -35,7 +34,7 @@ pnpm dev
 Open [http://localhost:3000](http://localhost:3000).
 
 **Fresh clone:** product code and Husky ship in git; local-only trees
-(`.cursor/`, `.USER/`, `docs/plan/archive/`, …) do not. See
+(`.cursor/`, `.USER/`, …) do not. See
 [AGENTS.md](AGENTS.md) (Clone reproducibility) and
 [docs/runbooks/setup.md](docs/runbooks/setup.md) (agent directories).
 

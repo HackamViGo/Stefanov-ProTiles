@@ -10,10 +10,7 @@ applies_to: ["public/**", "content/**"]
 related:
   - agent-reference-ui-architecture.md
   - content-guide.md
-  - ../decisions/ADR-0004-raster-images-avif-only.md
   - ../runbooks/projects-gallery-media.md
-  - ../plan/projects-three-layer-gallery.md
-  - ../plan/product-backlog.md
   - ../runbooks/troubleshooting.md
 ---
 
@@ -35,7 +32,8 @@ JSON fields such as `photoSrc` use **site-root paths**:
 "photoSrc": "/media/hero-luxury-bathroom-tiles.avif"
 ```
 
-The file on disk is `public/media/hero-luxury-bathroom-tiles.avif`.
+The file on disk is `public/media/hero-luxury-bathroom-tiles.jpg` (legacy; new
+product photos use `.avif` under `public/media/`).
 
 **Keep paths local.** The UI uses `next/image` in components like `Hero`,
 `ServiceCard`, and `ProcessSection`. [`next.config.ts`](../../next.config.ts)
@@ -46,7 +44,7 @@ build/runtime until configuration is added deliberately.
 
 **Product photos** (hero, cards, gallery, story imagery): **AVIF only** in
 `public/media/` — see
-[ADR-0004](../decisions/ADR-0004-raster-images-avif-only.md). Masters are
+AVIF-only product rasters (this guide). Masters are
 prepared under `~/Work/AVIF/` before import.
 
 **Icons:** **SVG** (inline or `.svg` in `public/`). Small legacy PNG UI assets
@@ -73,12 +71,12 @@ Registered collections:
 
 Optional **`cover.avif`** is the strip cover and is omitted from the masonry
 grid; otherwise the first sorted filename is the cover. Only **`.avif`** files
-count ([ADR-0004](../decisions/ADR-0004-raster-images-avif-only.md)).
+count (AVIF policy in this guide).
 
 A manifest row without AVIF on disk does not render on `/projects`.
 **`/projects/<slug>`** is listed at build time via `generateStaticParams` when
 the folder has at least one AVIF; HTML remains dynamically rendered per
-[ADR-0005](../decisions/ADR-0005-nonce-csp-dynamic-rendering.md).
+[ARCHITECTURE.md](../../ARCHITECTURE.md) (Rendering and CSP).
 
 Home teaser cards remain in
 [`content/projects/projects.json`](../../content/projects/projects.json) until
@@ -102,8 +100,7 @@ After adding a file, update the matching `photoSrc` (or equivalent) in
 ## Alt text
 
 `photoAlt` (and similar) strings live in JSON beside `photoSrc`. Write them in
-Bulgarian for this site ([product-backlog.md](../plan/product-backlog.md) —
-Bulgarian only (decided)).
+Bulgarian for this site (see [content-guide.md](content-guide.md)).
 
 ## Do not delete casually
 

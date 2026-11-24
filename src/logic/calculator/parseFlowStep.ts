@@ -3,7 +3,11 @@
  */
 
 import type { StepDefinition } from "../../contracts/calculator/flow";
-import { assertString, pathAtIndex } from "./parseFlowAssert";
+import {
+  assertString,
+  pathAtIndex,
+  requireFlowObject,
+} from "./parseFlowAssert";
 import { parseGroup } from "./parseFlowGroup";
 import { parseStepEscape } from "./parseFlowEscape";
 import { parseStepPrompt } from "./parseFlowPrompt";
@@ -93,10 +97,7 @@ function applyEscapeAndPrompt(
  * @throws {Error} When advance, groups, or auto-advance shape is invalid.
  */
 export function parseStep(raw: unknown, path: string): StepDefinition {
-  if (typeof raw !== "object" || raw === null) {
-    throw new Error(`${path} must be an object`);
-  }
-  const record = raw as Record<string, unknown>;
+  const record = requireFlowObject(raw, path);
   assertString(record["id"], `${path}.id`);
   assertString(record["questionBg"], `${path}.questionBg`);
   const advance = readStepAdvance(record, path);
