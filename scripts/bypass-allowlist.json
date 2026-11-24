@@ -13,12 +13,6 @@
       "line": 31,
       "kind": "eslint-disable-next-line",
       "note": "category PNG from public/media/categories"
-    },
-    {
-      "file": "reports/owner-actions/010-agent-safeguard-path-patterns.md",
-      "line": 33,
-      "kind": "prettier-ignore",
-      "note": "owner-action sample keeps literal prettier-ignore fence for copy-paste"
     }
   ],
   "secretAllowlist": [
