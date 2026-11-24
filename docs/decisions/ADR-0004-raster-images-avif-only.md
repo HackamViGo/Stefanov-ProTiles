@@ -2,7 +2,7 @@
 kind: decision
 id: ADR-0004
 title: "Raster product images — AVIF only in the repository"
-status: active
+status: deprecated
 created: 2026-11-11
 updated: 2026-11-15
 owner: human
@@ -12,6 +12,8 @@ related:
   - ../runbooks/projects-gallery-media.md
   - ../plan/projects-three-layer-gallery.md
 ---
+
+DEPRECATED - DO NOT USE AS A SOURCE OF TRUTH. Current rules: ARCHITECTURE.md.
 
 ## Raster product images — AVIF only in the repository
 

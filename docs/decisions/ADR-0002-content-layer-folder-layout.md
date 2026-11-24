@@ -2,7 +2,7 @@
 kind: decision
 id: ADR-0002
 title: "Content layer — nine folders, page ownership, cross-page whitelist"
-status: active
+status: deprecated
 created: 2026-11-09
 updated: 2026-11-15
 owner: human
@@ -12,6 +12,8 @@ related:
   - ../guides/content-guide.md
   - ../../content/cross-page-whitelist.yaml
 ---
+
+DEPRECATED - DO NOT USE AS A SOURCE OF TRUTH. Current rules: ARCHITECTURE.md.
 
 ## Content layer — nine folders, page ownership, cross-page whitelist
 

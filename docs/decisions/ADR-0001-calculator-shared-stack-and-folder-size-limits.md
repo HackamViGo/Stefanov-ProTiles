@@ -2,7 +2,7 @@
 kind: decision
 id: ADR-0001
 title: "Calculator shared stack and folder-scoped size limits"
-status: active
+status: deprecated
 created: 2026-11-08
 updated: 2026-11-15
 owner: human
@@ -15,6 +15,8 @@ related:
   - ../plan/calculator-shared-stack-optimization-plan.md
   - ../plan/calculator-shared-stack-optimization-checklist.md
 ---
+
+DEPRECATED - DO NOT USE AS A SOURCE OF TRUTH. Current rules: ARCHITECTURE.md.
 
 ## Calculator shared stack and folder-scoped size limits
 

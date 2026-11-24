@@ -2,7 +2,7 @@
 kind: decision
 id: ADR-0005
 title: "Per-request CSP nonces via proxy — all public routes dynamic"
-status: active
+status: deprecated
 created: 2026-11-14
 updated: 2026-11-14
 owner: human
@@ -13,6 +13,8 @@ related:
   - ../../ARCHITECTURE.md
   - ../standards/testing.md
 ---
+
+DEPRECATED - DO NOT USE AS A SOURCE OF TRUTH. Current rules: ARCHITECTURE.md.
 
 ## Per-request CSP nonces via proxy — all public routes dynamic
 

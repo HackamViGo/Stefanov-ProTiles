@@ -2,7 +2,7 @@
 kind: decision
 id: ADR-0003
 title: "src/ layer architecture — slugs, site, shared, and exceptions"
-status: active
+status: deprecated
 created: 2026-11-10
 updated: 2026-11-15
 owner: human
@@ -21,6 +21,8 @@ related:
   - ../standards/secrets.md
   - ../standards/testing.md
 ---
+
+DEPRECATED - DO NOT USE AS A SOURCE OF TRUTH. Current rules: ARCHITECTURE.md.
 
 ## src/ layer architecture — slugs, site, shared, and exceptions
 
