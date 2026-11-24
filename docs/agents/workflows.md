@@ -2,17 +2,16 @@
 
 How Cursor agents should combine **tracked policy** (`AGENTS.md`), **Matt
 Pocock skills** (`.agents/skills/`, local), and **repo-only Cursor skills**
-(`.cursor/skills/`, mostly local). Duplicate Superpowers skills are archived at
-`.cursor/skills/_archive-superpowers-matt-duplicates/`. Matt skills read runtime
+(`.cursor/skills/`, mostly local). Matt skills read runtime
 config from `docs/agents/*`.
 
 ## Skill locations
 
-| Tree              | Role                                                                                                                                                  | Git                        |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| `.cursor/skills/` | Active: `frontend`, `knowledge-memory-mcp`, `when-missing-stack-info`, ship (`deploy-to-vercel`, …). Archive: `_archive-superpowers-matt-duplicates/` | Ignored except `frontend/` |
-| `.agents/skills/` | Matt factory (`to-spec`, `triage`, `implement-spec`, `code-review`, …)                                                                                | Ignored                    |
-| `docs/agents/`    | Issue tracker, triage labels, domain consumer rules, **this file**                                                                                    | Tracked                    |
+| Tree              | Role                                                                                                | Git                        |
+| ----------------- | --------------------------------------------------------------------------------------------------- | -------------------------- |
+| `.cursor/skills/` | Active: `frontend`, `knowledge-memory-mcp`, `when-missing-stack-info`, ship (`deploy-to-vercel`, …) | Ignored except `frontend/` |
+| `.agents/skills/` | Matt factory (`to-spec`, `triage`, `implement-spec`, `code-review`, …)                              | Ignored                    |
+| `docs/agents/`    | Issue tracker, triage labels, domain consumer rules, **this file**                                  | Tracked                    |
 
 Fresh clone: read `AGENTS.md` and `docs/agents/*`; bootstrap local trees per
 `docs/runbooks/setup.md`.
