@@ -45,12 +45,6 @@
       "line": 38,
       "kind": "secret-aws",
       "note": "allowlist positive fixture documents EXAMPLE key with note requirement"
-    },
-    {
-      "file": "docs/reports/guardrails-post-refactor.md",
-      "line": 594,
-      "kind": "secret-aws",
-      "note": "historical report quotes EXAMPLE key evidence from secrets scan fixture"
     }
   ]
 }
