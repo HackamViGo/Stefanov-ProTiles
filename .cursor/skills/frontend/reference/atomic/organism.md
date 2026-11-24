@@ -24,13 +24,13 @@ Unsure molecule vs organism? Apply the boundary below.
 
 This is the only place it is written down. `molecule.md` only points here.
 
-| If the component…                                                                                                    | Level    |
-| -------------------------------------------------------------------------------------------------------------------- | -------- |
-| has at most **one** local UI state (open, selected), no submit/fetch, and is not a full section with its own heading | molecule |
-| has submit, validation, or user `fetch` (mutation), not page JSON loading                                            | organism |
-| is a form with more than one field managed together                                                                  | organism |
-| has more than one independent state                                                                                  | organism |
-| is a full section with its own heading and content                                                                   | organism |
+| If the component…                                                                                                                           | Level    |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| has at most **one** local UI state (open, selected), no submit, validation, or user `fetch`, and is not a full section with its own heading | molecule |
+| has submit, validation, or user `fetch` (mutation), not page JSON loading                                                                   | organism |
+| is a form with more than one field managed together                                                                                         | organism |
+| has more than one independent state                                                                                                         | organism |
+| is a full section with its own heading and content                                                                                          | organism |
 
 One field with label and error is a molecule. `ThemeMenu` (button + panel, one “open” state) is a molecule; theme value comes via props from the organism that uses the hook.
 
