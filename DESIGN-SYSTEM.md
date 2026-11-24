@@ -277,7 +277,8 @@ Grouped by folder under `src/ui/components/organisms/`.
 ## Templates and pages
 
 Templates arrange organisms only. Each public route’s `page.tsx` calls one Logic
-loader and spreads the result into one template (target ≤60 lines).
+loader and spreads the result into one template. Page and layout size caps:
+[ARCHITECTURE.md](ARCHITECTURE.md) and `.cursor/skills/frontend/` (`scan-red-flags.sh`).
 
 | Template                      | Route             | Main organisms                                                                          |
 | ----------------------------- | ----------------- | --------------------------------------------------------------------------------------- |
@@ -304,11 +305,9 @@ Hooks may call fetch/API; they must not import `src/logic/` or read `content/`.
 
 ## Adding or changing UI
 
-1. Classify the piece using the five levels (see local/gitignored
-
-   `.cursor/rules/architecture.mdc` when present; otherwise
-   [ARCHITECTURE.md](ARCHITECTURE.md) and
-   [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md)).
+1. Classify the piece using the five levels:
+   [`.cursor/skills/frontend/SKILL.md`](.cursor/skills/frontend/SKILL.md)
+   (`reference/atomic/*`) and [ARCHITECTURE.md](ARCHITECTURE.md) for imports/size.
 
 2. Reuse an existing atom or molecule before inventing a variant.
 3. Map visuals to semantic tokens; extend `themes.css` / `primitives.css` if a
@@ -317,6 +316,3 @@ Hooks may call fetch/API; they must not import `src/logic/` or read `content/`.
 
 4. Register new Data paths in `project.config.json` when copy moves to JSON.
 5. Run `pnpm run check` and design-token audit tests.
-
-When this document and the codebase disagree, **the codebase wins** until this
-file is updated deliberately.

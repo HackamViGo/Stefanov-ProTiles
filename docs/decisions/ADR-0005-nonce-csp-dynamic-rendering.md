@@ -10,7 +10,6 @@ related:
   - ../standards/decisions.md
   - ADR-0003-src-layer-architecture.md
   - ../../SECURITY.md
-  - ../../ARCHITECTURE.md
   - ../standards/testing.md
 ---
 

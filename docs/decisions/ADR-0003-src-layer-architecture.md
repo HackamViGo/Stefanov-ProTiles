@@ -11,7 +11,6 @@ related:
   - ADR-0002-content-layer-folder-layout.md
   - ADR-0005-nonce-csp-dynamic-rendering.md
   - ADR-0006-knowledge-memory-protocol.md
-  - ../../ARCHITECTURE.md
   - ../../TREE.md
   - ../guides/content-guide.md
   - ../runbooks/add-marketing-page.md
