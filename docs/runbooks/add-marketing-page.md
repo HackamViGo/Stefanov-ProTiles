@@ -25,8 +25,8 @@ You need a new URL in the marketing site (not an API route).
 
 ## Prerequisites
 
-- Route path chosen (kebab-case folder under `src/app/`, e.g. `/warranty` →
-  `src/app/warranty/page.tsx`).
+- Route path chosen (kebab-case folder under `src/app/`, e.g. `/about-us` →
+  `src/app/<slug>/page.tsx`).
 - Copy available or stubbed in JSON under `content/<slug>/` (nine-folder layout
   per [ARCHITECTURE.md](../../ARCHITECTURE.md) Data conventions).
 - You know whether the page uses **`PageHero`** (typical) or a custom layout
@@ -99,7 +99,7 @@ use scoped localize audits.
    page sections.
 2. **`WarrantyPageTemplate`** under `src/ui/components/templates/<slug>/` —
    arranges organisms; no `load*` calls; no Bulgarian literals.
-3. **`src/app/warranty/page.tsx`** — target ≤ ~60 lines:
+3. **`src/app/<slug>/page.tsx`** — target ≤ ~60 lines:
    - `generateMetadata()` → `loadDocumentTitle("<slug>")` (see
      [`about-us/page.tsx`](../../src/app/about-us/page.tsx)).
    - Default export renders `<WarrantyPageTemplate {...loadWarrantyPage()} />`.

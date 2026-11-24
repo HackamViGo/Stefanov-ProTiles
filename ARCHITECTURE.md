@@ -174,7 +174,7 @@ Roots use **`site/`**, **`shared/`**, and **`<slug>/`** under `src/logic/`.
 
 | Area            | Modules                                                                                                        | Reads                                               |
 | --------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Shared JSON IO  | `readContentJson.ts`, `listProjectGalleryImages.ts`                                                            | `content/` and `public/media/projects/`             |
+| Shared JSON IO  | `readContentJson.ts`, `listProjectGalleryImages.ts`                                                            | `content/`; `listProjectGalleryImages.ts`           |
 | Marketing pages | `load*Page.ts`, `parseHomeData.ts`, `parsePagesData.ts`, `assembleHomePageViewModel.ts`, `mapCatalogItems.ts`  | `content/{slug}/`, `content/site/`                  |
 | Pricing catalog | `loadPriceListPage.ts`, `loadPricingCatalog.ts`, `listPublicCatalogBySection.ts`, `formatCatalogLaborPrice.ts` | `content/site/list-of-prices.json`, price-list copy |
 | Inquiry         | `processInquiry.ts`, `readPublicContact.ts`, `loadInquiryCalculatorAppend.ts`                                  | Messages and config from Data; sends via server     |
@@ -242,8 +242,8 @@ component. The price-list page reads the catalog through Logic.
   belong in JSON).
 - `readContentJson` is imported only from Logic (`src/logic/**`), not from pages
   or components. Project gallery discovery also uses
-  `listProjectGalleryImages.ts` in `logic/shared/` (`fs` on
-  `public/media/projects/`).
+  `listProjectGalleryImages.ts` in `logic/shared/` (disk discovery for gallery
+  slugs; see `content/projects/` and `listProjectGalleryImages.ts`).
 
 ## Config and checks
 

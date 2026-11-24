@@ -32,7 +32,8 @@ JSON fields such as `photoSrc` use **site-root paths**:
 "photoSrc": "/media/hero-luxury-bathroom-tiles.avif"
 ```
 
-The file on disk is `public/media/hero-luxury-bathroom-tiles.avif`.
+The file on disk is `public/media/hero-luxury-bathroom-tiles.jpg` (legacy; new
+product photos use `.avif` under `public/media/`).
 
 **Keep paths local.** The UI uses `next/image` in components like `Hero`,
 `ServiceCard`, and `ProcessSection`. [`next.config.ts`](../../next.config.ts)

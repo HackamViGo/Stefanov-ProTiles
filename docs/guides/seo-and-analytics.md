@@ -55,8 +55,8 @@ labels). Keys must match
 
 | Feature                            | Status                                                              |
 | ---------------------------------- | ------------------------------------------------------------------- |
-| **`sitemap.xml`**                  | No `src/app/sitemap.ts` or static sitemap file                      |
-| **`robots.txt`**                   | No `src/app/robots.ts` or `public/robots.txt`                       |
+| **`sitemap.xml`**                  | No sitemap route in this repository                                 |
+| **`robots.txt`**                   | No robots route or static robots file in this repository            |
 | **Open Graph / Twitter cards**     | No `openGraph` or `twitter` fields in layout or page metadata       |
 | **JSON-LD / LocalBusiness schema** | Not present                                                         |
 | **Analytics**                      | No analytics script; track in GitHub Issues (cookie-less analytics) |
