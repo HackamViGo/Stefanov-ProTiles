@@ -58,7 +58,7 @@ describe("validate-frontmatter", () => {
   it("exempts README and AGENTS paths", () => {
     expect(isFrontmatterExempt("README.md")).toBe(true);
     expect(isFrontmatterExempt("AGENTS.md")).toBe(true);
-    expect(isFrontmatterExempt("MASTER_PROJECT_AUDIT_BACKLOG.md")).toBe(true);
+    expect(isFrontmatterExempt("docs/agents/workflows.md")).toBe(true);
     expect(isFrontmatterExempt("docs/plan/archive/foo.md")).toBe(true);
   });
 

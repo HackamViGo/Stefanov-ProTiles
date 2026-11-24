@@ -18,7 +18,6 @@ const DOCS_AGENTS = "docs/agents/";
  */
 export function isFrontmatterExempt(rel: string): boolean {
   if (rel === "AGENTS.md") return true;
-  if (rel === "MASTER_PROJECT_AUDIT_BACKLOG.md") return true;
   if (path.basename(rel) === "README.md") return true;
   if (rel === ".cursor" || rel.startsWith(".cursor/")) return true;
   if (rel === ".artefacts" || rel.startsWith(".artefacts/")) return true;
