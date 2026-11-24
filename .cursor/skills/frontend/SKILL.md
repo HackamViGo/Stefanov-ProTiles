@@ -30,7 +30,7 @@ Blueprint map only — not a mirror of `src/`.
 
 ## Decision protocol
 
-1. Run `scripts/find-existing.sh <keyword>`. If it exists, reuse or extend it.
+1. Run `.cursor/skills/frontend/scripts/find-existing.sh <keyword>`. If it exists, reuse or extend it.
 2. If nothing matches, but a blueprint file fits, copy its shape from that pattern.
 3. If neither exists, STOP and ask the owner ONE question: "No pattern for X. What should it be?"
 4. Never ask which component or token to use; look it up with `find-existing.sh`.
@@ -38,7 +38,9 @@ Blueprint map only — not a mirror of `src/`.
 ## Hard rules
 
 - Bulgarian copy only in `content/*.json`.
-- No `fs`, `content/` imports, `process.env`, or data `fetch` in components or hooks.
+- No `fs`, `content/` imports, or `process.env` in components or hooks. Page data
+  reads belong in `src/logic` loaders only; user mutations (e.g. form POST via
+  `fetch` in `useInquiryForm`) belong in `src/ui/hooks/`, not in components.
 - No `*PageBody*` under organisms, no component barrels, no organism importing an organism.
 - No new universal component with more than 5 props or variants before the third use.
 - Site CSS and TSX read semantic tokens only. Naming and tiers: [reference/tokens.md](reference/tokens.md).
@@ -77,7 +79,7 @@ A green script run is not evidence about appearance.
 
 The last todo closes only when all of these hold:
 
-1. The three scripts above are green.
+1. The four scripts in the Scripts table above are green.
 2. The result matches the layer and import direction in ARCHITECTURE.md.
 3. Visual check recorded exactly one state: `pass` (probe ran; issues empty or each explained); `n/a — <reason>` (diff only in `content/`, `src/logic/`, or `src/ui/hooks/`, and it touches no markup, types, or docs); `NOT VERIFIED — <reason>` (no browser tool, no dev server, or no route).
 4. The user explicitly approved the commit.
