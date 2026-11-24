@@ -41,5 +41,9 @@ describe("interior format step", () => {
     const estimate = estimateFlow(flow, catalog, labels, answers);
     const line = estimate.lines.find((row) => row.id === "formatT04");
     expect(line?.amountMinor).toBe(Math.round(3500 * 10 * 1.2));
+    expect(line?.priceLabelBg).toBe("420 €");
+    expect(line?.noteBg).toBe("10 m² × 42 € / m²");
+    expect(estimate.totalMinor).toBe(42_000);
+    expect(estimate.totalLabelBg).toBe("от 420 €");
   });
 });

@@ -2,10 +2,10 @@
  * @file prompt + nudge wiring for wizard Next.
  */
 
-import type { FlowDefinition } from "@/contracts/calculator/flow";
-import type { FlowAnswers } from "@/contracts/calculator/answers";
-import type { FlowViewModel } from "@/contracts/calculator/viewModels";
-import type { CalculatorWizardStateSetters } from "../state/calculatorFlowTypes";
+import {
+  pickCalculatorFlowStepContext,
+  type CalculatorFlowAdvanceInput,
+} from "../state/calculatorFlowTypes";
 import { useCalculatorAdvanceAttempt } from "../navigation/useCalculatorAdvanceAttempt";
 import { useCalculatorFlowPrompt } from "../navigation/useCalculatorFlowPrompt";
 import { useCalculatorFlowNudge } from "../navigation/useCalculatorFlowNudge";
@@ -16,32 +16,12 @@ import { useCalculatorFlowNudge } from "../navigation/useCalculatorFlowNudge";
  * @param input - Wizard step state and setters.
  * @returns Nudge flags and prompt advance helpers.
  */
-export function useCalculatorFlowAdvance(
-  input: {
-    stepIndex: number;
-    canGoNext: boolean;
-    flowDefinition: FlowDefinition | null;
-    currentStep: FlowViewModel["steps"][number] | null;
-    answers: FlowAnswers;
-    clearAdvanceTimer: () => void;
-  } & Pick<
-    CalculatorWizardStateSetters,
-    "setAnswers" | "setStepIndex" | "setIsFinal"
-  >,
-) {
+export function useCalculatorFlowAdvance(input: CalculatorFlowAdvanceInput) {
   const advanceAttempt = useCalculatorAdvanceAttempt(input.stepIndex);
-  const nudge = useCalculatorFlowNudge({
-    stepIndex: input.stepIndex,
-    flowDefinition: input.flowDefinition,
-    currentStep: input.currentStep,
-    answers: input.answers,
-  });
+  const stepContext = pickCalculatorFlowStepContext(input);
+  const nudge = useCalculatorFlowNudge(stepContext);
   const prompt = useCalculatorFlowPrompt({
-    stepIndex: input.stepIndex,
-    canGoNext: input.canGoNext,
-    flowDefinition: input.flowDefinition,
-    currentStep: input.currentStep,
-    answers: input.answers,
+    ...stepContext,
     shouldBlockAdvanceForNudge: nudge.shouldBlockAdvanceForNudge,
     markAttemptedAdvance: advanceAttempt.markAttemptedAdvance,
     setAnswers: input.setAnswers,

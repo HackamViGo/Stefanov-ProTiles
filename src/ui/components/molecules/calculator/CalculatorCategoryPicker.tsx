@@ -49,7 +49,14 @@ function CategoryIcon(props: {
  * @param props - Page copy and branch selection handler.
  */
 export function CalculatorCategoryPicker(props: {
-  copy: CalculatorPageViewModel["copy"];
+  copy: Pick<
+    CalculatorPageViewModel["copy"],
+    | "categories"
+    | "pickerLabelBg"
+    | "pickerDurationBg"
+    | "freeVisitHref"
+    | "freeVisitLabelBg"
+  >;
   onChooseAction: (branch: BranchId) => void;
 }): ReactElement {
   return (

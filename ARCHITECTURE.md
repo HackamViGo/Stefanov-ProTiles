@@ -206,12 +206,11 @@ snapshot, gitignored); ongoing policy is ADR-0001.
   price, `noteBg` shows `quantity × unit price` using `quantityTimesSeparator`
   from `content/site/pricing-display-labels.json`.
 - The final screen uses `useMediaQuery` at `(min-width: 1024px)`: static line
-  groups on desktop, collapsed accordions on mobile
-  (`calculatorFinalOfferPanel.tsx`, `groupLayout` / `accordionOpen`). Copy key
+  groups on desktop, collapsed accordions on mobile (`CalculatorOffer.tsx` and
+  `offerSummaryBody.tsx`, `groupLayout` / `accordionOpen`). Copy key
   `finalLayout` lives in `content/calculator/calculator-page.json`.
-
-Channel URLs for that screen:
-[calculator-contact-channels.md](docs/reference/calculator-contact-channels.md).
+- The final Offer exposes Inquiry and an optional Call action. The Call URL is
+  built by `src/contracts/calculator/contactChannelUrls.ts`.
 
 ## Data conventions
 

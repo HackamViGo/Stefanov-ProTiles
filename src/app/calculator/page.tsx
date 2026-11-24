@@ -37,7 +37,7 @@ export default async function CalculatorPage(
   return (
     <CalculatorPageTemplate
       {...page}
-      {...(category !== undefined ? { category } : {})}
+      {...(category !== undefined ? { initialBranch: category } : {})}
     />
   );
 }

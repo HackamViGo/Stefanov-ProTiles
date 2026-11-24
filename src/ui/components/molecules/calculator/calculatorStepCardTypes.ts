@@ -7,7 +7,7 @@ import type { FlowAnswers } from "@/contracts/calculator/answers";
 import type { FlowViewModel } from "@/contracts/calculator/viewModels";
 
 /** View model and handlers for the active calculator step card. */
-export type CalculatorStepProps = {
+export type CalculatorStepCardProps = {
   /** Active branch flow, including step count and final-step copy. */
   flow: FlowViewModel;
   /** Step currently on screen. */

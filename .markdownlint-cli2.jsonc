@@ -1,0 +1,8 @@
+{
+  // vscode-markdownlint reads this (David Anson cli2 stack). Gate still uses
+  // markdownlint-cli + .markdownlintignore until owner migrates lint:md.
+  // Rules: .markdownlint.json (unchanged).
+  "gitignore": ".gitignore",
+  "ignores": ["docs/agents/**"],
+  "globs": ["**/*.md", "#node_modules"],
+}

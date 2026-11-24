@@ -7,6 +7,7 @@ import type {
   StepNudgeGroup,
   StepVisibleWhen,
 } from "../../contracts/calculator/flow";
+import { requireFlowObject } from "./parseFlowAssert";
 
 /**
  * Reads required group ids from raw step JSON.
@@ -77,10 +78,7 @@ function readVisibleWhen(
   if (raw === undefined) {
     return undefined;
   }
-  if (typeof raw !== "object" || raw === null) {
-    throw new Error(`${stepId}.visibleWhen must be an object`);
-  }
-  const record = raw as Record<string, unknown>;
+  const record = requireFlowObject(raw, `${stepId}.visibleWhen`);
   if (typeof record["groupId"] !== "string" || record["groupId"].length === 0) {
     throw new Error(`${stepId}.visibleWhen.groupId is required`);
   }
@@ -101,10 +99,7 @@ function readVisibleWhen(
 }
 
 function readNudgeGroup(raw: unknown, path: string): StepNudgeGroup {
-  if (typeof raw !== "object" || raw === null) {
-    throw new Error(`${path} must be an object`);
-  }
-  const record = raw as Record<string, unknown>;
+  const record = requireFlowObject(raw, path);
   if (typeof record["groupId"] !== "string" || record["groupId"].length === 0) {
     throw new Error(`${path}.groupId is required`);
   }

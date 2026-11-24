@@ -13,6 +13,10 @@ import {
   type CalculatorAutoAdvancePick,
 } from "./calculatorAutoAdvanceSchedule";
 import {
+  advanceToNextVisibleStep,
+  type CalculatorStepAdvanceSetters,
+} from "./calculatorFlowStepAdvance";
+import {
   calculatorAutoAdvanceDelayMs,
   readPrefersReducedMotion,
 } from "../effects/calculatorFlowMotion";
@@ -74,13 +78,13 @@ export function useCalculatorAutoAdvance({
  *
  * @param input - Flow definition, answers, and state setters.
  */
-export function advanceCalculatorStep(input: {
-  flowDefinition: FlowDefinition;
-  answers: FlowAnswers;
-  stepIndex: number;
-  setIsFinal: (value: boolean) => void;
-  setStepIndex: (update: (index: number) => number) => void;
-}): void {
+export function advanceCalculatorStep(
+  input: {
+    flowDefinition: FlowDefinition;
+    answers: FlowAnswers;
+    stepIndex: number;
+  } & CalculatorStepAdvanceSetters,
+): void {
   if (selectionRequestsFinal(input.flowDefinition, input.answers)) {
     input.setIsFinal(true);
     return;
@@ -89,17 +93,7 @@ export function advanceCalculatorStep(input: {
     input.setIsFinal(true);
     return;
   }
-  const next = resolveAdjacentVisibleStepIndex(
-    input.flowDefinition,
-    input.answers,
-    input.stepIndex,
-    1,
-  );
-  if (next === undefined) {
-    input.setIsFinal(true);
-    return;
-  }
-  input.setStepIndex(() => next);
+  advanceToNextVisibleStep(input);
 }
 
 /**

@@ -18,6 +18,7 @@ import {
 } from "./estimateFlowMaterialize";
 import { materializePremiumCatalogLine } from "./estimateFlowTilePremium";
 import { scaleAmountMinor } from "./applyLaborRateFactor";
+import { formatPricedLineLabel } from "./estimateFlowPriceLabels";
 import { resolveStepLaborRateFactor } from "./stepLaborRateFactor";
 
 /** Mutable collection context while walking flow steps. */
@@ -151,12 +152,16 @@ type ResolvedCatalogLineInput = {
 
 function pushResolvedCatalogLine(input: ResolvedCatalogLineInput): void {
   const { ctx, option, item, multiplier, stepIndex, laborRateFactor } = input;
+  const effectiveUnitPriceMinor = scaleAmountMinor(
+    item.amountMinor,
+    laborRateFactor,
+  );
   let noteBg = buildQuantityNote(
     item.unit,
     multiplier,
     ctx.labels.units[item.unit],
-    item.amountMinor !== undefined
-      ? { labels: ctx.labels, unitPriceMinor: item.amountMinor }
+    effectiveUnitPriceMinor !== undefined
+      ? { labels: ctx.labels, unitPriceMinor: effectiveUnitPriceMinor }
       : undefined,
   );
   if (
@@ -180,6 +185,9 @@ function pushResolvedCatalogLine(input: ResolvedCatalogLineInput): void {
   const amountMinor = scaleAmountMinor(built.amountMinor, laborRateFactor);
   ctx.lines.push({
     ...built.line,
+    ...(amountMinor !== undefined
+      ? { priceLabelBg: formatPricedLineLabel(item, ctx.labels, amountMinor) }
+      : {}),
     stepIndex,
     ...(amountMinor !== undefined ? { amountMinor } : {}),
   });

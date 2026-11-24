@@ -4,6 +4,7 @@
 
 import type { ReactElement, ReactNode } from "react";
 import type { GroupViewModel } from "@/contracts/calculator/viewModels";
+import { useCalculatorRadioGroupKeyboard } from "@/ui/hooks/calculator/workspace/useCalculatorRadioGroupKeyboard";
 
 /**
  * Groups option cards with legend.
@@ -13,6 +14,7 @@ import type { GroupViewModel } from "@/contracts/calculator/viewModels";
 export function OptionGroup(props: {
   group: GroupViewModel;
   questionBg: string;
+  radioGroup: boolean;
   showValidationError?: boolean;
   children: ReactNode;
 }): ReactElement {
@@ -29,12 +31,21 @@ export function OptionGroup(props: {
     props.showValidationError === true
       ? "calculator-group calculator-group--error"
       : "calculator-group";
+  const radioKeyboard = useCalculatorRadioGroupKeyboard(props.children);
+  const exclusive = props.radioGroup;
   return (
     <fieldset className={groupClass}>
       {legend}
       <div
         className={`calculator-options${thirds}`}
-        {...(props.group.mode === "exclusive" ? { role: "radiogroup" } : {})}
+        {...(exclusive
+          ? {
+              role: "radiogroup",
+              "aria-label": props.group.titleBg ?? props.questionBg,
+              ref: radioKeyboard.ref,
+              onKeyDown: radioKeyboard.onKeyDown,
+            }
+          : {})}
       >
         {props.children}
       </div>

@@ -3,6 +3,24 @@
  */
 
 import type { FlowDefinition } from "@/contracts/calculator/flow";
+import {
+  findFlowGroup,
+  flowStepQuantityOptionIds,
+  quantityOptionIds,
+} from "@/contracts/calculator/groupSelection";
+
+function omitStringKeys(
+  record: Record<string, string>,
+  drop: ReadonlySet<string>,
+): Record<string, string> {
+  const next: Record<string, string> = {};
+  for (const [key, value] of Object.entries(record)) {
+    if (!drop.has(key)) {
+      next[key] = value;
+    }
+  }
+  return next;
+}
 
 /**
  * Drops quantity option keys from the string map for one group.
@@ -19,22 +37,31 @@ export function clearGroupQuantityFieldStrings(
   groupId: string,
   prev: Record<string, string>,
 ): Record<string, string> {
-  const group = flow.steps[stepIndex]?.groups.find(
-    (entry) => entry.id === groupId,
-  );
+  const group = findFlowGroup(flow, stepIndex, groupId);
   if (group === undefined) {
     return prev;
   }
-  const drop = new Set(
-    group.options
-      .filter((option) => option.kind === "quantity")
-      .map((option) => option.id),
-  );
-  const next: Record<string, string> = {};
-  for (const [key, value] of Object.entries(prev)) {
-    if (!drop.has(key)) {
-      next[key] = value;
-    }
+  const drop = new Set(quantityOptionIds(group.options));
+  return omitStringKeys(prev, drop);
+}
+
+/**
+ * Drops quantity option keys from the string map for one flow step.
+ *
+ * @param flow - Active branch definition.
+ * @param stepIndex - Active step index.
+ * @param prev - Current quantity field strings.
+ * @returns Updated quantity field strings.
+ */
+export function clearStepQuantityFieldStrings(
+  flow: FlowDefinition,
+  stepIndex: number,
+  prev: Record<string, string>,
+): Record<string, string> {
+  const step = flow.steps[stepIndex];
+  if (step === undefined) {
+    return prev;
   }
-  return next;
+  const drop = new Set(flowStepQuantityOptionIds(step));
+  return omitStringKeys(prev, drop);
 }

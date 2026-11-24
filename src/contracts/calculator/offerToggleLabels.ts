@@ -19,7 +19,7 @@ export type OfferToggleLabels = {
  * @param finalLayout - `finalLayout` block from calculator page copy.
  * @param includedCount - Included line count.
  * @param afterCount - After-visit line count.
- * @returns Labels for `OfferPanel` toggle summaries.
+ * @returns Labels for `OfferSummary` toggle summaries.
  */
 export function buildOfferToggleLabels(
   finalLayout: CalculatorFinalLayoutCopy,

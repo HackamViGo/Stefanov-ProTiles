@@ -34,7 +34,9 @@ related:
   - docs/standards/tsdoc.md
   - src/app/calculator/page.tsx
   - src/ui/components/templates/calculator/CalculatorPageTemplate.tsx
-  - src/ui/components/organisms/calculator/CalculatorWorkspace.tsx
+  - src/ui/components/organisms/calculator/CalculatorSessionProvider.tsx
+  - src/ui/components/organisms/calculator/CalculatorStep.tsx
+  - src/ui/components/organisms/calculator/CalculatorOffer.tsx
   - src/ui/hooks/calculator/useCalculatorFlow.ts
   - src/ui/hooks/contacts/useInquiryForm.ts
   - src/ui/components/molecules/inquiryCalculatorHandoffFields.tsx
@@ -266,9 +268,11 @@ Grouped by folder under `src/ui/components/organisms/`.
 
 ### `calculator/`
 
-| Component               | Role                                                          |
-| ----------------------- | ------------------------------------------------------------- |
-| **CalculatorWorkspace** | Client wizard shell (picker, steps, final offer, inquiry CTA) |
+| Component                     | Role                                              |
+| ----------------------------- | ------------------------------------------------- |
+| **CalculatorSessionProvider** | Client session shell and shared runtime state     |
+| **CalculatorStep**            | Branch picker and active Step input               |
+| **CalculatorOffer**           | Live/final Offer output and Contacts hand-off CTA |
 
 ## Templates and pages
 
@@ -285,7 +289,7 @@ loader and spreads the result into one template (target ≤60 lines).
 | **PrivacyPolicyPageTemplate** | `/privacy-policy` | PageHero, ProseSection                                                                  |
 | **PriceListPageTemplate**     | `/price-list`     | PageHero, PriceListSiliconePanel, PriceCatalogBlocks                                    |
 | **ContactsPageTemplate**      | `/contacts`       | PageHero, ContactsPageLayout, InquiryForm                                               |
-| **CalculatorPageTemplate**    | `/calculator`     | PageHero, CalculatorWorkspace                                                           |
+| **CalculatorPageTemplate**    | `/calculator`     | PageHero, CalculatorSessionProvider, CalculatorStep, CalculatorOffer                    |
 
 ## Client hooks (UI)
 

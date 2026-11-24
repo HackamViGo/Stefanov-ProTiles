@@ -3,18 +3,14 @@
  */
 
 import { useCallback, useState } from "react";
-import type { FlowViewModel } from "@/contracts/calculator/viewModels";
-import type {
-  FlowDefinition,
-  PromptDefinition,
-} from "@/contracts/calculator/flow";
+import type { PromptDefinition } from "@/contracts/calculator/flow";
 import type { FlowAnswers } from "@/contracts/calculator/answers";
 import { prunePromptAnswers } from "@/contracts/calculator/flowPrompt";
 import {
   advanceAfterPromptAnswer,
   runTryAdvanceWithPrompt,
 } from "./calculatorFlowPromptAdvance";
-import type { CalculatorWizardStateSetters } from "../state/calculatorFlowTypes";
+import type { CalculatorFlowPromptInput } from "../state/calculatorFlowTypes";
 
 /**
  * Manages open prompt dialog and answered prompts.
@@ -25,19 +21,7 @@ import type { CalculatorWizardStateSetters } from "../state/calculatorFlowTypes"
  * @param input - Flow step context and wizard setters.
  * @returns Prompt state and navigation helpers.
  */
-export function useCalculatorFlowPrompt(input: {
-  stepIndex: number;
-  canGoNext: boolean;
-  flowDefinition: FlowDefinition | null;
-  currentStep: FlowViewModel["steps"][number] | null;
-  answers: FlowAnswers;
-  shouldBlockAdvanceForNudge: () => boolean;
-  markAttemptedAdvance: () => void;
-  setAnswers: CalculatorWizardStateSetters["setAnswers"];
-  setStepIndex: CalculatorWizardStateSetters["setStepIndex"];
-  setIsFinal: CalculatorWizardStateSetters["setIsFinal"];
-  clearAdvanceTimer: () => void;
-}) {
+export function useCalculatorFlowPrompt(input: CalculatorFlowPromptInput) {
   const [openPrompt, setOpenPrompt] = useState<PromptDefinition | null>(null);
   const step = input.flowDefinition?.steps[input.stepIndex];
 

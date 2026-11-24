@@ -9,11 +9,8 @@
  * @param key - Key to drop.
  * @returns Map without the key.
  */
-export function omitStringKey(
-  record: Record<string, string>,
-  key: string,
-): Record<string, string> {
-  const next: Record<string, string> = {};
+function omitKey<T>(record: Record<string, T>, key: string): Record<string, T> {
+  const next: Record<string, T> = {};
   for (const [entryKey, value] of Object.entries(record)) {
     if (entryKey !== key) {
       next[entryKey] = value;
@@ -29,15 +26,23 @@ export function omitStringKey(
  * @param key - Key to drop.
  * @returns Map without the key.
  */
+export function omitStringKey(
+  record: Record<string, string>,
+  key: string,
+): Record<string, string> {
+  return omitKey(record, key);
+}
+
+/**
+ * Returns a copy of `record` without `key`.
+ *
+ * @param record - Source map.
+ * @param key - Key to drop.
+ * @returns Map without the key.
+ */
 export function omitNumberKey(
   record: Record<string, number>,
   key: string,
 ): Record<string, number> {
-  const next: Record<string, number> = {};
-  for (const [entryKey, value] of Object.entries(record)) {
-    if (entryKey !== key) {
-      next[entryKey] = value;
-    }
-  }
-  return next;
+  return omitKey(record, key);
 }

@@ -13,6 +13,7 @@ import {
 import { clearAnswersOnHiddenSteps } from "@/contracts/calculator/flowStepVisibility";
 import type { FlowViewModel } from "@/contracts/calculator/viewModels";
 import type { CalculatorAutoAdvancePick } from "../navigation/calculatorAutoAdvanceSchedule";
+import type { QuantityValuesSetter } from "../state/calculatorFlowTypes";
 import { clearGroupQuantityFieldStrings } from "./calculatorFlowClearQuantityFields";
 
 type PickInput = {
@@ -57,9 +58,7 @@ type RunSelectInput = {
   exclusive: boolean;
   syncPromptAnswers: (next: FlowAnswers) => FlowAnswers;
   setAnswers: (next: FlowAnswers) => void;
-  setQuantityValues: (
-    update: (prev: Record<string, string>) => Record<string, string>,
-  ) => void;
+  setQuantityValues: QuantityValuesSetter;
   scheduleAutoAdvance: (pick: CalculatorAutoAdvancePick) => void;
 };
 

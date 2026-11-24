@@ -2,10 +2,10 @@
  * @file event handlers composed on top of wizard core state.
  */
 
-import type { BranchId, FlowDefinition } from "@/contracts/calculator/flow";
-import type { FlowAnswers } from "@/contracts/calculator/answers";
-import type { FlowViewModel } from "@/contracts/calculator/viewModels";
-import type { CalculatorWizardStateSetters } from "../state/calculatorFlowTypes";
+import {
+  pickCalculatorFlowStepContext,
+  type CalculatorFlowHandlersInput,
+} from "../state/calculatorFlowTypes";
 import { useCalculatorAutoAdvance } from "../navigation/useCalculatorFlowNavigation";
 import { useCalculatorFlowBranchNav } from "../navigation/useCalculatorFlowBranchNav";
 import { useCalculatorFlowNudgeHandlers } from "./calculatorFlowNudgeHandlers";
@@ -18,18 +18,7 @@ import { useCalculatorFlowAdvance } from "./useCalculatorFlowAdvance";
  * @param input - Wizard state setters and step context.
  * @returns Event handlers for the workspace UI.
  */
-export function useCalculatorFlowHandlers(
-  input: {
-    branchId: BranchId | null;
-    stepIndex: number;
-    isFinal: boolean;
-    canGoNext: boolean;
-    flowDefinition: FlowDefinition | null;
-    currentStep: FlowViewModel["steps"][number] | null;
-    answers: FlowAnswers;
-    flowDefinitions: Record<BranchId, FlowDefinition>;
-  } & CalculatorWizardStateSetters,
-) {
+export function useCalculatorFlowHandlers(input: CalculatorFlowHandlersInput) {
   const { scheduleAutoAdvance, clearAdvanceTimer } = useCalculatorAutoAdvance({
     stepIndex: input.stepIndex,
     setStepIndex: input.setStepIndex,
@@ -37,11 +26,7 @@ export function useCalculatorFlowHandlers(
   });
 
   const advance = useCalculatorFlowAdvance({
-    stepIndex: input.stepIndex,
-    canGoNext: input.canGoNext,
-    flowDefinition: input.flowDefinition,
-    currentStep: input.currentStep,
-    answers: input.answers,
+    ...pickCalculatorFlowStepContext(input),
     setAnswers: input.setAnswers,
     setStepIndex: input.setStepIndex,
     setIsFinal: input.setIsFinal,

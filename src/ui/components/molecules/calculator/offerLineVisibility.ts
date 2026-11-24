@@ -53,7 +53,7 @@ export function offerLinesClassName(
  * Contacts hand-off must use `--embedded` so calculator `--final` 2-column
  * grid CSS cannot crush lines in a narrow sidebar.
  *
- * @param input - Layout flags from OfferPanel props.
+ * @param input - Layout flags from OfferSummary props.
  * @returns Space-separated class names for the offer aside.
  */
 export function offerPanelAsideClassName(input: {

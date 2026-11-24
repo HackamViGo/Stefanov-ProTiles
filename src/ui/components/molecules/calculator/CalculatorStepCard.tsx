@@ -5,8 +5,8 @@
 import type { ReactElement } from "react";
 import { Button } from "../../atoms/Button";
 import { ProgressBar } from "../../atoms/ProgressBar";
-import type { CalculatorStepProps } from "./calculatorStepTypes";
-import { resolveCalculatorStepProgress } from "./calculatorStepProgress";
+import type { CalculatorStepCardProps } from "./calculatorStepCardTypes";
+import { resolveCalculatorStepProgress } from "./calculatorStepCardProgress";
 
 function StepNavHint(props: {
   nextHint: string;
@@ -84,7 +84,9 @@ function StepNavigation(props: {
  *
  * @param props - Step view model, answers, and navigation handlers.
  */
-export function CalculatorStep(props: CalculatorStepProps): ReactElement {
+export function CalculatorStepCard(
+  props: CalculatorStepCardProps,
+): ReactElement {
   const { current: stepNumber, total: stepTotal } =
     resolveCalculatorStepProgress(props);
   const escapeSelected = props.answers.escapes.includes(
