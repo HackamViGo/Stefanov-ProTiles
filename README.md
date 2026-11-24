@@ -34,7 +34,7 @@ pnpm dev
 Open [http://localhost:3000](http://localhost:3000).
 
 **Fresh clone:** product code and Husky ship in git; local-only trees
-(`.cursor/`, `.USER/`, `docs/plan/archive/`, …) do not. See
+(`.cursor/`, `.USER/`, …) do not. See
 [AGENTS.md](AGENTS.md) (Clone reproducibility) and
 [docs/runbooks/setup.md](docs/runbooks/setup.md) (agent directories).
 

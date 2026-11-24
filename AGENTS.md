@@ -60,7 +60,7 @@ not the pre-commit hook.
 
 These directories are **gitignored** and are missing on a fresh clone:
 `.agents/`, `.cursor/` (incl. `hook-state/`), `.scratch/`, `.tmp/`,
-`.artefacts/`, `.USER/`, `.vscode/`, `docs/plan/archive/`, build outputs
+`.artefacts/`, `.USER/`, `.vscode/`, build outputs
 (`.next/`, `coverage/`). Product code, hooks (Husky), and docs under `docs/`
 are tracked.
 

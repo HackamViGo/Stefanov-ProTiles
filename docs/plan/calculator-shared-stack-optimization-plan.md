@@ -455,12 +455,11 @@ in a small `docs/standards/eslint-size-limits.md` (see §12.3).
 
 ### 12.2 Living docs to update (required)
 
-| Document                                     | Action                                                                                                                | Reason                                  |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `src/hooks/calculator/README.md`             | Rewrite “Why many files?” — distinguish **domain split** vs **removed facades**; point to ADR; table of folder limits | Single entry point for calculator hooks |
-| `ARCHITECTURE.md`                            | Short subsection: calculator = **one** client wizard, branch data in `content/`; pointer to ADR for size limits       | Repo-level architecture reference       |
-| `.cursor/rules/architecture.mdc`             | Optional one paragraph or link to ADR if agents must know calculator globs                                            | Keeps agent rules aligned               |
-| `docs/plan/archive/calculator-completion.md` | (Archived) Structural policy aligned with ADR; no new TS per branch unless new option kind / estimate rule            | Completion plan archived                |
+| Document                         | Action                                                                                                                | Reason                                  |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| `src/hooks/calculator/README.md` | Rewrite “Why many files?” — distinguish **domain split** vs **removed facades**; point to ADR; table of folder limits | Single entry point for calculator hooks |
+| `ARCHITECTURE.md`                | Short subsection: calculator = **one** client wizard, branch data in `content/`; pointer to ADR for size limits       | Repo-level architecture reference       |
+| `.cursor/rules/architecture.mdc` | Optional one paragraph or link to ADR if agents must know calculator globs                                            | Keeps agent rules aligned               |
 
 **No new schema** for these — Markdown + existing frontmatter only.
 

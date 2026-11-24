@@ -16,8 +16,6 @@
 
 Canonical layout rules:
 **[ARCHITECTURE.md](../../../../ARCHITECTURE.md)**.
-Migration file map and phases: `docs/plan/archive/src-layer-layout-refactor.md`
-(local snapshot, gitignored).
 
 ## Placement test
 

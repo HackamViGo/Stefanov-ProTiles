@@ -67,8 +67,7 @@ when the folder has a single file.
   require a new ADR unless policy changes (e.g. calculator caps on
   non-calculator paths).
 - **Agents and humans** use `src/ui/hooks/calculator/README.md`, this ADR, and
-  the local snapshot `docs/plan/archive/calculator-completion.md` (gitignored)
-  for historical context; active optimization items stay in
+  active optimization items stay in
   `docs/plan/calculator-shared-stack-optimization-checklist.md`.
 - **No barrels** (`index.ts`) and no `src/ui/components/interior/` (or other
   branch) calculator folders.

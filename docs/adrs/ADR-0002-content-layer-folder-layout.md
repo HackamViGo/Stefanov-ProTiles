@@ -115,6 +115,3 @@ content/
 ├── contacts/
 └── calculator/
 ```
-
-Historical execution log: `docs/plan/archive/content-folder-layout-refactor.md`
-(local snapshot, gitignored).

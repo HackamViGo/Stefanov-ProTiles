@@ -142,6 +142,4 @@ fullscreen API, home teaser deep links to manifest slugs, masonry chunking for
 30+ images per collection, depth-hint plates (removed). Track in
 [product-backlog.md](../plan/product-backlog.md).
 
-Full implementation plan snapshot (local):
-`docs/plan/archive/projects-three-layer-gallery.md` (gitignored). Summary:
-[projects-three-layer-gallery.md](../plan/projects-three-layer-gallery.md).
+Summary: [projects-three-layer-gallery.md](../plan/projects-three-layer-gallery.md).

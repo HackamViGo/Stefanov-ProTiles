@@ -20,9 +20,6 @@ related:
 gate). Routine copy and media work:
 **[projects-gallery-media.md](../runbooks/projects-gallery-media.md)**.
 
-**Full plan snapshot (local only):**
-`docs/plan/archive/projects-three-layer-gallery.md` (gitignored).
-
 ---
 
 ## Done (code)
