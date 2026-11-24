@@ -10,7 +10,6 @@ related:
   - ../guides/images-and-media.md
   - ../guides/content-guide.md
   - ../guides/images-and-media.md
-  - ../plan/projects-three-layer-gallery.md
 ---
 
 ## Projects gallery — copy and media
@@ -139,7 +138,4 @@ discovery, motion `layoutId`.
 
 **Not shipped (do not assume in content work):** lightbox slideshow/timer,
 fullscreen API, home teaser deep links to manifest slugs, masonry chunking for
-30+ images per collection, depth-hint plates (removed). Track in
-[product-backlog.md](../plan/product-backlog.md).
-
-Summary: [projects-three-layer-gallery.md](../plan/projects-three-layer-gallery.md).
+30+ images per collection, depth-hint plates (removed). Track in GitHub Issues.

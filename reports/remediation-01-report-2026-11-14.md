@@ -20,7 +20,6 @@ deletes `.next`).
 | File                                                                     | Reason                                                                                                          |
 | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
 | `tests/audit/gitignoredMarkdownLinks.test.ts`                            | Regression gate: tracked `.md` must not use markdown-link hrefs into gitignored local-only trees (HYGIENE-003). |
-| `docs/plan/calculator-four-url-greenfield.md`                            | Replaced markdown links into `.artefacts/` with backtick + “local snapshot” so the new gate passes.             |
 | `reports/owner-actions/006-hygiene-001-delete-service-jpgs.md`           | Ready-to-run `git rm` for five orphan JPGs after owner approval.                                                |
 | `reports/owner-actions/007-test-registry-approve-gitignored-md-links.md` | Owner `test:registry:approve` for the new audit test (manifest protected / CSP-locked).                         |
 
@@ -70,9 +69,7 @@ the detector flags `](docs/plan/archive/foo.md)`.
   - `git ls-files | grep -c 'plan/archive'` → **0**.
   - `git ls-files '*.md' | xargs rg '\[[^\]]+\]\([^)]*plan/archive[^)]*\)'` →
     **NONE**.
-  - Prior backlog comment 2026-11-12 confirmed; one extra fix this run:
-    `.artefacts/` markdown links in
-    `docs/plan/calculator-four-url-greenfield.md`.
+  - Prior backlog comment 2026-11-12 confirmed.
 - **DEAD-007 residual (axis 06, not fixed here):** YAML `related:` entries
   pointing at `plan/archive` remain in tracked docs (ARCHITECTURE.md, ADRs,
   etc.). Out of scope for this prompt.

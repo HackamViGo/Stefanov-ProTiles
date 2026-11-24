@@ -91,10 +91,6 @@ gitignored. jscpd ignore includes `**/docs/**` (0 tracked code exts under
  M docs/guides/content-guide.md
  M docs/guides/images-and-media.md
  M docs/guides/seo-and-analytics.md
- M docs/plan/axis-prompts/architecture-rules-and-boundaries/reports/architecture-rules-and-boundaries-report-2026-11-12.md
- M docs/plan/axis-prompts/dead-code-and-duplication/reports/dead-code-and-duplication-report-2026-11-12.md
- M docs/plan/axis-prompts/dependencies-and-supply-chain/reports/dependencies-and-supply-chain-report-2026-11-13.md
- M docs/plan/axis-prompts/documentation/PROMPT.md
 ```
 
 Последните 30:
@@ -591,7 +587,7 @@ agent-stop: Expected property name or '}' in JSON at position 1 (line 1 column 2
 
 ### secrets / json
 
-- SECRET: `x.txt:1 [aws-access-key] AKIAIOSFODNN7EXAMPLE` → assert throws; clean
+- SECRET: `x.txt:1 [aws-access-key] AKIA…EXAMPLE` (redacted) → assert throws; clean
   OK.
 - JSON: `check-json-parse: parse failures: x.json: …` → bad; good OK.
 

@@ -14,9 +14,8 @@ Disposition recorded here is **(B)** from the gate-integrity report
 (2026-11-12). No registry change. `scripts/gates/README.md` states the
 omission.
 
-Source:
-`docs/plan/axis-prompts/gate-integrity-and-bypass-resistance/reports/gate-integrity-and-bypass-resistance-report-2026-11-12.md`
-(ESC-04). Backlog: `MASTER_PROJECT_AUDIT_BACKLOG.md` GATE-006.
+Source: gate-integrity axis report (2026-11-12, ESC-04). Backlog:
+`MASTER_PROJECT_AUDIT_BACKLOG.md` GATE-006.
 
 ## Options
 

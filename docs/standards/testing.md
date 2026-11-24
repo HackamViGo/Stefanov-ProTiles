@@ -41,8 +41,7 @@ When enabled, scoped Vitest coverage (`v8`) on:
 as `flow/state/calculatorFlowTypes.ts` and `calculatorWorkspaceBodyTypes.ts`.
 
 **Script (future):** `pnpm run test:coverage:calculator` — fails CI only after
-Phase E lands; see
-[calculator-shared-stack-optimization-checklist.md](../plan/calculator-shared-stack-optimization-checklist.md).
+Phase E lands; track in GitHub Issues.
 
 Policy:
 [eslint-size-limits.md](eslint-size-limits.md) (calculator caps).

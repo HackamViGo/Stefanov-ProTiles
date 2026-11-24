@@ -257,7 +257,7 @@ component. The price-list page reads the catalog through Logic.
 
 - `DESIGN-SYSTEM.md` — look and component inventory.
 - `TREE.md` — folder responsibilities (routes: `project.config.json`).
-- `docs/plan/product-backlog.md` — open product work;
+- GitHub Issues — open product work;
   `docs/runbooks/add-marketing-page.md` — new route checklist.
 - `docs/guides/agent-reference-ui-architecture.md` — UX and stack notes not
   repeated here.

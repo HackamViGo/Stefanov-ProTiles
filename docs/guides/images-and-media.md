@@ -11,8 +11,6 @@ related:
   - agent-reference-ui-architecture.md
   - content-guide.md
   - ../runbooks/projects-gallery-media.md
-  - ../plan/projects-three-layer-gallery.md
-  - ../plan/product-backlog.md
   - ../runbooks/troubleshooting.md
 ---
 
@@ -101,8 +99,7 @@ After adding a file, update the matching `photoSrc` (or equivalent) in
 ## Alt text
 
 `photoAlt` (and similar) strings live in JSON beside `photoSrc`. Write them in
-Bulgarian for this site ([product-backlog.md](../plan/product-backlog.md) —
-Bulgarian only (decided)).
+Bulgarian for this site (see [content-guide.md](content-guide.md)).
 
 ## Do not delete casually
 

@@ -9,7 +9,6 @@ owner: human
 applies_to: ["content/**"]
 related:
   - ../runbooks/projects-gallery-media.md
-  - ../plan/projects-three-layer-gallery.md
   - images-and-media.md
   - seo-and-analytics.md
 ---

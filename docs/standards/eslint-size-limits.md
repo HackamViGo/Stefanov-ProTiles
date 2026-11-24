@@ -11,9 +11,6 @@ applies_to:
   - src/**
 related:
   - ../../ARCHITECTURE.md
-  - ../plan/calculator-shared-stack-optimization-checklist.md
-  - ../plan/calculator-shared-stack-optimization-plan.md
-  - ../plan/projects-three-layer-gallery.md
   - decisions.md
   - testing.md
 ---
@@ -50,9 +47,6 @@ outside their globs.
 | Glob                       | `max-lines` (file) | `max-lines-per-function` |
 | -------------------------- | ------------------ | ------------------------ |
 | `src/ui/hooks/projects/**` | 200                | 85 (`.ts` only)          |
-
-Related plan:
-[projects-three-layer-gallery.md](../plan/projects-three-layer-gallery.md).
 
 ## Calculator stack overrides
 

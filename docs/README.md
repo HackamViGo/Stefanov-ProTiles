@@ -1,20 +1,18 @@
 # Documentation index
 
-| Folder                   | Purpose                                                |
-| ------------------------ | ------------------------------------------------------ |
-| [guides/](guides/)       | Copy, media, and SEO for editors.                      |
-| [plan/](plan/)           | Checklists, refactor notes, calculator execution plan. |
-| [reference/](reference/) | Stable technical references (no procedures).           |
-| [runbooks/](runbooks/)   | Setup, deploy, troubleshoot, add routes.               |
-| [schemas/](schemas/)     | YAML schemas for doc frontmatter and TSDoc tags.       |
-| [standards/](standards/) | Engineering rules (naming, tests, contributing).       |
-| [templates/](templates/) | Frontmatter templates for new docs.                    |
+| Folder                   | Purpose                                          |
+| ------------------------ | ------------------------------------------------ |
+| [guides/](guides/)       | Copy, media, and SEO for editors.                |
+| [reference/](reference/) | Stable technical references (no procedures).     |
+| [runbooks/](runbooks/)   | Setup, deploy, troubleshoot, add routes.         |
+| [schemas/](schemas/)     | YAML schemas for doc frontmatter and TSDoc tags. |
+| [standards/](standards/) | Engineering rules (naming, tests, contributing). |
+| [templates/](templates/) | Frontmatter templates for new docs.              |
 
 `docs/superpowers/plans/` is **absent** in this repository (no dated one-off
 plan tree under docs).
 
-**Reports:** repo-root `reports/` holds remediation / gate notes. Axis audit
-write-ups live under `docs/plan/axis-prompts/*/reports/` (per-axis folders).
+**Reports:** repo-root `reports/` holds remediation / gate notes.
 
 ## guides/
 
@@ -26,13 +24,6 @@ write-ups live under `docs/plan/axis-prompts/*/reports/` (per-axis folders).
   analytics hooks.
 - [agent-reference-ui-architecture.md](guides/agent-reference-ui-architecture.md)
   — UX, cache, and stack. Layers, folders, and tokens are linked, not repeated.
-
-## plan/
-
-- [product-backlog.md](plan/product-backlog.md) — Open product, SEO, inquiry,
-  and process items.
-- Other `plan/*.md` files are historical or deprecated specs — do not treat as
-  current product rules. Layer truth: [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 ## adrs/
 

@@ -115,8 +115,7 @@
   `src/ui/components/templates/README.md`, ADR-0001
 - **Problem:** На fresh clone линковете към `docs/plan/archive/*.md` са счупени
   (папката е gitignored).
-- **Required Action:** Sweep: замени линкове с backtick пъти + „local snapshot“,
-  или публикувай резюме в tracked `docs/plan/`.
+- **Required Action:** Sweep: замени линкове с backtick пъти + „local snapshot“.
 - **Dependencies:** Owner избор за doc_archive sweep (в очакване на отговор)
 - **Blocked reason:** Неясно owner предпочитание след обяснение; частично
   оправено в `docs/README.md` само.
@@ -199,7 +198,7 @@ check-tsdoc exits 1 on match -->
 - **Type:** TECH_DEBT
 - **Severity:** LOW
 - **Complexity:** S
-- **Location:** `docs/plan/calculator-shared-stack-optimization-plan.md`
+- **Location:** historical calculator plan (removed with `docs/plan/`)
 - **Problem:** Документът цитира 105-line caps и стари пътища; източник на
   истина е `eslint-size-limits.md` + ADR-0001.
 - **Required Action:** Маркирай секциите като superseded или архивирай.
@@ -1310,8 +1309,8 @@ estimateFlowCollectStep.ts (owner ESC-01 A) -->
 - **Severity:** MEDIUM
 - **Complexity:** M
 - **Location:** `MASTER_PROJECT_AUDIT_BACKLOG.md` (HYGIENE-003), `docs/**`
-  frontmatter `related:` → `docs/plan/archive/`,
-  `docs/plan/calculator-shared-stack-*.md`, `docs/README.md` ADR индекс
+  frontmatter `related:` → gitignored plan archive paths, `docs/README.md` ADR
+  индекс
 - **Problem:** Gitignored archive refs объркват fresh clone; остарели планове с
   `src/site/**`; knip `ignoreIssues` споменавания в други axis reports.
 - **Required Action:** Reconcile HYGIENE-003; почисти `related:`; stub/index
@@ -1715,8 +1714,7 @@ estimateFlowCollectStep.ts (owner ESC-01 A) -->
 - **Type:** INCOMPLETE
 - **Severity:** MEDIUM
 - **Complexity:** L
-- **Location:** `tests/logic/calculator/`,
-  `docs/plan/calculator-shared-stack-optimization-checklist.md`
+- **Location:** `tests/logic/calculator/`
 - **Problem:** Bathroom има `bathroomRegression.test.ts`; другите клонове нямат
   еквивалент; `recomputeEstimate` smoke за interior/exterior е тънък.
 - **Required Action:** По един regression файл per branch преди content
@@ -1777,8 +1775,6 @@ estimateFlowCollectStep.ts (owner ESC-01 A) -->
 - **Type:** TECH_DEBT
 - **Severity:** INFO
 - **Complexity:** S
-- **Location:**
-  `docs/plan/axis-prompts/testing-and-coverage/reports/testing-and-coverage-report-2026-11-13.md`
 - **Problem:** Предходни записи (TS-009, DEAD-008 частично, HYGIENE-002)
   описваха липси, които в този commit са адресирани: inquiry route/logic
   тестове, Playwright smoke, `tests/check-tsdoc` в `test:coverage`,
@@ -2253,7 +2249,6 @@ original LINT-00x bodies above unchanged -->
 - **Type:** TECH_DEBT
 - **Severity:** LOW
 - **Complexity:** S
-- **Location:** `docs/plan/calculator-shared-stack-optimization-plan.md`
 - **Problem:** Plan cited obsolete caps.
 - **Required Action:** None — verify only (`status: deprecated` + superseded by
   ADR-0001).
@@ -2287,8 +2282,6 @@ original LINT-00x bodies above unchanged -->
 - **Type:** TECH_DEBT
 - **Severity:** LOW
 - **Complexity:** S
-- **Location:**
-  `docs/plan/axis-prompts/documentation/reports/documentation-report-2026-11-15.md`
 - **Problem:** Axis audit found draft-status noise, tech-stack pin drift, broken
   relative links, phantom `/design`, archive `related:` entries, and thin
   owner-guide gaps.

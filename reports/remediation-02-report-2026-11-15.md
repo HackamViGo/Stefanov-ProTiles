@@ -25,7 +25,6 @@ parent.
 | `scripts/README.md`                                              | Document `scripts/frontmatter/`.                                                                            |
 | `tests/gates/validateFrontmatter.test.ts`                        | Negative tests: unknown kind, decision schema, one-way related.                                             |
 | `docs/templates/decision.md`                                     | Template `id` → `ADR-0000` (matches decision schema).                                                       |
-| `docs/plan/calculator-four-url-greenfield.md`                    | `kind: runbook` → `standard` so `related_artefacts` is allowed.                                             |
 | `tests/gates/eslintSizeLimitsContract.test.ts` (new)             | Lock all size/complexity tuples + override order vs `eslint-size-limits.md`; mutation-in-copy proof.        |
 | `tests/manifest.lock.json` + `.sig`                              | Registry approve for new/changed gate tests (LINT-004 agent).                                               |
 | `docs/runbooks/setup.md`                                         | EditorConfig line + optional VS Code extension.                                                             |
@@ -34,7 +33,7 @@ parent.
 
 **Untouched (verify-only):** `scripts/check-bypass-annotations.ts`,
 `.github/workflows/quality-gate.yml`,
-`docs/plan/calculator-shared-stack-optimization-plan.md`, `eslint.config.mjs`.
+`eslint.config.mjs`.
 
 ## 2. Records (original IDs)
 
@@ -84,8 +83,8 @@ parent.
 ### LINT-006 — historical calculator plan caps
 
 - **Final status:** **resolved** (verify only).
-- **Evidence:** `docs/plan/calculator-shared-stack-optimization-plan.md:5`
-  `status: deprecated`; line 18 **Status: Deprecated … superseded by ADR-0001**.
+- **Evidence:** historical plan removed with `docs/plan/`; superseded by
+  ADR-0001.
 
 ### LINT-007 — EditorConfig in contributor docs
 
