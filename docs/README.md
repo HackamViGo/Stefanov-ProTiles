@@ -97,6 +97,8 @@ write-ups live under `docs/plan/axis-prompts/*/reports/` (per-axis folders).
 
 ## standards/
 
+- [calculator-conformance.md](standards/calculator-conformance.md) —
+  Observable acceptance checklist for calculator branches.
 - [contributing.md](standards/contributing.md) — Branches, commits,
   `pnpm run check`.
 - [decisions.md](standards/decisions.md) — How ADRs are written and stored.
