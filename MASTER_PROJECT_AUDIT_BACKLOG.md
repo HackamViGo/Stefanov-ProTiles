@@ -2155,8 +2155,7 @@ original HYGIENE-00x bodies above unchanged -->
   `tests/audit/gitignoredMarkdownLinks.test.ts`
 - **Problem:** Markdown `](...plan/archive/...)` links were already cleared
   (2026-11-12). Parent: `git ls-files | grep -c plan/archive` = 0; no markdown
-  links to `plan/archive`. Fixed remaining `.artefacts/` markdown links in
-  `docs/plan/calculator-four-url-greenfield.md`.
+  links to `plan/archive`. Fixed remaining `.artefacts/` markdown links.
 - **Required Action:** Owner
   `reports/owner-actions/007-test-registry-approve-gitignored-md-links.md` so
   the new audit test enters the registry. DEAD-007 owns YAML `related:` →
