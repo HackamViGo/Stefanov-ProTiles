@@ -4,6 +4,7 @@
 
 import { parseSiteMeta } from "./parseSiteMeta";
 import { readContentJson } from "../shared/readContentJson";
+import type { Metadata } from "next";
 import type {
   SiteDocumentTitleKey,
   SiteMetaViewModel,
@@ -26,4 +27,29 @@ export function loadSiteMeta(): SiteMetaViewModel {
  */
 export function loadDocumentTitle(key: SiteDocumentTitleKey): string {
   return loadSiteMeta().documentTitles[key];
+}
+
+/**
+ * Document title metadata for `/projects/<slug>` routes.
+ *
+ * @returns Projects document title for site chrome.
+ */
+export function buildProjectSlugDocumentMetadata(): Metadata {
+  return { title: loadDocumentTitle("projects") };
+}
+
+/**
+ * Builds the root layout metadata export for `src/app/layout.tsx`.
+ *
+ * @returns Default title template and site description.
+ */
+export function buildRootLayoutMetadata(): Metadata {
+  const meta = loadSiteMeta();
+  return {
+    title: {
+      default: meta.siteName,
+      template: `%s${meta.titleSeparator}${meta.siteName}`,
+    },
+    description: meta.description,
+  };
 }

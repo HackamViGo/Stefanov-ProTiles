@@ -7,6 +7,7 @@ import { readContentJson } from "../shared/readContentJson";
 import { parsePagesData } from "../shared/parsePagesData";
 import { buildProjectsGalleryViewModel } from "./buildProjectsGalleryViewModel";
 import { parseProjectsManifest } from "./parseProjectsManifest";
+import { listProjectManifestSlugs } from "./projectsManifestSlugs";
 
 /**
  * Builds the projects page view model.
@@ -27,4 +28,23 @@ export function loadProjectsPage(
     galleryChrome: manifest.chrome,
     gallery: buildProjectsGalleryViewModel(manifest, initialOpenSlug),
   };
+}
+
+/**
+ * Loads the projects view model for `/projects/<slug>` when the slug is valid.
+ *
+ * @param slug - Deep-linked collection slug.
+ * @returns View model when the slug is published and known, otherwise undefined.
+ */
+export function loadProjectsPageForSlug(
+  slug: string,
+): ProjectsPageViewModel | undefined {
+  if (!listProjectManifestSlugs().includes(slug)) {
+    return undefined;
+  }
+  const viewModel = loadProjectsPage(slug);
+  const known = viewModel.gallery.collections.some(
+    (entry) => entry.slug === slug,
+  );
+  return known ? viewModel : undefined;
 }

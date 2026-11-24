@@ -1,6 +1,4 @@
-/**
- * @file contacts route.
- */
+/** @file contacts route. */
 
 import type { ReactElement } from "react";
 import type { Metadata } from "next";
@@ -13,18 +11,15 @@ export function generateMetadata(): Metadata {
   return { title: loadDocumentTitle("contacts") };
 }
 
-type ContactsPageProps = {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
-
 /**
  * Renders the contacts page.
  *
- * @param props - Next.js route props including search params.
+ * @param props - Route search params for calculator hand-off.
  */
-export default async function ContactsPage(
-  props: ContactsPageProps,
-): Promise<ReactElement> {
-  const searchParams = await props.searchParams;
-  return <ContactsPageTemplate {...loadContactsPage(searchParams)} />;
+export default async function ContactsPage(props: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<ReactElement> {
+  return (
+    <ContactsPageTemplate {...loadContactsPage(await props.searchParams)} />
+  );
 }

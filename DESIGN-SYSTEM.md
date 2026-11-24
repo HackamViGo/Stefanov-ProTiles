@@ -285,7 +285,7 @@ loader and spreads the result into one template. Page and layout size caps:
 | **SiteShellTemplate**         | (layout)          | SiteHeader, main slot, SiteFooter                                                       |
 | **HomePageTemplate**          | `/`               | Hero, TrustStrip, ServicesGrid, ProcessSection, CtaBanner, ProjectGallery, Testimonials |
 | **ServicesPageTemplate**      | `/services`       | PageHero, ServicesGrid                                                                  |
-| **ProjectsPageTemplate**      | `/projects`       | PageHero, ProjectsEmptySection                                                          |
+| **ProjectsPageTemplate**      | `/projects`       | ProjectsEmptySection or ProjectsGalleryWorkspace                                        |
 | **AboutUsPageTemplate**       | `/about-us`       | PageHero, ProseSection                                                                  |
 | **PrivacyPolicyPageTemplate** | `/privacy-policy` | PageHero, ProseSection                                                                  |
 | **PriceListPageTemplate**     | `/price-list`     | PageHero, PriceListSiliconePanel, PriceCatalogBlocks                                    |

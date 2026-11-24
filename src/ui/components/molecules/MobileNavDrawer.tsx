@@ -3,14 +3,11 @@
  */
 "use client";
 
-import { useRef, type ReactElement } from "react";
-import type { ThemeChoice } from "@/contracts/site/themeChoice";
+import { useRef, type ReactElement, type ReactNode } from "react";
 import { useMobileNavEdgeGesture } from "@/ui/hooks/site/useMobileNavEdgeGesture";
 import { useMobileNavPeekHint } from "@/ui/hooks/site/useMobileNavPeekHint";
 import { Container } from "../atoms/Container";
 import { NavLink } from "../atoms/NavLink";
-import { ThemeMenu } from "./ThemeMenu";
-
 type NavLinkItem = { href: string; label: string };
 
 /**
@@ -26,11 +23,7 @@ export function MobileNavDrawer(props: {
   edgeOpenLabel: string;
   links: NavLinkItem[];
   linkIsActiveAction: (href: string) => boolean;
-  theme: {
-    menuLabel: string;
-    choiceLabel: string;
-    options: { id: ThemeChoice; label: string }[];
-  };
+  themeMenu: ReactNode;
   onOpenAction: () => void;
   onCloseAction: () => void;
   onNavigateAction: () => void;
@@ -101,12 +94,7 @@ export function MobileNavDrawer(props: {
               </NavLink>
             ))}
           </nav>
-          <ThemeMenu
-            className="mobile-nav-drawer__theme"
-            menuLabel={props.theme.menuLabel}
-            choiceLabel={props.theme.choiceLabel}
-            options={props.theme.options}
-          />
+          {props.themeMenu}
         </Container>
       </aside>
     </>
