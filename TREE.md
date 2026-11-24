@@ -88,16 +88,6 @@ caches.
     └── templates/                        doc templates
 ```
 
-## Historical (removed)
-
-| Legacy path (removed)     | Replaced by             |
-| ------------------------- | ----------------------- |
-| `src/site/**`             | `src/logic/**`          |
-| `src/components/**`       | `src/ui/components/**`  |
-| `src/hooks/**`            | `src/ui/hooks/**`       |
-| `src/theme/**`            | `src/ui/CSS/**`         |
-| `src/app/page.tsx` (home) | `src/app/home/page.tsx` |
-
 ## UI levels (same column only)
 
 Atom → molecule → organism → template → **page**. Lower levels never import

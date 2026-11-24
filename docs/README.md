@@ -9,9 +9,6 @@
 | [standards/](standards/) | Engineering rules (naming, tests, contributing). |
 | [templates/](templates/) | Frontmatter templates for new docs.              |
 
-`docs/superpowers/plans/` is **absent** in this repository (no dated one-off
-plan tree under docs).
-
 **Reports:** repo-root `reports/` holds remediation / gate notes.
 
 ## guides/
