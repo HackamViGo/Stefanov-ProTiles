@@ -172,14 +172,14 @@ separate by route.
 
 Roots use **`site/`**, **`shared/`**, and **`<slug>/`** under `src/logic/`.
 
-| Area            | Modules                                                                                                        | Reads                                                      |
-| --------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Shared JSON IO  | `readContentJson.ts`, `src/logic/shared/listProjectGalleryImages.ts`                                           | `content/`; `src/logic/shared/listProjectGalleryImages.ts` |
-| Marketing pages | `load*Page.ts`, `parseHomeData.ts`, `parsePagesData.ts`, `assembleHomePageViewModel.ts`, `mapCatalogItems.ts`  | `content/{slug}/`, `content/site/`                         |
-| Pricing catalog | `loadPriceListPage.ts`, `loadPricingCatalog.ts`, `listPublicCatalogBySection.ts`, `formatCatalogLaborPrice.ts` | `content/site/list-of-prices.json`, price-list copy        |
-| Inquiry         | `processInquiry.ts`, `readPublicContact.ts`, `loadInquiryCalculatorAppend.ts`                                  | Messages and config from Data; sends via server            |
-| Calculator      | `loadCalculatorPage.ts`, `buildFlowViewModel.ts`, `parseFlow.ts`, `loadBranchEstimateContext`                  | `content/calculator/`                                      |
-| Site chrome     | `loadSiteChrome.ts`, `loadSiteMeta.ts`                                                                         | Navigation, footer, and document titles from Data          |
+| Area            | Modules                                                                                                        | Reads                                               |
+| --------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Shared JSON IO  | `readContentJson.ts`, `src/logic/shared/listProjectGalleryImages.ts`                                           | `content/`; project gallery images on disk          |
+| Marketing pages | `load*Page.ts`, `parseHomeData.ts`, `parsePagesData.ts`, `assembleHomePageViewModel.ts`, `mapCatalogItems.ts`  | `content/{slug}/`, `content/site/`                  |
+| Pricing catalog | `loadPriceListPage.ts`, `loadPricingCatalog.ts`, `listPublicCatalogBySection.ts`, `formatCatalogLaborPrice.ts` | `content/site/list-of-prices.json`, price-list copy |
+| Inquiry         | `processInquiry.ts`, `readPublicContact.ts`, `loadInquiryCalculatorAppend.ts`                                  | Messages and config from Data; sends via server     |
+| Calculator      | `loadCalculatorPage.ts`, `buildFlowViewModel.ts`, `parseFlow.ts`, `loadBranchEstimateContext`                  | `content/calculator/`                               |
+| Site chrome     | `loadSiteChrome.ts`, `loadSiteMeta.ts`                                                                         | Navigation, footer, and document titles from Data   |
 
 **Single price source:** `content/site/list-of-prices.json` is the only catalog
 of unit prices. Logic loads it through `src/logic/shared/loadPricingCatalog.ts`.
