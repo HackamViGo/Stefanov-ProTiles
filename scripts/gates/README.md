@@ -70,8 +70,7 @@ build/e2e); `pnpm run check` → tier 2 (pre-commit, pre-push, and CI).
 `check:frontmatter`. The light profile is `LEGACY_CHECK_LIGHT_IDS` in
 `registry.ts` (no `frontmatter` id, no build, no e2e). That is ESC-04 option
 (B): keep the full-repo frontmatter sweep out of the legacy light set because
-of cost. Record:
-[`reports/owner-actions/008-gate-006-frontmatter-light-esc04.md`](../../reports/owner-actions/008-gate-006-frontmatter-light-esc04.md).
+of cost. Record: ESC-04 option (B) — gate-integrity axis audit (2026-11-12).
 
 Frontmatter still runs outside that profile:
 
