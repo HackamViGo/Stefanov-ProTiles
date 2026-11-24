@@ -25,8 +25,7 @@ Single-context repo (this repo):
 /
 ├── GLOSSARY.md
 ├── docs/adrs/
-│   ├── ADR-0006-….md          ← active (memory protocol)
-│   └── ADR-0001-….md          ← deprecated; do not cite as truth
+│   └── ADR-0006-….md          ← active (memory protocol)
 └── src/
 ```
 

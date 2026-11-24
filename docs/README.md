@@ -24,7 +24,6 @@
 
 ## adrs/
 
-- ADR-0001–0005 — deprecated (historical).
 - [ADR-0006-knowledge-memory-protocol.md](adrs/ADR-0006-knowledge-memory-protocol.md)
   — active: knowledge-memory protocol and README traps.
 

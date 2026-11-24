@@ -25,10 +25,9 @@ An ADR uses `docs/templates/decision.md` and
 `docs/schemas/decision.schema.yaml`. The file name is `ADR-NNNN-kebab-title.md`.
 `id` is `ADR-NNNN`. The name rule is in `naming.md`.
 
-**Product and layer rules:** [ARCHITECTURE.md](../../ARCHITECTURE.md) (not ADR-0001–0005).
+**Product and layer rules:** [ARCHITECTURE.md](../../ARCHITECTURE.md).
 
 ADR index (`docs/adrs/`):
 
-- ADR-0001–0005 — `status: deprecated`; historical only.
 - [ADR-0006-knowledge-memory-protocol.md](../adrs/ADR-0006-knowledge-memory-protocol.md)
   — knowledge-memory protocol, Incident/Trap README lines, confidence (**active**).
