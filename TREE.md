@@ -84,8 +84,7 @@ caches.
     ├── reference/                        stable technical references
     ├── standards/                        architecture and engineering standards
     ├── schemas/                          doc frontmatter and tooling schemas
-    ├── plan/                             human checklists and execution plans
-    ├── superpowers/plans/                optional local planning scratch (often empty)
+    ├── adrs/                             architecture decision records (history)
     └── templates/                        doc templates
 ```
 
