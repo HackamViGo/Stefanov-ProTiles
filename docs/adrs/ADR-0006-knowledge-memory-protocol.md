@@ -11,7 +11,6 @@ related:
   - ../runbooks/knowledge-memory-backup.md
   - ../runbooks/setup.md
   - ../../AGENTS.md
-  - ADR-0003-src-layer-architecture.md
 ---
 
 ## Knowledge-memory protocol for agent learnings and folder README traps

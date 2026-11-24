@@ -10,7 +10,6 @@ applies_to: ["public/**", "content/**"]
 related:
   - agent-reference-ui-architecture.md
   - content-guide.md
-  - ../decisions/ADR-0004-raster-images-avif-only.md
   - ../runbooks/projects-gallery-media.md
   - ../plan/projects-three-layer-gallery.md
   - ../plan/product-backlog.md
@@ -46,7 +45,7 @@ build/runtime until configuration is added deliberately.
 
 **Product photos** (hero, cards, gallery, story imagery): **AVIF only** in
 `public/media/` — see
-[ADR-0004](../decisions/ADR-0004-raster-images-avif-only.md). Masters are
+AVIF-only product rasters (this guide). Masters are
 prepared under `~/Work/AVIF/` before import.
 
 **Icons:** **SVG** (inline or `.svg` in `public/`). Small legacy PNG UI assets
@@ -73,12 +72,12 @@ Registered collections:
 
 Optional **`cover.avif`** is the strip cover and is omitted from the masonry
 grid; otherwise the first sorted filename is the cover. Only **`.avif`** files
-count ([ADR-0004](../decisions/ADR-0004-raster-images-avif-only.md)).
+count (AVIF policy in this guide).
 
 A manifest row without AVIF on disk does not render on `/projects`.
 **`/projects/<slug>`** is listed at build time via `generateStaticParams` when
 the folder has at least one AVIF; HTML remains dynamically rendered per
-[ADR-0005](../decisions/ADR-0005-nonce-csp-dynamic-rendering.md).
+[ARCHITECTURE.md](../../ARCHITECTURE.md) (Rendering and CSP).
 
 Home teaser cards remain in
 [`content/projects/projects.json`](../../content/projects/projects.json) until

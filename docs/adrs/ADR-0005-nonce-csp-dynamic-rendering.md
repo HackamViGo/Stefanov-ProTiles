@@ -6,11 +6,7 @@ status: deprecated
 created: 2026-11-14
 updated: 2026-11-14
 owner: human
-related:
-  - ../standards/decisions.md
-  - ADR-0003-src-layer-architecture.md
-  - ../../SECURITY.md
-  - ../standards/testing.md
+related: []
 ---
 
 DEPRECATED - DO NOT USE AS A SOURCE OF TRUTH. Current rules: ARCHITECTURE.md.

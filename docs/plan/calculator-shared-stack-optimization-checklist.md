@@ -8,7 +8,6 @@ updated: 2026-11-15
 owner: human
 related:
   - calculator-shared-stack-optimization-plan.md
-  - ../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - ../standards/eslint-size-limits.md
 ---
 
@@ -16,7 +15,7 @@ related:
 
 > **Deprecated — not an active execution checklist.** Folder paths below (e.g.
 > `src/hooks/calculator`, `src/components/...`) are historical. Policy:
-> [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md).
+> [ADR-0001](../adrs/ADR-0001-calculator-shared-stack-and-folder-size-limits.md).
 > Any remaining open work: [product-backlog.md](./product-backlog.md).
 
 Source:
@@ -152,7 +151,7 @@ that predates this plan’s ESLint/merge work and does **not** satisfy §10.
 ## Documentation and ADR (§12)
 
 - [x] Create
-      `docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md`
+      `docs/adrs/ADR-0001-calculator-shared-stack-and-folder-size-limits.md`
       from template
 - [x] `pnpm run check:frontmatter` passes for ADR (when wired)
 - [x] Update `src/hooks/calculator/README.md`; link ADR

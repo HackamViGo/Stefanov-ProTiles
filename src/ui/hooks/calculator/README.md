@@ -9,14 +9,15 @@
   `session/`, `channels/`, `inquiry/`, `workspace/`.
 - **Trap:** shared by every branch; branch differences live in
   `content/calculator/*.json`, never in per-branch hooks.
-- **Trap:** caps are 200 lines per file and 75 per function (`.ts`, ADR-0001);
+- **Trap:** caps are 200 lines per file and 75 per function (`.ts`; see
+  `docs/standards/eslint-size-limits.md`);
   no barrel `index.ts`.
 - **Tests:** `pnpm exec vitest run tests/hooks tests/logic/calculator`.
 
 <!-- /brief -->
 
 **Related:**
-[ADR-0001](../../../../docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md)
+[ARCHITECTURE.md](../../../../ARCHITECTURE.md)
 — shared calculator stack and folder size limits.
 
 Client-side wizard for `/calculator`. **Entry:** `session/calculatorSessionContext.ts`
@@ -28,7 +29,7 @@ for organisms; `useCalculatorFlow.ts` remains the internal runtime hook owned by
 Hooks are grouped by **domain** (answers, navigation, estimate, channels), not
 by ESLint line count alone. Thin facades and micro-hooks were merged where they
 only forwarded state (see
-[ADR-0001](../../../../docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md)
+[ARCHITECTURE.md](../../../../ARCHITECTURE.md)
 and [eslint-size-limits.md](../../../../docs/standards/eslint-size-limits.md)).
 
 Folder-scoped **file** and **function** caps apply only under calculator paths

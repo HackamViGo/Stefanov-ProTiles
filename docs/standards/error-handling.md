@@ -10,7 +10,7 @@ applies_to: ["src/**", "scripts/**", "tests/**"]
 related:
   - tsdoc.md
   - ../../ARCHITECTURE.md
-  - ../decisions/ADR-0003-src-layer-architecture.md
+  - ../../ARCHITECTURE.md
 ---
 
 ## Error handling

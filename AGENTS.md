@@ -7,7 +7,7 @@ created: 2026-11-04
 updated: 2026-11-18
 owner: human
 related:
-  - docs/decisions/ADR-0006-knowledge-memory-protocol.md
+  - docs/adrs/ADR-0006-knowledge-memory-protocol.md
   - docs/runbooks/knowledge-memory-backup.md
 ---
 

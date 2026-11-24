@@ -10,7 +10,6 @@ related:
   - ../runbooks/projects-gallery-media.md
   - ../guides/images-and-media.md
   - ../guides/content-guide.md
-  - ../decisions/ADR-0004-raster-images-avif-only.md
   - ../plan/product-backlog.md
   - ../standards/eslint-size-limits.md
 ---

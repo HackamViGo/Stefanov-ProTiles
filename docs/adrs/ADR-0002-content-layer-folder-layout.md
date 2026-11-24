@@ -7,9 +7,6 @@ created: 2026-11-09
 updated: 2026-11-15
 owner: human
 related:
-  - ../standards/decisions.md
-  - ADR-0003-src-layer-architecture.md
-  - ../guides/content-guide.md
   - ../../content/cross-page-whitelist.yaml
 ---
 

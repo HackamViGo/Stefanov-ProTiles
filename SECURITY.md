@@ -9,7 +9,6 @@ owner: human
 related:
   - docs/standards/secrets.md
   - docs/runbooks/setup.md
-  - docs/decisions/ADR-0005-nonce-csp-dynamic-rendering.md
 ---
 
 ## Security
@@ -42,7 +41,7 @@ agreed private channel.
   (plus `'unsafe-eval'` in development only). There is **no** `'unsafe-inline'`
   in `script-src`. Next.js applies the request nonce to framework inline
   scripts; the theme boot script receives the same nonce via `headers()`. See
-  [ADR-0005](docs/decisions/ADR-0005-nonce-csp-dynamic-rendering.md).
+  [ARCHITECTURE.md](ARCHITECTURE.md) (Rendering and CSP).
 - **CSP exception — styles:** `style-src 'self' 'unsafe-inline'` stays because
   Motion and React inline `style` attributes cannot carry nonces.
 - Other security headers (frame denial, nosniff, referrer, permissions) and

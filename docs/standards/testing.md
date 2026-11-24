@@ -8,9 +8,6 @@ updated: 2026-11-18
 owner: human
 applies_to: ["tests/**", "src/**"]
 related:
-  - ../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
-  - ../decisions/ADR-0003-src-layer-architecture.md
-  - ../decisions/ADR-0005-nonce-csp-dynamic-rendering.md
   - eslint-size-limits.md
   - naming.md
 ---
@@ -48,7 +45,7 @@ Phase E lands; see
 [calculator-shared-stack-optimization-checklist.md](../plan/calculator-shared-stack-optimization-checklist.md).
 
 Policy:
-[ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md).
+[eslint-size-limits.md](eslint-size-limits.md) (calculator caps).
 
 ## Test assertion floor (no approve)
 

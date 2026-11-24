@@ -7,7 +7,6 @@ created: 2026-11-08
 updated: 2026-11-15
 owner: human
 related:
-  - ../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
   - calculator-shared-stack-optimization-checklist.md
   - ../standards/eslint-size-limits.md
 ---
@@ -17,13 +16,13 @@ related:
 > **Deprecated — historical record only.** Paths such as `src/hooks/calculator`,
 > `src/components/.../calculator`, and `src/site/calculator` predate the
 > `src/ui` / `src/logic` layout. Policy lives in
-> [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md).
+> [ADR-0001](../adrs/ADR-0001-calculator-shared-stack-and-folder-size-limits.md).
 > Remaining open product work is tracked in
 > [product-backlog.md](./product-backlog.md) — do **not** treat this plan or its
 > checklist as an active execution queue.
 
 **Status:** Deprecated — Phases A–C implemented; superseded by
-[ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md)
+[ADR-0001](../adrs/ADR-0001-calculator-shared-stack-and-folder-size-limits.md)
 for policy.  
 **Scope:** Shared calculator code used by all flows (`bathroom`, `interior`,
 `exterior`, `staircase`)  
@@ -427,7 +426,7 @@ record.
 ### 12.1 ADR (required)
 
 **File:**
-`docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md`  
+`docs/adrs/ADR-0001-calculator-shared-stack-and-folder-size-limits.md`  
 (First ADR in repo per `docs/standards/decisions.md`; adjust `NNNN` if another
 ADR lands first.)
 

@@ -11,8 +11,6 @@ applies_to:
   - src/**
 related:
   - ../../ARCHITECTURE.md
-  - ../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
-  - ../decisions/ADR-0003-src-layer-architecture.md
   - ../plan/calculator-shared-stack-optimization-checklist.md
   - ../plan/calculator-shared-stack-optimization-plan.md
   - ../plan/projects-three-layer-gallery.md
@@ -67,14 +65,14 @@ Related plan:
 | `src/contracts/calculator/**`               | 255                | 80                       |
 
 Policy authority:
-[ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md).
+[ARCHITECTURE.md](../../ARCHITECTURE.md) (calculator section).
 
 ## Auditing and changing caps
 
 1. Measure per-file ESLint line counts for the folder (same options as
    production config).
 2. Compute p95 and max; apply
-   [ADR-0001](../decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md)
+   [eslint-size-limits.md](eslint-size-limits.md) (calculator globs)
    derivation (p95 + 10 vs max + 10).
 3. Update this table and `eslint.config.mjs` together; run
    `pnpm run check:light`.

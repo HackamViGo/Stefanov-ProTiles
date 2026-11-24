@@ -8,8 +8,6 @@ updated: 2026-11-15
 owner: human
 applies_to: ["content/**"]
 related:
-  - ../decisions/ADR-0002-content-layer-folder-layout.md
-  - ../decisions/ADR-0003-src-layer-architecture.md
   - ../runbooks/projects-gallery-media.md
   - ../plan/projects-three-layer-gallery.md
   - images-and-media.md
@@ -25,11 +23,11 @@ All files in [`content/`](../../content/) are **JSON** with Bulgarian
 user-facing strings, numbers, and paths (for example image URLs). The Logic
 layer (`src/logic/**`) reads them at build/request time, checks required fields,
 and passes clean props to the UI. See
-[ADR-0003](../decisions/ADR-0003-src-layer-architecture.md) for how Logic is
+[ARCHITECTURE.md](../../ARCHITECTURE.md) for how Logic is
 organized.
 
 Layout: **nine folders** (`site/` + eight main routes) per
-[ADR-0002](../decisions/ADR-0002-content-layer-folder-layout.md).
+[ARCHITECTURE.md](../../ARCHITECTURE.md) (Data conventions).
 
 ## Rules
 

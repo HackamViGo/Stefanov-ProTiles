@@ -54,7 +54,7 @@ older blueprint text may be wrong about pre-commit — **`AGENTS.md` wins**.
 ### Domain and ADRs
 
 - **Glossary:** root `GLOSSARY.md`.
-- **ADRs:** `docs/decisions/ADR-NNNN-*.md` (not `docs/adr/`). See
+- **ADRs:** `docs/adrs/ADR-NNNN-*.md`. Layer truth: `ARCHITECTURE.md`. See
   `docs/agents/domain.md`.
 
 ## Out of scope in this repo

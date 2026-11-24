@@ -6,11 +6,7 @@ status: deprecated
 created: 2026-11-11
 updated: 2026-11-15
 owner: human
-related:
-  - ../standards/decisions.md
-  - ../guides/images-and-media.md
-  - ../runbooks/projects-gallery-media.md
-  - ../plan/projects-three-layer-gallery.md
+related: []
 ---
 
 DEPRECATED - DO NOT USE AS A SOURCE OF TRUTH. Current rules: ARCHITECTURE.md.

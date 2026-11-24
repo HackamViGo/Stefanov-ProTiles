@@ -6,18 +6,7 @@ status: deprecated
 created: 2026-11-10
 updated: 2026-11-15
 owner: human
-related:
-  - ../standards/decisions.md
-  - ADR-0002-content-layer-folder-layout.md
-  - ADR-0005-nonce-csp-dynamic-rendering.md
-  - ADR-0006-knowledge-memory-protocol.md
-  - ../guides/content-guide.md
-  - ../runbooks/add-marketing-page.md
-  - ../standards/error-handling.md
-  - ../standards/eslint-size-limits.md
-  - ../standards/naming.md
-  - ../standards/secrets.md
-  - ../standards/testing.md
+related: []
 ---
 
 DEPRECATED - DO NOT USE AS A SOURCE OF TRUTH. Current rules: ARCHITECTURE.md.

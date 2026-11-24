@@ -6,12 +6,7 @@ status: deprecated
 created: 2026-11-08
 updated: 2026-11-15
 owner: human
-related:
-  - ../standards/decisions.md
-  - ../standards/eslint-size-limits.md
-  - ../standards/testing.md
-  - ../plan/calculator-shared-stack-optimization-plan.md
-  - ../plan/calculator-shared-stack-optimization-checklist.md
+related: []
 ---
 
 DEPRECATED - DO NOT USE AS A SOURCE OF TRUTH. Current rules: ARCHITECTURE.md.
