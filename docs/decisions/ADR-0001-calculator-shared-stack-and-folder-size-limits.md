@@ -7,7 +7,6 @@ created: 2026-11-08
 updated: 2026-11-15
 owner: human
 related:
-  - ../../TREE.md
   - ../standards/decisions.md
   - ../standards/eslint-size-limits.md
   - ../standards/testing.md

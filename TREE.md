@@ -11,8 +11,6 @@ related:
   - DESIGN-SYSTEM.md
   - docs/standards/naming.md
   - docs/standards/secrets.md
-  - docs/decisions/ADR-0001-calculator-shared-stack-and-folder-size-limits.md
-  - docs/decisions/ADR-0003-src-layer-architecture.md
   - docs/runbooks/add-marketing-page.md
   - docs/schemas/document.schema.yaml
   - scripts/validate-frontmatter.ts
@@ -25,8 +23,7 @@ related:
 What **belongs** in each folder — not a live file list. Route paths and JSON
 paths are canonical in [`project.config.json`](project.config.json).
 
-Canonical columns per
-[ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md): **UI**
+Canonical columns per [ARCHITECTURE.md](ARCHITECTURE.md): **UI**
 (`src/ui/`, `src/app/`), **Logic** (`src/logic/`), **Contracts**
 (`src/contracts/`), **Data** (`content/`). Docs in `docs/`. Scripts in
 `scripts/`. Static assets in `public/`. Look and feel in `DESIGN-SYSTEM.md`.
@@ -40,7 +37,7 @@ caches.
 
 ```text
 .
-├── content/                              Data — nine route folders + site/ (see ADR-0002); Bulgarian copy, numbers, URLs only
+├── content/                              Data — nine route folders + site/ (see ARCHITECTURE.md); Bulgarian copy, numbers, URLs only
 │   ├── site/                             shared chrome JSON (site-meta, nav, catalog, …)
 │   ├── home/ … calculator/               one top-level folder per main route (eight routes + site)
 │   └── cross-page-whitelist.yaml
@@ -48,7 +45,7 @@ caches.
 ├── src/
 │   ├── app/                              Pages and API — App Router (one page.tsx per slug under app/<slug>/)
 │   │   ├── layout.tsx                    global shell: header + footer outside main#main (page children inside)
-│   │   ├── home/page.tsx                 public `/` (via rewrite from `/` → home; see ADR-0003)
+│   │   ├── home/page.tsx                 public `/` (via rewrite from `/` → home; see ARCHITECTURE.md)
 │   │   ├── <slug>/page.tsx               one folder per public route from project.config ui.routes
 │   │   ├── services/[slug]/page.tsx      service detail subpage (shipped)
 │   │   ├── projects/[slug]/page.tsx      project gallery detail subpage (shipped)
@@ -60,7 +57,7 @@ caches.
 │   │   ├── site/                         sitewide loaders (chrome, meta, navigation parsers)
 │   │   ├── shared/                       multi-route Logic (e.g. pricing catalog, parsePagesData)
 │   │   ├── <slug>/                       route-owned loaders and parsers (home/, services/, contacts/, calculator/, …)
-│   │   └── …                             placement: one URL → slug; every page → site/; else → shared/ (ADR-0003)
+│   │   └── …                             placement: one URL → slug; every page → site/; else → shared/ (ARCHITECTURE.md)
 │   │
 │   ├── contracts/                        view-model types (+ pure helpers, no I/O); Logic + UI import contracts
 │   │   ├── site/                         sitewide contract types
@@ -102,9 +99,6 @@ caches.
 | `src/theme/**`            | `src/ui/CSS/**`         |
 | `src/app/page.tsx` (home) | `src/app/home/page.tsx` |
 
-Details: `docs/plan/archive/src-layer-layout-refactor.md` (local snapshot,
-gitignored).
-
 ## UI levels (same column only)
 
 Atom → molecule → organism → template → **page**. Lower levels never import
@@ -120,8 +114,8 @@ higher levels. Templates do not call Logic or read Data.
 
 ## Data layout (by job)
 
-Nine top-level folders under `content/` per
-[ADR-0002](docs/decisions/ADR-0002-content-layer-folder-layout.md). Single
+Nine top-level folders under `content/` per [ARCHITECTURE.md](ARCHITECTURE.md).
+Single
 source for **prices**: `content/site/list-of-prices.json` (and route-owned
 display copy under `price-list/`).
 
@@ -131,8 +125,7 @@ display copy under `price-list/`).
 - Import boundaries: `.dependency-cruiser.cjs` (single config; paths aligned
   with `project.config.json`)
 - Naming: `docs/standards/naming.md`
-- Src layer policy:
-  [ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md)
+- Src layer policy: [ARCHITECTURE.md](ARCHITECTURE.md)
 
 Direction inside UI: an atom does not know a molecule. A molecule uses only
 atoms. An organism uses atoms and molecules. A template arranges organisms. The

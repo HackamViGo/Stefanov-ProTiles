@@ -42,15 +42,9 @@ stay on. See [`scripts/archive/cursor-hooks/README.md`](scripts/archive/cursor-h
 
 ## Source layout (target)
 
-Canonical layers per
-[ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md): **Data**
-`content/`, **Logic** `src/logic/`, **UI** `src/ui/` + `src/app/`, **contracts**
+Canonical layers per [ARCHITECTURE.md](ARCHITECTURE.md): **Data** `content/`,
+**Logic** `src/logic/`, **UI** `src/ui/` + `src/app/`, **contracts**
 `src/contracts/`. UI must not import Logic.
-
-The src layer migration is complete; canonical layout is
-[ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md). Historical
-phases: `docs/plan/archive/src-layer-layout-refactor.md` (local snapshot,
-gitignored).
 
 ## Package manager
 
@@ -72,22 +66,20 @@ are tracked.
 
 A fresh clone therefore **lacks** Cursor `alwaysApply` rules under
 `.cursor/rules/` (architecture, memory, and related).
-Rely on this file,
-[ADR-0003](docs/decisions/ADR-0003-src-layer-architecture.md),
-[ADR-0006](docs/decisions/ADR-0006-knowledge-memory-protocol.md), and owner
-bootstrap of local `.cursor/` when those rules are required.
+Rely on this file, [ARCHITECTURE.md](ARCHITECTURE.md),
+[ADR-0006](docs/adrs/ADR-0006-knowledge-memory-protocol.md), and owner bootstrap
+of local `.cursor/` when those rules are required.
 
 - **Development server / build:**
   [docs/runbooks/setup.md](docs/runbooks/setup.md) (`pnpm install`, optional
   `.env.local`, `pnpm dev` / `pnpm run check`).
-- **Architecture rules for agents:**
-  [docs/decisions/ADR-0003-src-layer-architecture.md](docs/decisions/ADR-0003-src-layer-architecture.md),
-  [ARCHITECTURE.md](ARCHITECTURE.md) (narrative), and
-  `.cursor/rules/architecture.mdc` when present locally (`alwaysApply`). Root
-  [`.cursorrules`](.cursorrules) is language and safeguard policy only — not
-  layer boundaries.
+- **Architecture rules for agents:** [ARCHITECTURE.md](ARCHITECTURE.md),
+  [`.cursor/skills/frontend/SKILL.md`](.cursor/skills/frontend/SKILL.md)
+  (atomic design), and `.cursor/rules/architecture.mdc` when present locally
+  (`alwaysApply`). Root [`.cursorrules`](.cursorrules) is language and safeguard
+  policy only — not layer boundaries.
 - **Memory protocol:**
-  [ADR-0006](docs/decisions/ADR-0006-knowledge-memory-protocol.md) is the
+  [ADR-0006](docs/adrs/ADR-0006-knowledge-memory-protocol.md) is the
   tracked canonical summary; full operational detail lives in local
   `.cursor/rules/memory.mdc` when present. Backup:
   [docs/runbooks/knowledge-memory-backup.md](docs/runbooks/knowledge-memory-backup.md).
@@ -98,7 +90,7 @@ bootstrap of local `.cursor/` when those rules are required.
 
 - **Protocol:** local `.cursor/rules/memory.mdc` (`alwaysApply`) when present —
   knowledge-memory MCP, Incident/Trap, confidence, README depth. Tracked
-  pointer: [ADR-0006](docs/decisions/ADR-0006-knowledge-memory-protocol.md).
+  pointer: [ADR-0006](docs/adrs/ADR-0006-knowledge-memory-protocol.md).
 - **Templates:** two pinned memories with tag `TEMPLATE` only (Memory field
   template + README field template); find via `search_knowledge` / pin list.
 - **Save vs update:** unexpected error → `search_knowledge` first; no hit →
@@ -114,7 +106,7 @@ local conventions, mandatory workflows, or exclusions (for example
 `.scratch/README.md`, `content/` trees, or feature folders). Do not skip this
 step even if the task seems small. Full README brief / depth rules:
 `.cursor/rules/memory.mdc` (local) /
-[ADR-0006](docs/decisions/ADR-0006-knowledge-memory-protocol.md).
+[ADR-0006](docs/adrs/ADR-0006-knowledge-memory-protocol.md).
 
 ## Images
 
@@ -141,5 +133,5 @@ Default triage vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`,
 
 ### Domain docs
 
-Single-context: root `GLOSSARY.md` + ADRs under `docs/decisions/`. See
+Single-context: root `GLOSSARY.md` + active ADRs under `docs/adrs/`. See
 `docs/agents/domain.md`.
