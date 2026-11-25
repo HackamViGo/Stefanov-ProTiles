@@ -1,0 +1,18 @@
+# Показване на директории, които не са част от ignore файловете
+!.cursor/
+!.cursor/**
+
+!.agents/
+!.agents/**
+
+!reports/
+!reports/**
+
+!test-results/
+!test-results/**
+
+!coverage/
+!coverage/**
+
+# Ignore files
+.USER
