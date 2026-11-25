@@ -10,9 +10,10 @@ description: >-
 # Frontend
 
 Data (`content/`) → Logic (`src/logic`) → page → template → organism → molecule → atom.
-UI imports `src/contracts` only. Layer, import, and size rules are only in
-[ARCHITECTURE.md](../../../ARCHITECTURE.md). Look and inventory:
-[DESIGN-SYSTEM.md](../../../DESIGN-SYSTEM.md).
+UI imports `src/contracts` only. Layer and import rules:
+[ARCHITECTURE.md](../../../ARCHITECTURE.md). Size caps:
+[docs/standards/eslint-size-limits.md](../../../docs/standards/eslint-size-limits.md).
+Look and inventory: [DESIGN-SYSTEM.md](../../../DESIGN-SYSTEM.md).
 
 Read-only patterns: `assets/blueprint/` (never compiled or imported by product code).
 
