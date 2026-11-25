@@ -46,19 +46,19 @@ Gate: `pnpm run audit:design-tokens` → `scripts/css-audit/` (also vitest
 
 ## Site CSS → UI owners
 
-| Site CSS              | Primary TS/TSX                                                                                                                                                                                                                      |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `site/base.css`       | `src/app/layout.tsx`, `atoms/Container`, `atoms/SkipLink`, `atoms/Button`, `atoms/NavLink`, `molecules/SectionHeading`, `molecules/InquiryFormFields`, `organisms/... (global)`                                                     |
-| `site/brand.css`      | `molecules/BrandLockup.tsx`                                                                                                                                                                                                         |
-| `site/header.css`     | `organisms/site/SiteHeader.tsx`, `atoms/NavLink.tsx`                                                                                                                                                                                |
-| `site/theme-menu.css` | `molecules/ThemeMenu.tsx`                                                                                                                                                                                                           |
-| `site/buttons.css`    | `atoms/Button.tsx (+ any Button consumer)`                                                                                                                                                                                          |
-| `site/hero.css`       | `organisms/home/Hero.tsx`                                                                                                                                                                                                           |
-| `site/sections.css`   | PageHero, TrustStrip, SectionHeading, ServiceCard, ProcessSection, CtaBanner, Panel, ProjectGallery, Testimonials, ServicesGrid, ContactsPageLayout, PriceListSiliconePanel, ProjectsEmptySection, ProseSection, PriceCatalogBlocks |
-| `site/footer.css`     | `organisms/site/SiteFooter.tsx`, BrandLockup (footer)                                                                                                                                                                               |
-| `site/pricing.css`    | `molecules/PriceCatalogSection.tsx`, `organisms/pricing/PriceCatalogBlocks.tsx`                                                                                                                                                     |
-| `site/inquiry.css`    | `organisms/contacts/InquiryForm.tsx`, InquiryFormFields, ContactDetails                                                                                                                                                             |
-| `site/calculator.css` | `atoms/Badge.tsx`, `atoms/ProgressBar.tsx`, `molecules/calculator/*` (incl. category icons in `CalculatorCategoryPicker.tsx`)                                                                                                       |
+| Site CSS              | Primary TS/TSX                                                                                                                                                                                              |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `site/base.css`       | `src/app/layout.tsx`, `atoms/Container`, `atoms/SkipLink`, `atoms/Button`, `atoms/NavLink`, `molecules/SectionHeading`, `molecules/InquiryFormFields`, `organisms/... (global)`                             |
+| `site/brand.css`      | `molecules/BrandLockup.tsx`                                                                                                                                                                                 |
+| `site/header.css`     | `organisms/site/SiteHeader.tsx`, `atoms/NavLink.tsx`                                                                                                                                                        |
+| `site/theme-menu.css` | `molecules/ThemeMenu.tsx`                                                                                                                                                                                   |
+| `site/buttons.css`    | `atoms/Button.tsx (+ any Button consumer)`                                                                                                                                                                  |
+| `site/hero.css`       | `organisms/home/Hero.tsx`                                                                                                                                                                                   |
+| `site/sections.css`   | PageHero, TrustStrip, SectionHeading, ServiceCard, ProcessSection, CtaBanner, Panel, ProjectGallery, Testimonials, ServicesGrid, ContactsPageLayout, ProjectsEmptySection, ProseSection, PriceCatalogBlocks |
+| `site/footer.css`     | `organisms/site/SiteFooter.tsx`, BrandLockup (footer)                                                                                                                                                       |
+| `site/pricing.css`    | `molecules/PriceCatalogSection.tsx`, `organisms/pricing/PriceCatalogBlocks.tsx`                                                                                                                             |
+| `site/inquiry.css`    | `organisms/contacts/InquiryForm.tsx`, InquiryFormFields, ContactDetails                                                                                                                                     |
+| `site/calculator.css` | `atoms/Badge.tsx`, `atoms/ProgressBar.tsx`, `molecules/calculator/*` (incl. category icons in `CalculatorCategoryPicker.tsx`)                                                                               |
 
 ## Token catalogue
 

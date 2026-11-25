@@ -9,7 +9,8 @@
 - **Trap:** hooks must not import `src/logic`; take types from `src/contracts`.
 - **Trap:** the theme boot script runs under the CSP nonce; changes there need
   the e2e theme/hydration specs.
-- **Trap:** `projects/` caps: 200 lines per file, 85 per function (`.ts`). No
+- **Trap:** ESLint size caps: see
+  [eslint-size-limits.md](../../../docs/standards/eslint-size-limits.md). No
   barrel `index.ts`.
 - **Tests:** `pnpm exec vitest run tests/hooks tests/ui`, `pnpm run test:e2e`
   (needs build).

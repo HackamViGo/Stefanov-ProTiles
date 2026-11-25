@@ -9,8 +9,8 @@
   from here, never from `src/logic`.
 - **Trap:** one URL → `<slug>/`, every route → `site/`, anything else →
   `shared/`. Create a slug folder only when its first file ships.
-- **Trap:** calculator caps are 255 lines per file and 80 per function (ESLint,
-  `eslint-size-limits.md`).
+- **Trap:** ESLint size caps: see
+  [eslint-size-limits.md](../../docs/standards/eslint-size-limits.md).
 - **Incident:** jscpd assertRecord / InquiryFormLabels clones →
   `shared/assertJsonRecord`, `form: InquiryFormLabels`
   (kb:874bef01-9baf-4f7b-8986-8be1b88a1b0d,

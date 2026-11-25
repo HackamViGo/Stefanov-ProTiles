@@ -9,16 +9,16 @@
   `session/`, `channels/`, `inquiry/`, `workspace/`.
 - **Trap:** shared by every branch; branch differences live in
   `content/calculator/*.json`, never in per-branch hooks.
-- **Trap:** caps are 200 lines per file and 75 per function (`.ts`; see
-  `docs/standards/eslint-size-limits.md`);
+- **Trap:** size caps: see
+  [eslint-size-limits.md](../../../../docs/standards/eslint-size-limits.md);
   no barrel `index.ts`.
 - **Tests:** `pnpm exec vitest run tests/hooks tests/logic/calculator`.
 
 <!-- /brief -->
 
-**Related:**
-[ARCHITECTURE.md](../../../../ARCHITECTURE.md)
-— shared calculator stack and folder size limits.
+**Related:** [ARCHITECTURE.md](../../../../ARCHITECTURE.md) (shared calculator
+stack); size numbers only in
+[eslint-size-limits.md](../../../../docs/standards/eslint-size-limits.md).
 
 Client-side wizard for `/calculator`. **Entry:** `session/calculatorSessionContext.ts`
 for organisms; `useCalculatorFlow.ts` remains the internal runtime hook owned by
@@ -28,20 +28,8 @@ for organisms; `useCalculatorFlow.ts` remains the internal runtime hook owned by
 
 Hooks are grouped by **domain** (answers, navigation, estimate, channels), not
 by ESLint line count alone. Thin facades and micro-hooks were merged where they
-only forwarded state (see
-[ARCHITECTURE.md](../../../../ARCHITECTURE.md)
-and [eslint-size-limits.md](../../../../docs/standards/eslint-size-limits.md)).
-
-Folder-scoped **file** and **function** caps apply only under calculator paths
-(other UI stays at default limits):
-
-| Glob                                        | `max-lines` (file) | `max-lines-per-function` |
-| ------------------------------------------- | ------------------ | ------------------------ |
-| `src/ui/hooks/calculator/**`                | 200                | 75 (`.ts` only)          |
-| `src/ui/components/molecules/calculator/**` | 200                | 130 (`.tsx`)             |
-| `src/ui/components/organisms/calculator/**` | 130                | 130 (`.tsx`)             |
-| `src/logic/calculator/**`                   | 200                | 70                       |
-| `src/contracts/calculator/**`               | 255                | 80                       |
+only forwarded state. Caps: see
+[eslint-size-limits.md](../../../../docs/standards/eslint-size-limits.md).
 
 Flow JSON differs per branch (`bathroom`, `interior`, …); **shared** hooks live
 here — not four copies per branch.
