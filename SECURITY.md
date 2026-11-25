@@ -32,7 +32,7 @@ agreed private channel.
 
 ## Application surface
 
-- Inquiry submissions go through
+- **The Hook** submissions go through
   [`src/app/api/inquiry/route.ts`](src/app/api/inquiry/route.ts) into Logic
   validation and **https** webhook delivery. **`INQUIRY_WEBHOOK_URL` must be
   set** or the API returns **503** `not_configured`.

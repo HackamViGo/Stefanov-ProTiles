@@ -4,10 +4,9 @@ id: design-system
 title: "Design system — Stefanov ProTiles"
 status: active
 created: 2026-11-03
-updated: 2026-11-20
+updated: 2026-11-26
 owner: human
 related:
-  - TREE.md
   - ARCHITECTURE.md
   - docs/guides/agent-reference-ui-architecture.md
   - docs/standards/naming.md
@@ -46,7 +45,7 @@ related:
 
 Authoritative description of **how the site UI looks and is organized today**.
 Folder rules and the four columns (Data | Logic | Contracts | UI) live in
-`TREE.md` and `ARCHITECTURE.md`. **Copy and URLs** live in `content/` JSON;
+`ARCHITECTURE.md`. **Copy and URLs** live in `content/` JSON;
 components and templates stay in English and receive props from Logic at the
 page seam.
 
@@ -68,9 +67,35 @@ semantic tokens).
 
 ## Five UI levels
 
-Level roles, import direction, and size caps are in
-[ARCHITECTURE.md](ARCHITECTURE.md). The sections below list the components
-that exist today.
+Atomic levels and workflows:
+`.cursor/skills/frontend/SKILL.md` and `reference/atomic/*.md`. Size caps:
+[docs/standards/eslint-size-limits.md](docs/standards/eslint-size-limits.md).
+Columns and page seam: [ARCHITECTURE.md](ARCHITECTURE.md).
+
+Import direction (downward only): page → template → organism → molecule → atom.
+Atom imports no other component. Molecule uses only atoms. Organism: atoms +
+molecules (+ hooks). Template: atoms + molecules + organisms; no state and no
+real copy. Molecule→molecule and organism→organism imports are forbidden;
+composition happens in the template. There is no generic Card atom — cards are
+molecules or sections built from molecules.
+
+| Level    | May import                       | May not import                                       |
+| -------- | -------------------------------- | ---------------------------------------------------- |
+| Atom     | no other component               | molecule, organism, template, `src/logic`, `src/app` |
+| Molecule | atoms (local `useState` is fine) | molecule, organism, template, `src/logic`, `src/app` |
+| Organism | atoms, molecules, `src/ui/hooks` | other organisms, template, `src/logic`, `src/app`    |
+| Template | atoms, molecules, organisms      | `src/logic`, `src/app`, any hook or state            |
+
+The inventory sections below list the components that exist today.
+
+## Hero naming (home vs inner site routes)
+
+| Name       | CSS          | Route            | Role                                                 |
+| ---------- | ------------ | ---------------- | ---------------------------------------------------- |
+| `Hero`     | `.hero`      | `/` only         | Full-bleed home hero (`organisms/home/Hero.tsx`)     |
+| `PageHero` | `.page-hero` | All other routes | Compact title band (`organisms/shared/PageHero.tsx`) |
+
+Do not reuse `Hero` on inner routes or `PageHero` on home.
 
 ## Global shell (every route)
 
@@ -167,13 +192,13 @@ Detailed type scale and per-component sizes live in `sections.css`, `hero.css`,
 
 ### Breakpoints (in site CSS)
 
-| Breakpoint             | Typical effect                                                     |
-| ---------------------- | ------------------------------------------------------------------ |
-| **≤750px**             | Single-column marketing grids, footer stack, hero side note hidden |
-| **≤1023px**            | Mobile header panel; theme menu in panel; compact brand lockup     |
-| **≥1024px**            | Desktop inline nav                                                 |
-| **≤1100px**            | Services grid drops to 2 columns (from 4)                          |
-| **≥960px / 768px / …** | Contacts layout (see `inquiry.css`)                                |
+| Breakpoint             | Typical effect                                                 |
+| ---------------------- | -------------------------------------------------------------- |
+| **≤750px**             | Single-column site grids, footer stack, hero side note hidden  |
+| **≤1023px**            | Mobile header panel; theme menu in panel; compact brand lockup |
+| **≥1024px**            | Desktop inline nav                                             |
+| **≤1100px**            | Services grid drops to 2 columns (from 4)                      |
+| **≥960px / 768px / …** | Contacts layout (see `inquiry.css`)                            |
 
 ## Atoms
 
@@ -254,10 +279,9 @@ Grouped by folder under `src/ui/components/organisms/`.
 
 ### `price-list/`
 
-| Component                  | Role                                |
-| -------------------------- | ----------------------------------- |
-| **PriceListSiliconePanel** | Silicone note under price-list hero |
-| **PriceCatalogBlocks**     | Full catalog section layout         |
+| Component              | Role                                                                    |
+| ---------------------- | ----------------------------------------------------------------------- |
+| **PriceCatalogBlocks** | Catalog sections; bathroom silicone footnote under the bathroom section |
 
 ### `contacts/`
 
@@ -278,7 +302,7 @@ Grouped by folder under `src/ui/components/organisms/`.
 
 Templates arrange organisms only. Each public route’s `page.tsx` calls one Logic
 loader and spreads the result into one template. Page and layout size caps:
-[ARCHITECTURE.md](ARCHITECTURE.md) and `.cursor/skills/frontend/` (`scan-red-flags.sh`).
+[eslint-size-limits.md](docs/standards/eslint-size-limits.md).
 
 | Template                      | Route             | Main organisms                                                                          |
 | ----------------------------- | ----------------- | --------------------------------------------------------------------------------------- |
@@ -288,7 +312,7 @@ loader and spreads the result into one template. Page and layout size caps:
 | **ProjectsPageTemplate**      | `/projects`       | ProjectsEmptySection or ProjectsGalleryWorkspace                                        |
 | **AboutUsPageTemplate**       | `/about-us`       | PageHero, ProseSection                                                                  |
 | **PrivacyPolicyPageTemplate** | `/privacy-policy` | PageHero, ProseSection                                                                  |
-| **PriceListPageTemplate**     | `/price-list`     | PageHero, PriceListSiliconePanel, PriceCatalogBlocks                                    |
+| **PriceListPageTemplate**     | `/price-list`     | PageHero, PriceCatalogBlocks                                                            |
 | **ContactsPageTemplate**      | `/contacts`       | PageHero, ContactsPageLayout, InquiryForm                                               |
 | **CalculatorPageTemplate**    | `/calculator`     | PageHero, CalculatorSessionProvider, CalculatorStep, CalculatorOffer                    |
 
@@ -307,7 +331,8 @@ Hooks may call fetch/API; they must not import `src/logic/` or read `content/`.
 
 1. Classify the piece using the five levels:
    [`.cursor/skills/frontend/SKILL.md`](.cursor/skills/frontend/SKILL.md)
-   (`reference/atomic/*`) and [ARCHITECTURE.md](ARCHITECTURE.md) for imports/size.
+   (`reference/atomic/*`), [ARCHITECTURE.md](ARCHITECTURE.md) for imports, and
+   [eslint-size-limits.md](docs/standards/eslint-size-limits.md) for size.
 
 2. Reuse an existing atom or molecule before inventing a variant.
 3. Map visuals to semantic tokens; extend `themes.css` / `primitives.css` if a

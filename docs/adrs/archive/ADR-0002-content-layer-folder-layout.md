@@ -4,10 +4,10 @@ id: ADR-0002
 title: "Content layer — nine folders, page ownership, cross-page whitelist"
 status: deprecated
 created: 2026-11-09
-updated: 2026-11-15
+updated: 2026-11-25
 owner: human
 related:
-  - ../../content/cross-page-whitelist.yaml
+  - ../../../content/cross-page-whitelist.yaml
 ---
 
 DEPRECATED - DO NOT USE AS A SOURCE OF TRUTH. Current rules: ARCHITECTURE.md.
@@ -87,9 +87,9 @@ the layout above.
 ### Logic location (src layout)
 
 Loaders and parsers live under **`src/logic/**`** per
-[ADR-0003](ADR-0003-src-layer-architecture.md). ADR-0001 is unchanged
-(calculator code is still one stack; branch data stays JSON under
-`calculator/`).
+[ARCHITECTURE.md](../../../ARCHITECTURE.md) (historical ADR-0003 archived
+beside this file). ADR-0001 is historical only (calculator code is still one
+stack; branch data stays JSON under `calculator/`).
 
 ## Consequences
 

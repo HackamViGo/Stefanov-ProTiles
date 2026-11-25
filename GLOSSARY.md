@@ -4,45 +4,107 @@ id: glossary
 title: "Stefanov ProTiles glossary"
 status: active
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-26
 owner: human
+related:
+  - GLOSSARY-MAP.md
+  - ARCHITECTURE.md
+  - docs/INDEX.md
 ---
 
-## Stefanov ProTiles
+## Glossary
 
-Domain language for the ProTiles marketing site and estimate flow. Product
-meanings only — no folder or framework names.
+**Internal dictionary.** When an agent (or human) is unsure what a product
+word means in this project — look here first. English term first; Bulgarian in
+parentheses matches site copy. Same Bulgarian words can mean different
+concepts — see Homonyms.
 
-## Language
+Exact code symbols and paths for these terms:
+[GLOSSARY-MAP.md](./GLOSSARY-MAP.md). Layers: [ARCHITECTURE.md](./ARCHITECTURE.md).
 
-**Service**:
-A tile-related offering the business sells (for example installation or
-renovation), shown on the services routes.
-_Avoid_: Product, package, offer
+**Write public routes as `<slug>`** (one of the eight page slugs). Example:
+`<contacts>`, `<calculator>`. Avoid bare path prose when you mean the page id.
 
-**Project**:
-A completed or showcase job with photos, listed under projects.
-_Avoid_: Portfolio item, case study, gallery entry (use **Gallery** for the
-photo set)
+**Use:** `Step Card`, `Summary`, `The Hook`. **Avoid in product language:**
+`Estimate`, `Inquiry` (HTTP/code names like `/api/inquiry` or `useInquiryForm`
+may stay as implementation only — see the map).
 
-**Gallery**:
-The set of images that belong to one **Project**.
-_Avoid_: Album, carousel, media set
+## Pages (`<slug>`)
 
-**Price list**:
-Published rates and line items for services, not a personalized quote.
-_Avoid_: Quote, estimate, tariff
+- `<home>` — hub; carries the **Site visit request** CTA in the hero.
+- `<services>` — **Service** offerings (bathroom, interior, exterior, stairs).
+- `<projects>` — showcase **Project** + **Gallery**.
+- `<price-list>` — published **Price list** (same catalog as the calculator).
+- `<calculator>` — answers in → **Summary** out.
+- `<about-us>` — who Stefanov ProTiles is.
+- `<contacts>` — form that produces **The Hook**; target of **Site visit
+  request**.
+- `<privacy-policy>` — privacy copy.
 
-**Estimate**:
-A calculated ballpark from the calculator flow before the customer sends an
-inquiry.
-_Avoid_: Quote, invoice, price list
+## Site
 
-**Inquiry**:
-A customer request for contact or follow-up (form or calculator handoff).
-_Avoid_: Lead, ticket, order
+- `Service` (Услуга) - A tile-related job the business sells (bathroom,
+  flooring, …), shown on the `<services>` routes. Avoid: Product, package.
 
-**Page slug**:
-One of the eight public site routes: home, services, projects, price-list,
-calculator, about-us, contacts, privacy-policy.
-_Avoid_: Path, URL segment (when you mean the canonical route id)
+- `Project` (Проект) - A completed or showcase job with photos under
+  `<projects>`. Avoid: Portfolio item, case study.
+
+- `Gallery` (Галерия) - The set of images for one `Project`. Avoid: Album,
+  carousel.
+
+- `Price list` (Цени) - Published rates on `<price-list>`.
+
+- `Tariff` (Ценоразпис) - The single price catalog that feeds `<price-list>`,
+  `<calculator>` `Summary`, and `The Hook` appends. Avoid: Quote; do not say
+  Price list when you mean the catalog itself.
+
+- `Page slug` - One of the eight public routes above. Write it as `<slug>`.
+  Avoid: Path / Marketing page when you mean the route id.
+
+## Calculator (`<calculator>`)
+
+- `Summary` (Оферта / Обобщение) - The customer’s provisional calculation from
+  `<calculator>` (catalog + answers). Not the final commercial figure after a
+  `Site visit`. UI shell: `Summary sidebar` only. Avoid: Quote, invoice,
+  Estimate, `Запитване`.
+
+- `Step Card` (Клон) - Question column: branch name, n/N, question, options.
+  Avoid: Form, wizard page.
+
+- `Summary sidebar` - The `Summary` panel. One name everywhere: beside the
+  `Step Card`, full-width after the last step, or on `<contacts>` next to the
+  form. Layout may change; the name does not. Avoid: A second name per screen.
+
+## Contacts (`<contacts>`)
+
+- `The Hook` - What the owner receives after the contacts form is submitted:
+  form fields plus the attached `Summary` when one was handed off. Customer
+  keeps the `Summary`; owner gets `The Hook`. The form and the calculator
+  control that opens `<contacts>` with the `Summary` are part of this flow —
+  not separate terms. Avoid: Lead, ticket, order, Inquiry, Estimate.
+
+## Visits
+
+- `Site visit` (Оглед — physical) - Free inspection at the property. Exact
+  pricing happens after this. Avoid: Audit, review; mixing with badges or the
+  header CTA.
+- `Site visit request` (Заяви оглед — header / hero CTA) - Navigation only to
+  `<contacts>`. Not a `Service`, not a catalog line, not a badge.
+- `After-visit price status` (След оглед / Оглед / Оферта as badges) - Catalog
+  line with no fixed online price; needs a `Site visit`. Not a Service, not a
+  gift, not the header CTA.
+
+## Folders (stop)
+
+- `` `<slug>/` `` - Stop, ask the owner.
+- `site/` - Stop, ask the owner.
+- `shared/` - Stop, ask the owner.
+
+## Homonyms
+
+- Заяви оглед (header / hero) → `Site visit request`
+- СЛЕД ОГЛЕД / ОГЛЕД / ОФЕРТА (badges) → `After-visit price status`
+- Обобщение / ориентировъчна оферта (UI) → `Summary` / `Summary sidebar`
+- Calculator left column → `Step Card`
+- Запитване (what the owner gets) → `The Hook`
+- Оглед (at the property) → `Site visit`

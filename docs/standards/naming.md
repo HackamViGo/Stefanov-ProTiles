@@ -8,16 +8,17 @@ updated: 2026-11-15
 owner: human
 applies_to: ["**"]
 related:
-  - ../../TREE.md
+  - ../../ARCHITECTURE.md
   - ../../DESIGN-SYSTEM.md
   - decisions.md
   - testing.md
+  - ../guides/images-and-media.md
 ---
 
 ## Names
 
-How folders, files, and code are named. Where each folder sits is in `TREE.md`.
-Screen appearance and token names are in `DESIGN-SYSTEM.md`.
+How folders, files, and code are named. Where each folder sits is in
+`ARCHITECTURE.md`. Screen appearance and token names are in `DESIGN-SYSTEM.md`.
 
 Names are English. No spaces, no Cyrillic, no underscores. No abbreviations: not
 `btn`, not `calc`.
@@ -64,6 +65,10 @@ not used.
 | Doc template     | kebab-case, name matches registered `kind`                 | `docs/templates/decision.md`                                             |
 | Decision         | `ADR-NNNN-kebab-title.md`                                  | `docs/adrs/ADR-0006-knowledge-memory-protocol.md`                        |
 | Test             | the code file's name plus `.test.ts`, under `tests/`       | `tests/audit/designTokens.test.ts`                                       |
+
+**Media** (`public/media/` folders and file stems): lowercase kebab-case only.
+Details and agent rename duty:
+[images-and-media.md](../guides/images-and-media.md).
 
 Every repo `.md` file (except exemptions in `document.schema.yaml`) carries YAML
 frontmatter that satisfies `docs/schemas/document.schema.yaml`.

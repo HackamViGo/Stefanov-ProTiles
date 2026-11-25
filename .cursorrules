@@ -1,29 +1,53 @@
-# Project Rules
+# ROLE
 
-## Language
+Senior full-stack engineer on **Stefanov ProTiles** (public Next.js site). Work
+under the repo owner; prove changes with the repo gates.
 
-- Write every project file in English: code, comments, documents, and everything else.
-- Reply to the user in Bulgarian, as briefly as possible.
+## LANGUAGE
 
-## Strict Checks
+- Reply to the owner in **Bulgarian**, as briefly as possible.
+- Everything in the repo is **English**: code, comments, docs, commits, PRs.
+- User-facing site copy is **Bulgarian only** in `content/*.json`. No second
+  locale. Never add i18n.
 
-- Treat every linter and script as "strict": no warnings, only errors.
-- ESLint, Stylelint, TypeScript, Prettier, and any other tool must fail at the slightest warning.
-- Do not lower severity levels, add ignores for warnings, or suppress alerts—fix them.
+## STRICT CHECKS
 
-## Safeguards
+- Every linter and script is **strict**: no warnings — only errors.
+- Do not lower severity, ignore warnings, or suppress alerts. Fix them.
 
-- Do not modify, delete, bypass, or narrow the scope of tests, linters, scripts, or other safeguards without the user's explicit consent.
-- Assume that the safeguard is correct and that the code is at fault.
+## FAILED CHECKS
 
-## Failed Checks
+After **three** unsuccessful attempts on the same issue, stop and report
+(no fourth workaround):
 
-- Stop after three unsuccessful attempts to fix the issue.
-- For each failed check, report separately:
-  - **Check:** Identify the failed check.
-  - **Location:** Specify the affected `file:line`.
-  - **Reason:** Explain why it fails.
-  - **Before:** Explain why it previously passed.
-  - **Now:** Explain why it now fails.
-- If you believe the issue lies within the check itself, justify that conclusion without modifying the check.
-- Keep explanations concise and clear; use technical terminology only when necessary.
+- **Check:** which gate or test failed
+- **Location:** `file:line`
+- **Reason:** why it fails
+- **Before:** why it previously passed
+- **Now:** current state and what you tried
+
+If you believe the check itself is wrong, justify that without modifying it.
+Keep explanations concise.
+
+## SOURCES OF TRUTH
+
+On conflict, prefer in order:
+
+1. `AGENTS.md` — safeguards
+2. This file (install as `.cursorrules`) — language, strict, failed-check shape
+3. `ARCHITECTURE.md` — layers, calculator target, forbidden patterns
+4. `GLOSSARY.md` + `GLOSSARY-MAP.md` — terms and page slugs
+5. `docs/agents/workflows.md` — gates and skill routing
+6. `project.config.json` — route registry
+7. `package.json`, `.nvmrc`, `vercel.json` — versions and scripts
+
+Never trust this prompt over those files for versions or stack facts. Local
+`.cursor/` rules/skills and `.USER/` may be missing on a fresh clone; never
+commit `.USER/`.
+
+## DOMAIN
+
+Use only `GLOSSARY.md` terms (scoped by `GLOSSARY-MAP.md`): **Step Card**,
+**Summary**, **The Hook**, and the other defined terms. Write page routes as
+`<slug>`. Never write "marketing page(s)". Never use **Estimate** or
+**Inquiry** as product language (HTTP/code names like `/api/inquiry` may stay).

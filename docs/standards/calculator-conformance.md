@@ -4,7 +4,7 @@ id: calculator-conformance
 title: "Calculator branch conformance"
 status: active
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-26
 owner: human
 applies_to: ["content/calculator/**", "src/**", "tests/**"]
 ---
@@ -30,10 +30,11 @@ separate from this user-facing checklist.
       the first Step returns to the category picker.
 - [ ] On every Step change, progress updates, focus moves to the new question,
       and the new position is announced to assistive technology.
-- [ ] A live Offer is available from the first Step and shows an empty state
+- [ ] A live Summary is available from the first Step and shows an empty state
       before any priced answer exists.
-- [ ] On a question Step, Step is the input area and Offer is the output area.
-      They are side-by-side on desktop, stacked on mobile, and never overlap.
+- [ ] On a question Step Card, the Step Card is the input area and Summary is
+      the output area. They are side-by-side on desktop, stacked on mobile, and
+      never overlap.
 
 ## Option controls
 
@@ -63,19 +64,19 @@ separate from this user-facing checklist.
 - [ ] An invalid quantity is marked invalid in the accessibility tree and shows
       a positive-number message.
 - [ ] A quantity left blank or at zero collapses on blur and does not continue
-      to contribute to the Offer.
+      to contribute to the Summary.
 - [ ] Choosing an explicit Other or I-do-not-know escape bypasses unrelated
       required answers and reaches the intended final state.
 - [ ] Bathroom unknown-size and unknown-demolition choices continue the flow
-      and add an inspection or after-visit Offer line.
+      and add an inspection or after-visit Summary line.
 - [ ] Interior unknown area skips the remaining questions and reaches the final
-      Offer without requiring unrelated format or laying-pattern answers.
+      Summary without requiring unrelated format or laying-pattern answers.
 - [ ] After a positive demolition quantity, the debris question appears. Yes
-      and No produce the corresponding Offer result before advancing.
+      and No produce the corresponding Summary result before advancing.
 
-## Final Offer and summary
+## Final Summary
 
-- [ ] The final view has a clear ready state, final Offer title, and branch
+- [ ] The final view has a clear ready state, final Summary title, and branch
       identity.
 - [ ] Each selected priced item appears once with its label, quantity note when
       relevant, and line price. Inspection and quotation items appear in the
@@ -86,13 +87,13 @@ separate from this user-facing checklist.
 - [ ] A group with no lines is omitted instead of showing an empty heading.
 - [ ] New calculation clears the branch answers and returns the user to a
       clean starting state.
-- [ ] The Offer, total, actions, and line content do not overlap, clip, or
+- [ ] The Summary, total, actions, and line content do not overlap, clip, or
       become unreadable at either required viewport.
 
 ## Totals
 
 - [ ] The total updates immediately after every valid selection and quantity
-      change. The desktop Offer and mobile Offer bar show the same amount.
+      change. The desktop Summary and mobile Summary bar show the same amount.
 - [ ] The total has a clear label, a localized EUR value, and the expected
       approximate-labor qualifier.
 - [ ] Only positive priced work contributes to the total. Inspection,
@@ -108,27 +109,27 @@ separate from this user-facing checklist.
 
 ## Contact actions
 
-- [ ] The final Offer has one visually primary Inquiry action. It remains
-      available regardless of whether a phone number is configured.
-- [ ] Inquiry navigates to `/contacts` with the branch, answers, and provisional
+- [ ] The final Summary has one visually primary action that starts **The Hook**.
+      It remains available regardless of whether a phone number is configured.
+- [ ] The Hook navigates to `<contacts>` with the branch, answers, and provisional
       total. The contacts page receives those values for server recomputation.
 - [ ] The final action area contains one secondary gray Call control directly
-      below Inquiry.
+      below The Hook.
 - [ ] WhatsApp, Viber, and other direct-chat or photo hand-offs are absent from
-      the final action area. Restart is visually separate from the Inquiry and
+      the final action area. Restart is visually separate from The Hook and
       Call actions.
-- [ ] Missing phone configuration does not disable Inquiry or create a broken
+- [ ] Missing phone configuration does not disable The Hook or create a broken
       secondary action.
 
 ## Empty states
 
-- [ ] Before a priced answer, the live Offer shows meaningful empty copy and no
+- [ ] Before a priced answer, the live Summary shows meaningful empty copy and no
       fake zero total.
-- [ ] The mobile Offer bar shows its no-selection state and still offers a
-      usable jump-to-Offer action.
+- [ ] The mobile Summary bar shows its no-selection state and still offers a
+      usable jump-to-Summary action.
 - [ ] An early final caused by Other or unknown information shows priority or
       inspection-request copy and no misleading known total.
-- [ ] A final Offer with no counting lines does not present a zero as a known
+- [ ] A final Summary with no counting lines does not present a zero as a known
       price.
 
 ## Required viewport checks
@@ -136,13 +137,13 @@ separate from this user-facing checklist.
 - [ ] At 390×844 there is no horizontal overflow. Option layout is one column,
       labels and prices remain readable, controls are comfortably tappable, and
       content does not overlap.
-- [ ] At 390×844 in the final state, the total, disclaimer, and primary Inquiry
+- [ ] At 390×844 in the final state, the total, disclaimer, and primary The Hook
       action are visible in the first viewport. Final groups start closed, and
       the document may scroll vertically without clipping content.
-- [ ] At 1440×900 there is no horizontal overflow. Question Step and live Offer
+- [ ] At 1440×900 there is no horizontal overflow. Question Step and live Summary
       are side-by-side, while the final summary, total, and actions are distinct
       and readable without overlap.
-- [ ] At 1440×900 in the final state, the Offer card and its actions are visible
+- [ ] At 1440×900 in the final state, the Summary card and its actions are visible
       and usable. The whole document is not required to fit within 900 pixels.
 
 ## Branch spot-checks

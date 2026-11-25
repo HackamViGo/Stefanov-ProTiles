@@ -9,7 +9,6 @@ owner: human
 related:
   - ../guides/images-and-media.md
   - ../guides/content-guide.md
-  - ../guides/images-and-media.md
 ---
 
 ## Projects gallery — copy and media
@@ -66,7 +65,7 @@ edge-cached static HTML.
 
 Do **not** add a new top-level marketing route for a collection — only
 manifest + media. A new **page slug** (eighth universal route) is a different
-runbook: [add-marketing-page.md](add-marketing-page.md).
+runbook: [add-page-slug.md](add-page-slug.md).
 
 ---
 

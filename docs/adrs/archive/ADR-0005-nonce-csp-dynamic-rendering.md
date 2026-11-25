@@ -42,7 +42,7 @@ The owner chose a **nonce-based** Content-Security-Policy over restoring
 
 `style-src 'self' 'unsafe-inline'` remains an accepted exception (Motion / React
 inline `style` attributes cannot carry nonces). See
-[SECURITY.md](../../SECURITY.md).
+[SECURITY.md](../../../SECURITY.md).
 
 ## Consequences
 
