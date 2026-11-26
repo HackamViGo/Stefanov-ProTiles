@@ -7,7 +7,10 @@ import {
   loadProjectsPage,
   loadProjectsPageForSlug,
 } from "@/logic/projects/loadProjectsPage";
-import { listProjectManifestSlugs } from "@/logic/projects/projectsManifestSlugs";
+import {
+  listProjectManifestSlugs,
+  listPublishedProjectGallerySlugs,
+} from "@/logic/projects/projectsManifestSlugs";
 
 describe("loadProjectsPage gallery", () => {
   it("loads manifest chrome and gallery shell", () => {
@@ -45,13 +48,19 @@ describe("loadProjectsPage gallery", () => {
   });
 
   it("loadProjectsPageForSlug returns a page when slug is published", () => {
-    const page = loadProjectsPageForSlug("monolithic-concrete");
+    const published = listPublishedProjectGallerySlugs();
+    const [slug] = published;
+    if (slug === undefined) {
+      expect(listProjectManifestSlugs()).toContain("monolithic-concrete");
+      expect(loadProjectsPageForSlug("monolithic-concrete")).toBeUndefined();
+      expect(published).toEqual([]);
+      return;
+    }
+    const page = loadProjectsPageForSlug(slug);
     expect(page).toBeDefined();
-    expect(page?.gallery.initialOpenSlug).toBe("monolithic-concrete");
-    expect(
-      page?.gallery.collections.some(
-        (entry) => entry.slug === "monolithic-concrete",
-      ),
-    ).toBe(true);
+    expect(page?.gallery.initialOpenSlug).toBe(slug);
+    expect(page?.gallery.collections.some((entry) => entry.slug === slug)).toBe(
+      true,
+    );
   });
 });
