@@ -2,7 +2,8 @@ name: Quality gate
 
 on:
   push:
-    branches: [main, master]
+    branches:
+      - "**"
   pull_request:
 
 concurrency:
