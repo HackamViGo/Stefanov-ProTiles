@@ -3,7 +3,10 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { loadProjectsPage } from "@/logic/projects/loadProjectsPage";
+import {
+  loadProjectsPage,
+  loadProjectsPageForSlug,
+} from "@/logic/projects/loadProjectsPage";
 import { listProjectManifestSlugs } from "@/logic/projects/projectsManifestSlugs";
 
 describe("loadProjectsPage gallery", () => {
@@ -35,5 +38,20 @@ describe("loadProjectsPage gallery", () => {
 
   it("exposes manifest slugs for route registration", () => {
     expect(listProjectManifestSlugs()).toContain("monolithic-concrete");
+  });
+
+  it("loadProjectsPageForSlug returns undefined for unknown slug", () => {
+    expect(loadProjectsPageForSlug("not-a-real-project-slug")).toBeUndefined();
+  });
+
+  it("loadProjectsPageForSlug returns a page when slug is published", () => {
+    const page = loadProjectsPageForSlug("monolithic-concrete");
+    expect(page).toBeDefined();
+    expect(page?.gallery.initialOpenSlug).toBe("monolithic-concrete");
+    expect(
+      page?.gallery.collections.some(
+        (entry) => entry.slug === "monolithic-concrete",
+      ),
+    ).toBe(true);
   });
 });

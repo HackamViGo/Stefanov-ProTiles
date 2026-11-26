@@ -4,14 +4,14 @@
     "eyebrow": "УСЛУГА",
     "title": "Екстериор"
   },
-  "storyImageSrc": "/media/services/Exterior/pasted-image.avif",
+  "storyImageSrc": "/media/services/exterior/pasted-image.avif",
   "storyImageAlt": "Тераса с хидроизолация и подложка — подготовка за плочки.",
   "zigzag": {
     "splitAfterSectionIndex": 0,
-    "secondStoryImageSrc": "/media/services/Exterior/Декинг.avif",
+    "secondStoryImageSrc": "/media/services/exterior/decking.avif",
     "secondStoryImageAlt": "Декинг на тераса — плочки, положени слой по слой.",
     "wideSecondBandImage": true,
-    "firstBandStackedImageSrc": "/media/services/Exterior/20250925_131717.avif",
+    "firstBandStackedImageSrc": "/media/services/exterior/exterior-terrace-stone.avif",
     "firstBandStackedImageAlt": "Тераса с естествен камък и каменна облицовка."
   },
   "intro": {

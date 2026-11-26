@@ -8,7 +8,7 @@
       "href": "/projects",
       "title": "Баня",
       "summary": "Светла баня с тъмен под.",
-      "photoSrc": "/media/Interior.avif",
+      "photoSrc": "/media/interior.avif",
       "photoAlt": "Интериорна облицовка.",
       "tall": true
     },
@@ -34,7 +34,7 @@
       "href": "/projects",
       "title": "Детайл",
       "summary": "Ръб, фуга и среща на плоскости.",
-      "photoSrc": "/media/1fbd3525-15a6-4c38-8ec9-fb929175ff00.jpeg",
+      "photoSrc": "/media/project-detail-edge.jpeg",
       "photoAlt": "Близък кадър на фуга и ръб."
     }
   ]
