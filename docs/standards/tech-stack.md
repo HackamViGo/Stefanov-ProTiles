@@ -4,7 +4,7 @@ id: tech-stack
 title: "Tech stack"
 status: active
 created: 2026-11-04
-updated: 2026-11-19
+updated: 2026-11-26
 owner: human
 applies_to: ["**"]
 related:
@@ -13,6 +13,10 @@ related:
 ---
 
 ## Tech stack
+
+**SoT for versions:** `package.json`, `.nvmrc`, and `vercel.json` — never trust
+this table over those files. This page is the human-readable pin mirror; a
+drift test fails when the table disagrees.
 
 The package manager is pnpm.
 
@@ -36,7 +40,7 @@ The package manager is pnpm.
 
 **Pin rule:** exact versions only in `package.json` — enforced by
 `tests/gates/toolingConfigContract.test.ts`. **This table must match
-`package.json`** (and is checked by a drift test against those pins).
+`package.json`** (checked by `tests/audit/techStackPins.test.ts`).
 
 **Updates:** edit `package.json`, `pnpm install`, `pnpm audit --prod`,
 `pnpm run check`, then sync this table.

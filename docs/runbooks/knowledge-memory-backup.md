@@ -11,7 +11,6 @@ related:
   - ../adrs/ADR-0006-knowledge-memory-protocol.md
   - setup.md
   - troubleshooting.md
-  - ../../AGENTS.md
 ---
 
 ## Backup knowledge-memory and local Cursor agent tree

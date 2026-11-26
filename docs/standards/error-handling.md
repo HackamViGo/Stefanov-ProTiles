@@ -10,7 +10,6 @@ applies_to: ["src/**", "scripts/**", "tests/**"]
 related:
   - tsdoc.md
   - ../../ARCHITECTURE.md
-  - ../../ARCHITECTURE.md
 ---
 
 ## Error handling
@@ -18,13 +17,14 @@ related:
 A function that can throw documents each error with `@throws`, one entry per
 error. The tag rules are in `tsdoc.md`.
 
-Field checks and sending for an inquiry live in `src/logic/contacts/`. Personal
-data and webhook delivery live there. An atom, a molecule, an organism, and a
-template do not hold them.
+Field checks and sending for **The Hook** live in `src/logic/contacts/`.
+Personal data and webhook delivery live there. An atom, a molecule, an
+organism, and a template do not hold them.
 
-`src/app/api/inquiry/route.ts` is a door to that logic. It contains no rules.
+`src/app/api/inquiry/route.ts` is a door to that logic (HTTP path name stays
+`inquiry`). It contains no rules.
 
-## Inquiry API status codes (Logic)
+## The Hook API status codes (Logic)
 
 | Status | Message             | When                                                         |
 | ------ | ------------------- | ------------------------------------------------------------ |
@@ -40,7 +40,7 @@ Visitor copy for API outcomes lives in `content/contacts/contacts.json` (`form`
 keys) and maps in `contracts/contacts/mapInquiryFormErrorMessage.ts`. Do not
 invent parallel status maps outside Logic.
 
-## Inquiry server logging
+## The Hook server logging
 
 `logInquiryServerEvent` (`src/logic/contacts/`) writes **one** `console.error`
 line per failed configuration or delivery outcome: machine `code` and

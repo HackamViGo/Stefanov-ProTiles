@@ -3,17 +3,19 @@
  */
 
 import type { ReactElement } from "react";
+import { Panel } from "../atoms/Panel";
 
 /**
  * Renders a priced section table.
  *
- * @param props - Section id, heading, column headers, and priced line items.
+ * @param props - Section id, heading, column headers, priced line items, optional footnote.
  */
 export function PriceCatalogSection(props: {
   id: string;
   labelBg: string;
   headers: { code: string; description: string; labor: string };
   items: { code: string; titleBg: string; priceLabel: string }[];
+  footnote?: string;
 }): ReactElement {
   return (
     <section
@@ -68,6 +70,7 @@ export function PriceCatalogSection(props: {
           ))}
         </div>
       </div>
+      {props.footnote === undefined ? null : <Panel>{props.footnote}</Panel>}
     </section>
   );
 }

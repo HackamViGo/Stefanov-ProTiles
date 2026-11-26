@@ -9,8 +9,8 @@
   JSON lives.
 - **Trap:** never name a component like a page (`…PageBody`); client behavior
   goes in `src/ui/hooks`.
-- **Trap:** ESLint caps: 160 lines per file (130 under `calculator/`),
-  complexity 10.
+- **Trap:** ESLint size caps: see
+  [eslint-size-limits.md](../../../../docs/standards/eslint-size-limits.md).
 - **Incident:** jscpd ProjectGallery ↔ ServiceCardsGrid map → reuse
   `ServiceCardsGrid` (kb:b9610d12-6b5d-4de7-9773-4c32027de13d)
 - **Tests:** `pnpm run cruise`, `pnpm run lint:eslint`,

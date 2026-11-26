@@ -46,4 +46,4 @@ One field with label and error is a molecule. `ThemeMenu` (button + panel, one �
 
 ## Where
 
-`src/ui/components/organisms/`. `"use client"` only when interactive — as low in the tree as possible. Imports and size limits: matrix in `ARCHITECTURE.md`.
+`src/ui/components/organisms/`. `"use client"` only when interactive — as low in the tree as possible. Imports: `ARCHITECTURE.md`. Size: `docs/standards/eslint-size-limits.md`.

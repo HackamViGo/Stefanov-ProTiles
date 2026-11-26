@@ -32,3 +32,14 @@ export function listPublishedProjectGallerySlugs(): string[] {
     (slug) => listProjectGalleryImages(slug).length > 0,
   );
 }
+
+/**
+ * Static path segments for published project gallery detail routes.
+ *
+ * @returns One `{ slug }` entry per published gallery.
+ */
+export function listPublishedProjectGalleryStaticParams(): {
+  slug: string;
+}[] {
+  return listPublishedProjectGallerySlugs().map((slug) => ({ slug }));
+}

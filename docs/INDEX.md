@@ -1,4 +1,19 @@
-# Documentation index
+---
+kind: standard
+id: docs-index
+title: "Documentation index"
+status: active
+created: 2026-11-26
+updated: 2026-11-26
+owner: human
+related:
+  - ../ARCHITECTURE.md
+  - ../GLOSSARY.md
+  - ../GLOSSARY-MAP.md
+  - runbooks/add-page-slug.md
+---
+
+## Documentation index
 
 | Folder                   | Purpose                                          |
 | ------------------------ | ------------------------------------------------ |
@@ -11,10 +26,16 @@
 
 **Reports:** repo-root `reports/` holds remediation / gate notes.
 
+## agents/
+
+- [workflows.md](agents/workflows.md) — gates and skill routing.
+- [domain.md](agents/domain.md) — how agents consume `GLOSSARY.md` /
+  `GLOSSARY-MAP.md` and ADRs.
+
 ## guides/
 
-- [content-guide.md](guides/content-guide.md) — Edit Bulgarian copy in
-  `content/*.json` only.
+- [content-guide.md](guides/content-guide.md) — Edit Bulgarian
+  copy in `content/*.json` only.
 - [images-and-media.md](guides/images-and-media.md) — Paths under
   `public/media/` and JSON URLs.
 - [seo-and-analytics.md](guides/seo-and-analytics.md) — SEO metadata and
@@ -24,20 +45,14 @@
 
 ## adrs/
 
-- [ADR-0006-knowledge-memory-protocol.md](adrs/ADR-0006-knowledge-memory-protocol.md)
-  — active: knowledge-memory protocol and README traps.
-
-## reference/
-
-- [calculator-contact-channels.md](reference/calculator-contact-channels.md) —
-  WA/Viber/`tel` URLs for final screen (Q9).
+Active ADRs live under [adrs/](adrs/). Archived ADRs under
+[adrs/archive/](adrs/archive/).
 
 ## runbooks/
 
-See [runbooks/](runbooks/) (setup, deploy, add routes, gallery media, memory backup).
-
-## standards/
-
-- [ARCHITECTURE.md](../ARCHITECTURE.md) — layers, imports, calculator target,
-  data reads vs mutations.
-- [decisions.md](standards/decisions.md) — when to write an ADR.
+- [setup.md](runbooks/setup.md)
+- [deployment.md](runbooks/deployment.md)
+- [troubleshooting.md](runbooks/troubleshooting.md)
+- [projects-gallery-media.md](runbooks/projects-gallery-media.md)
+- [knowledge-memory-backup.md](runbooks/knowledge-memory-backup.md)
+- [add-page-slug.md](runbooks/add-page-slug.md) — add a public page slug.

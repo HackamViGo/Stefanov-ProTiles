@@ -9,9 +9,7 @@ owner: human
 applies_to: ["**"]
 related:
   - ../../ARCHITECTURE.md
-  - ../../TREE.md
   - ../../SECURITY.md
-  - ../../ARCHITECTURE.md
   - ../runbooks/setup.md
 ---
 

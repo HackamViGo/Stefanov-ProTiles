@@ -35,3 +35,37 @@ export function loadServiceDetailPage(
 export function listServiceDetailStaticParams(): { slug: string }[] {
   return (SERVICE_DETAIL_SLUGS as readonly string[]).map((slug) => ({ slug }));
 }
+
+function loadServiceDetailDocumentTitle(slug: string): string | undefined {
+  if (!isServiceDetailSlug(slug)) {
+    return undefined;
+  }
+  return loadServiceDetailPage(slug).chrome.title;
+}
+
+/**
+ * Builds route metadata for a service detail slug.
+ *
+ * @param slug - Route segment.
+ * @returns Metadata object with title or empty when unknown.
+ */
+function loadServiceDetailMetadata(
+  slug: string,
+): { title: string } | Record<string, never> {
+  const title = loadServiceDetailDocumentTitle(slug);
+  return title === undefined ? {} : { title };
+}
+
+type ServiceDetailRouteParams = { params: Promise<{ slug: string }> };
+
+/**
+ * Builds metadata for a service detail route.
+ *
+ * @param props - Dynamic route params promise.
+ * @returns Title metadata or empty when the slug is unknown.
+ */
+export async function loadServiceDetailMetadataFromRoute(
+  props: ServiceDetailRouteParams,
+): Promise<{ title: string } | Record<string, never>> {
+  return loadServiceDetailMetadata((await props.params).slug);
+}

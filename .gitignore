@@ -37,8 +37,9 @@ skills-lock.json
 .artefacts/
 reports/
 
-# Local plan snapshots
+# Archive not indexed
 docs/plan/archive/
+**/archive/
 
 # Environment — commit only .env.example
 .env

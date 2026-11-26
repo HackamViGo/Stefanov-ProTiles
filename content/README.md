@@ -123,7 +123,7 @@ Each uses the matching key in `site/page-hero.json`.
 | File                             | Purpose                 |
 | -------------------------------- | ----------------------- |
 | `calculator-page.json`           | Page + channel copy     |
-| `inquiry-calculator-append.json` | Inquiry hand-off        |
+| `inquiry-calculator-append.json` | The Hook hand-off       |
 | `bathroom.json`, …               | Branch flow definitions |
 
 ---

@@ -41,7 +41,7 @@ Layout: **nine folders** (`site/` + eight main routes) per
 4. **Phone and email on `/contacts`** come from environment variables
    ([setup.md](../runbooks/setup.md)), not from JSON. Labels for those fields
    are in `content/contacts/contacts.json`.
-5. **Inquiry form activation:** set `INQUIRY_WEBHOOK_URL` in `.env.local` (or
+5. **The Hook form activation:** set `INQUIRY_WEBHOOK_URL` in `.env.local` (or
    the host env). Without it the API returns **503** and the form shows the
    not-configured message from JSON. When set, Logic POSTs validated submissions
    over HTTPS (`deliverInquiryWebhook`). Details:
@@ -103,15 +103,16 @@ in `calculator/calculator-page.json`, not here.
 ## Images in JSON
 
 Prefer paths like `"/media/photo-name.avif"` for **new** product photos. Files
-must exist under [`public/media/`](../../public/media/). Legacy `.jpg` paths may
-still appear until replaced — do not add new non-AVIF product photos. See
-[images-and-media.md](images-and-media.md).
+must exist under [`public/media/`](../../public/media/). Paths and folders must
+be **kebab-case** (see [images-and-media.md](images-and-media.md) — agents
+rename non-kebab media before use and notify the owner after). Legacy `.jpg`
+paths may still appear until replaced — do not add new non-AVIF product photos.
 
 ## What editors should not change
 
 - Files under `src/`, `scripts/`, or config — request a developer.
 - [`project.config.json`](../../project.config.json) — route and tooling map;
   updated when routes are added
-  ([runbooks/add-marketing-page.md](../runbooks/add-marketing-page.md)).
+  ([runbooks/add-page-slug.md](../runbooks/add-page-slug.md)).
 - [`content/cross-page-whitelist.yaml`](../../content/cross-page-whitelist.yaml)
   — developer-owned list of which page loaders may read another route’s JSON.

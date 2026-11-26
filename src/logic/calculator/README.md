@@ -11,7 +11,8 @@
   `pricing-display-labels.json` → `quantityTimesSeparator`.
 - **Trap:** all branches share this code. Branch differences live in JSON, never
   in per-branch folders.
-- **Trap:** ESLint caps here are 200 lines per file and 70 per function
-  (`eslint-size-limits.md`); split by domain instead of raising caps.
+- **Trap:** ESLint size caps: see
+  [eslint-size-limits.md](../../../docs/standards/eslint-size-limits.md);
+  split by domain instead of raising caps.
 - **Tests:**
   `pnpm exec vitest run tests/logic/calculator tests/contracts/calculator`.

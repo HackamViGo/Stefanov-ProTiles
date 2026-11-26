@@ -37,4 +37,5 @@ If it has `.map()`, heavy `if (data.x)`, submit, or state → that work belongs 
 
 ## Where
 
-`src/ui/components/templates/`. Imports and size limits: matrix in `ARCHITECTURE.md`.
+`src/ui/components/templates/`. Imports: `ARCHITECTURE.md`. Size:
+`docs/standards/eslint-size-limits.md`.

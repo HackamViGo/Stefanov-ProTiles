@@ -69,7 +69,7 @@ If the editor still lints the wrong cwd, set
 [`eslint.config.mjs`](../../eslint.config.mjs). Revisit when jsx-a11y ships
 official ESLint 10 support (see comment in `pnpm-workspace.yaml`).
 
-## Inquiry form returns 503
+## The Hook form returns 503
 
 **Cause:** `INQUIRY_WEBHOOK_URL` is unset or empty.
 

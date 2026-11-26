@@ -11,6 +11,10 @@
   margin-bottom: 1rem;
 }
 
+.price-catalog-section .muted-note {
+  margin-top: 1rem;
+}
+
 .price-table {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);

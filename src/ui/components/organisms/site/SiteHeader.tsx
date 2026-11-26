@@ -86,7 +86,14 @@ export function SiteHeader(props: SiteChromeViewModel["header"]): ReactElement {
         edgeOpenLabel={props.brandOpenMenu}
         links={props.links}
         linkIsActiveAction={linkIsActive}
-        theme={props.theme}
+        themeMenu={
+          <ThemeMenu
+            className="mobile-nav-drawer__theme"
+            menuLabel={props.theme.menuLabel}
+            choiceLabel={props.theme.choiceLabel}
+            options={props.theme.options}
+          />
+        }
         onOpenAction={openMobile}
         onCloseAction={closeMobile}
         onNavigateAction={closeMobile}

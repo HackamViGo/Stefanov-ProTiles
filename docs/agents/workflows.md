@@ -52,7 +52,8 @@ older blueprint text may be wrong about pre-commit — **`AGENTS.md` wins**.
 
 ### Domain and ADRs
 
-- **Glossary:** root `GLOSSARY.md`.
+- **Glossary:** `GLOSSARY.md` (dictionary) + `GLOSSARY-MAP.md` (jargon →
+  code).
 - **ADRs:** `docs/adrs/ADR-NNNN-*.md`. Layer truth: `ARCHITECTURE.md`. See
   `docs/agents/domain.md`.
 

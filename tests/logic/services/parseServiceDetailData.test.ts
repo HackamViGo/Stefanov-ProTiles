@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   listServiceDetailStaticParams,
+  loadServiceDetailMetadataFromRoute,
   loadServiceDetailPage,
 } from "../../../src/logic/services/loadServiceDetailPage";
 import { parseServiceDetailData } from "../../../src/logic/services/parseServiceDetailData";
@@ -61,11 +62,13 @@ describe("parseServiceDetailData", () => {
   it("loads exterior with zigzag story photos", () => {
     const model = loadServiceDetailPage("exterior");
     expect(model.storyImageSrc).toBe(
-      "/media/services/Exterior/pasted-image.avif",
+      "/media/services/exterior/pasted-image.avif",
     );
     expect(model.zigzag?.splitAfterSectionIndex).toBe(0);
-    expect(model.zigzag?.secondStoryImageSrc).toContain("Декинг.avif");
-    expect(model.zigzag?.firstBandStackedImageSrc).toContain("20250925_131717");
+    expect(model.zigzag?.secondStoryImageSrc).toContain("decking.avif");
+    expect(model.zigzag?.firstBandStackedImageSrc).toContain(
+      "exterior-terrace-stone.avif",
+    );
   });
 
   it("parses stairs.json", () => {
@@ -90,5 +93,21 @@ describe("parseServiceDetailData", () => {
     const slugs = listServiceDetailStaticParams().map((entry) => entry.slug);
     expect(slugs).toContain("exterior");
     expect(slugs).toContain("interior");
+  });
+
+  it("loadServiceDetailMetadataFromRoute returns title for known slug", async () => {
+    const meta = await loadServiceDetailMetadataFromRoute({
+      params: Promise.resolve({ slug: "bathroom" }),
+    });
+    expect(meta).toEqual({
+      title: loadServiceDetailPage("bathroom").chrome.title,
+    });
+  });
+
+  it("loadServiceDetailMetadataFromRoute returns empty for unknown slug", async () => {
+    const meta = await loadServiceDetailMetadataFromRoute({
+      params: Promise.resolve({ slug: "not-a-service" }),
+    });
+    expect(meta).toEqual({});
   });
 });

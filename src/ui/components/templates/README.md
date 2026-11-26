@@ -8,8 +8,9 @@
   for sitewide shell templates.
 - **Trap:** choose the folder by which routes render the template (one URL →
   `<slug>/`, every route → `site/`), not by where its JSON lives.
-- **Trap:** ESLint cap is 80 lines per file. Each `app/**/page.tsx` renders
-  exactly one template.
+- **Trap:** ESLint size caps: see
+  [eslint-size-limits.md](../../../../docs/standards/eslint-size-limits.md).
+  Each `app/**/page.tsx` renders exactly one template.
 - **Tests:** `pnpm run check:template-routes`, `pnpm exec vitest run tests/ui`.
 
 <!-- /brief -->

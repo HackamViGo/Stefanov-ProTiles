@@ -9,9 +9,11 @@
 - **Incident:** bathroom before/after → `ServiceStoryVisual` figure box +
   `BeforeAfterSlide` (slots) + `useBeforeAfterSlider`; data via `storyCompare`
   JSON (kb:94061626-4542-4a84-b7c8-ece9aedf3e0b)
-- **Trap:** ESLint caps: 100 lines per file (200 under `calculator/`),
-  complexity 10. Copy comes from props, never literals.
+- **Trap:** ESLint size caps: see
+  [eslint-size-limits.md](../../../../docs/standards/eslint-size-limits.md).
+  Copy comes from props, never literals.
 - **Incident:** jscpd ChoiceCards ↔ QuantityCards nudge map →
-  `toGroupNudgeContext` / `mapNudgedGroupOptions` (kb:5e9f0b2f-9cba-40f2-8347-e1e1e05a1767)
+  `toGroupNudgeContext` / `mapNudgedGroupOptions`
+  (kb:5e9f0b2f-9cba-40f2-8347-e1e1e05a1767)
 - **Tests:** `pnpm run cruise`, `pnpm run lint:eslint`,
   `pnpm exec vitest run tests/ui`.

@@ -4,7 +4,7 @@ id: setup
 title: "Local development setup"
 status: active
 created: 2026-11-07
-updated: 2026-11-18
+updated: 2026-11-25
 owner: human
 applies_to: ["**"]
 related:
@@ -134,28 +134,18 @@ blocked from weakening safeguards again. Keep `.USER/owner-hooks.sh` synced from
 
 ## Husky hooks
 
-| Hook           | Command                                                                                              | Effect                                                                                                                                                         |
-| -------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **pre-commit** | `GIT_HOOK=pre-commit pnpm run check:pre-commit` (gate runner `--profile=commit`; refuses dirty tree) | Fast static gate on all files: eslint, prettier, stylelint, tsc, knip, jscpd, dependency-cruiser, TSDoc, markdownlint, secrets, bypass. No tests, build or e2e |
-| **pre-push**   | `pnpm run check` (gate runner tier 2)                                                                | Same full gate: everything on all files, one clean `build`, then Playwright on that build                                                                      |
+Canonical gate commands:
+[docs/agents/workflows.md](../agents/workflows.md). After `pnpm install`, Husky
+runs `check:pre-commit` on commit and `pnpm run check` on push. Registry of what
+runs where: [`scripts/gates/README.md`](../../scripts/gates/README.md).
 
 ## GitHub Actions
 
 Workflow
 [`.github/workflows/quality-gate.yml`](../../.github/workflows/quality-gate.yml)
-runs `pnpm run check` on push/PR to `main`/`master`.
-
-**No secrets are needed.** `check:test-assertion-floor` compares `it(` /
-`expect(` counts to `HEAD` and runs the same locally and in CI. There is no
-signed test manifest.
-
-Optional: **Settings → Branches → branch protection** → require the **Quality
-gate** check before merge.
-
-To run the same gate manually before opening a PR: `pnpm run check` (tier 2: all
-checks, frontmatter, audits, build, e2e). `pnpm run check:light` runs the
-lighter full-repo set (no build, no e2e). The registry of what runs where is in
-[`scripts/gates/README.md`](../../scripts/gates/README.md).
+runs `pnpm run check` on push/PR to `main`/`master`. No CI secrets required for
+the assertion floor. Optional: require the **Quality gate** check in branch
+protection.
 
 ## Common follow-ups
 

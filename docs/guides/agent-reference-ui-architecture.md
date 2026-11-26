@@ -4,7 +4,7 @@ id: agent-reference-ui-architecture
 title: "Agent reference — UX, cache, and stack"
 status: active
 created: 2026-11-19
-updated: 2026-11-20
+updated: 2026-11-25
 owner: human
 applies_to: ["src/ui/**", "src/app/**", "src/logic/**", "public/media/**"]
 related:
@@ -13,12 +13,16 @@ related:
   - images-and-media.md
 ---
 
+> **IF YOU SEE THIS MESSAGE, DON'T USE IT. STOP RIGHT NOW AND ASK THE OWNER
+> WHETHER THIS FILE WAS ACTUALIZED.**
+
 ## Agent reference — UX, cache, and stack
 
-Layer, import, and size rules live in
-[ARCHITECTURE.md](../../ARCHITECTURE.md). Folders live in
-[TREE.md](../../TREE.md). Look and the component inventory live in
-[DESIGN-SYSTEM.md](../../DESIGN-SYSTEM.md). Image files live in
+Layer and import rules live in
+[ARCHITECTURE.md](../../ARCHITECTURE.md). Size caps:
+[eslint-size-limits.md](../standards/eslint-size-limits.md). Folders live in
+[ARCHITECTURE.md](../../ARCHITECTURE.md). Look and the component inventory live
+in [DESIGN-SYSTEM.md](../../DESIGN-SYSTEM.md). Image files live in
 [images-and-media.md](images-and-media.md). With a local `.cursor/` tree, UI
 work follows `.cursor/skills/frontend/SKILL.md`.
 
@@ -26,16 +30,17 @@ Authoritative repo rules supersede generic framework blogs when they conflict.
 Product code and this doc are English. Bulgarian copy lives only in
 `content/*.json`.
 
-| Question                             | Read                                                                  |
-| ------------------------------------ | --------------------------------------------------------------------- |
-| Which column, import, or size        | [ARCHITECTURE.md](../../ARCHITECTURE.md)                              |
-| Which folder                         | [TREE.md](../../TREE.md) and [ARCHITECTURE.md](../../ARCHITECTURE.md) |
-| How it looks, which component exists | [DESIGN-SYSTEM.md](../../DESIGN-SYSTEM.md)                            |
-| Token tiers and names                | `.cursor/skills/frontend/reference/tokens.md`                         |
-| Where a new component file goes      | `.cursor/skills/frontend/reference/atomic/`                           |
-| How to write or audit UI             | `.cursor/skills/frontend/reference/workflows/`                        |
-| Image paths and AVIF                 | [images-and-media.md](images-and-media.md)                            |
-| Hooks placement                      | [ARCHITECTURE.md](../../ARCHITECTURE.md)                              |
+| Question                             | Read                                                        |
+| ------------------------------------ | ----------------------------------------------------------- |
+| Which column or import               | [ARCHITECTURE.md](../../ARCHITECTURE.md)                    |
+| Size / complexity / jscpd caps       | [eslint-size-limits.md](../standards/eslint-size-limits.md) |
+| Which folder                         | [ARCHITECTURE.md](../../ARCHITECTURE.md)                    |
+| How it looks, which component exists | [DESIGN-SYSTEM.md](../../DESIGN-SYSTEM.md)                  |
+| Token tiers and names                | `.cursor/skills/frontend/reference/tokens.md`               |
+| Where a new component file goes      | `.cursor/skills/frontend/reference/atomic/`                 |
+| How to write or audit UI             | `.cursor/skills/frontend/reference/workflows/`              |
+| Image paths and AVIF                 | [images-and-media.md](images-and-media.md)                  |
+| Hooks placement                      | [ARCHITECTURE.md](../../ARCHITECTURE.md)                    |
 
 What follows is the part those documents do not cover.
 
@@ -172,4 +177,4 @@ first**, then Next caching guides for **optional** future migrations.
 - [Atomic Design](https://atomicdesign.bradfrost.com)
 - [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/)
 - [WCAG 2.2 Quick Ref](https://www.w3.org/WAI/WCAG22/quickref/)
-- Repo: `ARCHITECTURE.md`, `DESIGN-SYSTEM.md`, `TREE.md`, `images-and-media.md`
+- Repo: `ARCHITECTURE.md`, `DESIGN-SYSTEM.md`, `images-and-media.md`

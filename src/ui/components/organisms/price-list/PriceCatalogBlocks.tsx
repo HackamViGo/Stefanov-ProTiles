@@ -9,11 +9,12 @@ import { PriceCatalogSection } from "../../molecules/PriceCatalogSection";
 /**
  * Renders ordered catalog sections.
  *
- * @param props - Table column headers and catalog blocks from Logic.
+ * @param props - Table column headers, catalog blocks, and bathroom silicone footnote.
  */
 export function PriceCatalogBlocks(props: {
   tableHeaders: { code: string; description: string; labor: string };
   blocks: PriceListBlockView[];
+  siliconeNote: string;
 }): ReactElement {
   return (
     <section className="section">
@@ -26,6 +27,9 @@ export function PriceCatalogBlocks(props: {
               labelBg={block.section.labelBg}
               headers={props.tableHeaders}
               items={block.section.items}
+              {...(block.section.id === "bathroom"
+                ? { footnote: props.siliconeNote }
+                : {})}
             />
           ))}
         </div>
