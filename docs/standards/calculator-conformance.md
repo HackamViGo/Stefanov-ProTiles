@@ -4,9 +4,11 @@ id: calculator-conformance
 title: "Calculator branch conformance"
 status: active
 created: 2026-11-23
-updated: 2026-11-26
+updated: 2026-11-27
 owner: human
 applies_to: ["content/calculator/**", "src/**", "tests/**"]
+related:
+  - ../reference/calculator-ui-inventory.md
 ---
 
 ## Calculator branch conformance
