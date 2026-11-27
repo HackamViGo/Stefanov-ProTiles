@@ -35,41 +35,52 @@ Acceptance checks:
 
 ## Templates
 
-- **BranchTemplate** — assembles branch page blocks; no state, no copy.
-- **HubTemplate** — assembles hub blocks; no state, no copy.
+- **PickerTemplate** — assembles the hub picker page; no state, no copy.
+- **BranchTemplate** — assembles a branch page; no state, no copy.
 
 ## Organisms
 
 - **PageHero** — page title band on hub and branch pages.
-- **BranchPicker** — hub-only block to choose one of four branches (Button
-  atoms).
-- **StepCard** — large left block: progress, question, answers, back/continue.
-- **Summary** — smaller right block: live/final summary lines and totals.
+- **BranchPicker** — hub-only block to choose one of four branches.
+- **QuestionBoard** — large left block: progress, question, answers, and step
+  actions.
+- **SummaryBoard** — smaller right block: live or final summary lines and
+  totals.
 
 ## Molecules
 
-- **StepAnswer** — one selectable option; optional description, Badge, and
-  NumberField slots (choice / toggle / quantity).
-- **SummaryLine** — one summary row (label + amount or status).
-- **PromptDialog** — Yes/No dialog after a valid advance when JSON prompt
-  conditions match.
-- **OfferBar** — mobile-only shortcut bar to jump to Summary when it is
+- **AnswerCard** — one selectable option; optional description, status, and
+  quantity slots (choice / toggle / quantity).
+- **SummaryRow** — one summary row (label + amount or status).
+- **DecisionDialog** — binary Yes/No dialog after a valid advance when JSON
+  prompt conditions match.
+- **SummaryBar** — mobile-only shortcut bar to jump to SummaryBoard when it is
   off-screen.
 
 ## Atoms
 
-- **ProgressBar** — n/N segments on StepCard.
-- **OptionButton** — clickable surface of a StepAnswer.
-- **Badge** — offer/visit (or line status) label.
-- **NumberField** — quantity input slot in StepAnswer.
-- **Button** — back, continue, escape, prompt Yes/No, final Summary actions,
-  picker choices, and OfferBar jump.
+- **StepProgress** — progress strip (n/N) on QuestionBoard.
+- **SelectionBox** — clickable selection surface inside AnswerCard.
+- **StatusBadge** — offer / site-visit / line-status label.
+- **QuantityInput** — quantity field slot inside AnswerCard.
+- **StepButton** — step actions (back, continue, escape, final), picker
+  choices, DecisionDialog answers, and SummaryBar jump.
+
+## How they compose
+
+- **QuestionBoard** contains **StepProgress**, **AnswerCard**, and
+  **StepButton** (back, continue, escape, and final step actions).
+- **AnswerCard** contains **SelectionBox**, **StatusBadge**, and
+  **QuantityInput**.
+- **SummaryBoard** contains **SummaryRow** and **StatusBadge**.
+- Outside the standard step flow: **DecisionDialog** (binary decision) and
+  **SummaryBar** (mobile jump to SummaryBoard).
 
 ## Notes
 
-- Required-field validation/nudge lives as state/feedback inside StepCard /
-  StepAnswer — not a separate component.
-- Prompt is a separate Yes/No question, not the required-field check.
-- No separate mobile StepCard; the same StepCard stacks above Summary on small
-  screens.
+- Required-field validation/nudge lives as state/feedback inside QuestionBoard /
+  AnswerCard — not a separate component.
+- DecisionDialog is a separate Yes/No question, not the required-field check.
+- No separate mobile QuestionBoard; the same QuestionBoard stacks above
+  SummaryBoard on small screens.
 - Do not invent per-branch component copies (no ×4 UI).
