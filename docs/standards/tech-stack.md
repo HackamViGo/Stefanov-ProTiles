@@ -31,7 +31,7 @@ The package manager is pnpm.
 | Tailwind CSS | `4.3.5`                                        |
 | Stylelint    | `16.26.1`                                      |
 | ESLint       | `10.15.0`                                      |
-| Knip         | `6.45.1`                                       |
+| Knip         | `6.48.0`                                       |
 | jscpd        | `5.4.3`                                        |
 | Vitest       | `4.1.12`                                       |
 | Playwright   | `1.65.1` (`@playwright/test`)                  |
