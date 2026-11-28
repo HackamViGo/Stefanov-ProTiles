@@ -4,7 +4,7 @@ id: docs-index
 title: "Documentation index"
 status: active
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-11-28
 owner: human
 related:
   - ../ARCHITECTURE.md
@@ -48,6 +48,8 @@ related:
 ## reference/
 
 - [calculator-contact-channels.md](reference/calculator-contact-channels.md)
+- [calculator-ui-inventory.md](reference/calculator-ui-inventory.md)
+  — Target Atomic Design inventory for the calculator UI.
 - [mobile-experience-technical.md](reference/mobile-experience-technical.md)
   — Mobile rules mapped to WCAG, heuristics, Motion, Next.js.
 
