@@ -4,7 +4,7 @@ id: docs-index
 title: "Documentation index"
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 owner: human
 related:
   - ../ARCHITECTURE.md
@@ -42,6 +42,16 @@ related:
   analytics hooks.
 - [agent-reference-ui-architecture.md](guides/agent-reference-ui-architecture.md)
   — UX, cache, and stack. Layers, folders, and tokens are linked, not repeated.
+- [mobile-experience-plain-language.md](guides/mobile-experience-plain-language.md)
+  — Mobile rules in plain language (non-technical).
+
+## reference/
+
+- [calculator-contact-channels.md](reference/calculator-contact-channels.md)
+- [calculator-ui-inventory.md](reference/calculator-ui-inventory.md)
+  — Target Atomic Design inventory for the calculator UI.
+- [mobile-experience-technical.md](reference/mobile-experience-technical.md)
+  — Mobile rules mapped to WCAG, heuristics, Motion, Next.js.
 
 ## adrs/
 

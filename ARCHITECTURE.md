@@ -14,6 +14,7 @@ related:
   - .dependency-cruiser.cjs
   - docs/guides/agent-reference-ui-architecture.md
   - docs/reference/calculator-contact-channels.md
+  - docs/reference/calculator-ui-inventory.md
   - docs/standards/contributing.md
   - docs/standards/error-handling.md
   - docs/standards/eslint-size-limits.md

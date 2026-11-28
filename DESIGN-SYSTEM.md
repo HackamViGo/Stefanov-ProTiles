@@ -9,6 +9,7 @@ owner: human
 related:
   - ARCHITECTURE.md
   - docs/guides/agent-reference-ui-architecture.md
+  - docs/reference/calculator-ui-inventory.md
   - docs/standards/naming.md
   - project.config.json
   - stylelint.config.mjs
