@@ -9,6 +9,7 @@ owner: human
 related:
   - ../../ARCHITECTURE.md
   - ../../src/logic/contacts/readPublicContact.ts
+  - STATE.md
 ---
 
 ## Calculator final screen — contact channel links

@@ -10,6 +10,9 @@ related:
   - ../../ARCHITECTURE.md
   - ../../DESIGN-SYSTEM.md
   - ../standards/calculator-conformance.md
+  - STATE.md
+  - system-design.md
+  - calculator-target-ui-rebuild.md
 ---
 
 ## Calculator UI inventory (target Atomic Design)
@@ -109,4 +112,4 @@ Acceptance checks:
 - No separate mobile QuestionBoard; the same QuestionBoard stacks above
   SummaryBoard on small screens.
 - Inventory names are the target vocabulary; rebuild order and TDD stages live
-  in `.cursor/plans/calculator-target-ui-rebuild.md`.
+  in [calculator-target-ui-rebuild.md](calculator-target-ui-rebuild.md).

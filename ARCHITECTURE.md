@@ -15,6 +15,9 @@ related:
   - docs/guides/agent-reference-ui-architecture.md
   - docs/reference/calculator-contact-channels.md
   - docs/reference/calculator-ui-inventory.md
+  - docs/reference/STATE.md
+  - docs/reference/system-design.md
+  - docs/reference/calculator-target-ui-rebuild.md
   - docs/standards/contributing.md
   - docs/standards/error-handling.md
   - docs/standards/eslint-size-limits.md

@@ -4,13 +4,15 @@ id: glossary-map
 title: "Glossary map — jargon to code"
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-06
 owner: human
 related:
   - GLOSSARY.md
   - ARCHITECTURE.md
   - project.config.json
   - docs/INDEX.md
+  - docs/reference/STATE.md
+  - docs/reference/system-design.md
 ---
 
 ## Glossary map
@@ -39,6 +41,23 @@ implementation naming, not product language.
 - `<privacy-policy>` — `/privacy-policy` → `src/app/privacy-policy/`
 
 Registry SoT: `project.config.json` → `ui.routes`.
+
+## Calculator v2 target UI (STATE §3)
+
+Planned symbols for the rebuild; legacy names stay below until Phase 6.
+Detail: [docs/reference/STATE.md](docs/reference/STATE.md) §3,
+[docs/reference/calculator-target-ui-rebuild.md](docs/reference/calculator-target-ui-rebuild.md).
+
+- **BranchPick** — hub molecule (`BranchButton` + `BranchIcon` + copy).
+- **BranchButton** / **BranchIcon** — hub picker atoms.
+- **BranchPicker** — hub organism (`BranchPick` ×4).
+- **QuestionBoard** — branch question organism; **SummaryBoard** — Summary
+  organism (final **The Hook** actions).
+- **Hooks:** `useQuestionBoard`, `useSummaryBoard` —
+  `src/ui/hooks/calculator/questionBoard/`,
+  `src/ui/hooks/calculator/summaryBoard/` (two public hook files).
+- **Templates:** `PickerTemplate`, `BranchTemplate` —
+  `src/ui/components/templates/calculator/`.
 
 ## Step Card
 

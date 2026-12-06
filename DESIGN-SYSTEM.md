@@ -10,6 +10,9 @@ related:
   - ARCHITECTURE.md
   - docs/guides/agent-reference-ui-architecture.md
   - docs/reference/calculator-ui-inventory.md
+  - docs/reference/STATE.md
+  - docs/reference/system-design.md
+  - docs/reference/calculator-target-ui-rebuild.md
   - docs/standards/naming.md
   - project.config.json
   - stylelint.config.mjs

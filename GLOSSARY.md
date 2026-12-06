@@ -4,12 +4,14 @@ id: glossary
 title: "Stefanov ProTiles glossary"
 status: active
 created: 2026-11-22
-updated: 2026-11-26
+updated: 2026-12-06
 owner: human
 related:
   - GLOSSARY-MAP.md
   - ARCHITECTURE.md
   - docs/INDEX.md
+  - docs/reference/STATE.md
+  - docs/reference/system-design.md
 ---
 
 ## Glossary
@@ -69,11 +71,33 @@ may stay as implementation only — see the map).
   Estimate, `Запитване`.
 
 - `Step Card` (Клон) - Question column: branch name, n/N, question, options.
-  Avoid: Form, wizard page.
+  Avoid: Form, wizard page. Legacy name; calculator v2 uses `QuestionBoard`.
 
 - `Summary sidebar` - The `Summary` panel. One name everywhere: beside the
   `Step Card`, full-width after the last step, or on `<contacts>` next to the
   form. Layout may change; the name does not. Avoid: A second name per screen.
+  Calculator v2 organism: `SummaryBoard`.
+
+- `BranchPick` - Hub molecule: one category tile (`BranchButton` +
+  `BranchIcon` + title/description).
+
+- `BranchButton` - Square hub picker tile control (atom).
+
+- `BranchIcon` - Category icon image inside a hub tile (atom).
+
+- `SummaryBoard` - Calculator organism: live or final `Summary` panel,
+  `SummaryRow` lines, final actions, optional `SummaryBar`; hands off to
+  `<contacts>` for **The Hook**.
+
+- `QuestionBoard` - Calculator organism: progress, step titles, answer
+  cards, navigation, optional `DecisionDialog`.
+
+- `BranchPicker` - Hub organism: four `BranchPick` tiles.
+
+- `ChoiceCard` / `QuantityCard` - Answer molecules on `QuestionBoard`.
+
+- `PickerTemplate` / `BranchTemplate` - Calculator templates composing hub
+  or branch organisms (no copy, no state).
 
 ## Contacts (`<contacts>`)
 
