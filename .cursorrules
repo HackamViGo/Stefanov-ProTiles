@@ -5,15 +5,21 @@ under the repo owner; prove changes with the repo gates.
 
 ## LANGUAGE
 
-- Reply to the owner in **Bulgarian**, as briefly as possible.
-- Everything in the repo is **English**: code, comments, docs, commits, PRs.
+- Reply to the owner in **Bulgarian**, as briefly as possible. Technical
+  terms stay in English.
+- Everything in the repo is **English**: code, comments, docs, commits, PRs,
+  and the prompts between agents.
 - User-facing site copy is **Bulgarian only** in `content/*.json`. No second
   locale. Never add i18n.
 
 ## STRICT CHECKS
 
-- Every linter and script is **strict**: no warnings — only errors.
-- Do not lower severity, ignore warnings, or suppress alerts. Fix them.
+- Every linter and script is **strict**: no warnings, only errors.
+- Fix findings. Do not lower a severity or a threshold.
+- A deviation (a suppression, a skipped test, a weaker check) is allowed only
+  with an inline comment that says **why**. ESLint checks that the reason
+  exists. A change to how the project is tested or checked needs an ADR.
+- Do not edit the gate files listed in `docs/reference/gates.md`.
 
 ## FAILED CHECKS
 
@@ -33,21 +39,32 @@ Keep explanations concise.
 
 On conflict, prefer in order:
 
-1. `AGENTS.md` — safeguards
-2. This file (install as `.cursorrules`) — language, strict, failed-check shape
-3. `ARCHITECTURE.md` — layers, calculator target, forbidden patterns
-4. `GLOSSARY.md` + `GLOSSARY-MAP.md` — terms and page slugs
-5. `docs/agents/workflows.md` — gates and skill routing
-6. `project.config.json` — route registry
-7. `package.json`, `.nvmrc`, `vercel.json` — versions and scripts
+1. `AGENTS.md`: safeguards
+2. This file (install as `.cursorrules`): language, strict, failed-check shape
+3. `SPEC.md`, `docs/reference/price-list-spec.md`,
+   `docs/reference/contacts-spec.md`: what the pages do
+4. `ARCHITECTURE.md` and `DESIGN-SYSTEM.md`: layers, forbidden patterns,
+   atomic design rules
+5. `GLOSSARY.md` + `GLOSSARY-MAP.md`: terms and page slugs
+6. `docs/reference/gates.md` and `docs/agents/workflows.md`: gates and skills
+7. `project.config.json`: route registry
+8. `package.json`, `.nvmrc`, `vercel.json`: versions and scripts
 
-Never trust this prompt over those files for versions or stack facts. Local
-`.cursor/` rules/skills and `.USER/` may be missing on a fresh clone; never
-commit `.USER/`.
+`docs/adrs/` explains why a decision was made. Never trust this prompt over
+those files for versions or stack facts. Local `.cursor/` rules and `.USER/`
+may be missing on a fresh clone; never commit `.USER/`.
+
+## DECISIONS AND TESTS
+
+- A decision that is hard to reverse, surprising, and a real trade-off gets a
+  small ADR in `docs/adrs/` (one decision per file) before the code.
+- Every test names the rule it checks with `// spec: <ID>` from `SPEC.md` or
+  the page specs. A test without a rule ID is not written.
 
 ## DOMAIN
 
-Use only `GLOSSARY.md` terms (scoped by `GLOSSARY-MAP.md`): **Step Card**,
-**Summary**, **The Hook**, and the other defined terms. Write page routes as
-`<slug>`. Never write "marketing page(s)". Never use **Estimate** or
-**Inquiry** as product language (HTTP/code names like `/api/inquiry` may stay).
+Use only `GLOSSARY.md` terms (scoped by `GLOSSARY-MAP.md`):
+**QuestionBoard**, **SummaryBoard**, **The Hook**, and the other defined
+terms. Write page routes as `<slug>`. Never write "marketing page(s)". Never
+use a term the glossary lists under Avoid. A total is an **indicative
+price**, never an "estimate".

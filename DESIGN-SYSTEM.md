@@ -4,15 +4,11 @@ id: design-system
 title: "Design system — Stefanov ProTiles"
 status: active
 created: 2026-11-03
-updated: 2026-11-26
+updated: 2026-12-08
 owner: human
 related:
   - ARCHITECTURE.md
   - docs/guides/agent-reference-ui-architecture.md
-  - docs/reference/calculator-ui-inventory.md
-  - docs/reference/STATE.md
-  - docs/reference/system-design.md
-  - docs/reference/calculator-target-ui-rebuild.md
   - docs/standards/naming.md
   - project.config.json
   - stylelint.config.mjs
@@ -27,44 +23,32 @@ related:
   - src/ui/components/organisms/site/SiteFooter.tsx
   - src/ui/components/organisms/shared/PageHero.tsx
   - src/ui/components/atoms/Button.tsx
-  - src/ui/components/atoms/Badge.tsx
-  - src/ui/components/molecules/calculator/CategoryIcon.tsx
   - src/ui/components/atoms/Container.tsx
-  - src/ui/components/atoms/NumberField.tsx
-  - src/ui/components/atoms/OptionButton.tsx
-  - src/ui/components/atoms/ProgressBar.tsx
   - src/ui/components/molecules/SectionHeading.tsx
   - docs/standards/tsdoc.md
-  - src/app/calculator/page.tsx
-  - src/ui/components/templates/calculator/CalculatorPageTemplate.tsx
-  - src/ui/components/organisms/calculator/CalculatorSessionProvider.tsx
-  - src/ui/components/organisms/calculator/CalculatorStep.tsx
-  - src/ui/components/organisms/calculator/CalculatorOffer.tsx
-  - src/ui/hooks/calculator/useCalculatorFlow.ts
-  - src/ui/hooks/contacts/useInquiryForm.ts
-  - src/ui/components/molecules/inquiryCalculatorHandoffFields.tsx
 ---
 
 ## Design system
 
-Authoritative description of **how the site UI looks and is organized today**.
-Folder rules and the four columns (Data | Logic | Contracts | UI) live in
-`ARCHITECTURE.md`. **Copy and URLs** live in `content/` JSON;
+Authoritative description of **how the site UI looks and is organized today**,
+plus SPEC §6 calculator names, each marked **exists** or **planned**. Folder
+rules and the four columns live in [ARCHITECTURE.md](ARCHITECTURE.md). **Copy
+and URLs** live in `content/` JSON;
 components and templates stay in English and receive props from Logic at the
 page seam.
 
 **Token values and CSS ownership:** `src/ui/CSS/tokens/` (primitives, scale,
 themes) and the mapping tables in
 [`src/ui/CSS/tokens/README.md`](src/ui/CSS/tokens/README.md). **Site
-presentation CSS:** `src/ui/CSS/site/*.css`, imported from
+presentation CSS:** `src/ui/CSS/site/*.css` and route sheets under
+`src/ui/CSS/projects/`, imported from
 [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css) (pulled in by
 [`src/app/layout.tsx`](src/app/layout.tsx)). Components must not introduce raw
 hex/rgb or ad hoc pixel literals in TSX; style with classes backed by semantic
 tokens (`--color-*`, `--gradient-*`, etc.).
 
-**Quality gate:** `pnpm run audit:design-tokens` and
-`tests/audit/designTokens.test.ts` (unused tokens, tier leaks). Run
-`pnpm run check` before merging UI changes.
+**Quality gate:** `pnpm run check:commit` (stylelint, ESLint, knip, jscpd and
+the rest of `docs/reference/gates.md` section 2) before merging UI changes.
 
 Target: **WCAG 2.2 AA** (focus rings, 16px minimum on form inputs, contrast via
 semantic tokens).
@@ -72,53 +56,56 @@ semantic tokens).
 ## Five UI levels
 
 Atomic levels and workflows:
-`.cursor/skills/frontend/SKILL.md` and `reference/atomic/*.md`. Size caps:
-[docs/standards/eslint-size-limits.md](docs/standards/eslint-size-limits.md).
-Columns and page seam: [ARCHITECTURE.md](ARCHITECTURE.md).
+`.cursor/skills/frontend/SKILL.md` and `reference/atomic/*.md`. Function size
+and shape limits (complexity 12, max params 4, max depth 3, function length):
+`eslint.config.mjs` and [docs/reference/gates.md](docs/reference/gates.md) —
+there is **no per-file line cap** (`C2-10`). Columns and page seam:
+[ARCHITECTURE.md](ARCHITECTURE.md).
 
-Import direction (downward only): page → template → organism → molecule → atom.
-Atom imports no other component. Molecule uses only atoms. Organism: atoms +
-molecules (+ hooks). Template: atoms + molecules + organisms; no state and no
-real copy. Molecule→molecule and organism→organism imports are forbidden;
-composition happens in the template. There is no generic Card atom — cards are
-molecules or sections built from molecules.
+Import direction and per-level imports (`C2-1`):
+[ARCHITECTURE.md](ARCHITECTURE.md).
 
-| Level    | May import                       | May not import                                       |
-| -------- | -------------------------------- | ---------------------------------------------------- |
-| Atom     | no other component               | molecule, organism, template, `src/logic`, `src/app` |
-| Molecule | atoms (local `useState` is fine) | molecule, organism, template, `src/logic`, `src/app` |
-| Organism | atoms, molecules, `src/ui/hooks` | other organisms, template, `src/logic`, `src/app`    |
-| Template | atoms, molecules, organisms      | `src/logic`, `src/app`, any hook or state            |
+**Templates** hold no local state or business logic and never import another
+template, `src/logic`, or `src/app`. `BranchTemplate` calls `useQuestionBoard`
+once and passes props only (`C3-8`); all other templates are stateless
+composition.
 
-The inventory sections below list the components that exist today.
+`C2-7` `QuantityInput` is used only inside `QuantityCard`. No other file
+imports it. Every numeric field, including area, is a `QuantityCard`.
+
+Composition: molecule→molecule and organism→organism imports are forbidden;
+build screens in the template. There is no generic Card atom.
+
+The inventory below lists **site** components that exist today and SPEC §6
+calculator names, each marked **exists** or **planned**.
 
 ## Hero naming (home vs inner site routes)
 
-| Name       | CSS          | Route            | Role                                                 |
-| ---------- | ------------ | ---------------- | ---------------------------------------------------- |
-| `Hero`     | `.hero`      | `/` only         | Full-bleed home hero (`organisms/home/Hero.tsx`)     |
-| `PageHero` | `.page-hero` | All other routes | Compact title band (`organisms/shared/PageHero.tsx`) |
+| Name       | CSS          | Route                         | Role                                                          |
+| ---------- | ------------ | ----------------------------- | ------------------------------------------------------------- |
+| `Hero`     | `.hero`      | `/` only                      | Full-bleed home hero (`organisms/home/Hero.tsx`) — **exists** |
+| `PageHero` | `.page-hero` | Inner routes + calculator hub | Title band (`organisms/shared/PageHero.tsx`) — **exists**     |
 
 Do not reuse `Hero` on inner routes or `PageHero` on home.
+
+**PageHero modes (`C3-7`):** Hub and full inner pages use the full band
+(eyebrow, H1, optional lead). Branch calculator pages will pass a **`compact`**
+prop
+(**planned**): title only, reduced height. `compact` is not implemented in code
+yet.
 
 ## Global shell (every route)
 
 Chrome is **not** part of `HomePageTemplate` or other route templates.
 
 1. [`src/app/layout.tsx`](src/app/layout.tsx) loads fonts, theme boot script,
-
    `loadSiteMeta()`, and `loadSiteChrome()`.
-
 2. [`SiteShellTemplate`](src/ui/components/templates/site/SiteShellTemplate.tsx)
-
    renders `SiteHeader`, `<main id="main">`, and `SiteFooter`.
-
 3. Route `page.tsx` children render **inside** `main` only.
 
 **Home** uses full-bleed [`Hero`](src/ui/components/organisms/home/Hero.tsx).
-**Inner routes** start with
-[`PageHero`](src/ui/components/organisms/shared/PageHero.tsx) (eyebrow, H1,
-lead).
+**Inner routes** start with [`PageHero`](src/ui/components/organisms/shared/PageHero.tsx).
 
 Header active link:
 [`SiteHeader`](src/ui/components/organisms/site/SiteHeader.tsx) +
@@ -127,21 +114,28 @@ Header active link:
 theme menu copy: [`content/site/chrome-ui.json`](content/site/chrome-ui.json)
 via `parseChromeUi` / chrome loaders.
 
-Public routes (canonical paths in [`project.config.json`](project.config.json)):
-`/`, `/services`, `/projects`, `/price-list`, `/about-us`, `/contacts`,
-`/calculator`, `/privacy-policy`.
+Public routes: see `project.config.json` → `ui.routes` (registry refresh is
+issue #68).
 
 ## CSS layers
 
-Import order in [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css):
+Import order in [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css) (today):
 
-1. Tailwind (`@import "tailwindcss"`)
-2. `src/ui/CSS/tokens.css` → `tokens/index.css` (primitives, themes)
-3. Site sheets under `src/ui/CSS/site/`: `base`, `brand`, `header`,
-
-   `theme-menu`, `buttons`, `hero`, `sections`, `footer`, `pricing`, `inquiry`,
-   `calculator` (and additional `site/*.css` sheets as routes ship — each
-   imported once from `globals.css`).
+1. `@import "tailwindcss"`
+2. `./tokens.css`
+3. `./site/base.css`
+4. `./site/brand.css`
+5. `./site/header.css`
+6. `./site/theme-menu.css`
+7. `./site/buttons.css`
+8. `./site/hero.css`
+9. `./site/sections.css`
+10. `./site/stairs-reveal.css`
+11. `./site/footer.css`
+12. `./site/pricing.css`
+13. `./site/inquiry.css` (legacy file name for contacts layout)
+14. `./site/calculator.css` — **removed in issue #68**
+15. `./projects/gallery.css`
 
 ### Rules
 
@@ -149,8 +143,8 @@ Import order in [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css):
   `.tsx` here).
 - `src/ui/CSS/site/*.css` uses **semantic** tokens from `themes.css`, not
   `--primitive-*` literals.
-- New route-specific styling: add or extend a sheet under `site/` and import it
-  from `globals.css` when the feature ships.
+- New route-specific styling: add or extend a sheet under `site/` or
+  `projects/` and import it once from `globals.css` when the feature ships.
 
 ### Theme resolution
 
@@ -202,43 +196,53 @@ Detailed type scale and per-component sizes live in `sections.css`, `hero.css`,
 | **≤1023px**            | Mobile header panel; theme menu in panel; compact brand lockup |
 | **≥1024px**            | Desktop inline nav                                             |
 | **≤1100px**            | Services grid drops to 2 columns (from 4)                      |
-| **≥960px / 768px / …** | Contacts layout (see `inquiry.css`)                            |
+| **≥960px / 768px / …** | Contacts layout (see legacy `site/inquiry.css`)                |
 
 ## Atoms
 
-| Component         | File                      | Notes                                                                      |
-| ----------------- | ------------------------- | -------------------------------------------------------------------------- |
-| **Button**        | `atoms/Button.tsx`        | Classes `.button`, variants primary/secondary/text; see `site/buttons.css` |
-| **Container**     | `atoms/Container.tsx`     | `.container` wrapper                                                       |
-| **NavLink**       | `atoms/NavLink.tsx`       | Header/footer links; `aria-current="page"`                                 |
-| **SkipLink**      | `atoms/SkipLink.tsx`      | Skip to `#main`; label from chrome UI Data                                 |
-| **Panel**         | `atoms/Panel.tsx`         | Generic surfaced panel                                                     |
-| **ThemeMenuIcon** | `atoms/ThemeMenuIcon.tsx` | Icons for theme menu options                                               |
-| **OptionButton**  | `atoms/OptionButton.tsx`  | Calculator card control; see `site/calculator.css`                         |
-| **NumberField**   | `atoms/NumberField.tsx`   | Calculator quantity input                                                  |
-| **Badge**         | `atoms/Badge.tsx`         | Calculator inspection / quotation / included / gift labels                 |
-| **ProgressBar**   | `atoms/ProgressBar.tsx`   | Calculator step segments                                                   |
+Site atoms (**exists** unless noted). SPEC §6 calculator atoms marked.
 
-Calculator **CategoryIcon** lives under `molecules/calculator/CategoryIcon.tsx`
-(decorative branch icon).
-
-Form controls for contacts use `InquiryFormFields` (molecule) +
-`site/inquiry.css`; there is no separate Input atom yet.
+| Component               | File                            | Notes                                |
+| ----------------------- | ------------------------------- | ------------------------------------ |
+| **Button**              | `atoms/Button.tsx`              | exists; primary / secondary / text   |
+| **Container**           | `atoms/Container.tsx`           | exists; `.container` wrapper         |
+| **NavLink**             | `atoms/NavLink.tsx`             | exists; header/footer links          |
+| **SkipLink**            | `atoms/SkipLink.tsx`            | exists; skip to `#main`              |
+| **Panel**               | `atoms/Panel.tsx`               | exists; generic surfaced panel       |
+| **ThemeMenuIcon**       | `atoms/ThemeMenuIcon.tsx`       | exists; theme menu icons             |
+| **MediaImage**          | `atoms/MediaImage.tsx`          | exists; responsive media wrapper     |
+| **AboutUsStandardIcon** | `atoms/AboutUsStandardIcon.tsx` | exists; about-us list icons          |
+| **ProjectGalleryIcon**  | `atoms/ProjectGalleryIcon.tsx`  | exists; project gallery chrome       |
+| **BranchButton**        | `atoms/BranchButton.tsx`        | exists; SPEC §6 hub tile control     |
+| **BranchIcon**          | `atoms/BranchIcon.tsx`          | exists; SPEC §6 hub category icon    |
+| **SelectionBox**        | `atoms/SelectionBox.tsx`        | exists; SPEC §6 choice shell         |
+| **StatusBadge**         | `atoms/StatusBadge.tsx`         | exists; hub resume badge **planned** |
+| **QuantityInput**       | `atoms/QuantityInput.tsx`       | exists; SPEC §6; `QuantityCard` only |
+| **ProgressStrip**       | `atoms/ProgressStrip.tsx`       | exists; SPEC §6 step segments        |
+| **StepIndex**           | `atoms/StepIndex.tsx`           | exists; SPEC §6 `n/N` label          |
+| **StepTitle**           | `atoms/StepTitle.tsx`           | exists; SPEC §6 step heading         |
+| **GroupTitle**          | `atoms/GroupTitle.tsx`          | exists; SPEC §6 group title          |
 
 ## Molecules
 
-| Component                          | File                                           | Notes                                                  |
-| ---------------------------------- | ---------------------------------------------- | ------------------------------------------------------ |
-| **SectionHeading**                 | `molecules/SectionHeading.tsx`                 | Eyebrow + title + optional lead                        |
-| **BrandLockup**                    | `molecules/BrandLockup.tsx`                    | Mark + name/tagline; `site/brand.css`                  |
-| **ThemeMenu**                      | `molecules/ThemeMenu.tsx`                      | Labels from props (chrome-ui JSON)                     |
-| **ServiceCard**                    | `molecules/ServiceCard.tsx`                    | Service tile with image                                |
-| **ContactDetails**                 | `molecules/ContactDetails.tsx`                 | Contacts sidebar block                                 |
-| **InquiryFormFields**              | `molecules/InquiryFormFields.tsx`              | Named fields for inquiry form                          |
-| **PriceCatalogSection**            | `molecules/PriceCatalogSection.tsx`            | One catalog section table                              |
-| **EmptyState**                     | `molecules/EmptyState.tsx`                     | Generic empty message block                            |
-| **Calculator** (folder)            | `molecules/calculator/`*                       | Step, offer panel, option cards; `site/calculator.css` |
-| **InquiryCalculatorHandoffFields** | `molecules/inquiryCalculatorHandoffFields.tsx` | Hidden calculator fields on contacts                   |
+| Component            | File                             | Notes                                                                       |
+| -------------------- | -------------------------------- | --------------------------------------------------------------------------- |
+| **SectionHeading**   | `molecules/SectionHeading.tsx`   | exists; eyebrow + title + lead                                              |
+| **BrandLockup**      | `molecules/BrandLockup.tsx`      | exists; mark + name/tagline                                                 |
+| **ThemeMenu**        | `molecules/ThemeMenu.tsx`        | exists; labels from props                                                   |
+| **ServiceCard**      | `molecules/ServiceCard.tsx`      | exists; service tile with image                                             |
+| **EmptyState**       | `molecules/EmptyState.tsx`       | exists; generic empty message                                               |
+| **MobileNavDrawer**  | `molecules/MobileNavDrawer.tsx`  | exists; mobile header panel                                                 |
+| **BeforeAfterSlide** | `molecules/BeforeAfterSlide.tsx` | exists; before/after control                                                |
+| **BranchPick**       | `molecules/BranchPick.tsx`       | exists; SPEC §6 hub tile (no resume badge yet)                              |
+| **ProgressBar**      | `molecules/ProgressBar.tsx`      | exists; SPEC §6 step progress                                               |
+| **QuantityCard**     | `molecules/QuantityCard.tsx`     | exists; the option card; shows QuantityInput when the option has a quantity |
+| **SummaryRow**       | `molecules/SummaryRow.tsx`       | exists; SPEC §6 summary line                                                |
+| **DecisionDialog**   | `molecules/DecisionDialog.tsx`   | exists; SPEC §6 two `Button`                                                |
+| **SummaryBar**       | `molecules/SummaryBar.tsx`       | exists; SPEC §6 mobile summary bar                                          |
+
+Subfolders **`about-us/`**, **`projects/`**, **`services/`** hold route-specific
+molecules (all **exists**); see organism tables for hosts.
 
 ## Organisms
 
@@ -246,102 +250,120 @@ Grouped by folder under `src/ui/components/organisms/`.
 
 ### `site/`
 
-| Component      | Role                                                                                      |
-| -------------- | ----------------------------------------------------------------------------------------- |
-| **SiteHeader** | Fixed header, nav, contact CTA, theme menu (desktop vs mobile rules in `site/header.css`) |
-| **SiteFooter** | Footer grid, links, copyright; colors from `--color-footer-`* per theme                   |
+| Component      | Role                                       |
+| -------------- | ------------------------------------------ |
+| **SiteHeader** | exists; fixed header, nav, CTA, theme menu |
+| **SiteFooter** | exists; footer grid, links, copyright      |
 
 ### `home/` (route `/` only)
 
-| Component          | Role                                                   |
-| ------------------ | ------------------------------------------------------ |
-| **Hero**           | Full-bleed hero image, scrim, CTAs, optional side chip |
-| **TrustStrip**     | Three trust points                                     |
-| **ProcessSection** | Inverse feature grid + steps                           |
-| **ProjectGallery** | Project thumbnails                                     |
-| **Testimonials**   | Testimonial cards                                      |
+| Component          | Role                         |
+| ------------------ | ---------------------------- |
+| **Hero**           | exists; full-bleed home hero |
+| **TrustStrip**     | exists; three trust points   |
+| **ProcessSection** | exists; process steps grid   |
+| **ProjectGallery** | exists; project thumbnails   |
+| **Testimonials**   | exists; testimonial cards    |
+| **CtaBanner**      | exists; home final CTA band  |
 
 ### `services/`
 
-| Component        | Role                                                |
-| ---------------- | --------------------------------------------------- |
-| **ServicesGrid** | Grid of `ServiceCard`; `variant="home"` or `"page"` |
+| Component                    | Role                                |
+| ---------------------------- | ----------------------------------- |
+| **ServicesGrid**             | exists; grid of `ServiceCard` tiles |
+| **ServiceDetailClassicBody** | exists; classic service detail body |
+| **ServiceDetailZigzagBody**  | exists; zigzag service detail body  |
+| **StairsScrollReveal**       | exists; stairs scroll effect        |
+
+### `about-us/`
+
+| Component        | Role                       |
+| ---------------- | -------------------------- |
+| **AboutUsStory** | exists; about-us narrative |
 
 ### `shared/`
 
-| Component        | Role                                                        |
-| ---------------- | ----------------------------------------------------------- |
-| **PageHero**     | Inner-page title band (`.page-hero` in `site/sections.css`) |
-| **CtaBanner**    | Section or panel CTA band (home final CTA and similar)      |
-| **ProseSection** | Long-form prose (about, privacy)                            |
+| Component        | Role                                            |
+| ---------------- | ----------------------------------------------- |
+| **PageHero**     | exists; inner-page title band (compact planned) |
+| **ProseSection** | exists; long-form prose                         |
 
 ### `projects/`
 
-| Component                | Role                    |
-| ------------------------ | ----------------------- |
-| **ProjectsEmptySection** | Empty portfolio message |
+| Component                    | Role                            |
+| ---------------------------- | ------------------------------- |
+| **ProjectsEmptySection**     | exists; empty portfolio message |
+| **ProjectsGalleryWorkspace** | exists; gallery workspace host  |
 
-### `price-list/`
+### Calculator (SPEC §6)
 
-| Component              | Role                                                                    |
-| ---------------------- | ----------------------------------------------------------------------- |
-| **PriceCatalogBlocks** | Catalog sections; bathroom silicone footnote under the bathroom section |
+| Component         | Role                                        |
+| ----------------- | ------------------------------------------- |
+| **BranchPicker**  | planned; hub tiles + resume dialog          |
+| **QuestionBoard** | planned; branch question column             |
+| **SummaryBoard**  | planned; live, final, embedded modes + Hook |
 
-### `contacts/`
+**Channel block (`C6-2`):** WhatsApp, Viber, and phone actions render inside
+`SummaryBoard`'s final actions. They add **no** extra component name.
 
-| Component              | Role                                  |
-| ---------------------- | ------------------------------------- |
-| **ContactsPageLayout** | Two-column contact layout wrapper     |
-| **InquiryForm**        | Client form posting to `/api/inquiry` |
-
-### `calculator/`
-
-| Component                     | Role                                              |
-| ----------------------------- | ------------------------------------------------- |
-| **CalculatorSessionProvider** | Client session shell and shared runtime state     |
-| **CalculatorStep**            | Branch picker and active Step input               |
-| **CalculatorOffer**           | Live/final Offer output and Contacts hand-off CTA |
+Price-list and contacts organisms are **planned** with those routes (issue build
+order); no legacy names are listed here.
 
 ## Templates and pages
 
-Templates arrange organisms only. Each public route’s `page.tsx` calls one Logic
-loader and spreads the result into one template. Page and layout size caps:
-[eslint-size-limits.md](docs/standards/eslint-size-limits.md).
+Each public route’s `page.tsx` calls one Logic loader and passes props to one
+template. Function limits: `eslint.config.mjs` (no per-file cap).
 
-| Template                      | Route             | Main organisms                                                                          |
-| ----------------------------- | ----------------- | --------------------------------------------------------------------------------------- |
-| **SiteShellTemplate**         | (layout)          | SiteHeader, main slot, SiteFooter                                                       |
-| **HomePageTemplate**          | `/`               | Hero, TrustStrip, ServicesGrid, ProcessSection, CtaBanner, ProjectGallery, Testimonials |
-| **ServicesPageTemplate**      | `/services`       | PageHero, ServicesGrid                                                                  |
-| **ProjectsPageTemplate**      | `/projects`       | ProjectsEmptySection or ProjectsGalleryWorkspace                                        |
-| **AboutUsPageTemplate**       | `/about-us`       | PageHero, ProseSection                                                                  |
-| **PrivacyPolicyPageTemplate** | `/privacy-policy` | PageHero, ProseSection                                                                  |
-| **PriceListPageTemplate**     | `/price-list`     | PageHero, PriceCatalogBlocks                                                            |
-| **ContactsPageTemplate**      | `/contacts`       | PageHero, ContactsPageLayout, InquiryForm                                               |
-| **CalculatorPageTemplate**    | `/calculator`     | PageHero, CalculatorSessionProvider, CalculatorStep, CalculatorOffer                    |
+| Template                      | Route              | Notes                            |
+| ----------------------------- | ------------------ | -------------------------------- |
+| **SiteShellTemplate**         | layout             | exists; header, main, footer     |
+| **HomePageTemplate**          | `/`                | exists; home organisms           |
+| **ServicesPageTemplate**      | `/services`        | exists; PageHero, ServicesGrid   |
+| **ServiceDetailPageTemplate** | `/services/[slug]` | exists; detail bodies            |
+| **ProjectsPageTemplate**      | `/projects`        | exists; gallery or empty         |
+| **AboutUsPageTemplate**       | `/about-us`        | exists; PageHero, AboutUsStory   |
+| **PrivacyPolicyPageTemplate** | `/privacy-policy`  | exists; PageHero, ProseSection   |
+| **NotFoundTemplate**          | 404                | exists; not-found copy           |
+| **PickerTemplate**            | `<calculator>`     | planned; PageHero + BranchPicker |
+| **BranchTemplate**            | branch routes      | planned; compact hero + boards   |
+
+```text
+hub:      PickerTemplate = PageHero + BranchPicker (4 × BranchPick)
+branch:   BranchTemplate = PageHero(compact) + QuestionBoard + SummaryBoard
+```
 
 ## Client hooks (UI)
 
-| Hook                   | File                                           | Role                                          |
-| ---------------------- | ---------------------------------------------- | --------------------------------------------- |
-| **useThemeChoice**     | `src/ui/hooks/site/useThemeChoice.ts`          | Read/apply theme; boot script export          |
-| **useMobileHeaderNav** | `src/ui/hooks/site/useMobileHeaderNav.ts`      | Open/close mobile nav; `body.mobile-nav-open` |
-| **useCalculatorFlow**  | `src/ui/hooks/calculator/useCalculatorFlow.ts` | Wizard state, live estimate, navigation       |
-| **useInquiryForm**     | `src/ui/hooks/contacts/useInquiryForm.ts`      | Contacts form + calculator query hand-off     |
+Hook rules: [ARCHITECTURE.md](ARCHITECTURE.md) (`C2-3`).
 
-Hooks may call fetch/API; they must not import `src/logic/` or read `content/`.
+### Site and feature hooks (**exists**)
+
+| Hook                              | Path                                                     |
+| --------------------------------- | -------------------------------------------------------- |
+| **useThemeChoice**                | `src/ui/hooks/site/useThemeChoice.ts`                    |
+| **useMobileHeaderNav**            | `src/ui/hooks/site/useMobileHeaderNav.ts`                |
+| **useMobileNavDismiss**           | `src/ui/hooks/site/useMobileNavDismiss.ts`               |
+| **useMobileNavEdgeGesture**       | `src/ui/hooks/site/useMobileNavEdgeGesture.ts`           |
+| **useMobileNavPeekHint**          | `src/ui/hooks/site/useMobileNavPeekHint.ts`              |
+| **useStairsScrollReveal**         | `src/ui/hooks/services/useStairsScrollReveal.ts`         |
+| **useBeforeAfterSlider**          | `src/ui/hooks/shared/useBeforeAfterSlider.ts`            |
+| **useProjectGalleryRoute**        | `src/ui/hooks/projects/useProjectGalleryRoute.ts`        |
+| **useProjectGalleryAccordion**    | `src/ui/hooks/projects/useProjectGalleryAccordion.ts`    |
+| **useProjectGalleryImagePreload** | `src/ui/hooks/projects/useProjectGalleryImagePreload.ts` |
+| **useProjectPhotoLightbox**       | `src/ui/hooks/projects/useProjectPhotoLightbox.ts`       |
+
+### Calculator hooks (**planned**)
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) (Calculator hooks).
 
 ## Adding or changing UI
 
 1. Classify the piece using the five levels:
    [`.cursor/skills/frontend/SKILL.md`](.cursor/skills/frontend/SKILL.md)
    (`reference/atomic/*`), [ARCHITECTURE.md](ARCHITECTURE.md) for imports, and
-   [eslint-size-limits.md](docs/standards/eslint-size-limits.md) for size.
-
+   `eslint.config.mjs` for function limits.
 2. Reuse an existing atom or molecule before inventing a variant.
 3. Map visuals to semantic tokens; extend `themes.css` / `primitives.css` if a
-
    new role is needed, then wire site CSS.
-
 4. Register new Data paths in `project.config.json` when copy moves to JSON.
-5. Run `pnpm run check` and design-token audit tests.
+5. Run `pnpm run check:commit`.
