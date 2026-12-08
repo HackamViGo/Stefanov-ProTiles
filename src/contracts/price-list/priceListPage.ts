@@ -30,6 +30,8 @@ export type PriceListSectionViewModel = {
 export type PriceListPageViewModel = {
   /** Full page hero from page-hero.json. */
   hero: PageHeroViewModel;
+  /** Muted note under the bathroom table (pricing-page.json). */
+  siliconeNote: string;
   /** Column headers for each section table. */
   tableHeaders: {
     description: string;

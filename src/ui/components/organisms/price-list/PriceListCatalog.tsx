@@ -1,5 +1,5 @@
 /**
- * @file ordered catalog sections on the price list page (P2-1, P2-2).
+ * @file ordered catalog sections on the price list page (P2-1, P2-2, P2-5).
  */
 
 import type { ReactElement } from "react";
@@ -10,6 +10,7 @@ import type {
 } from "@/contracts/price-list/priceListPage";
 import { StatusBadge } from "../../atoms/StatusBadge";
 import { Container } from "../../atoms/Container";
+import { Panel } from "../../atoms/Panel";
 import { SectionHeading } from "../../molecules/SectionHeading";
 
 function PriceListPriceCell(props: {
@@ -42,10 +43,11 @@ function PriceListPriceCell(props: {
 }
 
 function PriceListSectionBlock(props: {
+  footnote?: string;
   section: PriceListSectionViewModel;
   tableHeaders: PriceListPageViewModel["tableHeaders"];
 }): ReactElement {
-  const { section, tableHeaders } = props;
+  const { footnote, section, tableHeaders } = props;
   return (
     <section
       className="price-list-section"
@@ -85,18 +87,21 @@ function PriceListSectionBlock(props: {
             ))}
           </div>
         </div>
+        {footnote === undefined ? null : <Panel>{footnote}</Panel>}
       </Container>
     </section>
   );
 }
 
 /**
- * Renders every catalog section on the price list.
+ * Renders every catalog section on the price list, including the bathroom
+ * silicone note under that section's table (P2-5).
  *
- * @param props - Sections in catalog order.
+ * @param props - Sections in catalog order and the silicone footnote copy.
  */
 export function PriceListCatalog(props: {
   sections: PriceListSectionViewModel[];
+  siliconeNote: string;
   tableHeaders: PriceListPageViewModel["tableHeaders"];
 }): ReactElement {
   return (
@@ -106,6 +111,9 @@ export function PriceListCatalog(props: {
           key={section.sectionId}
           section={section}
           tableHeaders={props.tableHeaders}
+          {...(section.sectionId === "bathroom"
+            ? { footnote: props.siliconeNote }
+            : {})}
         />
       ))}
     </div>

@@ -91,6 +91,7 @@ describe("PriceListCatalog", () => {
     const html = renderToStaticMarkup(
       createElement(PriceListCatalog, {
         sections,
+        siliconeNote: priceListPageCopyFixture.siliconeNote,
         tableHeaders,
       }),
     );

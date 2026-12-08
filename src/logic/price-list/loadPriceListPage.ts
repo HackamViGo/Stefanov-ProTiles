@@ -24,6 +24,7 @@ export function loadPriceListPage(): PriceListPageViewModel {
   const pageCopy = parsePriceListPageCopy(readContentJson(PAGE_COPY_PATH));
   return {
     hero: pages["price-list"],
+    siliconeNote: pageCopy.siliconeNote,
     tableHeaders: pageCopy.tableHeaders,
     sections: buildPriceListSections(catalog, labels, pageCopy),
   };

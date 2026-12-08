@@ -35,6 +35,7 @@ export const pricingDisplayLabelsFixture: PricingDisplayLabels = {
 };
 
 export const priceListPageCopyFixture: PriceListPageCopy = {
+  siliconeNote: "В пакетите за баня трудът за силикониране е от нас",
   sectionLabels: {
     bathroom: "Пакети за баня",
     tile: "Полагане на плочки",

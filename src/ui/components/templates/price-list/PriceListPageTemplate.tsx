@@ -22,6 +22,7 @@ export function PriceListPageTemplate(
       </PageHero>
       <PriceListCatalog
         sections={props.sections}
+        siliconeNote={props.siliconeNote}
         tableHeaders={props.tableHeaders}
       />
     </>

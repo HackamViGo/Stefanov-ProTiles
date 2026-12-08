@@ -6,6 +6,7 @@ import { z } from "zod";
 
 const priceListPageCopySchema = z
   .object({
+    siliconeNote: z.string().min(1),
     sectionLabels: z.record(z.string().min(1), z.string().min(1)),
     tableHeaders: z
       .object({
