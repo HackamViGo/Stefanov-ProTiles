@@ -9,19 +9,28 @@ import { SectionHeading } from "../../molecules/SectionHeading";
 /**
  * Renders the shared inner-page hero block.
  *
- * @param props - Eyebrow, title, and lead copy.
- * @returns Standard interior page hero with eyebrow and title.
+ * @param props - Title, optional eyebrow or lead copy, and optional compact band.
+ * @returns Standard interior page hero; compact shows title only with less height.
  */
 export function PageHero(props: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   children?: ReactNode;
+  compact?: boolean;
 }): ReactElement {
+  const sectionClass =
+    props.compact === true ? "page-hero page-hero--compact" : "page-hero";
   return (
-    <section className="page-hero">
+    <section className={sectionClass}>
       <Container>
-        <SectionHeading level={1} eyebrow={props.eyebrow} title={props.title}>
-          {props.children ?? null}
+        <SectionHeading
+          level={1}
+          {...(props.compact === true || props.eyebrow === undefined
+            ? {}
+            : { eyebrow: props.eyebrow })}
+          title={props.title}
+        >
+          {props.compact === true ? null : (props.children ?? null)}
         </SectionHeading>
       </Container>
     </section>

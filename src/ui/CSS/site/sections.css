@@ -23,6 +23,15 @@
   max-width: 42rem;
 }
 
+.page-hero--compact {
+  padding-block: clamp(0.85rem, 2vw, 1.25rem);
+}
+
+.page-hero--compact .section-heading h1 {
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  margin: 0;
+}
+
 /* —— Trust strip —— */
 .trust-strip {
   border-bottom: 1px solid var(--color-border);

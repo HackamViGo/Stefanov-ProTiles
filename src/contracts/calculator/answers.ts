@@ -1,0 +1,370 @@
+/**
+ * @file pure answer mutations for QuestionBoard (SPEC §4.1, §4.5).
+ */
+
+import type {
+  BranchEscape,
+  BranchGroup,
+  BranchOption,
+  BranchStep,
+  StepAnswers,
+} from "./types";
+
+function freshStepAnswers(): StepAnswers {
+  return { selected: {}, quantities: {}, measures: {} };
+}
+
+/**
+ * Whether a branch option carries a visitor-entered quantity.
+ *
+ * @param option - Branch option definition from JSON.
+ * @returns True when the option renders a quantity field.
+ */
+export function isQuantityOption(option: BranchOption): boolean {
+  return option.kind === "quantity";
+}
+
+function clearsGroupOptionIds(group: BranchGroup): string[] {
+  return group.options
+    .filter((option) => option.clearsGroup === true)
+    .map((option) => option.id);
+}
+
+function quantityOptionIds(group: BranchGroup): string[] {
+  return group.options.filter(isQuantityOption).map((option) => option.id);
+}
+
+function withoutQuantityKey(
+  quantities: StepAnswers["quantities"],
+  optionId: string,
+): StepAnswers["quantities"] {
+  return Object.fromEntries(
+    Object.entries(quantities).filter(([key]) => key !== optionId),
+  );
+}
+
+function omitGroupQuantities(
+  group: BranchGroup,
+  quantities: StepAnswers["quantities"],
+  exceptOptionId?: string,
+): StepAnswers["quantities"] {
+  const drop = new Set(quantityOptionIds(group));
+  const next: StepAnswers["quantities"] = {};
+  for (const [key, value] of Object.entries(quantities)) {
+    if (drop.has(key) && key !== exceptOptionId) {
+      continue;
+    }
+    next[key] = value;
+  }
+  return next;
+}
+
+function omitGroupMeasures(
+  group: BranchGroup,
+  measures: StepAnswers["measures"],
+  exceptOptionId?: string,
+): StepAnswers["measures"] {
+  const dropIds = new Set<string>();
+  for (const option of group.options) {
+    if (option.id === exceptOptionId || option.measureId === undefined) {
+      continue;
+    }
+    dropIds.add(option.measureId);
+  }
+  if (dropIds.size === 0) {
+    return measures;
+  }
+  return Object.fromEntries(
+    Object.entries(measures).filter(([key]) => !dropIds.has(key)),
+  );
+}
+
+function withoutEscapeId(answers: StepAnswers): StepAnswers {
+  if (answers.escapeId === undefined) {
+    return answers;
+  }
+  return {
+    selected: answers.selected,
+    quantities: answers.quantities,
+    measures: answers.measures,
+  };
+}
+
+function registerMeasure(
+  measures: StepAnswers["measures"],
+  option: BranchOption,
+): StepAnswers["measures"] {
+  if (option.measureId === undefined || option.measureValue === undefined) {
+    return measures;
+  }
+  return { ...measures, [option.measureId]: option.measureValue };
+}
+
+function dropOptionMeasure(
+  measures: StepAnswers["measures"],
+  option: BranchOption | undefined,
+): StepAnswers["measures"] {
+  const measureId = option?.measureId;
+  if (measureId === undefined) {
+    return measures;
+  }
+  return Object.fromEntries(
+    Object.entries(measures).filter(([key]) => key !== measureId),
+  );
+}
+
+/**
+ * Applies clearsGroup before a normal exclusive/multiple pick.
+ *
+ * @param group - Target group definition.
+ * @param optionId - clearsGroup option id.
+ * @param prev - Previous step answers.
+ * @returns Answers with group cleared and only the clears option selected.
+ */
+export function applyClearsGroup(
+  group: BranchGroup,
+  optionId: string,
+  prev: StepAnswers,
+): StepAnswers {
+  return {
+    ...withoutEscapeId(prev),
+    selected: { ...prev.selected, [group.id]: [optionId] },
+    quantities: omitGroupQuantities(group, prev.quantities),
+    measures: omitGroupMeasures(group, prev.measures, optionId),
+  };
+}
+
+/**
+ * Applies one option click for exclusive or multiple groups.
+ *
+ * @param input - Group, option, and previous answers (`group.mode` drives behavior).
+ * @returns Updated step answers.
+ */
+export function selectOption(input: {
+  group: BranchGroup;
+  option: BranchOption;
+  prev: StepAnswers;
+}): StepAnswers {
+  const { group, option, prev } = input;
+
+  if (option.clearsGroup === true) {
+    return applyClearsGroup(group, option.id, prev);
+  }
+
+  const clearsIds = new Set(clearsGroupOptionIds(group));
+  const current = [...(prev.selected[group.id] ?? [])].filter(
+    (id) => !clearsIds.has(id),
+  );
+
+  let nextSelected: string[];
+  let quantities = { ...prev.quantities };
+  let measures = { ...prev.measures };
+
+  if (group.mode === "exclusive") {
+    const previousId = current[0];
+    const previousOption = group.options.find(
+      (entry) => entry.id === previousId,
+    );
+    nextSelected = [option.id];
+    quantities = omitGroupQuantities(group, quantities, option.id);
+    if (previousId !== undefined && previousId !== option.id) {
+      measures = dropOptionMeasure(measures, previousOption);
+    }
+  } else if (current.includes(option.id)) {
+    nextSelected = current.filter((id) => id !== option.id);
+    quantities = withoutQuantityKey(quantities, option.id);
+    measures = dropOptionMeasure(measures, option);
+    return {
+      ...withoutEscapeId(prev),
+      selected: { ...prev.selected, [group.id]: nextSelected },
+      quantities,
+      measures,
+    };
+  } else {
+    nextSelected = [...current, option.id];
+  }
+
+  return {
+    ...withoutEscapeId(prev),
+    selected: { ...prev.selected, [group.id]: nextSelected },
+    quantities,
+    measures: registerMeasure(measures, option),
+  };
+}
+
+/**
+ * Parses a quantity field string (SPEC C4.5-1).
+ *
+ * @param raw - Visitor input with comma or point separator.
+ * @returns Parsed positive number, or undefined when empty, zero, negative, or garbage.
+ */
+export function parseQuantityInput(raw: string): number | undefined {
+  const trimmed = raw.trim();
+  if (trimmed === "") {
+    return undefined;
+  }
+  const normalized = trimmed.replace(",", ".");
+  const value = Number(normalized);
+  if (!Number.isFinite(value) || value <= 0) {
+    return undefined;
+  }
+  return value;
+}
+
+/** Field-level quantity validation outcomes (SPEC C4.5-4). */
+export type QuantityInputIssue =
+  "empty" | "invalid" | "belowMin" | "aboveMax" | "offStep";
+
+/**
+ * Classifies raw quantity input for inline field errors (SPEC C4.5-4).
+ *
+ * @param raw - Visitor input.
+ * @param limits - Group min, max and step after schema defaults.
+ * @returns Issue code, or undefined when the value is acceptable.
+ */
+export function resolveQuantityInputIssue(
+  raw: string,
+  limits: Pick<BranchGroup, "min" | "max" | "step">,
+): QuantityInputIssue | undefined {
+  const trimmed = raw.trim();
+  if (trimmed === "") {
+    return "empty";
+  }
+  const parsed = parseQuantityInput(raw);
+  if (parsed === undefined) {
+    const normalized = trimmed.replace(",", ".");
+    const value = Number(normalized);
+    if (!Number.isFinite(value)) {
+      return "invalid";
+    }
+    if (value < 0) {
+      return "invalid";
+    }
+    if (value === 0) {
+      return "empty";
+    }
+    return "invalid";
+  }
+  const value = parsed;
+  if (value < limits.min) {
+    return "belowMin";
+  }
+  if (value > limits.max) {
+    return "aboveMax";
+  }
+  const stepsFromMin = (value - limits.min) / limits.step;
+  if (Math.abs(stepsFromMin - Math.round(stepsFromMin)) > 1e-9) {
+    return "offStep";
+  }
+  return undefined;
+}
+
+/**
+ * Stores a parsed quantity on a step (SPEC C4.5-4).
+ *
+ * @param input - Option id, parsed value and previous answers.
+ * @returns Updated answers; undefined quantity removes the stored value.
+ */
+export function setQuantity(input: {
+  optionId: string;
+  group: BranchGroup;
+  value: number | undefined;
+  prev: StepAnswers;
+}): StepAnswers {
+  const baseQuantities =
+    input.value === undefined
+      ? withoutQuantityKey(input.prev.quantities, input.optionId)
+      : {
+          ...withoutQuantityKey(input.prev.quantities, input.optionId),
+          [input.optionId]: input.value,
+        };
+  const quantities =
+    input.group.mode === "exclusive" && input.value !== undefined
+      ? omitGroupQuantities(input.group, baseQuantities, input.optionId)
+      : baseQuantities;
+
+  let selected = { ...input.prev.selected };
+  if (input.value !== undefined) {
+    if (input.group.mode === "exclusive") {
+      selected = {
+        ...selected,
+        [input.group.id]: [input.optionId],
+      };
+    } else {
+      const groupSelected = [...(selected[input.group.id] ?? [])];
+      if (!groupSelected.includes(input.optionId)) {
+        selected = {
+          ...selected,
+          [input.group.id]: [...groupSelected, input.optionId],
+        };
+      }
+    }
+  }
+
+  return {
+    ...withoutEscapeId(input.prev),
+    selected,
+    quantities,
+  };
+}
+
+function isQuantityFilled(value: number | undefined): boolean {
+  return value !== undefined && value > 0;
+}
+
+/**
+ * Drops empty quantity selections from every group (SPEC C4.5-4).
+ *
+ * @param step - Step definition with groups.
+ * @param answers - Answers to sanitise.
+ * @param keepOptionId - Option being edited; kept selected even when empty.
+ * @returns Sanitised answers.
+ */
+export function cleanQuantities(
+  step: BranchStep,
+  answers: StepAnswers,
+  keepOptionId?: string,
+): StepAnswers {
+  let selected = { ...answers.selected };
+  let changed = false;
+
+  for (const group of step.groups) {
+    const current = [...(selected[group.id] ?? [])];
+    const kept = current.filter((optionId) => {
+      if (optionId === keepOptionId) {
+        return true;
+      }
+      const option = group.options.find((entry) => entry.id === optionId);
+      if (option === undefined || !isQuantityOption(option)) {
+        return true;
+      }
+      return isQuantityFilled(answers.quantities[optionId]);
+    });
+    if (kept.length !== current.length) {
+      changed = true;
+      selected = { ...selected, [group.id]: kept };
+    }
+  }
+
+  return changed ? { ...answers, selected } : answers;
+}
+
+/**
+ * Records an escape pick on the step (SPEC C4.1-3).
+ *
+ * @param escape - Escape definition from the step.
+ * @param prev - Previous answers.
+ * @returns Answers with escape id set and selections cleared.
+ */
+export function applyEscape(
+  escape: BranchEscape,
+  prev: StepAnswers,
+): StepAnswers {
+  if (prev.escapeId === escape.id) {
+    return prev;
+  }
+  return {
+    ...freshStepAnswers(),
+    escapeId: escape.id,
+  };
+}
