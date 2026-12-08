@@ -5,6 +5,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ZodError } from "zod";
+import { buildCatalogIndex } from "../../src/contracts/calculator/catalog";
+import { parseBranchDocument } from "../../src/contracts/calculator/branchSchema";
+import type { CatalogIndex } from "../../src/contracts/calculator/catalog";
+import { parseCalculatorPage } from "../../src/contracts/calculator/calculatorPageSchema";
+import type { BranchDocument } from "../../src/contracts/calculator/types";
 import {
   parsePricingCatalog,
   type PricingCatalog,
@@ -16,13 +21,14 @@ import { gitRepoRoot } from "./gitRoot";
 const CATALOG_REL = "content/site/list-of-prices.json";
 const DISPLAY_LABELS_REL = "content/site/pricing-display-labels.json";
 const PRICE_LIST_PAGE_REL = "content/price-list/pricing-page.json";
+const CALCULATOR_PAGE_REL = "content/calculator/calculator-page.json";
+const BATHROOM_BRANCH_REL = "content/calculator/bathroom.json";
 
 type ContentCheck = {
   relPath: string;
   validate: (root: string) => void;
 };
 
-/** Per-branch JSON paths and matchers are added in calculator build step 4. */
 const CONTENT_CHECKS: ContentCheck[] = [
   {
     relPath: CATALOG_REL,
@@ -40,6 +46,24 @@ const CONTENT_CHECKS: ContentCheck[] = [
     relPath: PRICE_LIST_PAGE_REL,
     validate(root) {
       parsePriceListPageCopy(readJson(root, PRICE_LIST_PAGE_REL));
+    },
+  },
+  {
+    relPath: CALCULATOR_PAGE_REL,
+    validate(root) {
+      parseCalculatorPage(readJson(root, CALCULATOR_PAGE_REL));
+    },
+  },
+  {
+    relPath: BATHROOM_BRANCH_REL,
+    validate(root) {
+      const catalog = parsePricingCatalog(readJson(root, CATALOG_REL));
+      const branch = parseBranchDocument(readJson(root, BATHROOM_BRANCH_REL));
+      assertBranchOptionsAgainstCatalog(
+        BATHROOM_BRANCH_REL,
+        branch,
+        buildCatalogIndex(catalog),
+      );
     },
   },
 ];
@@ -86,6 +110,48 @@ export function assertPublicSectionsLabeled(
     if (label === undefined || label.length === 0) {
       throw new Error(
         `${CATALOG_REL}: public row ${item.code} section "${item.section}" has no label in ${PRICE_LIST_PAGE_REL}`,
+      );
+    }
+  }
+}
+
+/**
+ * Branch options must reference the public catalog only (SPEC C11-7).
+ *
+ * @param relPath - Branch JSON path.
+ * @param branch - Parsed branch document.
+ * @param index - Public catalog rows by code.
+ * @throws When an option or prompt names a missing or non-public code, or a
+ *   quantity option has no catalogCode.
+ */
+export function assertBranchOptionsAgainstCatalog(
+  relPath: string,
+  branch: BranchDocument,
+  index: CatalogIndex,
+): void {
+  const options = branch.steps.flatMap((step) =>
+    step.groups.flatMap((group) => group.options),
+  );
+  for (const option of options) {
+    if (option.kind === "quantity" && option.catalogCode === undefined) {
+      throw new Error(
+        `${relPath}: option ${option.id} is quantity without a catalogCode`,
+      );
+    }
+    if (
+      option.catalogCode !== undefined &&
+      index[option.catalogCode] === undefined
+    ) {
+      throw new Error(
+        `${relPath}: option ${option.id} references missing or non-public catalog code ${option.catalogCode}`,
+      );
+    }
+  }
+  for (const step of branch.steps) {
+    const prompt = step.prompt;
+    if (prompt !== undefined && index[prompt.yesAddsLineOf] === undefined) {
+      throw new Error(
+        `${relPath}: prompt ${prompt.id} references missing or non-public catalog code ${prompt.yesAddsLineOf}`,
       );
     }
   }

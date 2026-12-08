@@ -181,6 +181,7 @@ export const branchStepSchema = z
   .object({
     id: z.string().min(1),
     questionBg: z.string().min(1),
+    hintBg: z.string().min(1).optional(),
     advance: z.enum(["auto", "manual"]),
     requiredGroups: z.array(z.string().min(1)),
     groups: z.array(branchGroupSchema).min(1),
@@ -212,6 +213,7 @@ const branchChromeSchema = z
   .object({
     backLabelBg: z.string().min(1),
     nextLabelBg: z.string().min(1),
+    chooseToContinueBg: z.string().min(1),
     offerJumpLabelBg: z.string().min(1),
     stepProgressAnnounceBg: z.string().min(1),
     quantityErrorBg: z.string().min(1),

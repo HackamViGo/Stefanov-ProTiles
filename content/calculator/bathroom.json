@@ -1,0 +1,218 @@
+{
+  "id": "bathroom",
+  "titleBg": "Калкулатор — Баня",
+  "backLabelBg": "Назад",
+  "nextLabelBg": "Продължи",
+  "chooseToContinueBg": "Изберете вариант, за да продължите.",
+  "offerJumpLabelBg": "Към обобщението",
+  "stepProgressAnnounceBg": "Стъпка {current} от {total}",
+  "quantityErrorBg": "Въведете число от {min} до {max}.",
+  "offerBarJumpLabelBg": "Към обобщението ↓",
+  "offerBarEmptyTotalBg": "Няма избор",
+  "offerMoreLinesSuffixBg": "+{count} още",
+  "finalLayout": {
+    "readyBadgeBg": "Калкулацията е готова",
+    "includedToggleBg": "Какво включва ({count})",
+    "afterToggleBg": "Обсъждаме при оглед ({count})"
+  },
+  "finalBg": {
+    "titleBg": "Вашата ориентировъчна цена",
+    "inquiryCtaBg": "Изпрати запитване с тази калкулация",
+    "offerTitleBg": "Обобщение",
+    "emptyOfferBg": "Изберете опции, за да видите цената",
+    "includedGroupBg": "Включено в сумата",
+    "afterVisitGroupBg": "След оглед",
+    "totalLabelBg": "Ориентировъчна цена",
+    "disclaimerBg": "Цената е ориентировъчна и не е гарантирана. Само труд, без материали и ДДС. Точната цена се договаря при оглед на място.",
+    "restartBg": "Нова калкулация",
+    "eyebrowBg": "Баня"
+  },
+  "steps": [
+    {
+      "id": "developedArea",
+      "questionBg": "Каква е разгърнатата площ на банята?",
+      "hintBg": "Изберете, за да продължите.",
+      "advance": "auto",
+      "requiredGroups": ["developedBand"],
+      "groups": [
+        {
+          "id": "developedBand",
+          "mode": "exclusive",
+          "basePackage": true,
+          "options": [
+            {
+              "id": "bandSmall",
+              "kind": "choice",
+              "descriptionBg": "до 15 м²",
+              "catalogCode": "B01",
+              "measureId": "area",
+              "measureValue": 15
+            },
+            {
+              "id": "bandMedium",
+              "kind": "choice",
+              "descriptionBg": "до 25 м²",
+              "catalogCode": "B06",
+              "measureId": "area",
+              "measureValue": 25
+            },
+            {
+              "id": "bandLarge",
+              "kind": "choice",
+              "descriptionBg": "до 40 м²",
+              "catalogCode": "B08",
+              "measureId": "area",
+              "measureValue": 40
+            },
+            {
+              "id": "bandOther",
+              "kind": "choice",
+              "descriptionBg": "Друга площ — по оглед",
+              "catalogCode": "B07",
+              "routesToFinal": true
+            }
+          ]
+        }
+      ],
+      "escape": {
+        "id": "areaUnknown",
+        "labelBg": "Не знам размерите",
+        "lineLabelBg": "Не знам размерите / нужен оглед",
+        "effect": "add_inspection_line"
+      }
+    },
+    {
+      "id": "demolition",
+      "questionBg": "Има ли къртене на съществуващи покрития?",
+      "hintBg": "Добавете само това, което ви трябва.",
+      "advance": "manual",
+      "requiredGroups": [],
+      "groups": [
+        {
+          "id": "demolitionItems",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "demolishWalls",
+              "kind": "quantity",
+              "catalogCode": "R01",
+              "unit": "m2"
+            },
+            {
+              "id": "demolishFloor",
+              "kind": "quantity",
+              "catalogCode": "R02",
+              "unit": "m2"
+            },
+            {
+              "id": "demolishScreed",
+              "kind": "quantity",
+              "catalogCode": "R03",
+              "unit": "m2"
+            },
+            {
+              "id": "demolitionNone",
+              "kind": "choice",
+              "titleBg": "Няма нужда от къртене",
+              "clearsGroup": true
+            }
+          ]
+        }
+      ],
+      "escape": {
+        "id": "demolitionUnknown",
+        "labelBg": "Не знам какво има — ще се уточни на оглед",
+        "lineLabelBg": "Не знам / нужен оглед",
+        "effect": "add_inspection_line"
+      },
+      "prompt": {
+        "id": "debris",
+        "titleBg": "Да включим ли извозване на отпадъка?",
+        "bodyBg": "При къртене обикновено остава строителен отпадък. При „Да“ добавяме отделна позиция в обобщението за извозване и такси за депо — с индивидуална стойност след уточнение.",
+        "yesBg": "Да",
+        "noBg": "Не",
+        "showWhen": "anyPositiveQuantity",
+        "watch": ["demolishWalls", "demolishFloor", "demolishScreed"],
+        "yesAddsLineOf": "R05"
+      }
+    },
+    {
+      "id": "details",
+      "questionBg": "Допълнителни детайли",
+      "hintBg": "По избор. Добавете само това, което ви трябва.",
+      "advance": "manual",
+      "requiredGroups": [],
+      "groups": [
+        {
+          "id": "constructions",
+          "titleBg": "Конструкции и детайли",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "wcStructure",
+              "kind": "quantity",
+              "catalogCode": "P12",
+              "unit": "item"
+            },
+            {
+              "id": "fullCladding",
+              "kind": "quantity",
+              "catalogCode": "P13",
+              "unit": "m2"
+            },
+            {
+              "id": "niche",
+              "kind": "quantity",
+              "catalogCode": "D07",
+              "unit": "item"
+            },
+            {
+              "id": "mitre",
+              "kind": "quantity",
+              "catalogCode": "D01",
+              "unit": "linear_m"
+            },
+            {
+              "id": "windowReveal",
+              "kind": "quantity",
+              "catalogCode": "D09",
+              "unit": "linear_m"
+            },
+            {
+              "id": "suspendedCeiling",
+              "kind": "choice",
+              "catalogCode": "P14"
+            }
+          ]
+        },
+        {
+          "id": "specialConditions",
+          "titleBg": "Специални условия",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "nonStandardDetails",
+              "kind": "choice",
+              "catalogCode": "B03"
+            },
+            {
+              "id": "expensiveTiles",
+              "kind": "choice",
+              "catalogCode": "B04"
+            },
+            {
+              "id": "nonStandardScope",
+              "kind": "choice",
+              "catalogCode": "B05"
+            },
+            {
+              "id": "difficultAccess",
+              "kind": "choice",
+              "catalogCode": "E05"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
