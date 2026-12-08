@@ -1,5 +1,5 @@
 /**
- * @file placeholder for the routes rebuilt in SPEC section 12, steps 3 and 4.
+ * @file placeholder for calculator until SPEC section 12 step 4 rebuilds it.
  */
 
 import type { Metadata } from "next";
@@ -10,7 +10,7 @@ import { readRequiredStrings } from "./assertContentStrings";
 import { loadDocumentTitle } from "./loadSiteMeta";
 
 /** Routes that show the placeholder until their build step replaces it. */
-export type ComingSoonRoute = "calculator" | "contacts";
+export type ComingSoonRoute = "calculator";
 
 const COPY_PATH = "content/site/coming-soon.json";
 

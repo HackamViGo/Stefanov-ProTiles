@@ -69,12 +69,12 @@ If the editor still lints the wrong cwd, set
 [`eslint.config.mjs`](../../eslint.config.mjs). Revisit when jsx-a11y ships
 official ESLint 10 support (see comment in `pnpm-workspace.yaml`).
 
-## The Hook form returns 503
+## Contacts submit shows the unavailable notice
 
-**Cause:** `INQUIRY_WEBHOOK_URL` is unset or empty.
-
-**Fix:** Set it in `.env.local` for dev or in the host’s env for production
-([setup.md](setup.md)).
+**Expected:** Step 3 keeps The Hook client-only: valid submit shows
+`submitUnavailableBg` from `content/contacts/contacts.json` with no network
+request. Real delivery is a later task ([contacts-spec.md](../reference/contacts-spec.md)
+`K3-3`).
 
 ## Loader throws on JSON edit
 

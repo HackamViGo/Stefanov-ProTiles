@@ -46,7 +46,6 @@ Write commit messages in **English**. User-facing site copy stays in
 - CI (`.github/workflows/quality-gate.yml`): install → Playwright Chromium →
   `pnpm run check:ci`.
 - Vercel runs `pnpm build` only. There is no staging — use Preview deployments.
-- Empty `INQUIRY_WEBHOOK_URL` in Preview → The Hook POST returns 503 (expected).
 - Issues via `gh` ([issue-tracker.md](../agents/issue-tracker.md)). There are
   no PR or issue templates in the repo.
 

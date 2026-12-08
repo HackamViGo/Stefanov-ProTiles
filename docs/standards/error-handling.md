@@ -26,12 +26,12 @@ organism, and a template do not hold them.
 
 ## The Hook API status codes (Logic)
 
-| Status | Message             | When                                                         |
-| ------ | ------------------- | ------------------------------------------------------------ |
-| 400    | `validation_failed` | Required fields fail schema / consent rules                  |
-| 502    | `delivery_failed`   | HTTPS webhook POST failed (non-OK response or network error) |
-| 503    | `not_configured`    | `INQUIRY_WEBHOOK_URL` missing or empty                       |
-| 504    | `delivery_timeout`  | Webhook POST timed out                                       |
+| Status | Message             | When                                                           |
+| ------ | ------------------- | -------------------------------------------------------------- |
+| 400    | `validation_failed` | Required fields fail schema / consent rules                    |
+| 502    | `delivery_failed`   | HTTPS webhook POST failed (non-OK response or network error)   |
+| 503    | `not_configured`    | Inquiry API webhook env missing or empty (later delivery task) |
+| 504    | `delivery_timeout`  | Webhook POST timed out                                         |
 
 Successful accept returns **200** with `accepted` (honeypot bots may also get a
 success-shaped response without delivery).

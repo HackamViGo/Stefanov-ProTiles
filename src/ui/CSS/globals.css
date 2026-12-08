@@ -12,5 +12,7 @@
 @import "./atoms/status-badge.css";
 @import "./price-list/catalog.css";
 @import "./calculator/controls.css";
-@import "./site/inquiry.css";
+@import "./contacts/layout.css";
+@import "./contacts/form.css";
+@import "./contacts/contact-button.css";
 @import "./projects/gallery.css";

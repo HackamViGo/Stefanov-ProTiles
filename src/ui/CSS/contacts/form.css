@@ -1,0 +1,87 @@
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.contact-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.contact-form__field--checkbox {
+  flex-flow: row wrap;
+  align-items: flex-start;
+  gap: 0.5rem 0.75rem;
+}
+
+.contact-form__field--checkbox label {
+  flex: 1;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.contact-form__field input[type="text"],
+.contact-form__field input[type="email"],
+.contact-form__field input[type="tel"],
+.contact-form__field select,
+.contact-form__field textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.contact-form__field textarea {
+  background: var(--color-textarea-bg);
+  border-color: var(--color-textarea-border);
+}
+
+.contact-form__field textarea::placeholder {
+  color: var(--color-textarea-placeholder);
+  opacity: 1;
+}
+
+.contact-form__error {
+  color: var(--color-danger);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.contact-form__notice {
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.contact-form__submit {
+  align-self: flex-start;
+  width: 100%;
+}
+
+@media (width >= 480px) {
+  .contact-form__submit {
+    width: auto;
+    min-width: 12rem;
+  }
+}
+
+.contact-form__field-row {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (width >= 640px) {
+  .contact-form__field-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.contact-form__quick-estimate {
+  margin: var(--space-4) 0 0;
+}

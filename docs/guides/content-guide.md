@@ -40,11 +40,10 @@ Layout: **nine folders** (`site/` + eight main routes) per
 4. **Phone and email on `/contacts`** come from environment variables
    ([setup.md](../runbooks/setup.md)), not from JSON. Labels for those fields
    are in `content/contacts/contacts.json`.
-5. **The Hook form activation:** set `INQUIRY_WEBHOOK_URL` in `.env.local` (or
-   the host env). Without it the API returns **503** and the form shows the
-   not-configured message from JSON. When set, Logic POSTs validated submissions
-   over HTTPS (`deliverInquiryWebhook`). Details:
-   [setup.md](../runbooks/setup.md).
+5. **The Hook submit copy:** `form.submitUnavailableBg` in
+   `content/contacts/contacts.json` is shown after valid client-side submit
+   until delivery is wired (step 3). Public phone and email still come from env
+   ([setup.md](../runbooks/setup.md)).
 
 Technical registry for developers: [content/README.md](../../content/README.md).
 

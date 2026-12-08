@@ -32,10 +32,9 @@ agreed private channel.
 
 ## Application surface
 
-- **The Hook** submissions go through
-  [`src/app/api/inquiry/route.ts`](src/app/api/inquiry/route.ts) into Logic
-  validation and **https** webhook delivery. **`INQUIRY_WEBHOOK_URL` must be
-  set** or the API returns **503** `not_configured`.
+- **The Hook** on `/contacts` (step 3) validates in the browser and shows copy
+  from `content/contacts/contacts.json`; it does not send submissions over the
+  network until a later delivery task.
 - **CSP (nonce):** [`src/proxy.ts`](src/proxy.ts) sets a per-request
   `Content-Security-Policy` with `script-src 'self' 'nonce-…' 'strict-dynamic'`
   (plus `'unsafe-eval'` in development only). There is **no** `'unsafe-inline'`
