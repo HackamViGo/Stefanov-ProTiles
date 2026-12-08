@@ -14,11 +14,13 @@
 }
 
 .status-badge--inspection,
-.status-badge--quotation {
+.status-badge--quotation,
+.calculator-category:hover .status-badge--muted {
   color: var(--color-accent-text);
 }
 
-.status-badge--inspection {
+.status-badge--inspection,
+.calculator-category:hover .status-badge--muted {
   border-color: var(--color-accent-muted);
 }
 
@@ -26,7 +28,8 @@
   border: 1px dashed var(--color-accent-muted);
 }
 
-.status-badge--included {
+.status-badge--included,
+.status-badge--muted {
   border-color: var(--color-border-strong);
   color: var(--color-text-muted);
 }

@@ -13,9 +13,9 @@ import { QuantityCard } from "@/ui/components/molecules/QuantityCard";
 import { SummaryBar } from "@/ui/components/molecules/SummaryBar";
 import { SummaryRow } from "@/ui/components/molecules/SummaryRow";
 
-describe("calculator v2 molecules — pick and rows", () => {
-  // spec: C6-1
-  it("BranchPick renders hub tile atoms and category copy classes", () => {
+describe("calculator v2 molecules — BranchPick", () => {
+  // spec: C3-13
+  it("BranchPick renders BranchIcon asset inside the hub tile", () => {
     const html = renderToStaticMarkup(
       createElement(BranchPick, {
         title: "Bathroom",
@@ -26,24 +26,53 @@ describe("calculator v2 molecules — pick and rows", () => {
       }),
     );
     expect(html).toContain("calculator-category");
+    expect(html).toContain("calculator-category__icon--asset");
+    expect(html).toContain('alt=""');
     expect(html).toContain("calculator-category__title");
     expect(html).toContain("Bathroom");
   });
 
-  // spec: C6-1
-  it("ProgressBar wraps strip and step index in calculator-progress", () => {
+  // spec: C4.4-1
+  it("BranchPick renders status-badge--muted with the resume label", () => {
     const html = renderToStaticMarkup(
-      createElement(ProgressBar, { current: 1, total: 3 }),
+      createElement(BranchPick, {
+        title: "Bathroom",
+        description: "Scope",
+        iconSrc: "/media/categories/bathtub.png",
+        iconFallbackVariant: "bathroom",
+        badge: { variant: "muted", label: "Resume" },
+        onClick: () => {},
+      }),
     );
-    expect(html).toContain("calculator-progress");
-    expect(html).toContain("calculator-progress__segment");
-    expect(html).toContain("calculator-progress__label");
-    expect(html).toContain("1 / 3");
+    expect(html).toContain("status-badge--muted");
+    expect(html).toContain("calculator-category__badge");
+    expect(html).toContain("Resume");
   });
 
-  // spec: C2-7
-  it("QuantityCard without quantity marks selected option and shows badge", () => {
+  // spec: C3-14
+  it("BranchPick keeps a disabled tile with a StatusBadge label", () => {
     const html = renderToStaticMarkup(
+      createElement(BranchPick, {
+        title: "Stairs",
+        description: "Later",
+        iconSrc: "/media/categories/stairs.png",
+        iconFallbackVariant: "staircase",
+        disabled: true,
+        badge: { variant: "inspection", label: "Soon" },
+        onClick: () => {},
+      }),
+    );
+    expect(html).toContain("calculator-category--disabled");
+    expect(html).toContain("disabled=");
+    expect(html).toContain("status-badge");
+    expect(html).toContain("Soon");
+  });
+});
+
+describe("calculator v2 molecules — quantity card selection", () => {
+  // spec: C2-7
+  it("QuantityCard shows QuantityInput only when selected and quantity is set", () => {
+    const badgeOnly = renderToStaticMarkup(
       createElement(QuantityCard, {
         title: "Band",
         mode: "radio",
@@ -53,20 +82,47 @@ describe("calculator v2 molecules — pick and rows", () => {
         onClick: () => {},
       }),
     );
-    expect(html).toContain("calculator-option--selected");
-    expect(html).toContain("status-badge--inspection");
-    expect(html).toContain('role="radio"');
-  });
+    expect(badgeOnly).toContain("calculator-option--selected");
+    expect(badgeOnly).toContain("status-badge--inspection");
+    expect(badgeOnly).not.toContain("calculator-option__input");
 
-  // spec: C4.5-1
+    const unselected = renderToStaticMarkup(
+      createElement(QuantityCard, {
+        title: "Area",
+        mode: "toggle",
+        selected: false,
+        quantityValue: "3",
+        onQuantityChange: () => {},
+        onClick: () => {},
+      }),
+    );
+    expect(unselected).not.toContain("calculator-option__input");
+
+    const selected = renderToStaticMarkup(
+      createElement(QuantityCard, {
+        title: "Area",
+        mode: "toggle",
+        selected: true,
+        quantityValue: "3",
+        onQuantityChange: () => {},
+        onClick: () => {},
+      }),
+    );
+    expect(selected).toContain('value="3"');
+    expect(selected).toContain("calculator-option__input");
+  });
+});
+
+describe("calculator v2 molecules — quantity card validation", () => {
+  // spec: C4.5-4
   it("QuantityCard shows invalid quantity message on the card", () => {
     const html = renderToStaticMarkup(
       createElement(QuantityCard, {
         title: "Area",
         mode: "toggle",
+        selected: true,
         quantityValue: "0",
         onQuantityChange: () => {},
-        quantityStep: 0.1,
         quantityAriaLabel: "Area",
         invalidQuantityMessage: "Invalid qty",
         quantityInvalid: true,
@@ -76,6 +132,34 @@ describe("calculator v2 molecules — pick and rows", () => {
     expect(html).toContain("calculator-option__error");
     expect(html).toContain("Invalid qty");
     expect(html).toContain('aria-invalid="true"');
+  });
+
+  // spec: C4.1-5
+  it("QuantityCard never adds per-card required-group error styling", () => {
+    const html = renderToStaticMarkup(
+      createElement(QuantityCard, {
+        title: "Area",
+        mode: "radio",
+        selected: false,
+        invalidQuantityMessage: "Field error only",
+        onClick: () => {},
+      }),
+    );
+    expect(html).not.toContain("calculator-option--required-error");
+    expect(html).toContain("Field error only");
+  });
+});
+
+describe("calculator v2 molecules — progress", () => {
+  // spec: C6-1
+  it("ProgressBar wraps strip and step index in calculator-progress", () => {
+    const html = renderToStaticMarkup(
+      createElement(ProgressBar, { current: 1, total: 3 }),
+    );
+    expect(html).toContain("calculator-progress");
+    expect(html).toContain("calculator-progress__segment");
+    expect(html).toContain("calculator-progress__label");
+    expect(html).toContain("1 / 3");
   });
 });
 

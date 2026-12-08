@@ -2,17 +2,17 @@
  * @file quantity field with unit affordance for calculator v2.
  */
 
-import type { ChangeEvent, ReactElement } from "react";
+import type { ChangeEvent, FocusEvent, ReactElement } from "react";
 
 /**
- * Controlled numeric quantity input and optional unit label.
+ * Controlled decimal quantity field (text + inputMode decimal) and optional unit.
  *
- * @param props - Value, step, validation, and labels from the parent.
+ * @param props - Value, validation flag, and labels from the parent.
  */
 export function QuantityInput(props: {
   value: string;
   onChange: (value: string) => void;
-  step: 0.1 | 1;
+  onBlur?: (event: FocusEvent<HTMLInputElement>) => void;
   unitLabel?: string;
   ariaLabel: string;
   invalid?: boolean;
@@ -26,12 +26,11 @@ export function QuantityInput(props: {
       <input
         id={props.id}
         className="calculator-option__input"
-        type="number"
+        type="text"
         inputMode="decimal"
         value={props.value}
         onChange={handleChange}
-        min={0}
-        step={props.step}
+        onBlur={props.onBlur}
         aria-label={props.ariaLabel}
         aria-invalid={props.invalid === true}
       />

@@ -73,7 +73,7 @@ describe("calculator v2 atoms — controls", () => {
   });
 });
 
-describe("calculator v2 atoms — progress and groups", () => {
+describe("calculator v2 atoms — badges", () => {
   // spec: C6-1
   it("StatusBadge maps variant to calculator badge class", () => {
     const html = renderToStaticMarkup(
@@ -86,24 +86,52 @@ describe("calculator v2 atoms — progress and groups", () => {
     expect(html).toContain("Visit");
   });
 
+  // spec: C6-3
+  it("StatusBadge renders status-badge--muted for the resume label", () => {
+    const html = renderToStaticMarkup(
+      createElement(StatusBadge, {
+        variant: "muted",
+        children: "Started",
+      }),
+    );
+    expect(html).toContain("status-badge--muted");
+    expect(html).toContain("Started");
+  });
+});
+
+describe("calculator v2 atoms — quantity input", () => {
+  // spec: C4.5-1
+  it("QuantityInput is type text and passes comma values through unchanged", () => {
+    const html = renderToStaticMarkup(
+      createElement(QuantityInput, {
+        value: "2,5",
+        onChange: () => {},
+        ariaLabel: "Area",
+      }),
+    );
+    expect(html).toContain('type="text"');
+    expect(html).toMatch(/inputMode="decimal"|inputmode="decimal"/);
+    expect(html).toContain('value="2,5"');
+  });
+
   // spec: C4.5-2
   it("QuantityInput marks invalid state and shows unit affordance", () => {
     const html = renderToStaticMarkup(
       createElement(QuantityInput, {
         value: "0",
         onChange: () => {},
-        step: 0.1,
         unitLabel: "m2",
         ariaLabel: "Area",
         invalid: true,
       }),
     );
     expect(html).toContain('aria-invalid="true"');
-    expect(html).toContain('step="0.1"');
     expect(html).toContain("calculator-option__unit");
     expect(html).toContain("m2");
   });
+});
 
+describe("calculator v2 atoms — progress and groups", () => {
   // spec: C6-1
   it("ProgressStrip renders segment states without the numeric label", () => {
     const html = renderToStaticMarkup(
