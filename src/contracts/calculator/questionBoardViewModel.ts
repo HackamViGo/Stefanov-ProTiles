@@ -65,8 +65,6 @@ export type UseQuestionBoardProps = {
   labels: PricingDisplayLabels;
   /** Active catalog tariff version for persistence. */
   tariffVersion: string;
-  /** Injected Web Storage adapter for progress keys. */
-  storage: CalculatorStorageAdapter;
   /** Navigates back to the calculator hub. */
   navigateToHub: () => void;
   /** Opens the contacts page after Hook hand-off. */
@@ -404,7 +402,7 @@ export function buildQuestionBoardSlice(input: BuildSliceInput) {
     hintBg: ws?.hintBg,
     groups: mappedGroups(input),
     escape: step?.escape,
-    advance: step?.advance ?? "manual",
+    showNext: step?.advance === "manual",
     backLabel: input.branch.backLabelBg,
     nextLabel: input.branch.nextLabelBg,
     onEscape: input.onEscape,

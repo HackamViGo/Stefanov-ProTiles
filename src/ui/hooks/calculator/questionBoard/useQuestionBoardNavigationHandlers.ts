@@ -7,7 +7,7 @@ import { resolveStateAfterBack } from "@/contracts/calculator/flow";
 import { useCallback } from "react";
 import type { useQuestionBoardCommit } from "./useQuestionBoardCommit";
 import type { useQuestionBoardCore } from "./useQuestionBoardCore";
-import type { UseQuestionBoardProps } from "@/contracts/calculator/questionBoardViewModel";
+import type { QuestionBoardRuntimeProps } from "./questionBoardRuntimeProps";
 
 type Core = ReturnType<typeof useQuestionBoardCore>;
 type Commit = ReturnType<typeof useQuestionBoardCommit>;
@@ -21,7 +21,7 @@ type Commit = ReturnType<typeof useQuestionBoardCommit>;
  * @returns Back handler.
  */
 export function useQuestionBoardNavigationHandlers(
-  props: UseQuestionBoardProps,
+  props: QuestionBoardRuntimeProps,
   core: Core,
   commit: Commit,
 ) {

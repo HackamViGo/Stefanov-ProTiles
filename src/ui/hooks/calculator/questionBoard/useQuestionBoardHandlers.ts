@@ -7,7 +7,7 @@ import type { useQuestionBoardCommit } from "./useQuestionBoardCommit";
 import type { useQuestionBoardCore } from "./useQuestionBoardCore";
 import { useQuestionBoardNavigationHandlers } from "./useQuestionBoardNavigationHandlers";
 import { useQuestionBoardSelectionHandlers } from "./useQuestionBoardSelectionHandlers";
-import type { UseQuestionBoardProps } from "@/contracts/calculator/questionBoardViewModel";
+import type { QuestionBoardRuntimeProps } from "./questionBoardRuntimeProps";
 
 /**
  * Selection, quantity, escape and back handlers.
@@ -18,7 +18,7 @@ import type { UseQuestionBoardProps } from "@/contracts/calculator/questionBoard
  * @returns Event handlers for QuestionBoard.
  */
 export function useQuestionBoardHandlers(
-  props: UseQuestionBoardProps,
+  props: QuestionBoardRuntimeProps,
   core: ReturnType<typeof useQuestionBoardCore>,
   commit: ReturnType<typeof useQuestionBoardCommit>,
 ) {

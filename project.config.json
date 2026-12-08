@@ -21,6 +21,7 @@
       "/privacy-policy": "src/app/privacy-policy/page.tsx",
       "/price-list": "src/app/price-list/page.tsx",
       "/calculator": "src/app/calculator/page.tsx",
+      "/calculator/bathroom": "src/app/calculator/[branch]/page.tsx",
       "/contacts": "src/app/contacts/page.tsx"
     },
     "media": "public/media"
@@ -40,7 +41,6 @@
     "privacyPolicy": "content/privacy-policy/privacy-policy.json",
     "trust": "content/home/trust-points.json",
     "testimonials": "content/home/testimonials.json",
-    "footer": "content/site/footer.json",
-    "comingSoon": "content/site/coming-soon.json"
+    "footer": "content/site/footer.json"
   }
 }

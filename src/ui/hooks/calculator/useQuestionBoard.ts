@@ -9,6 +9,7 @@ import {
   type UseQuestionBoardProps,
 } from "@/contracts/calculator/questionBoardViewModel";
 import { useMemo } from "react";
+import { createCalculatorStorage } from "./createCalculatorStorage";
 import { useQuestionBoardCommit } from "./questionBoard/useQuestionBoardCommit";
 import { useQuestionBoardCore } from "./questionBoard/useQuestionBoardCore";
 import { useQuestionBoardHandlers } from "./questionBoard/useQuestionBoardHandlers";
@@ -23,9 +24,11 @@ export function useQuestionBoard(props: UseQuestionBoardProps): {
   summaryBoard: SummaryBoardHookInput;
   screen: SummaryBoardHookInput["screen"];
 } {
-  const core = useQuestionBoardCore(props);
-  const commit = useQuestionBoardCommit(props, core);
-  const handlers = useQuestionBoardHandlers(props, core, commit);
+  const storage = useMemo(() => createCalculatorStorage(), []);
+  const hookProps = { ...props, storage };
+  const core = useQuestionBoardCore(hookProps);
+  const commit = useQuestionBoardCommit(hookProps, core);
+  const handlers = useQuestionBoardHandlers(hookProps, core, commit);
 
   const questionBoard = useMemo(
     () =>
@@ -61,13 +64,13 @@ export function useQuestionBoard(props: UseQuestionBoardProps): {
     branch: props.branch,
     summary: core.summaryViewModel,
     screen: core.screen,
-    storage: props.storage,
+    storage,
     tariffVersion: props.tariffVersion,
     navigateToHub: props.navigateToHub,
     navigateToContacts: props.navigateToContacts,
     onRestart: () => {
-      props.storage.clearProgress(props.branch.id);
-      props.storage.clearHandoff();
+      storage.clearProgress(props.branch.id);
+      storage.clearHandoff();
       props.navigateToHub();
     },
   };

@@ -10,7 +10,7 @@ import type {
   StepAnswers,
 } from "@/contracts/calculator/types";
 import { useState } from "react";
-import type { UseQuestionBoardProps } from "@/contracts/calculator/questionBoardViewModel";
+import type { QuestionBoardRuntimeProps } from "./questionBoardRuntimeProps";
 import { useResumeBranchProgress } from "./useResumeBranchProgress";
 
 function freshDraft(): StepAnswers {
@@ -23,7 +23,7 @@ function freshDraft(): StepAnswers {
  * @param props - Branch loader props.
  * @returns Wizard state tuple.
  */
-export function useQuestionBoardWizardState(props: UseQuestionBoardProps) {
+export function useQuestionBoardWizardState(props: QuestionBoardRuntimeProps) {
   const [committed, setCommitted] = useState<CommittedAnswers>({});
   const [draft, setDraft] = useState<StepAnswers>(freshDraft);
   const [currentStepId, setCurrentStepId] = useState(

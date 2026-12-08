@@ -14,7 +14,7 @@ import { useQuestionBoardAutoAdvance } from "./useQuestionBoardAutoAdvance";
 import { useQuestionBoardStepTransition } from "./useQuestionBoardStepTransition";
 import { useQuestionBoardTryContinue } from "./useQuestionBoardTryContinue";
 import type { useQuestionBoardCore } from "./useQuestionBoardCore";
-import type { UseQuestionBoardProps } from "@/contracts/calculator/questionBoardViewModel";
+import type { QuestionBoardRuntimeProps } from "./questionBoardRuntimeProps";
 
 type Core = ReturnType<typeof useQuestionBoardCore>;
 
@@ -26,7 +26,7 @@ type Core = ReturnType<typeof useQuestionBoardCore>;
  * @returns Commit and navigation handlers.
  */
 export function useQuestionBoardCommit(
-  props: UseQuestionBoardProps,
+  props: QuestionBoardRuntimeProps,
   core: Core,
 ) {
   const applyStepTransition = useQuestionBoardStepTransition(core);

@@ -1,23 +1,22 @@
 /**
- * @file calculator route placeholder until its SPEC section 12 build step.
+ * @file calculator hub route.
  */
 
 import type { ReactElement } from "react";
 import type { Metadata } from "next";
-import { ComingSoonTemplate } from "@/ui/components/templates/site/ComingSoonTemplate";
-import {
-  buildComingSoonMetadata,
-  loadComingSoonPage,
-} from "@/logic/site/loadComingSoonPage";
+import { loadDocumentTitle } from "@/logic/site/loadSiteMeta";
+import { loadCalculatorHubPage } from "@/logic/calculator/loadCalculatorHubPage";
+import { PickerTemplate } from "@/ui/components/templates/calculator/PickerTemplate";
 
-/** Document title; the placeholder is not indexed. */
+/** Document title for the calculator hub. */
 export function generateMetadata(): Metadata {
-  return buildComingSoonMetadata("calculator");
+  return { title: loadDocumentTitle("calculator") };
 }
 
 /**
- * Renders the placeholder hero.
+ * Renders the calculator category picker hub.
  */
 export default function CalculatorPage(): ReactElement {
-  return <ComingSoonTemplate {...loadComingSoonPage("calculator")} />;
+  const hub = loadCalculatorHubPage();
+  return <PickerTemplate page={hub.page} tariffVersion={hub.tariffVersion} />;
 }

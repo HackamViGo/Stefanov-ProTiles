@@ -1,5 +1,14 @@
 /* Calculator v2 controls: atoms and molecules (ported from legacy sheet). */
 
+.calculator-category,
+.calculator-step,
+.calculator-summary {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
 .calculator-category {
   display: flex;
   flex-direction: column;

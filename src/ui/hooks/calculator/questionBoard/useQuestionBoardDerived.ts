@@ -7,7 +7,7 @@ import { filterVisibleSteps } from "@/contracts/calculator/flow";
 import { buildSummaryViewModel } from "@/contracts/calculator/summary";
 import type { QuestionBoardWorkspaceStep } from "@/contracts/calculator/questionBoardViewModel";
 import { useMemo } from "react";
-import type { UseQuestionBoardProps } from "@/contracts/calculator/questionBoardViewModel";
+import type { QuestionBoardRuntimeProps } from "./questionBoardRuntimeProps";
 import type { useQuestionBoardWizardState } from "./useQuestionBoardWizardState";
 
 type Wizard = ReturnType<typeof useQuestionBoardWizardState>;
@@ -20,7 +20,7 @@ type Wizard = ReturnType<typeof useQuestionBoardWizardState>;
  * @returns Derived models for handlers and organisms.
  */
 export function useQuestionBoardDerived(
-  props: UseQuestionBoardProps,
+  props: QuestionBoardRuntimeProps,
   wizard: Wizard,
 ) {
   const currentStep = props.branch.steps.find(
