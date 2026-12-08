@@ -3,7 +3,11 @@
  */
 
 import { spawnSync } from "node:child_process";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
+
+// WHY: each test spawns the type-aware ESLint config in a child process; its
+// cold start took more than the 5 s default on the CI runner (run 47973254448).
+vi.setConfig({ testTimeout: 30_000 });
 
 const BRANCH_FIXTURE_PATH = `${process.cwd()}/src/contracts/shared/assertJsonRecord.ts`;
 
