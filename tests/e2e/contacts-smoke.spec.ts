@@ -85,10 +85,11 @@ test.describe("contacts page", () => {
 });
 
 test.describe("contacts call button", () => {
-  // WHY: CI has no sample phone env yet — GitHub issue #92 adds NEXT_PUBLIC_CONTACT_PHONE.
+  // WHY: CI sets NEXT_PUBLIC_CONTACT_PHONE (ADR-0019); a local run without it
+  // has no channels to test, so it skips instead of failing.
   test.skip(
     !process.env["NEXT_PUBLIC_CONTACT_PHONE"],
-    "needs NEXT_PUBLIC_CONTACT_PHONE in the next start shell (issue #92)",
+    "needs NEXT_PUBLIC_CONTACT_PHONE in the next start shell (ADR-0019)",
   );
 
   // spec: K2-4
