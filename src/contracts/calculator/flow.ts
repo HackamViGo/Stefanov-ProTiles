@@ -3,6 +3,7 @@
  */
 
 import { parseBranchDocument } from "./branchSchema";
+import { mergeCommittedDraftAnswers } from "./answers";
 import type {
   BranchStep,
   CommittedAnswers,
@@ -22,6 +23,22 @@ export type AdjacentStepResult =
  */
 export function parseFlow(branch: unknown): BranchStep[] {
   return parseBranchDocument(branch).steps;
+}
+
+function stepCommitsToFinal(step: BranchStep, answers: StepAnswers): boolean {
+  const escape = step.escape;
+  if (escape?.effect === "skip_to_final" && answers.escapeId === escape.id) {
+    return true;
+  }
+  for (const group of step.groups) {
+    for (const optionId of answers.selected[group.id] ?? []) {
+      const option = group.options.find((entry) => entry.id === optionId);
+      if (option?.routesToFinal === true) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 function deriveActiveExteriorPath(
@@ -53,8 +70,27 @@ function deriveActiveExteriorPath(
   return undefined;
 }
 
+function capStepsByRouting(
+  steps: BranchStep[],
+  answersByStep: CommittedAnswers,
+): BranchStep[] {
+  let lastIndex = steps.length - 1;
+  for (let index = 0; index < steps.length; index += 1) {
+    const step = steps[index];
+    if (step === undefined) {
+      continue;
+    }
+    const answers = answersByStep[step.id];
+    if (answers !== undefined && stepCommitsToFinal(step, answers)) {
+      lastIndex = Math.min(lastIndex, index);
+    }
+  }
+  return steps.slice(0, lastIndex + 1);
+}
+
 /**
- * Keeps steps on the active exterior path (SPEC C5-3).
+ * Keeps steps on the active exterior path (SPEC C5-3) and caps the list after a
+ * `skip_to_final` escape or a committed `routesToFinal` pick (SPEC C4.1-9).
  *
  * @param steps - All step definitions.
  * @param committed - Committed answers keyed by step id.
@@ -74,12 +110,18 @@ export function filterVisibleSteps(
     draftStepId,
     draft,
   );
-  return steps.filter((step) => {
+  const pathFiltered = steps.filter((step) => {
     if (step.path === undefined) {
       return true;
     }
     return activePath !== undefined && step.path === activePath;
   });
+  const answersByStep = mergeCommittedDraftAnswers(
+    draftStepId !== undefined && draft !== undefined
+      ? { committed, draftStepId, draft }
+      : { committed },
+  );
+  return capStepsByRouting(pathFiltered, answersByStep);
 }
 
 function indexOfStep(visible: BranchStep[], stepId: string): number {

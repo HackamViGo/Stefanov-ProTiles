@@ -35,6 +35,7 @@ export const stepAnswersSchema = z
     quantities: z.record(z.string(), z.number().positive()),
     measures: z.record(z.string(), z.number().positive()),
     escapeId: z.string().min(1).optional(),
+    prompts: z.record(z.string(), z.enum(["yes", "no"])).optional(),
   })
   .strict();
 

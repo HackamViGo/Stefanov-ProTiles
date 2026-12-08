@@ -2,16 +2,90 @@
  * @file pure answer mutations for QuestionBoard (SPEC §4.1, §4.5).
  */
 
+import {
+  DEFAULT_QUANTITY_MAX,
+  DEFAULT_QUANTITY_MIN,
+  defaultQuantityStep,
+} from "./branchSchema";
 import type {
   BranchEscape,
   BranchGroup,
   BranchOption,
   BranchStep,
+  CommittedAnswers,
   StepAnswers,
 } from "./types";
 
 function freshStepAnswers(): StepAnswers {
   return { selected: {}, quantities: {}, measures: {} };
+}
+
+/**
+ * Whether any watched quantity option is positive (SPEC C4.1-10).
+ *
+ * @param prompt - Step prompt definition.
+ * @param answers - Draft answers for the step.
+ * @returns True when at least one watched quantity is filled.
+ */
+export function promptTriggeredByQuantities(
+  prompt: NonNullable<BranchStep["prompt"]>,
+  answers: StepAnswers,
+): boolean {
+  return prompt.watch.some(
+    (optionId) => (answers.quantities[optionId] ?? 0) > 0,
+  );
+}
+
+function pruneStalePromptAnswer(
+  prompt: BranchStep["prompt"],
+  answers: StepAnswers,
+): StepAnswers {
+  const prompts = answers.prompts;
+  if (
+    prompt === undefined ||
+    prompts === undefined ||
+    prompts[prompt.id] === undefined
+  ) {
+    return answers;
+  }
+  if (promptTriggeredByQuantities(prompt, answers)) {
+    return answers;
+  }
+  const nextPrompts = Object.fromEntries(
+    Object.entries(prompts).filter(([key]) => key !== prompt.id),
+  );
+  return { ...answers, prompts: nextPrompts };
+}
+
+/**
+ * Drops a step prompt answer when watched quantities are all empty (SPEC C4.1-10).
+ *
+ * @param step - Step that may carry a prompt.
+ * @param answers - Draft answers for the step.
+ * @returns Answers without stale prompt choices.
+ */
+export function prunePromptAnswers(
+  step: BranchStep,
+  answers: StepAnswers,
+): StepAnswers {
+  return pruneStalePromptAnswer(step.prompt, answers);
+}
+
+/**
+ * Merges one draft step into committed answers for live summary or routing.
+ *
+ * @param input - Commits and optional draft step.
+ * @returns Committed map including the draft step when present.
+ */
+export function mergeCommittedDraftAnswers(input: {
+  committed: CommittedAnswers;
+  draftStepId?: string;
+  draft?: StepAnswers;
+}): CommittedAnswers {
+  if (input.draftStepId === undefined || input.draft === undefined) {
+    return input.committed;
+  }
+  return { ...input.committed, [input.draftStepId]: input.draft };
 }
 
 /**
@@ -87,6 +161,7 @@ function withoutEscapeId(answers: StepAnswers): StepAnswers {
     selected: answers.selected,
     quantities: answers.quantities,
     measures: answers.measures,
+    prompts: answers.prompts,
   };
 }
 
@@ -113,6 +188,48 @@ function dropOptionMeasure(
   );
 }
 
+function isQuantityFilled(value: number | undefined): boolean {
+  return value !== undefined && value > 0;
+}
+
+function cleanQuantitySelections(
+  groups: BranchGroup[],
+  answers: StepAnswers,
+  keepOptionId?: string,
+): StepAnswers {
+  let selected = { ...answers.selected };
+  let changed = false;
+
+  for (const group of groups) {
+    const current = [...(selected[group.id] ?? [])];
+    const kept = current.filter((optionId) => {
+      if (optionId === keepOptionId) {
+        return true;
+      }
+      const option = group.options.find((entry) => entry.id === optionId);
+      if (option === undefined || !isQuantityOption(option)) {
+        return true;
+      }
+      return isQuantityFilled(answers.quantities[optionId]);
+    });
+    if (kept.length !== current.length) {
+      changed = true;
+      selected = { ...selected, [group.id]: kept };
+    }
+  }
+
+  return changed ? { ...answers, selected } : answers;
+}
+
+function finalizeStepAnswers(
+  input: { groups: BranchGroup[]; prompt?: BranchStep["prompt"] },
+  answers: StepAnswers,
+  keepOptionId?: string,
+): StepAnswers {
+  const cleaned = cleanQuantitySelections(input.groups, answers, keepOptionId);
+  return pruneStalePromptAnswer(input.prompt, cleaned);
+}
+
 /**
  * Applies clearsGroup before a normal exclusive/multiple pick.
  *
@@ -137,18 +254,23 @@ export function applyClearsGroup(
 /**
  * Applies one option click for exclusive or multiple groups.
  *
- * @param input - Group, option, and previous answers (`group.mode` drives behavior).
+ * @param input - Group, all step groups, option, and previous answers (`group.mode` drives behavior).
  * @returns Updated step answers.
  */
 export function selectOption(input: {
+  step: BranchStep;
   group: BranchGroup;
   option: BranchOption;
   prev: StepAnswers;
 }): StepAnswers {
-  const { group, option, prev } = input;
+  const { step, group, option, prev } = input;
+  const finalizeInput = { groups: step.groups, prompt: step.prompt };
 
   if (option.clearsGroup === true) {
-    return applyClearsGroup(group, option.id, prev);
+    return finalizeStepAnswers(
+      finalizeInput,
+      applyClearsGroup(group, option.id, prev),
+    );
   }
 
   const clearsIds = new Set(clearsGroupOptionIds(group));
@@ -174,22 +296,27 @@ export function selectOption(input: {
     nextSelected = current.filter((id) => id !== option.id);
     quantities = withoutQuantityKey(quantities, option.id);
     measures = dropOptionMeasure(measures, option);
-    return {
-      ...withoutEscapeId(prev),
-      selected: { ...prev.selected, [group.id]: nextSelected },
-      quantities,
-      measures,
-    };
+    return finalizeStepAnswers(
+      finalizeInput,
+      {
+        ...withoutEscapeId(prev),
+        selected: { ...prev.selected, [group.id]: nextSelected },
+        quantities,
+        measures,
+      },
+      option.id,
+    );
   } else {
     nextSelected = [...current, option.id];
   }
 
-  return {
+  const next = {
     ...withoutEscapeId(prev),
     selected: { ...prev.selected, [group.id]: nextSelected },
     quantities,
     measures: registerMeasure(measures, option),
   };
+  return finalizeStepAnswers(finalizeInput, next, option.id);
 }
 
 /**
@@ -214,6 +341,34 @@ export function parseQuantityInput(raw: string): number | undefined {
 /** Field-level quantity validation outcomes (SPEC C4.5-4). */
 export type QuantityInputIssue =
   "empty" | "invalid" | "belowMin" | "aboveMax" | "offStep";
+
+/**
+ * Resolved min, max and step for one quantity option (SPEC C4.5-3).
+ *
+ * Parsed branch JSON supplies defaults via {@link branchGroupSchema}; the
+ * QuestionBoard hook layer (#89) calls this before field validation.
+ *
+ * @param option - Quantity option after schema defaults.
+ * @returns Limits for field validation.
+ * @throws {Error} When the option is not a quantity option.
+ */
+export function quantityLimitsForOption(
+  option: BranchOption,
+): Pick<BranchGroup, "min" | "max" | "step"> {
+  if (option.kind !== "quantity") {
+    throw new Error("quantityLimitsForOption expects a quantity option");
+  }
+  const unitStep = defaultQuantityStep(option.unit);
+  const step = option.step ?? unitStep;
+  if (step === undefined) {
+    throw new Error("quantity option missing unit for default step");
+  }
+  return {
+    min: option.min ?? DEFAULT_QUANTITY_MIN,
+    max: option.max ?? DEFAULT_QUANTITY_MAX,
+    step,
+  };
+}
 
 /**
  * Classifies raw quantity input for inline field errors (SPEC C4.5-4).
@@ -266,6 +421,7 @@ export function resolveQuantityInputIssue(
  * @returns Updated answers; undefined quantity removes the stored value.
  */
 export function setQuantity(input: {
+  step: BranchStep;
   optionId: string;
   group: BranchGroup;
   value: number | undefined;
@@ -301,19 +457,39 @@ export function setQuantity(input: {
     }
   }
 
-  return {
+  const next = {
     ...withoutEscapeId(input.prev),
     selected,
     quantities,
   };
-}
-
-function isQuantityFilled(value: number | undefined): boolean {
-  return value !== undefined && value > 0;
+  return finalizeStepAnswers(
+    { groups: input.step.groups, prompt: input.step.prompt },
+    next,
+    input.optionId,
+  );
 }
 
 /**
- * Drops empty quantity selections from every group (SPEC C4.5-4).
+ * Stores a prompt answer on the draft step (SPEC C4.1-10).
+ *
+ * QuestionBoard hooks (#89) call this when the debris dialog closes.
+ *
+ * @param input - Prompt id, choice and previous answers.
+ * @returns Answers with `prompts` updated.
+ */
+export function setPromptAnswer(input: {
+  promptId: string;
+  choice: "yes" | "no";
+  prev: StepAnswers;
+}): StepAnswers {
+  return {
+    ...input.prev,
+    prompts: { ...input.prev.prompts, [input.promptId]: input.choice },
+  };
+}
+
+/**
+ * Drops empty quantity selections from every group on the step (SPEC C4.5-4).
  *
  * @param step - Step definition with groups.
  * @param answers - Answers to sanitise.
@@ -325,28 +501,7 @@ export function cleanQuantities(
   answers: StepAnswers,
   keepOptionId?: string,
 ): StepAnswers {
-  let selected = { ...answers.selected };
-  let changed = false;
-
-  for (const group of step.groups) {
-    const current = [...(selected[group.id] ?? [])];
-    const kept = current.filter((optionId) => {
-      if (optionId === keepOptionId) {
-        return true;
-      }
-      const option = group.options.find((entry) => entry.id === optionId);
-      if (option === undefined || !isQuantityOption(option)) {
-        return true;
-      }
-      return isQuantityFilled(answers.quantities[optionId]);
-    });
-    if (kept.length !== current.length) {
-      changed = true;
-      selected = { ...selected, [group.id]: kept };
-    }
-  }
-
-  return changed ? { ...answers, selected } : answers;
+  return cleanQuantitySelections(step.groups, answers, keepOptionId);
 }
 
 /**

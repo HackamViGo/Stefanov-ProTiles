@@ -9,12 +9,15 @@ import {
   parseQuantityInput,
   resolveQuantityInputIssue,
   selectOption,
+  setPromptAnswer,
   setQuantity,
 } from "@/contracts/calculator/answers";
 import {
   areaBandEscapeStep,
+  debrisPromptStep,
   freshStepAnswers,
   quantityClearsGroupStep,
+  twoQuantityGroupStepGroups,
 } from "../../helpers/calculatorFixtures";
 import {
   expectClearsGroupClearsQuantities,
@@ -34,7 +37,7 @@ describe("answers — selection and escape", () => {
     expectExclusiveReplace();
   });
 
-  // spec: C11-2
+  // spec: C4.1-7
   it("applyClearsGroup clears quantities measures and other selections in the group", () => {
     expect.hasAssertions();
     expectClearsGroupClearsQuantities();
@@ -50,6 +53,7 @@ describe("answers — selection and escape", () => {
     }
     const escaped = applyEscape(escape, { ...freshStepAnswers() });
     const filled = setQuantity({
+      step: quantityClearsGroupStep(),
       optionId: walls.id,
       group,
       value: 2,
@@ -137,7 +141,7 @@ describe("answers — setQuantity exclusive", () => {
   });
 });
 
-describe("answers — quantity cleanup", () => {
+describe("answers — multiple select", () => {
   // spec: C4.1-1
   it("selectOption toggles options in multiple groups", () => {
     const step = quantityClearsGroupStep();
@@ -147,22 +151,109 @@ describe("answers — quantity cleanup", () => {
       throw new Error("missing fixture");
     }
     const selected = selectOption({
+      step,
       group,
       option: walls,
       prev: { ...freshStepAnswers() },
     });
     expect(selected.selected[group.id]).toContain(walls.id);
     const deselected = selectOption({
+      step,
       group,
       option: walls,
       prev: selected,
     });
     expect(deselected.selected[group.id] ?? []).not.toContain(walls.id);
   });
+});
 
+describe("answers — quantity cleanup", () => {
   // spec: C4.5-4
   it("cleanQuantities drops quantity selections with empty or zero values", () => {
     expect.hasAssertions();
     expectCleanQuantitiesDropsEmpty();
+  });
+
+  // spec: C4.5-6
+  it("selectOption drops empty quantity cards across every group on the step", () => {
+    const step = {
+      ...quantityClearsGroupStep(),
+      groups: twoQuantityGroupStepGroups().groups,
+    };
+    const { demolitionGroup, dimensionsGroup } = twoQuantityGroupStepGroups();
+    const walls = demolitionGroup.options[0];
+    const treadCount = dimensionsGroup.options[0];
+    const treadWidth = dimensionsGroup.options[1];
+    if (
+      walls === undefined ||
+      treadCount === undefined ||
+      treadWidth === undefined
+    ) {
+      throw new Error("missing fixture options");
+    }
+    const afterPickCount = setQuantity({
+      step,
+      optionId: treadCount.id,
+      group: dimensionsGroup,
+      value: 12,
+      prev: selectOption({
+        step,
+        group: dimensionsGroup,
+        option: treadCount,
+        prev: selectOption({
+          step,
+          group: demolitionGroup,
+          option: walls,
+          prev: { ...freshStepAnswers() },
+        }),
+      }),
+    });
+    const withEmptyWidth = selectOption({
+      step,
+      group: dimensionsGroup,
+      option: treadWidth,
+      prev: afterPickCount,
+    });
+    expect(withEmptyWidth.selected[demolitionGroup.id]).toEqual([]);
+    expect(withEmptyWidth.selected[dimensionsGroup.id]).toEqual([
+      treadCount.id,
+      treadWidth.id,
+    ]);
+  });
+});
+
+describe("answers — prompt prune", () => {
+  // spec: C4.1-10
+  it("selectOption on clearsGroup prunes a stale debris prompt answer", () => {
+    const step = debrisPromptStep();
+    const group = step.groups[0];
+    const walls = group?.options[0];
+    const none = group?.options.find((option) => option.clearsGroup === true);
+    if (group === undefined || walls === undefined || none === undefined) {
+      throw new Error("missing debris fixture");
+    }
+    const withQuantity = setQuantity({
+      step,
+      optionId: walls.id,
+      group,
+      value: 3,
+      prev: {
+        ...freshStepAnswers(),
+        selected: { [group.id]: [walls.id] },
+      },
+    });
+    const withPrompt = setPromptAnswer({
+      promptId: "debris",
+      choice: "yes",
+      prev: withQuantity,
+    });
+    const cleared = selectOption({
+      step,
+      group,
+      option: none,
+      prev: withPrompt,
+    });
+    expect(cleared.quantities[walls.id]).toBeUndefined();
+    expect(cleared.prompts?.["debris"]).toBeUndefined();
   });
 });

@@ -136,7 +136,7 @@ describe("catalog — buildQuantityNote decimal comma", () => {
 });
 
 describe("catalog — templates", () => {
-  // spec: C11-2
+  // spec: C10-7
   it("fillCountTemplate substitutes count placeholders", () => {
     expect(fillCountTemplate("Steps ({count})", 3)).toBe("Steps (3)");
   });
