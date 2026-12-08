@@ -205,44 +205,45 @@ Detailed type scale and per-component sizes live in `sections.css`, `hero.css`,
 
 Site atoms (**exists** unless noted). SPEC §6 calculator atoms marked.
 
-| Component               | File                            | Notes                                |
-| ----------------------- | ------------------------------- | ------------------------------------ |
-| **Button**              | `atoms/Button.tsx`              | exists; primary / secondary / text   |
-| **Container**           | `atoms/Container.tsx`           | exists; `.container` wrapper         |
-| **NavLink**             | `atoms/NavLink.tsx`             | exists; header/footer links          |
-| **SkipLink**            | `atoms/SkipLink.tsx`            | exists; skip to `#main`              |
-| **Panel**               | `atoms/Panel.tsx`               | exists; generic surfaced panel       |
-| **ThemeMenuIcon**       | `atoms/ThemeMenuIcon.tsx`       | exists; theme menu icons             |
-| **MediaImage**          | `atoms/MediaImage.tsx`          | exists; responsive media wrapper     |
-| **AboutUsStandardIcon** | `atoms/AboutUsStandardIcon.tsx` | exists; about-us list icons          |
-| **ProjectGalleryIcon**  | `atoms/ProjectGalleryIcon.tsx`  | exists; project gallery chrome       |
-| **BranchButton**        | `atoms/BranchButton.tsx`        | exists; SPEC §6 hub tile control     |
-| **BranchIcon**          | `atoms/BranchIcon.tsx`          | exists; SPEC §6 hub category icon    |
-| **SelectionBox**        | `atoms/SelectionBox.tsx`        | exists; SPEC §6 choice shell         |
-| **StatusBadge**         | `atoms/StatusBadge.tsx`         | exists; hub resume badge **planned** |
-| **QuantityInput**       | `atoms/QuantityInput.tsx`       | exists; SPEC §6; `QuantityCard` only |
-| **ProgressStrip**       | `atoms/ProgressStrip.tsx`       | exists; SPEC §6 step segments        |
-| **StepIndex**           | `atoms/StepIndex.tsx`           | exists; SPEC §6 `n/N` label          |
-| **StepTitle**           | `atoms/StepTitle.tsx`           | exists; SPEC §6 step heading         |
-| **GroupTitle**          | `atoms/GroupTitle.tsx`          | exists; SPEC §6 group title          |
+| Component               | File                            | Notes                                                                     |
+| ----------------------- | ------------------------------- | ------------------------------------------------------------------------- |
+| **Button**              | `atoms/Button.tsx`              | exists; primary / secondary / text                                        |
+| **Container**           | `atoms/Container.tsx`           | exists; `.container` wrapper                                              |
+| **NavLink**             | `atoms/NavLink.tsx`             | exists; header/footer links                                               |
+| **SkipLink**            | `atoms/SkipLink.tsx`            | exists; skip to `#main`                                                   |
+| **Panel**               | `atoms/Panel.tsx`               | exists; generic surfaced panel                                            |
+| **ThemeMenuIcon**       | `atoms/ThemeMenuIcon.tsx`       | exists; theme menu icons                                                  |
+| **MediaImage**          | `atoms/MediaImage.tsx`          | exists; responsive media wrapper                                          |
+| **AboutUsStandardIcon** | `atoms/AboutUsStandardIcon.tsx` | exists; about-us list icons                                               |
+| **ProjectGalleryIcon**  | `atoms/ProjectGalleryIcon.tsx`  | exists; project gallery chrome                                            |
+| **BranchButton**        | `atoms/BranchButton.tsx`        | exists; SPEC §6 hub tile control                                          |
+| **BranchIcon**          | `atoms/BranchIcon.tsx`          | exists; SPEC §6 hub category icon                                         |
+| **SelectionBox**        | `atoms/SelectionBox.tsx`        | exists; SPEC §6 choice shell                                              |
+| **StatusBadge**         | `atoms/StatusBadge.tsx`         | exists; muted variant that lights up on parent hover **planned** (`C6-3`) |
+| **QuantityInput**       | `atoms/QuantityInput.tsx`       | exists; SPEC §6; `QuantityCard` only                                      |
+| **ProgressStrip**       | `atoms/ProgressStrip.tsx`       | exists; SPEC §6 step segments                                             |
+| **StepIndex**           | `atoms/StepIndex.tsx`           | exists; SPEC §6 `n/N` label                                               |
+| **StepTitle**           | `atoms/StepTitle.tsx`           | exists; SPEC §6 step heading                                              |
+| **GroupTitle**          | `atoms/GroupTitle.tsx`          | exists; SPEC §6 group title                                               |
 
 ## Molecules
 
-| Component            | File                             | Notes                                                                       |
-| -------------------- | -------------------------------- | --------------------------------------------------------------------------- |
-| **SectionHeading**   | `molecules/SectionHeading.tsx`   | exists; eyebrow + title + lead                                              |
-| **BrandLockup**      | `molecules/BrandLockup.tsx`      | exists; mark + name/tagline                                                 |
-| **ThemeMenu**        | `molecules/ThemeMenu.tsx`        | exists; labels from props                                                   |
-| **ServiceCard**      | `molecules/ServiceCard.tsx`      | exists; service tile with image                                             |
-| **EmptyState**       | `molecules/EmptyState.tsx`       | exists; generic empty message                                               |
-| **MobileNavDrawer**  | `molecules/MobileNavDrawer.tsx`  | exists; mobile header panel                                                 |
-| **BeforeAfterSlide** | `molecules/BeforeAfterSlide.tsx` | exists; before/after control                                                |
-| **BranchPick**       | `molecules/BranchPick.tsx`       | exists; SPEC §6 hub tile (no resume badge yet)                              |
-| **ProgressBar**      | `molecules/ProgressBar.tsx`      | exists; SPEC §6 step progress                                               |
-| **QuantityCard**     | `molecules/QuantityCard.tsx`     | exists; the option card; shows QuantityInput when the option has a quantity |
-| **SummaryRow**       | `molecules/SummaryRow.tsx`       | exists; SPEC §6 summary line                                                |
-| **DecisionDialog**   | `molecules/DecisionDialog.tsx`   | exists; SPEC §6 two `Button`                                                |
-| **SummaryBar**       | `molecules/SummaryBar.tsx`       | exists; SPEC §6 mobile summary bar                                          |
+| Component            | File                             | Notes                                                                                                                    |
+| -------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **SectionHeading**   | `molecules/SectionHeading.tsx`   | exists; eyebrow + title + lead                                                                                           |
+| **BrandLockup**      | `molecules/BrandLockup.tsx`      | exists; mark + name/tagline                                                                                              |
+| **ThemeMenu**        | `molecules/ThemeMenu.tsx`        | exists; labels from props                                                                                                |
+| **ServiceCard**      | `molecules/ServiceCard.tsx`      | exists; service tile with image                                                                                          |
+| **EmptyState**       | `molecules/EmptyState.tsx`       | exists; generic empty message                                                                                            |
+| **MobileNavDrawer**  | `molecules/MobileNavDrawer.tsx`  | exists; mobile header panel                                                                                              |
+| **BeforeAfterSlide** | `molecules/BeforeAfterSlide.tsx` | exists; before/after control                                                                                             |
+| **BranchPick**       | `molecules/BranchPick.tsx`       | exists; SPEC §6 hub tile; optional `StatusBadge` („Започната“, „Скоро“) **planned**                                      |
+| **ProgressBar**      | `molecules/ProgressBar.tsx`      | exists; SPEC §6 step progress                                                                                            |
+| **QuantityCard**     | `molecules/QuantityCard.tsx`     | exists; the option card; shows QuantityInput when the option has a quantity                                              |
+| **SummaryRow**       | `molecules/SummaryRow.tsx`       | exists; SPEC §6 summary line                                                                                             |
+| **DecisionDialog**   | `molecules/DecisionDialog.tsx`   | exists; SPEC §6 two `Button`                                                                                             |
+| **SummaryBar**       | `molecules/SummaryBar.tsx`       | exists; SPEC §6 mobile summary bar                                                                                       |
+| **ContactButton**    | `molecules/ContactButton.tsx`    | planned; kind `call` / `mail`, icon + label; desktop bubble or Gmail compose, mobile `tel:` / `mailto:` (`K2-4`, `K2-5`) |
 
 Subfolders **`about-us/`**, **`projects/`**, **`services/`** hold route-specific
 molecules (all **exists**); see organism tables for hosts.
@@ -307,7 +308,9 @@ Grouped by folder under `src/ui/components/organisms/`.
 | **SummaryBoard**  | planned; live, final, embedded modes + Hook |
 
 **Channel block (`C6-2`):** WhatsApp, Viber, and phone actions render inside
-`SummaryBoard`'s final actions. They add **no** extra component name.
+`SummaryBoard`'s final actions. The phone action reuses `ContactButton`. They
+add **no** other component name. Without a phone in env the block is hidden
+(`C9.3-5`).
 
 Price-list and contacts organisms are **planned** with those routes (issue build
 order); no legacy names are listed here.

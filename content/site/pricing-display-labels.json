@@ -1,6 +1,6 @@
 {
   "units": {
-    "m2": "m²",
+    "m2": "м²",
     "linear_m": "л.м.",
     "item": "бр.",
     "cm": "см",
@@ -10,8 +10,7 @@
   "catalog": {
     "prefixFrom": "от ",
     "suffixLabor": " (труд)",
-    "fromOffer": "от оферта",
-    "quotationRequired": "след оглед / оферта",
+    "quotationRequired": "след оглед",
     "inspectionRequired": "след оглед",
     "complimentaryLabor": "подарък (труд)",
     "includedInPackage": "включено в пакета",
@@ -22,7 +21,7 @@
   },
   "offerBadges": {
     "inspection": "Оглед",
-    "quotation": "Оферта",
+    "quotation": "Оглед",
     "included": "Включено",
     "gift": "Подарък"
   }

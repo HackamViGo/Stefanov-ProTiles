@@ -66,7 +66,7 @@ describe("catalog — buildQuantityNote quantity breakdown", () => {
       labels,
     });
     expect(line?.note).toBe(
-      `15 € / m² × 2,5 m²${labels.catalog.quantityEqualsSeparator}37,5 €`,
+      `15 € / м² × 2,5 м²${labels.catalog.quantityEqualsSeparator}37,5 €`,
     );
     if (line?.roundedMinor === undefined) {
       throw new Error("missing rounded total");
@@ -130,7 +130,7 @@ describe("catalog — buildQuantityNote decimal comma", () => {
       labels,
       lineTotalMinor: 8000,
     });
-    expect(note).toContain("2,5 m²");
+    expect(note).toContain("2,5 м²");
     expect(note).not.toContain("2.5");
   });
 });

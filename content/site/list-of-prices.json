@@ -5,7 +5,7 @@
   "items": [
     {
       "code": "B01",
-      "titleBg": "Малка баня (разгърната площ до 15 m²)",
+      "titleBg": "Малка баня (разгърната площ до 15 м²)",
       "unit": "fixed",
       "laborPriceKind": "from_price",
       "visibility": "public",
@@ -14,7 +14,7 @@
     },
     {
       "code": "B06",
-      "titleBg": "Стандартна баня (разгърната площ до 25 m²)",
+      "titleBg": "Стандартна баня (разгърната площ до 25 м²)",
       "unit": "fixed",
       "laborPriceKind": "from_price",
       "visibility": "public",
@@ -23,7 +23,7 @@
     },
     {
       "code": "B08",
-      "titleBg": "Голяма баня (разгърната площ до 40 m²)",
+      "titleBg": "Голяма баня (разгърната площ до 40 м²)",
       "unit": "fixed",
       "laborPriceKind": "from_price",
       "visibility": "public",

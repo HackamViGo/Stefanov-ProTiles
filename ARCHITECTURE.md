@@ -176,6 +176,10 @@ one JSON per branch (`bathroom`, `interior`, `exterior`, `staircase`).
 and every `documentTitles` key in `SiteDocumentTitleKey` (`parseSiteMeta`). Do
 not hardcode site name or default `<title>` in `layout.tsx`.
 
+**Contact phone and email** are not in `content/`. They come from env
+`NEXT_PUBLIC_CONTACT_PHONE` and `NEXT_PUBLIC_CONTACT_EMAIL`; their labels stay
+in `content/contacts/contacts.json` (`K2-1`).
+
 No Bulgarian user strings in TypeScript under `src/`. `C10-4` (no shared UI copy
 file) applies to the calculator; site-wide JSON such as `page-hero.json` stays.
 

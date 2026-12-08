@@ -36,7 +36,7 @@ describe("buildPriceLabel — priced rows", () => {
     };
     expect(buildPriceLabel(item, labels)).toEqual({
       mode: "amount",
-      text: "32 € / m²",
+      text: "32 € / м²",
     });
   });
 });

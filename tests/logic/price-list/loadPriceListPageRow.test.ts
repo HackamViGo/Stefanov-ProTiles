@@ -15,7 +15,7 @@ describe("loadPriceListPage row mapping", () => {
       .find((entry) => entry.titleBg.includes("Фаянс по стени"));
     expect(row).toEqual({
       titleBg: "Фаянс по стени, стандартен формат до 60 см",
-      price: { mode: "amount", text: "32 € / m²" },
+      price: { mode: "amount", text: "32 € / м²" },
     });
   });
 });

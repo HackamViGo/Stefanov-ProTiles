@@ -80,16 +80,20 @@ language:** `Estimate`, `Inquiry` (retired implementation names).
   choices, quantities). See [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md). Avoid
   **Form** as the product word; `contactForm` is the contacts form element name.
 
-- `SummaryBoard` (Обобщение / ориентировъчна оферта) — One product concept with
+- `SummaryBoard` (Обобщение / ориентировъчна цена) — One product concept with
   three UI modes: live (next to or below `QuestionBoard`), final (full width
   after the last step or a `skip_to_final` escape), embedded (read-only on
   `<contacts>`). See [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md). Avoid **Quote** /
   **Offer** as product words (`Offer lines` is the `C10-3` label only);
   `quotation_required` is a catalog kind.
 
-- `Indicative price` — The total label in a `SummaryBoard` (Bulgarian in SPEC:
-  „ориентировъчна цена“). Never guaranteed; exact price follows a
+- `Indicative price` — The total label in a `SummaryBoard`, always
+  „Ориентировъчна цена“ (`C8-16`). Never guaranteed; exact price follows a
   **Site visit** (`C8-13`).
+
+- `Base package group` — The one group a branch JSON marks as its base
+  packages (bathroom size, `C8-14`). Only it can make the total read „от X €“
+  (`C8-10`).
 
 - `Commit` / `committed` — Answers saved to storage when Continue fires or
   auto-advance commits (`C4.2-1`). Mid-step edits are a **draft** only.
@@ -103,10 +107,14 @@ language:** `Estimate`, `Inquiry` (retired implementation names).
 - `Final state` — Last visible step committed or `skip_to_final` taken
   (`C4.2-9`); shows final `SummaryBoard` layout.
 
-- `Resume badge` / `resume dialog` — Hub `StatusBadge` and `DecisionDialog`
-  when fresh progress exists (`C4.4-1`, `C4.4-2`).
+- `Resume badge` / `resume dialog` — Hub `StatusBadge` „Започната“ (muted,
+  lights up on tile hover) and `DecisionDialog` when fresh progress exists
+  (`C4.4-1`, `C4.4-2`).
 
 - `Escape` — Optional „Не знам…“ action on a step (`C4.1-3`).
+
+- `Step prompt` — `DecisionDialog` on Continue when a watched quantity is
+  positive; the debris prompt adds R05 on „Да“ (`C4.1-10`).
 
 - `Measured value` — Value from a choice that later quantity rows use
   (`C4.1-4`).
@@ -147,6 +155,10 @@ Calculator SPEC §6 components (`BranchPick`, `QuestionBoard`, …): see
   the hand-off (`C9.2-1`, `C9.2-4`). Avoid **Lead** as the name for this action;
   **lead** may still name the agent role in tooling docs.
 
+- `ContactButton` — One button to reach the business: kind `call` („Обадете
+  се“) or `mail` („Пишете ни“) (`K2-4`, `K2-5`). Reused by the phone channel
+  (`C6-2`).
+
 ## Visits
 
 - `Site visit` (Оглед — physical) — Free inspection at the property. Exact
@@ -161,9 +173,8 @@ Calculator SPEC §6 components (`BranchPick`, `QuestionBoard`, …): see
   badge copy (`C8-5`): `included_in_package`, `complimentary_labor`,
   `inspection_required`, `quotation_required`.
 
-- `After-visit price status` — Rows whose badge is „след оглед“ or „след
-  оглед / оферта“ (`C8-5` kinds `inspection_required` and
-  `quotation_required`).
+- `After-visit price status` — Rows whose badge is „след оглед“ (`C8-5`
+  kinds `inspection_required` and `quotation_required` share it).
 
 ## Folders (stop)
 
@@ -175,7 +186,7 @@ Calculator SPEC §6 components (`BranchPick`, `QuestionBoard`, …): see
 
 - Заяви оглед → `Site visit request`
 - Badge strings from `C8-5` → see `Badge kind` / `After-visit price status`
-- Обобщение / ориентировъчна оферта (UI) → `SummaryBoard`
+- Обобщение / ориентировъчна цена (UI) → `SummaryBoard`
 - Calculator left column → `QuestionBoard`
 - Final-screen hand-off action → `The Hook`
 - Оглед (at the property) → `Site visit`

@@ -44,8 +44,10 @@ until issue #68).
 All calculator UI pieces (organisms and below):
 [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md).
 
-- **Resume badge (planned):** hub `StatusBadge` — `BranchPick` does not render
-  it yet; see [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md).
+- **Resume badge (planned):** hub `StatusBadge` (muted variant, `C6-3`) held
+  optionally by `BranchPick`; not rendered yet. Copy keys `resume*Bg` in
+  `content/calculator/calculator-page.json` (`C4.4-4`). See
+  [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md).
 
 ## Calculator hooks, contracts, storage (**planned**)
 
@@ -59,6 +61,11 @@ JSON per branch (location planned).
 
 - `contactForm` — form element name on `<contacts>`
 - `message` — text field on that form
+- `ContactButton` — molecule, kind `call` | `mail` (`K2-4`, `K2-5`) —
+  **planned**
+- Phone and email values — env `NEXT_PUBLIC_CONTACT_PHONE` and
+  `NEXT_PUBLIC_CONTACT_EMAIL` (`K2-1`); labels in
+  `content/contacts/contacts.json`
 - Payload read — hand-off validators (`K1-2`); see
   [ARCHITECTURE.md](./ARCHITECTURE.md)
 
@@ -78,8 +85,11 @@ One catalog only — no second price JSON and no hardcoded amounts.
 - **Indicative total** — `computeTotal` / `SummaryBoard` view model (planned
   contracts);
   product term in [GLOSSARY.md](./GLOSSARY.md).
-- **Badge display** — planned `resolveBadge` (`C8-5`); pricing helpers:
+- **Badge display** — `resolveBadge` (`C8-5`); `inspection_required` and
+  `quotation_required` map to one badge „след оглед“. Pricing helpers:
   [ARCHITECTURE.md](./ARCHITECTURE.md).
+- **Base package group** — group flag `basePackage` in the branch JSON
+  (`C8-14`).
 
 ## Site visit request
 

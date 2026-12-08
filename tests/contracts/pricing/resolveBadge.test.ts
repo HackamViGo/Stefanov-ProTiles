@@ -36,7 +36,7 @@ describe("resolveBadge", () => {
     });
     expect(resolveBadge(badgeItem("quotation_required"), labels)).toEqual({
       variant: "quotation",
-      label: "след оглед / оферта",
+      label: "след оглед",
     });
     expect(resolveBadge(badgeItem("priced"), labels)).toBeNull();
     expect(resolveBadge(badgeItem("from_price"), labels)).toBeNull();

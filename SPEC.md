@@ -13,7 +13,9 @@ owner: human
 This file is the contract for the calculator rewrite. If code and this file
 disagree, this file wins. If a decision is not written here, it is not
 agreed: ask the owner, or record the question as a GitHub issue labeled
-`ready-for-human`.
+`ready-for-human`. One exception (`C10-9`): where this file is silent on how
+the calculator behaves or what it says, the old calculator on `main` is the
+reference.
 
 Every normative rule has an ID in backticks, such as `C4.2-1`. Each test
 carries a comment `// spec: C4.2-1` that names the rule it checks. A script
@@ -74,7 +76,8 @@ The price list and contacts pages have their own short specs:
 | `<calculator>/{bathroom,interior,exterior,staircase}` | Branch page          | one JSON per branch                       |
 | `<contacts>`                                          | Standalone page      | `content/contacts/contacts.json`          |
 
-- `C3-1` The hub shows four tiles and a resume badge. It has no steps, no
+- `C3-1` The hub shows four `BranchPick` tiles, one per branch. A tile with
+  fresh progress shows the resume badge (`C4.4-1`). The hub has no steps, no
   summary and no prices.
 - `C3-2` `staircase` keeps its name in the branch id, the JSON and the slug.
 - `C3-3` The final screen is a state of the branch page. It is not a step, a
@@ -109,6 +112,14 @@ contacts: SummaryBoard embedded, read-only, next to the form
   limits is split into files inside its own folder. No third public hook.
 - `C3-12` The resume dialog on the hub is local state of `BranchPicker`. It
   is not a hook file.
+- `C3-13` A `BranchPick` is a `BranchButton` with a `BranchIcon`. The icons
+  are the PNGs from main, `/media/categories/<name>.png` with `bathtub`,
+  `interior-room`, `exterior` and `stairs`. Tile titles and descriptions
+  come from `categories` in `calculator-page.json`, as in the old JSON.
+- `C3-14` A branch that is not built yet keeps its tile visible but disabled,
+  with a `StatusBadge` „Скоро“. The tile opens nothing. The hub knows it from
+  `available: false` on the category in `calculator-page.json`. This lasts
+  until the branch is built (build order step 5).
 
 ## 4. Steps, answers and persistence
 
@@ -124,8 +135,26 @@ contacts: SummaryBoard embedded, read-only, next to the form
   stone thickness) that `quantityFrom` rows use later.
 - `C4.1-5` An unsatisfied required group turns its `GroupTitle` red, with
   helper text under the title only, never per card. Which groups are required
-  is content and is set by the owner later.
+  is content: in bathroom only the size group of step 1. Interior and
+  staircase also use `nudgeGroups` as on main (`C4.1-11`).
 - `C4.1-6` The legend renders only when the group has a `titleBg`.
+- `C4.1-7` An option with `clearsGroup` (such as „Няма нужда от къртене“ in
+  bathroom, interior and exterior) clears the other picks of its group and
+  their quantities. Picking another option of the group clears it.
+- `C4.1-8` A group with `requireEveryQuantity` is satisfied only when every
+  option in it has a positive quantity. Staircase uses it for its dimensions
+  group: „Брой стъпала“ and „Ширина на стъпало“ (cm) are both required.
+- `C4.1-9` An option with `routesToFinal` sends the branch to the final state
+  when its step is committed. Later steps are skipped. Bathroom „Друго“ (size
+  group, B07, `inspection_required`) uses it.
+- `C4.1-10` A step may carry a `prompt`: a `DecisionDialog` that opens on
+  Continue when any option in its `watch` list has a positive quantity. „Да“
+  adds the catalog line `yesAddsLineOf`; „Не“ adds nothing. One shared
+  mechanism serves the debris prompt of bathroom, interior and exterior (not
+  staircase). Its line is R05 („след оглед“).
+- `C4.1-11` A step may carry `nudgeGroups`. On the first Continue with a
+  nudge group still empty, the step shows that group's `promptBg` and stays.
+  The next Continue goes on. This is a soft warning, not a required group.
 
 ### 4.2 Commit model
 
@@ -144,8 +173,10 @@ contacts: SummaryBoard embedded, read-only, next to the form
   Answers of steps outside the visible path are ignored, not deleted.
 - `C4.2-8` Continue goes to the next visible step. The resume point is the
   first visible step without a commit.
-- `C4.2-9` The final state is reached when the last visible step is committed
-  or when a `skip_to_final` escape is taken (`skippedToFinal` in the snapshot).
+- `C4.2-9` The final state is reached when the last visible step is
+  committed, when a `skip_to_final` escape is taken (`skippedToFinal` in the
+  snapshot), or when a step is committed with a `routesToFinal` option
+  (`C4.1-9`).
 
 ### 4.3 Storage
 
@@ -169,22 +200,38 @@ contacts: SummaryBoard embedded, read-only, next to the form
 ### 4.4 Resume on the hub
 
 - `C4.4-1` On mount the hub asks the storage adapter which branches have
-  fresh progress. Their `BranchPick` shows a `StatusBadge`.
+  fresh progress. Their `BranchPick` shows the resume `StatusBadge`
+  „Започната“ in its muted (grey) variant. On tile hover the badge lights up
+  in the „след оглед“ badge colours.
 - `C4.4-2` Clicking a tile with progress opens `DecisionDialog`: primary
   „Продължи“, secondary „От начало“. Continue opens the branch, which
   restores the snapshot. Restart clears that branch, then opens it.
 - `C4.4-3` A tile without progress opens the branch directly.
-- `C4.4-4` Hub copy keys: `resumeBadgeBg`, `resumeTitleBg`,
-  `resumeContinueBg`, `resumeRestartBg` in `calculator-page.json`.
+- `C4.4-4` Hub copy keys in `calculator-page.json`, with their text:
+
+| Key                | Text                                                          |
+| ------------------ | ------------------------------------------------------------- |
+| `resumeBadgeBg`    | „Започната“                                                   |
+| `resumeTitleBg`    | „Да продължим ли оттам, докъдето стигнахте?“                  |
+| `resumeBodyBg`     | „Имате започната калкулация в тази категория. Пазим я 7 дни.“ |
+| `resumeContinueBg` | „Продължи“                                                    |
+| `resumeRestartBg`  | „От начало“                                                   |
 
 ### 4.5 Quantity fields
 
-- `C4.5-1` The field accepts a comma or a point as the decimal separator.
+- `C4.5-1` The field is a text field. It accepts a comma or a point as the
+  decimal separator, such as „2,5“.
 - `C4.5-2` The field uses `inputmode="decimal"`.
-- `C4.5-3` Each group carries `min`, `max` and `step` in JSON. `max` defaults
-  to 1000 when absent.
+- `C4.5-3` Each quantity option may carry `min`, `max` and `step` in JSON; a
+  group value applies to all its options. Defaults when absent: `min` 0,
+  `max` 1000, `step` 0.1 for м² and л.м., 1 for pieces and cm.
 - `C4.5-4` An empty field or 0 means "not filled". A value outside the limits
   shows the error at the field.
+- `C4.5-5` When focus leaves a selected card whose field is empty, 0 or
+  invalid, the card is deselected. A positive valid value keeps the card
+  selected with its value.
+- `C4.5-6` Selecting a card deselects the other selected quantity cards
+  whose field is empty (main `cleanEmptyQuantities`).
 
 ## 5. Branches
 
@@ -214,9 +261,10 @@ contacts: SummaryBoard embedded, read-only, next to the form
 - Atoms: `Button` (existing site atom: primary is CTA or Continue, secondary
   is Back), `BranchButton`, `BranchIcon`, `SelectionBox`, `StatusBadge`,
   `QuantityInput`, `ProgressStrip`, `StepIndex`, `StepTitle`, `GroupTitle`.
-- Molecules: `BranchPick`, `ProgressBar`, `QuantityCard`
-  (holds the invalid-quantity message), `SummaryRow`, `DecisionDialog`
-  (two `Button`), `SummaryBar`.
+- Molecules: `BranchPick` (holds an optional `StatusBadge`), `ProgressBar`,
+  `QuantityCard` (holds the invalid-quantity message), `SummaryRow`,
+  `DecisionDialog` (two `Button`), `SummaryBar`, `ContactButton` (kind `call`
+  or `mail`, see `K2-4` and `K2-5`).
 - Organisms: `BranchPicker`, `QuestionBoard`, `SummaryBoard`, `PageHero`.
 - Templates: `PickerTemplate`, `BranchTemplate`.
 
@@ -224,7 +272,10 @@ contacts: SummaryBoard embedded, read-only, next to the form
   name needs an owner decision.
 - `C6-2` The channel block (WhatsApp, Viber and phone buttons, the
   missing-app message, the desktop number bubble) renders inside
-  `SummaryBoard`'s final actions and adds no component name.
+  `SummaryBoard`'s final actions. The phone channel and its number bubble
+  reuse `ContactButton`. The block adds no other component name.
+- `C6-3` `StatusBadge` has a muted (grey) variant. It lights up in the
+  „след оглед“ badge colours while its parent is hovered.
 
 ## 7. Helpers
 
@@ -263,7 +314,7 @@ multiplier  = 1                  when unit === "fixed"
 ```
 
 - `C8-2` Quantity rows show `unit price × qty = amount`, such as
-  `32 €/м² × 5 м² = 160 €`. `from_price` and fixed rows show `от 1500 €`.
+  `32 € / м² × 5 м² = 160 €`. `from_price` and fixed rows show `от 1500 €`.
 - `C8-3` Rows without a real price are 0 plus a badge. They show no number
   and are not in the total.
 - `C8-4` For an option with a `catalogCode`, the name is the catalog row's
@@ -272,14 +323,18 @@ multiplier  = 1                  when unit === "fixed"
   the catalog as they are; mismatches are fixed after the owner's testing.
 - `C8-5` Kinds:
 
-| `laborPriceKind`      | Amount                             | Badge                 | In total |
-| --------------------- | ---------------------------------- | --------------------- | -------- |
-| `priced`              | price × multiplier                 | none                  | yes      |
-| `from_price`          | price × multiplier (×1 when fixed) | none                  | yes      |
-| `included_in_package` | 0                                  | „включено в пакета“   | no       |
-| `complimentary_labor` | 0                                  | „подарък (труд)“      | no       |
-| `inspection_required` | 0                                  | „след оглед“          | no       |
-| `quotation_required`  | 0                                  | „след оглед / оферта“ | no       |
+| `laborPriceKind`      | Amount                             | Badge               | In total |
+| --------------------- | ---------------------------------- | ------------------- | -------- |
+| `priced`              | price × multiplier                 | none                | yes      |
+| `from_price`          | price × multiplier (×1 when fixed) | none                | yes      |
+| `included_in_package` | 0                                  | „включено в пакета“ | no       |
+| `complimentary_labor` | 0                                  | „подарък (труд)“    | no       |
+| `inspection_required` | 0                                  | „след оглед“        | no       |
+| `quotation_required`  | 0                                  | „след оглед“        | no       |
+
+`inspection_required` and `quotation_required` stay separate kinds in the
+catalog data but share one badge, „след оглед“. Its short form
+(`offerBadges`) is „Оглед“ for both. No badge uses the word „оферта“.
 
 - `C8-6` `from_price` rows stay „от X €“ in the price list and in the
   calculator.
@@ -292,14 +347,27 @@ multiplier  = 1                  when unit === "fixed"
   explicit line (curved +20%, spiral +40%).
 - `C8-9` Premium formats are removed. T04 and T05 are normal full-price rows.
 - `C8-10` Each line is rounded with `Math.round(amountMinor × multiplier)`.
-  The total is the plain sum of rounded counting lines. The total label is
-  „от X €“ whenever at least one line counts.
+  The total is the plain sum of rounded counting lines. The total reads
+  „от X €“ only while the only counting line comes from the branch's base
+  package group (`C8-14`). As soon as any other line counts, it reads the
+  plain sum „X €“. A branch without a base package group never shows „от“ in
+  the total. The package row itself keeps „от X €“ (`C8-6`).
 - `C8-11` Display uses EUR with the Bulgarian comma (`38,4 €`).
 - `C8-12` A `priced` row without `amountMinor` is a data error caught by the
   content check, never shown as „—“.
 - `C8-13` The price list shows the official prices. The calculator gives an
   indicative price that is never guaranteed. The exact price is agreed at a
-  site visit.
+  site visit. The final screen shows the disclaimer „Цената е ориентировъчна и
+  не е гарантирана. Само труд, без материали и ДДС. Точната цена се договаря
+  при оглед на място.“
+- `C8-14` A branch JSON may mark one group as its base package group with
+  `basePackage: true`. Bathroom marks its size group (step 1 packages). The
+  other branches mark none.
+- `C8-15` When no line counts, the total shows „Цената се уточнява при оглед“
+  instead of a number. Bathroom „Друго“ alone (`C4.1-9`) ends this way.
+- `C8-16` The total is always labelled „Ориентировъчна цена“: in the
+  calculator and in the hand-off on `<contacts>`. It replaces „Ориентировъчен
+  труд“.
 
 ## 9. SummaryBoard, The Hook and deep links
 
@@ -343,16 +411,37 @@ multiplier  = 1                  when unit === "fixed"
   missing-app message. The phone channel shows the number in a bubble.
 - `C9.3-4` There is no clipboard copy. Email delivery and a webhook come after
   the domain move.
+- `C9.3-5` Without a phone in env (`NEXT_PUBLIC_CONTACT_PHONE`, `K2-1`) the
+  whole channel block (WhatsApp, Viber, phone) is hidden. Only The Hook
+  „Изпрати запитване с тази калкулация“ remains.
 
 ## 10. Copy sources
 
 - `C10-1` Hub: `calculator-page.json` (hero keys, `pickerLabelBg`,
-  `pickerDurationBg`, `categories`, the four `resume*` keys).
+  `pickerDurationBg`, `categories`, the five `resume*` keys, `soonBadgeBg`).
 - `C10-2` Branch: its own JSON carries all text shown on that page.
 - `C10-3` Offer lines: catalog `titleBg` plus `pricing-display-labels.json`.
 - `C10-4` No shared UI copy file. Each page JSON is self-contained.
 - `C10-5` New Bulgarian copy is drafted by the orchestrator and approved by
   the owner in batches.
+- `C10-6` Approved hub copy: eyebrow „ОРИЕНТИРОВЪЧНА ЦЕНА“, title
+  „Калкулатор за труд“, lead „Разберете колко ще струва вашият ремонт за
+  по-малко от минута — отговорете с няколко клика.“ Category titles and
+  descriptions come from the old JSON. The disabled-tile badge is „Скоро“.
+- `C10-7` Approved branch copy: „Назад“ / „Продължи“; „Изберете вариант, за
+  да продължите.“; „Въведете число от {min} до {max}.“; „Обобщение“;
+  „+{count} още“; the bar „Към обобщението ↓“; the final title „Вашата
+  ориентировъчна цена“; „Какво включва ({count})“ / „Обсъждаме при оглед
+  ({count})“; „Нова калкулация“.
+- `C10-8` Old texts are reused as they are: questions, hints, „Изпрати
+  запитване с тази калкулация“, „Стъпка {current} от {total}“, and the debris
+  prompt (`C4.1-10`): title „Да включим ли извозване на отпадъка?“, body „При
+  къртене обикновено остава строителен отпадък. При „Да“ добавяме отделна
+  позиция в обобщението за извозване и такси за депо — с индивидуална
+  стойност след уточнение.“, buttons „Да“ / „Не“.
+- `C10-9` Branch behaviour and text follow the old calculator on main
+  (90–100 %) plus the changes in this spec. Where this spec is silent on
+  them, main is the reference.
 
 ## 11. Tests and gates
 
@@ -360,7 +449,19 @@ multiplier  = 1                  when unit === "fixed"
 - `C11-2` Helper tests: one file per area, pure inputs and outputs.
 - `C11-3` Golden scenarios: 5 to 8 answer sets per branch with the exact
   expected lines and total, confirmed by the owner. One parameterized test
-  runs them all.
+  runs them all. Bathroom (catalog `2026-rev4`):
+
+| ID  | Answers                                                                                                        | Total                          |
+| --- | -------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| S1  | B01, no demolition                                                                                             | „от 1250 €“                    |
+| S2  | B06; R01 20 м² (240 €); R02 5 м² (70 €); debris yes (R05 „след оглед“); D07 ×1 (100 €); D01 3,5 л.м. (122,5 €) | „2032,5 €“                     |
+| S3  | B08; R03 10 м² (180 €); P12 ×1 (150 €); P13 12 м² (480 €); P14 „след оглед“                                    | „2810 €“                       |
+| S4  | B01; D09 2,45 л.м. (68,6 €); B03, B04, B05, E05 badges                                                         | „1318,6 €“                     |
+| S5  | B01; D01 0,333 л.м. (rounds to 11,66 €)                                                                        | „1261,66 €“                    |
+| S6  | escape „Не знам размерите“; R02 7,25 м² (101,5 €)                                                              | „101,5 €“                      |
+| S7  | „Друго“ only                                                                                                   | „Цената се уточнява при оглед“ |
+| S8  | B06 committed, Back, B01 recommitted, later steps kept                                                         | totals use B01                 |
+
 - `C11-4` Persistence tests cover the commit model, TTL, `tariffVersion` and
   invalid snapshots.
 - `C11-5` Atoms and molecules keep their approved tests. Each organism has
@@ -383,17 +484,17 @@ multiplier  = 1                  when unit === "fixed"
 3. `<price-list>`, `<contacts>` (without the summary read).
 4. Atoms and molecules (existing approved ones are kept), helpers, hooks,
    organisms, templates, hub, bathroom.
-5. Interior, exterior, staircase, one at a time.
+5. Interior, exterior, staircase: one lead, one subagent per branch, built
+   from the bathroom pieces.
 6. Contacts summary read, mobile extras, final gate run.
 
 Dependency versions are frozen until step 6 is green.
 
 ## 13. Open items
 
-- The required groups per step are content set by the owner after the first
-  build.
 - Catalog names that differ from the old card text are fixed after the
-  owner's testing.
+  owner's testing. Until then the catalog changes only by the „м²“ and
+  „оферта“ text sweep.
 - Deep link details (section 9.3) are specified when the calculator is done.
 
 ## 14. Enforcement map
@@ -405,8 +506,9 @@ spec-ids check reads this section.
   `C2-5`, `C2-7`, `C2-8`, `C2-9`, `C2-10`, `C4.4-4`, `C5-2`, `C7-3`, `C8-12`,
   `C10-4`, `C11-1`, `C11-7`.
 - manual (the reviewer agent or the owner reads it): `C1-3`, `C1-4`, `C2-3`,
-  `C2-4`, `C2-6`, `C3-7`, `C3-8`, `C3-9`, `C3-10`, `C3-11`, `C3-12`, `C6-1`,
-  `C6-2`, `C7-1`, `C7-2`, `C7-4`, `C7-5`, `C8-13`, `C9.1-2`, `C9.1-3`,
-  `C9.1-4`, `C9.1-5`, `C9.1-6`, `C9.1-7`, `C9.3-1`, `C9.3-2`, `C9.3-3`,
-  `C9.3-4`, `C10-1`, `C10-2`, `C10-3`, `C10-5`, `C11-2`, `C11-3`, `C11-4`,
-  `C11-5`, `C11-6`.
+  `C2-4`, `C2-6`, `C3-7`, `C3-8`, `C3-9`, `C3-10`, `C3-11`, `C3-12`, `C3-13`,
+  `C6-1`, `C6-2`, `C6-3`, `C7-1`, `C7-2`, `C7-4`, `C7-5`, `C8-13`, `C8-14`,
+  `C8-16`, `C9.1-2`, `C9.1-3`, `C9.1-4`, `C9.1-5`, `C9.1-6`, `C9.1-7`,
+  `C9.3-1`, `C9.3-2`, `C9.3-3`, `C9.3-4`, `C10-1`, `C10-2`, `C10-3`, `C10-5`,
+  `C10-6`, `C10-7`, `C10-8`, `C10-9`, `C11-2`, `C11-3`, `C11-4`, `C11-5`,
+  `C11-6`.

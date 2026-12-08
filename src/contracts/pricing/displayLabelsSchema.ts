@@ -14,7 +14,6 @@ const pricingDisplayLabelsSchema = z
       .object({
         prefixFrom: z.string(),
         suffixLabor: z.string(),
-        fromOffer: z.string().min(1),
         quotationRequired: z.string().min(1),
         inspectionRequired: z.string().min(1),
         complimentaryLabor: z.string().min(1),

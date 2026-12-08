@@ -7,7 +7,7 @@ import type { PricingDisplayLabels } from "@/contracts/pricing/displayLabelsSche
 
 export const pricingDisplayLabelsFixture: PricingDisplayLabels = {
   units: {
-    m2: "m²",
+    m2: "м²",
     linear_m: "л.м.",
     item: "бр.",
     cm: "см",
@@ -17,8 +17,7 @@ export const pricingDisplayLabelsFixture: PricingDisplayLabels = {
   catalog: {
     prefixFrom: "от ",
     suffixLabor: " (труд)",
-    fromOffer: "от оферта",
-    quotationRequired: "след оглед / оферта",
+    quotationRequired: "след оглед",
     inspectionRequired: "след оглед",
     complimentaryLabor: "подарък (труд)",
     includedInPackage: "включено в пакета",
@@ -29,7 +28,7 @@ export const pricingDisplayLabelsFixture: PricingDisplayLabels = {
   },
   offerBadges: {
     inspection: "Оглед",
-    quotation: "Оферта",
+    quotation: "Оглед",
     included: "Включено",
     gift: "Подарък",
   },
