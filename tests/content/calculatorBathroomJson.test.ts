@@ -149,7 +149,7 @@ describe("bathroom.json step copy", () => {
   it("shows the approved indicative-price disclaimer on the final screen", () => {
     const branch = loadBathroomBranch();
     expect(branch.finalBg.disclaimerBg).toBe(
-      "Цената е ориентировъчна и не е гарантирана. Само труд, без материали и ДДС. Точната цена се договаря при оглед на място.",
+      "Цената е ориентировъчна и не е гарантирана. Само труд, без материали. Точната цена се договаря при оглед на място.",
     );
   });
 });

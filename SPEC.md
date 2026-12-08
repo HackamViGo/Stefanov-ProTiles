@@ -358,7 +358,7 @@ catalog data but share one badge, „след оглед“. Its short form
 - `C8-13` The price list shows the official prices. The calculator gives an
   indicative price that is never guaranteed. The exact price is agreed at a
   site visit. The final screen shows the disclaimer „Цената е ориентировъчна и
-  не е гарантирана. Само труд, без материали и ДДС. Точната цена се договаря
+  не е гарантирана. Само труд, без материали. Точната цена се договаря
   при оглед на място.“
 - `C8-14` A branch JSON may mark one group as its base package group with
   `basePackage: true`. Bathroom marks its size group (step 1 packages). The
