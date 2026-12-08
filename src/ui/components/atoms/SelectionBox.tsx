@@ -17,6 +17,7 @@ export function SelectionBox(props: {
   disabled?: boolean;
   ariaExpanded?: boolean;
   ariaControls?: string;
+  tabIndex?: number;
   className?: string;
 }): ReactElement {
   const isRadio = props.mode === "radio";
@@ -32,6 +33,7 @@ export function SelectionBox(props: {
       disabled={props.disabled === true}
       aria-expanded={props.ariaExpanded}
       aria-controls={props.ariaControls}
+      tabIndex={props.tabIndex}
       {...interaction}
     >
       {props.children}

@@ -1,0 +1,87 @@
+/**
+ * @file BranchPicker organism markup tests (static render).
+ */
+
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+
+import { loadCalculatorHubPage } from "@/logic/calculator/loadCalculatorHubPage";
+import { BranchPicker } from "@/ui/components/organisms/calculator/BranchPicker";
+import { defaultPickerProps } from "../../../helpers/branchPickerFixture";
+
+function renderPicker(props = defaultPickerProps()): string {
+  return renderToStaticMarkup(createElement(BranchPicker, props));
+}
+
+describe("BranchPicker smoke", () => {
+  // spec: C11-5
+  it("renders hub category tiles without throwing", () => {
+    const html = renderPicker();
+    expect(html).toContain("calculator-picker");
+    expect(html).toContain("calculator-category");
+  });
+});
+
+describe("BranchPicker hub tiles", () => {
+  // spec: C3-1
+  it("shows four branch tiles and no calculator offer chrome", () => {
+    const html = renderPicker();
+    expect(
+      html.match(/class="button button--secondary calculator-category/g)
+        ?.length,
+    ).toBe(4);
+    expect(html).not.toContain("calculator-summary");
+    expect(html).not.toContain("€");
+  });
+
+  // spec: C3-13
+  it("renders PNG category icons on hub tiles", () => {
+    const html = renderPicker();
+    expect(html).toContain("bathtub.png");
+    expect(html).toContain("calculator-category__icon--asset");
+  });
+
+  // spec: C3-14
+  it("keeps unavailable branches disabled with the soon badge", () => {
+    const html = renderPicker();
+    expect(html).toContain("calculator-category--disabled");
+    expect(html).toContain("Скоро");
+  });
+});
+
+describe("BranchPicker resume", () => {
+  // spec: C4.3-6
+  it("omits resume badges before client progress is applied", () => {
+    const hub = loadCalculatorHubPage();
+    const html = renderPicker();
+    expect(html).not.toContain(hub.page.resumeBadgeBg);
+  });
+
+  // spec: C4.4-2
+  it("embeds resume DecisionDialog copy from calculator-page.json", () => {
+    const hub = loadCalculatorHubPage();
+    const html = renderPicker();
+    expect(html).toContain("calculator-prompt");
+    expect(html).toContain(hub.page.resumeTitleBg);
+    expect(html).toContain(hub.page.resumeContinueBg);
+    expect(html).toContain(hub.page.resumeRestartBg);
+  });
+
+  // spec: C3-12
+  it("renders hub tiles in JSON order before the resume dialog shell", () => {
+    const hub = loadCalculatorHubPage();
+    const html = renderPicker();
+    const tileTitles = [
+      ...html.matchAll(
+        /<button[^>]*calculator-category[^>]*>[\s\S]*?<h3 class="calculator-category__title">([^<]+)<\/h3>/g,
+      ),
+    ].map((match) => match[1]);
+    expect(tileTitles).toEqual(
+      hub.page.categories.map((category) => category.titleBg),
+    );
+    const promptIndex = html.indexOf("calculator-prompt");
+    const lastTitle = hub.page.categories.at(-1)?.titleBg ?? "";
+    expect(html.lastIndexOf(lastTitle)).toBeLessThan(promptIndex);
+  });
+});

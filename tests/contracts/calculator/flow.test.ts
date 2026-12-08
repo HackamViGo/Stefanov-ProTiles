@@ -5,9 +5,12 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  draftAnswersForStep,
   filterVisibleSteps,
   parseFlow,
   resolveAdjacentStep,
+  resolveStateAfterForwardCommit,
+  stepCommitsToFinal,
 } from "@/contracts/calculator/flow";
 import type {
   BranchStep,
@@ -245,5 +248,34 @@ describe("flow — routesToFinal", () => {
         direction: "forward",
       }),
     ).toEqual({ kind: "final" });
+  });
+});
+
+describe("flow — draft and commit navigation", () => {
+  // spec: C4.2-1
+  it("draftAnswersForStep copies committed answers for one step", () => {
+    const answers = {
+      ...freshStepAnswers(),
+      selected: { g: ["a"] },
+    };
+    const draft = draftAnswersForStep({ stepA: answers }, "stepA");
+    expect(draft.selected["g"]).toEqual(["a"]);
+  });
+
+  // spec: C4.1-9
+  it("resolveStateAfterForwardCommit routes to final after skip_to_final escape", () => {
+    const step = skipToFinalStep();
+    const commitAnswers = {
+      ...freshStepAnswers(),
+      escapeId: "skipEscape",
+    };
+    expect(stepCommitsToFinal(step, commitAnswers)).toBe(true);
+    const next = resolveStateAfterForwardCommit({
+      branch: makeBranchDocument([step, quantityClearsGroupStep()]),
+      committed: { [step.id]: commitAnswers },
+      commitStep: step,
+      skippedToFinal: true,
+    });
+    expect(next.screen).toBe("final");
   });
 });

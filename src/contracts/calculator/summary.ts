@@ -1,5 +1,5 @@
 /**
- * @file live and final offer summary helpers (SPEC §7–8).
+ * @file live and final summary helpers (SPEC §7–8).
  */
 
 import { formatFromPrefixedEur } from "../pricing/buildPriceLabel";
@@ -9,6 +9,7 @@ import { formatMinorEur } from "../pricing/formatMinorEur";
 import { resolveBadge, type ResolvedBadge } from "../pricing/resolveBadge";
 import {
   buildQuantityNote,
+  fillCountTemplate,
   pricedCatalogItem,
   resolveLineLabel,
   type CatalogIndex,
@@ -26,10 +27,10 @@ import type {
   StepAnswers,
 } from "./types";
 
-/** Offer line badge shown on SummaryBoard rows. */
+/** Summary line badge shown on SummaryBoard rows. */
 type SummaryLineBadge = ResolvedBadge;
 
-/** One materialized offer line before layout partitioning. */
+/** One materialized summary line before layout partitioning. */
 export type SummaryLine = {
   /** Primary line title. */
   label: string;
@@ -49,8 +50,8 @@ export type SummaryLine = {
 
 /** Partitioned lines for final layout. */
 export type PartitionedSummaryLines = {
-  /** Lines with real prices and package gifts. */
-  offer: SummaryLine[];
+  /** Priced counting lines and package gifts (no badge). */
+  counting: SummaryLine[];
   /** Rows with included-in-package badge. */
   included: SummaryLine[];
   /** Rows that need inspection or quotation. */
@@ -111,7 +112,7 @@ function formatLineAmount(
 }
 
 /**
- * Materializes one offer line; catalog price is multiplied here only (SPEC C8-1, C8-10).
+ * Materializes one summary line; catalog price is multiplied here only (SPEC C8-1, C8-10).
  *
  * @param input - Catalog row, option, answers and labels.
  * @returns Summary line or undefined when the option is not priced yet.
@@ -299,16 +300,16 @@ export function collectStepLines(input: {
  * `complimentary_labor` gift rows land in `included` with package rows.
  *
  * @param lines - Materialized lines in display order.
- * @returns Offer, included and after-visit buckets.
+ * @returns Counting, included and after-visit buckets.
  */
 export function partitionLines(lines: SummaryLine[]): PartitionedSummaryLines {
-  const offer: SummaryLine[] = [];
+  const counting: SummaryLine[] = [];
   const included: SummaryLine[] = [];
   const afterVisit: SummaryLine[] = [];
 
   for (const line of lines) {
     if (line.badge === undefined) {
-      offer.push(line);
+      counting.push(line);
       continue;
     }
     switch (line.badge.variant) {
@@ -323,14 +324,54 @@ export function partitionLines(lines: SummaryLine[]): PartitionedSummaryLines {
     }
   }
 
-  return { offer, included, afterVisit };
+  return { counting, included, afterVisit };
+}
+
+/** Max visible live lines before “+N more” (SPEC C9.1-5). */
+const SUMMARY_COLLAPSE_THRESHOLD = 6;
+
+/**
+ * Slices summary lines when the live list is collapsed on mobile.
+ *
+ * @param lines - Summary lines in step order.
+ * @param expanded - Visitor expanded the full list.
+ * @param isFinal - Final screen shows every line.
+ * @returns Visible lines and hidden count.
+ */
+export function visibleSummaryLines(
+  lines: SummaryLine[],
+  expanded: boolean,
+  isFinal: boolean,
+): { lines: SummaryLine[]; hiddenCount: number } {
+  if (isFinal || expanded || lines.length <= SUMMARY_COLLAPSE_THRESHOLD) {
+    return { lines, hiddenCount: 0 };
+  }
+  const shown = SUMMARY_COLLAPSE_THRESHOLD - 1;
+  return {
+    lines: lines.slice(0, shown),
+    hiddenCount: lines.length - shown,
+  };
+}
+
+function hasAnySelection(answersByStep: Record<string, StepAnswers>): boolean {
+  for (const answers of Object.values(answersByStep)) {
+    if (answers.escapeId !== undefined) {
+      return true;
+    }
+    for (const optionIds of Object.values(answers.selected)) {
+      if (optionIds.length > 0) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 /**
- * Sums rounded counting lines and formats the total (SPEC C8-10).
+ * Sums rounded counting lines and formats the total (SPEC C8-10, C8-15).
  *
  * @param lines - Lines with optional `roundedMinor`.
- * @param input - Label copy and display labels.
+ * @param input - Label copy, empty states and display labels.
  * @returns Total row for SummaryBoard.
  */
 export function computeTotal(
@@ -338,6 +379,8 @@ export function computeTotal(
   input: {
     totalLabelBg: string;
     emptyTotalBg: string;
+    noCountingTotalBg: string;
+    hasAnySelection: boolean;
     labels: PricingDisplayLabels;
   },
 ): SummaryTotal {
@@ -345,7 +388,12 @@ export function computeTotal(
     (line) => line.countsTowardTotal && line.roundedMinor !== undefined,
   );
   if (counting.length === 0) {
-    return { label: input.totalLabelBg, value: input.emptyTotalBg };
+    return {
+      label: input.totalLabelBg,
+      value: input.hasAnySelection
+        ? input.noCountingTotalBg
+        : input.emptyTotalBg,
+    };
   }
   const sumMinor = counting.reduce(
     (total, line) => total + (line.roundedMinor ?? 0),
@@ -396,8 +444,33 @@ export function buildSummaryViewModel(input: {
   const total = computeTotal(lines, {
     totalLabelBg: input.branch.finalBg.totalLabelBg,
     emptyTotalBg: input.branch.offerBarEmptyTotalBg,
+    noCountingTotalBg:
+      input.branch.noCountingTotalBg ?? input.branch.offerBarEmptyTotalBg,
+    hasAnySelection: hasAnySelection(answersByStep),
     labels: input.labels,
   });
 
   return { lines, partitioned, total };
+}
+
+/**
+ * Filled final SummaryBoard group headings for mobile accordions.
+ *
+ * @param branch - Branch copy for toggle templates.
+ * @param includedCount - Counting plus included lines.
+ * @param afterCount - After-visit lines.
+ * @returns Accordion labels with counts.
+ */
+export function summaryBoardFinalGroupLabels(
+  branch: BranchDocument,
+  includedCount: number,
+  afterCount: number,
+): { included: string; after: string } {
+  return {
+    included: fillCountTemplate(
+      branch.finalLayout.includedToggleBg,
+      includedCount,
+    ),
+    after: fillCountTemplate(branch.finalLayout.afterToggleBg, afterCount),
+  };
 }

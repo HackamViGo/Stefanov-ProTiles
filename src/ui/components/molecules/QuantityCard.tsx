@@ -67,6 +67,7 @@ type QuantityCardProps = {
   quantityInvalid?: boolean;
   invalidQuantityMessage?: string;
   quantityInputId?: string;
+  tabIndex?: number;
 };
 
 function optionErrorMessage(message?: string): ReactElement | null {
@@ -131,6 +132,7 @@ export function QuantityCard(props: QuantityCardProps): ReactElement {
         selected={selected}
         onClick={props.onClick}
         {...(props.disabled === true ? { disabled: true } : {})}
+        {...(props.tabIndex !== undefined ? { tabIndex: props.tabIndex } : {})}
       >
         {optionMainColumn(props)}
         <span

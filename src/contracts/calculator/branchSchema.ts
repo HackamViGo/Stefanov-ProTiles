@@ -219,6 +219,8 @@ const branchChromeSchema = z
     quantityErrorBg: z.string().min(1),
     offerBarJumpLabelBg: z.string().min(1),
     offerBarEmptyTotalBg: z.string().min(1),
+    // Optional so gate catalogBranch fixtures compile; bathroom.json always sets this (SPEC C8-15).
+    noCountingTotalBg: z.string().min(1).optional(),
     offerMoreLinesSuffixBg: z.string().min(1),
     finalLayout: finalLayoutSchema,
   })

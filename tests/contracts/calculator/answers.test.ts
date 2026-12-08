@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   applyEscape,
+  deselectQuantityOptionOnBlur,
   parseQuantityInput,
   resolveQuantityInputIssue,
   selectOption,
@@ -164,6 +165,66 @@ describe("answers — multiple select", () => {
       prev: selected,
     });
     expect(deselected.selected[group.id] ?? []).not.toContain(walls.id);
+  });
+});
+
+describe("answers — blur deselect", () => {
+  // spec: C4.5-5
+  it("deselectQuantityOptionOnBlur removes an empty quantity card", () => {
+    const step = quantityClearsGroupStep();
+    const group = step.groups[0];
+    const walls = group?.options[0];
+    if (group === undefined || walls === undefined) {
+      throw new Error("missing fixture group");
+    }
+    const selected = selectOption({
+      step,
+      group,
+      option: walls,
+      prev: freshStepAnswers(),
+    });
+    const next = deselectQuantityOptionOnBlur({
+      step,
+      group,
+      option: walls,
+      raw: "",
+      prev: selected,
+    });
+    expect(next.selected[group.id] ?? []).not.toContain(walls.id);
+    expect(next.quantities[walls.id]).toBeUndefined();
+    const unchanged = deselectQuantityOptionOnBlur({
+      step,
+      group,
+      option: walls,
+      raw: "2",
+      prev: setQuantity({
+        step,
+        optionId: walls.id,
+        group,
+        value: 2,
+        prev: selected,
+      }),
+    });
+    expect(unchanged.selected[group.id] ?? []).toContain(walls.id);
+  });
+
+  // spec: C4.5-5
+  it("deselectQuantityOptionOnBlur leaves answers unchanged when the option is not selected", () => {
+    const step = quantityClearsGroupStep();
+    const group = step.groups[0];
+    const walls = group?.options[0];
+    if (group === undefined || walls === undefined) {
+      throw new Error("missing fixture group");
+    }
+    const prev = freshStepAnswers();
+    const next = deselectQuantityOptionOnBlur({
+      step,
+      group,
+      option: walls,
+      raw: "",
+      prev,
+    });
+    expect(next).toBe(prev);
   });
 });
 

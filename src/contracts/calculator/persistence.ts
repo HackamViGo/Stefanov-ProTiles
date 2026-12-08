@@ -184,6 +184,51 @@ function progressStorageKey(branchId: BranchDocument["id"]): string {
   return `calc:progress:${branchId}`;
 }
 
+/** Hub tile click outcome after storage read (SPEC C4.4-3). */
+export type HubBranchTileAction = "ignore" | "resume-dialog" | "open-branch";
+
+/**
+ * Resolves what happens when the visitor activates a hub tile.
+ *
+ * @param input - Tile availability and stored progress flag.
+ * @returns Ignore, open resume dialog, or navigate into the branch.
+ */
+export function resolveHubBranchTileAction(input: {
+  disabled: boolean;
+  hasStoredProgress: boolean;
+}): HubBranchTileAction {
+  if (input.disabled) {
+    return "ignore";
+  }
+  if (input.hasStoredProgress) {
+    return "resume-dialog";
+  }
+  return "open-branch";
+}
+
+/**
+ * Returns branch ids whose progress keys are fresh and valid after mount read (SPEC C4.4-1).
+ *
+ * @param input - Hub category ids, tariff version and storage reader.
+ * @returns Map of branch ids eligible for the resume badge.
+ */
+export function resolveHubResumeBranches(input: {
+  categoryIds: ReadonlyArray<BranchDocument["id"]>;
+  tariffVersion: string;
+  readProgress: (branchId: BranchDocument["id"]) => string | null;
+  nowMs: number;
+}): Record<string, true> {
+  const found: Record<string, true> = {};
+  for (const branchId of input.categoryIds) {
+    const raw = input.readProgress(branchId);
+    const snapshot = parseStoredProgress(raw, input.tariffVersion, input.nowMs);
+    if (snapshot !== undefined) {
+      found[branchId] = true;
+    }
+  }
+  return found;
+}
+
 /** Injected storage wrapper for branch progress and hand-off keys. */
 export type CalculatorStorageAdapter = {
   /** Reads raw JSON for one branch progress key. */

@@ -320,6 +320,22 @@ export function selectOption(input: {
 }
 
 /**
+ * Maps parsed quantities to display strings for QuantityCard.
+ *
+ * @param answers - Draft answers for the active step.
+ * @returns Option id to raw field value.
+ */
+export function quantityStringsFromAnswers(
+  answers: StepAnswers,
+): Record<string, string> {
+  const values: Record<string, string> = {};
+  for (const [key, amount] of Object.entries(answers.quantities)) {
+    values[key] = String(amount);
+  }
+  return values;
+}
+
+/**
  * Parses a quantity field string (SPEC C4.5-1).
  *
  * @param raw - Visitor input with comma or point separator.
@@ -466,6 +482,53 @@ export function setQuantity(input: {
     { groups: input.step.groups, prompt: input.step.prompt },
     next,
     input.optionId,
+  );
+}
+
+/**
+ * Deselects one quantity option when blur leaves empty, zero or invalid input (SPEC C4.5-5).
+ *
+ * QuestionBoard hooks call this from a functional `setDraft(prev => …)` so delayed blur
+ * timers stay idempotent.
+ *
+ * @param input - Step, group, option, raw field value and previous answers.
+ * @returns Updated answers with the option removed when the value is not a valid quantity.
+ */
+export function deselectQuantityOptionOnBlur(input: {
+  step: BranchStep;
+  group: BranchGroup;
+  option: BranchOption;
+  raw: string;
+  prev: StepAnswers;
+}): StepAnswers {
+  const groupSelectedIds = input.prev.selected[input.group.id] ?? [];
+  if (!groupSelectedIds.includes(input.option.id)) {
+    return input.prev;
+  }
+  const limits = quantityLimitsForOption(input.option);
+  const issue = resolveQuantityInputIssue(input.raw, limits);
+  const parsed = parseQuantityInput(input.raw);
+  if (parsed !== undefined && issue === undefined) {
+    return input.prev;
+  }
+  const groupSelected = (input.prev.selected[input.group.id] ?? []).filter(
+    (id) => id !== input.option.id,
+  );
+  const selected = {
+    ...input.prev.selected,
+    [input.group.id]: groupSelected,
+  };
+  const quantities = withoutQuantityKey(input.prev.quantities, input.option.id);
+  const measures = dropOptionMeasure(input.prev.measures, input.option);
+  const next = {
+    ...withoutEscapeId(input.prev),
+    selected,
+    quantities,
+    measures,
+  };
+  return finalizeStepAnswers(
+    { groups: input.step.groups, prompt: input.step.prompt },
+    next,
   );
 }
 

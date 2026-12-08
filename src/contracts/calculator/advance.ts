@@ -97,6 +97,24 @@ export function isGroupSatisfied(
   });
 }
 
+function stepHasInvalidSelectedQuantity(
+  step: BranchStep,
+  answers: StepAnswers,
+): boolean {
+  for (const group of step.groups) {
+    for (const optionId of answers.selected[group.id] ?? []) {
+      const option = group.options.find((entry) => entry.id === optionId);
+      if (option === undefined || !isQuantityOption(option)) {
+        continue;
+      }
+      if (!quantityValueValid(answers.quantities[optionId], option)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 /**
  * Whether every required group on the step is satisfied (SPEC C4.1-5).
  *
@@ -110,6 +128,9 @@ export function isStepSatisfied(
 ): boolean {
   if (answers.escapeId !== undefined) {
     return true;
+  }
+  if (stepHasInvalidSelectedQuantity(step, answers)) {
+    return false;
   }
   if (step.requiredGroups.length === 0 && step.advance === "manual") {
     return true;

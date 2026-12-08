@@ -254,7 +254,7 @@ describe("summary — partitionLines", () => {
   // spec: C8-5
   it("routes all four badge kinds into offer, included and after-visit buckets", () => {
     const { index, quantityOption, partitioned } = fourBadgePartitionFixture();
-    expect(partitioned.offer.map((line) => line.label)).toEqual([
+    expect(partitioned.counting.map((line) => line.label)).toEqual([
       resolveLineLabel(quantityOption, index),
     ]);
     expect(partitioned.included.map((line) => line.badge?.variant)).toEqual([
@@ -293,6 +293,8 @@ describe("summary — computeTotal plain sum", () => {
       {
         totalLabelBg: "Total",
         emptyTotalBg: "Empty",
+        noCountingTotalBg: "Inspection",
+        hasAnySelection: true,
         labels,
       },
     );
@@ -321,6 +323,8 @@ describe("summary — computeTotal base package от", () => {
       {
         totalLabelBg: "Total",
         emptyTotalBg: "Empty",
+        noCountingTotalBg: "Inspection",
+        hasAnySelection: true,
         labels,
       },
     );
@@ -342,6 +346,8 @@ describe("summary — computeTotal base package от", () => {
       {
         totalLabelBg: "Total",
         emptyTotalBg: "Empty",
+        noCountingTotalBg: "Inspection",
+        hasAnySelection: true,
         labels,
       },
     );
@@ -429,21 +435,39 @@ describe("summary — computeTotal rounding", () => {
       {
         totalLabelBg: "Total",
         emptyTotalBg: "Empty",
+        noCountingTotalBg: "Inspection",
+        hasAnySelection: false,
         labels,
       },
     );
     expect(emptyTotal.value).toBe("Empty");
     expect(emptyTotal.value).not.toContain(labels.catalog.prefixFrom.trim());
   });
+});
 
+describe("summary — computeTotal empty states", () => {
   // spec: C8-15
-  it("shows empty total copy when no line counts", () => {
+  it("shows inspection copy when selections exist but no line counts", () => {
     const total = computeTotal([], {
       totalLabelBg: "Ориентировъчна цена",
-      emptyTotalBg: "Цената се уточнява при оглед",
+      emptyTotalBg: "Няма избор",
+      noCountingTotalBg: "Цената се уточнява при оглед",
+      hasAnySelection: true,
       labels,
     });
     expect(total.value).toBe("Цената се уточнява при оглед");
+  });
+
+  // spec: C10-9
+  it("shows no-selection copy when nothing is selected and no line counts", () => {
+    const total = computeTotal([], {
+      totalLabelBg: "Ориентировъчна цена",
+      emptyTotalBg: "Няма избор",
+      noCountingTotalBg: "Цената се уточнява при оглед",
+      hasAnySelection: false,
+      labels,
+    });
+    expect(total.value).toBe("Няма избор");
   });
 });
 
