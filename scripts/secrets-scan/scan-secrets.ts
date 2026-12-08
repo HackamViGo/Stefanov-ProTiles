@@ -43,18 +43,6 @@ const TEXT_EXTENSIONS = new Set([
   ".svg",
 ]);
 
-type AllowlistEntry = {
-  file: string;
-  line: number;
-  kind?: string;
-  note?: string;
-};
-
-type AllowlistFile = {
-  entries?: AllowlistEntry[];
-  secretAllowlist?: AllowlistEntry[];
-};
-
 /** One secret-pattern hit. */
 export type SecretFinding = {
   /** Repo-relative path. */
@@ -66,24 +54,6 @@ export type SecretFinding = {
   /** Source line text. */
   text: string;
 };
-
-function loadAllowlistKeys(repoRoot: string): Set<string> {
-  const path = join(repoRoot, "scripts", "bypass-allowlist.json");
-  if (!existsSync(path)) return new Set();
-  const parsed = JSON.parse(readFileSync(path, "utf8")) as AllowlistFile;
-  const rows = [
-    ...(parsed.secretAllowlist ?? []),
-    ...(parsed.entries ?? []).filter((e) =>
-      (e.kind ?? "").toLowerCase().includes("secret"),
-    ),
-  ];
-  const keys = new Set<string>();
-  for (const row of rows) {
-    if (!row.note || row.note.trim() === "") continue;
-    keys.add(`${row.file.replace(/\\/g, "/")}:${String(row.line)}`);
-  }
-  return keys;
-}
 
 /**
  * Lists tracked text-ish paths via `git ls-files`.
@@ -121,10 +91,9 @@ export function listTrackedTextFiles(repoRoot: string): string[] {
  * Scans tracked files for secret patterns.
  *
  * @param repoRoot - Repository root.
- * @returns Unallowlisted findings.
+ * @returns Findings (no allowlist; every hit fails).
  */
 export function scanSecrets(repoRoot: string): SecretFinding[] {
-  const allow = loadAllowlistKeys(repoRoot);
   const findings: SecretFinding[] = [];
   for (const rel of listTrackedTextFiles(repoRoot)) {
     const abs = join(repoRoot, rel);
@@ -139,8 +108,6 @@ export function scanSecrets(repoRoot: string): SecretFinding[] {
     lines.forEach((line, index) => {
       for (const pattern of PATTERNS) {
         if (!pattern.regex.test(line)) continue;
-        const key = `${rel}:${String(index + 1)}`;
-        if (allow.has(key)) continue;
         findings.push({
           file: rel,
           line: index + 1,
@@ -154,10 +121,10 @@ export function scanSecrets(repoRoot: string): SecretFinding[] {
 }
 
 /**
- * Exits non-zero when unallowlisted secrets are found.
+ * Exits non-zero when secrets are found.
  *
  * @param repoRoot - Repository root.
- * @throws When unallowlisted secret patterns are present.
+ * @throws When secret patterns are present.
  */
 export function assertNoSecrets(repoRoot: string = process.cwd()): void {
   const findings = scanSecrets(repoRoot);

@@ -1,5 +1,5 @@
 /**
- * @file docs/standards/testing.md — unit tests for Logic and audit gates.
+ * @file docs/reference/gates.md — unit tests and contracts coverage thresholds.
  */
 
 import { fileURLToPath } from "node:url";
@@ -17,24 +17,15 @@ export default defineConfig({
       reporter: ["text", "json-summary"],
       reportsDirectory: "coverage",
       include: [
-        "src/logic/**/*.ts",
-        "src/contracts/**/*.ts",
-        "scripts/check-*.ts",
-        "scripts/content-audit/*.ts",
+        "src/contracts/calculator/**",
+        "src/contracts/pricing/**",
+        "src/contracts/handoff/**",
+        "src/logic/pricing/**",
       ],
-      exclude: [
-        "**/*.d.ts",
-        "src/app/**",
-        "src/app/layout.tsx",
-        "src/app/**/page.tsx",
-        "src/app/api/**/route.ts",
-        "src/ui/**",
-        "scripts/check-tsdoc.ts",
-        "scripts/check-next-typescript.ts",
-        "scripts/content-audit/run-localize.ts",
-        "scripts/content-audit/scanContentArchitecture.ts",
-        "scripts/content-audit/scanContentReferences.ts",
-      ],
+      thresholds: {
+        lines: 85,
+        branches: 80,
+      },
     },
   },
 });

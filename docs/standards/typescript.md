@@ -13,7 +13,7 @@ related:
 ## TypeScript strictness
 
 The repository uses one root `tsconfig.json` for the editor,
-`pnpm run lint:types`, and `check:light`.
+`pnpm run lint:types`, and `check:commit`.
 
 ## Compiler flags
 
@@ -31,19 +31,17 @@ The repository uses one root `tsconfig.json` for the editor,
   revisit only after a typing incident.
 
 Generated Next route types under `.next/types` and `.next/dev/types` are
-included so plain `tsc` sees route helpers. The gate runner clears `.next` only
-in the **build** step (`pnpm run build` / tier 2), not before every `tsc`. Keep
-a prior local `next build` or `next dev` so `.next/types` exist when you run
-`lint:types` alone; tier 2 always rebuilds from a clean `.next`.
+included so plain `tsc` sees route helpers. `pnpm run build` (in `check:ci`)
+clears `.next` before the production compile, not before every `tsc`. Keep a
+prior local `next build` or `next dev` so `.next/types` exist when you run
+`lint:types` alone.
 
-## Three type-check layers
+## Type-check layers
 
 1. **ESLint** `strictTypeChecked` on `src/**`, `scripts/**/*.ts`, `tests/**`,
    root `*.config.ts` (not generated `.next` types).
-2. **Plain `tsc --noEmit`** on the same `include` list.
-3. **`pnpm run check:next-typescript`** — Next plugin diagnostics
-   `71001`–`71011` (e.g. client entry serializable props when props use inline
-   type literals).
+2. **Plain `tsc --noEmit`** on the same `include` list (`lint:types` /
+   `check:commit`).
 
 Production **`next build`** type-checks app sources and does not set
 `typescript.ignoreBuildErrors`.

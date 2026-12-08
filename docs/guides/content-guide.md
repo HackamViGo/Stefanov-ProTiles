@@ -34,10 +34,9 @@ Layout: **nine folders** (`site/` + eight main routes) per
 2. **Keep the JSON shape** — missing keys or empty required strings cause
    loaders to throw when the site builds or loads.
 3. After substantive edits, run from the repo root:
-   - `pnpm run audit:localize` (optionally
-     `pnpm run audit:localize -- --scope=<route>`)
-   - Spot-check in `pnpm dev`. Before merge, developers run `pnpm run check`
-     (see [contributing.md](../standards/contributing.md)).
+   - Spot-check in `pnpm dev` (loaders throw on bad JSON).
+   - Before merge, developers run `pnpm run check:push` (see
+     [contributing.md](../standards/contributing.md)).
 4. **Phone and email on `/contacts`** come from environment variables
    ([setup.md](../runbooks/setup.md)), not from JSON. Labels for those fields
    are in `content/contacts/contacts.json`.

@@ -1,27 +1,39 @@
-# Dependencies and build output
+# WHY: dependencies are not formatted.
 node_modules
+# WHY: Next build output.
 .next
+# WHY: compiled output.
 dist
+# WHY: vitest coverage HTML.
 coverage
+# WHY: Playwright output.
 test-results
 playwright-report
 
-# Lockfile and Next generated types
+# WHY: lockfile is machine-owned; formatting fights merge tools.
 pnpm-lock.yaml
+# WHY: Next-generated types; regenerated on install/build.
 next-env.d.ts
 
-# Scratch and agent task trees
+# WHY: disposable agent task sandboxes.
 .scratch
 
-# Large or generated trees
+# WHY: large static assets; Prettier does not apply to images/fonts.
 public
+# WHY: temporary gate/run artefacts.
 .tmp
+# WHY: owner IDE rules; not application source.
 .cursor/rules
+# WHY: local agent memory dumps.
 .cursor/memory
+# WHY: local planning scratch.
 .cursor/plans
+# WHY: local MCP config.
 .cursor/mcp.json
+# WHY: agent runtime tree.
 .agent
+# WHY: local owner notes.
 .USER
 
-# ESLint cache
+# WHY: eslint cache is binary-ish and regenerated.
 .eslintcache

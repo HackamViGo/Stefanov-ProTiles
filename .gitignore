@@ -25,6 +25,7 @@ skills-lock.json
 .agent/
 .agents/
 .cursor/*
+!.cursor/agents/
 !.cursor/hooks.json
 !.cursor/hooks/
 !.cursor/skills/
@@ -35,7 +36,7 @@ skills-lock.json
 .scratch/
 .tmp/
 .artefacts/
-reports/
+/reports/
 
 # Archive not indexed
 docs/plan/archive/

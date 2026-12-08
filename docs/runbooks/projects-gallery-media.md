@@ -60,7 +60,7 @@ edge-cached static HTML.
    **first file in locale-sorted filename order** is the cover.
 6. **Other frames:** any `*.avif` names; sorted by filename for masonry order.
    Non-AVIF files in the folder are ignored.
-7. **Verify:** `pnpm dev` → `/projects` and `/projects/<slug>`; `pnpm run check`
+7. **Verify:** `pnpm dev` → `/projects` and `/projects/<slug>`; `pnpm run check:push`
    before merge.
 
 Do **not** add a new top-level marketing route for a collection — only
@@ -124,7 +124,7 @@ folders exist.
 | ---------- | ------------------------------------------------------------------------------------ |
 | JSON shape | `pnpm exec vitest run tests/logic/parseProjectsManifest.test.ts`                     |
 | Loader     | `pnpm exec vitest run tests/logic/loadProjectsPageGallery.test.ts`                   |
-| Full gate  | `pnpm run check`                                                                     |
+| Full gate  | `pnpm run check:push`                                                                |
 | Manual     | Desktop hover strip, touch two-tap, `/projects/<slug>` back/forward, lightbox Escape |
 
 ---

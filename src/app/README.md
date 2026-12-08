@@ -10,6 +10,5 @@
   `content/x/*.json`; detail routes use `[slug]` under their slug.
 - **Trap:** CSP is a per-request nonce set in `src/proxy.ts`; inline scripts
   need the nonce (see ARCHITECTURE.md Rendering and CSP).
-- **Tests:** `pnpm run check:app-routes`,
-  `pnpm exec vitest run tests/gates/appRoutesContract.test.ts`,
-  `pnpm run test:e2e` (needs build).
+- **Tests:** `pnpm run lint:cruise`, `pnpm run test:e2e` (needs `pnpm run build`;
+  CI via `check:ci`).

@@ -25,7 +25,7 @@ When the owner asks to add a new public route slug (one of the page domains).
 2. Add Data under `content/<slug>/` and a Logic `load*Page` + template/page seam
    per ARCHITECTURE.md.
 3. Update GLOSSARY-MAP.md / navigation content as needed.
-4. Run `pnpm run check`.
+4. Run `pnpm run check:push` (or `pnpm run check:ci` before release).
 
 ## Done when
 

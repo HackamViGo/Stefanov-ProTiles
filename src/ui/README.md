@@ -7,7 +7,7 @@
 - **Key files:** `components/` (atoms → templates), `hooks/` (client behavior by
   slug/`site`/`shared`), `CSS/` (sole CSS root: `globals.css`, `tokens/`,
   `site/`).
-- **Tests:** `pnpm exec vitest run tests/ui tests/hooks`,
-  `pnpm run audit:design-tokens`, `pnpm run test:e2e` (needs build).
+- **Tests:** `pnpm exec vitest run tests/ui tests/hooks`, `pnpm run lint:style`,
+  `pnpm run test:e2e` (needs `pnpm run build`; CI via `check:ci`).
 
 <!-- /brief -->

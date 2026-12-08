@@ -12,7 +12,7 @@ description: >-
 Data (`content/`) → Logic (`src/logic`) → page → template → organism → molecule → atom.
 UI imports `src/contracts` only. Layer and import rules:
 [ARCHITECTURE.md](../../../ARCHITECTURE.md). Size caps:
-[docs/standards/eslint-size-limits.md](../../../docs/standards/eslint-size-limits.md).
+[docs/reference/gates.md](../../../docs/reference/gates.md) section 3.
 Look and inventory: [DESIGN-SYSTEM.md](../../../DESIGN-SYSTEM.md).
 
 Read-only patterns: `assets/blueprint/` (never compiled or imported by product code).
@@ -67,12 +67,12 @@ the user agrees.
 
 Run from the repo root.
 
-| Script                                                  | When                                                  |
-| ------------------------------------------------------- | ----------------------------------------------------- |
-| `.cursor/skills/frontend/scripts/find-existing.sh`      | Before adding UI; locate real atoms/CSS/loaders/Data  |
-| `.cursor/skills/frontend/scripts/check-structure.sh`    | Start of write or audit                               |
-| `.cursor/skills/frontend/scripts/scan-red-flags.sh`     | During audit, and before the last todo                |
-| `.cursor/skills/frontend/scripts/run-project-verify.sh` | Last automated step (`pnpm run check` when it exists) |
+| Script                                                  | When                                                         |
+| ------------------------------------------------------- | ------------------------------------------------------------ |
+| `.cursor/skills/frontend/scripts/find-existing.sh`      | Before adding UI; locate real atoms/CSS/loaders/Data         |
+| `.cursor/skills/frontend/scripts/check-structure.sh`    | Start of write or audit                                      |
+| `.cursor/skills/frontend/scripts/scan-red-flags.sh`     | During audit, and before the last todo                       |
+| `.cursor/skills/frontend/scripts/run-project-verify.sh` | Last automated step (`pnpm run check:commit` when it exists) |
 
 A green script run is not evidence about appearance.
 

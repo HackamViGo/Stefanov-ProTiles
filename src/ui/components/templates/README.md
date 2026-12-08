@@ -9,9 +9,9 @@
 - **Trap:** choose the folder by which routes render the template (one URL →
   `<slug>/`, every route → `site/`), not by where its JSON lives.
 - **Trap:** ESLint size caps: see
-  [eslint-size-limits.md](../../../../docs/standards/eslint-size-limits.md).
+  `eslint.config.mjs`.
   Each `app/**/page.tsx` renders exactly one template.
-- **Tests:** `pnpm run check:template-routes`, `pnpm exec vitest run tests/ui`.
+- **Tests:** `pnpm run lint:cruise`, `pnpm exec vitest run tests/ui`.
 
 <!-- /brief -->
 

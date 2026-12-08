@@ -20,7 +20,7 @@ content/*.json  →  src/logic/loadXPage  →  page.tsx  →  XPageTemplate  →
 
 ## Test
 
-Above the page limit in `docs/standards/eslint-size-limits.md`? Something is in the wrong place.
+Above the function limits in `docs/reference/gates.md` section 3? Something is in the wrong place.
 
 ## Bans / red flags
 
@@ -32,5 +32,5 @@ Above the page limit in `docs/standards/eslint-size-limits.md`? Something is in 
 
 ## Where
 
-`src/app/`. Imports and Logic / Data / hooks: `ARCHITECTURE.md`. Size:
-`docs/standards/eslint-size-limits.md`.
+`src/app/`. Imports and Logic / Data / hooks: `ARCHITECTURE.md`. Function limits:
+`docs/reference/gates.md` section 3.

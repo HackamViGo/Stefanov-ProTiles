@@ -68,6 +68,6 @@ They use classes whose rules call `var(--color-…)` or another semantic token.
 
 ## Checks
 
-After a token edit run `pnpm run audit:design-tokens`. The gate fails on unused
-tokens, near-duplicate roles, and tier leaks (a site sheet reading a primitive
-or a raw colour).
+After a token edit run `pnpm run lint:style` and spot-check pages for unused
+selectors, near-duplicate roles, and tier leaks (a site sheet reading a
+primitive or a raw colour).

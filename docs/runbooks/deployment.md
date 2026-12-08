@@ -16,19 +16,19 @@ related:
 ## What the repository documents
 
 - **Build:** `pnpm run build` runs `rm -rf .next && next build`.
-- **Quality gate before merge (local):** `pnpm run check` = gate runner tier 2
-  (all checks, frontmatter, audits, one clean `build`, e2e) (see
-  [contributing.md](../standards/contributing.md) and Husky in
+- **Quality gate before merge (local):** `pnpm run check:ci` (`check:push`,
+  clean `build`, Playwright) or at minimum `pnpm run check:push` on the branch
+  (see [contributing.md](../standards/contributing.md) and Husky in
   [setup.md](setup.md)).
 - **Planned hosting:** Decision **D1 — Vercel** (see archived checklist). Domain
   (**D2**) and dev/preview/prod layout (**D4**) — GitHub Issues.
 
 **CI:** GitHub Actions workflow `.github/workflows/quality-gate.yml` runs
-`pnpm run check` on push/PR (no secrets required, see [setup.md](setup.md)).
+`pnpm run check:ci` on push/PR (no secrets required, see [setup.md](setup.md)).
 
 **Vercel** is locked to `pnpm run build` via root `vercel.json`
 (`buildCommand`). Quality parity is CI + local Husky — never point Vercel at
-`pnpm run check` (kb:bf588f59-02af-4fc7-8ba0-8f797a199ba0).
+`check:push` or `check:ci` (kb:bf588f59-02af-4fc7-8ba0-8f797a199ba0).
 
 **Vercel:** enable Corepack for `pnpm@12.18.0`; Node **26.x** per
 `engines.node`.
@@ -57,7 +57,7 @@ this repository today**).
 
 Use this until a host-specific runbook exists:
 
-1. Merge only after `pnpm run check` passes on the release branch.
+1. Merge only after `pnpm run check:ci` passes on the release branch.
 2. Set or verify production env vars (`INQUIRY_WEBHOOK_URL`, public contact
    vars).
 3. Trigger the host’s production deploy from the chosen branch (convention not

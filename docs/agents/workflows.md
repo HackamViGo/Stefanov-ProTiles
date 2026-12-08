@@ -1,74 +1,42 @@
-# Agent skill workflows
+---
+kind: standard
+id: workflows
+title: "Agent workflows and gates"
+status: active
+created: 2026-11-04
+updated: 2026-12-08
+owner: human
+---
 
-How Cursor agents should combine **tracked policy** (`AGENTS.md`), **Matt
-Pocock skills** (`.agents/skills/`, local), and **repo-only Cursor skills**
-(`.cursor/skills/`, mostly local). Matt skills read runtime
-config from `docs/agents/*`.
+## Agent workflows and gates
 
-## Skill locations
+Tier scripts and tool names live in [gates.md](../reference/gates.md). Hooks call
+`check:commit` (pre-commit), `check:push` (pre-push), and commitlint
+(commit-msg). CI job `check` runs `check:ci`.
 
-| Tree              | Role                                                                                                | Git                        |
-| ----------------- | --------------------------------------------------------------------------------------------------- | -------------------------- |
-| `.cursor/skills/` | Active: `frontend`, `knowledge-memory-mcp`, `when-missing-stack-info`, ship (`deploy-to-vercel`, …) | Ignored except `frontend/` |
-| `.agents/skills/` | Matt factory (`to-spec`, `triage`, `implement-spec`, `code-review`, …)                              | Ignored                    |
-| `docs/agents/`    | Issue tracker, triage labels, domain consumer rules, **this file**                                  | Tracked                    |
+Local quick turn validation: `pnpm run check:stop` (changed files only).
 
-Fresh clone: read `AGENTS.md` and `docs/agents/*`; bootstrap local trees per
-`docs/runbooks/setup.md`.
+## Gate exceptions
 
-## Gates (canonical)
+JSON configs cannot carry inline comments. Each `ignore` in `.jscpd.json` is
+listed here with its reason:
 
-| Moment                            | Command                                   |
-| --------------------------------- | ----------------------------------------- |
-| Claim work complete / merge / PR  | `pnpm run check` (tier 2)                 |
-| `git commit` (Husky)              | `pnpm run check:pre-commit` (fast static) |
-| `git push` (Husky)                | `pnpm run check`                          |
-| Staged-only (not the commit hook) | `pnpm run check:commit` (tier 1)          |
-
-Do not claim tier 2 success after `pnpm test` alone. `architecture.mdc` and
-older blueprint text may be wrong about pre-commit — **`AGENTS.md` wins**.
-
-## Choose a workflow
-
-**Precedence:** explicit user message → `AGENTS.md` → skills → defaults.
-
-| Situation                                                      | Workflow                                                                     |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Bug, failing test, unexpected behavior                         | `.agents` `diagnosing-bugs`                                                  |
-| New feature, UI, or behavior without approved spec             | Matt: `grill-with-docs` → `to-spec` → `to-tickets` → implement               |
-| Spec + tickets already in GitHub                               | `.agents` `implement` / `implement-spec`                                     |
-| User invokes factory slash skills (`/to-spec`, chief-of-staff) | Matt: `to-spec` → `to-tickets` → `implement-spec`                            |
-| Product UI in this repo                                        | After spec: `.cursor/skills/frontend`                                        |
-| Gate/README trap during a task                                 | `.cursor` `knowledge-memory-mcp`                                             |
-| Deploy / Vercel / ship                                         | `.cursor` `deploy-to-vercel`; finish with `pnpm run check`                   |
-| PR body                                                        | User git rules (`gh pr create` HEREDOC); `.agents/pr` is optional shape only |
-| Stack version unknown                                          | `.cursor` `when-missing-stack-info` before guessing                          |
-
-### TDD and debug
-
-- **`tdd`** via `.agents` `implement` / `implement-spec`.
-- Do not load archived `debugging/` or `plan/` skills from
-  `_archive-superpowers-matt-duplicates/`.
-
-### Domain and ADRs
-
-- **Glossary:** `GLOSSARY.md` (dictionary) + `GLOSSARY-MAP.md` (jargon →
-  code).
-- **ADRs:** `docs/adrs/ADR-NNNN-*.md`. Layer truth: `ARCHITECTURE.md`. See
-  `docs/agents/domain.md`.
-
-## Out of scope in this repo
-
-- **`.agents/setup-pre-commit`:** generic Husky/npm template — conflicts with
-  existing `scripts/gates/` and `pnpm run check:pre-commit`. Use
-  `docs/standards/contributing.md` instead.
-- **`.agents/git-guardrails-claude-code`:** Claude Code only; Cursor uses ship
-  hooks and `AGENTS.md` safeguards.
-
-## Completion checklist
-
-Before saying work is ready to merge or ship:
-
-1. Run the command that proves the claim (see Gates above).
-2. For integration claims, run **`pnpm run check`**.
-3. Commit only when the user asks; hooks run `check:pre-commit` on commit.
+| Pattern                | WHY                                                                |
+| ---------------------- | ------------------------------------------------------------------ |
+| `**/node_modules/**`   | Third-party code; duplication is upstream.                         |
+| `**/.next/**`          | Next build output; regenerated every build.                        |
+| `**/coverage/**`       | Vitest HTML coverage; not hand-authored source.                    |
+| `**/.tmp/**`           | Disposable gate/run artefacts.                                     |
+| `**/.cursor/rules/**`  | Cursor rule prose; not product TypeScript/CSS.                     |
+| `**/.cursor/skills/**` | Agent skill copies; not product source.                            |
+| `**/.cursor/memory/**` | Local agent memory dumps.                                          |
+| `**/.cursor/plans/**`  | Local planning scratch.                                            |
+| `**/.cursor/mcp.json`  | Local MCP wiring file.                                             |
+| `**/.agent/**`         | Agent runtime tree.                                                |
+| `**/.agents/**`        | Secondary agent metadata tree.                                     |
+| `**/.scratch/**`       | Disposable task sandboxes.                                         |
+| `**/.artefacts/**`     | Artefact tree; outside jscpd `pattern` (`*.{ts,tsx,js,mjs,css}`).  |
+| `**/docs/**`           | Standards repeat phrases by design; jscpd targets code.            |
+| `**/public/**`         | Static assets; no TypeScript duplication signal.                   |
+| `**/content/**`        | JSON-only data; outside jscpd `pattern` (`*.{ts,tsx,js,mjs,css}`). |
+| `**/.USER/**`          | Owner-local notes; never shipped.                                  |

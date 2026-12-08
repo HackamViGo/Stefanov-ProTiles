@@ -9,6 +9,6 @@
   tier-2 scan (kb:8c7d34c2-b9a4-435d-a108-50dc205ca90b)
 - **Incident:** jscpd CLI bootstrap clone with editorconfig/actionlint →
   `runCheckMain`/`invokeIfCli` (kb:0764b05f-dace-45c4-86d4-e3ed69d6cc78)
-- **Tests:** `pnpm exec vitest run tests/gates/secretsScan.test.ts`
+- **Tests:** `pnpm run lint:secrets` (also in `check:commit`)
 
 <!-- /brief -->

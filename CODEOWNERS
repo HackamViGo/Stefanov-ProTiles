@@ -1,35 +1,36 @@
 # Protected files. Any PR touching these needs approval from the owner.
+# Mirrors docs/reference/gates.md section 5 (gate files and owner documents).
 # Replace @HackamViGo if the owner account changes.
 
-# CI and git hooks
+# CI, git hooks and agent hooks
 /.github/                          @HackamViGo
 /.husky/                           @HackamViGo
-/.cursor/hooks.json                @HackamViGo
-/.cursor/rules/                    @HackamViGo
-/scripts/cursor-hooks/             @HackamViGo
+/.cursor/                          @HackamViGo
+/.claude/                          @HackamViGo
+/.cursorrules                      @HackamViGo
 
-# Gate runner, registry and checks
-/scripts/gates/                    @HackamViGo
-/scripts/github-protection/        @HackamViGo
-/scripts/secrets-scan/             @HackamViGo
-/scripts/check-*.ts                @HackamViGo
-/scripts/bypass-allowlist.json     @HackamViGo
-/tests/gates/                      @HackamViGo
+# Custom checks and their tests
+/scripts/checks/                   @HackamViGo
+/tests/checks/                     @HackamViGo
 
-# Linter, formatter and policy config
+# Linter, formatter, test and policy config
 /eslint.config.mjs                 @HackamViGo
+/.dependency-cruiser.cjs           @HackamViGo
+/vitest.config.ts                  @HackamViGo
+/playwright.config.ts              @HackamViGo
 /stylelint.config.mjs              @HackamViGo
 /knip.jsonc                        @HackamViGo
 /.jscpd.json                       @HackamViGo
 /.markdownlint.json                @HackamViGo
+/.markdownlint-cli2.jsonc          @HackamViGo
 /.markdownlintignore               @HackamViGo
 /.prettierrc.json                  @HackamViGo
 /.prettierignore                   @HackamViGo
-/.dependency-cruiser.cjs           @HackamViGo
 /commitlint.config.mjs             @HackamViGo
 /coverage-policy.json              @HackamViGo
 /tsconfig.json                     @HackamViGo
 /.editorconfig                     @HackamViGo
+/CODEOWNERS                        @HackamViGo
 
 # Build, deploy and dependencies
 /vercel.json                       @HackamViGo
@@ -37,7 +38,14 @@
 /pnpm-lock.yaml                    @HackamViGo
 /pnpm-workspace.yaml               @HackamViGo
 
-# Agent instructions
+# Owner documents
+/SPEC.md                           @HackamViGo
 /AGENTS.md                         @HackamViGo
+/CLAUDE.md                         @HackamViGo
 /OWNERS.md                         @HackamViGo
 /SECURITY.md                       @HackamViGo
+/docs/reference/*-spec.md          @HackamViGo
+/docs/reference/gates.md           @HackamViGo
+/docs/adrs/                        @HackamViGo
+/docs/agents/lead-agent.md         @HackamViGo
+/docs/agents/task-template.md      @HackamViGo

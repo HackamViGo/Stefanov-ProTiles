@@ -13,7 +13,7 @@ exploring the codebase.
   `ADR-0006-knowledge-memory-protocol.md`). Deprecated ADR-0001…0005 live under
   [`docs/adrs/archive/`](../adrs/archive/). Layer and product rules:
   [ARCHITECTURE.md](../../ARCHITECTURE.md). Size caps:
-  [eslint-size-limits.md](../standards/eslint-size-limits.md).
+  `eslint.config.mjs`.
 
 ## File structure
 

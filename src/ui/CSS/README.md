@@ -9,11 +9,11 @@
   `--primitive-*`.
 - **Trap:** no `.ts` or `.tsx` files under `CSS/`; this is the only PascalCase
   folder under `src/`.
-- **Trap:** unused selectors fail `lint:css-unused`; remove the CSS when you
-  delete the component.
+- **Trap:** remove unused selectors when you delete a component; stylelint runs
+  in `check:commit`.
 - **Incident:** jscpd calculator/inquiry CSS chrome clones → shared selector
   groups (kb:8777104c-6668-4d7e-82b1-64068a263919)
 - **Incident:** jscpd serif italic clone quote ↔ mid-prompt in
   `site/sections.css` → shared selector list
   (kb:830670d6-2241-4e09-af0e-cc0a023ffcd1)
-- **Tests:** `pnpm run lint:css`, `pnpm run audit:design-tokens`.
+- **Tests:** `pnpm run lint:style`.

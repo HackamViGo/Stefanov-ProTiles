@@ -7,8 +7,8 @@
 - **Key files:** `ADR-0001-*.md` … `ADR-0005-*.md`.
 - **Trap:** Current rules live in [ARCHITECTURE.md](../../../ARCHITECTURE.md)
   and active [ADR-0006](../ADR-0006-knowledge-memory-protocol.md). Size caps:
-  [eslint-size-limits.md](../../standards/eslint-size-limits.md).
-- **Tests:** `pnpm run check:frontmatter`, `pnpm run lint:md`.
+  `eslint.config.mjs`.
+- **Tests:** `pnpm run lint:frontmatter`, `pnpm run lint:md`.
 
 <!-- /brief -->
 

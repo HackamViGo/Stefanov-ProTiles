@@ -1,5 +1,5 @@
 /**
- * @file TREE.md — single import-boundary config (replaces legacy .dependency-cruiser.mjs).
+ * @file Import-boundary config for dependency-cruiser (see docs/reference/gates.md).
  * Paths align with project.config.json; extra rules cover app/actions, contracts, and data I/O.
  */
 
@@ -34,17 +34,21 @@ module.exports = {
       from: {
         orphan: true,
         pathNot: [
+          // WHY: dotfile configs (.dependency-cruiser.cjs, …) are read by tools, not imported.
           "(^|/)\\.[^/]+\\.(js|cjs|mjs|ts|json)$",
+          // WHY: type declarations are picked up by tsc, not imported.
           "\\.d\\.ts$",
+          // WHY: tsconfig is read by tsc, not imported.
           "(^|/)tsconfig\\.json$",
+          // WHY: tool configs (eslint, vitest, next, …) are loaded by their tools.
           "\\.config\\.(js|cjs|mjs|ts)$",
+          // WHY: Next.js app/ entries are wired by the framework, not TS import graph.
           "^src/app/",
-          "^src/contracts/",
-          // ARCH-001 expansion: Playwright entry specs and CLI stop helper.
+          // WHY: Playwright specs are run by the runner, not imported from application code.
           "^tests/e2e/",
+          // WHY: Local dev helper invoked by package scripts only.
           "^scripts/stop-dev\\.mjs$",
-          "^scripts/check-hooks-untouched\\.mjs$",
-          "^scripts/agent-archive-task\\.mjs$",
+          // WHY: Agent skill blueprints are read by humans/agents, not compiled into src/.
           "^\\.cursor/skills/frontend/assets/blueprint/",
         ],
       },
@@ -53,42 +57,63 @@ module.exports = {
 
     // ── Direction inside UI (Atomic Design) ──────────────────
     {
-      name: "atoms-no-upward",
+      name: "atom-imports-no-component",
       severity: SEV,
-      comment: "An atom does not import other levels.",
+      comment:
+        "Files in atoms/ import no file in atoms/, molecules/, organisms/ or templates/.",
       from: { path: "^src/ui/components/atoms" },
-      to: { path: "^src/ui/components/(molecules|organisms|templates)" },
-    },
-    {
-      name: "molecules-no-upward",
-      severity: SEV,
-      comment:
-        "A molecule uses only atoms (and sibling molecules in the same folder).",
-      from: { path: "^src/ui/components/molecules" },
-      to: { path: "^src/ui/components/(organisms|templates)" },
-    },
-    // Same-domain folder is one segment under molecules/ (e.g. calculator/). The rule uses
-    // dependency-cruiser group matching: captures in from.path are substituted into to.path
-    // and to.pathNot ($1 = that folder name). This is not a JavaScript RegExp backreference;
-    // see matchers.mjs replaceGroupPlaceholders in dependency-cruiser.
-    {
-      name: "molecules-no-cross-folder",
-      severity: SEV,
-      comment:
-        "A molecule does not import molecules from another domain folder. $1 in to.path/to.pathNot is filled from the from.path capture group (see dependency-cruiser group matching; not JavaScript RegExp \\1).",
-      from: { path: "^src/ui/components/molecules/([^/]+)/" },
       to: {
-        path: "^src/ui/components/molecules/([^/]+)/",
-        pathNot: "^src/ui/components/molecules/$1/",
+        path: "^src/ui/components/(atoms|molecules|organisms|templates)",
       },
     },
     {
-      name: "calculator-molecules-no-molecule-tsx",
+      name: "molecule-imports-atoms-only",
+      severity: SEV,
+      comment: "A molecule imports atoms, never another molecule.",
+      from: {
+        path: "^src/ui/components/molecules",
+        pathNot: [
+          "^src/ui/components/molecules/projects/ProjectMasonryOverlay\\.tsx$",
+          "^src/ui/components/molecules/projects/ProjectGalleryAccordion\\.tsx$",
+        ],
+      },
+      to: { path: "^src/ui/components/molecules" },
+    },
+    {
+      name: "issue-76-project-masonry-overlay-to-project-masonry-tile",
       severity: SEV,
       comment:
-        "A calculator molecule does not import another molecule component. Shared .ts helpers in the same folder stay allowed. The organism composes molecules.",
-      from: { path: "^src/ui/components/molecules/calculator/" },
-      to: { path: "^src/ui/components/molecules/calculator/.+\\.tsx$" },
+        "WHY: GitHub issue #76 — only ProjectMasonryOverlay→ProjectMasonryTile until refactor (C2-1).",
+      from: {
+        path: "^src/ui/components/molecules/projects/ProjectMasonryOverlay\\.tsx$",
+      },
+      to: {
+        path: "^src/ui/components/molecules/",
+        pathNot:
+          "^src/ui/components/molecules/projects/ProjectMasonryTile\\.tsx$",
+      },
+    },
+    {
+      name: "issue-76-project-gallery-accordion-to-project-accordion-strip",
+      severity: SEV,
+      comment:
+        "WHY: GitHub issue #76 — only ProjectGalleryAccordion→ProjectAccordionStrip until refactor (C2-1).",
+      from: {
+        path: "^src/ui/components/molecules/projects/ProjectGalleryAccordion\\.tsx$",
+      },
+      to: {
+        path: "^src/ui/components/molecules/",
+        pathNot:
+          "^src/ui/components/molecules/projects/ProjectAccordionStrip\\.tsx$",
+      },
+    },
+    {
+      name: "molecule-imports-no-organisms-or-templates",
+      severity: SEV,
+      comment:
+        "A molecule never imports an organism or a template (including issue #76 files).",
+      from: { path: "^src/ui/components/molecules" },
+      to: { path: "^src/ui/components/(organisms|templates)" },
     },
     {
       name: "organisms-no-upward",
@@ -98,18 +123,20 @@ module.exports = {
       to: { path: "^src/ui/components/templates" },
     },
     {
-      name: "organisms-no-organism",
+      name: "organism-no-organism",
       severity: SEV,
-      comment: "An organism uses atoms and molecules, not other organisms.",
+      comment:
+        "An organism imports molecules and atoms, never another organism or a template.",
       from: { path: "^src/ui/components/organisms" },
-      to: { path: "^src/ui/components/organisms/" },
+      to: { path: "^src/ui/components/(organisms|templates)" },
     },
     {
-      name: "templates-no-template-tsx",
+      name: "template-composes-organisms",
       severity: SEV,
-      comment: "Templates do not import other template components.",
+      comment:
+        "A template imports organisms, molecules and atoms, never another template.",
       from: { path: "^src/ui/components/templates" },
-      to: { path: "^src/ui/components/templates/.+\\.tsx$" },
+      to: { path: "^src/ui/components/templates/.+" },
     },
     {
       name: "templates-no-organism-type-files",
@@ -139,7 +166,7 @@ module.exports = {
 
     // ── UI ↔ Logic ↔ Data ──────────────────────────────────
     {
-      name: "ui-no-logic",
+      name: "ui-imports-contracts-only",
       severity: SEV,
       comment:
         "UI does not call Logic. Data arrives via props, contracts, or server actions.",
@@ -184,10 +211,12 @@ module.exports = {
     {
       name: "logic-no-react",
       severity: SEV,
-      comment: "Logic is plain TypeScript, without React or Next UI.",
+      comment:
+        "Logic is plain TypeScript, without React or Next UI (type-only imports from next are ok).",
       from: { path: "^src/logic" },
       to: {
         path: "(^|node_modules/)(react|react-dom|next)(/|$)",
+        dependencyTypesNot: ["type-only"],
       },
     },
     {
@@ -286,7 +315,11 @@ module.exports = {
       severity: SEV,
       comment:
         ".cursor/ is agent tooling (skills, blueprints, rules, hooks, memory). Project code never imports it; blueprints there are read-only for agents and never compiled into the project.",
-      from: { path: "^(src|tests|scripts|content)/|^[^/]+\\.config\\.ts$" },
+      from: {
+        path: "^(src|tests|scripts|content)/|^[^/]+\\.config\\.ts$",
+        // WHY: gate-adr reads the protected-path list from .cursor/hooks/lib/rules.mjs (C2-8).
+        pathNot: "^scripts/checks/gate-adr\\.ts$",
+      },
       to: { path: "^\\.cursor/" },
     },
     {
@@ -297,16 +330,58 @@ module.exports = {
       from: { pathNot: "^tests/" },
       to: { path: "^tests/helpers/tempDir" },
     },
+    {
+      name: "hooks-import-no-component",
+      severity: SEV,
+      comment:
+        "src/ui/hooks imports no React components (C2-3: hooks are React state only).",
+      from: { path: "^src/ui/hooks" },
+      to: { path: "^src/ui/components" },
+    },
+    {
+      name: "contracts-pure",
+      severity: SEV,
+      comment: "src/contracts imports neither src/ui nor src/logic.",
+      from: { path: "^src/contracts" },
+      to: { path: "^src/(ui|logic)" },
+    },
+    {
+      name: "quantity-input-only-in-quantity-card",
+      severity: SEV,
+      comment: "Only QuantityCard imports QuantityInput (C2-7).",
+      from: {
+        path: "^src/",
+        pathNot: "src/ui/components/molecules/QuantityCard\\.tsx$",
+      },
+      to: { path: "QuantityInput" },
+    },
+    {
+      name: "contacts-no-calculator",
+      severity: SEV,
+      comment:
+        "<contacts> code imports nothing from calculator contracts (K1-2).",
+      from: {
+        path: "^src/(app/contacts|logic/contacts|contracts/contacts|ui/components/.*/contacts)",
+      },
+      to: { path: "^src/contracts/calculator" },
+    },
+    {
+      name: "not-to-dev-dependency",
+      severity: SEV,
+      comment:
+        "Production code must not import npm devDependencies. WHY: only src/ is checked; scripts/ and tests/ may use devDependencies.",
+      from: { path: "^src/" },
+      to: { dependencyTypes: ["npm-dev"] },
+    },
   ],
 
   options: {
-    // ARCH-001 (revision 3): expand graph beyond src/ to tests/, scripts/, and
-    // root *.config.ts so tooling/tests cannot silently bypass layer rules.
-    // content/ and fs/path stay so data/IO rules can match.
-    // .cursor/ stays so the no-imports-from-cursor rule can see edges into it;
-    // nothing starts a scan there, so it never becomes an orphan.
+    // WHY: Cruise tests/, scripts/, and root *.config.ts so layer rules apply to
+    // tooling, not only src/. content/ and fs/path stay for data/IO rules.
+    // .cursor/ stays so no-imports-from-cursor can see edges into agent assets;
+    // nothing starts a scan there, so those files never become orphans.
     includeOnly:
-      "^(src/|tests/|scripts/|content/|\\.cursor/|[^/]+\\.config\\.ts$|(node:)?(fs|path)(/|$))",
+      "^(src/|tests/|scripts/|content/|\\.cursor/|node_modules/|[^/]+\\.config\\.ts$|(node:)?(fs|path)(/|$))",
     doNotFollow: { path: "node_modules" },
     tsPreCompilationDeps: true,
     tsConfig: { fileName: "tsconfig.json" },

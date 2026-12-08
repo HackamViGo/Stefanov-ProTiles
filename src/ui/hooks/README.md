@@ -10,7 +10,7 @@
 - **Trap:** the theme boot script runs under the CSP nonce; changes there need
   the e2e theme/hydration specs.
 - **Trap:** ESLint size caps: see
-  [eslint-size-limits.md](../../../docs/standards/eslint-size-limits.md). No
+  `eslint.config.mjs`. No
   barrel `index.ts`.
 - **Tests:** `pnpm exec vitest run tests/hooks tests/ui`, `pnpm run test:e2e`
   (needs build).

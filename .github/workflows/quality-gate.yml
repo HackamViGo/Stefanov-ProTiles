@@ -39,7 +39,5 @@ jobs:
       - name: Install Playwright (Chromium)
         run: pnpm run test:e2e:install
 
-      - name: Quality gate (tier 2)
-        env:
-          CI: "true"
-        run: pnpm run check
+      - name: check
+        run: pnpm run check:ci

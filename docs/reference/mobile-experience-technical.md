@@ -203,7 +203,7 @@ repo:
 
 - `tests/e2e/theme-and-mobile-hydration.spec.ts` (390×844 nav/theme)
 - `tests/e2e/calculator-conformance.spec.ts` (390 + 1440, overflow)
-- Design tokens / contrast via semantic tokens + `pnpm run audit:design-tokens`
+- Design tokens / contrast via semantic tokens + `pnpm run lint:style`
 - Manual: axe / keyboard pass on drawer; OS reduced-motion; 320px reflow zoom
 
 When fixing a mobile defect, search knowledge memory (domain `UI`, page tags as

@@ -11,7 +11,7 @@
   no loose `*.json` at the `content/` root.
 - **Trap:** parsers throw on missing or empty required fields; match existing
   key shapes when adding fields.
-- **Tests:** `pnpm audit:localize`, `pnpm run check:content-layout`.
+- **Tests:** spot-check loaders in `pnpm dev`; before merge run `pnpm run check:push`.
 
 <!-- /brief -->
 
@@ -32,8 +32,8 @@ Cross-page reads are listed in
 ## Rules for editors and agents
 
 - Change wording here, not in `.tsx` or `src/logic/**` string literals.
-- After editing, run `pnpm audit:localize` (optionally `--scope=<route>`) and
-  `pnpm run check`.
+- After editing, run `pnpm dev` to exercise loaders, then `pnpm run check:push`
+  before merge.
 - Parsers throw on missing or empty required fields; match existing key shapes
   when adding fields.
 
@@ -145,5 +145,4 @@ Each uses the matching key in `site/page-hero.json`.
 | `loadContactsPage`         | `site/page-hero.json`, `contacts/contacts.json`                                          |
 | `loadCalculatorPage`       | `calculator/calculator-page.json`, `calculator/{branch}.json`, `site/` catalog           |
 
-Smoke: `scripts/content-audit/smokeSiteLoaders.ts` + `pnpm test:audit`. Layout
-gate: `pnpm run check:content-layout`.
+Loader errors surface when you run `pnpm dev` or `pnpm run build`.

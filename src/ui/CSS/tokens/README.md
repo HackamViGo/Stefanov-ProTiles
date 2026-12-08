@@ -8,12 +8,11 @@
   (imports the other three).
 - **Trap:** site CSS under `../site/` reads semantic tokens only; never hex
   values or `--primitive-*`.
-- **Trap:** the long token catalogue below is kept in sync by hand (see
-  `scripts/css-audit/README.md`); skip it unless you change token semantics.
+- **Trap:** the long token catalogue below is kept in sync by hand; skip it
+  unless you change token semantics.
 - **Incident:** jscpd light/dark token clones → shared
   `[data-theme]` block in `themes.css` (kb:8777104c-6668-4d7e-82b1-64068a263919)
-- **Tests:** `pnpm run audit:design-tokens`,
-  `pnpm exec vitest run tests/audit/designTokens.test.ts`.
+- **Tests:** `pnpm run lint:style`; spot-check pages after token edits.
 
 <!-- /brief -->
 
@@ -30,9 +29,6 @@ from components.
 | `scale.css`      | Spacing, text scale, calculator `--offer-width`                  |
 | `index.css`      | Imports `primitives.css`, `scale.css`, and `themes.css`          |
 
-Gate: `pnpm run audit:design-tokens` → `scripts/css-audit/` (also vitest
-`tests/audit`).
-
 ## How to change a colour
 
 1. Find the **semantic** token in the table below (e.g. `--color-accent`).
@@ -41,8 +37,7 @@ Gate: `pnpm run audit:design-tokens` → `scripts/css-audit/` (also vitest
 3. If you need a new raw swatch, add it in `primitives.css`, then alias from
    `themes.css`.
 4. Do **not** put hex or `--primitive-*` in `src/ui/CSS/site/*.css`.
-5. Run `npx vitest run tests/audit/designTokens.test.ts` and spot-check the
-   pages listed under consumers.
+5. Run `pnpm run lint:style` and spot-check the pages listed under consumers.
 
 ## Site CSS → UI owners
 

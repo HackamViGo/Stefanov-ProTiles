@@ -67,7 +67,7 @@ pnpm dev
 Production-like check:
 
 ```bash
-pnpm run check        # lint pipeline + full build
+pnpm run check:ci     # full gate: check:push + build + e2e
 ```
 
 ## Editor setup (VS Code / Cursor)
@@ -108,12 +108,9 @@ Recommended workspace settings: format on save, ESLint fixes on save,
 Tracked agent entry points: [`AGENTS.md`](../../AGENTS.md),
 [`.cursorrules`](../../.cursorrules), and architecture docs under
 `docs/adrs/` (including
-[ADR-0006](../adrs/ADR-0006-knowledge-memory-protocol.md)). Cursor **hook
-sources** (archived manifests) live under
-[`scripts/archive/cursor-hooks/`](../../scripts/archive/cursor-hooks/README.md);
-runtime hooks are tracked under `.cursor/hooks*`. Full `.cursor/skills` and
-rules stay
-local. Knowledge-memory MCP is configured in `.cursor/mcp.json`
+[ADR-0006](../adrs/ADR-0006-knowledge-memory-protocol.md)). Runtime hooks are
+tracked under `.cursor/hooks*`. Full `.cursor/skills` and rules stay local.
+Knowledge-memory MCP is configured in `.cursor/mcp.json`
 (`KNOWLEDGE_MEMORY_DIR` → `.cursor/memory`). After upgrading MemoryMCP,
 **reload/restart the MCP server in Cursor** so tools such as `list_domains` /
 `list_tags` appear. Biweekly backup:
@@ -135,17 +132,16 @@ blocked from weakening safeguards again. Keep `.USER/owner-hooks.sh` synced from
 ## Husky hooks
 
 Canonical gate commands:
-[docs/agents/workflows.md](../agents/workflows.md). After `pnpm install`, Husky
-runs `check:pre-commit` on commit and `pnpm run check` on push. Registry of what
-runs where: [`scripts/gates/README.md`](../../scripts/gates/README.md).
+[docs/agents/workflows.md](../agents/workflows.md) and
+[docs/reference/gates.md](../reference/gates.md). After `pnpm install`, Husky
+runs `pnpm run check:commit` on commit and `pnpm run check:push` on push.
 
 ## GitHub Actions
 
 Workflow
 [`.github/workflows/quality-gate.yml`](../../.github/workflows/quality-gate.yml)
-runs `pnpm run check` on push/PR to `main`/`master`. No CI secrets required for
-the assertion floor. Optional: require the **Quality gate** check in branch
-protection.
+runs `pnpm run check:ci` on push/PR to `main`/`master`. No CI secrets required.
+Optional: require the **Quality gate** check in branch protection.
 
 ## Common follow-ups
 

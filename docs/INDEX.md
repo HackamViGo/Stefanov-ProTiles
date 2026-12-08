@@ -47,14 +47,10 @@ related:
 
 ## reference/
 
-- [calculator-contact-channels.md](reference/calculator-contact-channels.md)
-- [STATE.md](reference/STATE.md) — Calculator v2 working state (wins over code).
-- [system-design.md](reference/system-design.md) — Calculator design chapters
-  synced from STATE.
-- [calculator-target-ui-rebuild.md](reference/calculator-target-ui-rebuild.md)
-  — Rebuild phases and owner-fixed component tables.
-- [calculator-ui-inventory.md](reference/calculator-ui-inventory.md)
-  — Target Atomic Design inventory for the calculator UI.
+- [price-list-spec.md](reference/price-list-spec.md)
+- [contacts-spec.md](reference/contacts-spec.md)
+- [gates.md](reference/gates.md)
+- [backlog.md](reference/backlog.md)
 - [mobile-experience-technical.md](reference/mobile-experience-technical.md)
   — Mobile rules mapped to WCAG, heuristics, Motion, Next.js.
 

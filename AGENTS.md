@@ -4,32 +4,27 @@ id: agents
 title: "Agent safeguards"
 status: active
 created: 2026-11-04
-updated: 2026-11-26
+updated: 2026-12-08
 owner: human
 related:
   - docs/runbooks/setup.md
-  - scripts/archive/cursor-hooks/README.md
 ---
 
 ## Safeguards
 
-Language, zero-warnings, and Failed Checks report shape:
-[`.cursorrules`](.cursorrules).
+Language, zero warnings and the FAILED CHECKS report shape:
+[`.cursorrules`](.cursorrules). What each gate checks:
+[`docs/reference/gates.md`](docs/reference/gates.md).
 
-Do **not** use `git commit --no-verify` or `git push --no-verify`, weaken hooks,
-add suppression comments, edit `scripts/bypass-allowlist.json`, or change gate
-thresholds unless the owner explicitly asks. New bypasses need an allowlist row
-with a **note** and owner review.
-
-Agents **must not** edit [`.cursorrules`](.cursorrules) while agent hooks are on
-(safeguard deny). Only the owner changes that file.
-
-**Test assertion floor:** `pnpm run check:test-assertion-floor` fails when
-`it(` / `expect(` counts drop vs `HEAD` for any `tests/**/*.test.ts`. There is
-no owner approve step and no hash manifest.
-
-When a gate fails, **never** edit safeguard files
-(ESLint/knip/Husky/workflows/gate scripts, allowlist) by hand. The owner may
-disable **agent** hooks (`stop hooks`) during audits; **ship** git/deploy guards
-stay on. See
-[`scripts/archive/cursor-hooks/README.md`](scripts/archive/cursor-hooks/README.md).
+- Never use `git commit --no-verify` or `git push --no-verify`. Never weaken a
+  hook, lower a threshold or a severity.
+- A deviation (a suppression, a skipped test, a weaker check) needs an inline
+  comment that says why (`ADR-0014`). A change to how the project is tested or
+  checked needs an ADR.
+- Gate files (`gates.md` section 5) are edited only in an owner-attended
+  session (`ALLOW_GATE_EDIT=1`). Owner documents (`gates.md`, "Owner
+  documents") are never edited by Cursor agents. Hooks block both.
+- A failing gate is fixed in the code, not in the gate. After three failed
+  attempts, stop and report.
+- The hooks live in `.cursor/hooks/` and `.claude/hooks/`; the shared rules are
+  `.cursor/hooks/lib/rules.mjs`.

@@ -29,5 +29,5 @@ Fails the test or crosses the boundary in `organism.md` → organism.
 
 ## Where
 
-`src/ui/components/molecules/`. Imports: `ARCHITECTURE.md`. Size:
-`docs/standards/eslint-size-limits.md`.
+`src/ui/components/molecules/`. Imports: `ARCHITECTURE.md`. Function limits:
+`docs/reference/gates.md` section 3.

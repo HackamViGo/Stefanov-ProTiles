@@ -1,7 +1,19 @@
 # Issue tracker: GitHub
 
-Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all
-operations.
+Issues and specs for this repo live as GitHub issues.
+
+## Orchestrator access (GitHub MCP)
+
+The orchestrator (Claude Code) has the GitHub MCP and no `gh` login. Where this
+file says `gh`, it uses the matching MCP tool: create issue, add labels, add
+comment, close issue, list issues, create pull request. The owner uses `gh`.
+
+The orchestrator never merges a pull request and never changes repository
+settings. Task issues are public because the repository is public: they hold
+tasks and rule IDs, never secrets.
+
+Extra label: `gate-change` marks a task that needs a change to a protected gate
+file. Only an owner-attended session works on it.
 
 ## Conventions
 
@@ -10,7 +22,9 @@ operations.
 - **Read an issue**:
   `gh issue view <number> --json number,title,body,labels,comments`.
 - **List issues**:
-  `gh issue list --state open --json number,title,body,labels,comments --jq '[.[] | {number, title, body, labels: [.labels[].name], comments: [.comments[].body]}]'`
+  `gh issue list --state open --json number,title,body,labels,comments --jq
+'[.[] | {number, title, body, labels: [.labels[].name],
+comments: [.comments[].body]}]'`
   with appropriate `--label` and `--state` filters.
 - **Make an issue a sub-issue of a parent**:
   `gh issue create --parent <parent> ...`, or
@@ -23,7 +37,9 @@ operations.
   UI-visible representation. Add an edge with
   `gh issue create --blocked-by <n>,<n> ...` or
   `gh issue edit <child> --add-blocked-by <blocker>` (`gh` 2.94+). Older `gh`:
-  `gh api --method POST repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>`,
+  `gh api --method POST
+repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by
+-F issue_id=<blocker-db-id>`,
   where `<blocker-db-id>` is the blocker's numeric **database id**
   (`gh api repos/<owner>/<repo>/issues/<n> --jq .id`, _not_ the `#number` or
   `node_id`). Where dependencies aren't available, fall back to a
@@ -63,7 +79,10 @@ the `gh pr` equivalents:
   `gh pr view <number> --comments` (off a TTY, `--comments` prints only the
   comments, not the body), and `gh pr diff <number>` for the diff.
 - **List external PRs for triage**:
-  `gh api --paginate 'repos/{owner}/{repo}/pulls?state=open' --jq '.[] | select(.author_association | IN("OWNER","MEMBER","COLLABORATOR") | not) | {number, title, author: .user.login, author_association, labels: [.labels[].name]}'`.
+  `gh api --paginate 'repos/{owner}/{repo}/pulls?state=open' --jq '.[] |
+select(.author_association | IN("OWNER","MEMBER","COLLABORATOR") | not) |
+{number, title, author: .user.login, author_association,
+labels: [.labels[].name]}'`.
 - **Comment / label / close**: `gh pr comment`,
   `gh pr edit --add-label`/`--remove-label`, `gh pr close`.
 

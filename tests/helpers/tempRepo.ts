@@ -33,21 +33,3 @@ export function writeRepoFile(
   mkdirSync(join(abs, ".."), { recursive: true });
   writeFileSync(abs, body);
 }
-
-/**
- * Minimal contracts tree: `src/contracts/home/homePage.ts`.
- *
- * @param repoRoot - Temporary repository root.
- */
-export function seedContractsHomePage(repoRoot: string): void {
-  writeRepoFile(repoRoot, "src/contracts/home/homePage.ts");
-}
-
-/**
- * Minimal logic tree: `src/logic/home/loadHomePage.ts`.
- *
- * @param repoRoot - Temporary repository root.
- */
-export function seedLogicHomeLoader(repoRoot: string): void {
-  writeRepoFile(repoRoot, "src/logic/home/loadHomePage.ts");
-}

@@ -3,6 +3,6 @@
   // markdownlint-cli + .markdownlintignore until owner migrates lint:md.
   // Rules: .markdownlint.json (unchanged).
   "gitignore": ".gitignore",
-  "ignores": ["docs/agents/**"],
+  "ignores": [],
   "globs": ["**/*.md", "#node_modules"],
 }

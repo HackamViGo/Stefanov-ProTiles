@@ -4,7 +4,7 @@ id: troubleshooting
 title: "Troubleshooting"
 status: active
 created: 2026-11-07
-updated: 2026-11-18
+updated: 2026-12-08
 owner: human
 related:
   - setup.md
@@ -33,10 +33,10 @@ pnpm run build
 ```
 
 `tsconfig.json` includes `.next/types/**/*.ts` and `.next/dev/types/**/*.ts`
-when present. Only the `build` step (`pnpm run build`, tier 2 of the gate
-runner) clears `.next`; `check:light` does not. Run `pnpm dev` or
-`pnpm run build` once so route types exist before running `pnpm run lint:types`
-alone. See [typescript standard](../standards/typescript.md).
+when present. Only `pnpm run build` (in `check:ci`) clears `.next` before a
+production compile. Run `pnpm dev` or `pnpm run build` once so route types exist
+before running `pnpm run lint:types` alone. See
+[typescript standard](../standards/typescript.md).
 
 ## ESLint fails on a clean clone
 
@@ -81,21 +81,20 @@ official ESLint 10 support (see comment in `pnpm-workspace.yaml`).
 **Cause:** A content parser rejected a missing or empty field.
 
 **Fix:** Compare your JSON to a sibling route file and
-[content/README.md](../../content/README.md). Run `pnpm run audit:localize` and
-`pnpm dev` to see the stack trace.
+[content/README.md](../../content/README.md). Run `pnpm dev` to see the stack
+trace.
 
 ## Pre-commit hook is slow
 
-**Cause:** Husky **pre-commit** runs `pnpm run check:pre-commit` (gate runner
-`--profile=commit`: eslint, prettier, stylelint, tsc, knip, jscpd,
-dependency-cruiser and the other static checks, with no tests, build or e2e).
-It also refuses a dirty unstaged/untracked worktree before that gate. The
-full tier-2 gate (clean production `build` + Playwright e2e) runs on
-**pre-push** and in CI, so the long wait happens there.
+**Cause:** Husky **pre-commit** runs `pnpm run check:commit` (Prettier, ESLint,
+stylelint, markdownlint, `tsc`, knip, jscpd, dependency-cruiser, frontmatter,
+secrets scan, editorconfig, spec-ids, contracts-ceiling — no tests, build or
+e2e). The full gate with coverage, TSDoc, build, and Playwright runs on
+**pre-push** (`check:push` / `check:ci`) and in CI.
 
 **Fix:** Keep the tree clean for the commit. If one static check is slow, run it
 alone (for example `pnpm run lint:knip` or `pnpm run lint:dup`). Run
-`pnpm run check` before pushing if you want to see the full gate early.
+`pnpm run check:push` before pushing if you want coverage and TSDoc locally.
 **Agents must never** use `--no-verify`. Humans may skip hooks only in a true
 owner-approved emergency.
 

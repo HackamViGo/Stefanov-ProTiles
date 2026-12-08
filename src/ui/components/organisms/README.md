@@ -10,8 +10,8 @@
 - **Trap:** never name a component like a page (`…PageBody`); client behavior
   goes in `src/ui/hooks`.
 - **Trap:** ESLint size caps: see
-  [eslint-size-limits.md](../../../../docs/standards/eslint-size-limits.md).
+  `eslint.config.mjs`.
 - **Incident:** jscpd ProjectGallery ↔ ServiceCardsGrid map → reuse
   `ServiceCardsGrid` (kb:b9610d12-6b5d-4de7-9773-4c32027de13d)
-- **Tests:** `pnpm run cruise`, `pnpm run lint:eslint`,
+- **Tests:** `pnpm run lint:cruise`, `pnpm run lint:eslint`,
   `pnpm exec vitest run tests/ui`.

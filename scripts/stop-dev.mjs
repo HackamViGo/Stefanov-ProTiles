@@ -8,6 +8,20 @@ import process from "node:process";
 const root = process.cwd().replace(/\\/g, "/");
 
 /**
+ * @param {string} args
+ * @returns {boolean}
+ */
+function isRepoDevProcess(args) {
+  if (!args.includes(root)) return false;
+  return (
+    /\bnext(?:[/\\]dist[/\\]bin[/\\]next)?\s+dev\b/.test(args) ||
+    /\bpnpm(?:-native)?\s+run\s+dev\b/.test(args) ||
+    /\bnext-server\b/.test(args) ||
+    args.includes(`${root}/.next/dev/`)
+  );
+}
+
+/**
  * @returns {number[]}
  */
 function listCandidatePids() {
@@ -31,15 +45,7 @@ function listCandidatePids() {
     const args = trimmed.slice(space + 1);
     if (!Number.isInteger(pid) || pid <= 0) continue;
     if (pid === process.pid) continue;
-    if (!args.includes(root)) continue;
-
-    const isDev =
-      /\bnext(?:[/\\]dist[/\\]bin[/\\]next)?\s+dev\b/.test(args) ||
-      /\bpnpm(?:-native)?\s+run\s+dev\b/.test(args) ||
-      /\bnext-server\b/.test(args) ||
-      args.includes(`${root}/.next/dev/`);
-
-    if (isDev) pids.add(pid);
+    if (isRepoDevProcess(args)) pids.add(pid);
   }
   return [...pids].sort((a, b) => a - b);
 }

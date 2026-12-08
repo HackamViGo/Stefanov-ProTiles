@@ -40,19 +40,19 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Main scripts
 
-| Script                             | Purpose                                                                                                                                            |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`                         | Next.js dev server                                                                                                                                 |
-| `pnpm build`                       | Production build (clears `.next` first)                                                                                                            |
-| `pnpm run check:light`             | Full-repo light gate (no build, no e2e); optional manual dry run                                                                                   |
-| `pnpm run check:pre-commit`        | Fast static gate (eslint, knip, jscpd, tsc, …; no tests/build/e2e); the Husky **pre-commit** command — [setup](docs/runbooks/setup.md#husky-hooks) |
-| `pnpm run check`                   | Tier 2: all checks, frontmatter, audits, one clean `build`, e2e (Husky **pre-push** and CI) — [setup](docs/runbooks/setup.md#husky-hooks)          |
-| `pnpm run check:commit`            | Tier 1 path-scoped gate (staged paths); **not** the Husky pre-commit command                                                                       |
-| `pnpm run audit:localize`          | Content audit after JSON copy changes                                                                                                              |
-| `pnpm run format` / `format:check` | Prettier                                                                                                                                           |
-| `pnpm cruise`                      | Dependency-cruiser architecture graph                                                                                                              |
+| Script                             | Purpose                                                                                                                                   |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                         | Next.js dev server                                                                                                                        |
+| `pnpm build`                       | Production build (clears `.next` first)                                                                                                   |
+| `pnpm run check:stop`              | Fast changed-files gate (types, ESLint, dependency-cruiser, vitest related) — agent stop hook                                             |
+| `pnpm run check:commit`            | Full static gate (Prettier, ESLint, stylelint, markdownlint, tsc, …) — Husky **pre-commit** — [setup](docs/runbooks/setup.md#husky-hooks) |
+| `pnpm run check:push`              | `check:commit` plus coverage, TSDoc, gate-adr — Husky **pre-push**                                                                        |
+| `pnpm run check:ci`                | `check:push` plus `build` and Playwright — GitHub job `check`                                                                             |
+| `pnpm run format` / `format:check` | Prettier                                                                                                                                  |
+| `pnpm run lint:cruise`             | Dependency-cruiser architecture graph                                                                                                     |
 
-Full list: `package.json` → `scripts`.
+Full list: `package.json` → `scripts`. Tier breakdown:
+[docs/reference/gates.md](docs/reference/gates.md).
 
 ## Documentation map
 
