@@ -43,7 +43,7 @@ from components.
 
 | Site CSS                                                                  | Primary TS/TSX                                                                                                                                                                                              |
 | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `site/base.css`                                                           | `src/app/layout.tsx`, `atoms/Container`, `atoms/SkipLink`, `atoms/Button`, `atoms/NavLink`, `molecules/SectionHeading`, `molecules/InquiryFormFields`, `organisms/... (global)`                             |
+| `site/base.css`                                                           | `src/app/layout.tsx`, `atoms/Container`, `atoms/SkipLink`, `atoms/Button`, `atoms/NavLink`, `molecules/SectionHeading`, `organisms/... (global)`                                                            |
 | `site/brand.css`                                                          | `molecules/BrandLockup.tsx`                                                                                                                                                                                 |
 | `site/header.css`                                                         | `organisms/site/SiteHeader.tsx`, `atoms/NavLink.tsx`                                                                                                                                                        |
 | `site/theme-menu.css`                                                     | `molecules/ThemeMenu.tsx`                                                                                                                                                                                   |
@@ -95,7 +95,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`, `sections.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global), PageHero, TrustStrip,
+  organisms/... (global), PageHero, TrustStrip,
   SectionHeading, ServiceCard…
 
 ### `--color-border`
@@ -106,7 +106,7 @@ For each token: where it is **defined**, and which **site CSS** files call
   `price-list/catalog.css`, `sections.css`, `theme-menu.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)…
+  organisms/... (global)…
 
 ### `--color-border-strong`
 
@@ -119,7 +119,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Defined in:** `src/ui/CSS/tokens/themes.css`
 - **Value (sample):** `#b42318`
 - **Used in site CSS:** `contacts/layout.css`
-- **UI surfaces:** organisms/contacts/InquiryForm.tsx, InquiryFormFields,
+- **UI surfaces:** organisms/contacts/ContactForm.tsx,
   ContactDetails
 
 ### `--color-field`
@@ -135,7 +135,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--color-footer-accent`
 
@@ -231,7 +231,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--color-selection-text`
 
@@ -240,7 +240,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--color-surface`
 
@@ -250,7 +250,7 @@ For each token: where it is **defined**, and which **site CSS** files call
   `sections.css`, `theme-menu.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)…
+  organisms/... (global)…
 - **Also:** (alias in themes.css)
 
 ### `--color-surface-inverse`
@@ -277,9 +277,9 @@ For each token: where it is **defined**, and which **site CSS** files call
   `theme-menu.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global),
+  organisms/... (global),
   molecules/BrandLockup.tsx, atoms/Button.tsx (+ any Button consumer),
-  organisms/contacts/InquiryForm.tsx, InquiryFormFields…
+  organisms/contacts/ContactForm.tsx…
 
 ### `--color-text-muted`
 
@@ -287,7 +287,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Value (sample):** `var(--primitive-charcoal-muted)`
 - **Used in site CSS:** `brand.css`, `contacts/layout.css`, `sections.css`
 - **UI surfaces:** molecules/BrandLockup.tsx,
-  organisms/contacts/InquiryForm.tsx, InquiryFormFields, ContactDetails,
+  organisms/contacts/ContactForm.tsx, ContactDetails,
   PageHero, TrustStrip, SectionHeading, ServiceCard…
 - **Also:** (alias in themes.css)
 
@@ -314,8 +314,8 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`, `contacts/layout.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global),
-  organisms/contacts/InquiryForm.tsx, InquiryFormFields, ContactDetails
+  organisms/... (global),
+  organisms/contacts/ContactForm.tsx, ContactDetails
 
 ### `--color-textarea-border`
 
@@ -324,8 +324,8 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`, `contacts/layout.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global),
-  organisms/contacts/InquiryForm.tsx, InquiryFormFields, ContactDetails
+  organisms/... (global),
+  organisms/contacts/ContactForm.tsx, ContactDetails
 
 ### `--color-textarea-placeholder`
 
@@ -334,8 +334,8 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`, `contacts/layout.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global),
-  organisms/contacts/InquiryForm.tsx, InquiryFormFields, ContactDetails
+  organisms/... (global),
+  organisms/contacts/ContactForm.tsx, ContactDetails
 
 ### `--container-max`
 
@@ -344,7 +344,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--focus-ring-offset`
 
@@ -353,7 +353,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--focus-ring-width`
 
@@ -362,7 +362,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--font-inter`
 
@@ -383,7 +383,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--font-serif`
 
@@ -395,9 +395,8 @@ For each token: where it is **defined**, and which **site CSS** files call
   `sections.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global),
-  molecules/BrandLockup.tsx, organisms/contacts/InquiryForm.tsx,
-  InquiryFormFields, ContactDetails…
+  organisms/... (global),
+  molecules/BrandLockup.tsx, organisms/contacts/ContactForm.tsx, ContactDetails…
 
 ### `--footer-accent`
 
@@ -454,7 +453,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`, `header.css`, `hero.css`, `sections.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)…
+  organisms/... (global)…
 
 ### `--primit`
 
@@ -566,7 +565,7 @@ For each token: where it is **defined**, and which **site CSS** files call
   `theme-menu.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global), molecules/BrandLockup.tsx
+  organisms/... (global), molecules/BrandLockup.tsx
 
 ### `--radius-sm`
 
@@ -575,7 +574,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--radius-xl`
 
@@ -593,7 +592,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--scrollbar-thumb-hover`
 
@@ -602,7 +601,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--scrollbar-track`
 
@@ -611,7 +610,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--section-padding-y`
 

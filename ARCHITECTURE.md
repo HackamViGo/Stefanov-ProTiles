@@ -80,30 +80,32 @@ Not a live file list. Canonical routes/paths: `project.config.json` (route
 registry is refreshed in tooling reset issue #68; do not treat deleted routes
 as current).
 
-| Path                        | Role                                      | SoT                               |
-| --------------------------- | ----------------------------------------- | --------------------------------- |
-| `content/`                  | Data — Bulgarian copy, numbers, URLs only | this file + `project.config.json` |
-| `src/`                      | Application source root                   | this file                         |
-| `src/app/`                  | App Router pages and layouts              | this file                         |
-| `src/logic/`                | Loaders, parsers; no React                | this file                         |
-| `src/contracts/`            | View models + pure helpers                | this file                         |
-| `src/contracts/calculator/` | Six area files, max 10 — **planned**      | SPEC.md §7                        |
-| `src/contracts/pricing/`    | Shared price helpers — **planned**        | SPEC.md `C7-4`                    |
-| `src/contracts/handoff/`    | Hand-off validators — **planned**         | SPEC.md `C7-5`, `K1-2`            |
-| `src/ui/`                   | Components, hooks, CSS                    | DESIGN-SYSTEM.md                  |
-| `src/ui/hooks/`             | Client behavior only (`C2-3`)             | this file                         |
-| `public/`                   | Product static assets                     | images guide                      |
-| `scripts/`                  | Repo maintenance and gates                | scripts/README.md                 |
-| `docs/`                     | Documentation index                       | docs/INDEX.md                     |
+| Path                        | Role                                        | SoT                               |
+| --------------------------- | ------------------------------------------- | --------------------------------- |
+| `content/`                  | Data — Bulgarian copy, numbers, URLs only   | this file + `project.config.json` |
+| `src/`                      | Application source root                     | this file                         |
+| `src/app/`                  | App Router pages and layouts                | this file                         |
+| `src/logic/`                | Loaders, parsers; no React                  | this file                         |
+| `src/contracts/`            | View models + pure helpers                  | this file                         |
+| `src/contracts/calculator/` | 10 files (gate max 10) — **exists**         | SPEC.md §7, `C7-3`                |
+| `src/contracts/pricing/`    | 6 shared price helper files — **exists**    | SPEC.md `C7-4`                    |
+| `src/contracts/handoff/`    | `handoffPayload.ts` validators — **exists** | SPEC.md `C7-5`, `K1-2`            |
+| `src/ui/`                   | Components, hooks, CSS                      | DESIGN-SYSTEM.md                  |
+| `src/ui/hooks/`             | Client behavior only (`C2-3`)               | this file                         |
+| `public/`                   | Product static assets                       | images guide                      |
+| `scripts/`                  | Repo maintenance and gates                  | scripts/README.md                 |
+| `docs/`                     | Documentation index                         | docs/INDEX.md                     |
 
 Scratch images: only under `.tmp/`; delete when done; never commit. Details:
 `docs/guides/images-and-media.md`.
 
-### Calculator hooks (planned)
+### Calculator hooks (exists)
 
-Two **public** hooks only (`C3-11`, ADR-0012): `useQuestionBoard` and
-`useSummaryBoard`. Split internals per hook folder; paths decided at build
-time. No third public hook.
+Two **public** hooks only (`C3-11`, ADR-0012):
+`src/ui/hooks/calculator/useQuestionBoard.ts` and `useSummaryBoard.ts`.
+Internals live in the folders `questionBoard/` (15 files) and `summaryBoard/`
+(3 files); `createCalculatorStorage.ts` wires the storage adapter. No third
+public hook.
 
 `useSummaryBoard` runs inside `SummaryBoard` (`C3-9`). Template and
 `BranchTemplate` rules: [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
@@ -162,15 +164,17 @@ Public HTML is dynamically rendered so each response can carry a CSP nonce from
 
 ## Content layout
 
-Eight top-level folders under `content/` today: `site/`, `home/`, `services/`,
-`projects/`, `price-list/`, `about-us/`, `contacts/`, `privacy-policy/`.
-`calculator/` is **planned**. Page-owned JSON under `content/<slug>/`.
+Nine top-level folders under `content/` today: `site/`, `home/`, `services/`,
+`projects/`, `price-list/`, `about-us/`, `contacts/`, `privacy-policy/`,
+`calculator/`. Page-owned JSON under `content/<slug>/`.
 
 **Price catalog (sole source):** `content/site/list-of-prices.json` —
 `<price-list>`, every `<calculator>` branch, and every `SummaryBoard` line.
 
-**Calculator Data (planned):** `content/calculator/calculator-page.json` plus
-one JSON per branch (`bathroom`, `interior`, `exterior`, `staircase`).
+**Calculator Data:** `content/calculator/calculator-page.json` and
+`bathroom.json` **exist**. `interior`, `exterior` and `staircase` JSON are
+built in SPEC §12 step 5 (in progress); until then the hub marks them
+`"available": false`.
 
 **`content/site/site-meta.json`:** required non-empty `siteName`, `description`,
 and every `documentTitles` key in `SiteDocumentTitleKey` (`parseSiteMeta`). Do

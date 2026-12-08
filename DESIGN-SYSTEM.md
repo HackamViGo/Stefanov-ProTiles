@@ -89,10 +89,9 @@ calculator names, each marked **exists** or **planned**.
 Do not reuse `Hero` on inner routes or `PageHero` on home.
 
 **PageHero modes (`C3-7`):** Hub and full inner pages use the full band
-(eyebrow, H1, optional lead). Branch calculator pages will pass a **`compact`**
-prop
-(**planned**): title only, reduced height. `compact` is not implemented in code
-yet.
+(eyebrow, H1, optional lead). Branch calculator pages pass the **`compact`**
+prop (**exists**): title only, reduced height (`.page-hero--compact` in
+`site/sections.css`); `BranchTemplate` uses it.
 
 ## Global shell (every route)
 
@@ -135,10 +134,11 @@ Import order in [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css) (today):
 12. `./atoms/status-badge.css`
 13. `./price-list/catalog.css`
 14. `./calculator/controls.css`
-15. `./contacts/layout.css`
-16. `./contacts/form.css`
-17. `./contacts/contact-button.css`
-18. `./projects/gallery.css`
+15. `./calculator/layout.css`
+16. `./contacts/layout.css`
+17. `./contacts/form.css`
+18. `./contacts/contact-button.css`
+19. `./projects/gallery.css`
 
 `./site/pricing.css` and `./site/calculator.css` were removed in issues before
 `<price-list>`; catalog styling lives under `./price-list/`.
@@ -290,10 +290,10 @@ Grouped by folder under `src/ui/components/organisms/`.
 
 ### `shared/`
 
-| Component        | Role                                            |
-| ---------------- | ----------------------------------------------- |
-| **PageHero**     | exists; inner-page title band (compact planned) |
-| **ProseSection** | exists; long-form prose                         |
+| Component        | Role                                          |
+| ---------------- | --------------------------------------------- |
+| **PageHero**     | exists; inner-page title band, `compact` prop |
+| **ProseSection** | exists; long-form prose                       |
 
 ### `projects/`
 
@@ -304,37 +304,53 @@ Grouped by folder under `src/ui/components/organisms/`.
 
 ### Calculator (SPEC §6)
 
-| Component         | Role                                        |
-| ----------------- | ------------------------------------------- |
-| **BranchPicker**  | planned; hub tiles + resume dialog          |
-| **QuestionBoard** | planned; branch question column             |
-| **SummaryBoard**  | planned; live, final, embedded modes + Hook |
+| Component         | Role                                                         |
+| ----------------- | ------------------------------------------------------------ |
+| **BranchPicker**  | exists; hub tiles + resume dialog                            |
+| **QuestionBoard** | exists; branch question column                               |
+| **SummaryBoard**  | exists; live + final modes + Hook; embedded mode **planned** |
+
+Files: `organisms/calculator/BranchPicker.tsx`, `QuestionBoard.tsx`,
+`SummaryBoard.tsx`. The `embedded` mode (on `<contacts>`) is SPEC §12 step 6.
 
 **Channel block (`C6-2`):** WhatsApp, Viber, and phone actions render inside
 `SummaryBoard`'s final actions. The phone action reuses `ContactButton`. They
 add **no** other component name. Without a phone in env the block is hidden
 (`C9.3-5`).
 
-Price-list and contacts organisms are **planned** with those routes (issue build
-order); no legacy names are listed here.
+### `price-list/`
+
+| Component            | Role                                      |
+| -------------------- | ----------------------------------------- |
+| **PriceListCatalog** | exists; ordered catalog sections (`P2-1`) |
+
+### `contacts/`
+
+| Component              | Role                                        |
+| ---------------------- | ------------------------------------------- |
+| **ContactsPageLayout** | exists; channel sidebar + form slot         |
+| **ContactDetails**     | exists; phone, email, service area (`K2-1`) |
+| **ContactForm**        | exists; contact form and field groups       |
 
 ## Templates and pages
 
 Each public route’s `page.tsx` calls one Logic loader and passes props to one
 template. Function limits: `eslint.config.mjs` (no per-file cap).
 
-| Template                      | Route              | Notes                            |
-| ----------------------------- | ------------------ | -------------------------------- |
-| **SiteShellTemplate**         | layout             | exists; header, main, footer     |
-| **HomePageTemplate**          | `/`                | exists; home organisms           |
-| **ServicesPageTemplate**      | `/services`        | exists; PageHero, ServicesGrid   |
-| **ServiceDetailPageTemplate** | `/services/[slug]` | exists; detail bodies            |
-| **ProjectsPageTemplate**      | `/projects`        | exists; gallery or empty         |
-| **AboutUsPageTemplate**       | `/about-us`        | exists; PageHero, AboutUsStory   |
-| **PrivacyPolicyPageTemplate** | `/privacy-policy`  | exists; PageHero, ProseSection   |
-| **NotFoundTemplate**          | 404                | exists; not-found copy           |
-| **PickerTemplate**            | `<calculator>`     | planned; PageHero + BranchPicker |
-| **BranchTemplate**            | branch routes      | planned; compact hero + boards   |
+| Template                      | Route              | Notes                                |
+| ----------------------------- | ------------------ | ------------------------------------ |
+| **SiteShellTemplate**         | layout             | exists; header, main, footer         |
+| **HomePageTemplate**          | `/`                | exists; home organisms               |
+| **ServicesPageTemplate**      | `/services`        | exists; PageHero, ServicesGrid       |
+| **ServiceDetailPageTemplate** | `/services/[slug]` | exists; detail bodies                |
+| **ProjectsPageTemplate**      | `/projects`        | exists; gallery or empty             |
+| **AboutUsPageTemplate**       | `/about-us`        | exists; PageHero, AboutUsStory       |
+| **PrivacyPolicyPageTemplate** | `/privacy-policy`  | exists; PageHero, ProseSection       |
+| **NotFoundTemplate**          | 404                | exists; not-found copy               |
+| **PriceListPageTemplate**     | `<price-list>`     | exists; PageHero, PriceListCatalog   |
+| **ContactsPageTemplate**      | `<contacts>`       | exists; PageHero, contacts organisms |
+| **PickerTemplate**            | `<calculator>`     | exists; PageHero + BranchPicker      |
+| **BranchTemplate**            | branch routes      | exists; compact hero + boards        |
 
 ```text
 hub:      PickerTemplate = PageHero + BranchPicker (4 × BranchPick)
@@ -361,9 +377,15 @@ Hook rules: [ARCHITECTURE.md](ARCHITECTURE.md) (`C2-3`).
 | **useProjectGalleryImagePreload** | `src/ui/hooks/projects/useProjectGalleryImagePreload.ts` |
 | **useProjectPhotoLightbox**       | `src/ui/hooks/projects/useProjectPhotoLightbox.ts`       |
 
-### Calculator hooks (**planned**)
+### Calculator hooks (**exists**)
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) (Calculator hooks).
+| Hook                 | Path                                          |
+| -------------------- | --------------------------------------------- |
+| **useQuestionBoard** | `src/ui/hooks/calculator/useQuestionBoard.ts` |
+| **useSummaryBoard**  | `src/ui/hooks/calculator/useSummaryBoard.ts`  |
+
+Internal files and rules: [ARCHITECTURE.md](ARCHITECTURE.md) (Calculator
+hooks).
 
 ## Adding or changing UI
 
