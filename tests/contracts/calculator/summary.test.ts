@@ -4,7 +4,12 @@
 
 import { describe, expect, it } from "vitest";
 
-import { applyEscape } from "@/contracts/calculator/answers";
+import {
+  applyEscape,
+  prunePromptAnswers,
+  setPromptAnswer,
+  setQuantity,
+} from "@/contracts/calculator/answers";
 import { resolveLineLabel } from "@/contracts/calculator/catalog";
 import { filterVisibleSteps } from "@/contracts/calculator/flow";
 import {
@@ -22,6 +27,7 @@ import {
   calculatorCatalogIndex,
   calculatorContractFixture,
   freshStepAnswers,
+  debrisPromptStep,
   quantityClearsGroupStep,
   tilesMaterialCommitted,
   visibleTilesPath,
@@ -263,9 +269,9 @@ describe("summary — partitionLines", () => {
   });
 });
 
-describe("summary — computeTotal with counting lines", () => {
+describe("summary — computeTotal plain sum", () => {
   // spec: C8-10
-  it("sums rounded counting lines with an от total value", () => {
+  it("sums rounded counting lines without от when multiple rows count", () => {
     const total = computeTotal(
       [
         {
@@ -290,7 +296,93 @@ describe("summary — computeTotal with counting lines", () => {
         labels,
       },
     );
-    expect(total.value).toBe(fromPrefixed(10_000));
+    expect(total.value).toBe(formatMinorEur(10_000));
+    expect(total.value).not.toContain(labels.catalog.prefixFrom.trim());
+  });
+});
+
+describe("summary — computeTotal base package от", () => {
+  // spec: C8-10
+  it("plain-sums base-package and other counting lines without от", () => {
+    const total = computeTotal(
+      [
+        {
+          label: "Package",
+          roundedMinor: 125_000,
+          countsTowardTotal: true,
+          fromBasePackageGroup: true,
+        },
+        {
+          label: "Extra",
+          roundedMinor: 4000,
+          countsTowardTotal: true,
+        },
+      ],
+      {
+        totalLabelBg: "Total",
+        emptyTotalBg: "Empty",
+        labels,
+      },
+    );
+    expect(total.value).toBe(formatMinorEur(129_000));
+    expect(total.value).not.toContain(labels.catalog.prefixFrom.trim());
+  });
+
+  // spec: C8-10
+  it("uses от on the total only for a lone base-package counting line", () => {
+    const total = computeTotal(
+      [
+        {
+          label: "Package",
+          roundedMinor: 125_000,
+          countsTowardTotal: true,
+          fromBasePackageGroup: true,
+        },
+      ],
+      {
+        totalLabelBg: "Total",
+        emptyTotalBg: "Empty",
+        labels,
+      },
+    );
+    expect(total.value).toBe(fromPrefixed(125_000));
+  });
+});
+
+describe("summary — collectStepLines base package", () => {
+  // spec: C8-10
+  it("collectStepLines marks rows from basePackage groups", () => {
+    const step = {
+      ...quantityClearsGroupStep(),
+      groups: [
+        {
+          id: "packages",
+          mode: "exclusive" as const,
+          basePackage: true as const,
+          min: 0,
+          max: 1000,
+          step: 1,
+          options: [
+            {
+              id: "small",
+              kind: "choice" as const,
+              catalogCode: "B01",
+            },
+          ],
+        },
+      ],
+    };
+    const lines = collectStepLines({
+      step,
+      answers: {
+        ...freshStepAnswers(),
+        selected: { packages: ["small"] },
+      },
+      index: contractIndex,
+      labels,
+    });
+    expect(lines).toHaveLength(1);
+    expect(lines[0]?.fromBasePackageGroup).toBe(true);
   });
 });
 
@@ -343,6 +435,16 @@ describe("summary — computeTotal rounding", () => {
     expect(emptyTotal.value).toBe("Empty");
     expect(emptyTotal.value).not.toContain(labels.catalog.prefixFrom.trim());
   });
+
+  // spec: C8-15
+  it("shows empty total copy when no line counts", () => {
+    const total = computeTotal([], {
+      totalLabelBg: "Ориентировъчна цена",
+      emptyTotalBg: "Цената се уточнява при оглед",
+      labels,
+    });
+    expect(total.value).toBe("Цената се уточнява при оглед");
+  });
 });
 
 describe("summary — buildSummaryViewModel path filter", () => {
@@ -373,6 +475,97 @@ describe("summary — buildSummaryViewModel path filter", () => {
     const lineLabels = view.lines.map((line) => line.label);
     expect(lineLabels).toContain("Raised path only");
     expect(lineLabels).not.toContain("Tile laying");
+  });
+});
+
+function debrisAnswersWithQuantity(quantity: number | undefined) {
+  const step = debrisPromptStep();
+  const group = step.groups[0];
+  const walls = group?.options[0];
+  if (group === undefined || walls === undefined) {
+    throw new Error("missing debris fixture");
+  }
+  return {
+    step,
+    group,
+    answers: setQuantity({
+      step,
+      optionId: walls.id,
+      group,
+      value: quantity,
+      prev: {
+        ...freshStepAnswers(),
+        selected: { [group.id]: [walls.id] },
+      },
+    }),
+  };
+}
+
+function debrisStepLines(
+  step: ReturnType<typeof debrisPromptStep>,
+  answers: ReturnType<typeof freshStepAnswers>,
+) {
+  return collectStepLines({ step, answers, index: contractIndex, labels });
+}
+
+function expectDebrisLineAbsent(
+  step: ReturnType<typeof debrisPromptStep>,
+  answers: ReturnType<typeof freshStepAnswers>,
+): void {
+  expect(
+    debrisStepLines(step, answers).some((line) => line.label === "Debris haul"),
+  ).toBe(false);
+}
+
+function expectPrunedDebrisPrompt(
+  step: ReturnType<typeof debrisPromptStep>,
+  group: ReturnType<typeof debrisAnswersWithQuantity>["group"],
+  answers: ReturnType<typeof freshStepAnswers>,
+): void {
+  const withYes = setPromptAnswer({
+    promptId: "debris",
+    choice: "yes",
+    prev: answers,
+  });
+  expect(
+    setQuantity({
+      step,
+      optionId: group.options[0]?.id ?? "",
+      group,
+      value: undefined,
+      prev: withYes,
+    }).prompts?.["debris"],
+  ).toBeUndefined();
+  expect(
+    prunePromptAnswers(step, { ...withYes, quantities: {} }).prompts?.[
+      "debris"
+    ],
+  ).toBeUndefined();
+}
+
+describe("summary — prompts and total label", () => {
+  // spec: C4.1-10
+  it("collectStepLines adds the R05 debris line only after yes with watched quantity", () => {
+    const { step, group, answers } = debrisAnswersWithQuantity(2);
+    const debrisLine = debrisStepLines(
+      step,
+      setPromptAnswer({ promptId: "debris", choice: "yes", prev: answers }),
+    ).find((line) => line.label === "Debris haul");
+    expect(debrisLine?.badge?.variant).toBe("inspection");
+    expectDebrisLineAbsent(
+      step,
+      setPromptAnswer({ promptId: "debris", choice: "no", prev: answers }),
+    );
+    const walls = group.options[0];
+    if (walls === undefined) {
+      throw new Error("missing walls");
+    }
+    expectDebrisLineAbsent(step, {
+      ...freshStepAnswers(),
+      selected: { [group.id]: [walls.id] },
+      prompts: { debris: "yes" },
+    });
+    expectPrunedDebrisPrompt(step, group, answers);
   });
 });
 
@@ -422,8 +615,8 @@ describe("summary — buildSummaryViewModel draft", () => {
       index: calculatorCatalogIndex(),
       labels,
     });
-    expect(withoutDraft.total.value).toBe(fromPrefixed(100));
-    expect(withDraft.total.value).toBe(fromPrefixed(3100));
+    expect(withoutDraft.total.value).toBe(formatMinorEur(100));
+    expect(withDraft.total.value).toBe(formatMinorEur(3100));
     expect(committedPlusDraft.lines.length).toBeGreaterThan(
       withDraft.lines.length,
     );

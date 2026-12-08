@@ -204,3 +204,46 @@ describe("flow — final", () => {
     ).toEqual({ kind: "final" });
   });
 });
+
+describe("flow — routesToFinal", () => {
+  // spec: C4.1-9
+  it("routesToFinal caps visible steps so forward navigation ends at final", () => {
+    const branch = makeBranchDocument([
+      {
+        id: "size",
+        questionBg: "Size",
+        advance: "auto",
+        requiredGroups: [],
+        groups: [
+          {
+            id: "packages",
+            mode: "exclusive",
+            options: [
+              {
+                id: "other",
+                kind: "choice",
+                catalogCode: "B07",
+                routesToFinal: true,
+              },
+            ],
+          },
+        ],
+      },
+      quantityClearsGroupStep(),
+    ]);
+    const visible = filterVisibleSteps(branch.steps, {
+      size: {
+        ...freshStepAnswers(),
+        selected: { packages: ["other"] },
+      },
+    });
+    expect(visible.map((entry) => entry.id)).toEqual(["size"]);
+    expect(
+      resolveAdjacentStep({
+        visibleSteps: visible,
+        currentStepId: "size",
+        direction: "forward",
+      }),
+    ).toEqual({ kind: "final" });
+  });
+});

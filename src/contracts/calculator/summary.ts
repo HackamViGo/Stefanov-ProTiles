@@ -13,6 +13,10 @@ import {
   resolveLineLabel,
   type CatalogIndex,
 } from "./catalog";
+import {
+  mergeCommittedDraftAnswers,
+  promptTriggeredByQuantities,
+} from "./answers";
 import type {
   BranchDocument,
   BranchEscape,
@@ -39,6 +43,8 @@ export type SummaryLine = {
   roundedMinor?: number;
   /** Whether this row contributes to `computeTotal`. */
   countsTowardTotal: boolean;
+  /** True when the line comes from a `basePackage` group (SPEC C8-14). */
+  fromBasePackageGroup?: boolean;
 };
 
 /** Partitioned lines for final layout. */
@@ -184,17 +190,53 @@ function inspectionEscapeLine(
 function selectedOptions(
   step: BranchStep,
   answers: StepAnswers,
-): { option: BranchOption; groupId: string }[] {
-  const picked: { option: BranchOption; groupId: string }[] = [];
+): { option: BranchOption; group: BranchStep["groups"][number] }[] {
+  const picked: {
+    option: BranchOption;
+    group: BranchStep["groups"][number];
+  }[] = [];
   for (const group of step.groups) {
     for (const optionId of answers.selected[group.id] ?? []) {
       const option = group.options.find((entry) => entry.id === optionId);
       if (option !== undefined) {
-        picked.push({ option, groupId: group.id });
+        picked.push({ option, group });
       }
     }
   }
   return picked;
+}
+
+function promptInspectionLine(input: {
+  step: BranchStep;
+  answers: StepAnswers;
+  index: CatalogIndex;
+  labels: PricingDisplayLabels;
+}): SummaryLine | undefined {
+  const prompt = input.step.prompt;
+  if (prompt === undefined) {
+    return undefined;
+  }
+  if (input.answers.prompts?.[prompt.id] !== "yes") {
+    return undefined;
+  }
+  if (!promptTriggeredByQuantities(prompt, input.answers)) {
+    return undefined;
+  }
+  const item = input.index[prompt.yesAddsLineOf];
+  if (item === undefined) {
+    return undefined;
+  }
+  return materializeLine({
+    item,
+    option: {
+      id: `prompt-${prompt.id}`,
+      kind: "choice",
+      catalogCode: prompt.yesAddsLineOf,
+    },
+    answers: input.answers,
+    index: input.index,
+    labels: input.labels,
+  });
 }
 
 /**
@@ -222,7 +264,7 @@ export function collectStepLines(input: {
   }
 
   const lines: SummaryLine[] = [];
-  for (const { option } of selectedOptions(input.step, input.answers)) {
+  for (const { option, group } of selectedOptions(input.step, input.answers)) {
     if (option.catalogCode === undefined) {
       continue;
     }
@@ -238,8 +280,15 @@ export function collectStepLines(input: {
       labels: input.labels,
     });
     if (line !== undefined) {
-      lines.push(line);
+      lines.push({
+        ...line,
+        fromBasePackageGroup: group.basePackage === true,
+      });
     }
+  }
+  const promptLine = promptInspectionLine(input);
+  if (promptLine !== undefined) {
+    lines.push(promptLine);
   }
   return lines;
 }
@@ -302,19 +351,12 @@ export function computeTotal(
     (total, line) => total + (line.roundedMinor ?? 0),
     0,
   );
-  const value = formatFromPrefixedEur(sumMinor, input.labels);
+  const onlyBasePackageLine =
+    counting.length === 1 && counting[0]?.fromBasePackageGroup === true;
+  const value = onlyBasePackageLine
+    ? formatFromPrefixedEur(sumMinor, input.labels)
+    : formatMinorEur(sumMinor);
   return { label: input.totalLabelBg, value };
-}
-
-function mergedAnswers(input: {
-  committed: CommittedAnswers;
-  draftStepId?: string;
-  draft?: StepAnswers;
-}): CommittedAnswers {
-  if (input.draftStepId === undefined || input.draft === undefined) {
-    return input.committed;
-  }
-  return { ...input.committed, [input.draftStepId]: input.draft };
 }
 
 /**
@@ -332,7 +374,7 @@ export function buildSummaryViewModel(input: {
   index: CatalogIndex;
   labels: PricingDisplayLabels;
 }): SummaryViewModel {
-  const answersByStep = mergedAnswers(input);
+  const answersByStep = mergeCommittedDraftAnswers(input);
 
   const lines: SummaryLine[] = [];
   for (const step of input.visibleSteps) {

@@ -25,8 +25,10 @@ const validHubPageInput = {
   heroLeadBg: "L",
   pickerLabelBg: "P",
   pickerDurationBg: "D",
+  soonBadgeBg: "soon",
   resumeBadgeBg: "rb",
   resumeTitleBg: "rt",
+  resumeBodyBg: "rbody",
   resumeContinueBg: "rc",
   resumeRestartBg: "rr",
   categories: [
@@ -117,6 +119,31 @@ describe("branchSchema — hub page", () => {
     ).toThrow();
   });
 
+  // spec: C3-14
+  it("parseCalculatorPage accepts available false on a hub category", () => {
+    const parsed = parseCalculatorPage({
+      ...validHubPageInput,
+      categories: [
+        { id: "bathroom", titleBg: "B", descriptionBg: "b" },
+        {
+          id: "interior",
+          titleBg: "I",
+          descriptionBg: "i",
+          available: false,
+        },
+        { id: "exterior", titleBg: "E", descriptionBg: "e" },
+        { id: "staircase", titleBg: "S", descriptionBg: "s" },
+      ],
+    });
+    expect(parsed.categories[1]?.available).toBe(false);
+  });
+
+  // spec: C4.4-4
+  it("parseCalculatorPage keeps resumeBodyBg with the other resume keys", () => {
+    const parsed = parseCalculatorPage(validHubPageInput);
+    expect(parsed.resumeBodyBg).toBe("rbody");
+  });
+
   // spec: C10-2
   it("parseBranchDocument requires branch navigation copy on the branch JSON", () => {
     const parsed = parseBranchDocument(
@@ -187,6 +214,236 @@ describe("branchSchema — group defaults", () => {
   });
 });
 
+describe("branchSchema — group quantity limits", () => {
+  // spec: C4.5-3
+  it("applies group min and max to every quantity option in the group", () => {
+    const parsed = branchGroupSchema.parse({
+      id: "developedBand",
+      mode: "multiple",
+      min: 2,
+      max: 30,
+      step: 0.5,
+      options: [
+        {
+          id: "walls",
+          kind: "quantity",
+          catalogCode: "R01",
+          unit: "m2",
+        },
+        {
+          id: "floor",
+          kind: "quantity",
+          catalogCode: "R02",
+          unit: "linear_m",
+        },
+      ],
+    });
+    for (const option of parsed.options) {
+      expect(option.min).toBe(2);
+      expect(option.max).toBe(30);
+      expect(option.step).toBe(0.5);
+    }
+  });
+});
+
+describe("branchSchema — quantity option step defaults", () => {
+  // spec: C4.5-3
+  it("defaults quantity option step from unit when group step is omitted", () => {
+    const parsed = parseBranchDocument(
+      makeBranchDocument([
+        {
+          id: "qty",
+          questionBg: "Q",
+          advance: "manual",
+          requiredGroups: [],
+          groups: [
+            {
+              id: "g",
+              mode: "multiple",
+              options: [
+                {
+                  id: "walls",
+                  kind: "quantity",
+                  catalogCode: "R01",
+                  unit: "m2",
+                },
+              ],
+            },
+          ],
+        },
+      ]),
+    );
+    const option = parsed.steps[0]?.groups[0]?.options[0];
+    expect(option?.step).toBe(0.1);
+  });
+});
+
+describe("branchSchema — piece and cm step defaults", () => {
+  // spec: C4.5-3
+  it("defaults step to 1 for piece and cm quantity options", () => {
+    const parsed = parseBranchDocument(
+      makeBranchDocument([
+        {
+          id: "stair",
+          questionBg: "Q",
+          advance: "manual",
+          requiredGroups: [],
+          groups: [
+            {
+              id: "dimensions",
+              mode: "multiple",
+              options: [
+                {
+                  id: "count",
+                  kind: "quantity",
+                  catalogCode: "ST01",
+                  unit: "item",
+                },
+                {
+                  id: "width",
+                  kind: "quantity",
+                  catalogCode: "ST02",
+                  unit: "cm",
+                },
+              ],
+            },
+          ],
+        },
+      ]),
+    );
+    const options = parsed.steps[0]?.groups[0]?.options ?? [];
+    expect(options.map((option) => option.step)).toEqual([1, 1]);
+  });
+});
+
+describe("branchSchema — base package", () => {
+  // spec: C8-14
+  it("accepts basePackage on a group", () => {
+    const parsed = parseBranchDocument(
+      makeBranchDocument([
+        {
+          id: "size",
+          questionBg: "Q",
+          advance: "auto",
+          requiredGroups: ["packages"],
+          groups: [
+            {
+              id: "packages",
+              mode: "exclusive",
+              basePackage: true,
+              options: [{ id: "small", kind: "choice", catalogCode: "B01" }],
+            },
+          ],
+        },
+      ]),
+    );
+    expect(parsed.steps[0]?.groups[0]?.basePackage).toBe(true);
+  });
+});
+
+describe("branchSchema — routesToFinal", () => {
+  // spec: C4.1-9
+  it("accepts routesToFinal on an option", () => {
+    const parsed = parseBranchDocument(
+      makeBranchDocument([
+        {
+          id: "size",
+          questionBg: "Q",
+          advance: "auto",
+          requiredGroups: [],
+          groups: [
+            {
+              id: "packages",
+              mode: "exclusive",
+              options: [
+                {
+                  id: "other",
+                  kind: "choice",
+                  catalogCode: "B07",
+                  routesToFinal: true,
+                },
+              ],
+            },
+          ],
+        },
+      ]),
+    );
+    expect(parsed.steps[0]?.groups[0]?.options[0]?.routesToFinal).toBe(true);
+  });
+});
+
+describe("branchSchema — step prompt", () => {
+  // spec: C4.1-10
+  it("accepts a step prompt with watch and yesAddsLineOf", () => {
+    const parsed = parseBranchDocument(
+      makeBranchDocument([
+        {
+          id: "demolition",
+          questionBg: "Q",
+          advance: "manual",
+          requiredGroups: [],
+          groups: [
+            {
+              id: "items",
+              mode: "multiple",
+              options: [
+                {
+                  id: "walls",
+                  kind: "quantity",
+                  catalogCode: "R01",
+                  unit: "m2",
+                },
+              ],
+            },
+          ],
+          prompt: {
+            id: "debris",
+            titleBg: "Debris",
+            bodyBg: "Body",
+            yesBg: "Yes",
+            noBg: "No",
+            showWhen: "anyPositiveQuantity",
+            watch: ["walls"],
+            yesAddsLineOf: "R05",
+          },
+        },
+      ]),
+    );
+    expect(parsed.steps[0]?.prompt?.yesAddsLineOf).toBe("R05");
+  });
+});
+
+describe("branchSchema — nudge groups", () => {
+  // spec: C4.1-11
+  it("accepts nudgeGroups on a step", () => {
+    const parsed = parseBranchDocument(
+      makeBranchDocument([
+        {
+          id: "details",
+          questionBg: "Q",
+          advance: "manual",
+          requiredGroups: [],
+          groups: [
+            {
+              id: "extras",
+              mode: "multiple",
+              options: [
+                {
+                  id: "pattern",
+                  kind: "choice",
+                  catalogCode: "P01",
+                },
+              ],
+            },
+          ],
+          nudgeGroups: [{ groupId: "extras", promptBg: "Pick a pattern" }],
+        },
+      ]),
+    );
+    expect(parsed.steps[0]?.nudgeGroups?.[0]?.promptBg).toBe("Pick a pattern");
+  });
+});
+
 describe("branchSchema — catalog options", () => {
   // spec: C11-7
   it("rejects catalog options that carry their own titleBg", () => {
@@ -208,35 +465,6 @@ describe("branchSchema — catalog options", () => {
                     kind: "choice",
                     catalogCode: "Q01",
                     titleBg: "Duplicate",
-                  },
-                ],
-              },
-            ],
-          },
-        ]),
-      ),
-    ).toThrow();
-  });
-
-  // spec: C11-2
-  it("rejects quantity options without a unit", () => {
-    expect(() =>
-      parseBranchDocument(
-        makeBranchDocument([
-          {
-            id: "bad",
-            questionBg: "Q",
-            advance: "manual",
-            requiredGroups: [],
-            groups: [
-              {
-                id: "g",
-                mode: "multiple",
-                options: [
-                  {
-                    id: "q",
-                    kind: "quantity",
-                    catalogCode: "Q01",
                   },
                 ],
               },

@@ -10,7 +10,11 @@ import {
   selectOption,
   setQuantity,
 } from "@/contracts/calculator/answers";
-import type { BranchGroup, StepAnswers } from "@/contracts/calculator/types";
+import type {
+  BranchGroup,
+  BranchStep,
+  StepAnswers,
+} from "@/contracts/calculator/types";
 import {
   areaBandEscapeStep,
   freshStepAnswers,
@@ -27,6 +31,32 @@ function areaBandGroupOption(): {
     throw new Error("missing fixture");
   }
   return { group, optionA };
+}
+
+function answersAfterSelectAndQuantity(input: {
+  step: BranchStep;
+  group: BranchGroup;
+  option: BranchGroup["options"][number];
+  value: number;
+  prev?: StepAnswers;
+}): StepAnswers {
+  const base = input.prev ?? { ...freshStepAnswers() };
+  return setQuantity({
+    step: input.step,
+    optionId: input.option.id,
+    group: input.group,
+    value: input.value,
+    prev: selectOption({
+      step: input.step,
+      group: input.group,
+      option: input.option,
+      prev: base,
+    }),
+  });
+}
+
+function stepWithSingleGroup(group: BranchGroup): BranchStep {
+  return { ...quantityClearsGroupStep(), groups: [group] };
 }
 
 function exclusiveWallsFloorGroup(): {
@@ -59,27 +89,31 @@ function exclusiveWallsFloorGroup(): {
 }
 
 function wallsQuantitySetup(value: number | undefined): {
+  step: BranchStep;
   group: BranchGroup;
   walls: BranchGroup["options"][number];
   answers: StepAnswers;
 } {
-  const group = quantityClearsGroupStep().groups[0];
+  const step = quantityClearsGroupStep();
+  const group = step.groups[0];
   const walls = group?.options[0];
   if (group === undefined || walls === undefined) {
     throw new Error("missing fixture");
   }
   let answers = selectOption({
+    step,
     group,
     option: walls,
     prev: { ...freshStepAnswers() },
   });
   answers = setQuantity({
+    step,
     optionId: walls.id,
     group,
     value,
     prev: answers,
   });
-  return { group, walls, answers };
+  return { step, group, walls, answers };
 }
 
 /**
@@ -88,14 +122,17 @@ function wallsQuantitySetup(value: number | undefined): {
  * @throws {Error} When fixture data is missing.
  */
 export function expectExclusiveReplace(): void {
+  const step = areaBandEscapeStep();
   const { group, optionA } = areaBandGroupOption();
   const withFirst = selectOption({
+    step,
     group,
     option: optionA,
     prev: { ...freshStepAnswers() },
   });
   const optionB = { ...optionA, id: "bandLarge", measureValue: 40 };
   const withSecond = selectOption({
+    step,
     group,
     option: optionB,
     prev: withFirst,
@@ -111,18 +148,15 @@ export function expectExclusiveReplace(): void {
  */
 export function expectExclusiveRepickClearsQuantity(): void {
   const { group, walls, floor } = exclusiveWallsFloorGroup();
-  let answers: StepAnswers = selectOption({
+  const step = stepWithSingleGroup(group);
+  let answers = answersAfterSelectAndQuantity({
+    step,
     group,
     option: walls,
-    prev: { ...freshStepAnswers() },
-  });
-  answers = setQuantity({
-    optionId: walls.id,
-    group,
     value: 5,
-    prev: answers,
   });
   answers = selectOption({
+    step,
     group,
     option: floor,
     prev: answers,
@@ -149,17 +183,25 @@ export function expectExclusiveRepickClearsMeasure(): void {
     ...base,
     options: [optionA, optionB, optionC],
   };
+  const step = { ...areaBandEscapeStep(), groups: [group] };
   const withMeasure = selectOption({
+    step,
     group,
     option: optionB,
     prev: selectOption({
+      step,
       group,
       option: optionA,
       prev: { ...freshStepAnswers() },
     }),
   });
   expect(withMeasure.measures["area"]).toBe(40);
-  const cleared = selectOption({ group, option: optionC, prev: withMeasure });
+  const cleared = selectOption({
+    step,
+    group,
+    option: optionC,
+    prev: withMeasure,
+  });
   expect(cleared.measures["area"]).toBeUndefined();
 }
 
@@ -169,8 +211,9 @@ export function expectExclusiveRepickClearsMeasure(): void {
  * @throws {Error} When fixture data is missing.
  */
 export function expectMultipleDeselectClearsQuantity(): void {
-  const { group, walls, answers } = wallsQuantitySetup(4);
+  const { step, group, walls, answers } = wallsQuantitySetup(4);
   const deselected = selectOption({
+    step,
     group,
     option: walls,
     prev: answers,
@@ -185,8 +228,8 @@ export function expectMultipleDeselectClearsQuantity(): void {
  * @throws {Error} When fixture data is missing.
  */
 export function expectClearsGroupClearsQuantities(): void {
-  const step = quantityClearsGroupStep();
-  const base = step.groups[0];
+  const baseStep = quantityClearsGroupStep();
+  const base = baseStep.groups[0];
   const walls = base?.options[0];
   const none = base?.options[1];
   if (base === undefined || walls === undefined || none === undefined) {
@@ -203,21 +246,17 @@ export function expectClearsGroupClearsQuantities(): void {
     ...base,
     options: [walls, measurePick, none],
   };
-  let answers = selectOption({
-    group,
-    option: walls,
-    prev: { ...freshStepAnswers() },
-  });
-  answers = setQuantity({
-    optionId: walls.id,
-    group,
-    value: 5,
-    prev: answers,
-  });
-  answers = selectOption({
+  const step = stepWithSingleGroup(group);
+  const answers = selectOption({
+    step,
     group,
     option: measurePick,
-    prev: answers,
+    prev: answersAfterSelectAndQuantity({
+      step,
+      group,
+      option: walls,
+      value: 5,
+    }),
   });
   const cleared = applyClearsGroup(group, none.id, answers);
   expect(cleared.selected[group.id]).toEqual([none.id]);
@@ -231,12 +270,14 @@ export function expectClearsGroupClearsQuantities(): void {
  * @throws {Error} When fixture data is missing.
  */
 export function expectMeasureOnSelect(): void {
-  const group = areaBandEscapeStep().groups[0];
+  const step = areaBandEscapeStep();
+  const group = step.groups[0];
   const option = group?.options[0];
   if (group === undefined || option === undefined) {
     throw new Error("missing fixture");
   }
   const answers = selectOption({
+    step,
     group,
     option,
     prev: { ...freshStepAnswers() },
@@ -266,17 +307,21 @@ export function quantityAnswersWithWallsValue(value: number | undefined): {
  */
 export function expectSetQuantityExclusiveReplaces(): void {
   const { group, walls, floor } = exclusiveWallsFloorGroup();
+  const step = stepWithSingleGroup(group);
   const afterWalls = setQuantity({
+    step,
     optionId: walls.id,
     group,
     value: 5,
     prev: selectOption({
+      step,
       group,
       option: walls,
       prev: { ...freshStepAnswers() },
     }),
   });
   const answers = setQuantity({
+    step,
     optionId: floor.id,
     group,
     value: 2,

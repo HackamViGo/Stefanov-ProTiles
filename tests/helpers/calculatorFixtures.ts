@@ -11,6 +11,7 @@ import {
 } from "@/contracts/pricing/catalogSchema";
 import type {
   BranchDocument,
+  BranchGroup,
   BranchStep,
   CommittedAnswers,
   StepAnswers,
@@ -312,6 +313,101 @@ export function quantityClearsGroupStep(): BranchStep {
   return contractStep("demolition");
 }
 
+const stairCleanupDemolitionGroup: BranchGroup = {
+  id: "demolitionItems",
+  mode: "multiple",
+  min: 0,
+  max: 1000,
+  step: 0.1,
+  options: [
+    {
+      id: "demolishWalls",
+      kind: "quantity",
+      catalogCode: "R01",
+      unit: "m2",
+      min: 0,
+      max: 1000,
+      step: 0.1,
+    },
+    {
+      id: "demolishFloor",
+      kind: "quantity",
+      catalogCode: "R02",
+      unit: "m2",
+      min: 0,
+      max: 1000,
+      step: 0.1,
+    },
+  ],
+};
+
+const stairCleanupDimensionsGroup: BranchGroup = {
+  id: "stairDimensions",
+  mode: "multiple",
+  requireEveryQuantity: true,
+  min: 0,
+  max: 1000,
+  step: 1,
+  options: [
+    {
+      id: "treadCount",
+      kind: "quantity",
+      catalogCode: "ST01",
+      unit: "item",
+      min: 0,
+      max: 1000,
+      step: 1,
+    },
+    {
+      id: "treadWidth",
+      kind: "quantity",
+      catalogCode: "ST02",
+      unit: "cm",
+      min: 0,
+      max: 1000,
+      step: 1,
+    },
+  ],
+};
+
+/**
+ * Two quantity groups on one step (staircase-style) for C4.5-6 cleanup tests.
+ *
+ * @returns Group definitions sharing one wizard step.
+ */
+export function twoQuantityGroupStepGroups(): {
+  demolitionGroup: BranchGroup;
+  dimensionsGroup: BranchGroup;
+  groups: BranchGroup[];
+} {
+  return {
+    demolitionGroup: stairCleanupDemolitionGroup,
+    dimensionsGroup: stairCleanupDimensionsGroup,
+    groups: [stairCleanupDemolitionGroup, stairCleanupDimensionsGroup],
+  };
+}
+
+/**
+ * Demolition step with debris prompt metadata for C4.1-10 summary tests.
+ *
+ * @returns Step definition with watch on demolishWalls.
+ */
+export function debrisPromptStep(): BranchStep {
+  return {
+    ...quantityClearsGroupStep(),
+    prompt: {
+      id: "debris",
+      titleBg: "Debris",
+      bodyBg: "Body",
+      yesBg: "Yes",
+      noBg: "No",
+      showWhen: "anyPositiveQuantity",
+      watch: ["demolishWalls"],
+      yesAddsLineOf: "R05",
+    },
+  };
+}
+
 /**
  * Developed-area shape with a `skip_to_final` escape for navigation tests.
  *
@@ -418,6 +514,14 @@ const calculatorCatalogItems = [
     visibility: "public",
     section: "detail",
     amountMinor: 500,
+  },
+  {
+    code: "R05",
+    titleBg: "Debris haul",
+    unit: "fixed",
+    laborPriceKind: "inspection_required",
+    visibility: "public",
+    section: "demolition",
   },
 ] as const;
 

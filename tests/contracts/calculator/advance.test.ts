@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import { selectOption } from "@/contracts/calculator/answers";
 import {
+  findBlockingNudge,
   isGroupSatisfied,
   isStepSatisfied,
   shouldAutoAdvance,
@@ -28,6 +29,7 @@ describe("advance — auto and required groups", () => {
     }
     expect(shouldAutoAdvance(step, { ...freshStepAnswers() })).toBe(false);
     const answered = selectOption({
+      step,
       group,
       option,
       prev: { ...freshStepAnswers() },
@@ -64,7 +66,7 @@ describe("advance — quantity satisfaction", () => {
     expect(isGroupSatisfied(filled.group, filled.answers)).toBe(true);
   });
 
-  // spec: C11-2
+  // spec: C4.1-8
   it("isGroupSatisfied enforces requireEveryQuantity when a quantity card is missing", () => {
     const baseGroup = quantityClearsGroupStep().groups[0];
     if (baseGroup === undefined) {
@@ -93,7 +95,7 @@ describe("advance — quantity satisfaction", () => {
     expect(isGroupSatisfied(overMax.group, overMax.answers)).toBe(false);
   });
 
-  // spec: C11-2
+  // spec: C4.5-4
   it("isGroupSatisfied in exclusive groups validates the quantity option not merely selected.at(-1)", () => {
     const filled = quantityAnswersWithWallsValue(2);
     const exclusiveGroup = { ...filled.group, mode: "exclusive" as const };
@@ -104,6 +106,30 @@ describe("advance — quantity satisfaction", () => {
       },
     };
     expect(isGroupSatisfied(exclusiveGroup, doubleSelected)).toBe(true);
+  });
+});
+
+describe("advance — nudge groups", () => {
+  // spec: C4.1-11
+  it("findBlockingNudge returns the first empty nudge group once", () => {
+    const step = {
+      ...quantityClearsGroupStep(),
+      nudgeGroups: [{ groupId: "demolitionItems", promptBg: "Add demolition" }],
+    };
+    expect(
+      findBlockingNudge({
+        step,
+        answers: { ...freshStepAnswers() },
+        dismissedNudgeGroupIds: {},
+      })?.promptBg,
+    ).toBe("Add demolition");
+    expect(
+      findBlockingNudge({
+        step,
+        answers: { ...freshStepAnswers() },
+        dismissedNudgeGroupIds: { demolitionItems: true },
+      }),
+    ).toBeUndefined();
   });
 });
 

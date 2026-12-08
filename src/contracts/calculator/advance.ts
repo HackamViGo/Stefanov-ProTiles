@@ -2,17 +2,29 @@
  * @file step satisfaction and auto-advance rules (SPEC §4.1, §4.5).
  */
 
-import { isQuantityOption, resolveQuantityInputIssue } from "./answers";
+import {
+  isQuantityOption,
+  quantityLimitsForOption,
+  resolveQuantityInputIssue,
+} from "./answers";
 import type { BranchGroup, BranchStep, StepAnswers } from "./types";
 
 function quantityValueValid(
   value: number | undefined,
-  group: BranchGroup,
+  option: BranchGroup["options"][number],
 ): boolean {
   if (value === undefined || value <= 0) {
     return false;
   }
-  return resolveQuantityInputIssue(String(value), group) === undefined;
+  if (!isQuantityOption(option)) {
+    return false;
+  }
+  return (
+    resolveQuantityInputIssue(
+      String(value),
+      quantityLimitsForOption(option),
+    ) === undefined
+  );
 }
 
 function everyQuantityAnswered(
@@ -25,7 +37,7 @@ function everyQuantityAnswered(
     if (!selected.includes(option.id)) {
       return false;
     }
-    return quantityValueValid(answers.quantities[option.id], group);
+    return quantityValueValid(answers.quantities[option.id], option);
   });
 }
 
@@ -62,7 +74,13 @@ export function isGroupSatisfied(
       quantityOptions.some((option) => option.id === optionId),
     );
     if (activeId !== undefined) {
-      return quantityValueValid(answers.quantities[activeId], group);
+      const activeOption = quantityOptions.find(
+        (option) => option.id === activeId,
+      );
+      if (activeOption === undefined) {
+        return false;
+      }
+      return quantityValueValid(answers.quantities[activeId], activeOption);
     }
     if (selected.length === 0) {
       return false;
@@ -70,9 +88,13 @@ export function isGroupSatisfied(
     return true;
   }
 
-  return selected.some((optionId) =>
-    quantityValueValid(answers.quantities[optionId], group),
-  );
+  return selected.some((optionId) => {
+    const option = quantityOptions.find((entry) => entry.id === optionId);
+    return (
+      option !== undefined &&
+      quantityValueValid(answers.quantities[optionId], option)
+    );
+  });
 }
 
 /**
@@ -99,6 +121,44 @@ export function isStepSatisfied(
     const group = step.groups.find((entry) => entry.id === groupId);
     return group !== undefined && isGroupSatisfied(group, answers);
   });
+}
+
+/**
+ * Finds the first nudge group that should block Continue once (SPEC C4.1-11).
+ *
+ * @param input - Step, draft answers and already dismissed nudge group ids.
+ * @returns Blocking nudge metadata, or undefined when Continue may proceed.
+ */
+export function findBlockingNudge(input: {
+  step: BranchStep;
+  answers: StepAnswers;
+  dismissedNudgeGroupIds: Record<string, true>;
+}): { groupId: string; promptBg: string } | undefined {
+  const nudges = input.step.nudgeGroups;
+  if (nudges === undefined || nudges.length === 0) {
+    return undefined;
+  }
+  const escape = input.step.escape;
+  if (
+    escape?.effect === "skip_to_final" &&
+    input.answers.escapeId === escape.id
+  ) {
+    return undefined;
+  }
+  for (const nudge of nudges) {
+    if (input.dismissedNudgeGroupIds[nudge.groupId] === true) {
+      continue;
+    }
+    const group = input.step.groups.find((entry) => entry.id === nudge.groupId);
+    if (group === undefined) {
+      continue;
+    }
+    if (isGroupSatisfied(group, input.answers)) {
+      continue;
+    }
+    return nudge;
+  }
+  return undefined;
 }
 
 /**
