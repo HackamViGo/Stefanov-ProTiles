@@ -8,6 +8,20 @@ import type { ResolvedBadge } from "./resolveBadge";
 import { formatMinorEur } from "./formatMinorEur";
 import { resolveBadge } from "./resolveBadge";
 
+/**
+ * Formats cents with the catalog „от“ prefix (SPEC C8-6).
+ *
+ * @param amountMinor - Amount in euro cents.
+ * @param labels - Display label bundle.
+ * @returns Prefixed amount text such as `от 1500 €`.
+ */
+export function formatFromPrefixedEur(
+  amountMinor: number,
+  labels: PricingDisplayLabels,
+): string {
+  return `${labels.catalog.prefixFrom}${formatMinorEur(amountMinor)}`;
+}
+
 /** Shared price column content for one catalog row. */
 export type BuiltPriceLabel =
   | {
@@ -93,11 +107,10 @@ export function buildPriceLabel(
   switch (item.laborPriceKind) {
     case "priced":
     case "from_price": {
-      const amount = formatMinorEur(item.amountMinor);
       const amountText =
         item.laborPriceKind === "from_price"
-          ? `${labels.catalog.prefixFrom}${amount}`
-          : amount;
+          ? formatFromPrefixedEur(item.amountMinor, labels)
+          : formatMinorEur(item.amountMinor);
       return formatUnitAmount(item, labels, amountText);
     }
     case "included_in_package":

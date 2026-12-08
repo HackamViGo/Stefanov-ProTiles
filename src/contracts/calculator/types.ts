@@ -2,7 +2,7 @@
  * @file calculator branch and answer view-model types (SPEC §3–5).
  */
 
-import type { z } from "zod";
+import { z } from "zod";
 
 import type { EXTERIOR_PATHS } from "./branchSchema";
 import type {
@@ -28,17 +28,18 @@ export type BranchOption = z.infer<typeof branchOptionSchema>;
 /** Escape control on a step. */
 export type BranchEscape = z.infer<typeof branchEscapeSchema>;
 
+/** Zod schema for one step's answers in progress snapshots. */
+export const stepAnswersSchema = z
+  .object({
+    selected: z.record(z.string(), z.array(z.string())),
+    quantities: z.record(z.string(), z.number().positive()),
+    measures: z.record(z.string(), z.number().positive()),
+    escapeId: z.string().min(1).optional(),
+  })
+  .strict();
+
 /** Answers for one step (draft or committed). */
-export type StepAnswers = {
-  /** groupId to selected option ids. */
-  selected: Record<string, string[]>;
-  /** optionId to positive quantity. */
-  quantities: Record<string, number>;
-  /** measureId to registered measureValue from choices. */
-  measures: Record<string, number>;
-  /** Active escape id on this step, if any. */
-  escapeId?: string;
-};
+export type StepAnswers = z.infer<typeof stepAnswersSchema>;
 
 /** Exterior path token from step-1 picks (`tiles`, `raised`, `stone`). */
 export type ExteriorPath = (typeof EXTERIOR_PATHS)[number];

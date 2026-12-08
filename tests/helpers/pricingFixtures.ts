@@ -25,6 +25,7 @@ export const pricingDisplayLabelsFixture: PricingDisplayLabels = {
     missingPrice: "—",
     perUnitSeparator: " / ",
     quantityTimesSeparator: " × ",
+    quantityEqualsSeparator: " = ",
   },
   offerBadges: {
     inspection: "Оглед",

@@ -22,6 +22,7 @@ const pricingDisplayLabelsSchema = z
         missingPrice: z.string(),
         perUnitSeparator: z.string(),
         quantityTimesSeparator: z.string(),
+        quantityEqualsSeparator: z.string(),
       })
       .strict(),
     offerBadges: z

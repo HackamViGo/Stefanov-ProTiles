@@ -3,7 +3,12 @@
  */
 
 import { parseBranchDocument } from "@/contracts/calculator/branchSchema";
+import { buildCatalogIndex } from "@/contracts/calculator/catalog";
 import { filterVisibleSteps } from "@/contracts/calculator/flow";
+import {
+  parsePricingCatalog,
+  type PricingCatalog,
+} from "@/contracts/pricing/catalogSchema";
 import type {
   BranchDocument,
   BranchStep,
@@ -340,4 +345,101 @@ export function makeBranchDocument(steps: BranchStepInput[]): BranchDocument {
     ...branchChrome,
     steps,
   });
+}
+
+const calculatorCatalogItems = [
+  {
+    code: "X01",
+    titleBg: "Tiles path material",
+    unit: "fixed",
+    laborPriceKind: "priced",
+    visibility: "public",
+    section: "exterior",
+    amountMinor: 100,
+  },
+  {
+    code: "B01",
+    titleBg: "Small area band",
+    unit: "m2",
+    laborPriceKind: "priced",
+    visibility: "public",
+    section: "exterior",
+    amountMinor: 3200,
+  },
+  {
+    code: "R01",
+    titleBg: "Wall demolition",
+    unit: "m2",
+    laborPriceKind: "priced",
+    visibility: "public",
+    section: "demolition",
+    amountMinor: 1500,
+  },
+  {
+    code: "T01",
+    titleBg: "Tile laying",
+    unit: "m2",
+    laborPriceKind: "priced",
+    visibility: "public",
+    section: "tile",
+    amountMinor: 4000,
+  },
+  {
+    code: "R02",
+    titleBg: "Raised path only",
+    unit: "m2",
+    laborPriceKind: "priced",
+    visibility: "public",
+    section: "exterior",
+    amountMinor: 99900,
+  },
+  {
+    code: "S01",
+    titleBg: "Stone path only",
+    unit: "fixed",
+    laborPriceKind: "from_price",
+    visibility: "public",
+    section: "exterior",
+    amountMinor: 150000,
+  },
+  {
+    code: "PKG1",
+    titleBg: "Included package row",
+    unit: "fixed",
+    laborPriceKind: "included_in_package",
+    visibility: "public",
+    section: "bathroom",
+  },
+  {
+    code: "Z01",
+    titleBg: "Tail choice",
+    unit: "fixed",
+    laborPriceKind: "priced",
+    visibility: "public",
+    section: "detail",
+    amountMinor: 500,
+  },
+] as const;
+
+/**
+ * Tariff catalog aligned with {@link calculatorContractFixture} option codes.
+ *
+ * @returns Parsed catalog for summary and catalog helper tests.
+ */
+export function calculatorCatalogFixture(): PricingCatalog {
+  return parsePricingCatalog({
+    tariffVersion: "contract-tariff",
+    vatStatus: "exempt",
+    effectiveFrom: "2026-01-01",
+    items: [...calculatorCatalogItems],
+  });
+}
+
+/**
+ * {@link buildCatalogIndex} for {@link calculatorCatalogFixture}.
+ *
+ * @returns Catalog index for contract tests.
+ */
+export function calculatorCatalogIndex() {
+  return buildCatalogIndex(calculatorCatalogFixture());
 }
