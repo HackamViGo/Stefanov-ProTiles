@@ -32,7 +32,7 @@ function totalInput(
   return {
     totalLabelBg: branch.finalBg.totalLabelBg,
     emptyTotalBg: branch.offerBarEmptyTotalBg,
-    noCountingTotalBg: branch.noCountingTotalBg ?? "Inspection",
+    noCountingTotalBg: branch.noCountingTotalBg,
     hasAnySelection: true,
     labels,
     ...overrides,

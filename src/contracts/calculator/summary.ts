@@ -444,8 +444,7 @@ export function buildSummaryViewModel(input: {
   const total = computeTotal(lines, {
     totalLabelBg: input.branch.finalBg.totalLabelBg,
     emptyTotalBg: input.branch.offerBarEmptyTotalBg,
-    noCountingTotalBg:
-      input.branch.noCountingTotalBg ?? input.branch.offerBarEmptyTotalBg,
+    noCountingTotalBg: input.branch.noCountingTotalBg,
     hasAnySelection: hasAnySelection(answersByStep),
     labels: input.labels,
   });

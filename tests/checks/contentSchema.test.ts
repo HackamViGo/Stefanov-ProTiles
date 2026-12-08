@@ -47,6 +47,7 @@ function catalogGateBranch(
     quantityErrorBg: "Qty",
     offerBarJumpLabelBg: "Bar",
     offerBarEmptyTotalBg: "Empty",
+    noCountingTotalBg: "Inspection",
     offerMoreLinesSuffixBg: "+more",
     finalLayout: {
       readyBadgeBg: "Ready",
