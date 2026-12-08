@@ -26,6 +26,24 @@ const nextConfig: NextConfig = {
         destination: "/calculator/bathroom",
         permanent: false,
       },
+      {
+        source: "/calculator",
+        has: [{ type: "query", key: "category", value: "interior" }],
+        destination: "/calculator/interior",
+        permanent: false,
+      },
+      {
+        source: "/calculator",
+        has: [{ type: "query", key: "category", value: "exterior" }],
+        destination: "/calculator/exterior",
+        permanent: false,
+      },
+      {
+        source: "/calculator",
+        has: [{ type: "query", key: "category", value: "staircase" }],
+        destination: "/calculator/staircase",
+        permanent: false,
+      },
     ]);
   },
   async headers() {

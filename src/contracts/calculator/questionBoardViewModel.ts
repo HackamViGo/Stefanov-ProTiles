@@ -5,6 +5,7 @@
 import { isGroupSatisfied } from "./advance";
 import { quantityLimitsForOption, resolveQuantityInputIssue } from "./answers";
 import type { CatalogIndex } from "./catalog";
+import type { StairsPricingRules } from "../pricing/catalogSchema";
 import { fillBranchPlaceholders } from "./catalog";
 import type { QuestionBoardScreen } from "./flow";
 import type { CalculatorStorageAdapter } from "./persistence";
@@ -61,6 +62,8 @@ export type UseQuestionBoardProps = {
   workspace: BranchWorkspaceModel;
   /** Shared tariff catalog index. */
   catalogIndex: CatalogIndex;
+  /** Stair pricing rules when the tariff defines them (SPEC C8-8). */
+  stairsRules?: StairsPricingRules;
   /** Pricing display labels for summary rows. */
   labels: PricingDisplayLabels;
   /** Active catalog tariff version for persistence. */

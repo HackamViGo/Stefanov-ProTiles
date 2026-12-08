@@ -22,6 +22,9 @@
       "/price-list": "src/app/price-list/page.tsx",
       "/calculator": "src/app/calculator/page.tsx",
       "/calculator/bathroom": "src/app/calculator/[branch]/page.tsx",
+      "/calculator/interior": "src/app/calculator/[branch]/page.tsx",
+      "/calculator/exterior": "src/app/calculator/[branch]/page.tsx",
+      "/calculator/staircase": "src/app/calculator/[branch]/page.tsx",
       "/contacts": "src/app/contacts/page.tsx"
     },
     "media": "public/media"

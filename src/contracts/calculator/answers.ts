@@ -172,7 +172,29 @@ function registerMeasure(
   if (option.measureId === undefined || option.measureValue === undefined) {
     return measures;
   }
-  return { ...measures, [option.measureId]: option.measureValue };
+  let value = option.measureValue;
+  if (option.unit === "cm") {
+    value /= 100;
+  }
+  return { ...measures, [option.measureId]: value };
+}
+
+function registerQuantityMeasure(
+  measures: StepAnswers["measures"],
+  option: BranchOption,
+  value: number | undefined,
+): StepAnswers["measures"] {
+  if (option.measureId === undefined) {
+    return measures;
+  }
+  if (value === undefined || value <= 0) {
+    return dropOptionMeasure(measures, option);
+  }
+  let stored = value;
+  if (option.unit === "cm") {
+    stored /= 100;
+  }
+  return { ...measures, [option.measureId]: stored };
 }
 
 function dropOptionMeasure(
@@ -473,10 +495,20 @@ export function setQuantity(input: {
     }
   }
 
+  const option = input.group.options.find(
+    (entry) => entry.id === input.optionId,
+  );
+  const measures = registerQuantityMeasure(
+    input.prev.measures,
+    option ?? { id: input.optionId, kind: "quantity" },
+    input.value,
+  );
+
   const next = {
     ...withoutEscapeId(input.prev),
     selected,
     quantities,
+    measures,
   };
   return finalizeStepAnswers(
     { groups: input.step.groups, prompt: input.step.prompt },

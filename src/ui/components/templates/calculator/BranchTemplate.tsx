@@ -9,6 +9,7 @@ import type { BranchWorkspaceModel } from "@/contracts/calculator/questionBoardV
 import type { CatalogIndex } from "@/contracts/calculator/catalog";
 import type { BranchDocument } from "@/contracts/calculator/types";
 import type { PricingDisplayLabels } from "@/contracts/pricing/displayLabelsSchema";
+import type { StairsPricingRules } from "@/contracts/pricing/catalogSchema";
 import { useQuestionBoard } from "@/ui/hooks/calculator/useQuestionBoard";
 import { QuestionBoard } from "../../organisms/calculator/QuestionBoard";
 import { SummaryBoard } from "../../organisms/calculator/SummaryBoard";
@@ -20,6 +21,7 @@ type BranchPageModel = {
   catalogIndex: CatalogIndex;
   labels: PricingDisplayLabels;
   tariffVersion: string;
+  stairsRules?: StairsPricingRules;
 };
 
 /**
@@ -33,6 +35,9 @@ export function BranchTemplate(props: BranchPageModel): ReactElement {
     branch: props.branch,
     workspace: props.workspace,
     catalogIndex: props.catalogIndex,
+    ...(props.stairsRules !== undefined
+      ? { stairsRules: props.stairsRules }
+      : {}),
     labels: props.labels,
     tariffVersion: props.tariffVersion,
     navigateToHub: () => {

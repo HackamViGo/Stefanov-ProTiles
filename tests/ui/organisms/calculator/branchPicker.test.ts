@@ -43,10 +43,38 @@ describe("BranchPicker hub tiles", () => {
   });
 
   // spec: C3-14
-  it("keeps unavailable branches disabled with the soon badge", () => {
-    const html = renderPicker();
+  it("disables a hub tile and shows Скоро when available is false", () => {
+    const hub = loadCalculatorHubPage();
+    const html = renderPicker({
+      ...defaultPickerProps(),
+      page: {
+        ...hub.page,
+        categories: hub.page.categories.map((category) =>
+          category.id === "interior"
+            ? { ...category, available: false }
+            : category,
+        ),
+      },
+    });
     expect(html).toContain("calculator-category--disabled");
-    expect(html).toContain("Скоро");
+    expect(html).toContain(hub.page.soonBadgeBg);
+  });
+
+  // spec: C3-14
+  it("enables interior, exterior and staircase tiles when hub JSON marks them available", () => {
+    const hub = loadCalculatorHubPage();
+    const html = renderPicker();
+    const availableIds = hub.page.categories
+      .filter((category) => category.available !== false)
+      .map((category) => category.id);
+    expect(availableIds).toEqual([
+      "bathroom",
+      "interior",
+      "exterior",
+      "staircase",
+    ]);
+    expect(html).not.toContain("calculator-category--disabled");
+    expect(html).not.toContain(hub.page.soonBadgeBg);
   });
 });
 

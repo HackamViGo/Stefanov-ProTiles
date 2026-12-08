@@ -20,19 +20,19 @@
       "id": "interior",
       "titleBg": "Интериор",
       "descriptionBg": "Подове и стени вътре",
-      "available": false
+      "available": true
     },
     {
       "id": "exterior",
       "titleBg": "Екстериор",
       "descriptionBg": "Тераси и външни площи",
-      "available": false
+      "available": true
     },
     {
       "id": "staircase",
       "titleBg": "Стълбище",
       "descriptionBg": "Облицовка на стъпала",
-      "available": false
+      "available": true
     }
   ]
 }

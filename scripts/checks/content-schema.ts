@@ -22,7 +22,12 @@ const CATALOG_REL = "content/site/list-of-prices.json";
 const DISPLAY_LABELS_REL = "content/site/pricing-display-labels.json";
 const PRICE_LIST_PAGE_REL = "content/price-list/pricing-page.json";
 const CALCULATOR_PAGE_REL = "content/calculator/calculator-page.json";
-const BATHROOM_BRANCH_REL = "content/calculator/bathroom.json";
+const BRANCH_RELS = [
+  "content/calculator/bathroom.json",
+  "content/calculator/interior.json",
+  "content/calculator/exterior.json",
+  "content/calculator/staircase.json",
+] as const;
 
 type ContentCheck = {
   relPath: string;
@@ -54,18 +59,18 @@ const CONTENT_CHECKS: ContentCheck[] = [
       parseCalculatorPage(readJson(root, CALCULATOR_PAGE_REL));
     },
   },
-  {
-    relPath: BATHROOM_BRANCH_REL,
+  ...BRANCH_RELS.map((relPath): ContentCheck => ({
+    relPath,
     validate(root) {
       const catalog = parsePricingCatalog(readJson(root, CATALOG_REL));
-      const branch = parseBranchDocument(readJson(root, BATHROOM_BRANCH_REL));
+      const branch = parseBranchDocument(readJson(root, relPath));
       assertBranchOptionsAgainstCatalog(
-        BATHROOM_BRANCH_REL,
+        relPath,
         branch,
         buildCatalogIndex(catalog),
       );
     },
-  },
+  })),
 ];
 
 function readJson(root: string, rel: string): unknown {
@@ -122,7 +127,7 @@ export function assertPublicSectionsLabeled(
  * @param branch - Parsed branch document.
  * @param index - Public catalog rows by code.
  * @throws When an option or prompt names a missing or non-public code, or a
- *   quantity option has no catalogCode.
+ *   quantity option has neither a catalogCode nor a measureId.
  */
 export function assertBranchOptionsAgainstCatalog(
   relPath: string,
@@ -133,9 +138,13 @@ export function assertBranchOptionsAgainstCatalog(
     step.groups.flatMap((group) => group.options),
   );
   for (const option of options) {
-    if (option.kind === "quantity" && option.catalogCode === undefined) {
+    if (
+      option.kind === "quantity" &&
+      option.catalogCode === undefined &&
+      option.measureId === undefined
+    ) {
       throw new Error(
-        `${relPath}: option ${option.id} is quantity without a catalogCode`,
+        `${relPath}: option ${option.id} is quantity with neither a catalogCode nor a measureId`,
       );
     }
     if (

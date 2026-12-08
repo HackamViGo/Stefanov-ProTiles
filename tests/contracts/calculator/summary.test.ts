@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import {
   applyEscape,
   prunePromptAnswers,
+  selectOption,
   setPromptAnswer,
   setQuantity,
 } from "@/contracts/calculator/answers";
@@ -33,6 +34,11 @@ import {
   visibleTilesPath,
 } from "../../helpers/calculatorFixtures";
 import { pricingDisplayLabelsFixture as labels } from "../../helpers/pricingFixtures";
+import { buildCatalogIndex } from "@/contracts/calculator/catalog";
+import { loadPricingCatalog } from "@/logic/pricing/loadPricingCatalog";
+
+import { loadStaircaseBranch } from "../../content/loadCalculatorContent";
+import { goldenStairDimensionsAnswers } from "./goldenScenarioKit";
 
 const contractIndex = calculatorCatalogIndex();
 
@@ -235,7 +241,8 @@ describe("summary — measures and escapes", () => {
           unit: "m2",
           quantityFrom: "area",
         },
-        answers: { ...freshStepAnswers(), measures: { area: 15 } },
+        answers: freshStepAnswers(),
+        measures: { area: 15 },
       }),
     ).toBe(15);
   });
@@ -372,7 +379,7 @@ describe("summary — collectStepLines base package", () => {
             {
               id: "small",
               kind: "choice" as const,
-              catalogCode: "B01",
+              catalogCode: "X01",
             },
           ],
         },
@@ -644,5 +651,200 @@ describe("summary — buildSummaryViewModel draft", () => {
     expect(committedPlusDraft.lines.length).toBeGreaterThan(
       withDraft.lines.length,
     );
+  });
+});
+
+const tariffIndex = buildCatalogIndex(loadPricingCatalog());
+
+function patternSurchargeStepLines(
+  index: typeof tariffIndex,
+): ReturnType<typeof collectStepLines> {
+  const step = {
+    id: "format",
+    questionBg: "Q",
+    advance: "manual" as const,
+    requiredGroups: [],
+    groups: [
+      {
+        id: "tileFormat",
+        mode: "exclusive" as const,
+        min: 0,
+        max: 1000,
+        step: 0.1,
+        options: [
+          {
+            id: "formatT03",
+            kind: "quantity" as const,
+            catalogCode: "T03",
+            unit: "m2" as const,
+            step: 0.1,
+          },
+        ],
+      },
+      {
+        id: "layingPattern",
+        mode: "exclusive" as const,
+        min: 0,
+        max: 1000,
+        step: 1,
+        options: [
+          {
+            id: "layDiagonal",
+            kind: "choice" as const,
+            titleBg: "Диагонал +20%",
+            surchargePercent: 20,
+          },
+        ],
+      },
+    ],
+  };
+  return collectStepLines({
+    step,
+    answers: {
+      ...freshStepAnswers(),
+      selected: {
+        tileFormat: ["formatT03"],
+        layingPattern: ["layDiagonal"],
+      },
+      quantities: { formatT03: 10 },
+    },
+    measures: { area: 10 },
+    index,
+    labels,
+  });
+}
+
+describe("summary — pattern surcharge", () => {
+  // spec: C8-7
+  it("adds a separate rounded line as percent of tile lines on the same step", () => {
+    const lines = patternSurchargeStepLines(tariffIndex);
+    expect(lines).toHaveLength(2);
+    expect(lines[0]?.roundedMinor).toBe(35000);
+    expect(lines[1]?.label).toBe("Диагонал +20%");
+    expect(lines[1]?.roundedMinor).toBe(7000);
+  });
+});
+
+const stairBillingRules = {
+  minimumBillableMetersPerTread: 1,
+  shapeSurchargePercent: { straight: 0, curved: 20, spiral: 40 },
+};
+
+function stairDimensionsAnswers(
+  treadCount: number,
+  treadWidthCm: number,
+  shapeId: "straight" | "curved" | "spiral",
+) {
+  return goldenStairDimensionsAnswers(
+    loadStaircaseBranch(),
+    treadCount,
+    treadWidthCm,
+    shapeId,
+  );
+}
+
+function curvedStairShapeSurchargeView() {
+  const branch = loadStaircaseBranch();
+  const materialStep = branch.steps.find((step) => step.id === "material");
+  const materialGroup = materialStep?.groups[0];
+  const tile = materialGroup?.options.find((option) => option.id === "tile");
+  if (
+    materialStep === undefined ||
+    materialGroup === undefined ||
+    tile === undefined
+  ) {
+    throw new Error("missing tile material");
+  }
+  const committed = {
+    material: selectOption({
+      step: materialStep,
+      group: materialGroup,
+      option: tile,
+      prev: freshStepAnswers(),
+    }),
+    dimensions: stairDimensionsAnswers(10, 100, "curved"),
+  };
+  return {
+    branch,
+    view: buildSummaryViewModel({
+      branch,
+      visibleSteps: branch.steps,
+      committed,
+      index: tariffIndex,
+      labels,
+      stairsRules: stairBillingRules,
+    }),
+  };
+}
+
+describe("summary — coded choices without quantity", () => {
+  const index = tariffIndex;
+
+  // spec: C8-1
+  it("omits m2 catalog lines when a coded choice has no quantity source", () => {
+    const branch = loadStaircaseBranch();
+    const prepStep = branch.steps.find((step) => step.id === "preparation");
+    const prepGroup = prepStep?.groups.find(
+      (group) => group.id === "prepItems",
+    );
+    const primer = prepGroup?.options.find(
+      (option) => option.id === "primerP02",
+    );
+    const p02 = index["P02"];
+    if (
+      prepStep === undefined ||
+      prepGroup === undefined ||
+      primer === undefined ||
+      p02 === undefined
+    ) {
+      throw new Error("missing staircase primer fixture");
+    }
+    const line = materializeLine({
+      item: p02,
+      option: primer,
+      answers: freshStepAnswers(),
+      index,
+      labels,
+    });
+    expect(line).toBeUndefined();
+  });
+});
+
+describe("summary — stair billing", () => {
+  const index = tariffIndex;
+
+  // spec: C8-8
+  it("bills tread width below 1 m as 1 m per tread", () => {
+    const item = index["D13"];
+    if (item === undefined) {
+      throw new Error("missing D13");
+    }
+    const multiplier = resolveMultiplier({
+      item,
+      option: {
+        id: "tile",
+        kind: "choice",
+        catalogCode: "D13",
+        quantityFrom: "treadCount",
+      },
+      answers: freshStepAnswers(),
+      measures: { treadCount: 10, treadWidth: 0.9 },
+      stairsRules: stairBillingRules,
+    });
+    expect(multiplier).toBe(10);
+  });
+
+  // spec: C8-8
+  it("appends a shape surcharge line over the tread total", () => {
+    const { branch, view } = curvedStairShapeSurchargeView();
+    const treadTitle = index["D13"]?.titleBg;
+    const curvedTitle = branch.steps
+      .flatMap((step) => step.groups)
+      .flatMap((group) => group.options)
+      .find((option) => option.surchargePercent === 20)?.titleBg;
+    const tread = view.lines.find((line) => line.label === treadTitle);
+    const surcharge = view.lines.find((line) => line.label === curvedTitle);
+    expect(tread?.roundedMinor).toBe(32000);
+    expect(surcharge?.roundedMinor).toBe(6400);
   });
 });

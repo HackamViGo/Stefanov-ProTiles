@@ -3,7 +3,11 @@
  */
 
 import { buildPriceLabel } from "../pricing/buildPriceLabel";
-import type { CatalogItem, PricingCatalog } from "../pricing/catalogSchema";
+import type {
+  CatalogItem,
+  PricingCatalog,
+  StairsPricingRules,
+} from "../pricing/catalogSchema";
 import type { PricingDisplayLabels } from "../pricing/displayLabelsSchema";
 import { formatMinorEur } from "../pricing/formatMinorEur";
 import type { BranchOption } from "./types";
@@ -16,6 +20,24 @@ export type CatalogIndex = Readonly<Record<string, CatalogItem>>;
  *
  * @param catalog - Parsed tariff catalog.
  * @returns Map of catalog code to public row only.
+ */
+/**
+ * Reads typed stair rules from the tariff catalog (SPEC C8-8).
+ *
+ * @param catalog - Parsed pricing catalog.
+ * @returns Stair rules when present.
+ */
+export function stairsPricingRulesFromCatalog(
+  catalog: PricingCatalog,
+): StairsPricingRules | undefined {
+  return catalog.pricingRules?.stairs;
+}
+
+/**
+ * Builds public catalog rows keyed by code for calculator summary.
+ *
+ * @param catalog Parsed pricing catalog snapshot.
+ * @returns Public items indexed by catalog code.
  */
 export function buildCatalogIndex(catalog: PricingCatalog): CatalogIndex {
   const index: Record<string, CatalogItem> = {};

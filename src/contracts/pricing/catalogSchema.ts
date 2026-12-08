@@ -35,13 +35,33 @@ export const catalogItemSchema = z.discriminatedUnion("laborPriceKind", [
   badgeRow,
 ]);
 
+const stairsShapeSurchargeSchema = z
+  .object({
+    straight: z.number().nonnegative(),
+    curved: z.number().nonnegative(),
+    spiral: z.number().nonnegative(),
+  })
+  .strict();
+
+const stairsPricingRulesSchema = z
+  .object({
+    minimumBillableMetersPerTread: z.number().positive(),
+    shapeSurchargePercent: stairsShapeSurchargeSchema,
+  })
+  .strict();
+
 const pricingCatalogSchema = z
   .object({
     tariffVersion: z.string().min(1),
     vatStatus: z.string().min(1),
     effectiveFrom: z.string().min(1),
     items: z.array(catalogItemSchema),
-    pricingRules: z.record(z.string(), z.unknown()).optional(),
+    pricingRules: z
+      .object({
+        stairs: stairsPricingRulesSchema.optional(),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 
@@ -50,6 +70,9 @@ export type CatalogItem = z.infer<typeof catalogItemSchema>;
 
 /** Parsed tariff catalog document. */
 export type PricingCatalog = z.infer<typeof pricingCatalogSchema>;
+
+/** Stair tread billing rules from `pricingRules.stairs` (SPEC C8-8). */
+export type StairsPricingRules = z.infer<typeof stairsPricingRulesSchema>;
 
 /** Badge-only `laborPriceKind` values (SPEC C8-5). */
 export type BadgeLaborKind = Extract<
