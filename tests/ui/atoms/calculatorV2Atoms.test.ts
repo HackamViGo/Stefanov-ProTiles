@@ -82,7 +82,7 @@ describe("calculator v2 atoms — progress and groups", () => {
         children: "Visit",
       }),
     );
-    expect(html).toContain("calculator-badge--inspection");
+    expect(html).toContain("status-badge--inspection");
     expect(html).toContain("Visit");
   });
 

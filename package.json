@@ -30,6 +30,7 @@
     "lint:frontmatter": "tsx scripts/validate-frontmatter.ts",
     "lint:secrets": "tsx scripts/secrets-scan/scan-secrets.ts",
     "lint:editorconfig": "tsx scripts/editorconfig-check/check-editorconfig.ts",
+    "lint:content-schema": "tsx scripts/checks/content-schema.ts",
     "lint:spec-ids": "tsx scripts/checks/spec-ids.ts",
     "lint:contracts-ceiling": "tsx scripts/checks/contracts-ceiling.ts",
     "lint:gate-adr": "tsx scripts/checks/gate-adr.ts",
@@ -40,7 +41,7 @@
     "test:e2e:install": "playwright install --with-deps chromium",
     "report:size": "tsx scripts/reports/size-report.ts",
     "check:stop": "pnpm run lint:types && pnpm run lint:eslint:changed && pnpm run lint:cruise:changed && pnpm run test:related",
-    "check:commit": "pnpm run format:check && pnpm run lint:eslint && pnpm run lint:style && pnpm run lint:md && pnpm run lint:types && pnpm run lint:cruise && pnpm run lint:knip && pnpm run lint:dup && pnpm run lint:frontmatter && pnpm run lint:secrets && pnpm run lint:editorconfig && pnpm run lint:spec-ids && pnpm run lint:contracts-ceiling",
+    "check:commit": "pnpm run format:check && pnpm run lint:eslint && pnpm run lint:style && pnpm run lint:md && pnpm run lint:types && pnpm run lint:cruise && pnpm run lint:knip && pnpm run lint:dup && pnpm run lint:frontmatter && pnpm run lint:secrets && pnpm run lint:editorconfig && pnpm run lint:content-schema && pnpm run lint:spec-ids && pnpm run lint:contracts-ceiling",
     "check:push": "pnpm run check:commit && pnpm run test:coverage && pnpm run lint:tsdoc && pnpm run lint:gate-adr",
     "check:ci": "pnpm run check:push && pnpm run build && pnpm run test:e2e"
   },
@@ -86,6 +87,7 @@
     "motion": "14.14.0",
     "next": "16.4.6",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
   }
 }

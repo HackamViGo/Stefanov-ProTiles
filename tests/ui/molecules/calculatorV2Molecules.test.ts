@@ -54,7 +54,7 @@ describe("calculator v2 molecules — pick and rows", () => {
       }),
     );
     expect(html).toContain("calculator-option--selected");
-    expect(html).toContain("calculator-badge--inspection");
+    expect(html).toContain("status-badge--inspection");
     expect(html).toContain('role="radio"');
   });
 
@@ -92,7 +92,7 @@ describe("calculator v2 molecules — chrome", () => {
     );
     expect(html).toContain("calculator-offer__line");
     expect(html).toContain("calculator-offer__line-price");
-    expect(html).toContain("calculator-badge--included");
+    expect(html).toContain("status-badge--included");
   });
 
   // spec: C4.4-2

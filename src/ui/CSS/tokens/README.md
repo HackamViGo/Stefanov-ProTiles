@@ -41,19 +41,19 @@ from components.
 
 ## Site CSS → UI owners
 
-| Site CSS              | Primary TS/TSX                                                                                                                                                                                              |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `site/base.css`       | `src/app/layout.tsx`, `atoms/Container`, `atoms/SkipLink`, `atoms/Button`, `atoms/NavLink`, `molecules/SectionHeading`, `molecules/InquiryFormFields`, `organisms/... (global)`                             |
-| `site/brand.css`      | `molecules/BrandLockup.tsx`                                                                                                                                                                                 |
-| `site/header.css`     | `organisms/site/SiteHeader.tsx`, `atoms/NavLink.tsx`                                                                                                                                                        |
-| `site/theme-menu.css` | `molecules/ThemeMenu.tsx`                                                                                                                                                                                   |
-| `site/buttons.css`    | `atoms/Button.tsx (+ any Button consumer)`                                                                                                                                                                  |
-| `site/hero.css`       | `organisms/home/Hero.tsx`                                                                                                                                                                                   |
-| `site/sections.css`   | PageHero, TrustStrip, SectionHeading, ServiceCard, ProcessSection, CtaBanner, Panel, ProjectGallery, Testimonials, ServicesGrid, ContactsPageLayout, ProjectsEmptySection, ProseSection, PriceCatalogBlocks |
-| `site/footer.css`     | `organisms/site/SiteFooter.tsx`, BrandLockup (footer)                                                                                                                                                       |
-| `site/pricing.css`    | `molecules/PriceCatalogSection.tsx`, `organisms/pricing/PriceCatalogBlocks.tsx`                                                                                                                             |
-| `site/inquiry.css`    | `organisms/contacts/InquiryForm.tsx`, InquiryFormFields, ContactDetails                                                                                                                                     |
-| `site/calculator.css` | `atoms/Badge.tsx`, `atoms/ProgressBar.tsx`, `molecules/calculator/*` (incl. category icons in `CalculatorCategoryPicker.tsx`)                                                                               |
+| Site CSS                 | Primary TS/TSX                                                                                                                                                                                              |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `site/base.css`          | `src/app/layout.tsx`, `atoms/Container`, `atoms/SkipLink`, `atoms/Button`, `atoms/NavLink`, `molecules/SectionHeading`, `molecules/InquiryFormFields`, `organisms/... (global)`                             |
+| `site/brand.css`         | `molecules/BrandLockup.tsx`                                                                                                                                                                                 |
+| `site/header.css`        | `organisms/site/SiteHeader.tsx`, `atoms/NavLink.tsx`                                                                                                                                                        |
+| `site/theme-menu.css`    | `molecules/ThemeMenu.tsx`                                                                                                                                                                                   |
+| `site/buttons.css`       | `atoms/Button.tsx (+ any Button consumer)`                                                                                                                                                                  |
+| `site/hero.css`          | `organisms/home/Hero.tsx`                                                                                                                                                                                   |
+| `site/sections.css`      | PageHero, TrustStrip, SectionHeading, ServiceCard, ProcessSection, CtaBanner, Panel, ProjectGallery, Testimonials, ServicesGrid, ContactsPageLayout, ProjectsEmptySection, ProseSection, PriceCatalogBlocks |
+| `site/footer.css`        | `organisms/site/SiteFooter.tsx`, BrandLockup (footer)                                                                                                                                                       |
+| `price-list/catalog.css` | `organisms/price-list/PriceListCatalog.tsx`                                                                                                                                                                 |
+| `atoms/status-badge.css` | `atoms/StatusBadge.tsx`                                                                                                                                                                                     |
+| `site/inquiry.css`       | `organisms/contacts/InquiryForm.tsx`, InquiryFormFields, ContactDetails                                                                                                                                     |
 
 ## Token catalogue
 
@@ -80,7 +80,8 @@ For each token: where it is **defined**, and which **site CSS** files call
 
 - **Defined in:** `src/ui/CSS/tokens/themes.css`
 - **Value (sample):** `#6d5228`
-- **Used in site CSS:** `brand.css`, `buttons.css`, `header.css`, `pricing.css`,
+- **Used in site CSS:** `brand.css`, `buttons.css`, `header.css`,
+  `price-list/catalog.css`,
   `sections.css`, `theme-menu.css`
 - **UI surfaces:** molecules/BrandLockup.tsx, atoms/Button.tsx (+ any Button
   consumer), organisms/layout/SiteHeader.tsx, atoms/NavLink.tsx,
@@ -102,7 +103,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Defined in:** `src/ui/CSS/tokens/themes.css`
 - **Value (sample):** `var(--primitive-border-light)`
 - **Used in site CSS:** `base.css`, `footer.css`, `header.css`, `inquiry.css`,
-  `pricing.css`, `sections.css`, `theme-menu.css`
+  `price-list/catalog.css`, `sections.css`, `theme-menu.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
   molecules/InquiryFormFields, organisms/... (global)…
@@ -245,7 +246,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 
 - **Defined in:** `src/ui/CSS/tokens/themes.css`
 - **Value (sample):** `var(--primitive-surface-white)`
-- **Used in site CSS:** `base.css`, `inquiry.css`, `pricing.css`,
+- **Used in site CSS:** `base.css`, `inquiry.css`, `price-list/catalog.css`,
   `sections.css`, `theme-menu.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
@@ -389,7 +390,8 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Defined in:** `src/ui/CSS/tokens/primitives.css`
 - **Value (sample):**
   `var(--font-playfair), "Playfair Display", "Georgia", serif`
-- **Used in site CSS:** `base.css`, `brand.css`, `inquiry.css`, `pricing.css`,
+- **Used in site CSS:** `base.css`, `brand.css`, `inquiry.css`,
+  `price-list/catalog.css`,
   `sections.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
@@ -549,7 +551,8 @@ For each token: where it is **defined**, and which **site CSS** files call
 
 - **Defined in:** `src/ui/CSS/tokens/primitives.css`
 - **Value (sample):** `12px`
-- **Used in site CSS:** `pricing.css`, `sections.css`, `theme-menu.css`
+- **Used in site CSS:** `price-list/catalog.css`, `sections.css`,
+  `theme-menu.css`
 - **UI surfaces:** molecules/PriceCatalogSection.tsx,
   organisms/pricing/PriceCatalogBlocks.tsx, PageHero, TrustStrip,
   SectionHeading, ServiceCard, ProcessSection, CtaBanner, Panel, ProjectGallery,

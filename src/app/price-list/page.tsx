@@ -1,23 +1,21 @@
 /**
- * @file price-list route placeholder until its SPEC section 12 build step.
+ * @file price-list route.
  */
 
 import type { ReactElement } from "react";
 import type { Metadata } from "next";
-import { ComingSoonTemplate } from "@/ui/components/templates/site/ComingSoonTemplate";
-import {
-  buildComingSoonMetadata,
-  loadComingSoonPage,
-} from "@/logic/site/loadComingSoonPage";
+import { PriceListPageTemplate } from "@/ui/components/templates/price-list/PriceListPageTemplate";
+import { loadDocumentTitle } from "@/logic/site/loadSiteMeta";
+import { loadPriceListPage } from "@/logic/price-list/loadPriceListPage";
 
-/** Document title; the placeholder is not indexed. */
+/** Supplies the document title for the price list page. */
 export function generateMetadata(): Metadata {
-  return buildComingSoonMetadata("price-list");
+  return { title: loadDocumentTitle("price-list") };
 }
 
 /**
- * Renders the placeholder hero.
+ * Renders the public tariff catalog.
  */
 export default function PriceListPage(): ReactElement {
-  return <ComingSoonTemplate {...loadComingSoonPage("price-list")} />;
+  return <PriceListPageTemplate {...loadPriceListPage()} />;
 }

@@ -1,8 +1,15 @@
 {
-  "heroLeadTariffPattern": "{lead} (версия {tariffVersion}).",
-  "siliconeNote": "В пакетите за баня трудът за силикониране е от нас",
+  "sectionLabels": {
+    "bathroom": "Пакети за баня",
+    "tile": "Полагане на плочки",
+    "preparation": "Подготовка и изравняване",
+    "waterproofing": "Хидроизолация",
+    "detail": "Детайли и обработки",
+    "grout": "Фугиране и силикон",
+    "exterior": "Външни площи",
+    "demolition": "Демонтаж и къртене"
+  },
   "tableHeaders": {
-    "code": "Код",
     "description": "Описание",
     "labor": "Труд"
   }

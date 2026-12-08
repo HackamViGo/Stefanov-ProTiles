@@ -132,10 +132,13 @@ Import order in [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css) (today):
 9. `./site/sections.css`
 10. `./site/stairs-reveal.css`
 11. `./site/footer.css`
-12. `./site/pricing.css`
-13. `./site/inquiry.css` (legacy file name for contacts layout)
-14. `./site/calculator.css` — **removed in issue #68**
+12. `./atoms/status-badge.css`
+13. `./price-list/catalog.css`
+14. `./site/inquiry.css` (legacy file name for contacts layout)
 15. `./projects/gallery.css`
+
+`./site/pricing.css` and `./site/calculator.css` were removed in issues before
+`<price-list>`; catalog styling lives under `./price-list/`.
 
 ### Rules
 

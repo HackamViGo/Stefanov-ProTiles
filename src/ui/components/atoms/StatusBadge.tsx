@@ -3,10 +3,10 @@
  */
 
 import type { ReactElement, ReactNode } from "react";
+import type { PricingBadgeVariant } from "@/contracts/pricing/resolveBadge";
 
 /** Calculator offer and line-status badge variants. */
-export type StatusBadgeVariant =
-  "inspection" | "quotation" | "included" | "gift";
+export type StatusBadgeVariant = PricingBadgeVariant;
 
 /**
  * Offer, site-visit, or line-status label.
@@ -18,7 +18,7 @@ export function StatusBadge(props: {
   children: ReactNode;
 }): ReactElement {
   return (
-    <span className={`calculator-badge calculator-badge--${props.variant}`}>
+    <span className={`status-badge status-badge--${props.variant}`}>
       {props.children}
     </span>
   );

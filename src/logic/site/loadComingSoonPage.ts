@@ -10,7 +10,7 @@ import { readRequiredStrings } from "./assertContentStrings";
 import { loadDocumentTitle } from "./loadSiteMeta";
 
 /** Routes that show the placeholder until their build step replaces it. */
-export type ComingSoonRoute = "price-list" | "calculator" | "contacts";
+export type ComingSoonRoute = "calculator" | "contacts";
 
 const COPY_PATH = "content/site/coming-soon.json";
 

@@ -98,11 +98,12 @@ frames: `public/media/projects/<slug>/*.avif`. Uses `site/page-hero.json` →
 
 ## `price-list/` (`/price-list`)
 
-| File                | Purpose    | Loaded by             |
-| ------------------- | ---------- | --------------------- |
-| `pricing-page.json` | Table copy | `loadPriceListPage()` |
+| File                | Purpose                          | Loaded by             |
+| ------------------- | -------------------------------- | --------------------- |
+| `pricing-page.json` | Section titles and table headers | `loadPriceListPage()` |
 
-Catalog via `site/list-of-prices.json` and `site/pricing-display-labels.json`.
+Catalog via `site/list-of-prices.json`; units and badges via
+`site/pricing-display-labels.json`.
 
 ---
 
