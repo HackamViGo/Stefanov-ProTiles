@@ -1,19 +1,21 @@
 /**
  * @file option card: SelectionBox + optional QuantityInput + StatusBadge.
  */
+"use client";
 
-import type { MouseEvent, ReactElement } from "react";
+import { parseQuantityInput } from "@/contracts/calculator/answers";
+import type { FocusEvent, MouseEvent, ReactElement } from "react";
+import { useRef } from "react";
 import { QuantityInput } from "../atoms/QuantityInput";
 import { SelectionBox } from "../atoms/SelectionBox";
 import { StatusBadge, type StatusBadgeVariant } from "../atoms/StatusBadge";
 
-function optionSurfaceClass(selected: boolean, errorMessage?: string): string {
+const quantityBlurFocusCheckMs = 250;
+
+function optionSurfaceClass(selected: boolean): string {
   const classes = ["calculator-option"];
   if (selected) {
     classes.push("calculator-option--selected");
-  }
-  if (errorMessage !== undefined && errorMessage !== "") {
-    classes.push("calculator-option--required-error");
   }
   return classes.join(" ");
 }
@@ -59,32 +61,13 @@ type QuantityCardProps = {
   onClick: (event: MouseEvent<HTMLButtonElement>) => void;
   quantityValue?: string;
   onQuantityChange?: (value: string) => void;
-  quantityStep?: 0.1 | 1;
+  onQuantityBlurClear?: () => void;
   quantityAriaLabel?: string;
   unitLabel?: string;
   quantityInvalid?: boolean;
   invalidQuantityMessage?: string;
   quantityInputId?: string;
 };
-
-function optionQuantityField(props: QuantityCardProps): ReactElement | null {
-  if (props.quantityValue === undefined) {
-    return null;
-  }
-  return (
-    <QuantityInput
-      value={props.quantityValue}
-      onChange={props.onQuantityChange ?? (() => {})}
-      step={props.quantityStep ?? 1}
-      ariaLabel={props.quantityAriaLabel ?? props.title}
-      {...(props.unitLabel !== undefined ? { unitLabel: props.unitLabel } : {})}
-      {...(props.quantityInvalid === true ? { invalid: true } : {})}
-      {...(props.quantityInputId !== undefined
-        ? { id: props.quantityInputId }
-        : {})}
-    />
-  );
-}
 
 function optionErrorMessage(message?: string): ReactElement | null {
   if (message === undefined || message === "") {
@@ -93,15 +76,56 @@ function optionErrorMessage(message?: string): ReactElement | null {
   return <p className="calculator-option__error">{message}</p>;
 }
 
+function QuantityCardQuantityInput(props: {
+  card: QuantityCardProps;
+  selected: boolean;
+  onBlur: (event: FocusEvent<HTMLInputElement>) => void;
+}): ReactElement | null {
+  const { card, onBlur, selected } = props;
+  if (!selected || card.quantityValue === undefined) {
+    return null;
+  }
+  return (
+    <QuantityInput
+      value={card.quantityValue}
+      onChange={card.onQuantityChange ?? (() => {})}
+      onBlur={onBlur}
+      ariaLabel={card.quantityAriaLabel ?? card.title}
+      {...(card.unitLabel !== undefined ? { unitLabel: card.unitLabel } : {})}
+      {...(card.quantityInvalid === true ? { invalid: true } : {})}
+      {...(card.quantityInputId !== undefined
+        ? { id: card.quantityInputId }
+        : {})}
+    />
+  );
+}
+
 /**
- * Option card; shows QuantityInput when the option has a quantity.
+ * Option card; shows QuantityInput when selected and the option has a quantity.
  *
  * @param props - Selection copy, optional quantity control, and validation copy.
  */
 export function QuantityCard(props: QuantityCardProps): ReactElement {
   const selected = props.selected === true;
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  const handleFieldBlur = (event: FocusEvent<HTMLInputElement>): void => {
+    if (!selected) {
+      return;
+    }
+    const wrap = wrapRef.current;
+    window.setTimeout(() => {
+      if (wrap?.contains(document.activeElement)) {
+        return;
+      }
+      if (parseQuantityInput(event.target.value) === undefined) {
+        props.onQuantityBlurClear?.();
+      }
+    }, quantityBlurFocusCheckMs);
+  };
+
   return (
-    <div className={optionSurfaceClass(selected, props.invalidQuantityMessage)}>
+    <div ref={wrapRef} className={optionSurfaceClass(selected)}>
       <SelectionBox
         mode={props.mode}
         selected={selected}
@@ -114,7 +138,11 @@ export function QuantityCard(props: QuantityCardProps): ReactElement {
           aria-hidden
         />
       </SelectionBox>
-      {optionQuantityField(props)}
+      <QuantityCardQuantityInput
+        card={props}
+        selected={selected}
+        onBlur={handleFieldBlur}
+      />
       {optionErrorMessage(props.invalidQuantityMessage)}
     </div>
   );

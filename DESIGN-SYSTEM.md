@@ -205,26 +205,26 @@ Detailed type scale and per-component sizes live in `sections.css`, `hero.css`,
 
 Site atoms (**exists** unless noted). SPEC §6 calculator atoms marked.
 
-| Component               | File                            | Notes                                                                     |
-| ----------------------- | ------------------------------- | ------------------------------------------------------------------------- |
-| **Button**              | `atoms/Button.tsx`              | exists; primary / secondary / text                                        |
-| **Container**           | `atoms/Container.tsx`           | exists; `.container` wrapper                                              |
-| **NavLink**             | `atoms/NavLink.tsx`             | exists; header/footer links                                               |
-| **SkipLink**            | `atoms/SkipLink.tsx`            | exists; skip to `#main`                                                   |
-| **Panel**               | `atoms/Panel.tsx`               | exists; generic surfaced panel                                            |
-| **ThemeMenuIcon**       | `atoms/ThemeMenuIcon.tsx`       | exists; theme menu icons                                                  |
-| **MediaImage**          | `atoms/MediaImage.tsx`          | exists; responsive media wrapper                                          |
-| **AboutUsStandardIcon** | `atoms/AboutUsStandardIcon.tsx` | exists; about-us list icons                                               |
-| **ProjectGalleryIcon**  | `atoms/ProjectGalleryIcon.tsx`  | exists; project gallery chrome                                            |
-| **BranchButton**        | `atoms/BranchButton.tsx`        | exists; SPEC §6 hub tile control                                          |
-| **BranchIcon**          | `atoms/BranchIcon.tsx`          | exists; SPEC §6 hub category icon                                         |
-| **SelectionBox**        | `atoms/SelectionBox.tsx`        | exists; SPEC §6 choice shell                                              |
-| **StatusBadge**         | `atoms/StatusBadge.tsx`         | exists; muted variant that lights up on parent hover **planned** (`C6-3`) |
-| **QuantityInput**       | `atoms/QuantityInput.tsx`       | exists; SPEC §6; `QuantityCard` only                                      |
-| **ProgressStrip**       | `atoms/ProgressStrip.tsx`       | exists; SPEC §6 step segments                                             |
-| **StepIndex**           | `atoms/StepIndex.tsx`           | exists; SPEC §6 `n/N` label                                               |
-| **StepTitle**           | `atoms/StepTitle.tsx`           | exists; SPEC §6 step heading                                              |
-| **GroupTitle**          | `atoms/GroupTitle.tsx`          | exists; SPEC §6 group title                                               |
+| Component               | File                            | Notes                                                    |
+| ----------------------- | ------------------------------- | -------------------------------------------------------- |
+| **Button**              | `atoms/Button.tsx`              | exists; primary / secondary / text                       |
+| **Container**           | `atoms/Container.tsx`           | exists; `.container` wrapper                             |
+| **NavLink**             | `atoms/NavLink.tsx`             | exists; header/footer links                              |
+| **SkipLink**            | `atoms/SkipLink.tsx`            | exists; skip to `#main`                                  |
+| **Panel**               | `atoms/Panel.tsx`               | exists; generic surfaced panel                           |
+| **ThemeMenuIcon**       | `atoms/ThemeMenuIcon.tsx`       | exists; theme menu icons                                 |
+| **MediaImage**          | `atoms/MediaImage.tsx`          | exists; responsive media wrapper                         |
+| **AboutUsStandardIcon** | `atoms/AboutUsStandardIcon.tsx` | exists; about-us list icons                              |
+| **ProjectGalleryIcon**  | `atoms/ProjectGalleryIcon.tsx`  | exists; project gallery chrome                           |
+| **BranchButton**        | `atoms/BranchButton.tsx`        | exists; SPEC §6 hub tile control                         |
+| **BranchIcon**          | `atoms/BranchIcon.tsx`          | exists; SPEC §6 hub category icon                        |
+| **SelectionBox**        | `atoms/SelectionBox.tsx`        | exists; SPEC §6 choice shell                             |
+| **StatusBadge**         | `atoms/StatusBadge.tsx`         | exists; muted variant lights up on parent hover (`C6-3`) |
+| **QuantityInput**       | `atoms/QuantityInput.tsx`       | exists; SPEC §6; `QuantityCard` only                     |
+| **ProgressStrip**       | `atoms/ProgressStrip.tsx`       | exists; SPEC §6 step segments                            |
+| **StepIndex**           | `atoms/StepIndex.tsx`           | exists; SPEC §6 `n/N` label                              |
+| **StepTitle**           | `atoms/StepTitle.tsx`           | exists; SPEC §6 step heading                             |
+| **GroupTitle**          | `atoms/GroupTitle.tsx`          | exists; SPEC §6 group title                              |
 
 ## Molecules
 
@@ -237,7 +237,7 @@ Site atoms (**exists** unless noted). SPEC §6 calculator atoms marked.
 | **EmptyState**       | `molecules/EmptyState.tsx`       | exists; generic empty message                                                                                            |
 | **MobileNavDrawer**  | `molecules/MobileNavDrawer.tsx`  | exists; mobile header panel                                                                                              |
 | **BeforeAfterSlide** | `molecules/BeforeAfterSlide.tsx` | exists; before/after control                                                                                             |
-| **BranchPick**       | `molecules/BranchPick.tsx`       | exists; SPEC §6 hub tile; optional `StatusBadge` („Започната“, „Скоро“) **planned**                                      |
+| **BranchPick**       | `molecules/BranchPick.tsx`       | exists; SPEC §6 hub tile; optional `badge` prop renders a `StatusBadge` („Започната“, „Скоро“)                           |
 | **ProgressBar**      | `molecules/ProgressBar.tsx`      | exists; SPEC §6 step progress                                                                                            |
 | **QuantityCard**     | `molecules/QuantityCard.tsx`     | exists; the option card; shows QuantityInput when the option has a quantity                                              |
 | **SummaryRow**       | `molecules/SummaryRow.tsx`       | exists; SPEC §6 summary line                                                                                             |

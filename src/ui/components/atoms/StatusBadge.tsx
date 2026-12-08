@@ -5,13 +5,13 @@
 import type { ReactElement, ReactNode } from "react";
 import type { PricingBadgeVariant } from "@/contracts/pricing/resolveBadge";
 
-/** Calculator offer and line-status badge variants. */
-export type StatusBadgeVariant = PricingBadgeVariant;
+/** Calculator offer and line-status badge variants, including hub resume muted. */
+export type StatusBadgeVariant = PricingBadgeVariant | "muted";
 
 /**
- * Offer, site-visit, or line-status label.
+ * Offer, site-visit, line-status, or muted hub-resume label.
  *
- * @param props - Variant and visible label.
+ * @param props - Variant (`muted` is grey until parent tile hover) and label.
  */
 export function StatusBadge(props: {
   variant: StatusBadgeVariant;
