@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { gitRepoRoot } from "./gitRoot";
 
 /** Specs that require “unmapped rule has a test” (empty until a page build finishes). */
-const BUILT_SPECS: string[] = [];
+const BUILT_SPECS: string[] = ["price-list-spec.md"];
 
 const SPEC_FILES: Record<string, string> = {
   "SPEC.md": "SPEC.md",
