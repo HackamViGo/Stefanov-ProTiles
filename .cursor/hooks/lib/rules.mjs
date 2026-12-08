@@ -1,6 +1,7 @@
 // Shared rules for Cursor and Claude Code guards. Single source of truth.
 // Owned by the repo owner. Agents must not edit this file.
 
+import { homedir } from "node:os";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -61,6 +62,9 @@ export function toRepoPath(path) {
 // Path in another checkout (for example a sibling worktree): strip up to a
 // known top-level marker, as the first version of this guard did.
 function legacyRepoPath(raw) {
+  // The user-level Claude folder (~/.claude: orchestrator memory, transcripts)
+  // is not a checkout of this repo; never map it onto the protected .claude/.
+  if (raw.startsWith(`${homedir().replace(/\\/g, "/")}/.claude/`)) return null;
   const m = raw.match(
     /\/(\.cursor|\.claude|\.github|\.husky|scripts\/checks|tests\/checks|docs\/(?:adrs|reference|agents))\/.*$/,
   );
