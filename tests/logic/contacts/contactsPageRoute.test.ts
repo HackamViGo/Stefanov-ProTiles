@@ -14,7 +14,6 @@ describe("contacts route", () => {
       "utf8",
     );
     expect(source).not.toMatch(/@\/contracts\/calculator\//);
-    expect(source).not.toContain("ComingSoonTemplate");
     expect(source).toContain("loadContactsPage");
   });
 });

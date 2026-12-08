@@ -5,7 +5,7 @@
 
 import { useQuestionBoardDerived } from "./useQuestionBoardDerived";
 import { useQuestionBoardWizardState } from "./useQuestionBoardWizardState";
-import type { UseQuestionBoardProps } from "@/contracts/calculator/questionBoardViewModel";
+import type { QuestionBoardRuntimeProps } from "./questionBoardRuntimeProps";
 
 /**
  * Core wizard state and resume read for useQuestionBoard.
@@ -13,7 +13,7 @@ import type { UseQuestionBoardProps } from "@/contracts/calculator/questionBoard
  * @param props - Branch loader output and storage adapter.
  * @returns Committed answers, draft state and summary view model.
  */
-export function useQuestionBoardCore(props: UseQuestionBoardProps) {
+export function useQuestionBoardCore(props: QuestionBoardRuntimeProps) {
   const wizard = useQuestionBoardWizardState(props);
   const derived = useQuestionBoardDerived(props, wizard);
   return { ...wizard, ...derived };

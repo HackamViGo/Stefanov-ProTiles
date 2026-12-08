@@ -7,12 +7,12 @@ import type { parseCalculatorPage } from "@/contracts/calculator/calculatorPageS
 import {
   resolveHubBranchTileAction,
   resolveHubResumeBranches,
-  type CalculatorStorageAdapter,
 } from "@/contracts/calculator/persistence";
 import type { BranchDocument } from "@/contracts/calculator/types";
 import { BranchPick } from "../../molecules/BranchPick";
 import { DecisionDialog } from "../../molecules/DecisionDialog";
-import { useEffect, useState } from "react";
+import { createCalculatorStorage } from "@/ui/hooks/calculator/createCalculatorStorage";
+import { useEffect, useMemo, useState } from "react";
 import type { ReactElement } from "react";
 
 type HubPage = ReturnType<typeof parseCalculatorPage>;
@@ -31,14 +31,14 @@ const branchPickerIconPaths: Readonly<Record<BranchDocument["id"], string>> = {
 /**
  * Hub tiles with resume badge and continue dialog.
  *
- * @param props - Hub copy, icon paths, storage and branch navigation.
+ * @param props - Hub copy, icon paths and branch navigation.
  */
 export function BranchPicker(props: {
   page: HubPage;
-  storage: CalculatorStorageAdapter;
   tariffVersion: string;
   onOpenBranch: (branchId: BranchDocument["id"]) => void;
 }): ReactElement {
+  const storage = useMemo(() => createCalculatorStorage(), []);
   const [resumeBranches, setResumeBranches] = useState<Record<string, true>>(
     {},
   );
@@ -48,13 +48,13 @@ export function BranchPicker(props: {
     const found = resolveHubResumeBranches({
       categoryIds: props.page.categories.map((category) => category.id),
       tariffVersion: props.tariffVersion,
-      readProgress: (branchId) => props.storage.readProgress(branchId),
+      readProgress: (branchId) => storage.readProgress(branchId),
       nowMs: Date.now(),
     });
     // WHY: C4.3-6 resume badges read storage after mount for SSR parity.
     // eslint-disable-next-line react-hooks/set-state-in-effect -- spec requires post-mount read
     setResumeBranches(found);
-  }, [props.page.categories, props.storage, props.tariffVersion]);
+  }, [props.page.categories, storage, props.tariffVersion]);
 
   return (
     <>
@@ -129,7 +129,7 @@ export function BranchPicker(props: {
           if (resumeDialog === null) {
             return;
           }
-          props.storage.clearProgress(resumeDialog.branchId);
+          storage.clearProgress(resumeDialog.branchId);
           const branchId = resumeDialog.branchId;
           setResumeBranches((prev) =>
             Object.fromEntries(

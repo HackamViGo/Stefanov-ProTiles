@@ -1,0 +1,67 @@
+/**
+ * @file calculator branch layout (SPEC C3-7, C3-8).
+ */
+"use client";
+
+import type { ReactElement } from "react";
+import { useRouter } from "next/navigation";
+import type { BranchWorkspaceModel } from "@/contracts/calculator/questionBoardViewModel";
+import type { CatalogIndex } from "@/contracts/calculator/catalog";
+import type { BranchDocument } from "@/contracts/calculator/types";
+import type { PricingDisplayLabels } from "@/contracts/pricing/displayLabelsSchema";
+import { useQuestionBoard } from "@/ui/hooks/calculator/useQuestionBoard";
+import { QuestionBoard } from "../../organisms/calculator/QuestionBoard";
+import { SummaryBoard } from "../../organisms/calculator/SummaryBoard";
+import { PageHero } from "../../organisms/shared/PageHero";
+
+type BranchPageModel = {
+  branch: BranchDocument;
+  workspace: BranchWorkspaceModel;
+  catalogIndex: CatalogIndex;
+  labels: PricingDisplayLabels;
+  tariffVersion: string;
+};
+
+/**
+ * Renders compact hero, QuestionBoard and SummaryBoard for one branch.
+ *
+ * @param props - Branch loader output for bathroom or future branches.
+ */
+export function BranchTemplate(props: BranchPageModel): ReactElement {
+  const router = useRouter();
+  const { questionBoard, summaryBoard, screen } = useQuestionBoard({
+    branch: props.branch,
+    workspace: props.workspace,
+    catalogIndex: props.catalogIndex,
+    labels: props.labels,
+    tariffVersion: props.tariffVersion,
+    navigateToHub: () => {
+      router.push("/calculator");
+    },
+    navigateToContacts: () => {
+      router.push("/contacts");
+    },
+  });
+  const onStep = screen === "step";
+  return (
+    <>
+      <PageHero compact title={props.branch.titleBg} />
+      <div
+        className={
+          onStep
+            ? "calculator-workspace container-content calculator-workspace--step"
+            : "calculator-workspace container-content"
+        }
+      >
+        {onStep ? (
+          <div className="calculator-layout">
+            <QuestionBoard {...questionBoard} />
+            <SummaryBoard {...summaryBoard} />
+          </div>
+        ) : (
+          <SummaryBoard {...summaryBoard} />
+        )}
+      </div>
+    </>
+  );
+}

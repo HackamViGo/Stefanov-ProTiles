@@ -15,7 +15,7 @@ import type {
   StepAnswers,
 } from "@/contracts/calculator/types";
 import { type Dispatch, type SetStateAction, useEffect } from "react";
-import type { UseQuestionBoardProps } from "@/contracts/calculator/questionBoardViewModel";
+import type { QuestionBoardRuntimeProps } from "./questionBoardRuntimeProps";
 
 type ResumeSetters = {
   setCommitted: Dispatch<SetStateAction<CommittedAnswers>>;
@@ -33,7 +33,7 @@ type ResumeSetters = {
  * @param setters - State updaters owned by useQuestionBoardCore.
  */
 export function useResumeBranchProgress(
-  props: UseQuestionBoardProps,
+  props: QuestionBoardRuntimeProps,
   setters: ResumeSetters,
 ): void {
   useEffect(() => {

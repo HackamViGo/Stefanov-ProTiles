@@ -165,7 +165,7 @@ export function QuestionBoard(props: QuestionBoardProps): ReactElement | null {
         <Button variant="secondary" type="button" onClick={props.onBack}>
           {props.backLabel}
         </Button>
-        {props.advance === "manual" ? (
+        {props.showNext ? (
           <Button variant="primary" type="button" onClick={props.onContinue}>
             {props.nextLabel}
           </Button>
