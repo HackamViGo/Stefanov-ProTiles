@@ -134,8 +134,11 @@ Import order in [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css) (today):
 11. `./site/footer.css`
 12. `./atoms/status-badge.css`
 13. `./price-list/catalog.css`
-14. `./site/inquiry.css` (legacy file name for contacts layout)
-15. `./projects/gallery.css`
+14. `./calculator/controls.css`
+15. `./contacts/layout.css`
+16. `./contacts/form.css`
+17. `./contacts/contact-button.css`
+18. `./projects/gallery.css`
 
 `./site/pricing.css` and `./site/calculator.css` were removed in issues before
 `<price-list>`; catalog styling lives under `./price-list/`.
@@ -199,7 +202,7 @@ Detailed type scale and per-component sizes live in `sections.css`, `hero.css`,
 | **≤1023px**            | Mobile header panel; theme menu in panel; compact brand lockup |
 | **≥1024px**            | Desktop inline nav                                             |
 | **≤1100px**            | Services grid drops to 2 columns (from 4)                      |
-| **≥960px / 768px / …** | Contacts layout (see legacy `site/inquiry.css`)                |
+| **≥960px / 768px / …** | Contacts layout (`contacts/layout.css`)                        |
 
 ## Atoms
 
@@ -228,22 +231,22 @@ Site atoms (**exists** unless noted). SPEC §6 calculator atoms marked.
 
 ## Molecules
 
-| Component            | File                             | Notes                                                                                                                    |
-| -------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| **SectionHeading**   | `molecules/SectionHeading.tsx`   | exists; eyebrow + title + lead                                                                                           |
-| **BrandLockup**      | `molecules/BrandLockup.tsx`      | exists; mark + name/tagline                                                                                              |
-| **ThemeMenu**        | `molecules/ThemeMenu.tsx`        | exists; labels from props                                                                                                |
-| **ServiceCard**      | `molecules/ServiceCard.tsx`      | exists; service tile with image                                                                                          |
-| **EmptyState**       | `molecules/EmptyState.tsx`       | exists; generic empty message                                                                                            |
-| **MobileNavDrawer**  | `molecules/MobileNavDrawer.tsx`  | exists; mobile header panel                                                                                              |
-| **BeforeAfterSlide** | `molecules/BeforeAfterSlide.tsx` | exists; before/after control                                                                                             |
-| **BranchPick**       | `molecules/BranchPick.tsx`       | exists; SPEC §6 hub tile; optional `badge` prop renders a `StatusBadge` („Започната“, „Скоро“)                           |
-| **ProgressBar**      | `molecules/ProgressBar.tsx`      | exists; SPEC §6 step progress                                                                                            |
-| **QuantityCard**     | `molecules/QuantityCard.tsx`     | exists; the option card; shows QuantityInput when the option has a quantity                                              |
-| **SummaryRow**       | `molecules/SummaryRow.tsx`       | exists; SPEC §6 summary line                                                                                             |
-| **DecisionDialog**   | `molecules/DecisionDialog.tsx`   | exists; SPEC §6 two `Button`                                                                                             |
-| **SummaryBar**       | `molecules/SummaryBar.tsx`       | exists; SPEC §6 mobile summary bar                                                                                       |
-| **ContactButton**    | `molecules/ContactButton.tsx`    | planned; kind `call` / `mail`, icon + label; desktop bubble or Gmail compose, mobile `tel:` / `mailto:` (`K2-4`, `K2-5`) |
+| Component            | File                             | Notes                                                                                                                                                            |
+| -------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **SectionHeading**   | `molecules/SectionHeading.tsx`   | exists; eyebrow + title + lead                                                                                                                                   |
+| **BrandLockup**      | `molecules/BrandLockup.tsx`      | exists; mark + name/tagline                                                                                                                                      |
+| **ThemeMenu**        | `molecules/ThemeMenu.tsx`        | exists; labels from props                                                                                                                                        |
+| **ServiceCard**      | `molecules/ServiceCard.tsx`      | exists; service tile with image                                                                                                                                  |
+| **EmptyState**       | `molecules/EmptyState.tsx`       | exists; generic empty message                                                                                                                                    |
+| **MobileNavDrawer**  | `molecules/MobileNavDrawer.tsx`  | exists; mobile header panel                                                                                                                                      |
+| **BeforeAfterSlide** | `molecules/BeforeAfterSlide.tsx` | exists; before/after control                                                                                                                                     |
+| **BranchPick**       | `molecules/BranchPick.tsx`       | exists; SPEC §6 hub tile; optional `badge` prop renders a `StatusBadge` („Започната“, „Скоро“)                                                                   |
+| **ProgressBar**      | `molecules/ProgressBar.tsx`      | exists; SPEC §6 step progress                                                                                                                                    |
+| **QuantityCard**     | `molecules/QuantityCard.tsx`     | exists; the option card; shows QuantityInput when the option has a quantity                                                                                      |
+| **SummaryRow**       | `molecules/SummaryRow.tsx`       | exists; SPEC §6 summary line                                                                                                                                     |
+| **DecisionDialog**   | `molecules/DecisionDialog.tsx`   | exists; SPEC §6 two `Button`                                                                                                                                     |
+| **SummaryBar**       | `molecules/SummaryBar.tsx`       | exists; SPEC §6 mobile summary bar                                                                                                                               |
+| **ContactButton**    | `molecules/ContactButton.tsx`    | exists; kind `call` / `mail`, icon + label (uses `Button`, hooks in `hooks/shared`); desktop bubble or Gmail compose, mobile `tel:` / `mailto:` (`K2-4`, `K2-5`) |
 
 Subfolders **`about-us/`**, **`projects/`**, **`services/`** hold route-specific
 molecules (all **exists**); see organism tables for hosts.

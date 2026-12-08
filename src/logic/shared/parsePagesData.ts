@@ -24,7 +24,14 @@ type PagesData = {
   contacts: PageHeroCopy;
 };
 
-function parsePageHeroBlock(raw: unknown, path: string): PageHeroCopy {
+/**
+ * Parses one page-hero.json block with required eyebrow, title, and lead.
+ *
+ * @param raw - Hero object from JSON.
+ * @param path - JSON path for error messages.
+ * @returns Validated hero copy.
+ */
+export function parsePageHeroBlock(raw: unknown, path: string): PageHeroCopy {
   const record = assertJsonRecord(raw, path);
   const hero: PageHeroCopy = readRequiredStrings(record, path, [
     "eyebrow",

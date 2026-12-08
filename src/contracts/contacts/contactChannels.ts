@@ -1,0 +1,86 @@
+/**
+ * @file tel, mailto, and Gmail URLs for public contact channels (K2-4, K2-5).
+ */
+
+/**
+ * Builds an E.164 string with leading `+` from a public phone value.
+ *
+ * @param phone - Raw env phone (e.g. Bulgarian local starting with `0`).
+ * @returns Normalized E.164 or null when not dialable.
+ */
+export function toE164Phone(phone: string): string | null {
+  const trimmed = phone.trim();
+  if (trimmed === "") {
+    return null;
+  }
+  const digits = trimmed.replace(/\D/g, "");
+  if (digits.length < 8) {
+    return null;
+  }
+  if (trimmed.startsWith("+")) {
+    return `+${digits}`;
+  }
+  if (digits.startsWith("0") && digits.length >= 9) {
+    return `+359${digits.slice(1)}`;
+  }
+  return `+${digits}`;
+}
+
+/**
+ * `tel:` link for mobile dialers.
+ *
+ * @param e164 - Phone with leading `+`.
+ * @returns tel href.
+ */
+export function buildTelUrl(e164: string): string {
+  return `tel:${e164}`;
+}
+
+/**
+ * `tel:` href from a raw public phone when E.164 normalization is not possible.
+ *
+ * @param phone - Raw phone from env or content.
+ * @returns Dial href using E.164 when valid, otherwise stripped local digits.
+ */
+export function buildTelHrefFromPhone(phone: string): string {
+  const e164 = toE164Phone(phone);
+  if (e164 !== null) {
+    return buildTelUrl(e164);
+  }
+  return `tel:${phone.replace(/\s/g, "")}`;
+}
+
+/**
+ * Spaces a ten-digit Bulgarian local mobile for display (K2-4).
+ *
+ * @param phone - Raw phone from env.
+ * @returns Grouped display such as `0894 235 435`.
+ */
+export function formatDisplayPhone(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length === 10 && digits.startsWith("0")) {
+    return `${digits.slice(0, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`;
+  }
+  return phone.trim();
+}
+
+/**
+ * Gmail web compose URL with the recipient prefilled (K2-5).
+ *
+ * @param email - Public contact email.
+ * @returns https compose href.
+ */
+export function buildGmailComposeUrl(email: string): string {
+  const to = encodeURIComponent(email.trim());
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${to}`;
+}
+
+/**
+ * mailto link for mobile mail clients.
+ *
+ * @param email - Public contact email.
+ * @returns mailto href.
+ */
+export function buildMailtoUrl(email: string): string {
+  return `mailto:${email.trim()}`;
+}

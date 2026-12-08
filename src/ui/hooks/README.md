@@ -5,7 +5,8 @@
   (has its own README).
 - **Key files:** `site/useThemeChoice.ts`, `site/ThemeBootInlineScript.tsx`
   (theme boot script), `site/useMobileHeaderNav.ts`,
-  `contacts/useInquiryForm.ts`, `shared/useBeforeAfterSlider.ts`.
+  `contacts/useContactForm.ts`, `shared/useCoarsePointer.ts`,
+  `shared/useContactCallBubble.ts`, `shared/useBeforeAfterSlider.ts`.
 - **Trap:** hooks must not import `src/logic`; take types from `src/contracts`.
 - **Trap:** the theme boot script runs under the CSP nonce; changes there need
   the e2e theme/hydration specs.

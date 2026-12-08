@@ -58,14 +58,12 @@ this repository today**).
 Use this until a host-specific runbook exists:
 
 1. Merge only after `pnpm run check:ci` passes on the release branch.
-2. Set or verify production env vars (`INQUIRY_WEBHOOK_URL`, public contact
-   vars).
+2. Set or verify production public contact env vars when channels should appear
+   on `/contacts`.
 3. Trigger the host’s production deploy from the chosen branch (convention not
    defined in-repo).
-4. Smoke-test `/`, `/contacts`, and inquiry submission. With
-   `INQUIRY_WEBHOOK_URL` set, Logic delivers a validated HTTPS POST via
-   `deliverInquiryWebhook` (missing URL → **503** `not_configured`; delivery
-   failures → **502** / **504**).
+4. Smoke-test `/`, `/contacts` form validation, and the submit-unavailable
+   notice from `content/contacts/contacts.json` (no client webhook in step 3).
 
 ## Rollback
 
