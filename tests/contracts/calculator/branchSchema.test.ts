@@ -7,6 +7,7 @@ import type { z } from "zod";
 
 import { resolveQuantityInputIssue } from "@/contracts/calculator/answers";
 import {
+  branchDocumentSchema,
   branchGroupSchema,
   parseBranchDocument,
 } from "@/contracts/calculator/branchSchema";
@@ -441,6 +442,43 @@ describe("branchSchema — nudge groups", () => {
       ]),
     );
     expect(parsed.steps[0]?.nudgeGroups?.[0]?.promptBg).toBe("Pick a pattern");
+  });
+});
+
+describe("branchSchema — step hints", () => {
+  // spec: C10-8
+  it("accepts optional hintBg on a step", () => {
+    const parsed = parseBranchDocument(
+      makeBranchDocument([
+        {
+          id: "withHint",
+          questionBg: "Q",
+          hintBg: "Pick one to continue.",
+          advance: "manual",
+          requiredGroups: [],
+          groups: [
+            {
+              id: "g",
+              mode: "exclusive",
+              options: [{ id: "o", kind: "choice", catalogCode: "O01" }],
+            },
+          ],
+        },
+      ]),
+    );
+    expect(parsed.steps[0]?.hintBg).toBe("Pick one to continue.");
+  });
+});
+
+describe("branchSchema — choose to continue", () => {
+  // spec: C10-7
+  it("requires chooseToContinueBg on the branch chrome", () => {
+    const doc = makeBranchDocument([areaBandEscapeStep()]);
+    expect(doc.chooseToContinueBg).toBe("Choose");
+    const withoutChoose = { ...doc };
+    delete (withoutChoose as { chooseToContinueBg?: string })
+      .chooseToContinueBg;
+    expect(branchDocumentSchema.safeParse(withoutChoose).success).toBe(false);
   });
 });
 

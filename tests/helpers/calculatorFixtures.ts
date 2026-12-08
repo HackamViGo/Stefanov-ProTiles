@@ -25,6 +25,7 @@ const branchChrome: Pick<
   BranchDocument,
   | "backLabelBg"
   | "nextLabelBg"
+  | "chooseToContinueBg"
   | "offerJumpLabelBg"
   | "stepProgressAnnounceBg"
   | "quantityErrorBg"
@@ -35,6 +36,7 @@ const branchChrome: Pick<
 > = {
   backLabelBg: "Back",
   nextLabelBg: "Next",
+  chooseToContinueBg: "Choose",
   offerJumpLabelBg: "Jump",
   stepProgressAnnounceBg: "{current}",
   quantityErrorBg: "Qty",

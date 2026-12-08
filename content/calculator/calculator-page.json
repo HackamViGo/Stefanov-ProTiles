@@ -1,0 +1,38 @@
+{
+  "heroEyebrowBg": "ОРИЕНТИРОВЪЧНА ЦЕНА",
+  "heroTitleBg": "Калкулатор за труд",
+  "heroLeadBg": "Разберете колко ще струва вашият ремонт за по-малко от минута — отговорете с няколко клика.",
+  "pickerLabelBg": "Изберете категория",
+  "pickerDurationBg": "~2 мин",
+  "soonBadgeBg": "Скоро",
+  "resumeBadgeBg": "Започната",
+  "resumeTitleBg": "Да продължим ли оттам, докъдето стигнахте?",
+  "resumeBodyBg": "Имате започната калкулация в тази категория. Пазим я 7 дни.",
+  "resumeContinueBg": "Продължи",
+  "resumeRestartBg": "От начало",
+  "categories": [
+    {
+      "id": "bathroom",
+      "titleBg": "Баня",
+      "descriptionBg": "Пакети и детайли за баня"
+    },
+    {
+      "id": "interior",
+      "titleBg": "Интериор",
+      "descriptionBg": "Подове и стени вътре",
+      "available": false
+    },
+    {
+      "id": "exterior",
+      "titleBg": "Екстериор",
+      "descriptionBg": "Тераси и външни площи",
+      "available": false
+    },
+    {
+      "id": "staircase",
+      "titleBg": "Стълбище",
+      "descriptionBg": "Облицовка на стъпала",
+      "available": false
+    }
+  ]
+}
