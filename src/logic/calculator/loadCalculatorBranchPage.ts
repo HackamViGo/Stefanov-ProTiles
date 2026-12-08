@@ -2,7 +2,11 @@
  * @file loads one branch page and workspace model (SPEC C1-2, C3-4).
  */
 
-import { buildCatalogIndex } from "../../contracts/calculator/catalog";
+import {
+  buildCatalogIndex,
+  stairsPricingRulesFromCatalog,
+} from "../../contracts/calculator/catalog";
+import type { StairsPricingRules } from "../../contracts/pricing/catalogSchema";
 import { parseBranchDocument } from "../../contracts/calculator/branchSchema";
 import type { BranchDocument } from "../../contracts/calculator/types";
 import { readContentJson } from "../shared/readContentJson";
@@ -23,6 +27,7 @@ export function loadCalculatorBranchPage(branchId: BranchDocument["id"]): {
   catalogIndex: ReturnType<typeof buildCatalogIndex>;
   labels: ReturnType<typeof loadPricingDisplayLabels>;
   tariffVersion: string;
+  stairsRules?: StairsPricingRules;
 } {
   const branch = parseBranchDocument(
     readContentJson(`content/calculator/${branchId}.json`),
@@ -30,6 +35,7 @@ export function loadCalculatorBranchPage(branchId: BranchDocument["id"]): {
   const catalog = loadPricingCatalog();
   const labels = loadPricingDisplayLabels();
   const catalogIndex = buildCatalogIndex(catalog);
+  const stairsRules = stairsPricingRulesFromCatalog(catalog);
   const workspace = buildBranchWorkspaceModel(branch, catalogIndex, labels);
   return {
     branch,
@@ -37,5 +43,6 @@ export function loadCalculatorBranchPage(branchId: BranchDocument["id"]): {
     catalogIndex,
     labels,
     tariffVersion: catalog.tariffVersion,
+    ...(stairsRules !== undefined ? { stairsRules } : {}),
   };
 }

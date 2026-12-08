@@ -4,28 +4,19 @@
 
 import { describe, expect, it } from "vitest";
 
-import { buildCatalogIndex } from "@/contracts/calculator/catalog";
 import {
-  filterVisibleSteps,
   resolveStateAfterBack,
   resolveStateAfterForwardCommit,
 } from "@/contracts/calculator/flow";
-import {
-  buildSummaryViewModel,
-  type SummaryLine,
-} from "@/contracts/calculator/summary";
 import type {
   CommittedAnswers,
   StepAnswers,
 } from "@/contracts/calculator/types";
-import { loadPricingCatalog } from "@/logic/pricing/loadPricingCatalog";
-import { loadPricingDisplayLabels } from "@/logic/pricing/loadPricingDisplayLabels";
 
 import { loadBathroomBranch } from "../../content/loadCalculatorContent";
+import { goldenLineExpectations, goldenSummaryView } from "./goldenScenarioKit";
 
 const branch = loadBathroomBranch();
-const index = buildCatalogIndex(loadPricingCatalog());
-const labels = loadPricingDisplayLabels();
 
 type ExpectedLine = {
   label: string;
@@ -46,23 +37,8 @@ function bandChoice(
   };
 }
 
-function lineExpectations(lines: SummaryLine[]): ExpectedLine[] {
-  return lines.map((line) => ({
-    label: line.label,
-    ...(line.amount !== undefined ? { amount: line.amount } : {}),
-    ...(line.badge !== undefined ? { badge: line.badge.label } : {}),
-  }));
-}
-
-function goldenSummaryView(committed: CommittedAnswers) {
-  const visible = filterVisibleSteps(branch.steps, committed);
-  return buildSummaryViewModel({
-    branch,
-    visibleSteps: visible,
-    committed,
-    index,
-    labels,
-  });
+function goldenBathroomView(committed: CommittedAnswers) {
+  return goldenSummaryView(branch, committed);
 }
 
 const goldenS8LaterSteps: CommittedAnswers = {
@@ -329,8 +305,8 @@ describe("bathroom golden scenarios S1–S8", () => {
     "$id matches owner-confirmed lines and total",
     (scenario) => {
       const committed = committedForScenario(scenario);
-      const view = goldenSummaryView(committed);
-      expect(lineExpectations(view.lines)).toEqual(scenario.expectedLines);
+      const view = goldenBathroomView(committed);
+      expect(goldenLineExpectations(view)).toEqual(scenario.expectedLines);
       expect(view.total.value).toBe(scenario.total);
     },
   );

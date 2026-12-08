@@ -1,0 +1,310 @@
+{
+  "backLabelBg": "Назад",
+  "nextLabelBg": "Продължи",
+  "chooseToContinueBg": "Изберете вариант, за да продължите.",
+  "offerJumpLabelBg": "Към обобщението",
+  "stepProgressAnnounceBg": "Стъпка {current} от {total}",
+  "quantityErrorBg": "Въведете число от {min} до {max}.",
+  "offerBarJumpLabelBg": "Към обобщението ↓",
+  "offerBarEmptyTotalBg": "Няма избор",
+  "noCountingTotalBg": "Цената се уточнява при оглед",
+  "offerMoreLinesSuffixBg": "+{count} още",
+  "finalLayout": {
+    "readyBadgeBg": "Калкулацията е готова",
+    "includedToggleBg": "Какво включва ({count})",
+    "afterToggleBg": "Обсъждаме при оглед ({count})"
+  },
+  "id": "interior",
+  "titleBg": "Калкулатор — Интериор",
+  "finalBg": {
+    "titleBg": "Вашата ориентировъчна цена",
+    "inquiryCtaBg": "Изпрати запитване с тази калкулация",
+    "offerTitleBg": "Обобщение",
+    "emptyOfferBg": "Изберете опции, за да видите цената",
+    "includedGroupBg": "Включено в сумата",
+    "afterVisitGroupBg": "След оглед",
+    "totalLabelBg": "Ориентировъчна цена",
+    "disclaimerBg": "Цената е ориентировъчна и не е гарантирана. Само труд, без материали и ДДС. Точната цена се договаря при оглед на място.",
+    "restartBg": "Нова калкулация",
+    "eyebrowBg": "Интериор"
+  },
+  "steps": [
+    {
+      "id": "room",
+      "questionBg": "Кое помещение?",
+      "hintBg": "Изберете, за да продължите.",
+      "advance": "auto",
+      "requiredGroups": [],
+      "groups": [
+        {
+          "id": "roomType",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "kitchen",
+              "kind": "choice",
+              "titleBg": "Кухня"
+            },
+            {
+              "id": "living",
+              "kind": "choice",
+              "titleBg": "Хол"
+            },
+            {
+              "id": "bedroom",
+              "kind": "choice",
+              "titleBg": "Спалня"
+            },
+            {
+              "id": "other",
+              "kind": "choice",
+              "titleBg": "Друго"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formatAndArea",
+      "questionBg": "Какъв тип и формат плочки?",
+      "hintBg": "Изберете формат, площ и начин на полагане.",
+      "advance": "manual",
+      "requiredGroups": [],
+      "nudgeGroups": [
+        {
+          "groupId": "tileFormat",
+          "promptBg": "Изберете формат и въведете площ в м²"
+        },
+        {
+          "groupId": "layingPattern",
+          "promptBg": "Изберете начин на полагане"
+        }
+      ],
+      "groups": [
+        {
+          "id": "tileFormat",
+          "titleBg": "Тип и формат плочки",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "formatT03",
+              "kind": "quantity",
+              "catalogCode": "T03",
+              "unit": "m2",
+              "step": 0.1
+            },
+            {
+              "id": "formatT04",
+              "kind": "quantity",
+              "catalogCode": "T04",
+              "unit": "m2",
+              "step": 0.1
+            },
+            {
+              "id": "formatT05",
+              "kind": "quantity",
+              "catalogCode": "T05",
+              "unit": "m2",
+              "step": 0.1
+            },
+            {
+              "id": "formatT06",
+              "kind": "choice",
+              "catalogCode": "T06"
+            },
+            {
+              "id": "formatT08",
+              "kind": "quantity",
+              "catalogCode": "T08",
+              "unit": "m2",
+              "step": 0.1
+            },
+            {
+              "id": "formatT09",
+              "kind": "quantity",
+              "catalogCode": "T09",
+              "unit": "m2",
+              "step": 0.1
+            }
+          ]
+        },
+        {
+          "id": "layingPattern",
+          "titleBg": "Начин на полагане",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "layStraight",
+              "kind": "choice",
+              "titleBg": "Право полагане"
+            },
+            {
+              "id": "layDiagonal",
+              "kind": "choice",
+              "titleBg": "Диагонал +20%",
+              "surchargePercent": 20
+            },
+            {
+              "id": "layHerringbone",
+              "kind": "choice",
+              "titleBg": "Рибена кост +30%",
+              "surchargePercent": 30
+            },
+            {
+              "id": "layModular",
+              "kind": "choice",
+              "titleBg": "Модулно (Римска връзка) +30%",
+              "surchargePercent": 30
+            }
+          ]
+        }
+      ],
+      "escape": {
+        "id": "unknownArea",
+        "labelBg": "Не знам площта",
+        "lineLabelBg": "Неизвестна площ — нужен оглед",
+        "effect": "skip_to_final"
+      }
+    },
+    {
+      "id": "preparation",
+      "questionBg": "Подготовка и къртене",
+      "hintBg": "По избор — подготовка и къртене.",
+      "advance": "manual",
+      "requiredGroups": [],
+      "groups": [
+        {
+          "id": "substrate",
+          "titleBg": "Основа",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "primerP02",
+              "kind": "choice",
+              "catalogCode": "P02",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "cleanP03",
+              "kind": "choice",
+              "catalogCode": "P03",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "patchP04",
+              "kind": "choice",
+              "catalogCode": "P04",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "plasterP05",
+              "kind": "choice",
+              "catalogCode": "P05",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "selfLevelP09",
+              "kind": "choice",
+              "catalogCode": "P09",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "gkP11",
+              "kind": "choice",
+              "catalogCode": "P11",
+              "quantityFrom": "area"
+            }
+          ]
+        },
+        {
+          "id": "demolition",
+          "titleBg": "Къртене",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "demolishWalls",
+              "kind": "quantity",
+              "catalogCode": "R01",
+              "unit": "m2"
+            },
+            {
+              "id": "demolishFloor",
+              "kind": "quantity",
+              "catalogCode": "R02",
+              "unit": "m2"
+            },
+            {
+              "id": "demolishScreed",
+              "kind": "quantity",
+              "catalogCode": "R03",
+              "unit": "m2"
+            },
+            {
+              "id": "demolitionNone",
+              "kind": "choice",
+              "titleBg": "Няма нужда от къртене",
+              "clearsGroup": true
+            }
+          ]
+        }
+      ],
+      "prompt": {
+        "id": "debris",
+        "titleBg": "Да включим ли извозване на отпадъка?",
+        "bodyBg": "При къртене обикновено остава строителен отпадък. При „Да“ добавяме отделна позиция в обобщението за извозване и такси за депо — с индивидуална стойност след уточнение.",
+        "yesBg": "Да",
+        "noBg": "Не",
+        "showWhen": "anyPositiveQuantity",
+        "watch": ["demolishWalls", "demolishFloor", "demolishScreed"],
+        "yesAddsLineOf": "R05"
+      }
+    },
+    {
+      "id": "extras",
+      "questionBg": "Хидроизолация, детайли и услуги",
+      "hintBg": "По избор — хидроизолация, фуга, силикон и герунг.",
+      "advance": "manual",
+      "requiredGroups": [],
+      "groups": [
+        {
+          "id": "waterproofAndGrout",
+          "titleBg": "Хидроизолация и фуга",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "hydroH01",
+              "kind": "choice",
+              "catalogCode": "H01",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "groutF02",
+              "kind": "choice",
+              "catalogCode": "F02",
+              "quantityFrom": "area"
+            }
+          ]
+        },
+        {
+          "id": "detailsServices",
+          "titleBg": "Детайли и услуги",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "siliconeF03",
+              "kind": "quantity",
+              "catalogCode": "F03",
+              "unit": "linear_m"
+            },
+            {
+              "id": "mitreD01",
+              "kind": "quantity",
+              "catalogCode": "D01",
+              "unit": "linear_m"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

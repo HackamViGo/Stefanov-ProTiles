@@ -26,12 +26,31 @@ describe("calculator-page.json", () => {
   });
 
   // spec: C3-14
-  it("marks interior, exterior and staircase as not yet available", () => {
+  it("treats available:false as disabled while the branch stays in the hub list", () => {
     const hub = loadCalculatorHub();
-    const unavailable = hub.categories.filter(
+    const withDisabled = {
+      ...hub,
+      categories: hub.categories.map((category) =>
+        category.id === "staircase"
+          ? { ...category, available: false }
+          : category,
+      ),
+    };
+    const disabled = withDisabled.categories.filter(
       (category) => category.available === false,
     );
-    expect(unavailable.map((category) => category.id).sort()).toEqual([
+    expect(disabled.map((category) => category.id)).toEqual(["staircase"]);
+    expect(withDisabled.categories).toHaveLength(4);
+  });
+
+  // spec: C3-14
+  it("marks interior, exterior and staircase as available on the hub", () => {
+    const hub = loadCalculatorHub();
+    const available = hub.categories.filter(
+      (category) => category.available !== false,
+    );
+    expect(available.map((category) => category.id).sort()).toEqual([
+      "bathroom",
       "exterior",
       "interior",
       "staircase",

@@ -78,6 +78,7 @@ const optionBaseSchema = z
     measureId: z.string().min(1).optional(),
     measureValue: z.number().positive().optional(),
     quantityFrom: z.string().min(1).optional(),
+    surchargePercent: z.number().positive().optional(),
     clearsGroup: z.literal(true).optional(),
     routesToFinal: z.literal(true).optional(),
     ...optionalQuantityLimits,

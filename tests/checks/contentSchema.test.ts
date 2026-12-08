@@ -194,7 +194,21 @@ describe("content-schema — branch catalog codes", () => {
     ]);
     expect(() => {
       assertBranchOptionsAgainstCatalog("test.json", noCode, index);
-    }).toThrow(/quantity without a catalogCode/u);
+    }).toThrow(/neither a catalogCode nor a measureId/u);
+  });
+
+  // spec: C4.1-4
+  it("accepts a measure-only quantity option without a catalog code", () => {
+    const measureOnly = catalogGateBranch([
+      { id: "treads", kind: "quantity", unit: "item", measureId: "treadCount" },
+    ]);
+    expect(() => {
+      assertBranchOptionsAgainstCatalog(
+        "test.json",
+        measureOnly,
+        gateCatalogIndex(),
+      );
+    }).not.toThrow();
   });
 });
 

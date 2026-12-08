@@ -1,0 +1,222 @@
+{
+  "backLabelBg": "Назад",
+  "nextLabelBg": "Продължи",
+  "chooseToContinueBg": "Изберете вариант, за да продължите.",
+  "offerJumpLabelBg": "Към обобщението",
+  "stepProgressAnnounceBg": "Стъпка {current} от {total}",
+  "quantityErrorBg": "Въведете число от {min} до {max}.",
+  "offerBarJumpLabelBg": "Към обобщението ↓",
+  "offerBarEmptyTotalBg": "Няма избор",
+  "noCountingTotalBg": "Цената се уточнява при оглед",
+  "offerMoreLinesSuffixBg": "+{count} още",
+  "finalLayout": {
+    "readyBadgeBg": "Калкулацията е готова",
+    "includedToggleBg": "Какво включва ({count})",
+    "afterToggleBg": "Обсъждаме при оглед ({count})"
+  },
+  "id": "staircase",
+  "titleBg": "Калкулатор — Стълбище",
+  "finalBg": {
+    "titleBg": "Вашата ориентировъчна цена",
+    "inquiryCtaBg": "Изпрати запитване с тази калкулация",
+    "offerTitleBg": "Обобщение",
+    "emptyOfferBg": "Изберете опции, за да видите цената",
+    "includedGroupBg": "Включено в сумата",
+    "afterVisitGroupBg": "След оглед",
+    "totalLabelBg": "Ориентировъчна цена",
+    "disclaimerBg": "Цената е ориентировъчна и не е гарантирана. Само труд, без материали и ДДС. Точната цена се договаря при оглед на място.",
+    "restartBg": "Нова калкулация",
+    "eyebrowBg": "Стълбище"
+  },
+  "steps": [
+    {
+      "id": "material",
+      "questionBg": "Плочки или камък?",
+      "hintBg": "Изберете, за да продължите.",
+      "advance": "auto",
+      "requiredGroups": [],
+      "groups": [
+        {
+          "id": "materialType",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "tile",
+              "kind": "choice",
+              "catalogCode": "D13",
+              "quantityFrom": "treadCount"
+            },
+            {
+              "id": "stone",
+              "kind": "choice",
+              "catalogCode": "D16",
+              "quantityFrom": "treadCount"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dimensions",
+      "questionBg": "Колко стъпала и каква ширина?",
+      "hintBg": "Въведете брой стъпала, ширина в см и форма на стълбата.",
+      "advance": "manual",
+      "requiredGroups": [],
+      "nudgeGroups": [
+        {
+          "groupId": "measures",
+          "promptBg": "Въведете брой стъпала и ширина в см"
+        },
+        {
+          "groupId": "shape",
+          "promptBg": "Изберете тип на стълбата"
+        }
+      ],
+      "groups": [
+        {
+          "id": "measures",
+          "titleBg": "Размери",
+          "mode": "multiple",
+          "requireEveryQuantity": true,
+          "options": [
+            {
+              "id": "treadCount",
+              "kind": "quantity",
+              "titleBg": "Брой стъпала",
+              "unit": "item",
+              "measureId": "treadCount"
+            },
+            {
+              "id": "treadWidth",
+              "kind": "quantity",
+              "titleBg": "Ширина на стъпало",
+              "unit": "cm",
+              "measureId": "treadWidth",
+              "step": 1
+            }
+          ]
+        },
+        {
+          "id": "shape",
+          "titleBg": "Тип на стълбата",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "straight",
+              "kind": "choice",
+              "titleBg": "Права (+0 %)"
+            },
+            {
+              "id": "curved",
+              "kind": "choice",
+              "titleBg": "Извита (+20 %)",
+              "surchargePercent": 20
+            },
+            {
+              "id": "spiral",
+              "kind": "choice",
+              "titleBg": "Винтова (+40 %)",
+              "surchargePercent": 40
+            }
+          ]
+        }
+      ],
+      "escape": {
+        "id": "unknownDimensions",
+        "labelBg": "Не знам размери",
+        "lineLabelBg": "Неизвестни размери — нужен оглед",
+        "effect": "add_inspection_line"
+      }
+    },
+    {
+      "id": "preparation",
+      "questionBg": "Подготовка на основата",
+      "hintBg": "По избор — подготовка на основата и къртене.",
+      "advance": "manual",
+      "requiredGroups": [],
+      "groups": [
+        {
+          "id": "prepItems",
+          "titleBg": "Основа и къртене",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "primerP02",
+              "kind": "choice",
+              "catalogCode": "P02"
+            },
+            {
+              "id": "cleanP03",
+              "kind": "choice",
+              "catalogCode": "P03"
+            },
+            {
+              "id": "demolishR02",
+              "kind": "quantity",
+              "catalogCode": "R02",
+              "unit": "m2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finishing",
+      "questionBg": "Цокъл и обработка",
+      "hintBg": "Цокъл и импрегнант по избор.",
+      "advance": "manual",
+      "requiredGroups": [],
+      "groups": [
+        {
+          "id": "plinth",
+          "titleBg": "Цокъл",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "plinthD17",
+              "kind": "quantity",
+              "catalogCode": "D17",
+              "unit": "linear_m"
+            },
+            {
+              "id": "plinthD18",
+              "kind": "quantity",
+              "catalogCode": "D18",
+              "unit": "linear_m"
+            },
+            {
+              "id": "plinthD19",
+              "kind": "quantity",
+              "catalogCode": "D19",
+              "unit": "linear_m"
+            },
+            {
+              "id": "plinthD20",
+              "kind": "quantity",
+              "catalogCode": "D20",
+              "unit": "linear_m"
+            }
+          ]
+        },
+        {
+          "id": "treatment",
+          "titleBg": "Обработка",
+          "mode": "multiple",
+          "options": [
+            {
+              "id": "impregnateF07",
+              "kind": "choice",
+              "catalogCode": "F07"
+            },
+            {
+              "id": "siliconeF03",
+              "kind": "quantity",
+              "catalogCode": "F03",
+              "unit": "linear_m"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,9 @@ import type { BranchDocument } from "@/contracts/calculator/types";
 
 const root = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const bathroomPath = join(root, "content/calculator/bathroom.json");
+const interiorPath = join(root, "content/calculator/interior.json");
+const exteriorPath = join(root, "content/calculator/exterior.json");
+const staircasePath = join(root, "content/calculator/staircase.json");
 const hubPath = join(root, "content/calculator/calculator-page.json");
 
 /**
@@ -21,6 +24,36 @@ const hubPath = join(root, "content/calculator/calculator-page.json");
  */
 export function loadBathroomBranch(): BranchDocument {
   const raw = JSON.parse(readFileSync(bathroomPath, "utf8")) as unknown;
+  return parseBranchDocument(raw);
+}
+
+/**
+ * Parsed interior.json from the repo content tree.
+ *
+ * @returns Validated interior branch document.
+ */
+export function loadInteriorBranch(): BranchDocument {
+  const raw = JSON.parse(readFileSync(interiorPath, "utf8")) as unknown;
+  return parseBranchDocument(raw);
+}
+
+/**
+ * Parsed exterior.json from the repo content tree.
+ *
+ * @returns Validated exterior branch document.
+ */
+export function loadExteriorBranch(): BranchDocument {
+  const raw = JSON.parse(readFileSync(exteriorPath, "utf8")) as unknown;
+  return parseBranchDocument(raw);
+}
+
+/**
+ * Parsed staircase.json from the repo content tree.
+ *
+ * @returns Validated staircase branch document.
+ */
+export function loadStaircaseBranch(): BranchDocument {
+  const raw = JSON.parse(readFileSync(staircasePath, "utf8")) as unknown;
   return parseBranchDocument(raw);
 }
 

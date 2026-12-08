@@ -114,6 +114,7 @@ const calculatorContractSteps: BranchStepInput[] = [
             catalogCode: "B01",
             measureId: "area",
             measureValue: 15,
+            quantityFrom: "area",
           },
         ],
       },
@@ -505,7 +506,7 @@ const calculatorCatalogItems = [
   {
     code: "R02",
     titleBg: "Raised path only",
-    unit: "m2",
+    unit: "fixed",
     laborPriceKind: "priced",
     visibility: "public",
     section: "exterior",

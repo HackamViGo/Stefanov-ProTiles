@@ -12,6 +12,26 @@ import type { useQuestionBoardWizardState } from "./useQuestionBoardWizardState"
 
 type Wizard = ReturnType<typeof useQuestionBoardWizardState>;
 
+function summaryModelFromWizard(
+  props: QuestionBoardRuntimeProps,
+  wizard: Wizard,
+  visibleSteps: ReturnType<typeof filterVisibleSteps>,
+) {
+  return buildSummaryViewModel({
+    branch: props.branch,
+    visibleSteps,
+    committed: wizard.committed,
+    ...(wizard.screen === "step"
+      ? { draftStepId: wizard.currentStepId, draft: wizard.draft }
+      : {}),
+    index: props.catalogIndex,
+    labels: props.labels,
+    ...(props.stairsRules !== undefined
+      ? { stairsRules: props.stairsRules }
+      : {}),
+  });
+}
+
 /**
  * Builds visible steps, indices and summary view models from wizard state.
  *
@@ -49,26 +69,19 @@ export function useQuestionBoardDerived(
     visibleSteps.findIndex((step) => step.id === wizard.currentStepId),
   );
   const summaryViewModel = useMemo(
-    () =>
-      buildSummaryViewModel({
-        branch: props.branch,
-        visibleSteps,
-        committed: wizard.committed,
-        ...(wizard.screen === "step"
-          ? { draftStepId: wizard.currentStepId, draft: wizard.draft }
-          : {}),
-        index: props.catalogIndex,
-        labels: props.labels,
-      }),
+    () => summaryModelFromWizard(props, wizard, visibleSteps),
+    // WHY: whole `props` / `wizard` identities change each render and defeat memo (#94 E7).
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- granular fields only
     [
       props.branch,
       props.catalogIndex,
       props.labels,
+      props.stairsRules,
       visibleSteps,
       wizard.committed,
+      wizard.screen,
       wizard.currentStepId,
       wizard.draft,
-      wizard.screen,
     ],
   );
   return {
