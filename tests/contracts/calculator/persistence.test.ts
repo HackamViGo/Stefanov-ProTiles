@@ -11,6 +11,8 @@ import {
   isSnapshotFresh,
   parseSnapshot,
   parseStoredProgress,
+  resolveHubBranchTileAction,
+  resolveHubResumeBranches,
 } from "@/contracts/calculator/persistence";
 import { buildSummaryViewModel } from "@/contracts/calculator/summary";
 import {
@@ -169,6 +171,40 @@ describe("persistence — storage adapter progress", () => {
     adapter.clearProgress("exterior");
     expect(adapter.readProgress("bathroom")).toBe("stay");
     expect(adapter.readProgress("exterior")).toBeNull();
+  });
+
+  // spec: C4.4-3
+  it("resolveHubBranchTileAction opens fresh tiles and shows resume dialog for stored progress", () => {
+    expect(
+      resolveHubBranchTileAction({ disabled: true, hasStoredProgress: false }),
+    ).toBe("ignore");
+    expect(
+      resolveHubBranchTileAction({ disabled: false, hasStoredProgress: true }),
+    ).toBe("resume-dialog");
+    expect(
+      resolveHubBranchTileAction({ disabled: false, hasStoredProgress: false }),
+    ).toBe("open-branch");
+  });
+
+  // spec: C4.4-1
+  it("resolveHubResumeBranches lists branches with fresh stored progress", () => {
+    const adapter = createCalculatorStorageAdapter(fakeStorage());
+    const snapshot = buildSnapshot({
+      tariffVersion: "v1",
+      savedAt: Date.now(),
+      priorCommitted: {},
+      commitStepId: "developedArea",
+      stepAnswers: freshStepAnswers(),
+    });
+    adapter.writeProgress("bathroom", JSON.stringify(snapshot));
+    const found = resolveHubResumeBranches({
+      categoryIds: ["bathroom", "interior"],
+      tariffVersion: "v1",
+      readProgress: (id) => adapter.readProgress(id),
+      nowMs: Date.now(),
+    });
+    expect(found["bathroom"]).toBe(true);
+    expect(found["interior"]).toBeUndefined();
   });
 
   // spec: C4.3-5

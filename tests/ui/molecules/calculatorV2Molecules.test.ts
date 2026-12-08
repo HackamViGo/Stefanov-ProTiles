@@ -174,8 +174,8 @@ describe("calculator v2 molecules — chrome", () => {
         badgeLabel: "Included",
       }),
     );
-    expect(html).toContain("calculator-offer__line");
-    expect(html).toContain("calculator-offer__line-price");
+    expect(html).toContain("calculator-summary__line");
+    expect(html).toContain("calculator-summary__line-price");
     expect(html).toContain("status-badge--included");
   });
 
@@ -207,8 +207,8 @@ describe("calculator v2 molecules — chrome", () => {
         onButtonClick: () => {},
       }),
     );
-    expect(html).toContain("calculator-offer-bar");
-    expect(html).toContain("calculator-offer-bar__total");
+    expect(html).toContain("calculator-summary-bar");
+    expect(html).toContain("calculator-summary-bar__total");
     expect(html).toContain("from 400 EUR");
   });
 });

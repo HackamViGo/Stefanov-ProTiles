@@ -26,7 +26,7 @@ from components.
 | ---------------- | ---------------------------------------------------------------- |
 | `primitives.css` | Tier 1 raw palette + layout/radius/font stacks                   |
 | `themes.css`     | Tier 2 semantic tokens for light and dark themes (incl. hero fg) |
-| `scale.css`      | Spacing, text scale, calculator `--offer-width`                  |
+| `scale.css`      | Spacing, text scale, calculator `--summary-width`                |
 | `index.css`      | Imports `primitives.css`, `scale.css`, and `themes.css`          |
 
 ## How to change a colour

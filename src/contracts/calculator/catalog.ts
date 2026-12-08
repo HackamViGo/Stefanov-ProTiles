@@ -123,5 +123,23 @@ export function buildQuantityNote(input: {
  * @returns Filled template.
  */
 export function fillCountTemplate(template: string, count: number): string {
-  return template.replace(/\{count\}/g, String(count));
+  return fillBranchPlaceholders(template, { count });
+}
+
+/**
+ * Substitutes `{name}` placeholders in branch copy templates.
+ *
+ * @param template - Copy with `{key}` placeholders.
+ * @param placeholders - Values keyed by placeholder name.
+ * @returns Filled template.
+ */
+export function fillBranchPlaceholders(
+  template: string,
+  placeholders: Readonly<Record<string, string | number>>,
+): string {
+  let result = template;
+  for (const [key, value] of Object.entries(placeholders)) {
+    result = result.replaceAll(`{${key}}`, String(value));
+  }
+  return result;
 }

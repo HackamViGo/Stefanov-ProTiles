@@ -31,6 +31,7 @@ const branchChrome: Pick<
   | "quantityErrorBg"
   | "offerBarJumpLabelBg"
   | "offerBarEmptyTotalBg"
+  | "noCountingTotalBg"
   | "offerMoreLinesSuffixBg"
   | "finalLayout"
 > = {
@@ -42,6 +43,7 @@ const branchChrome: Pick<
   quantityErrorBg: "Qty",
   offerBarJumpLabelBg: "Bar jump",
   offerBarEmptyTotalBg: "Empty",
+  noCountingTotalBg: "Inspection total",
   offerMoreLinesSuffixBg: "+more",
   finalLayout: {
     readyBadgeBg: "Ready",
@@ -454,6 +456,24 @@ const calculatorCatalogItems = [
     visibility: "public",
     section: "exterior",
     amountMinor: 100,
+  },
+  {
+    code: "X02",
+    titleBg: "Raised path material",
+    unit: "fixed",
+    laborPriceKind: "priced",
+    visibility: "public",
+    section: "exterior",
+    amountMinor: 200,
+  },
+  {
+    code: "X03",
+    titleBg: "Stone path material",
+    unit: "fixed",
+    laborPriceKind: "priced",
+    visibility: "public",
+    section: "exterior",
+    amountMinor: 300,
   },
   {
     code: "B01",

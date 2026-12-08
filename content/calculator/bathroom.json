@@ -9,6 +9,7 @@
   "quantityErrorBg": "Въведете число от {min} до {max}.",
   "offerBarJumpLabelBg": "Към обобщението ↓",
   "offerBarEmptyTotalBg": "Няма избор",
+  "noCountingTotalBg": "Цената се уточнява при оглед",
   "offerMoreLinesSuffixBg": "+{count} още",
   "finalLayout": {
     "readyBadgeBg": "Калкулацията е готова",

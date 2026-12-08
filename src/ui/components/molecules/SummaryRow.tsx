@@ -1,12 +1,12 @@
 /**
- * @file one offer summary line: optional StatusBadge + label and amount.
+ * @file one summary line: optional StatusBadge + label and amount.
  */
 
 import type { ReactElement } from "react";
 import { StatusBadge, type StatusBadgeVariant } from "../atoms/StatusBadge";
 
 /**
- * One line in the live or final offer summary.
+ * One line in the live or final indicative summary.
  *
  * @param props - Label, optional note, amount, and badge copy.
  */
@@ -18,8 +18,8 @@ export function SummaryRow(props: {
   badgeLabel?: string;
 }): ReactElement {
   return (
-    <li className="calculator-offer__line">
-      <span className="calculator-offer__line-label">
+    <li className="calculator-summary__line">
+      <span className="calculator-summary__line-label">
         {props.label}
         {props.badgeLabel !== undefined && props.badgeVariant !== undefined ? (
           <>
@@ -31,10 +31,10 @@ export function SummaryRow(props: {
         ) : null}
       </span>
       {props.note !== undefined ? (
-        <span className="calculator-offer__line-note">{props.note}</span>
+        <span className="calculator-summary__line-note">{props.note}</span>
       ) : null}
       {props.amount !== undefined ? (
-        <span className="calculator-offer__line-price">{props.amount}</span>
+        <span className="calculator-summary__line-price">{props.amount}</span>
       ) : null}
     </li>
   );

@@ -86,6 +86,7 @@ describe("bathroom.json chrome", () => {
     expect(branch.quantityErrorBg).toBe("Въведете число от {min} до {max}.");
     expect(branch.offerBarJumpLabelBg).toBe("Към обобщението ↓");
     expect(branch.offerBarEmptyTotalBg).toBe("Няма избор");
+    expect(branch.noCountingTotalBg).toBe("Цената се уточнява при оглед");
     expect(branch.offerMoreLinesSuffixBg).toBe("+{count} още");
     expect(branch.finalLayout.readyBadgeBg).toBe("Калкулацията е готова");
     expect(branch.finalLayout.includedToggleBg).toBe("Какво включва ({count})");
