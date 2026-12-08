@@ -145,8 +145,8 @@ contacts: SummaryBoard embedded, read-only, next to the form
   option in it has a positive quantity. Staircase uses it for its dimensions
   group: „Брой стъпала“ and „Ширина на стъпало“ (cm) are both required.
 - `C4.1-9` An option with `routesToFinal` sends the branch to the final state
-  when its step is committed. Later steps are skipped. Bathroom „Друго“ (size
-  group, B07, `inspection_required`) uses it.
+  when its step is committed. Later steps are skipped. Bathroom „Друг
+  размер“ (size group, B07, `inspection_required`) uses it.
 - `C4.1-10` A step may carry a `prompt`: a `DecisionDialog` that opens on
   Continue when any option in its `watch` list has a positive quantity. „Да“
   adds the catalog line `yesAddsLineOf`; „Не“ adds nothing. One shared
@@ -364,7 +364,7 @@ catalog data but share one badge, „след оглед“. Its short form
   `basePackage: true`. Bathroom marks its size group (step 1 packages). The
   other branches mark none.
 - `C8-15` When no line counts, the total shows „Цената се уточнява при оглед“
-  instead of a number. Bathroom „Друго“ alone (`C4.1-9`) ends this way.
+  instead of a number. Bathroom „Друг размер“ alone (`C4.1-9`) ends this way.
 - `C8-16` The total is always labelled „Ориентировъчна цена“: in the
   calculator and in the hand-off on `<contacts>`. It replaces „Ориентировъчен
   труд“.
@@ -459,7 +459,7 @@ catalog data but share one badge, „след оглед“. Its short form
 | S4  | B01; D09 2,45 л.м. (68,6 €); B03, B04, B05, E05 badges                                                         | „1318,6 €“                     |
 | S5  | B01; D01 0,333 л.м. (rounds to 11,66 €)                                                                        | „1261,66 €“                    |
 | S6  | escape „Не знам размерите“; R02 7,25 м² (101,5 €)                                                              | „101,5 €“                      |
-| S7  | „Друго“ only                                                                                                   | „Цената се уточнява при оглед“ |
+| S7  | „Друг размер“ only                                                                                             | „Цената се уточнява при оглед“ |
 | S8  | B06 committed, Back, B01 recommitted, later steps kept                                                         | totals use B01                 |
 
 - `C11-4` Persistence tests cover the commit model, TTL, `tariffVersion` and

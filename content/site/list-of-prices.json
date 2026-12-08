@@ -32,7 +32,7 @@
     },
     {
       "code": "B07",
-      "titleBg": "Друго размер",
+      "titleBg": "Друг размер",
       "unit": "fixed",
       "laborPriceKind": "inspection_required",
       "visibility": "public",

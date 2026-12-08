@@ -263,7 +263,7 @@ const goldenScenarios: GoldenScenario[] = [
     committed: {
       developedArea: bandChoice("bandOther"),
     },
-    expectedLines: [{ label: "Друго размер", badge: "след оглед" }],
+    expectedLines: [{ label: "Друг размер", badge: "след оглед" }],
     total: "Цената се уточнява при оглед",
   },
   {
