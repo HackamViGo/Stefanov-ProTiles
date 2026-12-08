@@ -3,7 +3,7 @@
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
-import { mkdirSync } from "node:fs";
+import { cpSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { expect, it } from "vitest";
@@ -186,8 +186,9 @@ it("spec-ids passes in a linked git worktree", () => {
     join(repo, "docs/reference/contacts-spec.md"),
     readFileSync(join(root, "docs/reference/contacts-spec.md"), "utf8"),
   );
-  mkdirSync(join(repo, "tests/unit"), { recursive: true });
-  writeFileSync(join(repo, "tests/unit/placeholder.test.ts"), "export {};\n");
+  // WHY: built specs (ADR-0016) need a test for every unmapped rule, so the
+  // worktree copy carries the real tests folder, not a placeholder.
+  cpSync(join(root, "tests"), join(repo, "tests"), { recursive: true });
   copyCheckScripts(repo);
   gitInitTempRepo(repo);
   commitWithIdentity({
