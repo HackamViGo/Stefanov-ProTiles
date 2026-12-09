@@ -10,6 +10,7 @@ import type {
   CommittedAnswers,
   StepAnswers,
 } from "@/contracts/calculator/types";
+import { loadPricingDisplayLabels } from "@/logic/pricing/loadPricingDisplayLabels";
 
 import { loadExteriorBranch } from "../../content/loadCalculatorContent";
 import {
@@ -22,7 +23,17 @@ import {
 } from "./goldenScenarioKit";
 
 const branch = loadExteriorBranch();
+const labels = loadPricingDisplayLabels();
 const noCountingTotal = "Цената се уточнява при оглед";
+
+const E01_LINE = "Външно лепене на гранитогрес до 60×60 см";
+const E02_LINE = "Външно лепене на гранитогрес 60×120 см";
+const E08_LINE = "Външно лепене на гранитогрес 120×120 см";
+const E06_LINE = "Декинг / Двоен под — плочи върху регулируеми опори";
+const R02_LINE = "Демонтаж на стари подови плочки";
+const H06_LINE = "Хидроизолационна мембрана за тераса/балкон";
+const P07_LINE = "Циментова подова замазка до 5 см";
+const R05_LINE = "Извозване и такси за депо";
 
 function buildMaterial(materialId: "tiles" | "raised" | "stone"): StepAnswers {
   return goldenSelectExclusive({
@@ -101,30 +112,65 @@ function buildRaisedArea(area: number, heightId: string): StepAnswers {
   });
 }
 
-function buildTilesDemolitionWithDebris(floorM2: number): StepAnswers {
+function buildTilesPrepFinish(input: {
+  demolishFloorM2?: number;
+  waterproof?: boolean;
+  newScreed?: boolean;
+}): StepAnswers {
   const step = goldenStepById(branch, "tilesPrepFinish");
   const baseGroup = step.groups.find((group) => group.id === "tilesBasePrep");
   if (baseGroup === undefined) {
     throw new Error("missing tilesBasePrep group");
   }
-  const answers = setQuantity({
-    step,
-    optionId: "tilesDemolishFloor",
-    group: baseGroup,
-    value: floorM2,
-    prev: goldenEmptyStep(),
-  });
-  return { ...answers, prompts: { debrisTiles: "yes" } };
+  let answers = goldenEmptyStep();
+  if (input.demolishFloorM2 !== undefined) {
+    answers = setQuantity({
+      step,
+      optionId: "tilesDemolishFloor",
+      group: baseGroup,
+      value: input.demolishFloorM2,
+      prev: answers,
+    });
+  }
+  if (input.waterproof === true) {
+    const hydro = baseGroup.options.find(
+      (option) => option.id === "tilesWaterproof",
+    );
+    if (hydro === undefined) {
+      throw new Error("missing tilesWaterproof");
+    }
+    answers = selectOption({
+      step,
+      group: baseGroup,
+      option: hydro,
+      prev: answers,
+    });
+  }
+  if (input.newScreed === true) {
+    const screed = baseGroup.options.find(
+      (option) => option.id === "tilesNewScreed",
+    );
+    if (screed === undefined) {
+      throw new Error("missing tilesNewScreed");
+    }
+    answers = selectOption({
+      step,
+      group: baseGroup,
+      option: screed,
+      prev: answers,
+    });
+  }
+  return answers;
 }
 
-function buildStonePath(): CommittedAnswers {
-  const placementStep = goldenStepById(branch, "stonePlacementKind");
-  const placementGroup = placementStep.groups.find(
-    (group) => group.id === "stonePlacement",
-  );
-  const floor = placementGroup?.options.find(
-    (option) => option.id === "stoneFloor",
-  );
+function buildTilesDemolitionWithDebris(floorM2: number): StepAnswers {
+  return {
+    ...buildTilesPrepFinish({ demolishFloorM2: floorM2 }),
+    prompts: { debrisTiles: "yes" },
+  };
+}
+
+function buildStoneThicknessAreaBand20(): StepAnswers {
   const bandStep = goldenStepById(branch, "stoneThicknessArea");
   const bandGroup = bandStep.groups.find(
     (group) => group.id === "stoneAreaBand",
@@ -137,14 +183,12 @@ function buildStonePath(): CommittedAnswers {
     (option) => option.id === "stoneThin",
   );
   if (
-    placementGroup === undefined ||
-    floor === undefined ||
     bandGroup === undefined ||
     thicknessGroup === undefined ||
     band === undefined ||
     thin === undefined
   ) {
-    throw new Error("missing stone options");
+    throw new Error("missing stone band options");
   }
   const withBand = selectOption({
     step: bandStep,
@@ -152,12 +196,25 @@ function buildStonePath(): CommittedAnswers {
     option: band,
     prev: goldenEmptyStep(),
   });
-  const bandAnswers = selectOption({
+  return selectOption({
     step: bandStep,
     group: thicknessGroup,
     option: thin,
     prev: withBand,
   });
+}
+
+function buildStonePath(): CommittedAnswers {
+  const placementStep = goldenStepById(branch, "stonePlacementKind");
+  const placementGroup = placementStep.groups.find(
+    (group) => group.id === "stonePlacement",
+  );
+  const floor = placementGroup?.options.find(
+    (option) => option.id === "stoneFloor",
+  );
+  if (placementGroup === undefined || floor === undefined) {
+    throw new Error("missing stone placement");
+  }
   return {
     materialPick: buildMaterial("stone"),
     stonePlacementKind: selectOption({
@@ -166,7 +223,7 @@ function buildStonePath(): CommittedAnswers {
       option: floor,
       prev: goldenEmptyStep(),
     }),
-    stoneThicknessArea: bandAnswers,
+    stoneThicknessArea: buildStoneThicknessAreaBand20(),
   };
 }
 
@@ -186,6 +243,7 @@ type GoldenScenario =
 
 const goldenScenarios: GoldenScenario[] = [
   {
+    // 25 m² × 42 € = 1050 € (E01)
     id: "tilesS1",
     committed: {
       materialPick: buildMaterial("tiles"),
@@ -197,68 +255,48 @@ const goldenScenarios: GoldenScenario[] = [
       }),
       tilesFormatArea: buildTilesFormatArea("formatStandard", 25),
     },
-    expectedLines: [],
-    total: noCountingTotal,
+    expectedLines: [{ label: E01_LINE, amount: "1050 €" }],
+    total: "1050 €",
   },
   {
+    // E01 1050 + R02 5×14=70 + H06 25×20=500 + P07 25×20=500 = 2120 €
+    id: "tilesFullPrep",
+    committed: {
+      materialPick: buildMaterial("tiles"),
+      tilesFormatArea: buildTilesFormatArea("formatStandard", 25),
+      tilesPrepFinish: buildTilesPrepFinish({
+        demolishFloorM2: 5,
+        waterproof: true,
+        newScreed: true,
+      }),
+    },
+    expectedLines: [
+      { label: E01_LINE, amount: "1050 €" },
+      { label: R02_LINE, amount: "70 €" },
+      { label: H06_LINE, amount: "500 €" },
+      { label: P07_LINE, amount: "500 €" },
+    ],
+    total: "2120 €",
+  },
+  {
+    // 10 m² × 52 € = 520 € (E02)
     id: "tilesS2",
     committed: {
       materialPick: buildMaterial("tiles"),
       tilesFormatArea: buildTilesFormatArea("formatLarge", 10),
-      tilesPrepFinish: (() => {
-        const step = goldenStepById(branch, "tilesPrepFinish");
-        const group = step.groups.find((entry) => entry.id === "tilesBasePrep");
-        const demolish = group?.options.find(
-          (option) => option.id === "tilesDemolishFloor",
-        );
-        if (group === undefined || demolish === undefined) {
-          throw new Error("missing tilesDemolishFloor");
-        }
-        return setQuantity({
-          step,
-          optionId: demolish.id,
-          group,
-          value: 5,
-          prev: goldenEmptyStep(),
-        });
-      })(),
     },
-    expectedLines: [],
-    total: noCountingTotal,
+    expectedLines: [{ label: E02_LINE, amount: "520 €" }],
+    total: "520 €",
   },
   {
-    id: "tilesH06",
-    committed: {
-      materialPick: buildMaterial("tiles"),
-      tilesFormatArea: buildTilesFormatArea("formatStandard", 15),
-      tilesPrepFinish: (() => {
-        const step = goldenStepById(branch, "tilesPrepFinish");
-        const group = step.groups.find((entry) => entry.id === "tilesBasePrep");
-        const hydro = group?.options.find(
-          (option) => option.id === "tilesWaterproof",
-        );
-        if (group === undefined || hydro === undefined) {
-          throw new Error("missing tilesWaterproof");
-        }
-        return selectOption({
-          step,
-          group,
-          option: hydro,
-          prev: goldenEmptyStep(),
-        });
-      })(),
-    },
-    expectedLines: [],
-    total: noCountingTotal,
-  },
-  {
+    // 25 m² × 30 € = 750 € (E06)
     id: "raisedS1",
     committed: {
       materialPick: buildMaterial("raised"),
-      raisedAreaHeight: buildRaisedArea(30, "heightLow"),
+      raisedAreaHeight: buildRaisedArea(25, "heightLow"),
     },
-    expectedLines: [],
-    total: noCountingTotal,
+    expectedLines: [{ label: E06_LINE, amount: "750 €" }],
+    total: "750 €",
   },
   {
     id: "stoneS1",
@@ -267,8 +305,7 @@ const goldenScenarios: GoldenScenario[] = [
     total: noCountingTotal,
   },
   {
-    // draft: owner confirmation pending (#95)
-    // Debris „Да“ adds R05 as a „след оглед“ line; no counted amount (as main).
+    // E01 12×42=504 + R02 5×14=70; R05 stays „след оглед“.
     id: "tilesDebrisS1",
     committed: {
       materialPick: buildMaterial("tiles"),
@@ -276,15 +313,15 @@ const goldenScenarios: GoldenScenario[] = [
       tilesPrepFinish: buildTilesDemolitionWithDebris(5),
     },
     expectedLines: [
-      { label: "Извозване и такси за депо", badge: "след оглед" },
+      { label: E01_LINE, amount: "504 €" },
+      { label: R02_LINE, amount: "70 €" },
+      { label: R05_LINE, badge: "след оглед" },
     ],
-    total: noCountingTotal,
+    total: "574 €",
   },
   {
     id: "pathSwitchS1",
     resolveCommitted: () => {
-      // Tiles path with demolition and debris „Да“ (see tilesDebrisS1), then
-      // the material switch to raised must drop the R05 line (C5-5).
       const withTiles: CommittedAnswers = {
         materialPick: buildMaterial("tiles"),
         tilesFormatArea: buildTilesFormatArea("formatStandard", 12),
@@ -311,8 +348,9 @@ const goldenScenarios: GoldenScenario[] = [
       ).toEqual({ screen: "step", stepId: "raisedAreaHeight" });
       return switched;
     },
-    expectedLines: [],
-    total: noCountingTotal,
+    // Raised path only: 20 m² × 30 € = 600 €; tiles debris line dropped (C5-5).
+    expectedLines: [{ label: E06_LINE, amount: "600 €" }],
+    total: "600 €",
   },
 ];
 
@@ -323,11 +361,64 @@ function committedFor(scenario: GoldenScenario): CommittedAnswers {
   return scenario.committed;
 }
 
-// spec: C11-3
+// spec: C11-3, C5-6
 describe("exterior golden scenarios", () => {
   it.each(goldenScenarios)("$id matches draft lines and total", (scenario) => {
     const view = goldenSummaryView(branch, committedFor(scenario));
     expect(goldenLineExpectations(view)).toEqual(scenario.expectedLines);
     expect(view.total.value).toBe(scenario.total);
+  });
+});
+
+// spec: C8-15, C5-6
+describe("exterior thin gres format", () => {
+  it("shows inspection total when 2 cm gres has no catalog row", () => {
+    const view = goldenSummaryView(branch, {
+      materialPick: buildMaterial("tiles"),
+      tilesFormatArea: buildTilesFormatArea("formatThinGres", 25),
+    });
+    expect(goldenLineExpectations(view)).toEqual([]);
+    expect(view.total.value).toBe(noCountingTotal);
+  });
+});
+
+// spec: C8-3, C5-6
+describe("exterior raised before area", () => {
+  it("shows inspection badge on raised line without area", () => {
+    const view = goldenSummaryView(branch, {
+      materialPick: buildMaterial("raised"),
+    });
+    expect(goldenLineExpectations(view)).toEqual([
+      { label: E06_LINE, badge: "след оглед" },
+    ]);
+    expect(view.total.value).toBe(noCountingTotal);
+  });
+});
+
+// spec: C5-6
+describe("exterior large format 120x120", () => {
+  it("prices 10 m² at 58 € per m² (E08)", () => {
+    const view = goldenSummaryView(branch, {
+      materialPick: buildMaterial("tiles"),
+      tilesFormatArea: buildTilesFormatArea("format120x120", 10),
+    });
+    expect(goldenLineExpectations(view)).toEqual([
+      { label: E08_LINE, amount: "580 €" },
+    ]);
+    expect(view.total.value).toBe("580 €");
+  });
+});
+
+// spec: C8-2
+describe("exterior golden quantity notes", () => {
+  it("shows m² × unit price on priced tile line", () => {
+    const view = goldenSummaryView(branch, {
+      materialPick: buildMaterial("tiles"),
+      tilesFormatArea: buildTilesFormatArea("formatStandard", 25),
+    });
+    const line = view.lines.find((entry) => entry.label === E01_LINE);
+    expect(line?.note).toBe(
+      `25 м²${labels.catalog.quantityTimesSeparator}42 €`,
+    );
   });
 });
