@@ -8,6 +8,7 @@ updated: 2026-12-09
 owner: human
 related:
   - docs/runbooks/setup.md
+  - docs/adrs/ADR-0020-agent-rules-split-and-roles-as-skills.md
 ---
 
 ## Scope
