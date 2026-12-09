@@ -16,8 +16,7 @@
     "includedInPackage": "включено в пакета",
     "missingPrice": "—",
     "perUnitSeparator": " / ",
-    "quantityTimesSeparator": " × ",
-    "quantityEqualsSeparator": " = "
+    "quantityTimesSeparator": " × "
   },
   "offerBadges": {
     "inspection": "Оглед",

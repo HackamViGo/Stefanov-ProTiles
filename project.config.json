@@ -10,7 +10,7 @@
     "templates": "src/ui/components/templates",
     "pages": "src/app",
     "routes": {
-      "/": "src/app/home/page.tsx",
+      "/": "src/app/page.tsx",
       "/services": "src/app/services/page.tsx",
       "/services/bathroom": "src/app/services/[slug]/page.tsx",
       "/services/interior": "src/app/services/[slug]/page.tsx",

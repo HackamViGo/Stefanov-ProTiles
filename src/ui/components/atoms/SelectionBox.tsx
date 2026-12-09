@@ -32,7 +32,9 @@ export function SelectionBox(props: {
       onClick={props.onClick}
       disabled={props.disabled === true}
       aria-expanded={props.ariaExpanded}
-      aria-controls={props.ariaControls}
+      {...(props.ariaControls !== undefined
+        ? { "aria-controls": props.ariaControls }
+        : {})}
       tabIndex={props.tabIndex}
       {...interaction}
     >

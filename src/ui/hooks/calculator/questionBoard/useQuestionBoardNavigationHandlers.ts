@@ -8,6 +8,7 @@ import { useCallback } from "react";
 import type { useQuestionBoardCommit } from "./useQuestionBoardCommit";
 import type { useQuestionBoardCore } from "./useQuestionBoardCore";
 import type { QuestionBoardRuntimeProps } from "./questionBoardRuntimeProps";
+import { useHandlerStateRef } from "./useHandlerStateRef";
 
 type Core = ReturnType<typeof useQuestionBoardCore>;
 type Commit = ReturnType<typeof useQuestionBoardCommit>;
@@ -26,25 +27,27 @@ export function useQuestionBoardNavigationHandlers(
   commit: Commit,
 ) {
   const { branch, navigateToHub } = props;
+  const state = useHandlerStateRef({ branch, navigateToHub, core, commit });
   return {
     handleBack: useCallback(() => {
-      commit.clearAdvanceTimer();
-      const currentStep = core.currentStep;
+      const live = state.current;
+      live.commit.clearAdvanceTimer();
+      const currentStep = live.core.currentStep;
       if (currentStep === undefined) {
         return;
       }
       const target = resolveStateAfterBack({
-        branch,
-        committed: core.committed,
+        branch: live.branch,
+        committed: live.core.committed,
         currentStepId: currentStep.id,
       });
       if (target?.kind === "hub") {
-        navigateToHub();
+        live.navigateToHub();
         return;
       }
       if (target?.kind === "step") {
-        commit.applyStepTransition(target.stepId, "step");
+        live.commit.applyStepTransition(target.stepId, "step");
       }
-    }, [branch, commit, core, navigateToHub]),
+    }, [state]),
   };
 }

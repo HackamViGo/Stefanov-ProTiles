@@ -163,7 +163,8 @@ contacts: SummaryBoard embedded, read-only, next to the form
 - `C4.2-2` The step being answered is a draft held in memory. A refresh in the
   middle of a step loses only that draft.
 - `C4.2-3` The live summary shows the committed steps plus the draft of the
-  current step, so the total changes while the visitor types.
+  current step. A typed quantity enters the draft only when its field is
+  closed (blur, Enter, or another card picked), not on every keystroke.
 - `C4.2-4` Back on step N>1 shows step N−1 with its committed answers
   prefilled and drops the draft of step N. Nothing is deleted from storage.
 - `C4.2-5` Back on step 1 returns to `<calculator>` and deletes nothing.
@@ -313,8 +314,9 @@ multiplier  = 1                  when unit === "fixed"
             = measured value     when quantityFrom is set
 ```
 
-- `C8-2` Quantity rows show `unit price × qty = amount`, such as
-  `32 € / м² × 5 м² = 160 €`. `from_price` and fixed rows show `от 1500 €`.
+- `C8-2` Quantity rows show `qty × unit price`, such as `5 м² × 32 €`; the
+  amount stands only once, on the right of the line. `from_price` and fixed
+  rows show `от 1500 €`.
 - `C8-3` Rows without a real price are 0 plus a badge. They show no number
   and are not in the total.
 - `C8-4` For an option with a `catalogCode`, the name is the catalog row's

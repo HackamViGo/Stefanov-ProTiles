@@ -109,6 +109,11 @@ type GroupHandlers = {
     option: BranchOption,
     raw: string,
   ) => void;
+  onQuantityBlurCommit: (
+    group: BranchGroup,
+    option: BranchOption,
+    raw: string,
+  ) => void;
 };
 
 function formatQuantityError(template: string, option: BranchOption): string {
@@ -142,18 +147,14 @@ function optionInteractionHandlers(
   def: BranchGroup,
   optionDef: BranchOption,
   handlers: GroupHandlers,
-  quantityValue: string | undefined,
 ) {
   return {
-    onClick: () => {
-      handlers.onSelect(def, optionDef);
-    },
-    onQuantityChange: (raw: string) => {
-      handlers.onQuantityChange(def, optionDef, raw);
-    },
-    onQuantityBlurClear: () => {
-      handlers.onQuantityBlurClear(def, optionDef, quantityValue ?? "");
-    },
+    branchGroup: def,
+    branchOption: optionDef,
+    onSelect: handlers.onSelect,
+    onQuantityChange: handlers.onQuantityChange,
+    onQuantityBlurClear: handlers.onQuantityBlurClear,
+    onQuantityBlurCommit: handlers.onQuantityBlurCommit,
   };
 }
 
@@ -161,6 +162,7 @@ function mappedQuantityFields(input: {
   branch: BranchDocument;
   option: WorkspaceOption;
   optionDef: BranchOption | undefined;
+  draft: StepAnswers;
   quantityStrings: Record<string, string>;
 }) {
   if (input.option.kind !== "quantity" || input.optionDef === undefined) {
@@ -170,7 +172,10 @@ function mappedQuantityFields(input: {
       invalidMessage: undefined,
     };
   }
-  const quantityValue = input.quantityStrings[input.option.id] ?? "";
+  const committedQty = input.draft.quantities[input.option.id];
+  const quantityValue =
+    input.quantityStrings[input.option.id] ??
+    (committedQty !== undefined ? String(committedQty) : "");
   const invalidMessage = quantityInvalidMessage({
     branch: input.branch,
     option: input.optionDef,
@@ -203,20 +208,19 @@ function mapQuestionBoardOption(input: {
     branch: input.branch,
     option,
     optionDef,
+    draft: input.draft,
     quantityStrings: input.quantityStrings,
   });
   const interaction =
     def !== undefined && optionDef !== undefined
-      ? optionInteractionHandlers(
-          def,
-          optionDef,
-          input.handlers,
-          quantityFields.quantityValue,
-        )
+      ? optionInteractionHandlers(def, optionDef, input.handlers)
       : {
-          onClick: () => {},
+          branchGroup: undefined as BranchGroup | undefined,
+          branchOption: undefined as BranchOption | undefined,
+          onSelect: () => {},
           onQuantityChange: () => {},
           onQuantityBlurClear: () => {},
+          onQuantityBlurCommit: () => {},
         };
   return {
     ...option,
@@ -344,23 +348,13 @@ type BuildSliceInput = {
   activeNudgeGroupId: string | undefined;
   openPrompt: BranchStep["prompt"] | null;
   showStep: boolean;
-  onSelect: (group: BranchGroup, option: BranchOption) => void;
-  onQuantityChange: (
-    group: BranchGroup,
-    option: BranchOption,
-    raw: string,
-  ) => void;
-  onQuantityBlurClear: (
-    group: BranchGroup,
-    option: BranchOption,
-    raw: string,
-  ) => void;
-  onEscape: () => void;
-  onBack: () => void;
-  onContinue: () => void;
-  onPromptConfirm: () => void;
-  onPromptCancel: () => void;
-};
+} & GroupHandlers & {
+    onEscape: () => void;
+    onBack: () => void;
+    onContinue: () => void;
+    onPromptConfirm: () => void;
+    onPromptCancel: () => void;
+  };
 
 function mappedGroups(input: BuildSliceInput) {
   const ws = input.workspaceStep;
@@ -368,6 +362,7 @@ function mappedGroups(input: BuildSliceInput) {
     onSelect: input.onSelect,
     onQuantityChange: input.onQuantityChange,
     onQuantityBlurClear: input.onQuantityBlurClear,
+    onQuantityBlurCommit: input.onQuantityBlurCommit,
   };
   return (
     ws?.groups.map((group) =>

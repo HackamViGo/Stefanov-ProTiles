@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
 }
 
 /**
- * Renders the public home page.
+ * Renders the public home page at `/`.
  */
 export default function HomePage(): ReactElement {
   return <HomePageTemplate {...loadHomePage()} />;

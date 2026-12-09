@@ -238,7 +238,6 @@ export function materializeLine(input: {
     item: priced,
     quantity: multiplier,
     labels: input.labels,
-    lineTotalMinor: roundedMinor,
   });
   const amount = formatLineAmount(priced, roundedMinor, input.labels);
 

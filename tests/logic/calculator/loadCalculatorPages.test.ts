@@ -27,7 +27,7 @@ describe("loadCalculatorBranchPage", () => {
     const page = loadCalculatorBranchPage("bathroom");
     expect(page.tariffVersion).toBe(shared.tariffVersion);
     expect(Object.keys(page.catalogIndex).length).toBeGreaterThan(0);
-    expect(page.labels.catalog.quantityEqualsSeparator.length).toBeGreaterThan(
+    expect(page.labels.catalog.quantityTimesSeparator.length).toBeGreaterThan(
       0,
     );
     expect(page.branch.id).toBe("bathroom");

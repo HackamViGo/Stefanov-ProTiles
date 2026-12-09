@@ -358,6 +358,53 @@ export function quantityStringsFromAnswers(
 }
 
 /**
+ * Applies pending quantity field text onto step answers (SPEC C4.2-3).
+ *
+ * @param step - Active step definition.
+ * @param prev - Current draft answers.
+ * @param quantityStrings - In-memory field strings keyed by option id.
+ * @returns Draft with parsed strings merged into `quantities`.
+ */
+export function mergePendingQuantityStrings(
+  step: BranchStep,
+  prev: StepAnswers,
+  quantityStrings: Record<string, string>,
+): StepAnswers {
+  let next = prev;
+  for (const group of step.groups) {
+    for (const option of group.options) {
+      if (option.kind !== "quantity") {
+        continue;
+      }
+      const selected = (next.selected[group.id] ?? []).includes(option.id);
+      if (!selected) {
+        continue;
+      }
+      if (!Object.hasOwn(quantityStrings, option.id)) {
+        continue;
+      }
+      const raw = quantityStrings[option.id] ?? "";
+      const parsed = parseQuantityInput(raw);
+      const current = next.quantities[option.id];
+      if (parsed === current) {
+        continue;
+      }
+      if (parsed === undefined && current === undefined) {
+        continue;
+      }
+      next = setQuantity({
+        step,
+        optionId: option.id,
+        group,
+        value: parsed,
+        prev: next,
+      });
+    }
+  }
+  return next;
+}
+
+/**
  * Parses a quantity field string (SPEC C4.5-1).
  *
  * @param raw - Visitor input with comma or point separator.

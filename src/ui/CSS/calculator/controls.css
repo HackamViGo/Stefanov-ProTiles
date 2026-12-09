@@ -126,6 +126,11 @@
   box-shadow: var(--shadow-control-selected);
 }
 
+.calculator-option:has(.calculator-option__field) .calculator-option__button {
+  flex: 0 0 auto;
+  min-height: 0;
+}
+
 .calculator-option__button {
   display: flex;
   flex: 1;

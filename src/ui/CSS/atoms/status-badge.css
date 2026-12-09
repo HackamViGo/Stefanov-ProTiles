@@ -15,12 +15,16 @@
 
 .status-badge--inspection,
 .status-badge--quotation,
-.calculator-category:hover .status-badge--muted {
+.calculator-category:hover .status-badge--muted,
+.calculator-option:hover .status-badge--muted,
+.calculator-option:has(:focus-visible) .status-badge--muted {
   color: var(--color-accent-text);
 }
 
 .status-badge--inspection,
-.calculator-category:hover .status-badge--muted {
+.calculator-category:hover .status-badge--muted,
+.calculator-option:hover .status-badge--muted,
+.calculator-option:has(:focus-visible) .status-badge--muted {
   border-color: var(--color-accent-muted);
 }
 

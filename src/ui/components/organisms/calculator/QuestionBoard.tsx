@@ -46,6 +46,67 @@ function handleRadioGroupKeyDown(event: KeyboardEvent<HTMLElement>): void {
 /** Presentational props for QuestionBoard from {@link buildQuestionBoardSlice}. */
 export type QuestionBoardProps = QuestionBoardSlice;
 
+type MappedOption = MappedGroup["options"][number];
+
+function optionCopyProps(option: MappedOption) {
+  return {
+    ...(option.description !== undefined
+      ? { description: option.description }
+      : {}),
+    ...(option.priceHint !== undefined ? { priceHint: option.priceHint } : {}),
+    ...(option.badgeVariant !== undefined && option.badgeLabel !== undefined
+      ? { badgeVariant: option.badgeVariant, badgeLabel: option.badgeLabel }
+      : {}),
+  };
+}
+
+function optionHandlerProps(option: MappedOption) {
+  const group = option.branchGroup;
+  const branchOption = option.branchOption;
+  if (group === undefined || branchOption === undefined) {
+    return {};
+  }
+  return {
+    branchGroup: group,
+    branchOption,
+    onSelect: option.onSelect,
+    onQuantityChange: option.onQuantityChange,
+    onQuantityBlurClear: option.onQuantityBlurClear,
+    onQuantityBlurCommit: option.onQuantityBlurCommit,
+  };
+}
+
+function optionQuantityProps(option: MappedOption) {
+  if (option.quantityValue === undefined) {
+    return {};
+  }
+  return {
+    quantityValue: option.quantityValue,
+    ...(option.unitLabel !== undefined ? { unitLabel: option.unitLabel } : {}),
+    ...(option.quantityInvalid ? { quantityInvalid: true } : {}),
+    ...(option.invalidMessage !== undefined
+      ? { invalidQuantityMessage: option.invalidMessage }
+      : {}),
+  };
+}
+
+function QuestionBoardOption(props: { option: MappedOption }): ReactElement {
+  const { option } = props;
+  return (
+    <QuantityCard
+      title={option.title}
+      {...optionCopyProps(option)}
+      mode={option.mode}
+      selected={option.selected}
+      {...optionHandlerProps(option)}
+      {...(option.radioTabIndex !== undefined
+        ? { tabIndex: option.radioTabIndex }
+        : {})}
+      {...optionQuantityProps(option)}
+    />
+  );
+}
+
 function QuestionBoardGroup(props: {
   group: MappedGroup;
   questionBg: string;
@@ -84,43 +145,7 @@ function QuestionBoardGroup(props: {
           : {})}
       >
         {props.group.options.map((option) => (
-          <QuantityCard
-            key={option.id}
-            title={option.title}
-            {...(option.description !== undefined
-              ? { description: option.description }
-              : {})}
-            {...(option.priceHint !== undefined
-              ? { priceHint: option.priceHint }
-              : {})}
-            {...(option.badgeVariant !== undefined &&
-            option.badgeLabel !== undefined
-              ? {
-                  badgeVariant: option.badgeVariant,
-                  badgeLabel: option.badgeLabel,
-                }
-              : {})}
-            mode={option.mode}
-            selected={option.selected}
-            onClick={option.onClick}
-            {...(option.radioTabIndex !== undefined
-              ? { tabIndex: option.radioTabIndex }
-              : {})}
-            {...(option.quantityValue !== undefined
-              ? {
-                  quantityValue: option.quantityValue,
-                  onQuantityChange: option.onQuantityChange,
-                  onQuantityBlurClear: option.onQuantityBlurClear,
-                  ...(option.unitLabel !== undefined
-                    ? { unitLabel: option.unitLabel }
-                    : {}),
-                  ...(option.quantityInvalid ? { quantityInvalid: true } : {}),
-                  ...(option.invalidMessage !== undefined
-                    ? { invalidQuantityMessage: option.invalidMessage }
-                    : {}),
-                }
-              : {})}
-          />
+          <QuestionBoardOption key={option.id} option={option} />
         ))}
       </div>
     </fieldset>

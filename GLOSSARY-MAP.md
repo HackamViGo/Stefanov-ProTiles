@@ -29,7 +29,7 @@ until issue #68).
 
 ## Page slugs (`<slug>`)
 
-- `<home>` — `/` → `src/app/home/page.tsx`
+- `<home>` — `/` → `src/app/page.tsx`
 - `<services>` — `/services` → `src/app/services/`
 - `<projects>` — `/projects` → `src/app/projects/`
 - `<price-list>` — `/price-list` → `src/app/price-list/` — **planned**
