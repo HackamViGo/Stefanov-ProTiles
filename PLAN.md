@@ -24,7 +24,10 @@ sees the price list and the owner's projects, and contacts the owner.
 
 ## Next: before launch
 
-1. Finish the calculator: fix the open bugs and the small details.
+1. Finish the calculator: fix the open bugs and the small details. When the
+   owner says the calculator is done, park `SPEC.md`: move it to
+   `docs/reference/calculator-spec.md` and point `lint:spec-ids` at it (a
+   `gate-change` issue and an ADR). Tests keep their rule IDs.
 2. Finish `/home`: new CTA targets, the about-us section, testimonials, the
    final call to action, the projects section.
 3. `/projects`: review the code, refactor if needed, add the owner's photos.
