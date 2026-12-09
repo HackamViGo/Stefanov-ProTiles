@@ -17,7 +17,9 @@ import {
   buildSummaryViewModel,
   collectStepLines,
   computeTotal,
+  effectiveCatalogUnitMinor,
   materializeLine,
+  missingAreaInspectionLine,
   partitionLines,
   resolveMultiplier,
 } from "@/contracts/calculator/summary";
@@ -396,6 +398,141 @@ describe("summary — collectStepLines base package", () => {
     });
     expect(lines).toHaveLength(1);
     expect(lines[0]?.fromBasePackageGroup).toBe(true);
+  });
+});
+
+const bathroomDeltaIndex = buildCatalogIndex(loadPricingCatalog());
+
+function epoxyGroutMaterializedLine(area?: number) {
+  const f02 = bathroomDeltaIndex["F02"];
+  if (f02 === undefined) {
+    throw new Error("missing F02");
+  }
+  const measures = area === undefined ? {} : ({ area } as const);
+  return materializeLine({
+    item: f02,
+    option: {
+      id: "groutEpoxy",
+      kind: "choice",
+      catalogCode: "F02",
+      quantityFrom: "area",
+    },
+    answers: { ...freshStepAnswers(), measures: { ...measures } },
+    ...(area !== undefined ? { measures: { area } } : {}),
+    index: bathroomDeltaIndex,
+    labels,
+  });
+}
+
+// spec: C8-9
+describe("summary — effectiveCatalogUnitMinor", () => {
+  it("returns the per-m² delta over the base row", () => {
+    const t04 = bathroomDeltaIndex["T04"];
+    if (t04 === undefined) {
+      throw new Error("missing T04");
+    }
+    expect(
+      effectiveCatalogUnitMinor({
+        option: {
+          id: "format60x120",
+          kind: "choice",
+          catalogCode: "T04",
+          baseCatalogCode: "T01",
+        },
+        item: t04,
+        index: bathroomDeltaIndex,
+      }),
+    ).toBe(300);
+  });
+});
+
+// spec: C8-3
+describe("summary — materializeLine no-price badge", () => {
+  it("shows the inspection badge for quotation_required rows", () => {
+    const t06 = bathroomDeltaIndex["T06"];
+    if (t06 === undefined) {
+      throw new Error("missing T06");
+    }
+    const line = materializeLine({
+      item: t06,
+      option: {
+        id: "formatLarge",
+        kind: "choice",
+        catalogCode: "T06",
+      },
+      answers: {
+        ...freshStepAnswers(),
+        measures: { area: 15 },
+      },
+      measures: { area: 15 },
+      index: bathroomDeltaIndex,
+      labels,
+    });
+    expect(line?.badge?.label).toBe(labels.catalog.inspectionRequired);
+    expect(line?.amount).toBeUndefined();
+  });
+});
+
+// spec: C5-1
+describe("summary — materializeLine missing band area", () => {
+  it("shows the inspection badge when area measure is absent", () => {
+    const f02 = bathroomDeltaIndex["F02"];
+    if (f02 === undefined) {
+      throw new Error("missing F02");
+    }
+    const line = epoxyGroutMaterializedLine();
+    expect(line?.badge?.label).toBe(labels.catalog.inspectionRequired);
+    expect(
+      missingAreaInspectionLine({
+        option: {
+          id: "groutEpoxy",
+          kind: "choice",
+          catalogCode: "F02",
+          quantityFrom: "area",
+        },
+        label: f02.titleBg,
+        labels,
+      })?.countsTowardTotal,
+    ).toBe(false);
+  });
+});
+
+// spec: C8-1
+describe("summary — epoxy grout full price", () => {
+  it("multiplies F02 by the band area at the catalog unit price", () => {
+    const line = epoxyGroutMaterializedLine(10);
+    expect(line?.roundedMinor).toBe(16000);
+    expect(line?.note).toContain("10");
+    expect(line?.amount).toBe("160 €");
+  });
+});
+
+// spec: C8-2
+describe("summary — format surcharge quantity note", () => {
+  it("shows band area times the T04 per-m² delta on B06", () => {
+    const t04 = bathroomDeltaIndex["T04"];
+    if (t04 === undefined) {
+      throw new Error("missing T04");
+    }
+    const line = materializeLine({
+      item: t04,
+      option: {
+        id: "format60x120",
+        kind: "choice",
+        catalogCode: "T04",
+        baseCatalogCode: "T01",
+        quantityFrom: "area",
+      },
+      answers: {
+        ...freshStepAnswers(),
+        measures: { area: 25 },
+      },
+      measures: { area: 25 },
+      index: bathroomDeltaIndex,
+      labels,
+    });
+    expect(line?.note).toBe(`25 м²${labels.catalog.quantityTimesSeparator}3 €`);
+    expect(line?.amount).toBe("75 €");
   });
 });
 

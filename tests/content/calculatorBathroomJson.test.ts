@@ -4,7 +4,15 @@
 
 import { describe, expect, it } from "vitest";
 
-import type { BranchDocument } from "@/contracts/calculator/types";
+import {
+  buildCatalogIndex,
+  pricedCatalogItem,
+} from "@/contracts/calculator/catalog";
+import type {
+  BranchDocument,
+  BranchOption,
+} from "@/contracts/calculator/types";
+import { loadPricingCatalog } from "@/logic/pricing/loadPricingCatalog";
 
 import { loadBathroomBranch } from "./loadCalculatorContent";
 
@@ -43,6 +51,24 @@ function expectDebrisPromptCopy(branch: BranchDocument): void {
 }
 
 /**
+ * Collects every baseCatalogCode referenced in bathroom.json options.
+ *
+ * @param branch Parsed bathroom branch document.
+ * @returns Distinct base catalog codes in document order.
+ */
+function baseCatalogCodesFromOptions(options: BranchOption[]): string[] {
+  return options.flatMap((option) =>
+    option.baseCatalogCode === undefined ? [] : [option.baseCatalogCode],
+  );
+}
+
+function bathroomBaseCatalogCodes(branch: BranchDocument): string[] {
+  return branch.steps.flatMap((step) =>
+    step.groups.flatMap((group) => baseCatalogCodesFromOptions(group.options)),
+  );
+}
+
+/**
  * Asserts committed bathroom copy for SPEC C10-8 (questions, hints, debris prompt).
  *
  * @param branch Parsed bathroom branch document.
@@ -59,6 +85,12 @@ function expectC10_8StepCopy(branch: BranchDocument): void {
     "demolition",
     "Има ли къртене на съществуващи покрития?",
     "Добавете само това, което ви трябва.",
+  );
+  expectStepQuestionAndHint(
+    branch,
+    "tilesAndGrout",
+    "Какъв формат плочки ще се полагат?",
+    "Изберете формат и фуга.",
   );
   expectStepQuestionAndHint(
     branch,
@@ -151,5 +183,25 @@ describe("bathroom.json step copy", () => {
     expect(branch.finalBg.disclaimerBg).toBe(
       "Цената е ориентировъчна и не е гарантирана. Само труд, без материали. Точната цена се договаря при оглед на място.",
     );
+  });
+
+  // spec: C5-1
+  it("resolves every baseCatalogCode to a priced catalog row", () => {
+    const branch = loadBathroomBranch();
+    const index = buildCatalogIndex(loadPricingCatalog());
+    for (const code of bathroomBaseCatalogCodes(branch)) {
+      const item = index[code];
+      expect(
+        item,
+        `missing catalog row for baseCatalogCode ${code}`,
+      ).toBeDefined();
+      if (item === undefined) {
+        continue;
+      }
+      expect(
+        pricedCatalogItem(item),
+        `baseCatalogCode ${code} must be a priced row with amountMinor`,
+      ).toBeDefined();
+    }
   });
 });

@@ -78,6 +78,8 @@ const optionBaseSchema = z
     measureId: z.string().min(1).optional(),
     measureValue: z.number().positive().optional(),
     quantityFrom: z.string().min(1).optional(),
+    baseCatalogCode: z.string().min(1).optional(),
+    includedInPackage: z.literal(true).optional(),
     surchargePercent: z.number().positive().optional(),
     clearsGroup: z.literal(true).optional(),
     routesToFinal: z.literal(true).optional(),
@@ -114,6 +116,16 @@ export const branchOptionSchema = optionBaseSchema.superRefine(
         code: "custom",
         message: "measureValue requires measureId",
         path: ["measureId"],
+      });
+    }
+    if (
+      option.baseCatalogCode !== undefined &&
+      option.catalogCode === undefined
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        message: "baseCatalogCode requires catalogCode",
+        path: ["baseCatalogCode"],
       });
     }
   },

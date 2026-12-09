@@ -5,6 +5,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { attachConsoleErrorCollector } from "./attachConsoleErrorCollector";
 import {
   clearCalculatorStorage,
+  continueBathroomThroughTilesStep,
   continueManualStep,
   openBathroom,
   openHub,
@@ -30,7 +31,7 @@ async function finishBathroomGoldenS1(page: Page): Promise<void> {
   await expect(page.locator(".calculator-step__question")).toContainText(
     "къртене",
   );
-  await continueManualStep(page);
+  await continueBathroomThroughTilesStep(page);
   await expect(page.locator(".calculator-step__question")).toContainText(
     "Допълнителни",
   );
@@ -109,7 +110,7 @@ test.describe("calculator bathroom flow", () => {
     await expect(page.locator(".calculator-step__question")).toContainText(
       "къртене",
     );
-    await continueManualStep(page);
+    await continueBathroomThroughTilesStep(page);
     await continueManualStep(page);
     await expect(
       page.getByRole("heading", {
@@ -172,11 +173,11 @@ async function seedBathroomProgressThroughDemolition(
   await expect(page.locator(".calculator-step__question")).toContainText(
     "къртене",
   );
-  await continueManualStep(page);
+  await continueBathroomThroughTilesStep(page);
 }
 
 async function assertDevelopedAreaStepOne(page: Page): Promise<void> {
-  await expect(page.locator(".calculator-progress__label")).toHaveText("1 / 3");
+  await expect(page.locator(".calculator-progress__label")).toHaveText("1 / 4");
   await expect(page.locator(".calculator-step__question")).toContainText(
     DEVELOPED_AREA_QUESTION,
   );

@@ -63,6 +63,31 @@ export async function continueManualStep(page: Page): Promise<void> {
 }
 
 /**
+ * Picks the included standard tile format on the tiles step.
+ *
+ * @param page - Playwright page handle.
+ */
+async function pickStandardBathroomTileFormat(page: Page): Promise<void> {
+  await page.getByRole("radio", { name: /Стандартен формат/ }).click();
+}
+
+/**
+ * Leaves demolition for details via the tiles step with the package format.
+ *
+ * @param page - Playwright page handle.
+ */
+export async function continueBathroomThroughTilesStep(
+  page: Page,
+): Promise<void> {
+  await continueManualStep(page);
+  await expect(page.locator(".calculator-step__question")).toContainText(
+    "формат плочки",
+  );
+  await pickStandardBathroomTileFormat(page);
+  await continueManualStep(page);
+}
+
+/**
  * Opens bathroom step 2 (demolition) with the wall-tiles card selected.
  *
  * @param page - Playwright page handle.

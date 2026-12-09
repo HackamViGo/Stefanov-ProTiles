@@ -138,6 +138,75 @@
       }
     },
     {
+      "id": "tilesAndGrout",
+      "questionBg": "Какъв формат плочки ще се полагат?",
+      "hintBg": "Изберете формат и фуга.",
+      "advance": "manual",
+      "requiredGroups": ["tileFormat"],
+      "groups": [
+        {
+          "id": "tileFormat",
+          "titleBg": "Формат на плочките",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "formatStandard",
+              "kind": "choice",
+              "titleBg": "Стандартен формат",
+              "descriptionBg": "До 60 см",
+              "includedInPackage": true
+            },
+            {
+              "id": "format60x120",
+              "kind": "choice",
+              "catalogCode": "T04",
+              "baseCatalogCode": "T01",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "format120x120",
+              "kind": "choice",
+              "catalogCode": "T05",
+              "baseCatalogCode": "T01",
+              "quantityFrom": "area"
+            },
+            {
+              "id": "formatLarge",
+              "kind": "choice",
+              "descriptionBg": "120×240/260 см",
+              "catalogCode": "T06"
+            },
+            {
+              "id": "formatXxl",
+              "kind": "choice",
+              "descriptionBg": "Над 120×260 см",
+              "catalogCode": "T07"
+            }
+          ]
+        },
+        {
+          "id": "grout",
+          "titleBg": "Фуга",
+          "mode": "exclusive",
+          "options": [
+            {
+              "id": "groutCement",
+              "kind": "choice",
+              "titleBg": "Циментова фуга (стандарт)",
+              "includedInPackage": true
+            },
+            {
+              "id": "groutEpoxy",
+              "kind": "choice",
+              "descriptionBg": "На номиналната площ от лентата",
+              "catalogCode": "F02",
+              "quantityFrom": "area"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "details",
       "questionBg": "Допълнителни детайли",
       "hintBg": "По избор. Добавете само това, което ви трябва.",
