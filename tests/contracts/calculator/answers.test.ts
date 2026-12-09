@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import {
   applyEscape,
   deselectQuantityOptionOnBlur,
+  mergePendingQuantityStrings,
   parseQuantityInput,
   resolveQuantityInputIssue,
   selectOption,
@@ -25,11 +26,22 @@ import {
   expectCleanQuantitiesDropsEmpty,
   expectExclusiveReplace,
   expectExclusiveRepickClearsMeasure,
+  expectSelectDropsEmptyQuantityPeers,
   expectExclusiveRepickClearsQuantity,
   expectMeasureOnSelect,
   expectMultipleDeselectClearsQuantity,
   expectSetQuantityExclusiveReplaces,
 } from "./answersExpectations";
+
+function quantityClearsWallsFixture() {
+  const step = quantityClearsGroupStep();
+  const group = step.groups[0];
+  const walls = group?.options[0];
+  if (group === undefined || walls === undefined) {
+    throw new Error("missing fixture group");
+  }
+  return { step, group, walls };
+}
 
 describe("answers — selection and escape", () => {
   // spec: C4.1-1
@@ -142,6 +154,32 @@ describe("answers — setQuantity exclusive", () => {
   });
 });
 
+describe("answers — setQuantity multiple", () => {
+  // spec: C4.5-4
+  it("setQuantity keeps the card selected when the parsed value is temporarily empty", () => {
+    const { demolitionGroup: group } = twoQuantityGroupStepGroups();
+    const step = { ...quantityClearsGroupStep(), groups: [group] };
+    const walls = group.options[0];
+    if (walls === undefined) {
+      throw new Error("missing walls option");
+    }
+    const afterSelect = selectOption({
+      step,
+      group,
+      option: walls,
+      prev: freshStepAnswers(),
+    });
+    const midEdit = setQuantity({
+      step,
+      optionId: walls.id,
+      group,
+      value: undefined,
+      prev: afterSelect,
+    });
+    expect(midEdit.selected[group.id]).toContain(walls.id);
+  });
+});
+
 describe("answers — multiple select", () => {
   // spec: C4.1-1
   it("selectOption toggles options in multiple groups", () => {
@@ -171,12 +209,7 @@ describe("answers — multiple select", () => {
 describe("answers — blur deselect", () => {
   // spec: C4.5-5
   it("deselectQuantityOptionOnBlur removes an empty quantity card", () => {
-    const step = quantityClearsGroupStep();
-    const group = step.groups[0];
-    const walls = group?.options[0];
-    if (group === undefined || walls === undefined) {
-      throw new Error("missing fixture group");
-    }
+    const { step, group, walls } = quantityClearsWallsFixture();
     const selected = selectOption({
       step,
       group,
@@ -228,58 +261,41 @@ describe("answers — blur deselect", () => {
   });
 });
 
+describe("answers — pending quantity strings", () => {
+  // spec: C4.2-3
+  it("mergePendingQuantityStrings writes parsed text into draft quantities", () => {
+    const { step, group, walls } = quantityClearsWallsFixture();
+    const selected = selectOption({
+      step,
+      group,
+      option: walls,
+      prev: freshStepAnswers(),
+    });
+    expect(selected.quantities[walls.id]).toBeUndefined();
+    const merged = mergePendingQuantityStrings(step, selected, {
+      [walls.id]: "3",
+    });
+    expect(merged.quantities[walls.id]).toBe(3);
+    const unchanged = mergePendingQuantityStrings(step, merged, {
+      [walls.id]: "3",
+    });
+    expect(unchanged).toBe(merged);
+  });
+});
+
 describe("answers — quantity cleanup", () => {
   // spec: C4.5-4
   it("cleanQuantities drops quantity selections with empty or zero values", () => {
     expect.hasAssertions();
     expectCleanQuantitiesDropsEmpty();
   });
+});
 
+describe("answers — quantity cleanup across groups", () => {
   // spec: C4.5-6
-  it("selectOption drops empty quantity cards across every group on the step", () => {
-    const step = {
-      ...quantityClearsGroupStep(),
-      groups: twoQuantityGroupStepGroups().groups,
-    };
-    const { demolitionGroup, dimensionsGroup } = twoQuantityGroupStepGroups();
-    const walls = demolitionGroup.options[0];
-    const treadCount = dimensionsGroup.options[0];
-    const treadWidth = dimensionsGroup.options[1];
-    if (
-      walls === undefined ||
-      treadCount === undefined ||
-      treadWidth === undefined
-    ) {
-      throw new Error("missing fixture options");
-    }
-    const afterPickCount = setQuantity({
-      step,
-      optionId: treadCount.id,
-      group: dimensionsGroup,
-      value: 12,
-      prev: selectOption({
-        step,
-        group: dimensionsGroup,
-        option: treadCount,
-        prev: selectOption({
-          step,
-          group: demolitionGroup,
-          option: walls,
-          prev: { ...freshStepAnswers() },
-        }),
-      }),
-    });
-    const withEmptyWidth = selectOption({
-      step,
-      group: dimensionsGroup,
-      option: treadWidth,
-      prev: afterPickCount,
-    });
-    expect(withEmptyWidth.selected[demolitionGroup.id]).toEqual([]);
-    expect(withEmptyWidth.selected[dimensionsGroup.id]).toEqual([
-      treadCount.id,
-      treadWidth.id,
-    ]);
+  it("selectOption drops empty quantity cards in every group (C4.5-6)", () => {
+    expect.hasAssertions();
+    expectSelectDropsEmptyQuantityPeers();
   });
 });
 

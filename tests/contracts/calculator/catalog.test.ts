@@ -43,7 +43,7 @@ describe("catalog — resolveLineLabel", () => {
 
 describe("catalog — buildQuantityNote quantity breakdown", () => {
   // spec: C8-2
-  it("formats unit price times quantity equals amount via summary rounding", () => {
+  it("formats quantity times unit price via summary rounding", () => {
     const index = calculatorCatalogIndex();
     const group = quantityClearsGroupStep().groups[0];
     const option = group?.options[0];
@@ -65,18 +65,17 @@ describe("catalog — buildQuantityNote quantity breakdown", () => {
       index,
       labels,
     });
-    expect(line?.note).toBe(
-      `15 € / м² × 2,5 м²${labels.catalog.quantityEqualsSeparator}37,5 €`,
-    );
-    if (line?.roundedMinor === undefined) {
-      throw new Error("missing rounded total");
+    if (line === undefined) {
+      throw new Error("missing line");
     }
+    expect(line.note).toBe(
+      `2,5 м²${labels.catalog.quantityTimesSeparator}15 €`,
+    );
     expect(line.note).toBe(
       buildQuantityNote({
         item,
         quantity: 2.5,
         labels,
-        lineTotalMinor: line.roundedMinor,
       }),
     );
   });
@@ -128,7 +127,6 @@ describe("catalog — buildQuantityNote decimal comma", () => {
       item,
       quantity: 2.5,
       labels,
-      lineTotalMinor: 8000,
     });
     expect(note).toContain("2,5 м²");
     expect(note).not.toContain("2.5");
@@ -143,7 +141,7 @@ describe("catalog — templates", () => {
 });
 
 describe("catalog — fixed row amounts", () => {
-  // spec: C8-2
+  // spec: C8-6
   it("materializeLine prefixes fixed priced rows with от", () => {
     const index = calculatorCatalogIndex();
     const item = index["X01"];

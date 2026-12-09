@@ -2,14 +2,13 @@
  * @file catalog index and offer line copy helpers (SPEC §7–8).
  */
 
-import { buildPriceLabel } from "../pricing/buildPriceLabel";
+import { formatMinorEur } from "../pricing/formatMinorEur";
 import type {
   CatalogItem,
   PricingCatalog,
   StairsPricingRules,
 } from "../pricing/catalogSchema";
 import type { PricingDisplayLabels } from "../pricing/displayLabelsSchema";
-import { formatMinorEur } from "../pricing/formatMinorEur";
 import type { BranchOption } from "./types";
 
 /** Catalog rows keyed by `code` for branch option lookups. */
@@ -106,7 +105,7 @@ function formatQuantityBg(quantity: number): string {
  * Builds the quantity breakdown note for one priced row (SPEC C8-2, C8-6).
  *
  * Fixed and `from_price` rows omit a note; the amount column shows „от X €“.
- * Non-fixed quantity rows show `unit price × qty = amount`.
+ * Non-fixed quantity rows show `qty × unit price` (amount only in the price column).
  *
  * @param input - Catalog row, quantity and display labels.
  * @returns Quantity breakdown note, or undefined for fixed rows.
@@ -115,8 +114,6 @@ export function buildQuantityNote(input: {
   item: CatalogItem;
   quantity: number;
   labels: PricingDisplayLabels;
-  /** Rounded line total in cents from summary `materializeLine` (SPEC C7-1). */
-  lineTotalMinor?: number;
 }): string | undefined {
   const priced = pricedCatalogItem(input.item);
   if (priced === undefined) {
@@ -126,15 +123,9 @@ export function buildQuantityNote(input: {
     return undefined;
   }
   const unitLabel = input.labels.units[priced.unit];
-  const unitPrice = buildPriceLabel(priced, input.labels);
-  if (unitPrice.mode !== "amount") {
-    return undefined;
-  }
-  if (input.lineTotalMinor === undefined) {
-    return undefined;
-  }
   const qtyText = formatQuantityBg(input.quantity);
-  return `${unitPrice.text}${input.labels.catalog.quantityTimesSeparator}${qtyText} ${unitLabel}${input.labels.catalog.quantityEqualsSeparator}${formatMinorEur(input.lineTotalMinor)}`;
+  const unitPriceText = formatMinorEur(priced.amountMinor);
+  return `${qtyText} ${unitLabel}${input.labels.catalog.quantityTimesSeparator}${unitPriceText}`;
 }
 
 /**

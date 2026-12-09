@@ -49,9 +49,9 @@ shell templates. `app/api/` has no page template.
 Per [ARCHITECTURE.md](../../../../ARCHITECTURE.md)
 (home slug and public `/`):
 
-- Implement the homepage as **`app/home/page.tsx`**, not `app/page.tsx`.
-- **`next.config.ts`:** rewrite `/` → `/home` (internal); permanently redirect
-  `/home` → `/` so the address bar stays on `/`.
+- Implement the homepage as **`app/page.tsx`** at the public `/` route.
+- **`next.config.ts`:** permanently redirect `/home` → `/` (no rewrite to
+  `/home`).
 - Template target: **`ui/components/templates/home/HomePageTemplate.tsx`**.
 
 ## Location

@@ -19,6 +19,7 @@ import {
   areaBandEscapeStep,
   freshStepAnswers,
   quantityClearsGroupStep,
+  twoQuantityGroupStepGroups,
 } from "../../helpers/calculatorFixtures";
 
 function areaBandGroupOption(): {
@@ -346,4 +347,55 @@ export function expectCleanQuantitiesDropsEmpty(): void {
   }
   const cleaned = cleanQuantities(step, answers);
   expect(cleaned.selected[group.id] ?? []).not.toContain(walls.id);
+}
+
+/**
+ * Asserts selecting one quantity card drops empty peers (SPEC C4.5-6).
+ *
+ * @throws {Error} When fixture data is missing.
+ */
+export function expectSelectDropsEmptyQuantityPeers(): void {
+  const step = {
+    ...quantityClearsGroupStep(),
+    groups: twoQuantityGroupStepGroups().groups,
+  };
+  const { demolitionGroup, dimensionsGroup } = twoQuantityGroupStepGroups();
+  const walls = demolitionGroup.options[0];
+  const treadCount = dimensionsGroup.options[0];
+  const treadWidth = dimensionsGroup.options[1];
+  if (
+    walls === undefined ||
+    treadCount === undefined ||
+    treadWidth === undefined
+  ) {
+    throw new Error("missing fixture options");
+  }
+  const afterPickCount = setQuantity({
+    step,
+    optionId: treadCount.id,
+    group: dimensionsGroup,
+    value: 12,
+    prev: selectOption({
+      step,
+      group: dimensionsGroup,
+      option: treadCount,
+      prev: selectOption({
+        step,
+        group: demolitionGroup,
+        option: walls,
+        prev: { ...freshStepAnswers() },
+      }),
+    }),
+  });
+  const withEmptyWidth = selectOption({
+    step,
+    group: dimensionsGroup,
+    option: treadWidth,
+    prev: afterPickCount,
+  });
+  expect(withEmptyWidth.selected[demolitionGroup.id]).toEqual([]);
+  expect(withEmptyWidth.selected[dimensionsGroup.id]).toEqual([
+    treadCount.id,
+    treadWidth.id,
+  ]);
 }

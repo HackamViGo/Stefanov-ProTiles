@@ -65,6 +65,9 @@ function questionBoardSliceFixture(
     onQuantityBlurClear: () => {
       noop();
     },
+    onQuantityBlurCommit: () => {
+      noop();
+    },
     onEscape: noop,
     onBack: noop,
     onContinue: noop,

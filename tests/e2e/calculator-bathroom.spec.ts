@@ -3,6 +3,13 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { attachConsoleErrorCollector } from "./attachConsoleErrorCollector";
+import {
+  clearCalculatorStorage,
+  continueManualStep,
+  openBathroom,
+  openHub,
+  pickDevelopedBand,
+} from "./helpers/calculatorFlow";
 
 const CALC_HANDOFF_STORAGE_KEY = "calc:handoff";
 const CALC_PROGRESS_BATHROOM_KEY = "calc:progress:bathroom";
@@ -10,47 +17,11 @@ const DEVELOPED_AREA_QUESTION = "Каква е разгърнатата площ
 
 const INSPECTION_TOTAL = "Цената се уточнява при оглед";
 const GOLDEN_S1_TOTAL = "от 1250 €";
-const DEBRIS_LINE = "Извозване и такси за депо";
-
-async function clearCalculatorStorage(page: Page): Promise<void> {
-  await page.goto("/");
-  await page.evaluate(() => {
-    window.localStorage.clear();
-  });
-}
-
 async function readHandoffKey(page: Page): Promise<string | null> {
   return await page.evaluate(
     (key) => window.localStorage.getItem(key),
     CALC_HANDOFF_STORAGE_KEY,
   );
-}
-
-async function openHub(page: Page): Promise<void> {
-  await page.goto("/calculator");
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Калкулатор за труд" }),
-  ).toBeVisible();
-}
-
-async function openBathroom(page: Page): Promise<void> {
-  await openHub(page);
-  await page.getByRole("button", { name: /^Баня/ }).click();
-  await expect(page).toHaveURL(/\/calculator\/bathroom$/);
-  await expect(
-    page.locator(".calculator-step__question").first(),
-  ).toBeVisible();
-}
-
-async function pickDevelopedBand(
-  page: Page,
-  description: string,
-): Promise<void> {
-  await page.getByRole("radio", { name: new RegExp(description) }).click();
-}
-
-async function continueManualStep(page: Page): Promise<void> {
-  await page.getByRole("button", { name: "Продължи" }).click();
 }
 
 async function finishBathroomGoldenS1(page: Page): Promise<void> {
@@ -165,46 +136,6 @@ test.describe("calculator bathroom flow", () => {
     await expect(page.locator(".calculator-summary__total-value")).toHaveText(
       INSPECTION_TOTAL,
     );
-  });
-});
-
-test.describe("calculator bathroom quantities", () => {
-  test.beforeEach(async ({ page }) => {
-    await clearCalculatorStorage(page);
-  });
-
-  // spec: C4.1-10
-  test("debris prompt Да adds the haulage line", async ({ page }) => {
-    await openBathroom(page);
-    await pickDevelopedBand(page, "до 25 м²");
-    await page
-      .getByRole("button", { name: /Демонтаж на стари стенни плочки/ })
-      .click();
-    const quantity = page.locator(".calculator-option--selected input");
-    await quantity.fill("5");
-    await continueManualStep(page);
-    await page
-      .locator(".calculator-prompt")
-      .getByRole("button", { name: "Да", exact: true })
-      .click();
-    const summary = page.locator(".calculator-summary");
-    await expect(summary.getByText(DEBRIS_LINE)).toBeVisible();
-    await expect(summary.getByText("след оглед").first()).toBeVisible();
-  });
-
-  // spec: C4.5-5
-  test("empty quantity blur deselects the quantity card", async ({ page }) => {
-    await openBathroom(page);
-    await pickDevelopedBand(page, "до 15 м²");
-    await page
-      .getByRole("button", { name: /Демонтаж на стари стенни плочки/ })
-      .click();
-    const card = page.locator(".calculator-option--selected");
-    const input = card.locator("input");
-    await input.fill("1");
-    await input.fill("");
-    await page.locator(".calculator-step__question").click();
-    await expect(page.locator(".calculator-option--selected")).toHaveCount(0);
   });
 });
 

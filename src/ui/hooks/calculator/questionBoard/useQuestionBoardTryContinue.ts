@@ -5,6 +5,7 @@
 
 import {
   cleanQuantities,
+  mergePendingQuantityStrings,
   prunePromptAnswers,
   promptTriggeredByQuantities,
 } from "@/contracts/calculator/answers";
@@ -34,8 +35,16 @@ export function useQuestionBoardTryContinue(
     if (currentStep === undefined || core.screen !== "step") {
       return;
     }
-    const pruned = prunePromptAnswers(currentStep, core.draft);
-    if (pruned !== core.draft) {
+    const merged = mergePendingQuantityStrings(
+      currentStep,
+      core.draft,
+      core.quantityStrings,
+    );
+    if (merged !== core.draft) {
+      core.setDraft(merged);
+    }
+    const pruned = prunePromptAnswers(currentStep, merged);
+    if (pruned !== merged) {
       core.setDraft(pruned);
     }
     const cleaned = cleanQuantities(currentStep, pruned);

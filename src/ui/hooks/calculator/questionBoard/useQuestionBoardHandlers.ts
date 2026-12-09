@@ -3,6 +3,7 @@
  */
 "use client";
 
+import { useCallback } from "react";
 import type { useQuestionBoardCommit } from "./useQuestionBoardCommit";
 import type { useQuestionBoardCore } from "./useQuestionBoardCore";
 import { useQuestionBoardNavigationHandlers } from "./useQuestionBoardNavigationHandlers";
@@ -24,9 +25,18 @@ export function useQuestionBoardHandlers(
 ) {
   const selection = useQuestionBoardSelectionHandlers(core, commit);
   const navigation = useQuestionBoardNavigationHandlers(props, core, commit);
+  const { handlePromptAnswer } = selection;
+  const handlePromptConfirm = useCallback(() => {
+    handlePromptAnswer("yes");
+  }, [handlePromptAnswer]);
+  const handlePromptCancel = useCallback(() => {
+    handlePromptAnswer("no");
+  }, [handlePromptAnswer]);
   return {
     ...selection,
     ...navigation,
+    handlePromptConfirm,
+    handlePromptCancel,
     tryContinue: commit.tryContinue,
   };
 }

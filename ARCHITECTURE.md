@@ -144,7 +144,8 @@ The hand-off payload carries SummaryBoard output; nothing is recomputed on
 ## Page seam
 
 Each site route `page.tsx` calls one Logic loader and renders one template.
-Pages must not import `content/` or embed business rules.
+The home route is `src/app/page.tsx` at `/` (no `/home` page file). Pages must
+not import `content/` or embed business rules.
 
 Limited exception: where dependency-cruiser allows, a small `actions.ts` next to
 an `app/` route may call Logic so other app files (e.g. `not-found.tsx`) do not

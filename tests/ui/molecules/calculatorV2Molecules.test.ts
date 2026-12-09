@@ -79,7 +79,6 @@ describe("calculator v2 molecules — quantity card selection", () => {
         selected: true,
         badgeVariant: "inspection",
         badgeLabel: "Visit",
-        onClick: () => {},
       }),
     );
     expect(badgeOnly).toContain("calculator-option--selected");
@@ -93,7 +92,6 @@ describe("calculator v2 molecules — quantity card selection", () => {
         selected: false,
         quantityValue: "3",
         onQuantityChange: () => {},
-        onClick: () => {},
       }),
     );
     expect(unselected).not.toContain("calculator-option__input");
@@ -105,7 +103,6 @@ describe("calculator v2 molecules — quantity card selection", () => {
         selected: true,
         quantityValue: "3",
         onQuantityChange: () => {},
-        onClick: () => {},
       }),
     );
     expect(selected).toContain('value="3"');
@@ -126,7 +123,6 @@ describe("calculator v2 molecules — quantity card validation", () => {
         quantityAriaLabel: "Area",
         invalidQuantityMessage: "Invalid qty",
         quantityInvalid: true,
-        onClick: () => {},
       }),
     );
     expect(html).toContain("calculator-option__error");
@@ -142,7 +138,6 @@ describe("calculator v2 molecules — quantity card validation", () => {
         mode: "radio",
         selected: false,
         invalidQuantityMessage: "Field error only",
-        onClick: () => {},
       }),
     );
     expect(html).not.toContain("calculator-option--required-error");
