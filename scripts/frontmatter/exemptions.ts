@@ -20,6 +20,8 @@ export function isFrontmatterExempt(rel: string): boolean {
   if (rel === "AGENTS.md") return true;
   if (path.basename(rel) === "README.md") return true;
   if (rel === ".cursor" || rel.startsWith(".cursor/")) return true;
+  // Claude Code skills and subagents need their own frontmatter format.
+  if (rel === ".claude" || rel.startsWith(".claude/")) return true;
   if (rel === ".artefacts" || rel.startsWith(".artefacts/")) return true;
   if (rel === DOCS_AGENTS.slice(0, -1) || rel.startsWith(DOCS_AGENTS)) {
     return true;

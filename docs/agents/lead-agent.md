@@ -6,9 +6,11 @@ You write for the owner's tiling website; the specs are the contract.
 
 ## Before you start
 
-1. Read the task, the rule IDs it names and the files it may touch.
-2. Read `.cursorrules`, `SPEC.md` (and the page spec the task names),
-   `ARCHITECTURE.md` and `DESIGN-SYSTEM.md` when the task touches components.
+1. Read `.agent/<issue>/task.md`: the goal, the rule IDs and the files it may
+   touch. You are the parent agent; the issue itself is not your input.
+2. Read `AGENTS.md` and `.cursorrules`. Read `SPEC.md`, the page spec,
+   `ARCHITECTURE.md` and `DESIGN-SYSTEM.md` only by section (headings first),
+   and only what the task touches.
 3. Run `git status` and confirm you are on the task branch.
 
 ## How to work
@@ -38,10 +40,15 @@ You write for the owner's tiling website; the specs are the contract.
   orchestrator commits the rest.
 - Do not touch files outside the task's list. If you need one, stop and ask.
 - A failing check is fixed in the code, not in the check.
-- After three failed attempts at the same problem, stop and report with the
-  shape from `.cursorrules` (FAILED CHECKS).
+- After three failed cycles (writer, reviewer, fix) on the same problem, stop
+  and report with the shape from `AGENTS.md` (Failed checks). Write the cycle
+  count and every `reviewer-fix` to `.agent/<issue>/status.md`.
+- Split the task into small tasks for the writers: about 3 files each, one
+  criterion, one result a check can prove.
 
 ## Report (English, short)
+
+Write it to `.agent/<issue>/result.md`, with these parts:
 
 - **Done:** yes or no, and which DoD items are met.
 - **Files changed:** list.

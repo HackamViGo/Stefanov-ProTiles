@@ -37,6 +37,8 @@ skills-lock.json
 .tmp/
 .artefacts/
 /reports/
+.scratch/
+
 
 # Archive not indexed
 docs/plan/archive/

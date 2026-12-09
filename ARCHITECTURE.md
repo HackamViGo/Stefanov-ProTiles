@@ -24,8 +24,10 @@ related:
 
 ## Architecture
 
-Layers, folder placement, and import boundaries for this repo. When this file
-and [SPEC.md](SPEC.md) disagree, **SPEC.md wins**. Product terms:
+Layers, folder placement, and import boundaries for this repo. A page spec
+([SPEC.md](SPEC.md) and `docs/reference/*-spec.md`) says what a page does; this
+file says where its code lives. On conflict, this file wins (see
+[AGENTS.md](AGENTS.md), Sources of truth). Product terms:
 [GLOSSARY.md](GLOSSARY.md) (`QuestionBoard`, `SummaryBoard`, `The Hook`). Code
 symbols:
 [GLOSSARY-MAP.md](GLOSSARY-MAP.md). Gates and custom checks:
