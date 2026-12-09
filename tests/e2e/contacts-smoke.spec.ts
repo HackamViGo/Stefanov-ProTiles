@@ -6,6 +6,11 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { attachConsoleErrorCollector } from "./attachConsoleErrorCollector";
+import {
+  clearCalculatorStorage,
+  finishBathroomGoldenS1,
+} from "./helpers/calculatorFlow";
+import { bathroomHandoffPayloadFixture } from "../helpers/handoffPayloadFixture";
 
 async function submitValidContactForm(page: Page): Promise<void> {
   await page.locator("#contact-name").fill("Тест");
@@ -16,6 +21,25 @@ async function submitValidContactForm(page: Page): Promise<void> {
 
 const UNAVAILABLE_COPY =
   "Приемът на запитвания онлайн все още не е активиран. Обадете се или пишете на посочения имейл.";
+
+const CALC_HANDOFF_STORAGE_KEY = "calc:handoff";
+
+const seededHandoffPayload = {
+  ...bathroomHandoffPayloadFixture,
+  savedAt: Date.now(),
+};
+
+async function seedHandoff(page: Page): Promise<void> {
+  await page.addInitScript(
+    ({ key, value }) => {
+      window.localStorage.setItem(key, value);
+    },
+    {
+      key: CALC_HANDOFF_STORAGE_KEY,
+      value: JSON.stringify(seededHandoffPayload),
+    },
+  );
+}
 
 function isIgnoredSubmitSideEffectRequest(
   url: string,
@@ -81,6 +105,97 @@ test.describe("contacts page", () => {
     await page.getByRole("button", { name: "Изпрати запитване" }).click();
     await expect(page.getByText(UNAVAILABLE_COPY)).toBeVisible();
     expect(sentRequests).toEqual([]);
+  });
+});
+
+test.describe("contacts calculator hand-off plain", () => {
+  // spec: K4-1
+  test("renders the plain page when storage has no payload", async ({
+    page,
+  }) => {
+    await page.goto("/contacts");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Заявете оглед" }),
+    ).toBeVisible();
+    await expect(page.locator('[data-handoff-state="none"]')).toBeVisible();
+    await expect(page.locator(".calculator-summary--embedded")).toHaveCount(0);
+    await expect(
+      page.getByText("Ориентировъчна цена", { exact: true }),
+    ).toHaveCount(0);
+    await expect(page.locator("#contact-message")).toHaveValue("");
+  });
+});
+
+test.describe("contacts calculator hand-off seeded", () => {
+  // spec: K4-2, K4-3, K4-5
+  test("seeds hand-off and shows board, total, message and service", async ({
+    page,
+  }) => {
+    await seedHandoff(page);
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto("/contacts");
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "Изпратете калкулацията си",
+      }),
+    ).toBeVisible();
+    const board = page.locator(".calculator-summary--embedded");
+    await expect(
+      board.getByText("Баня до 15 м²", { exact: true }),
+    ).toBeVisible();
+    await expect(board.getByText("от 1250 €").first()).toBeVisible();
+    await expect(board.getByText("Ориентировъчна цена")).toBeVisible();
+    await expect(
+      board.getByText("Какво включва", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      board.getByText("Това е ориентир.", { exact: true }),
+    ).toBeVisible();
+    await expect(board.locator(".status-badge--inspection")).toBeVisible();
+    await expect(page.locator("#contact-service")).toHaveValue("bathroom");
+    await expect(page.locator("#contact-message")).toHaveValue(/от 1250 €/);
+  });
+
+  // spec: K4-4
+  test("mobile shows the collapsed details toggle before expand", async ({
+    page,
+  }) => {
+    await seedHandoff(page);
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto("/contacts");
+    const toggle = page.getByText("Виж детайлите (2)");
+    const boardLine = page.locator(
+      ".contact-handoff-board__details .calculator-summary__line-label",
+      { hasText: "Баня до 15 м²" },
+    );
+    await expect(toggle).toBeVisible();
+    await expect(boardLine).not.toBeVisible();
+    await toggle.click();
+    await expect(boardLine).toBeVisible();
+  });
+});
+
+test.describe("contacts calculator hand-off full flow", () => {
+  // spec: K4-5
+  test("bathroom final total matches embedded board after Hook click", async ({
+    page,
+  }) => {
+    await clearCalculatorStorage(page);
+    await finishBathroomGoldenS1(page);
+    const finalTotal = await page
+      .locator(".calculator-summary--final .calculator-summary__total-value")
+      .first()
+      .innerText();
+    await page
+      .getByRole("button", { name: "Изпрати запитване с тази калкулация" })
+      .click();
+    await expect(page).toHaveURL(/\/contacts$/);
+    await expect(page.locator('[data-handoff-state="loaded"]')).toBeVisible();
+    const board = page.locator(".calculator-summary--embedded");
+    await expect(board.locator(".calculator-summary__total-value")).toHaveText(
+      finalTotal.trim(),
+    );
   });
 });
 

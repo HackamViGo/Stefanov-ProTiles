@@ -35,5 +35,6 @@ export function loadContactsPage(): ContactsPageViewModel {
     serviceCategories: contacts.serviceCategories,
     form: contacts.form,
     quickEstimateLabelBg: contacts.handoffCopy.quickEstimateLabelBg,
+    handoffCopy: contacts.handoffCopy,
   };
 }

@@ -3,6 +3,7 @@
  */
 
 import type { ContactFormLabels } from "./contactFormLabels";
+import type { ContactsHandoffCopy } from "./contactsHandoffCopy";
 import type { PageHeroViewModel } from "../site/pageHero";
 
 /** Public channels and labels for the details block (K2-1). */
@@ -37,4 +38,6 @@ export type ContactsPageViewModel = {
   form: ContactFormLabels;
   /** Link label for the plain-form calculator entry point. */
   quickEstimateLabelBg: string;
+  /** Hand-off copy block for client read path (K5-2). */
+  handoffCopy: ContactsHandoffCopy;
 };

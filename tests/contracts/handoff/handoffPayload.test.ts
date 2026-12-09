@@ -8,6 +8,7 @@ import {
   CALC_HANDOFF_STORAGE_KEY,
   isHandoffFresh,
   isWithinCalcStorageTtl,
+  readHandoffPayloadFromStorage,
   validateHandoffPayload,
 } from "@/contracts/handoff/handoffPayload";
 
@@ -19,6 +20,10 @@ const samplePayload = {
   tariffVersion: "2026-01",
   branch: "bathroom" as const,
   lines: [{ label: "Line", amount: "10 €" }],
+  boardGroups: {
+    included: [{ label: "Line", amount: "10 €" }],
+    afterVisit: [],
+  },
   total: { label: "Total", value: "10 €" },
   service: "bathroom" as const,
   finalBg: {
@@ -32,9 +37,9 @@ const samplePayload = {
   },
 };
 
-describe("handoffPayload", () => {
+describe("handoffPayload — validateHandoffPayload", () => {
   // spec: C9.2-3
-  it("validateHandoffPayload accepts the final SummaryBoard output shape", () => {
+  it("accepts the final SummaryBoard output shape", () => {
     expect(validateHandoffPayload(samplePayload)?.branch).toBe("bathroom");
     expect(
       validateHandoffPayload({ ...samplePayload, version: 2 }),
@@ -54,8 +59,26 @@ describe("handoffPayload", () => {
     expect(
       validateHandoffPayload({ ...samplePayload, service: "staircase" }),
     ).toBeUndefined();
+    expect(
+      validateHandoffPayload({ ...samplePayload, display: { included: [] } }),
+    ).toBeUndefined();
   });
 
+  // spec: K4-1
+  it("rejects legacy payloads with string badges or missing boardGroups", () => {
+    expect(
+      validateHandoffPayload({
+        ...samplePayload,
+        lines: [{ label: "Line", badge: "след оглед" }],
+      }),
+    ).toBeUndefined();
+    expect(
+      validateHandoffPayload({ ...samplePayload, boardGroups: undefined }),
+    ).toBeUndefined();
+  });
+});
+
+describe("handoffPayload — TTL", () => {
   // spec: C4.3-2
   it("isWithinCalcStorageTtl treats entries older than seven days as absent", () => {
     const savedAt = 1_000_000;
@@ -77,9 +100,28 @@ describe("handoffPayload", () => {
     );
     expect(isHandoffFresh(payload, payload.savedAt - 1)).toBe(false);
   });
+});
 
+describe("handoffPayload — storage helpers", () => {
   // spec: C9.2-4
   it("exports the calc:handoff storage key constant", () => {
     expect(CALC_HANDOFF_STORAGE_KEY).toBe("calc:handoff");
+  });
+
+  // spec: K4-1
+  it("readHandoffPayloadFromStorage returns fresh valid JSON only", () => {
+    const now = samplePayload.savedAt + 1000;
+    expect(
+      readHandoffPayloadFromStorage(JSON.stringify(samplePayload), now)?.branch,
+    ).toBe("bathroom");
+    expect(readHandoffPayloadFromStorage(null, now)).toBeUndefined();
+    expect(readHandoffPayloadFromStorage("{", now)).toBeUndefined();
+    expect(
+      readHandoffPayloadFromStorage(JSON.stringify({}), now),
+    ).toBeUndefined();
+    const staleAt = samplePayload.savedAt + SEVEN_DAY_MS + 1;
+    expect(
+      readHandoffPayloadFromStorage(JSON.stringify(samplePayload), staleAt),
+    ).toBeUndefined();
   });
 });

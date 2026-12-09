@@ -7,6 +7,7 @@ import { z } from "zod";
 import {
   CALC_HANDOFF_STORAGE_KEY,
   isWithinCalcStorageTtl,
+  type HandoffLine,
   type HandoffPayload,
   validateHandoffPayload,
 } from "../handoff/handoffPayload";
@@ -16,7 +17,11 @@ import {
   type CommittedAnswers,
   type StepAnswers,
 } from "./types";
-import type { SummaryLine, SummaryViewModel } from "./summary";
+import {
+  partitionLines,
+  type SummaryLine,
+  type SummaryViewModel,
+} from "./summary";
 
 const SNAPSHOT_VERSION = 1 as const;
 
@@ -137,13 +142,36 @@ const HANDOFF_SERVICE_BY_BRANCH = {
 
 type HandoffFinalBg = HandoffPayload["finalBg"];
 
-function handoffLines(lines: SummaryLine[]): HandoffPayload["lines"] {
-  return lines.map((line) => ({
+function handoffLineFromSummary(line: SummaryLine): HandoffLine {
+  return {
     label: line.label,
     ...(line.note !== undefined ? { note: line.note } : {}),
     ...(line.amount !== undefined ? { amount: line.amount } : {}),
-    ...(line.badge !== undefined ? { badge: line.badge.label } : {}),
-  }));
+    ...(line.badge !== undefined
+      ? {
+          badge: {
+            variant: line.badge.variant,
+            label: line.badge.label,
+          },
+        }
+      : {}),
+  };
+}
+
+function handoffLines(lines: SummaryLine[]): HandoffPayload["lines"] {
+  return lines.map(handoffLineFromSummary);
+}
+
+function handoffBoardGroups(
+  lines: SummaryLine[],
+): HandoffPayload["boardGroups"] {
+  const partitioned = partitionLines(lines);
+  return {
+    included: [...partitioned.counting, ...partitioned.included].map(
+      handoffLineFromSummary,
+    ),
+    afterVisit: partitioned.afterVisit.map(handoffLineFromSummary),
+  };
 }
 
 /**
@@ -173,6 +201,7 @@ export function buildHandoffPayload(input: {
     tariffVersion: input.tariffVersion,
     branch: input.branch.id,
     lines: handoffLines(input.summary.lines),
+    boardGroups: handoffBoardGroups(input.summary.lines),
     total: input.summary.total,
     service: HANDOFF_SERVICE_BY_BRANCH[input.branch.id],
     finalBg,
