@@ -270,13 +270,13 @@ contacts: SummaryBoard embedded, read-only, next to the form
   „Подготовка и довършителни работи“, with the union of their groups.
 - `C5-5` Changing the answer of exterior step 1 makes the old path's answers
   invisible (`C4.2-7`). They are not deleted.
-- `C5-6` Exterior prices every option the catalog prices (owner, #101).
+- `C5-6` Exterior prices the tiles and raised-floor options the catalog
+  prices (owner, #101).
   Options without a catalog row keep their current behaviour. The mapping:
 
 | Option                           | Code | Quantity             |
 | -------------------------------- | ---- | -------------------- |
 | `materialPick` `raised`          | E06  | `area` (raised path) |
-| `materialPick` `stone`           | T11  | `area` (stone band)  |
 | `tileFormat` `formatStandard`    | E01  | `area`               |
 | `tileFormat` `formatLarge`       | E02  | `area`               |
 | `tileFormat` new option, 120×120 | E08  | `area`               |
@@ -284,10 +284,10 @@ contacts: SummaryBoard embedded, read-only, next to the form
 | `tilesDemolishScreed`            | R03  | its own m²           |
 | `tilesNewScreed`                 | P07  | `area`               |
 | `tilesWaterproof`                | H06  | `area`               |
-| `stoneImpregnate`                | F07  | `area`               |
 
-Names follow `C8-4`. The stone bands keep their `measureValue` (20, 50,
-100, 100).
+Names follow `C8-4`. The stone path stays without prices (owner,
+2026-12-09): its area is a band, not a typed m², so no stone option gets a
+catalog code.
 
 ## 6. UI vocabulary (owner-fixed)
 

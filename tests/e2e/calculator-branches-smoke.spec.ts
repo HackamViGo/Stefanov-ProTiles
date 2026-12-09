@@ -71,7 +71,7 @@ async function seedExteriorTiles25(page: Page): Promise<void> {
   await page.getByRole("radio", { name: /Плочки/ }).click();
   await page.getByRole("radio", { name: /Открита тераса/ }).click();
   await continueSteps(page, 1);
-  await page.getByRole("radio", { name: /Стандартни/ }).click();
+  await page.getByRole("radio", { name: /до 60×60/ }).click();
   await page.getByRole("radio", { name: /^Площ$/ }).click();
   await page.locator(".calculator-option--selected input").fill("25");
   await continueSteps(page, 1);
@@ -135,14 +135,12 @@ test.describe("calculator exterior smoke", () => {
   });
 
   // spec: C11-5
-  test("tiles path shows no-counting total on the final screen", async ({
-    page,
-  }) => {
+  test("tiles path reaches 1050 € on the final screen", async ({ page }) => {
     const consoleErrors = attachConsoleErrorCollector(page);
     await seedExteriorTiles25(page);
     await continueSteps(page, 1);
     await expect(page.locator(".calculator-summary__total-value")).toHaveText(
-      "Цената се уточнява при оглед",
+      "1050 €",
     );
     expect(consoleErrors).toEqual([]);
   });
@@ -171,7 +169,7 @@ test.describe("calculator exterior smoke", () => {
   }) => {
     await seedExteriorTiles25(page);
     const total = page.locator(".calculator-summary__total-value");
-    await expect(total).toHaveText("Цената се уточнява при оглед");
+    await expect(total).toHaveText("1050 €");
     await page.getByRole("button", { name: "Назад" }).click();
     await page.getByRole("button", { name: "Назад" }).click();
     await page.getByRole("button", { name: "Назад" }).click();
@@ -179,7 +177,7 @@ test.describe("calculator exterior smoke", () => {
     await page.getByRole("radio", { name: /^Площ$/ }).click();
     await page.locator(".calculator-option--selected input").fill("20");
     await page.getByRole("radio", { name: /Средна височина/ }).click();
-    await expect(total).toHaveText("Цената се уточнява при оглед");
+    await expect(total).toHaveText("600 €");
   });
 });
 

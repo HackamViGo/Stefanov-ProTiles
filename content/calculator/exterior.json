@@ -50,8 +50,9 @@
             {
               "id": "raised",
               "kind": "choice",
-              "titleBg": "Двоен под",
               "descriptionBg": "Сухо лепене върху опори",
+              "catalogCode": "E06",
+              "quantityFrom": "area",
               "path": "raised"
             },
             {
@@ -117,20 +118,28 @@
             {
               "id": "formatStandard",
               "kind": "choice",
-              "titleBg": "Стандартни",
-              "descriptionBg": "30×30 / 40×40 см"
+              "descriptionBg": "30×30 / 40×40 см",
+              "catalogCode": "E01",
+              "quantityFrom": "area"
             },
             {
               "id": "formatLarge",
               "kind": "choice",
-              "titleBg": "Голямоформатни",
-              "descriptionBg": "60×60 / 60×120 см"
+              "descriptionBg": "60×60 / 60×120 см",
+              "catalogCode": "E02",
+              "quantityFrom": "area"
             },
             {
               "id": "formatThinGres",
               "kind": "choice",
               "titleBg": "2 см гранитогрес",
               "descriptionBg": "За лепило"
+            },
+            {
+              "id": "format120x120",
+              "kind": "choice",
+              "catalogCode": "E08",
+              "quantityFrom": "area"
             }
           ]
         },
@@ -173,28 +182,30 @@
             {
               "id": "tilesDemolishFloor",
               "kind": "quantity",
-              "titleBg": "Къртене на под",
+              "catalogCode": "R02",
               "unit": "m2",
               "measureId": "demolishFloorM2"
             },
             {
               "id": "tilesDemolishScreed",
               "kind": "quantity",
-              "titleBg": "Къртене на замазка",
+              "catalogCode": "R03",
               "unit": "m2",
               "measureId": "demolishScreedM2"
             },
             {
               "id": "tilesNewScreed",
               "kind": "choice",
-              "titleBg": "Нова замазка",
-              "descriptionBg": "Подготовка на основа"
+              "descriptionBg": "Подготовка на основа",
+              "catalogCode": "P07",
+              "quantityFrom": "area"
             },
             {
               "id": "tilesWaterproof",
               "kind": "choice",
-              "titleBg": "Хидроизолация",
-              "descriptionBg": "Мембрана / течна хидро"
+              "descriptionBg": "Мембрана / течна хидро",
+              "catalogCode": "H06",
+              "quantityFrom": "area"
             },
             {
               "id": "tilesDemolitionNone",
