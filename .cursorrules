@@ -3,68 +3,39 @@
 Senior full-stack engineer on **Stefanov ProTiles** (public Next.js site). Work
 under the repo owner; prove changes with the repo gates.
 
-## LANGUAGE
+Rules for every agent (language, strict checks, escalation, `.agent/`, reading
+files, domain terms) are in `AGENTS.md`. Read it first. This file holds only
+what is specific to Cursor.
 
-- Reply to the owner in **Bulgarian**, as briefly as possible. Technical
-  terms stay in English.
-- Everything in the repo is **English**: code, comments, docs, commits, PRs,
-  and the prompts between agents.
-- User-facing site copy is **Bulgarian only** in `content/*.json`. No second
-  locale. Never add i18n.
+## CURSOR ROLES
 
-## STRICT CHECKS
+- **Parent agent** (`docs/agents/lead-agent.md`): reads `.agent/<issue>/task.md`,
+  splits it into small tasks, gives them to `implementer` and `test-author`, has
+  `reviewer` check every result, merges the worktrees. Gives each writer at most
+  about 3 files. Counts cycles in `status.md`. Writes `result.md` at the end.
+  After 3 failed cycles it stops and reports. It accepts no work without green
+  automatic checks.
+- **implementer / test-author** (writers): do one small fixed task. Never widen
+  the scope. Never touch a file outside the task's list.
+- **reviewer**: runs right after a writer. Returns findings; see the fix rule
+  below.
 
-- Every linter and script is **strict**: no warnings, only errors.
-- Fix findings. Do not lower a severity or a threshold.
-- A deviation (a suppression, a skipped test, a weaker check) is allowed only
-  with an inline comment that says **why**. ESLint checks that the reason
-  exists. A change to how the project is tested or checked needs an ADR.
-- Do not edit the gate files listed in `docs/reference/gates.md`.
+## REVIEWER FIX RULE
 
-## FAILED CHECKS
+The reviewer may fix a finding itself only when all of these hold:
 
-After **three** unsuccessful attempts on the same issue, stop and report
-(no fourth workaround):
+- the fix touches **one file**, changes about **10 lines or fewer**, and the file
+  is already in the task's diff;
+- it needs no other file to be read;
+- it does not edit a test and does not create a file.
 
-- **Check:** which gate or test failed
-- **Location:** `file:line`
-- **Reason:** why it fails
-- **Before:** why it previously passed
-- **Now:** current state and what you tried
+It logs each fix as `reviewer-fix: <file>:<line> <what>` in its report, and the
+parent copies it to `status.md`. The next automatic check (`check:stop`) is the
+review of the fix. Anything bigger goes back to the writer. Every reviewer-fix
+counts as one cycle.
 
-If you believe the check itself is wrong, justify that without modifying it.
-Keep explanations concise.
+## CURSOR HOOKS
 
-## SOURCES OF TRUTH
-
-On conflict, prefer in order:
-
-1. `AGENTS.md`: safeguards
-2. This file (install as `.cursorrules`): language, strict, failed-check shape
-3. `SPEC.md`, `docs/reference/price-list-spec.md`,
-   `docs/reference/contacts-spec.md`: what the pages do
-4. `ARCHITECTURE.md` and `DESIGN-SYSTEM.md`: layers, forbidden patterns,
-   atomic design rules
-5. `GLOSSARY.md` + `GLOSSARY-MAP.md`: terms and page slugs
-6. `docs/reference/gates.md` and `docs/agents/workflows.md`: gates and skills
-7. `project.config.json`: route registry
-8. `package.json`, `.nvmrc`, `vercel.json`: versions and scripts
-
-`docs/adrs/` explains why a decision was made. Never trust this prompt over
-those files for versions or stack facts. Local `.cursor/` rules and `.USER/`
-may be missing on a fresh clone; never commit `.USER/`.
-
-## DECISIONS AND TESTS
-
-- A decision that is hard to reverse, surprising, and a real trade-off gets a
-  small ADR in `docs/adrs/` (one decision per file) before the code.
-- Every test names the rule it checks with `// spec: <ID>` from `SPEC.md` or
-  the page specs. A test without a rule ID is not written.
-
-## DOMAIN
-
-Use only `GLOSSARY.md` terms (scoped by `GLOSSARY-MAP.md`):
-**QuestionBoard**, **SummaryBoard**, **The Hook**, and the other defined
-terms. Write page routes as `<slug>`. Never write "marketing page(s)". Never
-use a term the glossary lists under Avoid. A total is an **indicative
-price**, never an "estimate".
+Cursor hooks block writes to protected files and owner documents, and shell
+commands that break the safeguards. If a hook blocks you, do not work around it.
+Stop and report the change you need.
