@@ -67,7 +67,6 @@
     {
       "id": "formatAndArea",
       "questionBg": "Какъв тип и формат плочки?",
-      "hintBg": "Изберете формат, площ и начин на полагане.",
       "advance": "manual",
       "requiredGroups": [],
       "nudgeGroups": [
@@ -169,7 +168,6 @@
     {
       "id": "preparation",
       "questionBg": "Подготовка и къртене",
-      "hintBg": "По избор — подготовка и къртене.",
       "advance": "manual",
       "requiredGroups": [],
       "groups": [
@@ -262,7 +260,6 @@
     {
       "id": "extras",
       "questionBg": "Хидроизолация, детайли и услуги",
-      "hintBg": "По избор — хидроизолация, фуга, силикон и герунг.",
       "advance": "manual",
       "requiredGroups": [],
       "groups": [

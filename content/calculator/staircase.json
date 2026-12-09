@@ -59,7 +59,7 @@
     {
       "id": "dimensions",
       "questionBg": "Колко стъпала и каква ширина?",
-      "hintBg": "Въведете брой стъпала, ширина в см и форма на стълбата.",
+      "hintBg": "Цената е за 1 м стъпало. Стъпало под 1 м се смята като 1 м.",
       "advance": "manual",
       "requiredGroups": [],
       "nudgeGroups": [
@@ -131,7 +131,6 @@
     {
       "id": "preparation",
       "questionBg": "Подготовка на основата",
-      "hintBg": "По избор — подготовка на основата и къртене.",
       "advance": "manual",
       "requiredGroups": [],
       "groups": [
@@ -163,7 +162,6 @@
     {
       "id": "finishing",
       "questionBg": "Цокъл и обработка",
-      "hintBg": "Цокъл и импрегнант по избор.",
       "advance": "manual",
       "requiredGroups": [],
       "groups": [

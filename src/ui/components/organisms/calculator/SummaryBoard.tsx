@@ -29,6 +29,14 @@ export function SummaryBoard(props: SummaryBoardHookInput): ReactElement {
   return <LiveSummaryBoard props={props} board={board} />;
 }
 
+/** Totals with euro amounts keep the large serif size; copy-only totals use --text-base. */
+function summaryTotalValueClass(value: string): string {
+  const base = "calculator-summary__total-value";
+  return value.includes("€")
+    ? base
+    : `${base} calculator-summary__total-value--copy`;
+}
+
 function lineRow(line: SummaryLine): ReactElement {
   return (
     <SummaryRow
@@ -99,6 +107,7 @@ function LiveSummaryBoard(input: {
       <SummaryBar
         buttonLabel={props.branch.offerBarJumpLabelBg}
         totalText={props.summary.total.value}
+        totalCopy={!props.summary.total.value.includes("€")}
         onButtonClick={board.onSummaryBarClick}
         hidden={board.summaryBarHidden}
       />
@@ -114,7 +123,10 @@ function SummaryTotal(props: {
       <span className="calculator-summary__total-label">
         {props.total.label}
       </span>
-      <span className="calculator-summary__total-value" aria-live="polite">
+      <span
+        className={summaryTotalValueClass(props.total.value)}
+        aria-live="polite"
+      >
         {props.total.value}
       </span>
     </div>

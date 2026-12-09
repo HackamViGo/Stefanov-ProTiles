@@ -173,13 +173,11 @@
             {
               "id": "formatLarge",
               "kind": "choice",
-              "descriptionBg": "120×240/260 см",
               "catalogCode": "T06"
             },
             {
               "id": "formatXxl",
               "kind": "choice",
-              "descriptionBg": "Над 120×260 см",
               "catalogCode": "T07"
             }
           ]
