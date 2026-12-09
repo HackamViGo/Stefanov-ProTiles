@@ -238,14 +238,28 @@ contacts: SummaryBoard embedded, read-only, next to the form
 
 | Branch    | Visible steps      | Notes                                              |
 | --------- | ------------------ | -------------------------------------------------- |
-| bathroom  | 3                  | developed area, demolition, details                |
+| bathroom  | 4                  | developed area, demolition, tiles, details         |
 | interior  | 4                  | pattern surcharge line, `nudgeGroups`, `step: 0.1` |
 | exterior  | 4 (10 definitions) | one JSON, `path` field                             |
 | staircase | 4                  | `requireEveryQuantity`, `step: 1`                  |
 
-- `C5-1` The bathroom step `tilesAndGrout` (groups `tileFormat` and `grout`)
-  is removed from the plan. T04–T07 and F02 stay in the catalog for the price
-  list. No calculator option references them.
+- `C5-1` The bathroom step `tilesAndGrout` (groups `tileFormat` and `grout`,
+  both exclusive, `tileFormat` required) comes back from `main` after the
+  demolition step, with `main`'s texts. Pricing:
+  - `formatStandard` (up to 60 cm) and `groutCement` are in the package. They
+    add no line.
+  - A format option with `baseCatalogCode` is a per-m² surcharge: its catalog
+    price minus the base row's price, times the band's area
+    (`quantityFrom: "area"`). T04 − T01 = 35 € − 32 € = 3 €/м²; T05 − T01 =
+    45 € − 32 € = 13 €/м². The line reads `25 м² × 3 €`.
+  - T06 and T07 have no catalog price. Their line shows the „след оглед“ badge
+    (`C8-3`).
+  - Epoxy grout (F02) is its full catalog price per m² times the band's area.
+    Standard grout costs nothing, so there is no delta.
+  - Without a band area („Друг размер“, B07) these lines show the „след оглед“
+    badge instead of an amount.
+  - `baseCatalogCode` lives only in `bathroom.json`. `list-of-prices.json`
+    gets no new field.
 - `C5-2` Exterior has one JSON. Step 1 `materialPick` chooses `tiles`,
   `raised` or `stone`. Each later step carries `path` with one of those
   values. A step without `path` is common to all paths.
@@ -347,7 +361,10 @@ catalog data but share one badge, „след оглед“. Its short form
 × price per m`, `lineTotal = count × perStep`. The copy says prices are per
   1 m of tread and that under 1 m counts as 1 m. A shape surcharge is its own
   explicit line (curved +20%, spiral +40%).
-- `C8-9` Premium formats are removed. T04 and T05 are normal full-price rows.
+- `C8-9` In the price list T04 and T05 are normal full-price rows. In the
+  bathroom calculator a format option with `baseCatalogCode` prices as
+  `(catalog price − base price) × area` (`C5-1`). This is the only exception
+  to `C8-1`.
 - `C8-10` Each line is rounded with `Math.round(amountMinor × multiplier)`.
   The total is the plain sum of rounded counting lines. The total reads
   „от X €“ only while the only counting line comes from the branch's base
@@ -453,16 +470,16 @@ catalog data but share one badge, „след оглед“. Its short form
   expected lines and total, confirmed by the owner. One parameterized test
   runs them all. Bathroom (catalog `2026-rev4`):
 
-| ID  | Answers                                                                                                        | Total                          |
-| --- | -------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| S1  | B01, no demolition                                                                                             | „от 1250 €“                    |
-| S2  | B06; R01 20 м² (240 €); R02 5 м² (70 €); debris yes (R05 „след оглед“); D07 ×1 (100 €); D01 3,5 л.м. (122,5 €) | „2032,5 €“                     |
-| S3  | B08; R03 10 м² (180 €); P12 ×1 (150 €); P13 12 м² (480 €); P14 „след оглед“                                    | „2810 €“                       |
-| S4  | B01; D09 2,45 л.м. (68,6 €); B03, B04, B05, E05 badges                                                         | „1318,6 €“                     |
-| S5  | B01; D01 0,333 л.м. (rounds to 11,66 €)                                                                        | „1261,66 €“                    |
-| S6  | escape „Не знам размерите“; R02 7,25 м² (101,5 €)                                                              | „101,5 €“                      |
-| S7  | „Друг размер“ only                                                                                             | „Цената се уточнява при оглед“ |
-| S8  | B06 committed, Back, B01 recommitted, later steps kept                                                         | totals use B01                 |
+| ID  | Answers                                                                                                                                | Total                          |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| S1  | B01, no demolition                                                                                                                     | „от 1250 €“                    |
+| S2  | B06; R01 20 м² (240 €); R02 5 м² (70 €); debris yes (R05 „след оглед“); T04 25 м² × 3 € (75 €); D07 ×1 (100 €); D01 3,5 л.м. (122,5 €) | „2107,5 €“                     |
+| S3  | B08; R03 10 м² (180 €); T05 40 м² × 13 € (520 €); F02 40 м² × 16 € (640 €); P12 ×1 (150 €); P13 12 м² (480 €); P14 „след оглед“        | „3970 €“                       |
+| S4  | B01; T06 „след оглед“; D09 2,45 л.м. (68,6 €); B03, B04, B05, E05 badges                                                               | „1318,6 €“                     |
+| S5  | B01; D01 0,333 л.м. (rounds to 11,66 €)                                                                                                | „1261,66 €“                    |
+| S6  | escape „Не знам размерите“; R02 7,25 м² (101,5 €)                                                                                      | „101,5 €“                      |
+| S7  | „Друг размер“; F02 „след оглед“ (no band area)                                                                                         | „Цената се уточнява при оглед“ |
+| S8  | B06 committed, Back, B01 recommitted, later steps kept                                                                                 | totals use B01                 |
 
 - `C11-4` Persistence tests cover the commit model, TTL, `tariffVersion` and
   invalid snapshots.
