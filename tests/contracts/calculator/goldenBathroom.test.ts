@@ -37,6 +37,28 @@ function bandChoice(
   };
 }
 
+function tilesAndGroutChoice(input: {
+  tileFormat:
+    | "formatStandard"
+    | "format60x120"
+    | "format120x120"
+    | "formatLarge"
+    | "formatXxl";
+  grout?: "groutCement" | "groutEpoxy";
+}): StepAnswers {
+  const selected: Record<string, string[]> = {
+    tileFormat: [input.tileFormat],
+  };
+  if (input.grout !== undefined) {
+    selected["grout"] = [input.grout];
+  }
+  return {
+    selected,
+    quantities: {},
+    measures: {},
+  };
+}
+
 function goldenBathroomView(committed: CommittedAnswers) {
   return goldenSummaryView(branch, committed);
 }
@@ -47,6 +69,7 @@ const goldenS8LaterSteps: CommittedAnswers = {
     quantities: { demolishWalls: 10 },
     measures: {},
   },
+  tilesAndGrout: tilesAndGroutChoice({ tileFormat: "formatStandard" }),
   details: {
     selected: { constructions: ["niche"] },
     quantities: { niche: 1 },
@@ -60,6 +83,13 @@ function resolveGoldenS8Committed(withB06: CommittedAnswers): CommittedAnswers {
       branch,
       committed: withB06,
       currentStepId: "details",
+    }),
+  ).toEqual({ kind: "step", stepId: "tilesAndGrout" });
+  expect(
+    resolveStateAfterBack({
+      branch,
+      committed: withB06,
+      currentStepId: "tilesAndGrout",
     }),
   ).toEqual({ kind: "step", stepId: "demolition" });
   expect(
@@ -127,6 +157,7 @@ const goldenScenarios: GoldenScenario[] = [
         measures: {},
         prompts: { debris: "yes" },
       },
+      tilesAndGrout: tilesAndGroutChoice({ tileFormat: "format60x120" }),
       details: {
         selected: { constructions: ["niche", "mitre"] },
         quantities: { niche: 1, mitre: 3.5 },
@@ -141,13 +172,14 @@ const goldenScenarios: GoldenScenario[] = [
       { label: "Демонтаж на стари стенни плочки", amount: "240 €" },
       { label: "Демонтаж на стари подови плочки", amount: "70 €" },
       { label: "Извозване и такси за депо", badge: "след оглед" },
+      { label: "Гранитогрес 60×120 см", amount: "75 €" },
       {
         label: "Стандартна ниша с лайсни, без конструкция",
         amount: "100 €",
       },
       { label: "Герунг 45°", amount: "122,5 €" },
     ],
-    total: "2032,5 €",
+    total: "2107,5 €",
   },
   {
     id: "S3",
@@ -158,6 +190,10 @@ const goldenScenarios: GoldenScenario[] = [
         quantities: { demolishScreed: 10 },
         measures: {},
       },
+      tilesAndGrout: tilesAndGroutChoice({
+        tileFormat: "format120x120",
+        grout: "groutEpoxy",
+      }),
       details: {
         selected: {
           constructions: ["wcStructure", "fullCladding", "suspendedCeiling"],
@@ -172,6 +208,8 @@ const goldenScenarios: GoldenScenario[] = [
         amount: "от 2000 €",
       },
       { label: "Къртене на стара замазка до 5 см", amount: "180 €" },
+      { label: "Гранитогрес 120×120 см", amount: "520 €" },
+      { label: "Фугиране с епоксидна/реактивна фуга", amount: "640 €" },
       {
         label: "Метална кутия/конструкция и обшивка за WC структура",
         amount: "150 €",
@@ -179,12 +217,13 @@ const goldenScenarios: GoldenScenario[] = [
       { label: "Цялостна обшивка на баня с конструкция и ГК", amount: "480 €" },
       { label: "Окачен таван в баня", badge: "след оглед" },
     ],
-    total: "2810 €",
+    total: "3970 €",
   },
   {
     id: "S4",
     committed: {
       developedArea: bandChoice("bandSmall", 15),
+      tilesAndGrout: tilesAndGroutChoice({ tileFormat: "formatLarge" }),
       details: {
         selected: {
           constructions: ["windowReveal"],
@@ -204,6 +243,7 @@ const goldenScenarios: GoldenScenario[] = [
         label: "Малка баня (разгърната площ до 15 м²)",
         amount: "от 1250 €",
       },
+      { label: "Голям формат 120×240/260 см", badge: "след оглед" },
       { label: "Обръщане на прозорец/врата с плочки", amount: "68,6 €" },
       { label: "Нестандартни детайли към баня", badge: "след оглед" },
       { label: "Особено скъпи/деликатни плочи", badge: "след оглед" },
@@ -251,10 +291,18 @@ const goldenScenarios: GoldenScenario[] = [
         quantities: { demolishFloor: 7.25 },
         measures: {},
       },
+      tilesAndGrout: tilesAndGroutChoice({
+        tileFormat: "formatStandard",
+        grout: "groutEpoxy",
+      }),
     },
     expectedLines: [
       { label: "Не знам размерите / нужен оглед", badge: "след оглед" },
       { label: "Демонтаж на стари подови плочки", amount: "101,5 €" },
+      {
+        label: "Фугиране с епоксидна/реактивна фуга",
+        badge: "след оглед",
+      },
     ],
     total: "101,5 €",
   },

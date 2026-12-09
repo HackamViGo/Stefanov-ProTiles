@@ -119,6 +119,68 @@ function usesStairTreadBilling(
   );
 }
 
+/**
+ * Resolves per-unit catalog cents for one option row (SPEC C8-1, C8-9).
+ *
+ * @param input - Branch option, its catalog row and index for base lookups.
+ * @returns Unit minor amount, or undefined when the row has no numeric price.
+ * @throws When baseCatalogCode references a missing or unpriced catalog row.
+ */
+export function effectiveCatalogUnitMinor(input: {
+  option: BranchOption;
+  item: CatalogItem;
+  index: CatalogIndex;
+}): number | undefined {
+  const priced = pricedCatalogItem(input.item);
+  if (priced === undefined) {
+    return undefined;
+  }
+  if (input.option.baseCatalogCode === undefined) {
+    return priced.amountMinor;
+  }
+  const baseCode = input.option.baseCatalogCode;
+  const baseItem = input.index[baseCode];
+  if (baseItem === undefined) {
+    throw new Error(
+      `option ${input.option.id}: baseCatalogCode ${baseCode} is missing from the catalog`,
+    );
+  }
+  const basePriced = pricedCatalogItem(baseItem);
+  if (basePriced === undefined) {
+    throw new Error(
+      `option ${input.option.id}: baseCatalogCode ${baseCode} is not a priced catalog row`,
+    );
+  }
+  return priced.amountMinor - basePriced.amountMinor;
+}
+
+/**
+ * Builds a follow-up inspection line when area is missing (SPEC C5-1).
+ *
+ * @param input - Option, label and display labels.
+ * @returns Badge row when `quantityFrom: "area"` cannot resolve a multiplier.
+ */
+export function missingAreaInspectionLine(input: {
+  option: BranchOption;
+  label: string;
+  labels: PricingDisplayLabels;
+}): SummaryLine | undefined {
+  if (input.option.quantityFrom !== "area") {
+    return undefined;
+  }
+  if (input.option.catalogCode === undefined) {
+    return undefined;
+  }
+  return {
+    label: input.label,
+    badge: {
+      variant: "inspection",
+      label: input.labels.catalog.inspectionRequired,
+    },
+    countsTowardTotal: false,
+  };
+}
+
 function multiplierForUnitWithoutQuantitySource(input: {
   item: CatalogItem;
   option: BranchOption;
@@ -184,6 +246,38 @@ function formatLineAmount(
   return formatMinorEur(roundedMinor);
 }
 
+function materializeCountingPricedLine(input: {
+  label: string;
+  priced: CatalogItem & { amountMinor: number };
+  unitMinor: number;
+  multiplier: number;
+  labels: PricingDisplayLabels;
+}): SummaryLine | undefined {
+  const pricedForLine: CatalogItem & { amountMinor: number } = {
+    ...input.priced,
+    amountMinor: input.unitMinor,
+  };
+  const roundedMinor = Math.round(input.unitMinor * input.multiplier);
+  if (roundedMinor <= 0) {
+    return undefined;
+  }
+  const note = buildQuantityNote({
+    item: pricedForLine,
+    quantity: input.multiplier,
+    labels: input.labels,
+  });
+  const line: SummaryLine = {
+    label: input.label,
+    amount: formatLineAmount(pricedForLine, roundedMinor, input.labels),
+    roundedMinor,
+    countsTowardTotal: true,
+  };
+  if (note !== undefined) {
+    line.note = note;
+  }
+  return line;
+}
+
 /**
  * Materializes one summary line; catalog price is multiplied here only (SPEC C8-1, C8-10).
  *
@@ -201,21 +295,22 @@ export function materializeLine(input: {
 }): SummaryLine | undefined {
   const label = resolveLineLabel(input.option, input.index);
   const measures = input.measures ?? input.answers.measures;
-
   const badge = resolveBadge(input.item, input.labels);
   if (badge !== null) {
-    return {
-      label,
-      badge,
-      countsTowardTotal: false,
-    };
+    return { label, badge, countsTowardTotal: false };
   }
-
   const priced = pricedCatalogItem(input.item);
   if (priced === undefined) {
     return undefined;
   }
-
+  const unitMinor = effectiveCatalogUnitMinor({
+    option: input.option,
+    item: input.item,
+    index: input.index,
+  });
+  if (unitMinor === undefined) {
+    return undefined;
+  }
   const multiplier = resolveMultiplier({
     item: input.item,
     option: input.option,
@@ -226,31 +321,19 @@ export function materializeLine(input: {
       : {}),
   });
   if (multiplier <= 0) {
-    return undefined;
+    return missingAreaInspectionLine({
+      option: input.option,
+      label,
+      labels: input.labels,
+    });
   }
-
-  const roundedMinor = Math.round(priced.amountMinor * multiplier);
-  if (roundedMinor <= 0) {
-    return undefined;
-  }
-
-  const note = buildQuantityNote({
-    item: priced,
-    quantity: multiplier,
+  return materializeCountingPricedLine({
+    label,
+    priced,
+    unitMinor,
+    multiplier,
     labels: input.labels,
   });
-  const amount = formatLineAmount(priced, roundedMinor, input.labels);
-
-  const line: SummaryLine = {
-    label,
-    amount,
-    roundedMinor,
-    countsTowardTotal: true,
-  };
-  if (note !== undefined) {
-    line.note = note;
-  }
-  return line;
 }
 
 function inspectionEscapeLine(

@@ -8,13 +8,24 @@ import { loadBathroomBranch } from "./loadCalculatorContent";
 
 describe("bathroom.json flow", () => {
   // spec: C5-1
-  it("omits the removed tilesAndGrout step", () => {
+  it("places tilesAndGrout after demolition and before details", () => {
     const branch = loadBathroomBranch();
     expect(branch.steps.map((step) => step.id)).toEqual([
       "developedArea",
       "demolition",
+      "tilesAndGrout",
       "details",
     ]);
+    const tiles = branch.steps.find((step) => step.id === "tilesAndGrout");
+    expect(tiles?.requiredGroups).toEqual(["tileFormat"]);
+    const groutEpoxy = tiles?.groups
+      .find((group) => group.id === "grout")
+      ?.options.find((option) => option.id === "groutEpoxy");
+    expect(groutEpoxy?.quantityFrom).toBe("area");
+    const format60 = tiles?.groups
+      .find((group) => group.id === "tileFormat")
+      ?.options.find((option) => option.id === "format60x120");
+    expect(format60?.baseCatalogCode).toBe("T01");
   });
 
   // spec: C8-14
@@ -32,7 +43,9 @@ describe("bathroom.json flow", () => {
     expect(sizeStep?.requiredGroups).toEqual(["developedBand"]);
     expect(
       branch.steps
-        .filter((step) => step.id !== "developedArea")
+        .filter(
+          (step) => step.id !== "developedArea" && step.id !== "tilesAndGrout",
+        )
         .every((step) => step.requiredGroups.length === 0),
     ).toBe(true);
   });

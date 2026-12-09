@@ -256,8 +256,8 @@ contacts: SummaryBoard embedded, read-only, next to the form
     (`C8-3`).
   - Epoxy grout (F02) is its full catalog price per m² times the band's area.
     Standard grout costs nothing, so there is no delta.
-  - Without a band area („Друг размер“, B07) these lines show the „след оглед“
-    badge instead of an amount.
+  - Without a band area (the „Не знам размерите“ escape) these lines show the
+    „след оглед“ badge instead of an amount.
   - `baseCatalogCode` lives only in `bathroom.json`. `list-of-prices.json`
     gets no new field.
 - `C5-2` Exterior has one JSON. Step 1 `materialPick` chooses `tiles`,
@@ -477,8 +477,8 @@ catalog data but share one badge, „след оглед“. Its short form
 | S3  | B08; R03 10 м² (180 €); T05 40 м² × 13 € (520 €); F02 40 м² × 16 € (640 €); P12 ×1 (150 €); P13 12 м² (480 €); P14 „след оглед“        | „3970 €“                       |
 | S4  | B01; T06 „след оглед“; D09 2,45 л.м. (68,6 €); B03, B04, B05, E05 badges                                                               | „1318,6 €“                     |
 | S5  | B01; D01 0,333 л.м. (rounds to 11,66 €)                                                                                                | „1261,66 €“                    |
-| S6  | escape „Не знам размерите“; R02 7,25 м² (101,5 €)                                                                                      | „101,5 €“                      |
-| S7  | „Друг размер“; F02 „след оглед“ (no band area)                                                                                         | „Цената се уточнява при оглед“ |
+| S6  | escape „Не знам размерите“; R02 7,25 м² (101,5 €); F02 „след оглед“ (no band area)                                                     | „101,5 €“                      |
+| S7  | „Друг размер“ only                                                                                                                     | „Цената се уточнява при оглед“ |
 | S8  | B06 committed, Back, B01 recommitted, later steps kept                                                                                 | totals use B01                 |
 
 - `C11-4` Persistence tests cover the commit model, TTL, `tariffVersion` and
