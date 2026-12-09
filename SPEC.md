@@ -155,6 +155,14 @@ contacts: SummaryBoard embedded, read-only, next to the form
 - `C4.1-11` A step may carry `nudgeGroups`. On the first Continue with a
   nudge group still empty, the step shows that group's `promptBg` and stays.
   The next Continue goes on. This is a soft warning, not a required group.
+- `C4.1-12` An escape keeps the step's other answers and quantities. It adds
+  its effect; it clears nothing.
+- `C4.1-13` On a step change, focus moves to the new step's `StepTitle`, and a
+  polite live region announces the progress text („Стъпка x от y“). The page
+  does not scroll by itself.
+- `C4.1-14` The `DecisionDialog` opens as a modal (`showModal()`): focus moves
+  into it and stays there, and a backdrop covers the page. Esc closes it, adds
+  no line and keeps the visitor on the step.
 
 ### 4.2 Commit model
 
@@ -311,6 +319,9 @@ catalog code.
   reuse `ContactButton`. The block adds no other component name.
 - `C6-3` `StatusBadge` has a muted (grey) variant. It lights up in the
   „след оглед“ badge colours while its parent is hovered.
+- `C6-4` A selected `QuantityCard` keeps its own grid cell, on every branch
+  and at every width. Its quantity field makes it taller, never wider: its
+  row grows and the rows below move down. No other card changes column.
 
 ## 7. Helpers
 
