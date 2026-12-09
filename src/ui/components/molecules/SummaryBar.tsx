@@ -13,15 +13,20 @@ import { Button } from "../atoms/Button";
 export function SummaryBar(props: {
   buttonLabel: string;
   totalText: string;
+  totalCopy?: boolean;
   onButtonClick: () => void;
   hidden?: boolean;
 }): ReactElement {
+  const totalClass =
+    props.totalCopy === true
+      ? "calculator-summary-bar__total calculator-summary-bar__total--copy"
+      : "calculator-summary-bar__total";
   return (
     <div className="calculator-summary-bar" hidden={props.hidden === true}>
       <Button variant="primary" type="button" onClick={props.onButtonClick}>
         {props.buttonLabel}
       </Button>
-      <span className="calculator-summary-bar__total">{props.totalText}</span>
+      <span className={totalClass}>{props.totalText}</span>
     </div>
   );
 }

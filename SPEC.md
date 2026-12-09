@@ -260,6 +260,8 @@ contacts: SummaryBoard embedded, read-only, next to the form
     „след оглед“ badge instead of an amount.
   - `baseCatalogCode` lives only in `bathroom.json`. `list-of-prices.json`
     gets no new field.
+  - The card of a format with `baseCatalogCode` shows the surcharge, not the
+    full price: „+3 € / м²“ for T04, „+13 € / м²“ for T05.
 - `C5-2` Exterior has one JSON. Step 1 `materialPick` chooses `tiles`,
   `raised` or `stone`. Each later step carries `path` with one of those
   values. A step without `path` is common to all paths.

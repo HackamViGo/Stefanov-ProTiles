@@ -24,12 +24,14 @@
 }
 
 .page-hero--compact {
-  padding-block: clamp(0.85rem, 2vw, 1.25rem);
+  padding-block: var(--space-3) var(--space-4);
+  margin-bottom: 0;
 }
 
 .page-hero--compact .section-heading h1 {
-  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  font-size: clamp(var(--text-xl), 2.4vw, 1.625rem);
   margin: 0;
+  line-height: 1.2;
 }
 
 /* —— Trust strip —— */

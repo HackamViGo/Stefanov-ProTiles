@@ -2,12 +2,15 @@
  * @file enriches branch JSON options with catalog price hints (SPEC C8-4, C10-3).
  */
 
-import { buildPriceLabel } from "../../contracts/pricing/buildPriceLabel";
-import type { PricingDisplayLabels } from "../../contracts/pricing/displayLabelsSchema";
+import { effectiveCatalogUnitMinor } from "../../contracts/calculator/summary";
 import {
   resolveLineLabel,
   type CatalogIndex,
 } from "../../contracts/calculator/catalog";
+import { buildPriceLabel } from "../../contracts/pricing/buildPriceLabel";
+import type { PricingDisplayLabels } from "../../contracts/pricing/displayLabelsSchema";
+import { formatMinorEur } from "../../contracts/pricing/formatMinorEur";
+import type { CatalogItem } from "../../contracts/pricing/catalogSchema";
 import type {
   BranchWorkspaceModel,
   QuestionBoardWorkspaceStep,
@@ -18,38 +21,78 @@ import type {
   BranchOption,
 } from "../../contracts/calculator/types";
 
+function surchargePriceHint(
+  option: BranchOption,
+  item: CatalogItem,
+  index: CatalogIndex,
+  labels: PricingDisplayLabels,
+): string | undefined {
+  const unitMinor = effectiveCatalogUnitMinor({ option, item, index });
+  if (unitMinor === undefined) {
+    return undefined;
+  }
+  const amountText = `+${formatMinorEur(unitMinor)}`;
+  if (item.unit === "fixed") {
+    return amountText;
+  }
+  return `${amountText}${labels.catalog.perUnitSeparator}${labels.units[item.unit]}`;
+}
+
+type OptionView =
+  QuestionBoardWorkspaceStep["groups"][number]["options"][number];
+
+function applyCatalogPrice(input: {
+  view: OptionView;
+  option: BranchOption;
+  item: CatalogItem;
+  index: CatalogIndex;
+  labels: PricingDisplayLabels;
+}): void {
+  const { view, option, item, index, labels } = input;
+  if (option.baseCatalogCode !== undefined) {
+    const hint = surchargePriceHint(option, item, index, labels);
+    if (hint !== undefined) {
+      view.priceHint = hint;
+    }
+    return;
+  }
+  const cell = buildPriceLabel(item, labels);
+  if (cell.mode === "amount") {
+    view.priceHint = cell.text;
+    return;
+  }
+  if (cell.mode === "badge") {
+    view.badgeVariant = cell.variant;
+    view.badgeLabel = cell.label;
+    return;
+  }
+  view.priceHint = cell.text;
+  view.badgeVariant = cell.variant;
+  view.badgeLabel = cell.label;
+}
+
 function enrichOption(
   option: BranchOption,
   index: CatalogIndex,
   labels: PricingDisplayLabels,
-): QuestionBoardWorkspaceStep["groups"][number]["options"][number] {
-  const view: QuestionBoardWorkspaceStep["groups"][number]["options"][number] =
-    {
-      id: option.id,
-      kind: option.kind,
-      title: resolveLineLabel(option, index),
-    };
+): OptionView {
+  const view: OptionView = {
+    id: option.id,
+    kind: option.kind,
+    title: resolveLineLabel(option, index),
+  };
   if (option.descriptionBg !== undefined) {
     view.description = option.descriptionBg;
   }
   if (option.unit !== undefined) {
     view.unitLabel = labels.units[option.unit];
   }
-  if (option.catalogCode !== undefined) {
-    const item = index[option.catalogCode];
-    if (item !== undefined) {
-      const cell = buildPriceLabel(item, labels);
-      if (cell.mode === "amount") {
-        view.priceHint = cell.text;
-      } else if (cell.mode === "badge") {
-        view.badgeVariant = cell.variant;
-        view.badgeLabel = cell.label;
-      } else {
-        view.priceHint = cell.text;
-        view.badgeVariant = cell.variant;
-        view.badgeLabel = cell.label;
-      }
-    }
+  if (option.catalogCode === undefined) {
+    return view;
+  }
+  const item = index[option.catalogCode];
+  if (item !== undefined) {
+    applyCatalogPrice({ view, option, item, index, labels });
   }
   return view;
 }
