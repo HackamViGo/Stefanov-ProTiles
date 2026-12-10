@@ -6,6 +6,12 @@ import type { BranchStep } from "@/contracts/calculator/types";
 
 import { loadBathroomBranch } from "../../content/loadCalculatorContent";
 
+/**
+ * Loads the bathroom demolition step with its first group, the walls option and the escape.
+ *
+ * @returns the demolition step, its first group, the `demolishWalls` option and the escape.
+ * @throws {Error} when the step, group, option or escape is missing from the bathroom branch.
+ */
 export function bathroomDemolitionStepFixture(): {
   step: BranchStep;
   group: BranchStep["groups"][number];
