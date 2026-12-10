@@ -18,6 +18,12 @@ a plan in `docs/superpowers/`, then the plan's tasks. The main session is the
 each task to an implementer subagent, decides on reviews and commits to `dev`.
 The fallback order is in `AGENTS.md`, "When a task fails".
 
+The owner may talk to the **translator** first (`/translator`, his own Sonnet
+session). A spec marked `Approved by the owner` is the design: start at
+`writing-plans`, do not question him again, but still say when it will not
+work. Before you answer the owner, read `docs/superpowers/owner-profile.md`:
+what his words mean and what he leaves out.
+
 ## Models
 
 Change a model here only. Name the model on every dispatch.
@@ -25,6 +31,7 @@ Change a model here only. Name the model on every dispatch.
 | Role                       | Model                                                     |
 | -------------------------- | --------------------------------------------------------- |
 | Lead                       | the main session (Opus by default)                        |
+| Translator                 | Sonnet, the owner's own session (`/translator`)           |
 | Implementer                | Haiku when the plan gives the code, else Sonnet           |
 | Task reviewer              | Sonnet                                                    |
 | Final branch review        | Opus                                                      |
@@ -48,8 +55,9 @@ Subagents read this file too, so keep it short.
 The Superpowers skills 7.0.2 are vendored in `.claude/skills/`, byte-identical
 to upstream; never edit them in place. Where a skill names
 `superpowers:<name>`, use the project skill `<name>`. References to an
-`.agents/` folder or to Matt Pocock skills are deprecated. The skill below is
-loaded at the start of every session:
+`.agents/` folder or to Matt Pocock skills are deprecated. `translator` is the
+project's own skill, not vendored. The skill below is loaded at the start of
+every session:
 
 @.claude/skills/using-superpowers/SKILL.md
 
