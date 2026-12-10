@@ -53,6 +53,42 @@ test.describe("calculator interior tile format — candidate", () => {
       page.locator(".calculator-option--selected", { hasText: /60×120/ }),
     ).toHaveCount(1);
   });
+});
+
+test.describe("calculator interior tile format — candidate blur", () => {
+  test.beforeEach(async ({ page }) => {
+    await clearCalculatorStorage(page);
+  });
+
+  // spec: C4.5-6
+  test("a candidate commits when focus leaves; an invalid value is dropped", async ({
+    page,
+  }) => {
+    await openFormatStepWithT03Filled(page);
+    await page.getByRole("radio", { name: T04 }).click();
+    await page
+      .locator(".calculator-option--selected input")
+      .last()
+      .fill("5000");
+    await page.locator(".calculator-step__question").first().click();
+    await expect(page.locator(".calculator-option--selected")).toHaveCount(1);
+    await expect(
+      page.locator(".calculator-option--selected input"),
+    ).toHaveValue("12");
+    await page.getByRole("radio", { name: T04 }).click();
+    await page.locator(".calculator-option--selected input").last().fill("8");
+    await page.locator(".calculator-step__question").first().click();
+    await expect(
+      page.locator(".calculator-option--selected", { hasText: /60×120/ }),
+    ).toHaveCount(1);
+    await expect(page.locator(".calculator-option--selected")).toHaveCount(1);
+  });
+});
+
+test.describe("calculator interior tile format — check square", () => {
+  test.beforeEach(async ({ page }) => {
+    await clearCalculatorStorage(page);
+  });
 
   // spec: C4.5-7
   test("the check square deselects a filled card and removes its field", async ({

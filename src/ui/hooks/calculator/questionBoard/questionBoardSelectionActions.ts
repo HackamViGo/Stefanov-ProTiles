@@ -7,6 +7,7 @@ import {
   cleanQuantities,
   deselectOption,
   deselectQuantityOptionOnBlur,
+  isInvalidCandidateText,
   mergePendingQuantityStrings,
   parseQuantityInput,
   selectOption,
@@ -216,6 +217,17 @@ export function runQuantityBlurCommit(
   if (parseQuantityInput(raw) === undefined) {
     return;
   }
+  const group = currentStep.groups.find((entry) =>
+    entry.options.some((candidate) => candidate.id === option.id),
+  );
+  if (
+    group !== undefined &&
+    isInvalidCandidateText(group, option, live.core.draft, raw)
+  ) {
+    // C4.5-6: an invalid candidate is dropped like an empty one.
+    runQuantityBlurClear(live, group, option, raw);
+    return;
+  }
   live.commit.clearAdvanceTimer();
   const strings = { ...live.core.quantityStrings, [option.id]: raw };
   live.core.setQuantityStrings(strings);
@@ -225,9 +237,6 @@ export function runQuantityBlurCommit(
     strings,
   );
   live.core.setDraft(next);
-  const group = currentStep.groups.find((entry) =>
-    entry.options.some((candidate) => candidate.id === option.id),
-  );
   if (group !== undefined) {
     dropUnselectedGroupQuantityStrings(live, group, next);
   }

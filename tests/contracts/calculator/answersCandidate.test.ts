@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import {
   deselectOption,
   deselectQuantityOptionOnBlur,
+  isInvalidCandidateText,
   mergePendingQuantityStrings,
   selectOption,
   setQuantity,
@@ -131,6 +132,21 @@ describe("answers — exclusive candidate", () => {
 });
 
 describe("answers — exclusive candidate edge cases", () => {
+  // spec: C4.5-6
+  it("invalidCandidateValueDoesNotReplaceOld", () => {
+    expect.hasAssertions();
+    const { group, b } = tileFormat();
+    for (const raw of ["0.05", "5000", "1.234"]) {
+      const answers = mergePendingQuantityStrings(step, withCandidate(), {
+        [b.id]: raw,
+      });
+      expect(answers.selected[group.id]).toEqual(["formatT03", "formatT04"]);
+      expect(answers.quantities["formatT03"]).toBe(12);
+      expect(isInvalidCandidateText(group, b, withCandidate(), raw)).toBe(true);
+    }
+    expect(isInvalidCandidateText(group, b, withCandidate(), "8")).toBe(false);
+  });
+
   // spec: C4.5-6
   it("choiceOptionStillExclusive", () => {
     expect.hasAssertions();

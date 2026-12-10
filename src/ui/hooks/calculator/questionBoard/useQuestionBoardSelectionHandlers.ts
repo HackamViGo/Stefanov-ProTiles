@@ -8,8 +8,8 @@ import { useCallback } from "react";
 import {
   runEscape,
   runPromptAnswer,
-  runQuantityBlurClear,
   runDeselect,
+  runQuantityBlurClear,
   runQuantityBlurCommit,
   runSelect,
   runSetQuantityString,

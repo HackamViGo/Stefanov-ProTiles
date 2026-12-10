@@ -305,6 +305,31 @@ function candidateAnswers(
 }
 
 /**
+ * Whether an option is an open candidate: selected without a positive value
+ * while another quantity card of its exclusive group holds one (SPEC C4.5-6).
+ *
+ * @param group - Group definition.
+ * @param answers - Draft answers for the step.
+ * @param optionId - Option to test.
+ * @returns True when the option is a pending candidate.
+ */
+function isOpenCandidate(
+  group: BranchGroup,
+  answers: StepAnswers,
+  optionId: string,
+): boolean {
+  if (
+    group.mode !== "exclusive" ||
+    isQuantityFilled(answers.quantities[optionId])
+  ) {
+    return false;
+  }
+  return (answers.selected[group.id] ?? []).some(
+    (id) => id !== optionId && isQuantityFilled(answers.quantities[id]),
+  );
+}
+
+/**
  * Deselects one option and clears its value (SPEC C4.5-7, check square).
  *
  * @param input - Step, group, option and previous answers.
@@ -397,6 +422,29 @@ export function selectOption(input: {
 }
 
 /**
+ * Whether a candidate's text is not a positive valid value, so it must not
+ * replace the old card (SPEC C4.5-6).
+ *
+ * @param group - Group definition.
+ * @param option - Quantity option.
+ * @param answers - Draft answers for the step.
+ * @param raw - Field text.
+ * @returns True for an open candidate whose text has a validation issue.
+ */
+export function isInvalidCandidateText(
+  group: BranchGroup,
+  option: BranchOption,
+  answers: StepAnswers,
+  raw: string,
+): boolean {
+  return (
+    isOpenCandidate(group, answers, option.id) &&
+    resolveQuantityInputIssue(raw, quantityLimitsForOption(option)) !==
+      undefined
+  );
+}
+
+/**
  * Maps parsed quantities to display strings for QuantityCard.
  *
  * @param answers - Draft answers for the active step.
@@ -439,6 +487,9 @@ export function mergePendingQuantityStrings(
         continue;
       }
       const raw = quantityStrings[option.id] ?? "";
+      if (isInvalidCandidateText(group, option, next, raw)) {
+        continue;
+      }
       const parsed = parseQuantityInput(raw);
       const current = next.quantities[option.id];
       if (parsed === current) {
