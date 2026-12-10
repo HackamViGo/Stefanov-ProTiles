@@ -17,8 +17,16 @@ Bulgarian, short.
    the order of `PLAN.md`, Next.
 2. List open issues labeled `ready-for-human`. Tell the owner how many, in one
    line.
-3. `git status`, `git branch --show-current`, `git log --oneline -5`.
+3. `git status`, `git branch --show-current`, `git log --oneline -5`,
+   `git worktree list`. A task worktree is earlier work: find its issue's start
+   comment, then brief Cursor to review and finish it in place.
 4. List **all** issues labeled `ready-for-agent`.
+5. **Cursor preflight.** `cursor-agent --version` prints a Cursor version
+   (`YYYY.MM.DD-<hash>`), and `cursor-agent --list-models` lists
+   `composer-2.5`. Both hold before any brief. Otherwise stop and give the owner
+   the fix: an IDE update can repoint `/home/agents/.local/bin/cursor-agent` to
+   another vendor's CLI. The real binary is in
+   `/home/agents/.local/share/cursor-agent/versions/`.
 
 ## Issue loop
 
@@ -26,19 +34,34 @@ Bulgarian, short.
    files (the "Allowed files" in each issue).
 2. Start **at most 2 parent agents at once**, and only for issues with disjoint
    files. Otherwise run one at a time.
-3. For each issue: create `task/<n>-<slug>`, write `.agent/<n>/task.md` in your
-   own words (goal, rule IDs, allowed files, definition of done). Do not paste
-   the issue text. Brief the parent:
-   `cursor-agent -p --force --trust --workspace <repo> --model composer-2.5`
-   with `docs/agents/lead-agent.md` and the path of `task.md`. The parent splits
-   the work for its writers and reviewer.
+3. For each issue, work in its own worktree:
+   `git worktree add -b task/<n>-<slug> /home/agents/wt/task-<n>-<slug> Calculator`,
+   then `pnpm install --frozen-lockfile --offline` there. Comment on the issue:
+   branch, worktree path, run number. Write `.agent/<n>/task.md` in your own
+   words (goal, rule IDs, allowed files, definition of done, and what must stay
+   unchanged). Do not paste the issue text. Brief the parent from the worktree:
+   `cursor-agent -p --force --trust --workspace <worktree> --model composer-2.5`
+   with `docs/agents/lead-agent.md` and the path of `task.md`. Always name
+   `composer-2.5`: the default `auto` may pick any vendor's model. The parent
+   splits the work for its writers and reviewer.
 4. When the parent reports, read `.agent/<n>/result.md`, not the diff. Ask
-   `repo-scout` or `task-verifier` to compare the diff with the spec rule IDs
-   and to look for duplication. The commit hook runs the gates; read its result.
+   `task-verifier` to compare the diff with the spec rule IDs, to look for
+   duplication, and to check that each new test asserts the rule, not the
+   current code. For a task from a visual report, it also takes screenshots at
+   375 and 768 px; show them to the owner. The commit hook runs the gates; read
+   its result.
 5. Not done: follow the escalation ladder in `AGENTS.md`. You return the task to
-   Cursor **once**, then send it to `resolver`. Never write the patch yourself.
-6. Done: commit on the task branch, merge into `Calculator`, push, close the
-   issue with a comment that carries the summary of `status.md`.
+   Cursor **once**, with the exact failures appended to `task.md`, then send it
+   to `resolver`. Never write the patch yourself.
+6. Done, all from the task worktree (the main checkout may hold the owner's
+   uncommitted work, and the hooks lint the whole tree): commit on the task
+   branch, `git merge Calculator`, then in the main checkout
+   `git merge --ff-only task/<n>-<slug>`, then push `Calculator` from the
+   worktree so the pre-push hook runs there. Close the issue with a comment
+   that carries the summary of `status.md`. Remove the worktree.
+   This clone has no git identity: set `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`,
+   `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` to
+   `Claude Code <noreply@anthropic.com>` on each commit.
 
 ## Decisions
 
@@ -68,4 +91,5 @@ Bulgarian, short.
 ## Report after every phase (Bulgarian, short)
 
 What changed (3 lines), gate results, open `ready-for-human` issues, and what
-the owner must check: design decisions and text diffs only.
+the owner must check: design decisions (with the screenshots) and text diffs
+only.

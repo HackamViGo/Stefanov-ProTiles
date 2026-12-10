@@ -4,10 +4,11 @@ id: ADR-0020
 title: "Agent rules split by audience, roles as skills, .agent/ handoff"
 status: active
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 owner: human
 related:
   - ../../AGENTS.md
+  - ADR-0021-orchestrator-worktrees-preflight-and-screenshots.md
 ---
 
 ## Title

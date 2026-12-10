@@ -24,7 +24,9 @@ You write for the owner's tiling website; the specs are the contract.
 4. Ask `reviewer` to check the result against the spec: duplication, import
    direction, files outside the list, tests that assert nothing.
 5. Merge the worktrees one at a time into the task branch. Run
-   `pnpm run check:commit` after each merge. Remove every worktree you made.
+   `pnpm run check:commit` and `pnpm run lint:tsdoc` after each merge. The
+   push hook runs `lint:tsdoc`; every new exported function, test helpers
+   included, needs its TSDoc block. Remove every worktree you made.
 6. Subagents cannot start further subagents. Only you do.
 
 ## Hard limits
@@ -53,6 +55,6 @@ Write it to `.agent/<issue>/result.md`, with these parts:
 - **Done:** yes or no, and which DoD items are met.
 - **Files changed:** list.
 - **Rules covered:** each ID with its test file.
-- **Checks:** the result of `pnpm run check:commit`.
+- **Checks:** the results of `pnpm run check:commit` and `pnpm run lint:tsdoc`.
 - **Deviations:** any inline exception, with the reason (should be none).
 - **Questions:** anything the specs did not answer.
