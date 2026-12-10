@@ -1,33 +1,15 @@
 /**
- * @file live and final summary column (SPEC C9.1, C8-16).
+ * @file live, final and embedded summary column (SPEC C9.1, C8-16, K4-3).
  */
-/* eslint-disable react-hooks/refs -- WHY: boardRef callback false-positive with sibling handlers from useSummaryBoard */
+/* eslint-disable react-hooks/refs -- WHY: boardRef callback false-positive with sibling props from calculator hooks */
 "use client";
 
 import type { ReactElement } from "react";
-import { fillCountTemplate } from "@/contracts/calculator/catalog";
-import type { SummaryLine } from "@/contracts/calculator/summary";
-import {
-  useSummaryBoard,
-  type UseSummaryBoardResult,
-} from "@/ui/hooks/calculator/useSummaryBoard";
-import type { SummaryBoardHookInput } from "@/contracts/calculator/questionBoardViewModel";
+import type { SummaryBoardDisplayLine } from "@/contracts/handoff/handoffSummaryBoard";
+import type { SummaryBoardProps } from "@/contracts/handoff/summaryBoardProps";
 import { Button } from "../../atoms/Button";
 import { SummaryBar } from "../../molecules/SummaryBar";
 import { SummaryRow } from "../../molecules/SummaryRow";
-
-/**
- * Summary column with sticky bar on mobile step mode.
- *
- * @param props - Summary slice from useQuestionBoard.
- */
-export function SummaryBoard(props: SummaryBoardHookInput): ReactElement {
-  const board = useSummaryBoard(props);
-  if (board.isFinal) {
-    return <FinalSummaryBoard props={props} board={board} />;
-  }
-  return <LiveSummaryBoard props={props} board={board} />;
-}
 
 /** Totals with euro amounts keep the large serif size; copy-only totals use --text-base. */
 function summaryTotalValueClass(value: string): string {
@@ -37,36 +19,47 @@ function summaryTotalValueClass(value: string): string {
     : `${base} calculator-summary__total-value--copy`;
 }
 
-function lineRow(line: SummaryLine): ReactElement {
+function lineRow(line: SummaryBoardDisplayLine): ReactElement {
   return (
     <SummaryRow
       key={`${line.label}-${line.note ?? ""}-${line.amount ?? ""}`}
       label={line.label}
       {...(line.note !== undefined ? { note: line.note } : {})}
       {...(line.amount !== undefined ? { amount: line.amount } : {})}
-      {...(line.badge !== undefined
+      {...(line.badgeVariant !== undefined
         ? {
-            badgeVariant: line.badge.variant,
-            badgeLabel: line.badge.label,
+            badgeVariant: line.badgeVariant,
+            badgeLabel: line.badgeLabel ?? "",
           }
         : {})}
     />
   );
 }
 
-function LiveSummaryBoard(input: {
-  props: SummaryBoardHookInput;
-  board: UseSummaryBoardResult;
-}): ReactElement {
-  const { props, board } = input;
-  const empty =
-    board.visibleLiveLines.length === 0
-      ? props.branch.finalBg.emptyOfferBg
-      : undefined;
+/**
+ * Summary column with sticky bar on mobile step mode.
+ *
+ * @param props - Presentational live, final or embedded props.
+ */
+export function SummaryBoard(props: SummaryBoardProps): ReactElement {
+  switch (props.mode) {
+    case "live":
+      return <LiveSummaryBoard {...props} />;
+    case "final":
+      return <FinalSummaryBoard {...props} />;
+    case "embedded":
+      return <EmbeddedSummaryBoard {...props} />;
+  }
+}
+
+function LiveSummaryBoard(
+  props: Extract<SummaryBoardProps, { mode: "live" }>,
+): ReactElement {
+  const { emptyOfferBg } = props;
   return (
     <>
       <aside
-        ref={board.boardRef}
+        ref={props.boardRef}
         className="calculator-summary"
         aria-labelledby="calculator-summary-heading"
       >
@@ -75,48 +68,100 @@ function LiveSummaryBoard(input: {
             className="calculator-summary__title"
             id="calculator-summary-heading"
           >
-            {props.branch.finalBg.offerTitleBg}
+            {props.offerTitleBg}
           </h2>
         </div>
         <div className="calculator-summary__body">
-          {empty !== undefined ? (
-            <p className="calculator-summary__empty">{empty}</p>
+          {emptyOfferBg !== undefined ? (
+            <p className="calculator-summary__empty">{emptyOfferBg}</p>
           ) : (
             <ul className="calculator-summary__lines">
-              {board.visibleLiveLines.map((line) => lineRow(line))}
+              {props.lines.map((line) => lineRow(line))}
             </ul>
           )}
-          {board.hiddenLiveCount > 0 ? (
+          {props.moreLinesLabel !== undefined ? (
             <Button
               variant="text"
               type="button"
               className="calculator-summary__more"
-              onClick={board.onExpandLiveLines}
+              onClick={props.onExpandLiveLines}
             >
-              {fillCountTemplate(
-                props.branch.offerMoreLinesSuffixBg,
-                board.hiddenLiveCount,
-              )}
+              {props.moreLinesLabel}
             </Button>
           ) : null}
         </div>
         <div className="calculator-summary__footer">
-          <SummaryTotal total={props.summary.total} />
+          <SummaryTotal total={props.total} />
         </div>
       </aside>
       <SummaryBar
-        buttonLabel={props.branch.offerBarJumpLabelBg}
-        totalText={props.summary.total.value}
-        totalCopy={!props.summary.total.value.includes("€")}
-        onButtonClick={board.onSummaryBarClick}
-        hidden={board.summaryBarHidden}
+        buttonLabel={props.offerBarJumpLabelBg}
+        totalText={props.total.value}
+        totalCopy={!props.total.value.includes("€")}
+        onButtonClick={props.onSummaryBarClick}
+        hidden={props.summaryBarHidden}
       />
     </>
   );
 }
 
+function EmbeddedSummaryBoard(
+  props: Extract<SummaryBoardProps, { mode: "embedded" }>,
+): ReactElement {
+  const panel = (
+    <aside
+      className="calculator-summary calculator-summary--embedded"
+      aria-labelledby="contacts-handoff-summary-heading"
+    >
+      <div className="calculator-summary__header">
+        <h2
+          className="calculator-summary__title"
+          id="contacts-handoff-summary-heading"
+        >
+          {props.offerTitleBg}
+        </h2>
+      </div>
+      <div className="calculator-summary__body">
+        <SummaryLineSection
+          title={props.includedGroupBg}
+          accordionTitle={props.includedGroupBg}
+          lines={props.includedLines}
+          open
+          onToggle={() => undefined}
+          mobileAccordion={false}
+        />
+        <SummaryLineSection
+          title={props.afterVisitGroupBg}
+          accordionTitle={props.afterVisitGroupBg}
+          lines={props.afterVisitLines}
+          open
+          onToggle={() => undefined}
+          mobileAccordion={false}
+        />
+      </div>
+      <div className="calculator-summary__footer">
+        <SummaryTotal total={props.total} />
+        <p className="calculator-summary__disclaimer">{props.disclaimerBg}</p>
+      </div>
+    </aside>
+  );
+
+  if (props.mobileCollapse === undefined) {
+    return panel;
+  }
+
+  return (
+    <details className="contact-handoff-board__details">
+      <summary className="contact-handoff-board__toggle">
+        {props.mobileCollapse.toggleLabel}
+      </summary>
+      <div className="contact-handoff-board__panel">{panel}</div>
+    </details>
+  );
+}
+
 function SummaryTotal(props: {
-  total: SummaryBoardHookInput["summary"]["total"];
+  total: { label: string; value: string };
 }): ReactElement {
   return (
     <div className="calculator-summary__total">
@@ -133,23 +178,18 @@ function SummaryTotal(props: {
   );
 }
 
-function FinalSummaryBoard(input: {
-  props: SummaryBoardHookInput;
-  board: UseSummaryBoardResult;
-}): ReactElement {
-  const { props, board } = input;
-  const branch = props.branch;
+function FinalSummaryBoard(
+  props: Extract<SummaryBoardProps, { mode: "final" }>,
+): ReactElement {
   return (
     <div className="calculator-layout calculator-layout--final">
       <div className="calculator-final__shell">
-        <p className="calculator-final__ready">
-          {branch.finalLayout.readyBadgeBg}
-        </p>
+        <p className="calculator-final__ready">{props.readyBadgeBg}</p>
         <h2 className="calculator-final__title" id="calculator-final-heading">
-          {branch.finalBg.titleBg}
+          {props.titleBg}
         </h2>
         <aside
-          ref={board.boardRef}
+          ref={props.boardRef}
           className="calculator-summary calculator-summary--final"
           aria-labelledby="calculator-summary-heading"
         >
@@ -158,48 +198,48 @@ function FinalSummaryBoard(input: {
               className="calculator-summary__title"
               id="calculator-summary-heading"
             >
-              {branch.finalBg.offerTitleBg}
+              {props.offerTitleBg}
             </h2>
           </div>
           <div className="calculator-summary__body">
             <SummaryLineSection
-              title={branch.finalBg.includedGroupBg}
-              accordionTitle={board.accordionLabels.included}
-              lines={board.finalIncludedLines}
-              open={board.includedOpen}
-              onToggle={board.onIncludedToggle}
-              mobileAccordion={board.finalMobileGroups}
+              title={props.includedGroupBg}
+              accordionTitle={props.accordionLabels.included}
+              lines={props.includedLines}
+              open={props.includedOpen}
+              onToggle={props.onIncludedToggle}
+              mobileAccordion={props.finalMobileGroups}
             />
             <SummaryLineSection
-              title={branch.finalBg.afterVisitGroupBg}
-              accordionTitle={board.accordionLabels.after}
-              lines={board.finalAfterLines}
-              open={board.afterOpen}
-              onToggle={board.onAfterToggle}
-              mobileAccordion={board.finalMobileGroups}
+              title={props.afterVisitGroupBg}
+              accordionTitle={props.accordionLabels.after}
+              lines={props.afterVisitLines}
+              open={props.afterOpen}
+              onToggle={props.onAfterToggle}
+              mobileAccordion={props.finalMobileGroups}
             />
           </div>
           <div className="calculator-summary__footer">
-            <SummaryTotal total={props.summary.total} />
+            <SummaryTotal total={props.total} />
             <p className="calculator-summary__disclaimer">
-              {branch.finalBg.disclaimerBg}
+              {props.disclaimerBg}
             </p>
             <div className="calculator-final__footer">
               <Button
                 variant="primary"
                 type="button"
                 isCta
-                onClick={board.onHookClick}
+                onClick={props.onHookClick}
               >
-                {branch.finalBg.inquiryCtaBg}
+                {props.inquiryCtaBg}
               </Button>
               <Button
                 variant="text"
                 type="button"
                 className="calculator-final__restart"
-                onClick={board.onRestart}
+                onClick={props.onRestart}
               >
-                {branch.finalBg.restartBg}
+                {props.restartBg}
               </Button>
             </div>
           </div>
@@ -212,7 +252,7 @@ function FinalSummaryBoard(input: {
 function SummaryLineSection(section: {
   title: string;
   accordionTitle: string;
-  lines: SummaryLine[];
+  lines: SummaryBoardDisplayLine[];
   open: boolean;
   onToggle: () => void;
   mobileAccordion: boolean;
@@ -245,11 +285,11 @@ function SummaryLineSection(section: {
     <section className="calculator-summary__group">
       <h3 className="calculator-summary__group-title">
         <span>{section.title}</span>
-        <span>{fillCountTemplate("({count})", section.lines.length)}</span>
+        <span>({section.lines.length})</span>
       </h3>
       {list}
     </section>
   );
 }
 
-/* eslint-enable react-hooks/refs -- re-enable after SummaryBoard layout helpers */
+/* eslint-enable react-hooks/refs -- re-enable after presentational layout helpers */

@@ -15,5 +15,6 @@
 @import "./calculator/layout.css";
 @import "./contacts/layout.css";
 @import "./contacts/form.css";
+@import "./contacts/handoff.css";
 @import "./contacts/contact-button.css";
 @import "./projects/gallery.css";

@@ -26,9 +26,9 @@ import {
   makeBranchDocument,
   quantityClearsGroupStep,
   tilesMaterialCommitted,
-  visibleTilesPath,
 } from "../../helpers/calculatorFixtures";
 import { pricingDisplayLabelsFixture as labels } from "../../helpers/pricingFixtures";
+import { goldenHandoffPayloadFixture } from "../../helpers/handoffRoundTripFixture";
 
 const TARIFF = calculatorCatalogFixture().tariffVersion;
 
@@ -229,20 +229,7 @@ describe("persistence — storage adapter hand-off", () => {
 
   // spec: C9.2-3
   it("buildHandoffPayload matches the hand-off schema", () => {
-    const { branch, visible } = visibleTilesPath();
-    const summary = buildSummaryViewModel({
-      branch,
-      visibleSteps: visible,
-      committed: tilesMaterialCommitted(),
-      index: calculatorCatalogIndex(),
-      labels,
-    });
-    const payload = buildHandoffPayload({
-      branch,
-      summary,
-      savedAt: 1_700_000_000_000,
-      tariffVersion: TARIFF,
-    });
+    const { payload } = goldenHandoffPayloadFixture();
     expect(payload).toBeDefined();
     expect(validateHandoffPayload(payload)?.service).toBe("exterior");
     expect(

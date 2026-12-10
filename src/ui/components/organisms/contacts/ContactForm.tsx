@@ -7,6 +7,8 @@ import type { ReactElement } from "react";
 import { Button } from "../../atoms/Button";
 import type { ContactFormLabels } from "@/contracts/contacts/contactFormLabels";
 import { useContactForm } from "@/ui/hooks/contacts/useContactForm";
+import { useContactFormHandoffPrefill } from "@/ui/hooks/contacts/useContactFormHandoffPrefill";
+import type { ContactsHandoffPrefill } from "@/ui/hooks/contacts/useContactsHandoffView";
 
 function fieldErrorMessage(
   fieldErrors: Record<string, string>,
@@ -36,6 +38,11 @@ export function ContactFormFields(props: {
   serviceCategories: { value: string; label: string }[];
   labels: ContactFormLabels;
   fieldErrors: Record<string, string>;
+  message: string;
+  service: string;
+  serviceHintBg?: string;
+  onMessageChange: (value: string) => void;
+  onServiceChange: (value: string) => void;
 }): ReactElement {
   const { labels, fieldErrors } = props;
   return (
@@ -70,7 +77,14 @@ export function ContactFormFields(props: {
       </div>
       <div className="contact-form__field">
         <label htmlFor="contact-service">{labels.serviceLabel}</label>
-        <select id="contact-service" name="serviceCategory" defaultValue="">
+        <select
+          id="contact-service"
+          name="serviceCategory"
+          value={props.service}
+          onChange={(event) => {
+            props.onServiceChange(event.target.value);
+          }}
+        >
           <option value="" disabled>
             {labels.servicePlaceholder}
           </option>
@@ -80,6 +94,9 @@ export function ContactFormFields(props: {
             </option>
           ))}
         </select>
+        {props.serviceHintBg !== undefined && props.service !== "" ? (
+          <p className="contact-form__service-hint">{props.serviceHintBg}</p>
+        ) : null}
       </div>
       <div className="contact-form__field">
         <label htmlFor="contact-location">{labels.locationLabel}</label>
@@ -87,7 +104,15 @@ export function ContactFormFields(props: {
       </div>
       <div className="contact-form__field">
         <label htmlFor="contact-message">{labels.messageLabel}</label>
-        <textarea id="contact-message" name="message" rows={5} />
+        <textarea
+          id="contact-message"
+          name="message"
+          rows={5}
+          value={props.message}
+          onChange={(event) => {
+            props.onMessageChange(event.target.value);
+          }}
+        />
       </div>
       <div className="contact-form__field contact-form__field--checkbox">
         <input id="contact-consent" name="consent" type="checkbox" />
@@ -108,10 +133,15 @@ export function ContactFormFields(props: {
 export function ContactForm(props: {
   serviceCategories: { value: string; label: string }[];
   labels: ContactFormLabels;
+  serviceHintBg?: string;
+  handoffPrefill?: ContactsHandoffPrefill;
 }): ReactElement {
   const { unavailableMessage, fieldErrors, handleSubmit } = useContactForm(
     props.labels,
   );
+  const prefillBinding = useContactFormHandoffPrefill(props.handoffPrefill);
+  const showServiceHint =
+    props.serviceHintBg !== undefined && props.handoffPrefill !== undefined;
 
   return (
     <form
@@ -124,6 +154,11 @@ export function ContactForm(props: {
         serviceCategories={props.serviceCategories}
         labels={props.labels}
         fieldErrors={fieldErrors}
+        message={prefillBinding.message}
+        service={prefillBinding.service}
+        onMessageChange={prefillBinding.onMessageChange}
+        onServiceChange={prefillBinding.onServiceChange}
+        {...(showServiceHint ? { serviceHintBg: props.serviceHintBg } : {})}
       />
       {unavailableMessage ? (
         <p className="contact-form__notice" role="status">

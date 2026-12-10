@@ -13,15 +13,18 @@ import {
 import { loadPricingDisplayLabels } from "@/logic/pricing/loadPricingDisplayLabels";
 import { summaryFinalUsesMobileGroups } from "@/ui/hooks/calculator/summaryBoard/useSummaryFinalLayout";
 import { SummaryBoard } from "@/ui/components/organisms/calculator/SummaryBoard";
+import { buildHandoffSummaryBoardProps } from "@/contracts/handoff/handoffSummaryBoard";
+import { goldenHandoffPayloadFixture } from "../../../helpers/handoffRoundTripFixture";
+import { summaryBoardPresentationalFixture } from "../../../helpers/summaryBoardPresentationalFixture";
 import { summaryBoardFixture } from "../../../helpers/summaryBoardFixture";
 
 const labels = loadPricingDisplayLabels();
 
 function renderSummary(
-  overrides: Parameters<typeof summaryBoardFixture>[0] = {},
+  overrides: Parameters<typeof summaryBoardPresentationalFixture>[0] = {},
 ): string {
   return renderToStaticMarkup(
-    createElement(SummaryBoard, summaryBoardFixture(overrides)),
+    createElement(SummaryBoard, summaryBoardPresentationalFixture(overrides)),
   );
 }
 
@@ -105,6 +108,44 @@ describe("SummaryBoard rows and totals", () => {
   // spec: C8-16
   it("labels the total row with Ориентировъчна цена", () => {
     expect(renderSummary({ screen: "final" })).toContain("Ориентировъчна цена");
+  });
+});
+
+describe("SummaryBoard embedded hand-off", () => {
+  // spec: K4-4
+  it("renders mobile hand-off details collapsed by default", () => {
+    const { payload } = goldenHandoffPayloadFixture();
+    const props = buildHandoffSummaryBoardProps({
+      payload,
+      totalLabelBg: "Ориентировъчна цена",
+      mobileCollapse: { toggleLabel: "Виж детайлите (2)" },
+    });
+    const html = renderToStaticMarkup(createElement(SummaryBoard, props));
+    expect(html).toContain('class="contact-handoff-board__details"');
+    expect(html).toContain("Виж детайлите (2)");
+    expect(html).not.toMatch(/<details[^>]*\bopen\b/);
+  });
+
+  // spec: C8-16
+  it("labels the embedded hand-off total Ориентировъчна цена", () => {
+    const { payload } = goldenHandoffPayloadFixture();
+    const props = buildHandoffSummaryBoardProps({
+      payload,
+      totalLabelBg: "Ориентировъчна цена",
+    });
+    const html = renderToStaticMarkup(createElement(SummaryBoard, props));
+    expect(html).toContain("Ориентировъчна цена");
+  });
+
+  // spec: C8-13
+  it("shows the stored indicative-price disclaimer on embedded hand-off", () => {
+    const { payload } = goldenHandoffPayloadFixture();
+    const props = buildHandoffSummaryBoardProps({
+      payload,
+      totalLabelBg: "Ориентировъчна цена",
+    });
+    const html = renderToStaticMarkup(createElement(SummaryBoard, props));
+    expect(html).toContain(payload.finalBg.disclaimerBg);
   });
 });
 

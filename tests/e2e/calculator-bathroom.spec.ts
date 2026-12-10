@@ -7,6 +7,7 @@ import {
   clearCalculatorStorage,
   continueBathroomThroughTilesStep,
   continueManualStep,
+  finishBathroomGoldenS1,
   openBathroom,
   openHub,
   pickDevelopedBand,
@@ -23,22 +24,6 @@ async function readHandoffKey(page: Page): Promise<string | null> {
     (key) => window.localStorage.getItem(key),
     CALC_HANDOFF_STORAGE_KEY,
   );
-}
-
-async function finishBathroomGoldenS1(page: Page): Promise<void> {
-  await openBathroom(page);
-  await pickDevelopedBand(page, "до 15 м²");
-  await expect(page.locator(".calculator-step__question")).toContainText(
-    "къртене",
-  );
-  await continueBathroomThroughTilesStep(page);
-  await expect(page.locator(".calculator-step__question")).toContainText(
-    "Допълнителни",
-  );
-  await continueManualStep(page);
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Вашата ориентировъчна цена" }),
-  ).toBeVisible();
 }
 
 test.describe("calculator routes", () => {

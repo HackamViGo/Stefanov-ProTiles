@@ -108,6 +108,10 @@
   gap: var(--space-4);
 }
 
+.calculator-options {
+  align-items: start;
+}
+
 @media (width >= 640px) {
   .calculator-category-grid,
   .calculator-options {

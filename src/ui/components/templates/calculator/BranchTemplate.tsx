@@ -5,12 +5,17 @@
 
 import type { ReactElement } from "react";
 import { useRouter } from "next/navigation";
-import type { BranchWorkspaceModel } from "@/contracts/calculator/questionBoardViewModel";
+import type {
+  BranchWorkspaceModel,
+  SummaryBoardHookInput,
+} from "@/contracts/calculator/questionBoardViewModel";
 import type { CatalogIndex } from "@/contracts/calculator/catalog";
 import type { BranchDocument } from "@/contracts/calculator/types";
 import type { PricingDisplayLabels } from "@/contracts/pricing/displayLabelsSchema";
 import type { StairsPricingRules } from "@/contracts/pricing/catalogSchema";
 import { useQuestionBoard } from "@/ui/hooks/calculator/useQuestionBoard";
+import { useSummaryBoard } from "@/ui/hooks/calculator/useSummaryBoard";
+import { mapCalculatorSummaryBoardProps } from "@/ui/hooks/calculator/mapCalculatorSummaryBoardProps";
 import { QuestionBoard } from "../../organisms/calculator/QuestionBoard";
 import { SummaryBoard } from "../../organisms/calculator/SummaryBoard";
 import { PageHero } from "../../organisms/shared/PageHero";
@@ -23,6 +28,11 @@ type BranchPageModel = {
   tariffVersion: string;
   stairsRules?: StairsPricingRules;
 };
+
+function BranchSummaryBoard(props: SummaryBoardHookInput): ReactElement {
+  const board = useSummaryBoard(props);
+  return <SummaryBoard {...mapCalculatorSummaryBoardProps(props, board)} />;
+}
 
 /**
  * Renders compact hero, QuestionBoard and SummaryBoard for one branch.
@@ -61,10 +71,10 @@ export function BranchTemplate(props: BranchPageModel): ReactElement {
         {onStep ? (
           <div className="calculator-layout">
             <QuestionBoard {...questionBoard} />
-            <SummaryBoard {...summaryBoard} />
+            <BranchSummaryBoard {...summaryBoard} />
           </div>
         ) : (
-          <SummaryBoard {...summaryBoard} />
+          <BranchSummaryBoard {...summaryBoard} />
         )}
       </div>
     </>

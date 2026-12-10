@@ -130,3 +130,24 @@ export async function fillBathroomWallsQuantity(
   await card.locator("input").fill(value);
   return card;
 }
+
+/**
+ * Completes the golden bathroom S1 path through the final screen.
+ *
+ * @param page - Playwright page handle.
+ */
+export async function finishBathroomGoldenS1(page: Page): Promise<void> {
+  await openBathroom(page);
+  await pickDevelopedBand(page, "до 15 м²");
+  await expect(page.locator(".calculator-step__question")).toContainText(
+    "къртене",
+  );
+  await continueBathroomThroughTilesStep(page);
+  await expect(page.locator(".calculator-step__question")).toContainText(
+    "Допълнителни",
+  );
+  await continueManualStep(page);
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Вашата ориентировъчна цена" }),
+  ).toBeVisible();
+}

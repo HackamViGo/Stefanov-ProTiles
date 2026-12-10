@@ -169,10 +169,6 @@
   overflow-wrap: anywhere;
 }
 
-.calculator-option:has(.calculator-option__field) {
-  grid-column: 1 / -1;
-}
-
 .calculator-option:has(.calculator-option__field) .calculator-option__button {
   flex: 0 0 auto;
   min-height: 0;

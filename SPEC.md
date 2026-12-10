@@ -444,10 +444,12 @@ catalog data but share one badge, „след оглед“. Its short form
   branch. It does not open `<contacts>`.
 - `C9.2-3` The payload is the final SummaryBoard's own output: `version`,
   `savedAt`, `tariffVersion`, `branch`, `lines[]` (label, note, amount,
-  badge), `total` (label and value), `service` (the contacts
+  badge as `{ variant, label }`), `boardGroups` (the same lines already
+  bucketed by the calculator's `partitionLines` when written; contacts does
+  not re-bucket), `total` (label and value), `service` (the contacts
   `serviceCategories` value; staircase maps to `stairs`) and the few `finalBg`
   strings the board header needs. It holds no raw answers and no personal
-  data.
+  data. A payload of an older shape is invalid (`K4-1`).
 - `C9.2-4` The payload is written to `calc:handoff`, then the page opens
   `<contacts>`.
 
