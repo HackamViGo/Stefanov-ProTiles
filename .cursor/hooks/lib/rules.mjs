@@ -97,10 +97,7 @@ export const FORBIDDEN_SHELL = [
     /\bgit\s+push\b[^\n]*--delete\b|\bgit\s+push\s+\S+\s+:\S+/,
     "deleting remote branches is forbidden",
   ],
-  [
-    /\bgit\s+branch\s+-D\s+(main|Calculator)\b/,
-    "deleting main/Calculator is forbidden",
-  ],
+  [/\bgit\s+branch\s+-D\s+(main|dev)\b/, "deleting main/dev is forbidden"],
   [
     /\bgh\s+(auth|pr\s+merge|repo\s+delete)\b/,
     "gh auth/merge/delete is forbidden",

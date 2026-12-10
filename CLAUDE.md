@@ -46,8 +46,8 @@ loaded at the start of every session:
 
 ## Git and GitHub
 
-- Work lands on `Calculator`. `main` is production. The owner merges
-  `Calculator` into `main`. Hooks block a push to `main`, a force push, a pull
+- Work lands on `dev`. `main` is production. The owner merges `dev` into
+  `main` with a merge commit. Hooks block a push to `main`, a force push, a pull
   request merge and `--no-verify`.
 - Use the GitHub MCP for issues, pull requests and reading CI. CI (`check`) is
   the real gate.
