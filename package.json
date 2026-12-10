@@ -69,7 +69,7 @@
     "jscpd": "5.4.3",
     "knip": "6.48.0",
     "markdownlint-cli": "0.50.1",
-    "postcss": "8.5.33",
+    "postcss": "8.5.34",
     "prettier": "3.10.1",
     "prettier-plugin-tailwindcss": "0.8.1",
     "stylelint": "16.26.1",
