@@ -46,7 +46,6 @@ export const OWNER_DOCS = [
   /^docs\/reference\/[^/]+-spec\.md$/,
   /^docs\/reference\/gates\.md$/,
   /^docs\/adrs\//,
-  /^docs\/agents\/(lead-agent|task-template)\.md$/,
 ];
 
 /** Repo-relative POSIX path, or null when the path is outside this repo. */
