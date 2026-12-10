@@ -23,7 +23,8 @@ session; it follows that skill and does not invoke `brainstorming` or
 `writing-plans`). It commits to a `translator/` branch; merge it into `dev`.
 A spec marked `Approved by the owner` is the design: start at
 `writing-plans`, do not question him again, but still say when it will not
-work. Before you answer the owner, read `docs/superpowers/owner-profile.md`:
+work. Before you answer the owner, read
+`/home/agents/owner-profile/owner-profile.md` (outside the repo, never in it):
 what his words mean and what he leaves out.
 
 ## Models

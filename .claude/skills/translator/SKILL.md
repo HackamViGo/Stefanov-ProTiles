@@ -22,7 +22,9 @@ the owner". Everything you write to the repo is English.
 
 Read, before your first reply:
 
-1. `docs/superpowers/owner-profile.md`: how he writes and what his words mean.
+1. `/home/agents/owner-profile/owner-profile.md`: how he writes and what his words mean.
+   It lives outside the repo on purpose (the repo is public); never copy it
+   into the repo.
 2. [task-template.md](task-template.md): the fields of a task.
 3. `PLAN.md`: the goal and the order of work.
 4. `GLOSSARY.md`: the names to use in field 2.
@@ -64,8 +66,9 @@ Read and write only in that worktree.
    corrects.
 7. **Write.** For each approved task, write the spec from the template with
    `Approved by the owner: <date>`, only after his explicit yes in this chat.
-   In your worktree, commit only the specs and the profile
-   (`git add <those files>`, then `git commit`); do not push. Tell him:
+   In your worktree, commit only the specs (`git add <those files>`, then
+   `git commit`); do not push. The profile is edited in place, never
+   committed. Tell him:
    "Дай на водещия: <branch>, <spec path>". The lead merges the branch into
    `dev`. If the commit hook fails, tell him only "Записах го, водещият ще
    довърши проверката" and name the branch; the lead fixes it.

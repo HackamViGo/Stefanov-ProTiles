@@ -43,7 +43,9 @@ compaction.
 ## Files
 
 - `.claude/skills/translator/SKILL.md`: the flow (below).
-- `docs/superpowers/owner-profile.md`: how the owner writes, his
+- `/home/agents/owner-profile/owner-profile.md` (moved out of the repo on
+  2026-12-11: the repo is public and the profile is about a person; it was
+  first at `docs/superpowers/owner-profile.md`): how the owner writes, his
   glossary (his word → what he means → how to check), recurring intents,
   decision style, failure patterns, blind spots. From the analysis of 130
   unique owner messages across 22 sessions (2026-12-07 to 2026-12-10). It lives outside `.claude/`
