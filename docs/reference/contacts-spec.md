@@ -4,7 +4,7 @@ id: contacts-spec
 title: "Contacts page specification"
 status: active
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-10
 owner: human
 ---
 
@@ -24,7 +24,9 @@ defined in `SPEC.md` (`C9.2-3`).
 ## 2. Content
 
 - `K2-1` The details block shows the phone and the email, and a line that the
-  service area is Varna and up to 20 km (as `site-meta.json`). The values come
+  service area is Varna and up to 20 km (as `site-meta.json`). The phone is
+  shown only through its `ContactButton` (`K2-4`): no „Телефон“ label, and
+  the number is not visible until the visitor clicks the button. The values come
   from env: `NEXT_PUBLIC_CONTACT_PHONE` (value `0894235435`) and
   `NEXT_PUBLIC_CONTACT_EMAIL` (empty until the domain move). Their labels stay
   in `contacts.json`. A missing value hides its line and its button.
@@ -41,6 +43,10 @@ defined in `SPEC.md` (`C9.2-3`).
 - `K2-5` The email is one `ContactButton` of kind `mail`: an envelope icon and
   „Пишете ни“. On desktop a click opens Gmail web compose in a new tab with
   the address filled in. On mobile it is a `mailto:` link.
+- `K2-6` The form's submit row holds „Изпрати запитване“ (`submitLabel`) and,
+  beside it, the same call `ContactButton` as `K2-4`. Submit comes first.
+  When the two do not fit on one line they stack, submit on top. Without a
+  phone in env only the submit button is shown.
 
 ## 3. Submit
 
@@ -61,7 +67,12 @@ defined in `SPEC.md` (`C9.2-3`).
 - `K4-3` With a valid hand-off the page also shows the `SummaryBoard`
   read-only, built from the stored payload. It does not recompute anything.
 - `K4-4` On desktop the board sits beside the form. On mobile it sits above
-  the form, collapsed behind „Виж детайлите (n)“.
+  the form, collapsed into a bar with the look of the calculator's mobile
+  step bar (as `OfferBar` on `main`: same band, same button style): the
+  total on the left, the button „Виж детайлите“ on the right. A click opens
+  the full board below the bar as an accordion; a second click closes it,
+  and the button's chevron turns. The bar is not sticky and does not scroll
+  the page.
 - `K4-5` The board shows the same lines and the same total as the calculator's
   final screen (`C8-13`).
 - `K4-6` Deep links, when added, send the text of the message field. They do
@@ -89,5 +100,5 @@ defined in `SPEC.md` (`C9.2-3`).
 A rule is checked by a test that cites its ID, unless it is listed here.
 
 - gate: `K1-2`.
-- manual: `K1-1`, `K3-3`, `K4-4`, `K4-5`, `K4-6`, `K5-1`, `K5-2`, `K5-3`,
+- manual: `K1-1`, `K3-3`, `K4-5`, `K4-6`, `K5-1`, `K5-2`, `K5-3`,
   `K5-4`, `K6-1`, `K6-2`.

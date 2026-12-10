@@ -88,10 +88,11 @@ calculator names, each marked **exists** or **planned**.
 
 Do not reuse `Hero` on inner routes or `PageHero` on home.
 
-**PageHero modes (`C3-7`):** Hub and full inner pages use the full band
-(eyebrow, H1, optional lead). Branch calculator pages pass the **`compact`**
-prop (**exists**): title only, reduced height (`.page-hero--compact` in
-`site/sections.css`); `BranchTemplate` uses it.
+**PageHero modes (`C3-7`, target):** the mode follows the viewport on every
+inner page. Below 768px: compact (reduced height and title size, no eyebrow,
+lead kept). From 768px: full band (eyebrow, H1, optional lead). Today the
+`compact` prop is passed only by `BranchTemplate`; the change is tracked in
+an issue.
 
 ## Global shell (every route)
 

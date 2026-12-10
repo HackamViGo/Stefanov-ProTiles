@@ -88,9 +88,11 @@ The price list and contacts pages have their own short specs:
   nothing and resumes nothing by itself.
 - `C3-6` The free-visit link is home-only. It is not rendered in the
   calculator.
-- `C3-7` The hub uses the full `PageHero`. A branch page uses a compact
-  `PageHero` (a `compact` prop: title only, small height). There is no
-  automatic scrolling.
+- `C3-7` Every `PageHero` on the site (hub, branch pages and the other inner
+  pages) follows the viewport, not the page. Below 768px it is compact:
+  reduced height and title size, no eyebrow; the lead stays. From 768px it is
+  the full band (eyebrow, H1, optional lead). No page picks the mode itself.
+  There is no automatic scrolling.
 
 ```text
 hub:      PickerTemplate = PageHero + BranchPicker (4 x BranchPick)
