@@ -50,17 +50,13 @@ function parseFormCopy(raw: unknown): ContactsPageViewModel["form"] {
 
 type ContactsDetailsCopy = Pick<
   ContactsChannelsViewModel,
-  "title" | "phoneLabel" | "emailLabel" | "callButtonLabel" | "mailButtonLabel"
+  "title" | "emailLabel" | "callButtonLabel" | "mailButtonLabel"
 >;
 
 function parseDetails(raw: unknown): ContactsDetailsCopy {
   assertIsJsonRecord(raw, "contacts.json details");
   const record = raw;
   assertNonEmptyString(record["title"], "contacts.json details.title");
-  assertNonEmptyString(
-    record["phoneLabel"],
-    "contacts.json details.phoneLabel",
-  );
   assertNonEmptyString(
     record["emailLabel"],
     "contacts.json details.emailLabel",
@@ -75,7 +71,6 @@ function parseDetails(raw: unknown): ContactsDetailsCopy {
   );
   return {
     title: record["title"],
-    phoneLabel: record["phoneLabel"],
     emailLabel: record["emailLabel"],
     callButtonLabel: record["callButtonLabel"],
     mailButtonLabel: record["mailButtonLabel"],

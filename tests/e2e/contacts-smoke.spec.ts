@@ -213,7 +213,7 @@ test.describe("contacts call button", () => {
   }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/contacts");
-    const callButton = page.getByRole("button", { name: "Обадете се" });
+    const callButton = page.getByRole("button", { name: "Обадете се" }).first();
     await callButton.click();
     const bubble = page.getByRole("status");
     await expect(bubble).toContainText("0894 235 435");
@@ -245,7 +245,7 @@ test.describe("contacts call button", () => {
     });
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/contacts");
-    const link = page.getByRole("link", { name: "Обадете се" });
+    const link = page.getByRole("link", { name: "Обадете се" }).first();
     await expect(link).toHaveAttribute("href", "tel:+359894235435");
   });
 });

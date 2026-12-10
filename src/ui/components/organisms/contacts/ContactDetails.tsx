@@ -4,7 +4,6 @@
 
 import type { ReactElement } from "react";
 import type { ContactsChannelsViewModel } from "@/contracts/contacts/contactsPage";
-import { formatDisplayPhone } from "@/contracts/contacts/contactChannels";
 import { ContactButton } from "../../molecules/ContactButton";
 
 /**
@@ -27,10 +26,6 @@ export function ContactDetails(
       <ul className="contact-details__list">
         {phone !== null ? (
           <li className="contact-details__item">
-            <span className="contact-details__label">{props.phoneLabel}</span>
-            <span className="contact-details__value">
-              {formatDisplayPhone(phone)}
-            </span>
             <ContactButton
               kind="call"
               label={props.callButtonLabel}
