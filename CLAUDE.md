@@ -33,6 +33,8 @@ are not defined here. The owner starts a session with `/opus` (orchestrator) or
   ladder).
 - `task-verifier` (Sonnet): checks what no script can check: a diff against the
   spec rule IDs, changed Bulgarian text against the approved text.
+- `researcher` (Haiku): read-only. Library and API facts (Context7 first),
+  web search, reading a public page. Checks answers against pinned versions.
 
 ## Skills
 
