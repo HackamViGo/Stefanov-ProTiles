@@ -255,8 +255,11 @@ contacts: SummaryBoard embedded, read-only, next to the form
 - `C4.5-8` A quantity option may carry `prefillFrom` with a measure id (such
   as `area`). When it is selected without a value, its field starts with
   that measure's value and stays editable. Without the measure the field
-  starts empty. The interior step `preparation`, group `substrate` (P02,
-  P03, P04, P05) uses quantity options with `prefillFrom: "area"`.
+  starts empty. A prefilled value the visitor has not edited follows the
+  measure: when the measure changes (Back to its step), the value changes
+  with it. An edited value stays as the visitor typed it. The interior step
+  `preparation`, group `substrate` (P02, P03, P04, P05) uses quantity
+  options with `prefillFrom: "area"`.
 
 ## 5. Branches
 
