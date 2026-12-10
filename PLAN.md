@@ -13,57 +13,67 @@ that delivers to it, and search engines and AI agents able to find it. A local
 tiling business in Varna and the region, mobile first: a visitor gets an
 indicative price, sees the price list and the projects, and contacts the owner.
 
-A checklist of what is left, in order of work. One `##` per page or milestone,
-one line of 2-3 words per open item. A line leaves when it becomes an issue.
-Tasks live in issues; decisions in #91.
+A checklist of what is left, in the owner's order of work. One `##` per page or
+milestone, one line of 2-3 words per open item. A line leaves when it becomes
+an issue. Tasks live in issues; decisions in #91.
 
-## Calculator
+Until the domain is bought, the site uses a temporary Gmail address that the
+owner gives. The address stays out of the repo until then.
+
+## 1. Calculator
 
 - visible audit findings
 - park SPEC.md
 
-## Domain and email
+## 2. Home
 
-- pick and buy domain
-- mail provider, address
-- site stays `noindex`
+- testimonials section
+- CTA buttons
+- projects section
+- other gaps (audit)
 
-## Contact form delivery
+## 3. Services
 
-- delivery provider (ADR)
+- mobile version
+- desktop small fixes
+
+## 4. Projects
+
+- review and settings
+- owner's photos (AVIF undecided)
+
+## 5. About-us
+
+- build the page
+
+## 6. Contacts
+
+- form to temporary Gmail
 - spam protection
 - after-send message
 
-## Launch blockers
-
-- services on mobile
-- home CTA buttons
-- copy of every page
-
-## SEO and GEO
+## 7. SEO, GEO and local search
 
 - metadata and Open Graph
 - LocalBusiness data
 - sitemap, robots, `llms.txt`
 - service towns, hours
+- Bulgarian slug redirects (owner explains)
 
-## Launch
+## 8. Domain and email
 
+- pick and buy domain
+- mail on the domain
+- form to new mail
+- site stays `noindex`
+
+## 9. Launch
+
+- copy of every page
 - merge to main
 - domain to Vercel
 - remove `noindex`
 - Search Console, Business Profile
-
-## After launch: home
-
-- about-us
-- testimonials
-- projects section
-
-## After launch: projects
-
-- review and refactor
-- owner's photos
 
 ## After launch: site-wide
 
