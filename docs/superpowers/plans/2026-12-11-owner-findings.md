@@ -2,7 +2,7 @@
 kind: standard
 id: plan-2026-12-11-owner-findings
 title: "Plan: owner findings before the merge to main"
-status: active
+status: done
 created: 2026-12-11
 updated: 2026-12-11
 owner: human
@@ -64,17 +64,17 @@ Playwright (`tests/e2e`, Desktop Chrome, needs `pnpm build`).
 - Test: `tests/ui/organisms/contacts/` (existing K4-4 test),
   `tests/logic/contacts/loadContactsPage.test.ts`, `tests/e2e/contacts-smoke.spec.ts`
 
-- [ ] **Step 1:** Update tests first: `loadContactsPage` no longer returns the
+- [x] **Step 1:** Update tests first: `loadContactsPage` no longer returns the
   `details` title/emailLabel/mailButtonLabel (`// spec: K2-1`); layout renders
   no `.contact-details` and no `.contact-layout__details` (`// spec: K2-1`);
   with a hand-off, desktop order in DOM/CSS puts the form first and the board
   second (`// spec: K4-4`). Run them: FAIL.
-- [ ] **Step 2:** Remove `ContactDetails` and its props/keys. Keep
+- [x] **Step 2:** Remove `ContactDetails` and its props/keys. Keep
   `callButtonLabel` (used by the form's submit row, `K2-6`). The layout is the
   form, plus the board on the right when a hand-off exists (≥ 960px,
   `CONTACTS_DESKTOP_MIN_WIDTH_PX`); mobile keeps the bar above the form
   (`K4-4`, #110). Without a hand-off the form is centred as `--form-only` today.
-- [ ] **Step 3:** Remove CSS rules for `.contact-details*` and the
+- [x] **Step 3:** Remove CSS rules for `.contact-details*` and the
   `details form` grid areas. Run the unit files and
   `pnpm exec playwright test tests/e2e/contacts-smoke.spec.ts`: PASS.
 
@@ -101,7 +101,7 @@ Playwright (`tests/e2e`, Desktop Chrome, needs `pnpm build`).
   drops `old`'s quantity. `cleanQuantitySelections` already removes a
   candidate without a quantity when it is not the `keepOptionId`.
 
-- [ ] **Step 1:** Unit tests in `answers.test.ts` (`// spec: C4.5-6`):
+- [x] **Step 1:** Unit tests in `answers.test.ts` (`// spec: C4.5-6`):
   `candidateKeepsOld` (A=12 selected, select B → selected `[A,B]`, A still 12);
   `candidateCommitReplacesOld` (then commit B=8 → selected `[B]`, no A
   quantity); `candidateLeftEmptyKeepsOld` (blur-clear B → selected `[A]`,
@@ -111,15 +111,15 @@ Playwright (`tests/e2e`, Desktop Chrome, needs `pnpm build`).
   `deselectOptionClears` for an exclusive and a multiple group.
   `// spec: C4.5-6` `summaryIgnoresCandidate`: summary lines and `area`
   measure for `[A=12, B empty]` equal those for `[A=12]`. Run: FAIL.
-- [ ] **Step 2:** Implement in `answers.ts`; the collapse happens on commit
+- [x] **Step 2:** Implement in `answers.ts`; the collapse happens on commit
   (the path `runQuantityBlurCommit` / Enter uses), not on each keystroke.
   `runSelect` must not drop the old card's raw text while it is kept.
-- [ ] **Step 3:** `QuantityCard.handleSurfaceClick`: when the card is selected
+- [x] **Step 3:** `QuantityCard.handleSurfaceClick`: when the card is selected
   and the click target is inside `.calculator-option__check`, call a new
   `onDeselect` prop (routed to `deselectOption`, also clearing
   `quantityStrings[option.id]`) instead of focusing the field. Visual state:
   both cards show selected while the candidate is open.
-- [ ] **Step 4:** E2E (interior `formatAndArea`, `tileFormat`): fill T03 = 12,
+- [x] **Step 4:** E2E (interior `formatAndArea`, `tileFormat`): fill T03 = 12,
   click T04, click outside → T03 still selected with 12; click T04, type 8,
   Enter → only T04 selected; click T04's check square → T04 deselected, field
   gone. Cite `C4.5-6`, `C4.5-7`. Run unit + e2e: PASS.
@@ -142,23 +142,23 @@ Playwright (`tests/e2e`, Desktop Chrome, needs `pnpm build`).
 - Produces: `resolvePrefillQuantity(option, measures): number | undefined`
   in `src/contracts/calculator/` (positive measure value or `undefined`).
 
-- [ ] **Step 1:** Tests `// spec: C4.5-8`: selecting P02 with area 24 gives
+- [x] **Step 1:** Tests `// spec: C4.5-8`: selecting P02 with area 24 gives
   quantity 24; with no area (or `unknownArea`) gives no quantity and the card
   stays selected with an empty field; an edited value 10 is kept; the summary
   line for P02 = 24 × unit price equals today's `quantityFrom` result for the
   same area. Content test: every substrate option is `kind: "quantity"` with
   `prefillFrom: "area"` (`// spec: C2-7`). Run: FAIL.
-- [ ] **Step 2:** Implement. The measure map from earlier steps is built in
+- [x] **Step 2:** Implement. The measure map from earlier steps is built in
   `summary.ts:975-1003`; reuse it, do not copy it (`C2-6`). Run: PASS.
 
 ### Task 4: Console error (#122)
 
 **Files:** found by the run. Helper: `tests/e2e/attachConsoleErrorCollector.ts`.
 
-- [ ] **Step 1:** After Tasks 1–3, `pnpm build`, then a Playwright run (mobile
+- [x] **Step 1:** After Tasks 1–3, `pnpm build`, then a Playwright run (mobile
   375×812 and desktop 1440×900) through every branch to the final screen, The
   Hook, then `<contacts>`. Record every console error/warning with URL and step.
-- [ ] **Step 2:** Fix the cause. If an existing e2e spec can assert zero
+- [x] **Step 2:** Fix the cause. If an existing e2e spec can assert zero
   console errors on that path with `attachConsoleErrorCollector`, extend it
   with the rule ID the path belongs to. If nothing reproduces, report that
   with the run log; do not invent a fix.
