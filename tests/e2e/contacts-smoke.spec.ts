@@ -20,7 +20,7 @@ async function submitValidContactForm(page: Page): Promise<void> {
 }
 
 const UNAVAILABLE_COPY =
-  "Приемът на запитвания онлайн все още не е активиран. Обадете се или пишете на посочения имейл.";
+  "Приемът на запитвания онлайн все още не е активиран. Моля, обадете се по телефона.";
 
 const CALC_HANDOFF_STORAGE_KEY = "calc:handoff";
 

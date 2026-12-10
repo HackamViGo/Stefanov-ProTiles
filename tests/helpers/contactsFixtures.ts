@@ -25,7 +25,7 @@ const contactsHandoffFixture = {
 
 /** submitUnavailableBg from content/contacts/contacts.json (K3-2). */
 export const submitUnavailableBgFixture =
-  "Приемът на запитвания онлайн все още не е активиран. Обадете се или пишете на посочения имейл.";
+  "Приемът на запитвания онлайн все още не е активиран. Моля, обадете се по телефона.";
 
 /** Full contacts.json root for parseContactsJson unit tests. */
 export const contactsJsonFixture = {
