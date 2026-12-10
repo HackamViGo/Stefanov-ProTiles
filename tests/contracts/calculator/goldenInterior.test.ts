@@ -272,6 +272,7 @@ const goldenScenarios: {
           group: substrateGroup,
           option: primer,
           prev: goldenEmptyStep(),
+          measures: { area: 12 },
         });
       })(),
     },

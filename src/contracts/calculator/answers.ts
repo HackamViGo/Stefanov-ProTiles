@@ -359,9 +359,45 @@ export function deselectOption(input: {
 }
 
 /**
+ * Resolves the starting field value of a quantity option (SPEC C4.5-8).
+ *
+ * @param option - Quantity option, possibly carrying `prefillFrom`.
+ * @param measures - Cross-step measures by id.
+ * @returns The positive measure value, or undefined when there is none.
+ */
+export function resolvePrefillQuantity(
+  option: BranchOption,
+  measures: Record<string, number>,
+): number | undefined {
+  if (option.prefillFrom === undefined) {
+    return undefined;
+  }
+  const value = measures[option.prefillFrom];
+  return value !== undefined && value > 0 ? value : undefined;
+}
+
+function withPrefilledQuantity(
+  answers: StepAnswers,
+  option: BranchOption,
+  measures: Record<string, number>,
+): StepAnswers {
+  if (answers.quantities[option.id] !== undefined) {
+    return answers;
+  }
+  const prefill = resolvePrefillQuantity(option, measures);
+  if (prefill === undefined) {
+    return answers;
+  }
+  return {
+    ...answers,
+    quantities: { ...answers.quantities, [option.id]: prefill },
+  };
+}
+
+/**
  * Applies one option click for exclusive or multiple groups.
  *
- * @param input - Group, all step groups, option, and previous answers (`group.mode` drives behavior).
+ * @param input - Group, all step groups, option, previous answers and the cross-step measures that feed `prefillFrom` (`group.mode` drives behavior).
  * @returns Updated step answers.
  */
 export function selectOption(input: {
@@ -369,6 +405,7 @@ export function selectOption(input: {
   group: BranchGroup;
   option: BranchOption;
   prev: StepAnswers;
+  measures?: Record<string, number>;
 }): StepAnswers {
   const { step, group, option, prev } = input;
   const finalizeInput = { groups: step.groups, prompt: step.prompt };
@@ -418,7 +455,11 @@ export function selectOption(input: {
     quantities,
     measures: registerMeasure(measures, option),
   };
-  return finalizeStepAnswers(finalizeInput, next, option.id);
+  return finalizeStepAnswers(
+    finalizeInput,
+    withPrefilledQuantity(next, option, input.measures ?? {}),
+    option.id,
+  );
 }
 
 /**

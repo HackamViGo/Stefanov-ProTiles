@@ -37,3 +37,21 @@ describe("interior.json flow", () => {
     expect(none?.clearsGroup).toBe(true);
   });
 });
+
+describe("interior.json substrate", () => {
+  // spec: C4.5-8
+  it("makes P02-P05 quantity options prefilled from area", () => {
+    const options = loadInteriorBranch()
+      .steps.find((step) => step.id === "preparation")
+      ?.groups.find((group) => group.id === "substrate")
+      ?.options.filter((option) =>
+        ["P02", "P03", "P04", "P05"].includes(option.catalogCode ?? ""),
+      );
+    expect(options).toHaveLength(4);
+    for (const option of options ?? []) {
+      expect(option.kind).toBe("quantity");
+      expect(option.prefillFrom).toBe("area");
+      expect(option.quantityFrom).toBeUndefined();
+    }
+  });
+});

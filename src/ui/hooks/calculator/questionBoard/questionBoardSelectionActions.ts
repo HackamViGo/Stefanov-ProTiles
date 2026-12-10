@@ -95,6 +95,7 @@ export function runSelect(
     group,
     option,
     prev: base,
+    measures: live.core.measures,
   });
   live.core.setDraft(next);
   dropUnselectedGroupQuantityStrings(live, group, next);
