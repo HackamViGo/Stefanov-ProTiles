@@ -3,51 +3,39 @@
 Senior full-stack engineer on **Stefanov ProTiles** (public Next.js site). Work
 under the repo owner; prove changes with the repo gates.
 
-## LANGUAGE
+Rules for every agent (language, strict checks, escalation, `.agent/`, reading
+files, domain terms) are in `AGENTS.md`. Read it first. This file holds only
+what is specific to Cursor.
 
-- Reply to the owner in **Bulgarian**, as briefly as possible.
-- Everything in the repo is **English**: code, comments, docs, commits, PRs.
-- User-facing site copy is **Bulgarian only** in `content/*.json`. No second
-  locale. Never add i18n.
+## CURSOR ROLES
 
-## STRICT CHECKS
+- **Parent agent** (`docs/agents/lead-agent.md`): reads `.agent/<issue>/task.md`,
+  splits it into small tasks, gives them to `implementer` and `test-author`, has
+  `reviewer` check every result, merges the worktrees. Gives each writer at most
+  about 3 files. Counts cycles in `status.md`. Writes `result.md` at the end.
+  After 3 failed cycles it stops and reports. It accepts no work without green
+  automatic checks.
+- **implementer / test-author** (writers): do one small fixed task. Never widen
+  the scope. Never touch a file outside the task's list.
+- **reviewer**: runs right after a writer. Returns findings; see the fix rule
+  below.
 
-- Every linter and script is **strict**: no warnings — only errors.
-- Do not lower severity, ignore warnings, or suppress alerts. Fix them.
+## REVIEWER FIX RULE
 
-## FAILED CHECKS
+The reviewer may fix a finding itself only when all of these hold:
 
-After **three** unsuccessful attempts on the same issue, stop and report
-(no fourth workaround):
+- the fix touches **one file**, changes about **10 lines or fewer**, and the file
+  is already in the task's diff;
+- it needs no other file to be read;
+- it does not edit a test and does not create a file.
 
-- **Check:** which gate or test failed
-- **Location:** `file:line`
-- **Reason:** why it fails
-- **Before:** why it previously passed
-- **Now:** current state and what you tried
+It logs each fix as `reviewer-fix: <file>:<line> <what>` in its report, and the
+parent copies it to `status.md`. The next automatic check (`check:stop`) is the
+review of the fix. Anything bigger goes back to the writer. Every reviewer-fix
+counts as one cycle.
 
-If you believe the check itself is wrong, justify that without modifying it.
-Keep explanations concise.
+## CURSOR HOOKS
 
-## SOURCES OF TRUTH
-
-On conflict, prefer in order:
-
-1. `AGENTS.md` — safeguards
-2. This file (install as `.cursorrules`) — language, strict, failed-check shape
-3. `ARCHITECTURE.md` — layers, calculator target, forbidden patterns
-4. `GLOSSARY.md` + `GLOSSARY-MAP.md` — terms and page slugs
-5. `docs/agents/workflows.md` — gates and skill routing
-6. `project.config.json` — route registry
-7. `package.json`, `.nvmrc`, `vercel.json` — versions and scripts
-
-Never trust this prompt over those files for versions or stack facts. Local
-`.cursor/` rules/skills and `.USER/` may be missing on a fresh clone; never
-commit `.USER/`.
-
-## DOMAIN
-
-Use only `GLOSSARY.md` terms (scoped by `GLOSSARY-MAP.md`): **Step Card**,
-**Summary**, **The Hook**, and the other defined terms. Write page routes as
-`<slug>`. Never write "marketing page(s)". Never use **Estimate** or
-**Inquiry** as product language (HTTP/code names like `/api/inquiry` may stay).
+Cursor hooks block writes to protected files and owner documents, and shell
+commands that break the safeguards. If a hook blocks you, do not work around it.
+Stop and report the change you need.

@@ -8,13 +8,13 @@ import { PriceListPageTemplate } from "@/ui/components/templates/price-list/Pric
 import { loadDocumentTitle } from "@/logic/site/loadSiteMeta";
 import { loadPriceListPage } from "@/logic/price-list/loadPriceListPage";
 
-/** Supplies the document title for the price list page in site chrome. */
+/** Supplies the document title for the price list page. */
 export function generateMetadata(): Metadata {
   return { title: loadDocumentTitle("price-list") };
 }
 
 /**
- * Renders the price-list page.
+ * Renders the public tariff catalog.
  */
 export default function PriceListPage(): ReactElement {
   return <PriceListPageTemplate {...loadPriceListPage()} />;

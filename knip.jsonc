@@ -1,12 +1,18 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["scripts/**/*.ts", "src/app/**/*.{ts,tsx}", "tests/**/*.test.ts"],
+  "entry": [
+    "scripts/**/*.{ts,mjs}",
+    "src/app/**/*.{ts,tsx}",
+    "tests/**/*.test.ts",
+  ],
   "project": [
-    "scripts/**/*.ts",
+    "scripts/**/*.{ts,mjs}",
+    "tests/**/*.{ts,tsx}",
     "src/**/*.{ts,tsx}",
     "src/**/*.css",
     "*.config.ts",
   ],
   "treatConfigHintsAsErrors": true,
+  "ignoreDependencies": [],
   "ignore": [],
 }

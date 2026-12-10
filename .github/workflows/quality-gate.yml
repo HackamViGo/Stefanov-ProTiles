@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 30
     env:
       CI: "true"
+      # Sample phone for the <contacts> call-button e2e (ADR-0019, #92).
+      NEXT_PUBLIC_CONTACT_PHONE: "0894235435"
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -39,7 +41,5 @@ jobs:
       - name: Install Playwright (Chromium)
         run: pnpm run test:e2e:install
 
-      - name: Quality gate (tier 2)
-        env:
-          CI: "true"
-        run: pnpm run check
+      - name: check
+        run: pnpm run check:ci

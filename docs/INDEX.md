@@ -4,7 +4,7 @@ id: docs-index
 title: "Documentation index"
 status: active
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 owner: human
 related:
   - ../ARCHITECTURE.md
@@ -26,11 +26,13 @@ related:
 
 **Reports:** repo-root `reports/` holds remediation / gate notes.
 
-## agents/
+**Plan:** [`PLAN.md`](../PLAN.md) at the repo root holds the goal and a
+checklist of what is left, by page.
 
-- [workflows.md](agents/workflows.md) — gates and skill routing.
-- [domain.md](agents/domain.md) — how agents consume `GLOSSARY.md` /
-  `GLOSSARY-MAP.md` and ADRs.
+## superpowers/
+
+- `specs/` and `plans/`: design documents and implementation plans written
+  by the Superpowers skills (ADR-0026).
 
 ## guides/
 
@@ -47,9 +49,10 @@ related:
 
 ## reference/
 
-- [calculator-contact-channels.md](reference/calculator-contact-channels.md)
-- [calculator-ui-inventory.md](reference/calculator-ui-inventory.md)
-  — Target Atomic Design inventory for the calculator UI.
+- [price-list-spec.md](reference/price-list-spec.md)
+- [contacts-spec.md](reference/contacts-spec.md)
+- [gates.md](reference/gates.md)
+- [backlog.md](reference/backlog.md)
 - [mobile-experience-technical.md](reference/mobile-experience-technical.md)
   — Mobile rules mapped to WCAG, heuristics, Motion, Next.js.
 

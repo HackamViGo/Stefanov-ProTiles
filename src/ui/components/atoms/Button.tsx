@@ -23,6 +23,9 @@ export function Button(props: {
   type?: "button" | "submit";
   onClick?: () => void;
   disabled?: boolean;
+  "aria-expanded"?: boolean;
+  target?: string;
+  rel?: string;
 }): ReactElement {
   const variant = props.variant ?? "primary";
   const variantClass =
@@ -46,7 +49,13 @@ export function Button(props: {
       );
     }
     return (
-      <a href={props.href} className={classes} {...cta}>
+      <a
+        href={props.href}
+        className={classes}
+        target={props.target}
+        rel={props.rel}
+        {...cta}
+      >
         {props.children}
       </a>
     );
@@ -57,6 +66,7 @@ export function Button(props: {
       className={classes}
       onClick={props.onClick}
       disabled={props.disabled === true}
+      aria-expanded={props["aria-expanded"]}
       {...cta}
     >
       {props.children}

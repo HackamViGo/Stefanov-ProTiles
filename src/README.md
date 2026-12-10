@@ -7,8 +7,8 @@
 - **Key files:** `app/` (routes + layout), `logic/` (loaders/parsers),
   `contracts/` (view models), `ui/` (components, hooks, CSS), `proxy.ts` (CSP
   nonce).
-- **Tests:** `pnpm run check` (tier 2 full gate: checks, build, e2e; also Husky
-  pre-commit / pre-push). Layer gates: `check:app-routes`,
-  `check:logic-layout`, `check:contracts-layout`.
+- **Tests:** `pnpm run check:commit` (Husky pre-commit), `pnpm run check:push`
+  (pre-push), `pnpm run check:ci` (CI). Import boundaries:
+  `pnpm run lint:cruise`.
 
 <!-- /brief -->

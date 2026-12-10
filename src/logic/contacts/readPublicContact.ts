@@ -1,5 +1,5 @@
 /**
- * @file public contact channels from environment.
+ * @file public contact channels from environment (K2-1).
  */
 
 /**

@@ -1,6 +1,2 @@
 #!/usr/bin/env sh
-# Refuse dirty unstaged/untracked trees, then run the fast static commit gate
-# (eslint, prettier, stylelint, tsc, knip, jscpd, cruise, …; no tests/build/e2e).
-# Pre-push and CI still run the full tier-2 `pnpm run check`.
-node scripts/check-hooks-untouched.mjs
-GIT_HOOK=pre-commit pnpm run check:pre-commit
+pnpm run check:commit

@@ -11,7 +11,7 @@ import type { ReactElement, ReactNode } from "react";
  * @returns Eyebrow, title, and optional lead for a page section.
  */
 export function SectionHeading(props: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   titleId?: string;
   children?: ReactNode;
@@ -20,7 +20,9 @@ export function SectionHeading(props: {
   const level = props.level ?? 2;
   return (
     <div className="section-heading">
-      <span className="eyebrow">{props.eyebrow}</span>
+      {props.eyebrow !== undefined ? (
+        <span className="eyebrow">{props.eyebrow}</span>
+      ) : null}
       {level === 1 ? (
         <h1 id={props.titleId}>{props.title}</h1>
       ) : (

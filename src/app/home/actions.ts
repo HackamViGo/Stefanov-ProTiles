@@ -1,5 +1,5 @@
 /**
- * @file server actions used by routes outside app/home/page.tsx.
+ * @file server actions used by app routes (e.g. not-found).
  */
 
 import { loadNotFoundPage } from "@/logic/site/loadNotFoundPage";

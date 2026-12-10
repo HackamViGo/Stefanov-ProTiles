@@ -1,24 +1,11 @@
 /**
- * @file parses calculator hand-off copy from contacts.json.
+ * @file parses calculator hand-off copy from contacts.json (K5-2).
  */
 
-import type { ContactsHandoffCopy } from "../../contracts/contacts/contactsHandoff";
-import type { PageHeroViewModel } from "../../contracts/site/pageHero";
+import type { ContactsHandoffCopy } from "../../contracts/contacts/contactsHandoffCopy";
 import { assertIsJsonRecord } from "../../contracts/shared/assertJsonRecord";
 import { assertNonEmptyString } from "../site/assertContentStrings";
-
-function parseHero(raw: unknown, path: string): PageHeroViewModel {
-  assertIsJsonRecord(raw, path);
-  const record = raw;
-  assertNonEmptyString(record["eyebrow"], `${path}.eyebrow`);
-  assertNonEmptyString(record["title"], `${path}.title`);
-  assertNonEmptyString(record["lead"], `${path}.lead`);
-  return {
-    eyebrow: record["eyebrow"],
-    title: record["title"],
-    lead: record["lead"],
-  };
-}
+import { parsePageHeroBlock } from "../shared/parsePagesData";
 
 function parseStep(
   raw: unknown,
@@ -55,6 +42,10 @@ export function parseContactsHandoffCopy(raw: unknown): ContactsHandoffCopy {
     "contacts.json handoff.detailsToggleBg",
   );
   assertNonEmptyString(
+    root["mobileDetailsToggleBg"],
+    "contacts.json handoff.mobileDetailsToggleBg",
+  );
+  assertNonEmptyString(
     root["changeLabelBg"],
     "contacts.json handoff.changeLabelBg",
   );
@@ -67,10 +58,11 @@ export function parseContactsHandoffCopy(raw: unknown): ContactsHandoffCopy {
     "contacts.json handoff.quickEstimateLabelBg",
   );
   return {
-    hero: parseHero(root["hero"], "contacts.json handoff.hero"),
+    hero: parsePageHeroBlock(root["hero"], "contacts.json handoff.hero"),
     badgeBg: root["badgeBg"],
     totalLabelBg: root["totalLabelBg"],
     detailsToggleBg: root["detailsToggleBg"],
+    mobileDetailsToggleBg: root["mobileDetailsToggleBg"],
     changeLabelBg: root["changeLabelBg"],
     serviceHintBg: root["serviceHintBg"],
     quickEstimateLabelBg: root["quickEstimateLabelBg"],

@@ -1,0 +1,44 @@
+/**
+ * @file Calculator hub and branch loaders (SPEC C1-2, C3-4).
+ */
+
+import { describe, expect, it } from "vitest";
+
+import { loadPricingCatalog } from "@/logic/pricing/loadPricingCatalog";
+import { loadCalculatorBranchPage } from "@/logic/calculator/loadCalculatorBranchPage";
+import { loadCalculatorHubPage } from "@/logic/calculator/loadCalculatorHubPage";
+
+import { loadBathroomBranch } from "../../content/loadCalculatorContent";
+
+describe("loadCalculatorHubPage", () => {
+  // spec: C1-2
+  it("reads tariff version through loadPricingCatalog", () => {
+    const shared = loadPricingCatalog();
+    const hub = loadCalculatorHubPage();
+    expect(hub.tariffVersion).toBe(shared.tariffVersion);
+    expect(hub.page.categories).toHaveLength(4);
+  });
+});
+
+describe("loadCalculatorBranchPage", () => {
+  // spec: C1-2
+  it("reuses the shared catalog loader for branch workspaces", () => {
+    const shared = loadPricingCatalog();
+    const page = loadCalculatorBranchPage("bathroom");
+    expect(page.tariffVersion).toBe(shared.tariffVersion);
+    expect(Object.keys(page.catalogIndex).length).toBeGreaterThan(0);
+    expect(page.labels.catalog.quantityTimesSeparator.length).toBeGreaterThan(
+      0,
+    );
+    expect(page.branch.id).toBe("bathroom");
+    expect(page.branch.finalBg.titleBg.length).toBeGreaterThan(0);
+  });
+
+  // spec: C3-4
+  it("sets step totals from the branch JSON step list", () => {
+    const committed = loadBathroomBranch();
+    const page = loadCalculatorBranchPage("bathroom");
+    expect(page.branch.steps.length).toBe(committed.steps.length);
+    expect(page.workspace.steps).toHaveLength(committed.steps.length);
+  });
+});

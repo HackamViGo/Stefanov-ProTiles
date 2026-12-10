@@ -13,6 +13,5 @@
   existing key shapes when adding fields.
 - **Incident:** inquiry delivery failures invisible to visitor/owner →
   `mapInquiryFormErrorMessage` + `logInquiryServerEvent` (kb:15ccde98-232c-4df4-b85e-ec381f461d58)
-- **Tests:** `pnpm run check:logic-layout`, `pnpm exec vitest run tests/logic`,
-  `pnpm run audit:localize`. Coverage floor 75% is `pnpm run test:coverage` then
-  `pnpm run check:coverage-floor`.
+- **Tests:** `pnpm exec vitest run tests/logic`, `pnpm run test:coverage`
+  (pricing paths in `vitest.config.ts`), `pnpm dev` after JSON edits.

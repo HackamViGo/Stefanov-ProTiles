@@ -4,14 +4,13 @@ id: decisions
 title: "Decisions"
 status: active
 created: 2026-11-04
-updated: 2026-11-25
+updated: 2026-12-08
 owner: human
 applies_to: ["docs/adrs/**"]
 related:
   - ../templates/decision.md
   - ../schemas/decision.schema.yaml
   - ../adrs/ADR-0006-knowledge-memory-protocol.md
-  - eslint-size-limits.md
   - naming.md
 ---
 
@@ -31,8 +30,26 @@ ADR index (`docs/adrs/`):
 
 - [ADR-0006-knowledge-memory-protocol.md](../adrs/ADR-0006-knowledge-memory-protocol.md)
   — knowledge-memory protocol, Incident/Trap README lines, confidence (**active**).
+- [ADR-0007](../adrs/ADR-0007-hub-and-json-driven-branches.md): Calculator is a
+  hub plus four JSON-driven branch pages.
+- [ADR-0008](../adrs/ADR-0008-exterior-one-json-path-field.md): Exterior branch
+  is one JSON with a path field.
+- [ADR-0009](../adrs/ADR-0009-save-answers-on-advance.md): Answers are saved
+  when the visitor advances.
+- [ADR-0010](../adrs/ADR-0010-catalog-price-times-multiplier.md): One price
+  rule: catalog price times multiplier.
+- [ADR-0011](../adrs/ADR-0011-deep-links-not-a-server-route.md): Deep links
+  instead of a server route for delivery.
+- [ADR-0012](../adrs/ADR-0012-two-hooks-six-helper-files.md): Two hooks, six
+  helper files, one hook call in the template.
+- [ADR-0013](../adrs/ADR-0013-stock-gates-and-few-custom-checks.md): Gates are
+  stock tools plus a few small custom checks.
+- [ADR-0014](../adrs/ADR-0014-deviations-need-an-inline-reason.md): Deviations
+  need an inline reason and gate files are protected.
+- [ADR-0026](../adrs/ADR-0026-superpowers-replaces-orchestrated-workflow.md):
+  Superpowers skills replace the orchestrated issue workflow.
 
 Deprecated (historical only):
-[docs/adrs/archive/](../adrs/archive/) — ADR-0001…0005. Do not use as sources of
+[docs/adrs/archive/](../adrs/archive/). Do not use as sources of
 truth; current layer rules are in [ARCHITECTURE.md](../../ARCHITECTURE.md).
-Size caps: [eslint-size-limits.md](eslint-size-limits.md).
+What the calculator does is in [SPEC.md](../../SPEC.md).

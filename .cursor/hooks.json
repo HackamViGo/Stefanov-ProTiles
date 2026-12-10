@@ -1,82 +1,29 @@
 {
   "version": 1,
   "hooks": {
+    "sessionStart": [
+      { "command": "node .cursor/hooks/session-start.mjs", "timeout": 10 }
+    ],
     "beforeShellExecution": [
       {
-        "command": ".cursor/hooks/ship-git-guard.sh",
+        "command": "node .cursor/hooks/guard-shell.mjs",
+        "timeout": 10,
         "failClosed": true
-      },
-      {
-        "command": ".cursor/hooks/agent-user-secrets-guard.sh beforeShellExecution",
-        "failClosed": true
-      }
-    ],
-    "sessionStart": [
-      {
-        "command": ".cursor/hooks/agent-session-start.sh"
       }
     ],
     "preToolUse": [
       {
-        "command": ".cursor/hooks/agent-user-secrets-guard.sh preToolUse",
+        "command": "node .cursor/hooks/guard-paths.mjs",
+        "matcher": "Write|Delete|StrReplace|Edit",
+        "timeout": 10,
         "failClosed": true
-      },
-      {
-        "command": ".cursor/hooks/agent-safeguard-guard.sh",
-        "failClosed": true
-      }
-    ],
-    "beforeReadFile": [
-      {
-        "command": ".cursor/hooks/agent-user-secrets-guard.sh beforeReadFile",
-        "failClosed": true
-      }
-    ],
-    "beforeMCPExecution": [
-      {
-        "command": ".cursor/hooks/agent-user-secrets-guard.sh beforeMCPExecution",
-        "failClosed": true
-      }
-    ],
-    "postToolUseFailure": [
-      {
-        "command": ".cursor/hooks/agent-shell-scripts-track.sh",
-        "matcher": "Shell"
-      }
-    ],
-    "subagentStop": [
-      {
-        "command": ".cursor/hooks/agent-subagent-stop.sh"
-      }
-    ],
-    "postToolUse": [
-      {
-        "command": ".cursor/hooks/agent-shell-scripts-track.sh",
-        "matcher": "Shell"
-      },
-      {
-        "command": ".cursor/hooks/agent-track-edits.sh",
-        "matcher": "Write|StrReplace|ApplyPatch|EditNotebook|Edit"
-      },
-      {
-        "command": ".cursor/hooks/agent-ui-levels.sh",
-        "matcher": "Write|StrReplace|ApplyPatch|EditNotebook|Edit"
-      },
-      {
-        "command": ".cursor/hooks/agent-readme-inject.sh",
-        "matcher": "Read|Grep|Write|StrReplace"
-      },
-      {
-        "command": ".cursor/hooks/agent-mcp-flag.sh",
-        "matcher": "MCP:search_knowledge|MCP:save_learning|MCP:update_learning"
       }
     ],
     "stop": [
       {
-        "command": ".cursor/hooks/agent-stop.sh",
-        "loop_limit": 1,
-        "timeout": 900,
-        "failClosed": true
+        "command": "node .cursor/hooks/stop-check.mjs",
+        "timeout": 120,
+        "loop_limit": 3
       }
     ]
   }

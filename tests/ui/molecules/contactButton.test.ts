@@ -1,0 +1,49 @@
+/**
+ * @file ContactButton static markup (K2-4, K2-5, C9.3-5).
+ */
+
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { ContactButton } from "@/ui/components/molecules/ContactButton";
+
+describe("ContactButton", () => {
+  // spec: C9.3-5
+  it("renders nothing for call kind without a phone value", () => {
+    const html = renderToStaticMarkup(
+      createElement(ContactButton, {
+        kind: "call",
+        label: "Обадете се",
+      }),
+    );
+    expect(html).toBe("");
+  });
+
+  // spec: K2-4
+  it("renders desktop call control without a tel href", () => {
+    const html = renderToStaticMarkup(
+      createElement(ContactButton, {
+        kind: "call",
+        label: "Обадете се",
+        phone: "0894235435",
+      }),
+    );
+    expect(html).toContain("contact-button");
+    expect(html).toContain("Обадете се");
+    expect(html).not.toContain('href="tel:');
+  });
+
+  // spec: K2-5
+  it("renders desktop mail action with Gmail compose", () => {
+    const html = renderToStaticMarkup(
+      createElement(ContactButton, {
+        kind: "mail",
+        label: "Пишете ни",
+        email: "owner@example.com",
+      }),
+    );
+    expect(html).toContain("Пишете ни");
+    expect(html).toContain("mail.google.com");
+    expect(html).toContain("owner%40example.com");
+  });
+});

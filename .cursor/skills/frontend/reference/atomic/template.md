@@ -5,12 +5,14 @@ Page skeleton. Only arranges organisms (and molecules/atoms when needed). No rea
 ## What it is
 
 - Serving plan: “header, hero, 3 sections, footer” — not the actual dishes.
-- No `useState`, no hooks, no business conditions, no data formatting.
+- No `useState`, no hooks, no business conditions, no data formatting. One
+  exception: `BranchTemplate` calls `useQuestionBoard` once and passes slices
+  down as props (`SPEC.md` `C3-8`).
 - Reads like a menu of blocks.
 
 ## Examples
 
-`HomePageTemplate`, `ServicesPageTemplate`, `ContactsPageTemplate`, `SiteShellTemplate`.
+`HomePageTemplate`, `ServicesPageTemplate`, `PickerTemplate`, `BranchTemplate`.
 
 ## Test
 
@@ -30,12 +32,12 @@ If it has `.map()`, heavy `if (data.x)`, submit, or state → that work belongs 
 
 | You see                          | Means                                           |
 | -------------------------------- | ----------------------------------------------- |
-| `useState` / `useEffect` / hook  | Not a template                                  |
+| `useState` / `useEffect` / hook  | Not a template (except `C3-8`)                  |
 | Real copy in the file            | Data leaked                                     |
 | `if` / `.map()` on business data | Organism work                                   |
 | Import from `src/logic`          | Page calls loader; template only receives props |
 
 ## Where
 
-`src/ui/components/templates/`. Imports: `ARCHITECTURE.md`. Size:
-`docs/standards/eslint-size-limits.md`.
+`src/ui/components/templates/`. Imports: `ARCHITECTURE.md`. Function limits:
+`docs/reference/gates.md` section 3.

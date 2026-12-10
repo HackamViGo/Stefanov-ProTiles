@@ -20,7 +20,7 @@ related:
 
 Layer and import rules live in
 [ARCHITECTURE.md](../../ARCHITECTURE.md). Size caps:
-[eslint-size-limits.md](../standards/eslint-size-limits.md). Folders live in
+`eslint.config.mjs`. Folders live in
 [ARCHITECTURE.md](../../ARCHITECTURE.md). Look and the component inventory live
 in [DESIGN-SYSTEM.md](../../DESIGN-SYSTEM.md). Image files live in
 [images-and-media.md](images-and-media.md). With a local `.cursor/` tree, UI
@@ -30,17 +30,17 @@ Authoritative repo rules supersede generic framework blogs when they conflict.
 Product code and this doc are English. Bulgarian copy lives only in
 `content/*.json`.
 
-| Question                             | Read                                                        |
-| ------------------------------------ | ----------------------------------------------------------- |
-| Which column or import               | [ARCHITECTURE.md](../../ARCHITECTURE.md)                    |
-| Size / complexity / jscpd caps       | [eslint-size-limits.md](../standards/eslint-size-limits.md) |
-| Which folder                         | [ARCHITECTURE.md](../../ARCHITECTURE.md)                    |
-| How it looks, which component exists | [DESIGN-SYSTEM.md](../../DESIGN-SYSTEM.md)                  |
-| Token tiers and names                | `.cursor/skills/frontend/reference/tokens.md`               |
-| Where a new component file goes      | `.cursor/skills/frontend/reference/atomic/`                 |
-| How to write or audit UI             | `.cursor/skills/frontend/reference/workflows/`              |
-| Image paths and AVIF                 | [images-and-media.md](images-and-media.md)                  |
-| Hooks placement                      | [ARCHITECTURE.md](../../ARCHITECTURE.md)                    |
+| Question                             | Read                                           |
+| ------------------------------------ | ---------------------------------------------- |
+| Which column or import               | [ARCHITECTURE.md](../../ARCHITECTURE.md)       |
+| Size / complexity / jscpd caps       | `eslint.config.mjs`                            |
+| Which folder                         | [ARCHITECTURE.md](../../ARCHITECTURE.md)       |
+| How it looks, which component exists | [DESIGN-SYSTEM.md](../../DESIGN-SYSTEM.md)     |
+| Token tiers and names                | `.cursor/skills/frontend/reference/tokens.md`  |
+| Where a new component file goes      | `.cursor/skills/frontend/reference/atomic/`    |
+| How to write or audit UI             | `.cursor/skills/frontend/reference/workflows/` |
+| Image paths and AVIF                 | [images-and-media.md](images-and-media.md)     |
+| Hooks placement                      | [ARCHITECTURE.md](../../ARCHITECTURE.md)       |
 
 What follows is the part those documents do not cover.
 

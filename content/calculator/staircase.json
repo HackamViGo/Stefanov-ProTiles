@@ -1,19 +1,32 @@
 {
+  "backLabelBg": "Назад",
+  "nextLabelBg": "Продължи",
+  "chooseToContinueBg": "Изберете вариант, за да продължите.",
+  "offerJumpLabelBg": "Към обобщението",
+  "stepProgressAnnounceBg": "Стъпка {current} от {total}",
+  "quantityErrorBg": "Въведете число от {min} до {max}.",
+  "offerBarJumpLabelBg": "Към обобщението ↓",
+  "offerBarEmptyTotalBg": "Няма избор",
+  "noCountingTotalBg": "Цената се уточнява при оглед",
+  "offerMoreLinesSuffixBg": "+{count} още",
+  "finalLayout": {
+    "readyBadgeBg": "Калкулацията е готова",
+    "includedToggleBg": "Какво включва ({count})",
+    "afterToggleBg": "Обсъждаме при оглед ({count})"
+  },
   "id": "staircase",
   "titleBg": "Калкулатор — Стълбище",
   "finalBg": {
-    "titleBg": "Вашата ориентировъчна оферта",
+    "titleBg": "Вашата ориентировъчна цена",
     "inquiryCtaBg": "Изпрати запитване с тази калкулация",
     "offerTitleBg": "Обобщение",
     "emptyOfferBg": "Изберете опции, за да видите цената",
     "includedGroupBg": "Включено в сумата",
-    "afterVisitGroupBg": "След оглед / оферта",
-    "totalLabelBg": "Ориентировъчен труд",
-    "disclaimerBg": "Само труд · от-цени · финална оферта след безплатен оглед.",
+    "afterVisitGroupBg": "След оглед",
+    "totalLabelBg": "Ориентировъчна цена",
+    "disclaimerBg": "Цената е ориентировъчна и не е гарантирана. Само труд, без материали. Точната цена се договаря при оглед на място.",
     "restartBg": "Нова калкулация",
-    "eyebrowBg": "Стълбище",
-    "photosHintBg": "Прикачи снимки на обекта",
-    "priorityOfferBg": "Приоритетен преглед: Благодарим ви, че отделихте време — заявката ви се разглежда с приоритет."
+    "eyebrowBg": "Стълбище"
   },
   "steps": [
     {
@@ -30,14 +43,12 @@
             {
               "id": "tile",
               "kind": "choice",
-              "titleBg": "Плочки / гранитогрес",
               "catalogCode": "D13",
               "quantityFrom": "treadCount"
             },
             {
               "id": "stone",
               "kind": "choice",
-              "titleBg": "Естествен камък",
               "catalogCode": "D16",
               "quantityFrom": "treadCount"
             }
@@ -48,7 +59,7 @@
     {
       "id": "dimensions",
       "questionBg": "Колко стъпала и каква ширина?",
-      "hintBg": "Меню формати — Q12.",
+      "hintBg": "Цената е за 1 м стъпало. Стъпало под 1 м се смята като 1 м.",
       "advance": "manual",
       "requiredGroups": [],
       "nudgeGroups": [
@@ -61,7 +72,6 @@
           "promptBg": "Изберете тип на стълбата"
         }
       ],
-      "nextHintBg": "Попълнете размерите и изберете форма.",
       "groups": [
         {
           "id": "measures",
@@ -94,20 +104,19 @@
             {
               "id": "straight",
               "kind": "choice",
-              "titleBg": "Права (+0 %)",
-              "quantityFrom": "treadCount"
+              "titleBg": "Права (+0 %)"
             },
             {
               "id": "curved",
               "kind": "choice",
               "titleBg": "Извита (+20 %)",
-              "quantityFrom": "treadCount"
+              "surchargePercent": 20
             },
             {
               "id": "spiral",
               "kind": "choice",
               "titleBg": "Винтова (+40 %)",
-              "quantityFrom": "treadCount"
+              "surchargePercent": 40
             }
           ]
         }
@@ -122,7 +131,6 @@
     {
       "id": "preparation",
       "questionBg": "Подготовка на основата",
-      "hintBg": "Попъп за отпадъци — Q5.",
       "advance": "manual",
       "requiredGroups": [],
       "groups": [
@@ -133,20 +141,17 @@
           "options": [
             {
               "id": "primerP02",
-              "kind": "toggle",
-              "titleBg": "Грундиране",
+              "kind": "choice",
               "catalogCode": "P02"
             },
             {
               "id": "cleanP03",
-              "kind": "toggle",
-              "titleBg": "Шлайфане",
+              "kind": "choice",
               "catalogCode": "P03"
             },
             {
               "id": "demolishR02",
               "kind": "quantity",
-              "titleBg": "Демонтаж под",
               "catalogCode": "R02",
               "unit": "m2"
             }
@@ -157,7 +162,6 @@
     {
       "id": "finishing",
       "questionBg": "Цокъл и обработка",
-      "hintBg": "Перваз и дължина на цокъл — Q12. Формула стъпала — Q17b.",
       "advance": "manual",
       "requiredGroups": [],
       "groups": [
@@ -169,28 +173,24 @@
             {
               "id": "plinthD17",
               "kind": "quantity",
-              "titleBg": "Плосък, готов",
               "catalogCode": "D17",
               "unit": "linear_m"
             },
             {
               "id": "plinthD18",
               "kind": "quantity",
-              "titleBg": "Плосък, рязане",
               "catalogCode": "D18",
               "unit": "linear_m"
             },
             {
               "id": "plinthD19",
               "kind": "quantity",
-              "titleBg": "Фацет, готов",
               "catalogCode": "D19",
               "unit": "linear_m"
             },
             {
               "id": "plinthD20",
               "kind": "quantity",
-              "titleBg": "Фацет, рязане",
               "catalogCode": "D20",
               "unit": "linear_m"
             }
@@ -203,14 +203,12 @@
           "options": [
             {
               "id": "impregnateF07",
-              "kind": "toggle",
-              "titleBg": "Импрегниране (камък)",
+              "kind": "choice",
               "catalogCode": "F07"
             },
             {
               "id": "siliconeF03",
               "kind": "quantity",
-              "titleBg": "Силикониране",
               "catalogCode": "F03",
               "unit": "linear_m"
             }

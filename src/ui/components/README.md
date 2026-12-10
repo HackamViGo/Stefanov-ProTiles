@@ -6,6 +6,6 @@
   template → organism → molecule → atom.
 - **Key files:** `atoms/`, `molecules/` (incl. `molecules/calculator/`),
   `organisms/<site|shared|slug>/`, `templates/<site|slug>/`.
-- **Tests:** `pnpm run check:template-routes`, `pnpm exec vitest run tests/ui`.
+- **Tests:** `pnpm run lint:cruise`, `pnpm exec vitest run tests/ui`.
 
 <!-- /brief -->

@@ -29,17 +29,13 @@ The inquiry form on `/contacts` requires a consent checkbox; link copy to
 Copy [`.env.example`](../../.env.example) to **`.env.local`** for development
 ([setup.md](../runbooks/setup.md)). Never commit real values.
 
-| Variable                    | Classification          | Treat as secret?                  | In client bundle?                             |
-| --------------------------- | ----------------------- | --------------------------------- | --------------------------------------------- |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Public contact display  | No (business contact)             | Yes — embedded at build time                  |
-| `NEXT_PUBLIC_CONTACT_PHONE` | Public contact display  | No (business contact)             | Yes                                           |
-| `INQUIRY_WEBHOOK_URL`       | Server-only integration | **Yes** — URL often embeds tokens | No — read only in Logic (`processInquiry.ts`) |
+| Variable                    | Classification         | Treat as secret?      | In client bundle?            |
+| --------------------------- | ---------------------- | --------------------- | ---------------------------- |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Public contact display | No (business contact) | Yes — embedded at build time |
+| `NEXT_PUBLIC_CONTACT_PHONE` | Public contact display | No (business contact) | Yes                          |
 
-**Missing values:** empty public contact vars hide the corresponding row on
-`/contacts`. Missing or empty `INQUIRY_WEBHOOK_URL` yields API **503**
-`not_configured`. When set, the API validates the body and **POST**s JSON to the
-webhook over **https**; failed delivery yields **502** `delivery_failed` or
-**504** `delivery_timeout`.
+**Missing values:** empty public contact vars hide the corresponding channel on
+`/contacts`. The Hook form in step 3 does not read webhook env vars.
 
 Types for app keys: [`src/env.d.ts`](../../src/env.d.ts). Tooling env (test
 registry, TSDoc check overrides) lives in [testing.md](testing.md) and is not

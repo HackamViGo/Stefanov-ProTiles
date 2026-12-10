@@ -1,19 +1,32 @@
 {
   "id": "bathroom",
   "titleBg": "Калкулатор — Баня",
+  "backLabelBg": "Назад",
+  "nextLabelBg": "Продължи",
+  "chooseToContinueBg": "Изберете вариант, за да продължите.",
+  "offerJumpLabelBg": "Към обобщението",
+  "stepProgressAnnounceBg": "Стъпка {current} от {total}",
+  "quantityErrorBg": "Въведете число от {min} до {max}.",
+  "offerBarJumpLabelBg": "Към обобщението ↓",
+  "offerBarEmptyTotalBg": "Няма избор",
+  "noCountingTotalBg": "Цената се уточнява при оглед",
+  "offerMoreLinesSuffixBg": "+{count} още",
+  "finalLayout": {
+    "readyBadgeBg": "Калкулацията е готова",
+    "includedToggleBg": "Какво включва ({count})",
+    "afterToggleBg": "Обсъждаме при оглед ({count})"
+  },
   "finalBg": {
-    "titleBg": "Вашата ориентировъчна оферта",
+    "titleBg": "Вашата ориентировъчна цена",
     "inquiryCtaBg": "Изпрати запитване с тази калкулация",
     "offerTitleBg": "Обобщение",
     "emptyOfferBg": "Изберете опции, за да видите цената",
     "includedGroupBg": "Включено в сумата",
-    "afterVisitGroupBg": "След оглед / оферта",
-    "totalLabelBg": "Ориентировъчен труд",
-    "disclaimerBg": "Само труд · от-цени · финална оферта след безплатен оглед.",
+    "afterVisitGroupBg": "След оглед",
+    "totalLabelBg": "Ориентировъчна цена",
+    "disclaimerBg": "Цената е ориентировъчна и не е гарантирана. Само труд, без материали. Точната цена се договаря при оглед на място.",
     "restartBg": "Нова калкулация",
-    "eyebrowBg": "Баня",
-    "photosHintBg": "Прикачи снимки на обекта",
-    "priorityOfferBg": "Приоритетен преглед: Благодарим ви, че отделихте време — заявката ви се разглежда с приоритет."
+    "eyebrowBg": "Баня"
   },
   "steps": [
     {
@@ -21,17 +34,17 @@
       "questionBg": "Каква е разгърнатата площ на банята?",
       "hintBg": "Изберете, за да продължите.",
       "advance": "auto",
-      "requiredGroups": [],
+      "requiredGroups": ["developedBand"],
       "groups": [
         {
           "id": "developedBand",
           "mode": "exclusive",
+          "basePackage": true,
           "options": [
             {
               "id": "bandSmall",
               "kind": "choice",
-              "titleBg": "Малка",
-              "descriptionBg": "до 15 m²",
+              "descriptionBg": "до 15 м²",
               "catalogCode": "B01",
               "measureId": "area",
               "measureValue": 15
@@ -39,8 +52,7 @@
             {
               "id": "bandMedium",
               "kind": "choice",
-              "titleBg": "Стандартна",
-              "descriptionBg": "до 25 m²",
+              "descriptionBg": "до 25 м²",
               "catalogCode": "B06",
               "measureId": "area",
               "measureValue": 25
@@ -48,8 +60,7 @@
             {
               "id": "bandLarge",
               "kind": "choice",
-              "titleBg": "Голяма",
-              "descriptionBg": "до 40 m²",
+              "descriptionBg": "до 40 м²",
               "catalogCode": "B08",
               "measureId": "area",
               "measureValue": 40
@@ -57,7 +68,6 @@
             {
               "id": "bandOther",
               "kind": "choice",
-              "titleBg": "Друго",
               "descriptionBg": "Друга площ — по оглед",
               "catalogCode": "B07",
               "routesToFinal": true
@@ -86,27 +96,24 @@
             {
               "id": "demolishWalls",
               "kind": "quantity",
-              "titleBg": "Демонтаж на стенни плочки",
               "catalogCode": "R01",
               "unit": "m2"
             },
             {
               "id": "demolishFloor",
               "kind": "quantity",
-              "titleBg": "Демонтаж на подови плочки",
               "catalogCode": "R02",
               "unit": "m2"
             },
             {
               "id": "demolishScreed",
               "kind": "quantity",
-              "titleBg": "Къртене на стара замазка до 5 см",
               "catalogCode": "R03",
               "unit": "m2"
             },
             {
               "id": "demolitionNone",
-              "kind": "toggle",
+              "kind": "choice",
               "titleBg": "Няма нужда от къртене",
               "clearsGroup": true
             }
@@ -122,7 +129,7 @@
       "prompt": {
         "id": "debris",
         "titleBg": "Да включим ли извозване на отпадъка?",
-        "bodyBg": "При къртене обикновено остава строителен отпадък. При „Да“ добавяме отделна позиция в офертата за извозване и такси за депо — с индивидуална стойност след уточнение.",
+        "bodyBg": "При къртене обикновено остава строителен отпадък. При „Да“ добавяме отделна позиция в обобщението за извозване и такси за депо — с индивидуална стойност след уточнение.",
         "yesBg": "Да",
         "noBg": "Не",
         "showWhen": "anyPositiveQuantity",
@@ -136,7 +143,6 @@
       "hintBg": "Изберете формат и фуга.",
       "advance": "manual",
       "requiredGroups": ["tileFormat"],
-      "nextHintBg": "Изберете формат на плочките, за да продължите.",
       "groups": [
         {
           "id": "tileFormat",
@@ -153,7 +159,6 @@
             {
               "id": "format60x120",
               "kind": "choice",
-              "titleBg": "Гранитогрес 60×120 см",
               "catalogCode": "T04",
               "baseCatalogCode": "T01",
               "quantityFrom": "area"
@@ -161,7 +166,6 @@
             {
               "id": "format120x120",
               "kind": "choice",
-              "titleBg": "Гранитогрес 120×120 см",
               "catalogCode": "T05",
               "baseCatalogCode": "T01",
               "quantityFrom": "area"
@@ -169,15 +173,11 @@
             {
               "id": "formatLarge",
               "kind": "choice",
-              "titleBg": "Голям формат",
-              "descriptionBg": "120×240/260 см",
               "catalogCode": "T06"
             },
             {
               "id": "formatXxl",
               "kind": "choice",
-              "titleBg": "XXL",
-              "descriptionBg": "Над 120×260 см",
               "catalogCode": "T07"
             }
           ]
@@ -196,7 +196,6 @@
             {
               "id": "groutEpoxy",
               "kind": "choice",
-              "titleBg": "Епоксидна/реактивна фуга",
               "descriptionBg": "На номиналната площ от лентата",
               "catalogCode": "F02",
               "quantityFrom": "area"
@@ -220,42 +219,36 @@
             {
               "id": "wcStructure",
               "kind": "quantity",
-              "titleBg": "Кутия за WC структура",
               "catalogCode": "P12",
               "unit": "item"
             },
             {
               "id": "fullCladding",
               "kind": "quantity",
-              "titleBg": "Цялостна обшивка с ГК",
               "catalogCode": "P13",
               "unit": "m2"
             },
             {
               "id": "niche",
               "kind": "quantity",
-              "titleBg": "Стандартна ниша с лайсни",
               "catalogCode": "D07",
               "unit": "item"
             },
             {
               "id": "mitre",
               "kind": "quantity",
-              "titleBg": "Герунг 45°",
               "catalogCode": "D01",
               "unit": "linear_m"
             },
             {
               "id": "windowReveal",
               "kind": "quantity",
-              "titleBg": "Обръщане на прозорец/врата",
               "catalogCode": "D09",
               "unit": "linear_m"
             },
             {
               "id": "suspendedCeiling",
-              "kind": "toggle",
-              "titleBg": "Окачен таван в баня",
+              "kind": "choice",
               "catalogCode": "P14"
             }
           ]
@@ -267,26 +260,22 @@
           "options": [
             {
               "id": "nonStandardDetails",
-              "kind": "toggle",
-              "titleBg": "Нестандартни детайли към баня",
+              "kind": "choice",
               "catalogCode": "B03"
             },
             {
               "id": "expensiveTiles",
-              "kind": "toggle",
-              "titleBg": "Особено скъпи/деликатни плочи",
+              "kind": "choice",
               "catalogCode": "B04"
             },
             {
               "id": "nonStandardScope",
-              "kind": "toggle",
-              "titleBg": "Нестандартен или силно усложнен обхват",
+              "kind": "choice",
               "catalogCode": "B05"
             },
             {
               "id": "difficultAccess",
-              "kind": "toggle",
-              "titleBg": "Работа при силно усложнен достъп/геометрия",
+              "kind": "choice",
               "catalogCode": "E05"
             }
           ]

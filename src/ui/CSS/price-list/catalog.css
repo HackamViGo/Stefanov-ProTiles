@@ -1,0 +1,123 @@
+/* —— Price list catalog (P2-3 mobile cards) —— */
+.price-list-catalog {
+  display: grid;
+  gap: var(--space-7);
+  padding-block: var(--space-6) var(--space-7);
+}
+
+.price-list-section .muted-note {
+  margin-top: var(--space-5);
+}
+
+.price-list-table {
+  margin-top: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+@media (width > 750px) {
+  .price-list-table__head.sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    border: 0;
+  }
+}
+
+.price-list-table__header-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  align-items: center;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.price-list-table__header:last-child {
+  text-align: right;
+}
+
+.price-list-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  align-items: center;
+  font-size: var(--text-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.price-list-row:last-child {
+  border-bottom: 0;
+}
+
+.price-list-row__name {
+  font-weight: 500;
+}
+
+.price-list-row__price-cell {
+  text-align: right;
+}
+
+.price-list-row__price {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-list-row__price--label {
+  flex-direction: column;
+  align-items: flex-end;
+  white-space: normal;
+}
+
+.price-list-row__catalog-label {
+  font-weight: 600;
+}
+
+@media (width <= 750px) {
+  .price-list-table {
+    border: 0;
+    background: transparent;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .price-list-table__body {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .price-list-row {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  .price-list-row__price-cell {
+    text-align: left;
+  }
+
+  .price-list-row__price {
+    justify-content: flex-start;
+  }
+
+  .price-list-row__price--label {
+    align-items: flex-start;
+  }
+}

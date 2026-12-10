@@ -1,39 +1,42 @@
 /**
- * @file price-list page view model shared by Logic and templates.
+ * @file price list page view model types.
  */
 
+import type { BuiltPriceLabel } from "../pricing/buildPriceLabel";
 import type { PageHeroViewModel } from "../site/pageHero";
 
-/** One catalog section block on the price-list page. */
-export type PriceListBlockView = {
-  /** Block discriminator; always `section` on the price-list page. */
-  kind: "section";
-  /** Section payload for one catalog table. */
-  section: {
-    /** Section id. */
-    id: string;
-    /** Section heading in Bulgarian. */
-    labelBg: string;
-    /** Rows in the section table. */
-    items: {
-      /** Stable catalog code. */
-      code: string;
-      /** Bulgarian service title. */
-      titleBg: string;
-      /** Formatted labor price label. */
-      priceLabel: string;
-    }[];
-  };
+/** Price column content for one catalog row on the price list. */
+type PriceListCell = BuiltPriceLabel;
+
+/** One name and price cell on the price list. */
+export type PriceListRowViewModel = {
+  /** Catalog `titleBg`. */
+  titleBg: string;
+  /** Formatted price, badge, or catalog override label. */
+  price: PriceListCell;
 };
 
-/** Props for the price-list route template. */
+/** Section block with a heading and rows. */
+export type PriceListSectionViewModel = {
+  /** Catalog section id. */
+  sectionId: string;
+  /** Localized section title. */
+  title: string;
+  /** Public rows in this section. */
+  rows: PriceListRowViewModel[];
+};
+
+/** Props for the price list template. */
 export type PriceListPageViewModel = {
-  /** Page hero copy. */
+  /** Full page hero from page-hero.json. */
   hero: PageHeroViewModel;
-  /** Silicone pricing footnote. */
+  /** Muted note under the bathroom table (pricing-page.json). */
   siliconeNote: string;
-  /** Table column headings. */
-  tableHeaders: { code: string; description: string; labor: string };
-  /** Ordered catalog sections. */
-  blocks: PriceListBlockView[];
+  /** Column headers for each section table. */
+  tableHeaders: {
+    description: string;
+    labor: string;
+  };
+  /** Catalog sections in first-seen order. */
+  sections: PriceListSectionViewModel[];
 };

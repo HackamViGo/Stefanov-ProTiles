@@ -1,39 +1,34 @@
 /**
- * @file shared CLI entry helpers for check-* scripts.
+ * @file CLI entry helper for kept check scripts (not a gate itself).
  */
 
-import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /**
- * Runs a check, prints errors to stderr, exits 1 on failure, else writes OK.
+ * Runs `main` when this module is the Node entry point.
  *
- * @param okLabel - Success line written to stderr (include trailing newline).
- * @param run - Check body that throws on failure.
+ * @param metaUrl - `import.meta.url` of the caller.
+ * @param main - CLI body.
  */
-export function runCheckMain(okLabel: string, run: () => void): void {
-  try {
-    run();
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    console.error(message);
-    process.exit(1);
+export function invokeIfCli(metaUrl: string, main: () => void): void {
+  if (process.argv[1] === fileURLToPath(metaUrl)) {
+    main();
   }
-  process.stderr.write(okLabel);
 }
 
 /**
- * Invokes `main` only when this module is the process entry script.
+ * Runs a check and maps thrown errors to exit code 1.
  *
- * @param metaUrl - `import.meta.url` of the calling module.
- * @param main - CLI entry function.
+ * @param okMessage - Printed to stderr on success.
+ * @param fn - Check body.
  */
-export function invokeIfCli(metaUrl: string, main: () => void): void {
-  const entry = process.argv[1];
-  if (entry === undefined) {
-    return;
-  }
-  if (resolve(fileURLToPath(metaUrl)) === resolve(entry)) {
-    main();
+export function runCheckMain(okMessage: string, fn: () => void): void {
+  try {
+    fn();
+    process.stderr.write(okMessage);
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
+    process.stderr.write(`${message}\n`);
+    process.exit(1);
   }
 }

@@ -1,32 +1,15 @@
 {
-  "heroEyebrowBg": "ОРИЕНТИРОВЪЧНО",
+  "heroEyebrowBg": "ОРИЕНТИРОВЪЧНА ЦЕНА",
   "heroTitleBg": "Калкулатор за труд",
-  "heroLeadBg": "Изчислете ориентировъчна стойност на труда по вашите отговори. Огледът е безплатен.",
+  "heroLeadBg": "Разберете колко ще струва вашият ремонт за по-малко от минута — отговорете с няколко клика.",
   "pickerLabelBg": "Изберете категория",
   "pickerDurationBg": "~2 мин",
-  "offerBarJumpLabelBg": "Към офертата ↑",
-  "offerBarEmptyTotalBg": "Няма избор",
-  "offerMoreLinesSuffixBg": "още",
-  "freeVisitLabelBg": "Не сте сигурни? Заяви оглед (безплатен)",
-  "freeVisitHref": "/contacts",
-  "quantityErrorBg": "Въведете положително число.",
-  "backLabelBg": "Назад",
-  "nextLabelBg": "Продължи",
-  "offerJumpLabelBg": "Виж офертата",
-  "stepProgressAnnounceBg": "Стъпка {current} от {total}",
-  "finalLayout": {
-    "readyBadgeBg": "Калкулацията е готова",
-    "includedToggleBg": "Какво включва ({count})",
-    "afterToggleBg": "Обсъждаме при оглед ({count})"
-  },
-  "channelWhatsAppLabelBg": "WhatsApp",
-  "channelViberLabelBg": "Viber",
-  "channelPhoneLabelBg": "Обади се",
-  "channelCopyConfirmBg": "Обобщението е копирано — поставете го в чата, ако не се е попълнило автоматично.",
-  "channelSummaryHeaderBg": "Калкулатор — {branch}",
-  "channelSummaryTotalBg": "Ориентировъчен труд: {total}",
-  "photosSendLabelBg": "Прикачи снимки (в чат)",
-  "photosChannelExtraLineBg": "Моля, изпратете снимки на обекта в същия чат.",
+  "soonBadgeBg": "Скоро",
+  "resumeBadgeBg": "Започната",
+  "resumeTitleBg": "Да продължим ли оттам, докъдето стигнахте?",
+  "resumeBodyBg": "Имате започната калкулация в тази категория. Пазим я 7 дни.",
+  "resumeContinueBg": "Продължи",
+  "resumeRestartBg": "От начало",
   "categories": [
     {
       "id": "bathroom",
@@ -36,17 +19,20 @@
     {
       "id": "interior",
       "titleBg": "Интериор",
-      "descriptionBg": "Подове и стени вътре"
+      "descriptionBg": "Подове и стени вътре",
+      "available": true
     },
     {
       "id": "exterior",
       "titleBg": "Екстериор",
-      "descriptionBg": "Тераси и външни площи"
+      "descriptionBg": "Тераси и външни площи",
+      "available": true
     },
     {
       "id": "staircase",
       "titleBg": "Стълбище",
-      "descriptionBg": "Облицовка на стъпала"
+      "descriptionBg": "Облицовка на стъпала",
+      "available": true
     }
   ]
 }

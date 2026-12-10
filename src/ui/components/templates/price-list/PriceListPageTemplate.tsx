@@ -1,16 +1,16 @@
 /**
- * @file price-list page layout.
+ * @file price list page layout (P2-1).
  */
 
 import type { ReactElement } from "react";
 import type { PriceListPageViewModel } from "@/contracts/price-list/priceListPage";
-import { PriceCatalogBlocks } from "../../organisms/price-list/PriceCatalogBlocks";
 import { PageHero } from "../../organisms/shared/PageHero";
+import { PriceListCatalog } from "../../organisms/price-list/PriceListCatalog";
 
 /**
- * Arranges the price-list hero and catalog blocks.
+ * Composes the price list hero and catalog blocks.
  *
- * @param props - Price-list page view model from Logic.
+ * @param props - View model from {@link loadPriceListPage}.
  */
 export function PriceListPageTemplate(
   props: PriceListPageViewModel,
@@ -20,10 +20,10 @@ export function PriceListPageTemplate(
       <PageHero eyebrow={props.hero.eyebrow} title={props.hero.title}>
         {props.hero.lead}
       </PageHero>
-      <PriceCatalogBlocks
-        tableHeaders={props.tableHeaders}
-        blocks={props.blocks}
+      <PriceListCatalog
+        sections={props.sections}
         siliconeNote={props.siliconeNote}
+        tableHeaders={props.tableHeaders}
       />
     </>
   );

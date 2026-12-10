@@ -131,7 +131,7 @@ by regex).
 | `duplicate_rules`         | Duplicate `@file`, `@returns`, `@param`, `@typeParam`, `@throws`                                 |
 | `writing_rules` (rule 20) | Placeholder `@param props` / `@returns The … atom\|molecule\|organism` (see YAML `id` fields)    |
 
-Run: `pnpm run check:tsdoc` (also part of `lint:gate`). **Exit code 1** on any
+Run: `pnpm run lint:tsdoc` (part of `check:push`). **Exit code 1** on any
 failure; no warning mode.
 
 ## Related

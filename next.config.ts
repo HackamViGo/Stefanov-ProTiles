@@ -14,30 +14,31 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   agentRules: false,
   poweredByHeader: false,
-  async rewrites() {
-    return await Promise.resolve([{ source: "/", destination: "/home" }]);
-  },
   async redirects() {
     return await Promise.resolve([
       { source: "/home", destination: "/", permanent: true },
       {
-        source: "/calculator/bathroom",
-        destination: "/calculator?category=bathroom",
+        source: "/calculator",
+        has: [{ type: "query", key: "category", value: "bathroom" }],
+        destination: "/calculator/bathroom",
         permanent: false,
       },
       {
-        source: "/calculator/interior",
-        destination: "/calculator?category=interior",
+        source: "/calculator",
+        has: [{ type: "query", key: "category", value: "interior" }],
+        destination: "/calculator/interior",
         permanent: false,
       },
       {
-        source: "/calculator/exterior",
-        destination: "/calculator?category=exterior",
+        source: "/calculator",
+        has: [{ type: "query", key: "category", value: "exterior" }],
+        destination: "/calculator/exterior",
         permanent: false,
       },
       {
-        source: "/calculator/staircase",
-        destination: "/calculator?category=staircase",
+        source: "/calculator",
+        has: [{ type: "query", key: "category", value: "staircase" }],
+        destination: "/calculator/staircase",
         permanent: false,
       },
     ]);

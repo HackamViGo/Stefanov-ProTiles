@@ -38,12 +38,11 @@ The package manager is pnpm.
 | image-size   | `2.1.0` (production)                           |
 | motion       | `14.14.0` (production)                         |
 
-**Pin rule:** exact versions only in `package.json` — enforced by
-`tests/gates/toolingConfigContract.test.ts`. **This table must match
-`package.json`** (checked by `tests/audit/techStackPins.test.ts`).
+**Pin rule:** exact versions only in `package.json`. **This table must match
+`package.json`.**
 
 **Updates:** edit `package.json`, `pnpm install`, `pnpm audit --prod`,
-`pnpm run check`, then sync this table.
+`pnpm run check:push`, then sync this table.
 
 `packageManager` is `pnpm@12.18.0`. `engines.node` is `>=26.13.1 <27`.
 `engines.pnpm` is `>=12.18.0 <13`. `.nvmrc` is `26.13.1`.

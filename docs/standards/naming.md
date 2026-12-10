@@ -64,7 +64,7 @@ not used.
 | Schema           | kebab-case, suffix `.schema.yaml` when it is a JSON schema | `docs/schemas/document.schema.yaml`, `docs/schemas/decision.schema.yaml` |
 | Doc template     | kebab-case, name matches registered `kind`                 | `docs/templates/decision.md`                                             |
 | Decision         | `ADR-NNNN-kebab-title.md`                                  | `docs/adrs/ADR-0006-knowledge-memory-protocol.md`                        |
-| Test             | the code file's name plus `.test.ts`, under `tests/`       | `tests/audit/designTokens.test.ts`                                       |
+| Test             | the code file's name plus `.test.ts`, under `tests/`       | `tests/logic/site/parseSiteMeta.test.ts`                                 |
 
 **Media** (`public/media/` folders and file stems): lowercase kebab-case only.
 Details and agent rename duty:

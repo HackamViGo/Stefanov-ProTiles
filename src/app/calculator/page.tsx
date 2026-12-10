@@ -1,43 +1,22 @@
 /**
- * @file calculator route.
+ * @file calculator hub route.
  */
 
 import type { ReactElement } from "react";
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { CalculatorPageTemplate } from "@/ui/components/templates/calculator/CalculatorPageTemplate";
-import { sanitizeCalculatorCategory } from "@/logic/calculator/sanitizeCalculatorCategory";
 import { loadDocumentTitle } from "@/logic/site/loadSiteMeta";
-import { loadCalculatorPage } from "@/logic/calculator/loadCalculatorPage";
+import { loadCalculatorHubPage } from "@/logic/calculator/loadCalculatorHubPage";
+import { PickerTemplate } from "@/ui/components/templates/calculator/PickerTemplate";
 
-/** Supplies the document title for the calculator page. */
+/** Document title for the calculator hub. */
 export function generateMetadata(): Metadata {
   return { title: loadDocumentTitle("calculator") };
 }
 
-type CalculatorPageProps = {
-  searchParams: Promise<{ category?: string }>;
-};
-
 /**
- * Renders the calculator page.
- *
- * @param props - Next.js route props including search params.
+ * Renders the calculator category picker hub.
  */
-export default async function CalculatorPage(
-  props: CalculatorPageProps,
-): Promise<ReactElement> {
-  const searchParams = await props.searchParams;
-  const rawCategory = searchParams.category;
-  const category = sanitizeCalculatorCategory(rawCategory);
-  if (rawCategory !== undefined && category === undefined) {
-    redirect("/calculator");
-  }
-  const page = loadCalculatorPage();
-  return (
-    <CalculatorPageTemplate
-      {...page}
-      {...(category !== undefined ? { initialBranch: category } : {})}
-    />
-  );
+export default function CalculatorPage(): ReactElement {
+  const hub = loadCalculatorHubPage();
+  return <PickerTemplate page={hub.page} tariffVersion={hub.tariffVersion} />;
 }

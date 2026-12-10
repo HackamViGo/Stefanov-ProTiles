@@ -1,42 +1,39 @@
 /**
- * @file contacts route view model.
+ * @file contacts route view model (K1-1, K2-1).
  */
 
 import type { ContactsPageViewModel } from "../../contracts/contacts/contactsPage";
 import { readContentJson } from "../shared/readContentJson";
 import { parsePagesData } from "../shared/parsePagesData";
+import { loadSiteMeta } from "../site/loadSiteMeta";
 import { readPublicContactInfo } from "./readPublicContact";
-import { parseContactsJson } from "./contactsPageTypes";
-import { readContactsSearchParams } from "./readContactsSearchParams";
-import { loadContactsHandoff } from "./loadContactsHandoff";
+import { parseContactsJson } from "./parseContactsJson";
 
 /**
  * Builds the contacts page view model.
  *
- * @param rawSearchParams - Route search params for calculator hand-off.
- * @returns Hero, channels, service categories, form copy, and optional offer.
+ * @returns Hero, channels, service categories, and form copy.
  */
-export function loadContactsPage(
-  rawSearchParams: Record<string, string | string[] | undefined> = {},
-): ContactsPageViewModel {
+export function loadContactsPage(): ContactsPageViewModel {
   const pages = parsePagesData(readContentJson("content/site/page-hero.json"));
   const contacts = parseContactsJson(
     readContentJson("content/contacts/contacts.json"),
   );
   const channels = readPublicContactInfo();
-  const params = readContactsSearchParams(rawSearchParams);
-  const handoff = loadContactsHandoff(params, contacts.handoffCopy);
+  const serviceAreaLine = loadSiteMeta().description;
   return {
-    hero: handoff !== undefined ? contacts.handoffCopy.hero : pages.contacts,
+    hero: pages.contacts,
     channels: {
       ...channels,
       title: contacts.details.title,
-      phoneLabel: contacts.details.phoneLabel,
       emailLabel: contacts.details.emailLabel,
+      callButtonLabel: contacts.details.callButtonLabel,
+      mailButtonLabel: contacts.details.mailButtonLabel,
+      serviceAreaLine,
     },
     serviceCategories: contacts.serviceCategories,
     form: contacts.form,
     quickEstimateLabelBg: contacts.handoffCopy.quickEstimateLabelBg,
-    ...(handoff !== undefined ? { handoff } : {}),
+    handoffCopy: contacts.handoffCopy,
   };
 }

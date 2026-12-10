@@ -44,17 +44,16 @@ Write commit messages in **English**. User-facing site copy stays in
 ## CI and deploy
 
 - CI (`.github/workflows/quality-gate.yml`): install → Playwright Chromium →
-  `pnpm run check`.
+  `pnpm run check:ci`.
 - Vercel runs `pnpm build` only. There is no staging — use Preview deployments.
-- Empty `INQUIRY_WEBHOOK_URL` in Preview → The Hook POST returns 503 (expected).
-- Issues via `gh` ([issue-tracker.md](../agents/issue-tracker.md)). There are
-  no PR or issue templates in the repo.
+- Issues via `gh`, for bugs and ideas only; work is planned in
+  `docs/superpowers/` (ADR-0026). There are no PR or issue templates.
 
 ## Before you merge
 
-Gates and Husky: [workflows.md](../agents/workflows.md) (canonical commands) and
+Gates and Husky: [gates.md](../reference/gates.md) (canonical commands) and
 [setup.md](../runbooks/setup.md) (hook install + CI). Merge bar: green
-`pnpm run check` (tier 2).
+`pnpm run check:push` locally; CI runs `pnpm run check:ci`.
 
 Indentation and line endings follow the root
 [`.editorconfig`](../../.editorconfig) (2 spaces, LF); editor extensions are
@@ -63,7 +62,7 @@ listed in [setup.md](../runbooks/setup.md).
 ## Dependency updates
 
 Exact pins in `package.json`; after bump: `pnpm install`, `pnpm audit --prod`,
-`pnpm run check` — [tech-stack.md](./tech-stack.md). Ask the owner before new
+`pnpm run check:push` — [tech-stack.md](./tech-stack.md). Ask the owner before new
 dependencies or major version bumps.
 
 ## Code structure (developers)
@@ -86,7 +85,7 @@ dependencies or major version bumps.
 ## Review
 
 Pull request templates and mandatory human review steps are **not** defined in
-this repository. Treat a green `pnpm run check` and a focused diff as the
+this repository. Treat a green `pnpm run check:push` and a focused diff as the
 technical bar; agree on reviewer rules with the repo owner.
 
 ## Documentation

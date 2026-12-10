@@ -9,7 +9,12 @@
 @import "./site/sections.css";
 @import "./site/stairs-reveal.css";
 @import "./site/footer.css";
-@import "./site/pricing.css";
-@import "./site/inquiry.css";
-@import "./site/calculator.css";
+@import "./atoms/status-badge.css";
+@import "./price-list/catalog.css";
+@import "./calculator/controls.css";
+@import "./calculator/layout.css";
+@import "./contacts/layout.css";
+@import "./contacts/form.css";
+@import "./contacts/handoff.css";
+@import "./contacts/contact-button.css";
 @import "./projects/gallery.css";

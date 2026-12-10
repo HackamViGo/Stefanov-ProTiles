@@ -24,9 +24,9 @@ run_pnpm_script() {
   fi
 }
 
-if node -e "const p=require('./package.json'); process.exit(p.scripts&&p.scripts.check?0:1)"; then
-  pnpm run check
-  echo "RESULT: pnpm run check finished"
+if node -e "const p=require('./package.json'); process.exit(p.scripts&&p.scripts['check:commit']?0:1)"; then
+  pnpm run check:commit
+  echo "RESULT: pnpm run check:commit finished"
   exit 0
 fi
 

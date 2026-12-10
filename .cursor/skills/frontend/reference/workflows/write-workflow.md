@@ -14,7 +14,7 @@ Use for new functionality, refactor, porting, or moving components. Do not jump 
 2. Trace imports **up or down** until you see the full chain:
    `content → logic/loader → page.tsx → template → organism → molecule → atom` (+ hook if any).
 3. Record where files are grouped (e.g. `organisms/contacts/`, not a flat dump).
-4. Open the matching level file in `reference/atomic/` before you decide the level. Imports: `ARCHITECTURE.md`. Size: `docs/standards/eslint-size-limits.md`.
+4. Open the matching level file in `reference/atomic/` before you decide the level. Imports: `ARCHITECTURE.md`. Function limits: `docs/reference/gates.md` section 3.
 5. Decide if visual check is mandatory (`reference/workflows/visual-check.md` §1). On refactor, run the probe on the route **now**, before changes, and save the result.
 
 ## 3. To-do list (hold context)

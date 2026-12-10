@@ -9,6 +9,6 @@
   (kb:8932d6a1-6250-4ef1-97f6-7e70b94352d6)
 - **Incident:** jscpd CLI bootstrap clone with secrets/actionlint →
   `runCheckMain`/`invokeIfCli` (kb:0764b05f-dace-45c4-86d4-e3ed69d6cc78)
-- **Tests:** `pnpm exec vitest run tests/gates/editorconfigCheck.test.ts`
+- **Tests:** `pnpm run lint:editorconfig` (also in `check:commit`)
 
 <!-- /brief -->

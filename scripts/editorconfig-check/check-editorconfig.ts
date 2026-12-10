@@ -41,6 +41,78 @@ function isTextPath(rel: string): boolean {
   return /\.(?:[cm]?[jt]sx?|css|md|json|jsonc|ya?ml|html|mjs|cjs)$/i.test(rel);
 }
 
+function scanUtf8Lines(rel: string, text: string): EditorConfigFinding[] {
+  const findings: EditorConfigFinding[] = [];
+  if (text.includes("\r")) {
+    findings.push({ file: rel, line: 1, reason: "CRLF forbidden (LF only)" });
+  }
+  if (text.length > 0 && !text.endsWith("\n")) {
+    findings.push({
+      file: rel,
+      line: text.split("\n").length,
+      reason: "missing final newline",
+    });
+  }
+  return findings;
+}
+
+function scanCodeIndentLines(
+  rel: string,
+  lines: string[],
+): EditorConfigFinding[] {
+  const findings: EditorConfigFinding[] = [];
+  let inBlock = false;
+  lines.forEach((line, index) => {
+    if (line.includes("/*")) inBlock = true;
+    if (JSDOC_STAR.test(line) || JSDOC_END.test(line)) {
+      if (line.includes("*/")) inBlock = false;
+      return;
+    }
+    if (inBlock) {
+      if (line.includes("*/")) inBlock = false;
+      return;
+    }
+    if (line.includes("\t")) {
+      findings.push({
+        file: rel,
+        line: index + 1,
+        reason: "tab character (indent_style space)",
+      });
+      return;
+    }
+    const lead = line.match(/^( +)/);
+    const spaces = lead?.[1];
+    if (spaces === undefined) return;
+    if (line.trimStart()[0] === undefined) return;
+    if (spaces.length % 2 !== 0) {
+      findings.push({
+        file: rel,
+        line: index + 1,
+        reason: "leading spaces not multiple of 2",
+      });
+    }
+  });
+  return findings;
+}
+
+function scanTrackedTextFile(rel: string, buf: Buffer): EditorConfigFinding[] {
+  if (buf.includes(0)) {
+    return [
+      {
+        file: rel,
+        line: 1,
+        reason: "binary/null byte (charset utf-8 expected)",
+      },
+    ];
+  }
+  const text = buf.toString("utf8");
+  const findings = scanUtf8Lines(rel, text);
+  const base = rel.split("/").pop() ?? rel;
+  const ext = base.includes(".") ? base.slice(base.lastIndexOf(".")) : "";
+  if (ext === ".md" || !CODE_EXT.has(ext)) return findings;
+  return [...findings, ...scanCodeIndentLines(rel, text.split("\n"))];
+}
+
 /**
  * Scans tracked files for EditorConfig violations.
  *
@@ -59,65 +131,7 @@ export function scanEditorConfig(repoRoot: string): EditorConfigFinding[] {
     } catch {
       continue;
     }
-    // charset utf-8: reject obvious non-utf8 null-heavy binaries already filtered
-    if (buf.includes(0)) {
-      findings.push({
-        file: rel,
-        line: 1,
-        reason: "binary/null byte (charset utf-8 expected)",
-      });
-      continue;
-    }
-    const text = buf.toString("utf8");
-    if (text.includes("\r")) {
-      findings.push({ file: rel, line: 1, reason: "CRLF forbidden (LF only)" });
-    }
-    if (text.length > 0 && !text.endsWith("\n")) {
-      findings.push({
-        file: rel,
-        line: text.split("\n").length,
-        reason: "missing final newline",
-      });
-    }
-    const base = rel.split("/").pop() ?? rel;
-    const ext = base.includes(".") ? base.slice(base.lastIndexOf(".")) : "";
-    const isMd = ext === ".md";
-    const isCode = CODE_EXT.has(ext);
-    if (isMd || !isCode) continue;
-
-    const lines = text.split("\n");
-    let inBlock = false;
-    lines.forEach((line, index) => {
-      if (line.includes("/*")) inBlock = true;
-      if (JSDOC_STAR.test(line) || JSDOC_END.test(line)) {
-        if (line.includes("*/")) inBlock = false;
-        return;
-      }
-      if (inBlock) {
-        if (line.includes("*/")) inBlock = false;
-        return;
-      }
-      if (line.includes("\t")) {
-        findings.push({
-          file: rel,
-          line: index + 1,
-          reason: "tab character (indent_style space)",
-        });
-        return;
-      }
-      const lead = line.match(/^( +)/);
-      const spaces = lead?.[1];
-      if (spaces === undefined) return;
-      const first = line.trimStart()[0];
-      if (first === undefined) return;
-      if (spaces.length % 2 !== 0) {
-        findings.push({
-          file: rel,
-          line: index + 1,
-          reason: "leading spaces not multiple of 2",
-        });
-      }
-    });
+    findings.push(...scanTrackedTextFile(rel, buf));
   }
   return findings;
 }

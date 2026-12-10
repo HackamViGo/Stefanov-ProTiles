@@ -9,9 +9,9 @@
 - **Trap:** choose the folder by which routes render the template (one URL →
   `<slug>/`, every route → `site/`), not by where its JSON lives.
 - **Trap:** ESLint size caps: see
-  [eslint-size-limits.md](../../../../docs/standards/eslint-size-limits.md).
+  `eslint.config.mjs`.
   Each `app/**/page.tsx` renders exactly one template.
-- **Tests:** `pnpm run check:template-routes`, `pnpm exec vitest run tests/ui`.
+- **Tests:** `pnpm run lint:cruise`, `pnpm exec vitest run tests/ui`.
 
 <!-- /brief -->
 
@@ -49,9 +49,9 @@ shell templates. `app/api/` has no page template.
 Per [ARCHITECTURE.md](../../../../ARCHITECTURE.md)
 (home slug and public `/`):
 
-- Implement the homepage as **`app/home/page.tsx`**, not `app/page.tsx`.
-- **`next.config.ts`:** rewrite `/` → `/home` (internal); permanently redirect
-  `/home` → `/` so the address bar stays on `/`.
+- Implement the homepage as **`app/page.tsx`** at the public `/` route.
+- **`next.config.ts`:** permanently redirect `/home` → `/` (no rewrite to
+  `/home`).
 - Template target: **`ui/components/templates/home/HomePageTemplate.tsx`**.
 
 ## Location

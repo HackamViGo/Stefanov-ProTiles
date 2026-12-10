@@ -1,181 +1,307 @@
 /**
- * @file calculator flow definition types for content/calculator/*.json.
- * @see ../../../../ARCHITECTURE.md
+ * @file step list and navigation helpers (SPEC §3–5, §4.2).
  */
 
-/** Branch identifiers for the four calculator flows. */
-export type BranchId = "bathroom" | "interior" | "exterior" | "staircase";
+import { parseBranchDocument } from "./branchSchema";
+import { mergeCommittedDraftAnswers } from "./answers";
+import type {
+  BranchDocument,
+  BranchStep,
+  CommittedAnswers,
+  ExteriorPath,
+  StepAnswers,
+} from "./types";
 
-/** How an option is presented and answered. */
-export type OptionKind = "choice" | "toggle" | "quantity";
+/** Result of {@link resolveAdjacentStep}. */
+export type AdjacentStepResult =
+  { kind: "hub" } | { kind: "step"; stepId: string } | { kind: "final" };
 
-/** Units allowed on quantity options in flows. */
-type QuantityUnit = "m2" | "linear_m" | "item" | "cm";
+/**
+ * Returns validated steps from branch JSON (SPEC C3-4).
+ *
+ * @param branch - Parsed branch document or raw JSON.
+ * @returns Step definitions from content.
+ */
+export function parseFlow(branch: unknown): BranchStep[] {
+  return parseBranchDocument(branch).steps;
+}
 
-/** Copy on the implicit final screen. */
-export type FinalCopy = {
-  /** Screen title above the offer. */
-  titleBg: string;
-  /** Primary inquiry CTA label. */
-  inquiryCtaBg: string;
-  /** Offer panel heading on question screens. */
-  offerTitleBg: string;
-  /** Empty-offer sentence before any counting line. */
-  emptyOfferBg: string;
-  /** Group heading for lines in the total. */
-  includedGroupBg: string;
-  /** Group heading for inspection and quotation lines. */
-  afterVisitGroupBg: string;
-  /** Total row label prefix. */
-  totalLabelBg: string;
-  /** Single footer disclaimer. */
-  disclaimerBg: string;
-  /** Restart control label. */
-  restartBg: string;
-  /** Eyebrow on question steps. */
-  eyebrowBg: string;
-  /** Label-only hint for photos on the final screen (Q21). */
-  photosHintBg: string;
-  /** Empty-offer message when the flow ends on a routesToFinal skip. */
-  priorityOfferBg: string;
-};
+/**
+ * Whether answers on one step commit the branch to the final screen (SPEC C4.1-9).
+ *
+ * @param step - Step definition.
+ * @param answers - Draft or committed answers for the step.
+ * @returns True when escape or a routesToFinal pick applies.
+ */
+export function stepCommitsToFinal(
+  step: BranchStep,
+  answers: StepAnswers,
+): boolean {
+  const escape = step.escape;
+  if (escape?.effect === "skip_to_final" && answers.escapeId === escape.id) {
+    return true;
+  }
+  for (const group of step.groups) {
+    for (const optionId of answers.selected[group.id] ?? []) {
+      const option = group.options.find((entry) => entry.id === optionId);
+      if (option?.routesToFinal === true) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
 
-/** Parsed flow from content/calculator/<branch>.json. */
-export type FlowDefinition = {
-  /** Branch id matching the file name. */
-  id: BranchId;
-  /** Hidden page title for accessibility. */
-  titleBg: string;
-  /** Question steps; the final screen is implicit. */
-  steps: StepDefinition[];
-  /** Final screen copy. */
-  finalBg: FinalCopy;
-};
+function deriveActiveExteriorPath(
+  steps: BranchStep[],
+  committed: CommittedAnswers,
+  draftStepId?: string,
+  draft?: StepAnswers,
+): ExteriorPath | undefined {
+  const gateStep = steps.find((step) => step.path === undefined);
+  if (gateStep === undefined) {
+    return undefined;
+  }
+  const answers =
+    draftStepId === gateStep.id && draft !== undefined
+      ? draft
+      : committed[gateStep.id];
+  if (answers === undefined) {
+    return undefined;
+  }
+  for (const group of gateStep.groups) {
+    const picked = answers.selected[group.id] ?? [];
+    for (const optionId of picked) {
+      const option = group.options.find((entry) => entry.id === optionId);
+      if (option?.path !== undefined) {
+        return option.path;
+      }
+    }
+  }
+  return undefined;
+}
 
-/** Gates a step to one material or branch choice. */
-export type StepVisibleWhen = {
-  /** Exclusive group that gates this step. */
-  groupId: string;
-  /** Any of these selected option ids make the step visible. */
-  optionIds: string[];
-};
+function capStepsByRouting(
+  steps: BranchStep[],
+  answersByStep: CommittedAnswers,
+): BranchStep[] {
+  let lastIndex = steps.length - 1;
+  for (let index = 0; index < steps.length; index += 1) {
+    const step = steps[index];
+    if (step === undefined) {
+      continue;
+    }
+    const answers = answersByStep[step.id];
+    if (answers !== undefined && stepCommitsToFinal(step, answers)) {
+      lastIndex = Math.min(lastIndex, index);
+    }
+  }
+  return steps.slice(0, lastIndex + 1);
+}
 
-/** One wizard step. */
-export type StepDefinition = {
-  /** Unique step id in the flow. */
-  id: string;
-  /** Step question (h2). */
-  questionBg: string;
-  /** Optional hint under the question. */
-  hintBg?: string;
-  /** Auto-advance after exclusive choice or manual Next. */
-  advance: "auto" | "manual";
-  /** Option groups on this step. */
-  groups: GroupDefinition[];
-  /** Optional escape control. */
-  escape?: EscapeDefinition;
-  /** Group ids that need a selection before Next. */
-  requiredGroups: string[];
-  /** Shown when Next is disabled. */
-  nextHintBg?: string;
-  /** Soft-required group: warn once on Next, then allow continue. */
-  nudgeGroup?: StepNudgeGroup;
-  /** Ordered soft-required groups (checked before a single `nudgeGroup`). */
-  nudgeGroups?: StepNudgeGroup[];
-  /** Optional modal after Next (e.g. debris haul). */
-  prompt?: PromptDefinition;
-  /** When set, step is hidden unless the group matches. */
-  visibleWhen?: StepVisibleWhen;
-};
+/**
+ * Keeps steps on the active exterior path (SPEC C5-3) and caps the list after a
+ * `skip_to_final` escape or a committed `routesToFinal` pick (SPEC C4.1-9).
+ *
+ * @param steps - All step definitions.
+ * @param committed - Committed answers keyed by step id.
+ * @param draftStepId - Current draft step id, when any.
+ * @param draft - Draft answers for the current step.
+ * @returns Visible steps in order.
+ */
+export function filterVisibleSteps(
+  steps: BranchStep[],
+  committed: CommittedAnswers,
+  draftStepId?: string,
+  draft?: StepAnswers,
+): BranchStep[] {
+  const activePath = deriveActiveExteriorPath(
+    steps,
+    committed,
+    draftStepId,
+    draft,
+  );
+  const pathFiltered = steps.filter((step) => {
+    if (step.path === undefined) {
+      return true;
+    }
+    return activePath !== undefined && step.path === activePath;
+  });
+  const answersByStep = mergeCommittedDraftAnswers(
+    draftStepId !== undefined && draft !== undefined
+      ? { committed, draftStepId, draft }
+      : { committed },
+  );
+  return capStepsByRouting(pathFiltered, answersByStep);
+}
 
-/** One nudge before Next when a group is still empty. */
-export type StepNudgeGroup = {
-  /** Group that should be answered. */
-  groupId: string;
-  /** Copy shown on options after the first blocked Next. */
-  promptBg: string;
-};
+function indexOfStep(visible: BranchStep[], stepId: string): number {
+  return visible.findIndex((step) => step.id === stepId);
+}
 
-/** Shown on Next when `showWhen` matches watched quantities. */
-export type PromptDefinition = {
-  /** Unique prompt id in the flow (e.g. debris). */
-  id: string;
-  /** Dialog title. */
-  titleBg: string;
-  /** Dialog body copy. */
-  bodyBg: string;
-  /** Affirmative button. */
-  yesBg: string;
-  /** Negative button. */
-  noBg: string;
-  /** When to show the dialog. */
-  showWhen: "anyPositiveQuantity";
-  /** Option ids whose quantities trigger the prompt. */
-  watch: string[];
-  /** Catalog line added when the user picks yes. */
-  yesAddsLineOf: string;
-};
+/**
+ * Resolves navigation targets: next, back, resume entry, hub, or final.
+ *
+ * @param input - Visible steps, direction, commits and skip flag.
+ * @returns Navigation target, or undefined when the current step is unknown.
+ */
+export function resolveAdjacentStep(input: {
+  visibleSteps: BranchStep[];
+  currentStepId: string;
+  direction: "forward" | "back" | "resume";
+  skippedToFinal?: boolean;
+  committedStepIds?: string[];
+}): AdjacentStepResult | undefined {
+  if (input.direction === "resume") {
+    const committed = new Set(input.committedStepIds ?? []);
+    const target = input.visibleSteps.find((step) => !committed.has(step.id));
+    return target === undefined
+      ? { kind: "final" }
+      : { kind: "step", stepId: target.id };
+  }
 
-/** One group of options within a step. */
-export type GroupDefinition = {
-  /** Unique group id in the flow. */
-  id: string;
-  /** Visible legend when the step has two groups. */
-  titleBg?: string;
-  /** Exclusive or multiple selection. */
-  mode: "exclusive" | "multiple";
-  /** When set, every quantity option must be selected with a positive value. */
-  requireEveryQuantity?: boolean;
-  /** Selectable options. */
-  options: OptionDefinition[];
-};
+  if (input.skippedToFinal === true && input.direction === "forward") {
+    return { kind: "final" };
+  }
 
-/** One selectable option. */
-export type OptionDefinition = {
-  /** Unique option id in the flow. */
-  id: string;
-  /** Presentation kind. */
-  kind: OptionKind;
-  /** Card title. */
-  titleBg: string;
-  /** Optional description. */
-  descriptionBg?: string;
-  /** Catalog code when priced or status-only. */
-  catalogCode?: string;
-  /** Quantity unit; required for quantity kind. */
-  unit?: QuantityUnit;
-  /** Input step for quantity fields. */
-  step?: number;
-  /** Named measure id for area-style quantities. */
-  measureId?: string;
-  /** Choice-only: fixed measure value when this option is selected. */
-  measureValue?: number;
-  /** Measure that multiplies a priced choice or toggle. */
-  quantityFrom?: string;
-  /** Premium line: (catalogCode rate − base rate) × quantityFrom (P11). */
-  baseCatalogCode?: string;
-  /** Choice-only: jump to final after this pick. */
-  routesToFinal?: boolean;
-  /** When true, selecting clears other options and quantities in the same group. */
-  clearsGroup?: boolean;
-  /** Choice/toggle: show included badge without a separate catalog offer line. */
-  includedInPackage?: boolean;
-  /** Multiplies priced labor on the same step (e.g. laying pattern +20%). */
-  laborRateFactor?: number;
-  /** When `hide`, catalog lines still price but cards omit the hint. */
-  catalogPriceHint?: "hide";
-  /** Choice-only: routes wizard without catalog or measure on this option. */
-  branchGate?: true;
-};
+  const position = indexOfStep(input.visibleSteps, input.currentStepId);
+  if (position < 0) {
+    return undefined;
+  }
 
-/** Escape control below options. */
-export type EscapeDefinition = {
-  /** Unique escape id in the flow. */
-  id: string;
-  /** Button label. */
-  labelBg: string;
-  /** Offer line label when triggered. */
-  lineLabelBg: string;
-  /** Effect on answers and routing. */
-  effect: "add_inspection_line" | "skip_to_final";
-};
+  if (input.direction === "back") {
+    if (position === 0) {
+      return { kind: "hub" };
+    }
+    const previous = input.visibleSteps[position - 1];
+    return previous === undefined
+      ? undefined
+      : { kind: "step", stepId: previous.id };
+  }
+
+  const next = input.visibleSteps[position + 1];
+  if (next === undefined) {
+    return { kind: "final" };
+  }
+  return { kind: "step", stepId: next.id };
+}
+
+/** Branch page mode for QuestionBoard and SummaryBoard. */
+export type QuestionBoardScreen = "step" | "final";
+
+/**
+ * Resolves the next UI state after committing the active step.
+ *
+ * @param input - Branch steps, commits and skip flag.
+ * @returns Next screen and step id when staying on a step.
+ */
+export function resolveStateAfterForwardCommit(input: {
+  branch: BranchDocument;
+  committed: CommittedAnswers;
+  commitStep: BranchStep;
+  skippedToFinal: boolean;
+}): { screen: QuestionBoardScreen; stepId?: string } {
+  const skippedToFinal = input.skippedToFinal;
+  const visible = filterVisibleSteps(input.branch.steps, input.committed);
+  const adjacent = resolveAdjacentStep({
+    visibleSteps: visible,
+    currentStepId: input.commitStep.id,
+    direction: "forward",
+    skippedToFinal,
+  });
+  if (adjacent?.kind === "final") {
+    return { screen: "final" };
+  }
+  if (adjacent?.kind === "step") {
+    return {
+      screen: "step",
+      stepId: adjacent.stepId,
+    };
+  }
+  return { screen: "final" };
+}
+
+/**
+ * Resolves UI state when the visitor goes back one step.
+ *
+ * @param input - Branch, commits and current step id.
+ * @returns Hub navigation, prior step, or undefined when unknown.
+ */
+export function resolveStateAfterBack(input: {
+  branch: BranchDocument;
+  committed: CommittedAnswers;
+  currentStepId: string;
+}): { kind: "hub" } | { kind: "step"; stepId: string } | undefined {
+  const visible = filterVisibleSteps(input.branch.steps, input.committed);
+  const adjacent = resolveAdjacentStep({
+    visibleSteps: visible,
+    currentStepId: input.currentStepId,
+    direction: "back",
+  });
+  if (adjacent?.kind === "hub") {
+    return { kind: "hub" };
+  }
+  if (adjacent?.kind === "step") {
+    return { kind: "step", stepId: adjacent.stepId };
+  }
+  return undefined;
+}
+
+/**
+ * Resolves the resume entry step from stored commits.
+ *
+ * @param input - Branch steps and committed step ids.
+ * @returns Resume target step or final screen.
+ */
+export function resolveResumeEntry(input: {
+  branch: BranchDocument;
+  committed: CommittedAnswers;
+  skippedToFinal?: boolean;
+}): { screen: QuestionBoardScreen; stepId?: string } {
+  const visible = filterVisibleSteps(input.branch.steps, input.committed);
+  const committedIds = Object.keys(input.committed);
+  if (input.skippedToFinal === true) {
+    return { screen: "final" };
+  }
+  const adjacent = resolveAdjacentStep({
+    visibleSteps: visible,
+    currentStepId: visible[0]?.id ?? "",
+    direction: "resume",
+    committedStepIds: committedIds,
+  });
+  if (adjacent?.kind === "final") {
+    return { screen: "final" };
+  }
+  if (adjacent?.kind === "step") {
+    return { screen: "step", stepId: adjacent.stepId };
+  }
+  const fallbackId = visible[0]?.id;
+  if (fallbackId === undefined) {
+    return { screen: "final" };
+  }
+  return { screen: "step", stepId: fallbackId };
+}
+
+/**
+ * Seeds draft answers when entering a step from commits (SPEC C4.2-1).
+ *
+ * @param committed - Stored commits keyed by step id.
+ * @param stepId - Step being shown.
+ * @returns Draft answers or an empty snapshot.
+ */
+export function draftAnswersForStep(
+  committed: CommittedAnswers,
+  stepId: string,
+): StepAnswers {
+  const stored = committed[stepId];
+  if (stored === undefined) {
+    return { selected: {}, quantities: {}, measures: {} };
+  }
+  return {
+    selected: { ...stored.selected },
+    quantities: { ...stored.quantities },
+    measures: { ...stored.measures },
+    ...(stored.escapeId !== undefined ? { escapeId: stored.escapeId } : {}),
+    ...(stored.prompts !== undefined ? { prompts: { ...stored.prompts } } : {}),
+  };
+}

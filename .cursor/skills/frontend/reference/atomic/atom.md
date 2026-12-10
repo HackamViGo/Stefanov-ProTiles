@@ -28,5 +28,5 @@ One HTML-like element with no site content? → atom.
 
 ## Where
 
-`src/ui/components/atoms/`. Imports: `ARCHITECTURE.md`. Size:
-`docs/standards/eslint-size-limits.md`.
+`src/ui/components/atoms/`. Imports: `ARCHITECTURE.md`. Function limits:
+`docs/reference/gates.md` section 3.

@@ -16,26 +16,47 @@ coverage/
 # Playwright
 test-results/
 playwright-report/
+# Playwright MCP browser snapshots and console logs (agent runs)
+.playwright-mcp/
 
 # TypeScript incremental
 *.tsbuildinfo
 
 # Local agent / IDE / scratch (see AGENTS.md)
 skills-lock.json
+
+# Orchestration folder
 .agent/
+
+# Skills 
 .agents/
+
+# Cursor 
 .cursor/*
+!.cursor/agents/
 !.cursor/hooks.json
 !.cursor/hooks/
 !.cursor/skills/
 .cursor/skills/*
 !.cursor/skills/frontend/
 !.cursor/skills/frontend/**
+
+# Owner`s environment settings 
 .vscode/
+
+# Mainly scouts summaries
 .scratch/
+
+# Everything temporary 
 .tmp/
+
+# Owner`s planning folder
 .artefacts/
-reports/
+
+# Sensitive reports
+/reports/
+
+
 
 # Archive not indexed
 docs/plan/archive/

@@ -1,0 +1,44 @@
+/* —— Status badge atom (shared calculator + price list) —— */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-badge--inspection,
+.status-badge--quotation,
+.calculator-category:hover .status-badge--muted,
+.calculator-option:hover .status-badge--muted,
+.calculator-option:has(:focus-visible) .status-badge--muted {
+  color: var(--color-accent-text);
+}
+
+.status-badge--inspection,
+.calculator-category:hover .status-badge--muted,
+.calculator-option:hover .status-badge--muted,
+.calculator-option:has(:focus-visible) .status-badge--muted {
+  border-color: var(--color-accent-muted);
+}
+
+.status-badge--quotation {
+  border: 1px dashed var(--color-accent-muted);
+}
+
+.status-badge--included,
+.status-badge--muted {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
+.status-badge--gift {
+  background: var(--gradient-gold);
+  color: var(--color-text-on-accent);
+}

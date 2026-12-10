@@ -4,7 +4,7 @@ id: architecture
 title: "Architecture — Stefanov ProTiles"
 status: active
 created: 2026-11-04
-updated: 2026-11-26
+updated: 2026-12-08
 owner: human
 related:
   - DESIGN-SYSTEM.md
@@ -13,11 +13,8 @@ related:
   - project.config.json
   - .dependency-cruiser.cjs
   - docs/guides/agent-reference-ui-architecture.md
-  - docs/reference/calculator-contact-channels.md
-  - docs/reference/calculator-ui-inventory.md
   - docs/standards/contributing.md
   - docs/standards/error-handling.md
-  - docs/standards/eslint-size-limits.md
   - docs/standards/naming.md
   - docs/standards/secrets.md
   - docs/standards/tsdoc.md
@@ -27,84 +24,130 @@ related:
 
 ## Architecture
 
-Sole source of truth for layers, folder placement, data loading vs mutations,
-**The Hook** wiring, and the calculator route shape. Product terms:
-[GLOSSARY.md](GLOSSARY.md) (`Summary`, `The Hook`, `Step Card` — not Estimate /
-Inquiry). Code symbols for those terms: [GLOSSARY-MAP.md](GLOSSARY-MAP.md).
-Route and Data path registry: `project.config.json`.
+Layers, folder placement, and import boundaries for this repo. A page spec
+([SPEC.md](SPEC.md) and `docs/reference/*-spec.md`) says what a page does; this
+file says where its code lives. On conflict, this file wins (see
+[AGENTS.md](AGENTS.md), Sources of truth). Product terms:
+[GLOSSARY.md](GLOSSARY.md) (`QuestionBoard`, `SummaryBoard`, `The Hook`). Code
+symbols:
+[GLOSSARY-MAP.md](GLOSSARY-MAP.md). Gates and custom checks:
+[docs/reference/gates.md](docs/reference/gates.md).
 
 ## Columns
 
-| Column        | Responsibility                            | Location                                                         |
-| ------------- | ----------------------------------------- | ---------------------------------------------------------------- |
-| **UI**        | Layout, components, routes, theme CSS     | `src/app/`, `src/ui/components/`, `src/ui/hooks/`, `src/ui/CSS/` |
-| **Logic**     | Read Data, validate, calculate, send mail | `src/logic/`                                                     |
-| **Contracts** | View-model types shared by Logic and UI   | `src/contracts/`                                                 |
-| **Data**      | Copy, catalog rows                        | `content/`                                                       |
+| Column        | Responsibility                             | Location                             |
+| ------------- | ------------------------------------------ | ------------------------------------ |
+| **UI**        | Layout, components, routes, theme CSS      | `src/app/`, `src/ui/`, `src/ui/CSS/` |
+| **Logic**     | Read Data, validate                        | `src/logic/`                         |
+| **Contracts** | View models, pure helpers, calculator math | `src/contracts/`                     |
+| **Data**      | Copy, catalog rows                         | `content/`                           |
 
-Logic does not import React, Next, or UI. UI below the page does not read
+Logic does not import React, Next, or UI. Calculator math lives in
+`src/contracts/calculator/` (SPEC §7, `C7-1`). UI below the page does not read
 `content/` and does not import Logic (Contracts only). Enforcement:
 `.dependency-cruiser.cjs` (paths aligned with `project.config.json`).
+
+## Layer and import direction
+
+- `C2-1` **Import direction:** an atom imports no component. A molecule imports
+  atoms only. An organism imports molecules and atoms, never another organism. A
+  template composes organisms. A page composes templates. An atom may be used
+  directly by an organism. Gates: `template-composes-organisms` in
+  [docs/reference/gates.md](docs/reference/gates.md) (template may also import
+  molecules and atoms, never another template).
+- `C2-2` **Layer direction:** Data (`content/`) → Logic (`src/logic`) → page →
+  template → organism → molecule → atom. UI imports `src/contracts` only.
 
 | Layer                       | May import                                                         | May not import                             |
 | --------------------------- | ------------------------------------------------------------------ | ------------------------------------------ |
 | Page (`page.tsx`, layout)   | templates, loaders from `src/logic`                                | atoms, molecules, organisms                |
 | Logic (`src/logic`)         | `content/`, `fs`, other `src/logic/**`, types from `src/contracts` | React, components, hooks, theme, `src/app` |
 | Data (`content/`)           | text, numbers, URLs                                                | logic, JSX                                 |
-| Contracts (`src/contracts`) | types and pure helpers, no I/O                                     | components, site, app, hooks, theme        |
-| Hooks (`src/ui/hooks`)      | client behavior; types from `src/contracts`; user mutations (POST) | `src/logic`, reading Data                  |
+| Contracts (`src/contracts`) | types and pure helpers                                             | components, site, app, hooks, theme        |
+| Hooks (`src/ui/hooks`)      | React behavior; types from `src/contracts`                         | `src/logic`, reading Data, network I/O     |
+
+**Contracts** are pure: input in, result out, no React, no I/O. The single
+exception is the **storage adapter** in
+`src/contracts/calculator/persistence.ts`, which the hooks receive by injection
+(`C2-4`).
+
+**Hooks** are React only: state, events, effects, DOM. No math, no formatting,
+no business rules, no `fetch`, no POST (`C2-3`).
 
 Atomic UI levels and look: [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 
 ## Folder tree
 
-Not a live file list. Canonical routes/paths: `project.config.json`.
+Not a live file list. Canonical routes/paths: `project.config.json` (route
+registry is refreshed in tooling reset issue #68; do not treat deleted routes
+as current).
 
-| Path             | Role                                                                | SoT                                 |
-| ---------------- | ------------------------------------------------------------------- | ----------------------------------- |
-| `content/`       | Data — Bulgarian copy, numbers, URLs only                           | this file + `project.config.json`   |
-| `src/`           | Application source root                                             | this file                           |
-| `src/app/`       | App Router pages and layouts                                        | this file                           |
-| `src/app/api/`   | HTTP routes only (`inquiry/route.ts`); thin door into Logic         | this file (The Hook)                |
-| `src/logic/`     | Loaders, parsers, The Hook processing; no React                     | this file                           |
-| `src/contracts/` | View models + pure helpers; no I/O                                  | this file                           |
-| `src/ui/`        | Components, hooks, CSS                                              | DESIGN-SYSTEM.md; frontend SKILL    |
-| `src/ui/hooks/`  | Client behavior; **only** place for user mutations (POST/fetch)     | this file (Data reads vs mutations) |
-| `public/`        | Product static assets (keep; do not delete/move unasked)            | docs/guides/images-and-media.md     |
-| `scripts/`       | Repo maintenance and gates                                          | scripts/README.md                   |
-| `docs/`          | Documentation (`docs/INDEX.md` only as docs index; no docs READMEs) | docs/INDEX.md                       |
+| Path                        | Role                                        | SoT                               |
+| --------------------------- | ------------------------------------------- | --------------------------------- |
+| `content/`                  | Data — Bulgarian copy, numbers, URLs only   | this file + `project.config.json` |
+| `src/`                      | Application source root                     | this file                         |
+| `src/app/`                  | App Router pages and layouts                | this file                         |
+| `src/logic/`                | Loaders, parsers; no React                  | this file                         |
+| `src/contracts/`            | View models + pure helpers                  | this file                         |
+| `src/contracts/calculator/` | 10 files (gate max 10) — **exists**         | SPEC.md §7, `C7-3`                |
+| `src/contracts/pricing/`    | 6 shared price helper files — **exists**    | SPEC.md `C7-4`                    |
+| `src/contracts/handoff/`    | `handoffPayload.ts` validators — **exists** | SPEC.md `C7-5`, `K1-2`            |
+| `src/ui/`                   | Components, hooks, CSS                      | DESIGN-SYSTEM.md                  |
+| `src/ui/hooks/`             | Client behavior only (`C2-3`)               | this file                         |
+| `public/`                   | Product static assets                       | images guide                      |
+| `scripts/`                  | Repo maintenance and gates                  | scripts/README.md                 |
+| `docs/`                     | Documentation index                         | docs/INDEX.md                     |
 
 Scratch images: only under `.tmp/`; delete when done; never commit. Details:
 `docs/guides/images-and-media.md`.
 
-## Data reads vs mutations
+### Calculator hooks (exists)
 
-**Data reads:** only in `src/logic/**` (loaders / parsers, typically via
-`readContentJson`) → `page.tsx` receives the view model and renders one
-template. **Nowhere else** — not in components, hooks, or `page.tsx` reading
-JSON.
+Two **public** hooks only (`C3-11`, ADR-0012):
+`src/ui/hooks/calculator/useQuestionBoard.ts` and `useSummaryBoard.ts`.
+Internals live in the folders `questionBoard/` (15 files) and `summaryBoard/`
+(3 files); `createCalculatorStorage.ts` wires the storage adapter. No third
+public hook.
 
-**Mutations:** only in `src/ui/hooks/` (example: `useInquiryForm` →
-`fetch("/api/inquiry")`). **Nowhere else** — not in components or Logic called
-from the client for form POST.
+`useSummaryBoard` runs inside `SummaryBoard` (`C3-9`). Template and
+`BranchTemplate` rules: [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
+
+## Data reads
+
+Only in `src/logic/**` (loaders / parsers, typically via `readContentJson`) →
+`page.tsx` receives the view model and renders one template. **Nowhere else**
+— not in components, hooks, or `page.tsx` reading JSON.
 
 ## The Hook
 
-One place for **The Hook** delivery (HTTP implementation names stay
-`inquiry` / `useInquiryForm`):
+Product term **The Hook** is the final action on `SummaryBoard` that starts the
+hand-off. The **hand-off payload** (SPEC §9.2) is what `<contacts>` reads from
+`calc:handoff` through `src/contracts/handoff/`. On `<contacts>`, `contactForm`
+is the form element name and `message` is its text field (`C1-4`).
 
-1. `src/ui/hooks/` — client submit (`useInquiryForm` → `POST /api/inquiry`).
-2. `src/app/api/inquiry/route.ts` — thin HTTP door (Content-Type, body size,
-   JSON parse); then delegates to Logic.
-3. `src/logic/contacts/` — domain validation and webhook delivery.
+1. On the calculator final screen, the visitor clicks **The Hook** inside
+   `SummaryBoard`'s final actions (`C9.2-1`).
+2. The click writes the hand-off payload to `calc:handoff` (`C9.2-3`,
+   `C9.2-4`).
+3. The browser opens `<contacts>`, which reads and validates the payload through
+   `src/contracts/handoff/` without importing calculator helpers (`K1-2`).
 
-**The Hook** price lines use **`content/site/list-of-prices.json`** only. Do not
-hardcode prices or invent a second catalog.
+Reaching the **final state** happens when the last visible step is committed or
+when a `skip_to_final` escape is taken (`C4.2-1`, `C4.2-9`). That write goes to
+`calc:progress:<branch>` only. It does not write `calc:handoff` or open
+`<contacts>`. Webhook, email delivery and `POST` routes are out of scope
+(`C1-3`, `C9.3-4`, ADR-0011).
+
+**Prices** in every `SummaryBoard` come from `content/site/list-of-prices.json`
+only.
+The hand-off payload carries SummaryBoard output; nothing is recomputed on
+`<contacts>` (`K4-3`). No second catalog and no hardcoded amounts.
 
 ## Page seam
 
 Each site route `page.tsx` calls one Logic loader and renders one template.
-Pages must not import `content/` or embed business rules.
+The home route is `src/app/page.tsx` at `/` (no `/home` page file). Pages must
+not import `content/` or embed business rules.
 
 Limited exception: where dependency-cruiser allows, a small `actions.ts` next to
 an `app/` route may call Logic so other app files (e.g. `not-found.tsx`) do not
@@ -124,42 +167,61 @@ Public HTML is dynamically rendered so each response can carry a CSP nonce from
 
 ## Content layout
 
-Nine top-level folders under `content/`: `site/` plus the eight page slugs
-(`<home>`, `<services>`, `<projects>`, `<price-list>`, `<calculator>`,
-`<about-us>`, `<contacts>`, `<privacy-policy>`). Page-owned JSON under
-`content/<slug>/`.
+Nine top-level folders under `content/` today: `site/`, `home/`, `services/`,
+`projects/`, `price-list/`, `about-us/`, `contacts/`, `privacy-policy/`,
+`calculator/`. Page-owned JSON under `content/<slug>/`.
 
 **Price catalog (sole source):** `content/site/list-of-prices.json` —
-`<price-list>`, every `<calculator>` branch, **Summary**, and **The Hook**
-appends. No second catalog JSON and no hardcoded amounts.
+`<price-list>`, every `<calculator>` branch, and every `SummaryBoard` line.
+
+**Calculator Data:** `content/calculator/calculator-page.json` and
+`bathroom.json` **exist**. `interior`, `exterior` and `staircase` JSON are
+built in SPEC §12 step 5 (in progress); until then the hub marks them
+`"available": false`.
 
 **`content/site/site-meta.json`:** required non-empty `siteName`, `description`,
 and every `documentTitles` key in `SiteDocumentTitleKey` (`parseSiteMeta`). Do
 not hardcode site name or default `<title>` in `layout.tsx`.
 
-No Bulgarian user strings in TypeScript under `src/`.
+**Contact phone and email** are not in `content/`. They come from env
+`NEXT_PUBLIC_CONTACT_PHONE` and `NEXT_PUBLIC_CONTACT_EMAIL`; their labels stay
+in `content/contacts/contacts.json` (`K2-1`).
+
+No Bulgarian user strings in TypeScript under `src/`. `C10-4` (no shared UI copy
+file) applies to the calculator; site-wide JSON such as `page-hero.json` stays.
 
 ## Calculator
 
 **Target site routes** (write page ids as `<slug>`):
 
-| URL                      | Role                |
-| ------------------------ | ------------------- |
-| `<calculator>`           | Branch picker (hub) |
-| `<calculator>/bathroom`  | Branch `bathroom`   |
-| `<calculator>/interior`  | Branch `interior`   |
-| `<calculator>/exterior`  | Branch `exterior`   |
-| `<calculator>/staircase` | Branch `staircase`  |
+| URL                      | Role                        |
+| ------------------------ | --------------------------- |
+| `<calculator>`           | Hub: picker only (`C3-1`)   |
+| `<calculator>/bathroom`  | Branch `bathroom`           |
+| `<calculator>/interior`  | Branch `interior`           |
+| `<calculator>/exterior`  | Branch `exterior`           |
+| `<calculator>/staircase` | Branch `staircase` (`C3-2`) |
 
 Not a single-URL wizard. The four branch pages reuse the same atoms, molecules,
-organisms, templates, and hooks; only Data / view models differ. Branch flow
-JSON under `content/calculator/`; prices from
-`content/site/list-of-prices.json` only. UI: **Step Card** + **Summary**.
+organisms, templates, and hooks. Branches differ **only** by JSON — no
+per-branch TypeScript, no `if (branch === …)` in UI or contracts (`C2-5`).
+Hub and branch template composition: [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 
-The last calculator step always continues to `<contacts>` for **The Hook**.
-`<contacts>` does not own calculator flow Data.
+Only **The Hook** click on the final state opens `<contacts>` with the hand-off
+(`C3-3`, `C9.2-1`). `<contacts>` does not own calculator flow Data.
+
+### Browser storage (`C4.3`)
+
+| Key                      | Content                      | Written        |
+| ------------------------ | ---------------------------- | -------------- |
+| `calc:progress:<branch>` | commit snapshot per branch   | on each commit |
+| `calc:handoff`           | hand-off payload (SPEC §9.2) | on Hook click  |
+
+Progress and hand-off are read **after mount** so server and client markup match
+(`C4.3-6`). TTL, tariff version and invalid snapshots: SPEC §4.3.
 
 ## Config and checks
 
 - Paths: `project.config.json`
-- Import boundaries: `.dependency-cruiser.cjs` / `pnpm cruise`
+- Import boundaries: `.dependency-cruiser.cjs` / `pnpm run lint:cruise`
+- Gates, linters, tests and custom scripts: [docs/reference/gates.md](docs/reference/gates.md)

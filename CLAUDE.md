@@ -1,0 +1,64 @@
+---
+kind: standard
+id: claude
+title: "Rules for Claude agents"
+status: active
+created: 2026-12-07
+updated: 2026-12-10
+owner: human
+---
+
+@AGENTS.md
+
+## Workflow
+
+Superpowers skills drive the work (`ADR-0026`): brainstorming, then a spec and
+a plan in `docs/superpowers/`, then the plan's tasks. Cursor writes the code;
+the fallback order is in `AGENTS.md`, "When a task fails".
+
+## Subagents
+
+Your own file is in `.claude/agents/` if you are one.
+
+- `repo-scout` (Haiku): read-only. Reads, searches and summarizes, and answers
+  in a few lines with `file:line` evidence: explores a folder, reads a file
+  over 300 lines, summarizes gate output or a diff.
+- `researcher` (Haiku): read-only. Library and API facts (Context7 first),
+  web search, reading a public page. Checks answers against pinned versions.
+
+Subagents read this file too, so keep it short.
+
+## Skills
+
+The Superpowers skills 7.0.2 are vendored in `.claude/skills/`, byte-identical
+to upstream; never edit them in place. Where a skill names
+`superpowers:<name>`, use the project skill `<name>`. References to an
+`.agents/` folder or to Matt Pocock skills are deprecated. The skill below is
+loaded at the start of every session:
+
+@.claude/skills/using-superpowers/SKILL.md
+
+## Owner commands
+
+- When you give the owner a command, write absolute paths. Use
+  `/home/hackamvigo/` or `/home/agents/`, whichever applies. Never `~/`.
+- Put a command in its own code block, one per step.
+
+## Git and GitHub
+
+- Work lands on `Calculator`. `main` is production. The owner merges
+  `Calculator` into `main`. Hooks block a push to `main`, a force push, a pull
+  request merge and `--no-verify`.
+- Use the GitHub MCP for issues, pull requests and reading CI. CI (`check`) is
+  the real gate.
+- Dependency versions are frozen. No upgrades, no TypeScript 7. The owner
+  allows adding a needed package at an exact version.
+- The commit and push hooks run `check:commit` and `check:push`. Do not run them
+  by hand first; read the hook's result. Use `check:stop` for a quick turn check.
+
+## Protected files
+
+The `.cursor/`, `.claude/`, `.husky/` and `.github/` folders, the gate files and
+the owner documents are protected by a hook. You may edit owner documents
+(`SPEC.md`, `AGENTS.md`, this file, ADRs). Gate files need the owner's
+`ALLOW_GATE_EDIT=1`. Never set it yourself.

@@ -1,29 +1,38 @@
 # Markdownlint ignore file (used by `pnpm run lint:md` and by file-scoped
 # markdownlint when no --ignore-path is passed).
 #
-# Keep gitignore-equivalent rows here so full-repo lint stays aligned with
-# `.gitignore`, then ignore every directory whose name starts with a dot
-# (covers .tmp, .artefacts, .cursor, .superpowers, and any future .*).
+# WHY: align full-repo lint with `.gitignore` trees that are not prose docs,
+# then ignore every directory whose name starts with a dot (future-proof).
 
 # --- same as .gitignore (md-relevant / directory trees) ---
+# WHY: local owner notes, not published docs.
 .USER/
+# WHY: third-party packages.
 node_modules/
+# WHY: Next build output.
 .next/
 out/
 dist/
+# WHY: test coverage HTML.
 coverage/
+# WHY: Playwright output.
 test-results/
 playwright-report/
+# WHY: agent runtime trees, not prose.
 .agent/
+# WHY: IDE/agent config (except docs under tracked paths elsewhere).
 .cursor/
 .vscode/
+# WHY: disposable task sandboxes.
 .scratch/
 .tmp/
+# WHY: gitignored local scratch folder; no tracked docs.
 .artefacts/
-reports/
-docs/plan/archive/
-docs/agents/
+# WHY: Vercel project metadata.
 .vercel/
+# WHY: specs and plans written by the Superpowers skills (ADR-0026).
+docs/superpowers/
 
 # --- all directories starting with a dot ---
+# WHY: catch any future dot-dir (e.g. .superpowers) without listing each one.
 .*/**

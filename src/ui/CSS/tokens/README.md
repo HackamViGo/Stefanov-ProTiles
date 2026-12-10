@@ -8,12 +8,11 @@
   (imports the other three).
 - **Trap:** site CSS under `../site/` reads semantic tokens only; never hex
   values or `--primitive-*`.
-- **Trap:** the long token catalogue below is kept in sync by hand (see
-  `scripts/css-audit/README.md`); skip it unless you change token semantics.
+- **Trap:** the long token catalogue below is kept in sync by hand; skip it
+  unless you change token semantics.
 - **Incident:** jscpd light/dark token clones → shared
   `[data-theme]` block in `themes.css` (kb:8777104c-6668-4d7e-82b1-64068a263919)
-- **Tests:** `pnpm run audit:design-tokens`,
-  `pnpm exec vitest run tests/audit/designTokens.test.ts`.
+- **Tests:** `pnpm run lint:style`; spot-check pages after token edits.
 
 <!-- /brief -->
 
@@ -23,15 +22,12 @@ from components.
 
 ## Files
 
-| File             | Role                                                             |
-| ---------------- | ---------------------------------------------------------------- |
-| `primitives.css` | Tier 1 raw palette + layout/radius/font stacks                   |
-| `themes.css`     | Tier 2 semantic tokens for light and dark themes (incl. hero fg) |
-| `scale.css`      | Spacing, text scale, calculator `--offer-width`                  |
-| `index.css`      | Imports `primitives.css`, `scale.css`, and `themes.css`          |
-
-Gate: `pnpm run audit:design-tokens` → `scripts/css-audit/` (also vitest
-`tests/audit`).
+| File             | Role                                                               |
+| ---------------- | ------------------------------------------------------------------ |
+| `primitives.css` | Tier 1 raw palette + layout/radius/font stacks                     |
+| `themes.css`     | Tier 2 semantic tokens for light and dark themes (incl. hero fg)   |
+| `scale.css`      | Spacing, type scale (`--text-xs` … `--text-xl`), `--summary-width` |
+| `index.css`      | Imports `primitives.css`, `scale.css`, and `themes.css`            |
 
 ## How to change a colour
 
@@ -41,24 +37,23 @@ Gate: `pnpm run audit:design-tokens` → `scripts/css-audit/` (also vitest
 3. If you need a new raw swatch, add it in `primitives.css`, then alias from
    `themes.css`.
 4. Do **not** put hex or `--primitive-*` in `src/ui/CSS/site/*.css`.
-5. Run `npx vitest run tests/audit/designTokens.test.ts` and spot-check the
-   pages listed under consumers.
+5. Run `pnpm run lint:style` and spot-check the pages listed under consumers.
 
 ## Site CSS → UI owners
 
-| Site CSS              | Primary TS/TSX                                                                                                                                                                                              |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `site/base.css`       | `src/app/layout.tsx`, `atoms/Container`, `atoms/SkipLink`, `atoms/Button`, `atoms/NavLink`, `molecules/SectionHeading`, `molecules/InquiryFormFields`, `organisms/... (global)`                             |
-| `site/brand.css`      | `molecules/BrandLockup.tsx`                                                                                                                                                                                 |
-| `site/header.css`     | `organisms/site/SiteHeader.tsx`, `atoms/NavLink.tsx`                                                                                                                                                        |
-| `site/theme-menu.css` | `molecules/ThemeMenu.tsx`                                                                                                                                                                                   |
-| `site/buttons.css`    | `atoms/Button.tsx (+ any Button consumer)`                                                                                                                                                                  |
-| `site/hero.css`       | `organisms/home/Hero.tsx`                                                                                                                                                                                   |
-| `site/sections.css`   | PageHero, TrustStrip, SectionHeading, ServiceCard, ProcessSection, CtaBanner, Panel, ProjectGallery, Testimonials, ServicesGrid, ContactsPageLayout, ProjectsEmptySection, ProseSection, PriceCatalogBlocks |
-| `site/footer.css`     | `organisms/site/SiteFooter.tsx`, BrandLockup (footer)                                                                                                                                                       |
-| `site/pricing.css`    | `molecules/PriceCatalogSection.tsx`, `organisms/pricing/PriceCatalogBlocks.tsx`                                                                                                                             |
-| `site/inquiry.css`    | `organisms/contacts/InquiryForm.tsx`, InquiryFormFields, ContactDetails                                                                                                                                     |
-| `site/calculator.css` | `atoms/Badge.tsx`, `atoms/ProgressBar.tsx`, `molecules/calculator/*` (incl. category icons in `CalculatorCategoryPicker.tsx`)                                                                               |
+| Site CSS                                                                  | Primary TS/TSX                                                                                                                                                                                              |
+| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `site/base.css`                                                           | `src/app/layout.tsx`, `atoms/Container`, `atoms/SkipLink`, `atoms/Button`, `atoms/NavLink`, `molecules/SectionHeading`, `organisms/... (global)`                                                            |
+| `site/brand.css`                                                          | `molecules/BrandLockup.tsx`                                                                                                                                                                                 |
+| `site/header.css`                                                         | `organisms/site/SiteHeader.tsx`, `atoms/NavLink.tsx`                                                                                                                                                        |
+| `site/theme-menu.css`                                                     | `molecules/ThemeMenu.tsx`                                                                                                                                                                                   |
+| `site/buttons.css`                                                        | `atoms/Button.tsx (+ any Button consumer)`                                                                                                                                                                  |
+| `site/hero.css`                                                           | `organisms/home/Hero.tsx`                                                                                                                                                                                   |
+| `site/sections.css`                                                       | PageHero, TrustStrip, SectionHeading, ServiceCard, ProcessSection, CtaBanner, Panel, ProjectGallery, Testimonials, ServicesGrid, ContactsPageLayout, ProjectsEmptySection, ProseSection, PriceCatalogBlocks |
+| `site/footer.css`                                                         | `organisms/site/SiteFooter.tsx`, BrandLockup (footer)                                                                                                                                                       |
+| `price-list/catalog.css`                                                  | `organisms/price-list/PriceListCatalog.tsx`                                                                                                                                                                 |
+| `atoms/status-badge.css`                                                  | `atoms/StatusBadge.tsx`                                                                                                                                                                                     |
+| `contacts/layout.css`, `contacts/form.css`, `contacts/contact-button.css` | `organisms/contacts/ContactForm.tsx`, ContactFormFields, ContactDetails, `molecules/ContactButton.tsx`                                                                                                      |
 
 ## Token catalogue
 
@@ -85,7 +80,8 @@ For each token: where it is **defined**, and which **site CSS** files call
 
 - **Defined in:** `src/ui/CSS/tokens/themes.css`
 - **Value (sample):** `#6d5228`
-- **Used in site CSS:** `brand.css`, `buttons.css`, `header.css`, `pricing.css`,
+- **Used in site CSS:** `brand.css`, `buttons.css`, `header.css`,
+  `price-list/catalog.css`,
   `sections.css`, `theme-menu.css`
 - **UI surfaces:** molecules/BrandLockup.tsx, atoms/Button.tsx (+ any Button
   consumer), organisms/layout/SiteHeader.tsx, atoms/NavLink.tsx,
@@ -99,18 +95,18 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`, `sections.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global), PageHero, TrustStrip,
+  organisms/... (global), PageHero, TrustStrip,
   SectionHeading, ServiceCard…
 
 ### `--color-border`
 
 - **Defined in:** `src/ui/CSS/tokens/themes.css`
 - **Value (sample):** `var(--primitive-border-light)`
-- **Used in site CSS:** `base.css`, `footer.css`, `header.css`, `inquiry.css`,
-  `pricing.css`, `sections.css`, `theme-menu.css`
+- **Used in site CSS:** `base.css`, `footer.css`, `header.css`, `contacts/layout.css`,
+  `price-list/catalog.css`, `sections.css`, `theme-menu.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)…
+  organisms/... (global)…
 
 ### `--color-border-strong`
 
@@ -122,8 +118,8 @@ For each token: where it is **defined**, and which **site CSS** files call
 
 - **Defined in:** `src/ui/CSS/tokens/themes.css`
 - **Value (sample):** `#b42318`
-- **Used in site CSS:** `inquiry.css`
-- **UI surfaces:** organisms/contacts/InquiryForm.tsx, InquiryFormFields,
+- **Used in site CSS:** `contacts/layout.css`
+- **UI surfaces:** organisms/contacts/ContactForm.tsx,
   ContactDetails
 
 ### `--color-field`
@@ -139,7 +135,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--color-footer-accent`
 
@@ -235,7 +231,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--color-selection-text`
 
@@ -244,17 +240,17 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--color-surface`
 
 - **Defined in:** `src/ui/CSS/tokens/themes.css`
 - **Value (sample):** `var(--primitive-surface-white)`
-- **Used in site CSS:** `base.css`, `inquiry.css`, `pricing.css`,
+- **Used in site CSS:** `base.css`, `contacts/layout.css`, `price-list/catalog.css`,
   `sections.css`, `theme-menu.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)…
+  organisms/... (global)…
 - **Also:** (alias in themes.css)
 
 ### `--color-surface-inverse`
@@ -277,21 +273,21 @@ For each token: where it is **defined**, and which **site CSS** files call
 
 - **Defined in:** `src/ui/CSS/tokens/themes.css`
 - **Value (sample):** `var(--primitive-charcoal)`
-- **Used in site CSS:** `base.css`, `brand.css`, `buttons.css`, `inquiry.css`,
+- **Used in site CSS:** `base.css`, `brand.css`, `buttons.css`, `contacts/layout.css`,
   `theme-menu.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global),
+  organisms/... (global),
   molecules/BrandLockup.tsx, atoms/Button.tsx (+ any Button consumer),
-  organisms/contacts/InquiryForm.tsx, InquiryFormFields…
+  organisms/contacts/ContactForm.tsx…
 
 ### `--color-text-muted`
 
 - **Defined in:** `src/ui/CSS/tokens/themes.css`
 - **Value (sample):** `var(--primitive-charcoal-muted)`
-- **Used in site CSS:** `brand.css`, `inquiry.css`, `sections.css`
+- **Used in site CSS:** `brand.css`, `contacts/layout.css`, `sections.css`
 - **UI surfaces:** molecules/BrandLockup.tsx,
-  organisms/contacts/InquiryForm.tsx, InquiryFormFields, ContactDetails,
+  organisms/contacts/ContactForm.tsx, ContactDetails,
   PageHero, TrustStrip, SectionHeading, ServiceCard…
 - **Also:** (alias in themes.css)
 
@@ -315,31 +311,31 @@ For each token: where it is **defined**, and which **site CSS** files call
 
 - **Defined in:** `src/ui/CSS/tokens/themes.css`
 - **Value (sample):** `var(--color-field)`
-- **Used in site CSS:** `base.css`, `inquiry.css`
+- **Used in site CSS:** `base.css`, `contacts/layout.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global),
-  organisms/contacts/InquiryForm.tsx, InquiryFormFields, ContactDetails
+  organisms/... (global),
+  organisms/contacts/ContactForm.tsx, ContactDetails
 
 ### `--color-textarea-border`
 
 - **Defined in:** `src/ui/CSS/tokens/themes.css`
 - **Value (sample):** `var(--color-accent-muted)`
-- **Used in site CSS:** `base.css`, `inquiry.css`
+- **Used in site CSS:** `base.css`, `contacts/layout.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global),
-  organisms/contacts/InquiryForm.tsx, InquiryFormFields, ContactDetails
+  organisms/... (global),
+  organisms/contacts/ContactForm.tsx, ContactDetails
 
 ### `--color-textarea-placeholder`
 
 - **Defined in:** `src/ui/CSS/tokens/themes.css`
 - **Value (sample):** `var(--color-text-muted)`
-- **Used in site CSS:** `base.css`, `inquiry.css`
+- **Used in site CSS:** `base.css`, `contacts/layout.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global),
-  organisms/contacts/InquiryForm.tsx, InquiryFormFields, ContactDetails
+  organisms/... (global),
+  organisms/contacts/ContactForm.tsx, ContactDetails
 
 ### `--container-max`
 
@@ -348,7 +344,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--focus-ring-offset`
 
@@ -357,7 +353,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--focus-ring-width`
 
@@ -366,7 +362,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--font-inter`
 
@@ -387,20 +383,20 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--font-serif`
 
 - **Defined in:** `src/ui/CSS/tokens/primitives.css`
 - **Value (sample):**
   `var(--font-playfair), "Playfair Display", "Georgia", serif`
-- **Used in site CSS:** `base.css`, `brand.css`, `inquiry.css`, `pricing.css`,
+- **Used in site CSS:** `base.css`, `brand.css`, `contacts/layout.css`,
+  `price-list/catalog.css`,
   `sections.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global),
-  molecules/BrandLockup.tsx, organisms/contacts/InquiryForm.tsx,
-  InquiryFormFields, ContactDetails…
+  organisms/... (global),
+  molecules/BrandLockup.tsx, organisms/contacts/ContactForm.tsx, ContactDetails…
 
 ### `--footer-accent`
 
@@ -457,7 +453,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`, `header.css`, `hero.css`, `sections.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)…
+  organisms/... (global)…
 
 ### `--primit`
 
@@ -554,7 +550,8 @@ For each token: where it is **defined**, and which **site CSS** files call
 
 - **Defined in:** `src/ui/CSS/tokens/primitives.css`
 - **Value (sample):** `12px`
-- **Used in site CSS:** `pricing.css`, `sections.css`, `theme-menu.css`
+- **Used in site CSS:** `price-list/catalog.css`, `sections.css`,
+  `theme-menu.css`
 - **UI surfaces:** molecules/PriceCatalogSection.tsx,
   organisms/pricing/PriceCatalogBlocks.tsx, PageHero, TrustStrip,
   SectionHeading, ServiceCard, ProcessSection, CtaBanner, Panel, ProjectGallery,
@@ -564,11 +561,11 @@ For each token: where it is **defined**, and which **site CSS** files call
 
 - **Defined in:** `src/ui/CSS/tokens/primitives.css`
 - **Value (sample):** `8px`
-- **Used in site CSS:** `base.css`, `brand.css`, `hero.css`, `inquiry.css`,
+- **Used in site CSS:** `base.css`, `brand.css`, `hero.css`, `contacts/layout.css`,
   `theme-menu.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global), molecules/BrandLockup.tsx
+  organisms/... (global), molecules/BrandLockup.tsx
 
 ### `--radius-sm`
 
@@ -577,7 +574,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--radius-xl`
 
@@ -595,7 +592,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--scrollbar-thumb-hover`
 
@@ -604,7 +601,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--scrollbar-track`
 
@@ -613,7 +610,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Used in site CSS:** `base.css`
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
-  molecules/InquiryFormFields, organisms/... (global)
+  organisms/... (global)
 
 ### `--section-padding-y`
 

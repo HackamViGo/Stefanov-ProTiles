@@ -4,7 +4,7 @@ id: glossary-map
 title: "Glossary map — jargon to code"
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-08
 owner: human
 related:
   - GLOSSARY.md
@@ -20,124 +20,86 @@ related:
 here with the exact symbol, path, or function. Read: _snippet + the jargon it
 is for_.
 
-Product meaning stays in the glossary. Layers and forbidden patterns:
-[ARCHITECTURE.md](./ARCHITECTURE.md). Canonical route registry:
-`project.config.json`.
+Product meaning stays in the glossary. Layers, import direction, hooks, storage
+keys, and The Hook flow: [ARCHITECTURE.md](./ARCHITECTURE.md). Component
+inventory (exists / planned): [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md).
 
-Code may still say `inquiry`, `estimate`, or `Offer*` — that is
-implementation naming, not product language.
+Canonical route registry: `project.config.json` → `ui.routes` (stale entries
+until issue #68).
 
 ## Page slugs (`<slug>`)
 
-- `<home>` — `/` → `src/app/home/page.tsx`
+- `<home>` — `/` → `src/app/page.tsx`
 - `<services>` — `/services` → `src/app/services/`
 - `<projects>` — `/projects` → `src/app/projects/`
-- `<price-list>` — `/price-list` → `src/app/price-list/`
-- `<calculator>` — `/calculator` → `src/app/calculator/`
+- `<price-list>` — `/price-list` → `src/app/price-list/` — **planned**
+  (`C1-1` order)
+- `<calculator>` — `/calculator` hub + branch segments — **planned**
+  (`C1-1` order)
 - `<about-us>` — `/about-us` → `src/app/about-us/`
-- `<contacts>` — `/contacts` → `src/app/contacts/`
+- `<contacts>` — `/contacts` → `src/app/contacts/` — **planned**
+  (`C1-1` order)
 - `<privacy-policy>` — `/privacy-policy` → `src/app/privacy-policy/`
 
-Registry SoT: `project.config.json` → `ui.routes`.
+All calculator UI pieces (organisms and below):
+[DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md).
 
-## Step Card
+- **Resume badge (planned):** hub `StatusBadge` (muted variant, `C6-3`) held
+  optionally by `BranchPick`; not rendered yet. Copy keys `resume*Bg` in
+  `content/calculator/calculator-page.json` (`C4.4-4`). See
+  [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md).
 
-- **Card UI:** `CalculatorStepCard` —
-  `src/ui/components/molecules/calculator/CalculatorStepCard.tsx`
-- **Props:** `CalculatorStepCardProps` (`calculatorStepCardTypes.ts`)
-- **Progress:** `resolveCalculatorStepProgress`
-- **Host:** `CalculatorStep` —
-  `src/ui/components/organisms/calculator/CalculatorStep.tsx`
-- **Options UI:** `CalculatorChoiceCards`, `OptionGroup`,
-  `CalculatorQuantityCards`
-- **Flow hook:** `useCalculatorFlow` —
-  `src/ui/hooks/calculator/useCalculatorFlow.ts`
+## Calculator hooks, contracts, storage (**planned**)
 
-## Summary / Summary sidebar
+Symbols and keys: [ARCHITECTURE.md](./ARCHITECTURE.md) (folder tree, Calculator
+hooks, Browser storage). Hook file paths: location decided at build time.
 
-- **Shell:** `OfferSummaryShell` (`offerSummaryShell.tsx`)
-- **Body:** `OfferSummaryBody` (`offerSummaryBody.tsx`)
-- **Calculator host:** `CalculatorOffer` —
-  `src/ui/components/organisms/calculator/CalculatorOffer.tsx`
-- **On `<contacts>`:** `InquiryOfferSummary` —
-  `src/ui/components/organisms/contacts/InquiryOfferSummary.tsx`
-- **Line visibility:** `visibleOfferLines` (`offerLineVisibility.ts`)
-- **Pure math (impl.):** `recomputeEstimate`, `estimateFlow*` under
-  `src/contracts/calculator/`
-- **Session output:** `useCalculatorOutputSession` /
-  `CalculatorOutputSession`
+Calculator Data paths: `content/calculator/calculator-page.json` (hub) and one
+JSON per branch (location planned).
 
-Product name is **Summary**; symbols may still say `Offer` / `estimate`.
+## Contacts symbols
 
-## The Hook
-
-- **Client submit:** `useInquiryForm` → `POST /api/inquiry`
-- **Form UI:** `InquiryForm` —
-  `src/ui/components/organisms/contacts/InquiryForm.tsx`
-- **HTTP door:** `src/app/api/inquiry/route.ts`
-- **Accept / validate:** `processInquirySubmission` —
-  `src/logic/contacts/processInquiry.ts`
-- **Webhook send:** `deliverInquiryToWebhook`
-- **Labels (impl.):** `InquiryFormLabels` —
-  `src/contracts/contacts/inquiryFormLabels.ts`
-- **Page template:** `ContactsPageTemplate`
-
-Product name is **The Hook**; HTTP and symbols may still say `inquiry`.
+- `contactForm` — form element name on `<contacts>`
+- `message` — text field on that form
+- `ContactButton` — molecule, kind `call` | `mail` (`K2-4`, `K2-5`) —
+  **planned**
+- Phone and email values — env `NEXT_PUBLIC_CONTACT_PHONE` and
+  `NEXT_PUBLIC_CONTACT_EMAIL` (`K2-1`); labels in
+  `content/contacts/contacts.json`
+- Payload read — hand-off validators (`K1-2`); see
+  [ARCHITECTURE.md](./ARCHITECTURE.md)
 
 ## Tariff (price catalog)
 
 - **Data file:** `content/site/list-of-prices.json`
   (`project.config.json` → `data.pricelist`)
-- **Parse:** `parsePricingCatalog` —
-  `src/logic/shared/parsePricingCatalog.ts`
-- **Load:** `loadPricingCatalog`
-- **Calculator feed:** `buildCalculatorCatalog` —
-  `src/logic/calculator/buildCalculatorCatalog.ts`
-- **`<price-list>`:** `loadPriceListPage` → `PriceListPageTemplate` /
-  `PriceCatalogBlocks`
-- **Hook append copy:** `loadInquiryCalculatorAppend` +
-  `content/calculator/inquiry-calculator-append.json`
+- **Shared loader:** one loader for `<price-list>` and calculator — **planned**
+  (`C1-2`)
+- **Display labels:** `content/site/pricing-display-labels.json` (`C10-3`)
+- **Shared helpers:** [ARCHITECTURE.md](./ARCHITECTURE.md) — **planned** (`C7-4`)
 
 One catalog only — no second price JSON and no hardcoded amounts.
 
-## Calculator → contacts handoff (Summary attach)
+## Indicative price and badges
 
-- **Query parse:** `parseCalculatorHandoff` / `CalculatorHandoff` —
-  `src/contracts/calculator/calculatorHandoff.ts`
-- **Page load:** `loadContactsHandoff` —
-  `src/logic/contacts/loadContactsHandoff.ts`
-- **View model:** `ContactsHandoffViewModel` —
-  `src/contracts/contacts/contactsHandoff.ts`
-- **Branch map:** `calculatorBranchToServiceCategory`
+- **Indicative total** — `computeTotal` / `SummaryBoard` view model (planned
+  contracts);
+  product term in [GLOSSARY.md](./GLOSSARY.md).
+- **Badge display** — `resolveBadge` (`C8-5`); `inspection_required` and
+  `quotation_required` map to one badge „след оглед“. Pricing helpers:
+  [ARCHITECTURE.md](./ARCHITECTURE.md).
+- **Base package group** — group flag `basePackage` in the branch JSON
+  (`C8-14`).
 
 ## Site visit request
 
 - **Copy:** `content/site/navigation.json` → `contactLabel`, `contactHref`
-- **Chrome:** `loadSiteChrome` → `SiteChromeViewModel.header`
-- **Header UI:** `SiteHeader` CTA (`contactHref` / `contactLabel`)
+- Product term: [GLOSSARY.md](./GLOSSARY.md) (`Site visit request`)
 
 Navigation only to `<contacts>` — not a Service and not an after-visit badge.
-
-## After-visit price status
-
-- **Badge union:** `CalculatorBadge` —
-  `"inspection" | "quotation" | "included" | "gift"` in `viewModels.ts`
-- **Kind → badge:** `badgeForKind` in `estimateFlowMaterialize.ts`
-- **After-visit group:** `afterVisitGroupBg` / after-visit lines on the
-  estimate view model
-- **Option badges:** `option.badge` on Step Card choice / quantity cards
 
 ## Service / Project / Gallery (Data entry)
 
 - **Service:** `content/services/services.json` → `src/logic/services/`
 - **Project:** `content/projects/projects.json` → `src/logic/projects/`
 - **Gallery:** project media under `public/media/` (see images guide)
-
-## Flow reminder (not a second glossary)
-
-- **Tariff** feeds `<price-list>`, `<calculator>` **Summary**, and **The Hook**
-  appends.
-- `<calculator>` UI shape: **Step Card** (left) + hooks/math (middle) +
-  **Summary** (right / final).
-- Last calculator step continues to `<contacts>` for **The Hook**.
-- Exact commercial figure only after a physical **Site visit**.
