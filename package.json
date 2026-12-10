@@ -46,7 +46,7 @@
     "check:ci": "pnpm run check:push && pnpm run build && pnpm run test:e2e"
   },
   "devDependencies": {
-    "@commitlint/cli": "21.2.4",
+    "@commitlint/cli": "21.3.0",
     "@commitlint/types": "21.2.3",
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
     "@eslint/js": "10.0.1",
