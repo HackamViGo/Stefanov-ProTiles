@@ -1,52 +1,30 @@
 /**
- * @file contacts layout with channel sidebar and form slot.
+ * @file contacts layout: the form, with the hand-off board beside it (K2-1, K4-4).
  */
 
 import type { ReactElement, ReactNode } from "react";
 import { Container } from "../../atoms/Container";
-import type { ContactsChannelsViewModel } from "@/contracts/contacts/contactsPage";
 
-/** Contact channels beside a form slot for the contacts page. */
+/** The contact form slot, plus an optional hand-off board slot. */
 export type ContactsPageLayoutProps = {
-  /** Channel values for layout width (K2-1). */
-  channels: ContactsChannelsViewModel;
   /** Contact form node supplied by the template. */
   form: ReactNode;
-  /** Details block supplied by the template. */
-  details: ReactNode;
-  /** Optional hand-off summary beside or above the form (K4-4). */
+  /** Optional hand-off summary: right of the form on desktop, above it on mobile (K4-4). */
   handoffBoard?: ReactNode;
   /** Set after client hand-off storage read (K4-1). */
   handoffHydration?: "none" | "loaded";
 };
 
 /**
- * Renders contact channels beside a form slot supplied by the template.
+ * Renders the form slot and, with a hand-off, the board slot after it in DOM
+ * order. CSS puts the board above the form on mobile and to its right on desktop.
  *
- * @param props - Channel data and form slot content.
+ * @param props - Form slot, optional board slot and hydration state.
  */
 export function ContactsPageLayout(
   props: ContactsPageLayoutProps,
 ): ReactElement {
-  const hasChannels = Boolean(props.channels.email || props.channels.phone);
-  const handoffClass =
-    props.handoffBoard !== undefined ? " contact-layout--handoff" : "";
-  const layoutClass = hasChannels
-    ? `contact-layout${handoffClass}`
-    : `contact-layout contact-layout--form-only${handoffClass}`;
-
-  const formArea =
-    props.handoffBoard !== undefined ? (
-      <div className="contact-handoff-layout">
-        <div className="contact-handoff-layout__board">
-          {props.handoffBoard}
-        </div>
-        <div className="contact-handoff-layout__form">{props.form}</div>
-      </div>
-    ) : (
-      props.form
-    );
-
+  const hasBoard = props.handoffBoard !== undefined;
   const handoffState =
     props.handoffHydration !== undefined ? props.handoffHydration : undefined;
 
@@ -58,10 +36,16 @@ export function ContactsPageLayout(
         : {})}
     >
       <Container>
-        <div className={layoutClass}>
-          <div className="contact-layout__form">{formArea}</div>
-          {hasChannels ? (
-            <div className="contact-layout__details">{props.details}</div>
+        <div
+          className={
+            hasBoard
+              ? "contact-layout contact-layout--handoff"
+              : "contact-layout contact-layout--form-only"
+          }
+        >
+          <div className="contact-layout__form">{props.form}</div>
+          {hasBoard ? (
+            <div className="contact-layout__board">{props.handoffBoard}</div>
           ) : null}
         </div>
       </Container>

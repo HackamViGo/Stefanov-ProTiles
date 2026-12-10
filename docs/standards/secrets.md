@@ -29,10 +29,9 @@ The inquiry form on `/contacts` requires a consent checkbox; link copy to
 Copy [`.env.example`](../../.env.example) to **`.env.local`** for development
 ([setup.md](../runbooks/setup.md)). Never commit real values.
 
-| Variable                    | Classification         | Treat as secret?      | In client bundle?            |
-| --------------------------- | ---------------------- | --------------------- | ---------------------------- |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Public contact display | No (business contact) | Yes — embedded at build time |
-| `NEXT_PUBLIC_CONTACT_PHONE` | Public contact display | No (business contact) | Yes                          |
+| Variable                    | Classification         | Treat as secret?      | In client bundle? |
+| --------------------------- | ---------------------- | --------------------- | ----------------- |
+| `NEXT_PUBLIC_CONTACT_PHONE` | Public contact display | No (business contact) | Yes               |
 
 **Missing values:** empty public contact vars hide the corresponding channel on
 `/contacts`. The Hook form in step 3 does not read webhook env vars.

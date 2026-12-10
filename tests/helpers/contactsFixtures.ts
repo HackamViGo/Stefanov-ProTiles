@@ -30,10 +30,7 @@ export const submitUnavailableBgFixture =
 /** Full contacts.json root for parseContactsJson unit tests. */
 export const contactsJsonFixture = {
   details: {
-    title: "Директен контакт",
-    emailLabel: "Имейл",
     callButtonLabel: "Обадете се",
-    mailButtonLabel: "Пишете ни",
   },
   serviceCategories: [
     { value: "bathroom", label: "Баня" },

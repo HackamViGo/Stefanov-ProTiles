@@ -1,9 +1,6 @@
 {
   "details": {
-    "title": "Директен контакт",
-    "emailLabel": "Имейл",
-    "callButtonLabel": "Обадете се",
-    "mailButtonLabel": "Пишете ни"
+    "callButtonLabel": "Обадете се"
   },
   "serviceCategories": [
     { "value": "bathroom", "label": "Баня" },

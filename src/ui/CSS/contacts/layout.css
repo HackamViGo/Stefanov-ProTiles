@@ -16,27 +16,29 @@
   }
 }
 
+/* Mobile: the hand-off bar sits above the form while the form stays first in the DOM (K4-4). */
+.contact-layout__form,
+.contact-layout__board {
+  min-width: 0;
+}
+
+.contact-layout--handoff .contact-layout__board {
+  order: -1;
+}
+
+/* WHY: 960px matches CONTACTS_DESKTOP_MIN_WIDTH_PX in contactsLayoutBreakpoint.ts (CSS cannot import TS). */
 @media (width >= 960px) {
-  .contact-layout {
-    gap: clamp(2rem, 4vw, 4rem);
-    grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
-  }
-
-  .contact-layout:not(.contact-layout--form-only) {
-    grid-template-areas: "details form";
-  }
-
-  .contact-layout:not(.contact-layout--form-only) .contact-layout__form {
-    grid-area: form;
-  }
-
-  .contact-layout:not(.contact-layout--form-only) .contact-layout__details {
-    grid-area: details;
-  }
-
   .contact-layout--form-only {
-    grid-template-columns: minmax(0, 1fr);
     max-width: min(100%, 52rem);
+  }
+
+  .contact-layout--handoff {
+    gap: clamp(2rem, 4vw, 4rem);
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem);
+  }
+
+  .contact-layout--handoff .contact-layout__board {
+    order: 0;
   }
 }
 
@@ -44,43 +46,4 @@
   .contact-layout--form-only {
     max-width: min(100%, 56rem);
   }
-}
-
-.contact-details__title {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  margin: 0 0 0.75rem;
-}
-
-.contact-details__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-
-.contact-details__item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  align-items: flex-start;
-}
-
-.contact-details__label {
-  display: block;
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.contact-details__value {
-  font-weight: 600;
-}
-
-.contact-details__area {
-  margin: 1rem 0 0;
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
 }

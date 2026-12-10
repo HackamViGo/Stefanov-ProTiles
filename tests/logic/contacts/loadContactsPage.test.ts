@@ -8,7 +8,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { loadContactsPage } from "@/logic/contacts/loadContactsPage";
 import { parseContactsJson } from "@/logic/contacts/parseContactsJson";
 import { readContentJson } from "@/logic/shared/readContentJson";
-import { loadSiteMeta } from "@/logic/site/loadSiteMeta";
 
 describe("loadContactsPage", () => {
   afterEach(() => {
@@ -30,14 +29,19 @@ describe("loadContactsPage", () => {
   });
 
   // spec: K2-1
-  it("attaches service area copy and hides missing channel values", () => {
+  it("passes only the phone and the call label, with no details block copy", () => {
     vi.stubEnv("NEXT_PUBLIC_CONTACT_PHONE", "0894235435");
-    vi.stubEnv("NEXT_PUBLIC_CONTACT_EMAIL", "");
     const page = loadContactsPage();
-    expect(page.channels.serviceAreaLine).toBe(loadSiteMeta().description);
-    expect(page.channels.serviceAreaLine).toContain("20 км");
-    expect(page.channels.phone).toBe("0894235435");
-    expect(page.channels.email).toBeNull();
+    expect(page.channels).toEqual({
+      phone: "0894235435",
+      callButtonLabel: "Обадете се",
+    });
+  });
+
+  // spec: K2-1
+  it("reports no phone when env is blank", () => {
+    vi.stubEnv("NEXT_PUBLIC_CONTACT_PHONE", "  ");
+    expect(loadContactsPage().channels.phone).toBeNull();
   });
 
   // spec: K5-1

@@ -29,10 +29,9 @@ describe("parseContactsJson", () => {
   });
 
   // spec: K5-4
-  it("reads ContactButton labels from on-disk details", () => {
+  it("reads the call ContactButton label from on-disk details", () => {
     const parsed = parseContactsJson(loadContactsJson());
-    expect(parsed.details.callButtonLabel).toBe("Обадете се");
-    expect(parsed.details.mailButtonLabel).toBe("Пишете ни");
+    expect(parsed.details).toEqual({ callButtonLabel: "Обадете се" });
   });
 
   // spec: K5-1

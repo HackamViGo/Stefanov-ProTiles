@@ -188,6 +188,25 @@ test.describe("contacts calculator hand-off seeded", () => {
   });
 });
 
+test.describe("contacts desktop hand-off layout", () => {
+  // spec: K4-4, K2-1
+  test("desktop puts the form left and the board right, with no details block", async ({
+    page,
+  }) => {
+    await seedHandoff(page);
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto("/contacts");
+    const form = await page.locator(".contact-layout__form").boundingBox();
+    const board = await page.locator(".contact-layout__board").boundingBox();
+    if (form === null || board === null) {
+      throw new Error("form or board has no box at 1280px on /contacts");
+    }
+    expect(form.x + form.width).toBeLessThanOrEqual(board.x);
+    await expect(page.locator(".contact-details")).toHaveCount(0);
+    await expect(page.getByText("Директен контакт")).toHaveCount(0);
+  });
+});
+
 test.describe("contacts calculator hand-off full flow", () => {
   // spec: K4-5
   test("bathroom final total matches embedded board after Hook click", async ({

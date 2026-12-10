@@ -6,29 +6,19 @@ import type { ContactFormLabels } from "./contactFormLabels";
 import type { ContactsHandoffCopy } from "./contactsHandoffCopy";
 import type { PageHeroViewModel } from "../site/pageHero";
 
-/** Public channels and labels for the details block (K2-1). */
+/** Public phone and its call button label (K2-1, K2-6). */
 export type ContactsChannelsViewModel = {
-  /** Public email or null when unset. */
-  email: string | null;
   /** Public phone or null when unset. */
   phone: string | null;
-  /** Details block heading from content. */
-  title: string;
-  /** Label beside the email line. */
-  emailLabel: string;
   /** ContactButton label for kind call. */
   callButtonLabel: string;
-  /** ContactButton label for kind mail. */
-  mailButtonLabel: string;
-  /** From site-meta description (K2-1). */
-  serviceAreaLine: string;
 };
 
 /** Props for the contacts route template. */
 export type ContactsPageViewModel = {
   /** Page hero copy. */
   hero: PageHeroViewModel;
-  /** Public contact channels and labels. */
+  /** Public phone and call button label. */
   channels: ContactsChannelsViewModel;
   /** Form service category options. */
   serviceCategories: { value: string; label: string }[];

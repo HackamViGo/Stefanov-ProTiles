@@ -1,34 +1,3 @@
-.contact-handoff-layout {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  width: 100%;
-  min-width: 0;
-}
-
-.contact-handoff-layout__board,
-.contact-handoff-layout__form {
-  min-width: 0;
-}
-
-/* WHY: 960px matches CONTACTS_DESKTOP_MIN_WIDTH_PX in contactsLayoutBreakpoint.ts (CSS cannot import TS). */
-@media (width >= 960px) {
-  .contact-handoff-layout {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: clamp(1.5rem, 3vw, 2.5rem);
-  }
-
-  .contact-handoff-layout__board {
-    flex: 1 1 18rem;
-    max-width: 22rem;
-  }
-
-  .contact-handoff-layout__form {
-    flex: 1 1 20rem;
-  }
-}
-
 .contact-handoff-board__accordion {
   display: flex;
   flex-direction: column;
