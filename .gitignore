@@ -16,6 +16,8 @@ coverage/
 # Playwright
 test-results/
 playwright-report/
+# Playwright MCP browser snapshots and console logs (agent runs)
+.playwright-mcp/
 
 # TypeScript incremental
 *.tsbuildinfo
