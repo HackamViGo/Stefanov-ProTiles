@@ -71,6 +71,7 @@ function optionHandlerProps(option: MappedOption) {
     branchGroup: group,
     branchOption,
     onSelect: option.onSelect,
+    onDeselect: option.onDeselect,
     onQuantityChange: option.onQuantityChange,
     onQuantityBlurClear: option.onQuantityBlurClear,
     onQuantityBlurCommit: option.onQuantityBlurCommit,

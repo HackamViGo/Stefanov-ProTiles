@@ -162,6 +162,15 @@ export function expectExclusiveRepickClearsQuantity(): void {
     option: floor,
     prev: answers,
   });
+  // C4.5-6: the old value stays until the new card commits a positive value.
+  expect(answers.quantities[walls.id]).toBe(5);
+  answers = setQuantity({
+    step,
+    optionId: floor.id,
+    group,
+    value: 2,
+    prev: answers,
+  });
   expect(answers.quantities[walls.id]).toBeUndefined();
 }
 

@@ -99,6 +99,7 @@ type WorkspaceOption = WorkspaceGroup["options"][number];
 
 type GroupHandlers = {
   onSelect: (group: BranchGroup, option: BranchOption) => void;
+  onDeselect: (group: BranchGroup, option: BranchOption) => void;
   onQuantityChange: (
     group: BranchGroup,
     option: BranchOption,
@@ -152,6 +153,7 @@ function optionInteractionHandlers(
     branchGroup: def,
     branchOption: optionDef,
     onSelect: handlers.onSelect,
+    onDeselect: handlers.onDeselect,
     onQuantityChange: handlers.onQuantityChange,
     onQuantityBlurClear: handlers.onQuantityBlurClear,
     onQuantityBlurCommit: handlers.onQuantityBlurCommit,
@@ -218,6 +220,7 @@ function mapQuestionBoardOption(input: {
           branchGroup: undefined as BranchGroup | undefined,
           branchOption: undefined as BranchOption | undefined,
           onSelect: () => {},
+          onDeselect: () => {},
           onQuantityChange: () => {},
           onQuantityBlurClear: () => {},
           onQuantityBlurCommit: () => {},
@@ -363,6 +366,7 @@ function mappedGroups(input: BuildSliceInput) {
   const ws = input.workspaceStep;
   const handlers = {
     onSelect: input.onSelect,
+    onDeselect: input.onDeselect,
     onQuantityChange: input.onQuantityChange,
     onQuantityBlurClear: input.onQuantityBlurClear,
     onQuantityBlurCommit: input.onQuantityBlurCommit,

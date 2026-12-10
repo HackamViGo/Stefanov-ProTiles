@@ -115,7 +115,7 @@ describe("answers — measures on select", () => {
   });
 
   // spec: C4.1-4
-  it("exclusive re-pick to another quantity option drops the previous quantity", () => {
+  it("exclusive re-pick to another quantity option drops the previous quantity once the new value commits", () => {
     expect.hasAssertions();
     expectExclusiveRepickClearsQuantity();
   });

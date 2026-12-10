@@ -270,6 +270,70 @@ export function applyClearsGroup(
 }
 
 /**
+ * Finds the filled quantity card that a clicked quantity card must not replace
+ * until its own value is committed (SPEC C4.5-6).
+ */
+function filledExclusiveHolderId(
+  group: BranchGroup,
+  option: BranchOption,
+  current: string[],
+  prev: StepAnswers,
+): string | undefined {
+  if (group.mode !== "exclusive" || !isQuantityOption(option)) {
+    return undefined;
+  }
+  return current.find(
+    (id) =>
+      id !== option.id &&
+      group.options.some(
+        (entry) => entry.id === id && isQuantityOption(entry),
+      ) &&
+      isQuantityFilled(prev.quantities[id]),
+  );
+}
+
+// C4.5-6: the clicked card is a candidate; the filled card keeps its value.
+function candidateAnswers(
+  group: BranchGroup,
+  selectedIds: string[],
+  prev: StepAnswers,
+): StepAnswers {
+  return {
+    ...withoutEscapeId(prev),
+    selected: { ...prev.selected, [group.id]: selectedIds },
+  };
+}
+
+/**
+ * Deselects one option and clears its value (SPEC C4.5-7, check square).
+ *
+ * @param input - Step, group, option and previous answers.
+ * @returns Answers without the option, its quantity and its measure.
+ */
+export function deselectOption(input: {
+  step: BranchStep;
+  group: BranchGroup;
+  option: BranchOption;
+  prev: StepAnswers;
+}): StepAnswers {
+  const { step, group, option, prev } = input;
+  return finalizeStepAnswers(
+    { groups: step.groups, prompt: step.prompt },
+    {
+      ...withoutEscapeId(prev),
+      selected: {
+        ...prev.selected,
+        [group.id]: (prev.selected[group.id] ?? []).filter(
+          (id) => id !== option.id,
+        ),
+      },
+      quantities: withoutQuantityKey(prev.quantities, option.id),
+      measures: dropOptionMeasure(prev.measures, option),
+    },
+  );
+}
+
+/**
  * Applies one option click for exclusive or multiple groups.
  *
  * @param input - Group, all step groups, option, and previous answers (`group.mode` drives behavior).
@@ -295,11 +359,18 @@ export function selectOption(input: {
   const current = [...(prev.selected[group.id] ?? [])].filter(
     (id) => !clearsIds.has(id),
   );
+  const holderId = filledExclusiveHolderId(group, option, current, prev);
+  if (holderId !== undefined) {
+    return finalizeStepAnswers(
+      finalizeInput,
+      candidateAnswers(group, [holderId, option.id], prev),
+      option.id,
+    );
+  }
 
   let nextSelected: string[];
   let quantities = { ...prev.quantities };
   let measures = { ...prev.measures };
-
   if (group.mode === "exclusive") {
     const previousId = current[0];
     const previousOption = group.options.find(
@@ -311,19 +382,7 @@ export function selectOption(input: {
       measures = dropOptionMeasure(measures, previousOption);
     }
   } else if (current.includes(option.id)) {
-    nextSelected = current.filter((id) => id !== option.id);
-    quantities = withoutQuantityKey(quantities, option.id);
-    measures = dropOptionMeasure(measures, option);
-    return finalizeStepAnswers(
-      finalizeInput,
-      {
-        ...withoutEscapeId(prev),
-        selected: { ...prev.selected, [group.id]: nextSelected },
-        quantities,
-        measures,
-      },
-      option.id,
-    );
+    return deselectOption({ step, group, option, prev });
   } else {
     nextSelected = [...current, option.id];
   }

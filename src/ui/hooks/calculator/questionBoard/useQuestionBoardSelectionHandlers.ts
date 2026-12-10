@@ -9,6 +9,7 @@ import {
   runEscape,
   runPromptAnswer,
   runQuantityBlurClear,
+  runDeselect,
   runQuantityBlurCommit,
   runSelect,
   runSetQuantityString,
@@ -33,6 +34,13 @@ export function useQuestionBoardSelectionHandlers(
   const handleSelect = useCallback(
     (group: BranchGroup, option: BranchOption) => {
       runSelect(state.current, group, option);
+    },
+    [state],
+  );
+
+  const handleDeselect = useCallback(
+    (group: BranchGroup, option: BranchOption) => {
+      runDeselect(state.current, group, option);
     },
     [state],
   );
@@ -71,6 +79,7 @@ export function useQuestionBoardSelectionHandlers(
 
   return {
     handleSelect,
+    handleDeselect,
     handleEscape,
     handlePromptAnswer,
     handleSetQuantityString,
