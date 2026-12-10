@@ -2,7 +2,7 @@
 kind: decision
 id: ADR-0022
 title: "One issue contract: Sonnet writes issues, Opus runs them"
-status: active
+status: deprecated
 created: 2026-12-10
 updated: 2026-12-10
 owner: human

@@ -30,6 +30,8 @@ playwright-report/
 .artefacts/
 # WHY: Vercel project metadata.
 .vercel/
+# WHY: specs and plans written by the Superpowers skills (ADR-0026).
+docs/superpowers/
 
 # --- all directories starting with a dot ---
 # WHY: catch any future dot-dir (e.g. .superpowers) without listing each one.

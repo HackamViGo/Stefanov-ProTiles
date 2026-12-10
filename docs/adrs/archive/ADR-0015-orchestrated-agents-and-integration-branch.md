@@ -2,9 +2,9 @@
 kind: decision
 id: ADR-0015
 title: "Opus orchestrates, Cursor agents code, Calculator is the integration branch"
-status: active
+status: deprecated
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 owner: human
 ---
 

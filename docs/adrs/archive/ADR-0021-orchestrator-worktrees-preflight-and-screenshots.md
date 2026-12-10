@@ -2,7 +2,7 @@
 kind: decision
 id: ADR-0021
 title: "Orchestrator: Cursor preflight, worktree per task, verifier screenshots"
-status: active
+status: deprecated
 created: 2026-12-10
 updated: 2026-12-10
 owner: human

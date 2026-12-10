@@ -47,5 +47,3 @@
 /docs/reference/*-spec.md          @HackamViGo
 /docs/reference/gates.md           @HackamViGo
 /docs/adrs/                        @HackamViGo
-/docs/agents/lead-agent.md         @HackamViGo
-/docs/agents/task-template.md      @HackamViGo

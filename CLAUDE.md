@@ -10,55 +10,29 @@ owner: human
 
 @AGENTS.md
 
-## Claude agents
+## Workflow
 
-These rules apply to every Claude agent: Opus, Sonnet and the subagents. Roles
-are not defined here. The owner starts a session with `/opus` (orchestrator) or
-`/sonnet` (partner). Subagents live in `.claude/agents/`.
-
-## Context
-
-- Keep your context clean. Read a file over 300 lines only by section (see
-  `AGENTS.md`, Reading files). Do not read large diffs. Ask `repo-scout`
-  (Haiku) to read, search and summarize; it answers in a few lines with
-  `file:line` evidence.
-- Subagents read this file too, so keep it short. Put new role-only rules in
-  the skill, not here.
+Superpowers skills drive the work (`ADR-0026`): brainstorming, then a spec and
+a plan in `docs/superpowers/`, then the plan's tasks. Cursor writes the code;
+the fallback order is in `AGENTS.md`, "When a task fails".
 
 ## Subagents
 
-- `repo-scout` (Haiku): read-only. Explores a folder, reads a large file,
-  summarizes gate output or a diff.
-- `resolver` (Sonnet): the one minimal patch after Cursor failed (step 4 of the
-  ladder).
-- `task-verifier` (Sonnet): checks what no script can check: a diff against the
-  spec rule IDs, changed Bulgarian text against the approved text.
+Your own file is in `.claude/agents/` if you are one.
+
+- `repo-scout` (Haiku): read-only. Reads, searches and summarizes, and answers
+  in a few lines with `file:line` evidence: explores a folder, reads a file
+  over 300 lines, summarizes gate output or a diff.
 - `researcher` (Haiku): read-only. Library and API facts (Context7 first),
   web search, reading a public page. Checks answers against pinned versions.
 
+Subagents read this file too, so keep it short.
+
 ## Skills
 
-- Project roles are `.claude/skills/` (`/opus`, `/sonnet`). Matt Pocock skills
-  come from the session plugin `mattpocock-skills`: call them with the Skill
-  tool as `mattpocock-skills:<name>`. The repo has no `.agents/` folder; look
-  nowhere else for them.
-- `triage`, `to-spec`, `to-tickets`, `to-questionnaire` and `handoff` run only
-  when the owner types `/mattpocock-skills:<name>`. Tell him the command.
-- Their config for this repo: `docs/agents/issue-tracker.md`,
-  `docs/agents/triage-labels.md`, `docs/agents/domain.md`.
-
-## Session state
-
-For agents running the `/sonnet` and `/opus` skills, three pinned issues hold
-the state between sessions. Each fact has one home; the role skill says how
-to use it.
-
-- #91 **Decision log**: append-only history of decisions and their reasons.
-  Read it only on a conflict, to learn why something was done.
-- #116 **Session state: Sonnet**: what the owner and Sonnet started and have
-  not settled. The body is rewritten, never commented.
-- #117 **Session state: Opus**: the task in progress and the next 2-3. The
-  body is rewritten, never commented.
+Skills come from the Superpowers session plugin; project-only skills live in
+`.claude/skills/`. References to an `.agents/` folder or to Matt Pocock skills
+are deprecated.
 
 ## Owner commands
 
@@ -81,6 +55,6 @@ to use it.
 ## Protected files
 
 The `.cursor/`, `.claude/`, `.husky/` and `.github/` folders, the gate files and
-the owner documents are protected on two levels: the OS (the `agents` profile)
-and a hook. You may edit owner documents (`SPEC.md`, `AGENTS.md`, this file,
-ADRs). Gate files need the owner's `ALLOW_GATE_EDIT=1`. Never set it yourself.
+the owner documents are protected by a hook. You may edit owner documents
+(`SPEC.md`, `AGENTS.md`, this file, ADRs). Gate files need the owner's
+`ALLOW_GATE_EDIT=1`. Never set it yourself.

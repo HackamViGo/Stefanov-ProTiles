@@ -131,7 +131,6 @@ blocked from weakening safeguards again. Keep `.USER/owner-hooks.sh` synced from
 ## Husky hooks
 
 Canonical gate commands:
-[docs/agents/workflows.md](../agents/workflows.md) and
 [docs/reference/gates.md](../reference/gates.md). After `pnpm install`, Husky
 runs `pnpm run check:commit` on commit and `pnpm run check:push` on push.
 

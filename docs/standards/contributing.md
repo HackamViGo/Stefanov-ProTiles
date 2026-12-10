@@ -46,12 +46,12 @@ Write commit messages in **English**. User-facing site copy stays in
 - CI (`.github/workflows/quality-gate.yml`): install → Playwright Chromium →
   `pnpm run check:ci`.
 - Vercel runs `pnpm build` only. There is no staging — use Preview deployments.
-- Issues via `gh` ([issue-tracker.md](../agents/issue-tracker.md)). There are
-  no PR or issue templates in the repo.
+- Issues via `gh`, for bugs and ideas only; work is planned in
+  `docs/superpowers/` (ADR-0026). There are no PR or issue templates.
 
 ## Before you merge
 
-Gates and Husky: [workflows.md](../agents/workflows.md) (canonical commands) and
+Gates and Husky: [gates.md](../reference/gates.md) (canonical commands) and
 [setup.md](../runbooks/setup.md) (hook install + CI). Merge bar: green
 `pnpm run check:push` locally; CI runs `pnpm run check:ci`.
 

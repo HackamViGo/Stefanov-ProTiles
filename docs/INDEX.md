@@ -29,18 +29,10 @@ related:
 **Plan:** [`PLAN.md`](../PLAN.md) at the repo root holds the goal and a
 checklist of what is left, by page.
 
-## agents/
+## superpowers/
 
-- [task-template.md](agents/task-template.md) — the issue template, Definition
-  of Ready and the checklist before writing.
-- [lead-agent.md](agents/lead-agent.md) — instructions for the Cursor parent
-  agent.
-- [issue-tracker.md](agents/issue-tracker.md) — GitHub conventions for the
-  skills.
-- [triage-labels.md](agents/triage-labels.md) — label vocabulary.
-- [workflows.md](agents/workflows.md) — gates and skill routing.
-- [domain.md](agents/domain.md) — how agents consume `GLOSSARY.md` /
-  `GLOSSARY-MAP.md`, ADRs and rule IDs.
+- `specs/` and `plans/`: design documents and implementation plans written
+  by the Superpowers skills (ADR-0026).
 
 ## guides/
 

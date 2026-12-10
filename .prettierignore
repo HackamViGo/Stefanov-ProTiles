@@ -37,3 +37,6 @@ public
 
 # WHY: eslint cache is binary-ish and regenerated.
 .eslintcache
+
+# WHY: specs and plans written by the Superpowers skills (ADR-0026).
+docs/superpowers

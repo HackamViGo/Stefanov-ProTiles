@@ -46,10 +46,10 @@ ADR index (`docs/adrs/`):
   stock tools plus a few small custom checks.
 - [ADR-0014](../adrs/ADR-0014-deviations-need-an-inline-reason.md): Deviations
   need an inline reason and gate files are protected.
-- [ADR-0015](../adrs/ADR-0015-orchestrated-agents-and-integration-branch.md):
-  Opus orchestrates, Cursor agents code, Calculator is the integration branch.
+- [ADR-0026](../adrs/ADR-0026-superpowers-replaces-orchestrated-workflow.md):
+  Superpowers skills replace the orchestrated issue workflow.
 
 Deprecated (historical only):
-[docs/adrs/archive/](../adrs/archive/) — ADR-0001…0005. Do not use as sources of
+[docs/adrs/archive/](../adrs/archive/). Do not use as sources of
 truth; current layer rules are in [ARCHITECTURE.md](../../ARCHITECTURE.md).
 What the calculator does is in [SPEC.md](../../SPEC.md).

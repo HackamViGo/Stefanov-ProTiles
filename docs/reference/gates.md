@@ -126,13 +126,12 @@ same list.
 ### Owner documents
 
 Cursor agents never edit these, not even with `ALLOW_GATE_EDIT=1`. Only the
-owner and the orchestrator change them. The Cursor hooks block file tools and
+owner and Claude change them. The Cursor hooks block file tools and
 shell commands that write to them. `gate-adr` does not cover them.
 
 ```text
 SPEC.md   AGENTS.md   CLAUDE.md   docs/reference/*-spec.md
 docs/reference/gates.md   docs/adrs/**
-docs/agents/lead-agent.md   docs/agents/task-template.md
 ```
 
 The list is `OWNER_DOCS` in `.cursor/hooks/lib/rules.mjs`.
