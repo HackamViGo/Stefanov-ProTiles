@@ -5,10 +5,13 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  followPrefilledQuantities,
   resolvePrefillQuantity,
   selectOption,
   setQuantity,
 } from "@/contracts/calculator/answers";
+import { buildMeasuresFromCommits } from "@/contracts/calculator/summary";
+import type { StepAnswers } from "@/contracts/calculator/types";
 
 import { loadInteriorBranch } from "../../content/loadCalculatorContent";
 import {
@@ -114,5 +117,76 @@ describe("substrate prefill pricing", () => {
     });
     // P02 is 2 EUR per m2: 24 m2 gives 48 EUR, as the old quantityFrom result.
     expect(view.lines.some((line) => line.amount === "48 €")).toBe(true);
+  });
+});
+
+const formatStep = goldenStepById(branch, "formatAndArea");
+const tileGroup = formatStep.groups.find((entry) => entry.id === "tileFormat");
+const t03 = tileGroup?.options.find((entry) => entry.id === "formatT03");
+if (tileGroup === undefined || t03 === undefined) {
+  throw new Error("missing tile format option");
+}
+const areaAnswers = (value: number) =>
+  setQuantity({
+    step: formatStep,
+    group: tileGroup,
+    optionId: t03.id,
+    value,
+    prev: { ...goldenEmptyStep(), selected: { tileFormat: [t03.id] } },
+  });
+const measuresFor = (committed: Record<string, StepAnswers>) =>
+  buildMeasuresFromCommits({ branch, committed });
+
+describe("substrate prefill follows the area", () => {
+  // spec: C4.5-8
+  it("an unedited prefill follows a changed area and its price", () => {
+    const prep = selectOption({
+      step,
+      group,
+      option: primer,
+      prev: goldenEmptyStep(),
+      measures: { area: 8 },
+    });
+    expect(prep.quantities["primerP02"]).toBe(8);
+    const committed = { formatAndArea: areaAnswers(10), preparation: prep };
+    const followed = followPrefilledQuantities(
+      branch.steps,
+      committed,
+      measuresFor(committed),
+    );
+    expect(followed["preparation"]?.quantities["primerP02"]).toBe(10);
+    const view = goldenSummaryView(branch, followed);
+    // P02 is 2 EUR per m2: 10 m2 gives 20 EUR.
+    expect(view.lines.some((line) => line.amount === "20 €")).toBe(true);
+    // The live summary follows the area even before the commit is refreshed.
+    expect(
+      goldenSummaryView(branch, committed).lines.some(
+        (line) => line.amount === "20 €",
+      ),
+    ).toBe(true);
+  });
+
+  // spec: C4.5-8
+  it("an edited value stays when the area changes", () => {
+    const prep = setQuantity({
+      step,
+      group,
+      optionId: "primerP02",
+      value: 5,
+      prev: selectOption({
+        step,
+        group,
+        option: primer,
+        prev: goldenEmptyStep(),
+        measures: { area: 8 },
+      }),
+    });
+    const committed = { formatAndArea: areaAnswers(10), preparation: prep };
+    const followed = followPrefilledQuantities(
+      branch.steps,
+      committed,
+      measuresFor(committed),
+    );
+    expect(followed["preparation"]?.quantities["primerP02"]).toBe(5);
   });
 });

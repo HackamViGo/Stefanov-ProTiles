@@ -35,12 +35,14 @@ describe("staircase.json flow", () => {
       throw new Error("missing finishing options");
     }
     const withPlinth = selectOption({
+      measures: {},
       step: finishing,
       group: plinthGroup,
       option: plinthD17,
       prev: goldenEmptyStep(),
     });
     const withTreatment = selectOption({
+      measures: {},
       step: finishing,
       group: treatmentGroup,
       option: siliconeF03,

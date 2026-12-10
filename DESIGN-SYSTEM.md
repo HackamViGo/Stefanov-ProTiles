@@ -326,11 +326,10 @@ add **no** other component name. Without a phone in env the block is hidden
 
 ### `contacts/`
 
-| Component              | Role                                        |
-| ---------------------- | ------------------------------------------- |
-| **ContactsPageLayout** | exists; channel sidebar + form slot         |
-| **ContactDetails**     | exists; phone, email, service area (`K2-1`) |
-| **ContactForm**        | exists; contact form and field groups       |
+| Component              | Role                                                                                                                         |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **ContactsPageLayout** | exists; form slot plus optional embedded SummaryBoard (`K2-1`, `K4-4`): right of the form on desktop, bar above it on mobile |
+| **ContactForm**        | exists; contact form and field groups                                                                                        |
 
 ## Templates and pages
 

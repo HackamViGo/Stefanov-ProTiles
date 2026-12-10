@@ -63,6 +63,7 @@ function buildTilesFormatArea(formatId: string, area: number): StepAnswers {
     throw new Error("missing tiles format or area");
   }
   const withFormat = selectOption({
+    measures: {},
     step,
     group: formatGroup,
     option: format,
@@ -105,6 +106,7 @@ function buildRaisedArea(area: number, heightId: string): StepAnswers {
     prev: goldenEmptyStep(),
   });
   return selectOption({
+    measures: {},
     step,
     group: heightGroup,
     option: heightOption,
@@ -140,6 +142,7 @@ function buildTilesPrepFinish(input: {
       throw new Error("missing tilesWaterproof");
     }
     answers = selectOption({
+      measures: {},
       step,
       group: baseGroup,
       option: hydro,
@@ -154,6 +157,7 @@ function buildTilesPrepFinish(input: {
       throw new Error("missing tilesNewScreed");
     }
     answers = selectOption({
+      measures: {},
       step,
       group: baseGroup,
       option: screed,
@@ -191,12 +195,14 @@ function buildStoneThicknessAreaBand20(): StepAnswers {
     throw new Error("missing stone band options");
   }
   const withBand = selectOption({
+    measures: {},
     step: bandStep,
     group: bandGroup,
     option: band,
     prev: goldenEmptyStep(),
   });
   return selectOption({
+    measures: {},
     step: bandStep,
     group: thicknessGroup,
     option: thin,
@@ -218,6 +224,7 @@ function buildStonePath(): CommittedAnswers {
   return {
     materialPick: buildMaterial("stone"),
     stonePlacementKind: selectOption({
+      measures: {},
       step: placementStep,
       group: placementGroup,
       option: floor,

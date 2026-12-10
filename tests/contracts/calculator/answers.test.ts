@@ -190,6 +190,7 @@ describe("answers — setQuantity multiple", () => {
       throw new Error("missing walls option");
     }
     const afterSelect = selectOption({
+      measures: {},
       step,
       group,
       option: walls,
@@ -216,6 +217,7 @@ describe("answers — multiple select", () => {
       throw new Error("missing fixture");
     }
     const selected = selectOption({
+      measures: {},
       step,
       group,
       option: walls,
@@ -223,6 +225,7 @@ describe("answers — multiple select", () => {
     });
     expect(selected.selected[group.id]).toContain(walls.id);
     const deselected = selectOption({
+      measures: {},
       step,
       group,
       option: walls,
@@ -237,6 +240,7 @@ describe("answers — blur deselect", () => {
   it("deselectQuantityOptionOnBlur removes an empty quantity card", () => {
     const { step, group, walls } = quantityClearsWallsFixture();
     const selected = selectOption({
+      measures: {},
       step,
       group,
       option: walls,
@@ -292,6 +296,7 @@ describe("answers — pending quantity strings", () => {
   it("mergePendingQuantityStrings writes parsed text into draft quantities", () => {
     const { step, group, walls } = quantityClearsWallsFixture();
     const selected = selectOption({
+      measures: {},
       step,
       group,
       option: walls,
@@ -351,6 +356,7 @@ describe("answers — prompt prune", () => {
       prev: withQuantity,
     });
     const cleared = selectOption({
+      measures: {},
       step,
       group,
       option: none,

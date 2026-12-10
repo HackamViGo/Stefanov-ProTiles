@@ -48,6 +48,7 @@ function answersAfterSelectAndQuantity(input: {
     group: input.group,
     value: input.value,
     prev: selectOption({
+      measures: {},
       step: input.step,
       group: input.group,
       option: input.option,
@@ -102,6 +103,7 @@ function wallsQuantitySetup(value: number | undefined): {
     throw new Error("missing fixture");
   }
   let answers = selectOption({
+    measures: {},
     step,
     group,
     option: walls,
@@ -126,6 +128,7 @@ export function expectExclusiveReplace(): void {
   const step = areaBandEscapeStep();
   const { group, optionA } = areaBandGroupOption();
   const withFirst = selectOption({
+    measures: {},
     step,
     group,
     option: optionA,
@@ -133,6 +136,7 @@ export function expectExclusiveReplace(): void {
   });
   const optionB = { ...optionA, id: "bandLarge", measureValue: 40 };
   const withSecond = selectOption({
+    measures: {},
     step,
     group,
     option: optionB,
@@ -157,6 +161,7 @@ export function expectExclusiveRepickClearsQuantity(): void {
     value: 5,
   });
   answers = selectOption({
+    measures: {},
     step,
     group,
     option: floor,
@@ -195,10 +200,12 @@ export function expectExclusiveRepickClearsMeasure(): void {
   };
   const step = { ...areaBandEscapeStep(), groups: [group] };
   const withMeasure = selectOption({
+    measures: {},
     step,
     group,
     option: optionB,
     prev: selectOption({
+      measures: {},
       step,
       group,
       option: optionA,
@@ -207,6 +214,7 @@ export function expectExclusiveRepickClearsMeasure(): void {
   });
   expect(withMeasure.measures["area"]).toBe(40);
   const cleared = selectOption({
+    measures: {},
     step,
     group,
     option: optionC,
@@ -223,6 +231,7 @@ export function expectExclusiveRepickClearsMeasure(): void {
 export function expectMultipleDeselectClearsQuantity(): void {
   const { step, group, walls, answers } = wallsQuantitySetup(4);
   const deselected = selectOption({
+    measures: {},
     step,
     group,
     option: walls,
@@ -258,6 +267,7 @@ export function expectClearsGroupClearsQuantities(): void {
   };
   const step = stepWithSingleGroup(group);
   const answers = selectOption({
+    measures: {},
     step,
     group,
     option: measurePick,
@@ -287,6 +297,7 @@ export function expectMeasureOnSelect(): void {
     throw new Error("missing fixture");
   }
   const answers = selectOption({
+    measures: {},
     step,
     group,
     option,
@@ -324,6 +335,7 @@ export function expectSetQuantityExclusiveReplaces(): void {
     group,
     value: 5,
     prev: selectOption({
+      measures: {},
       step,
       group,
       option: walls,
@@ -385,10 +397,12 @@ export function expectSelectDropsEmptyQuantityPeers(): void {
     group: dimensionsGroup,
     value: 12,
     prev: selectOption({
+      measures: {},
       step,
       group: dimensionsGroup,
       option: treadCount,
       prev: selectOption({
+        measures: {},
         step,
         group: demolitionGroup,
         option: walls,
@@ -397,6 +411,7 @@ export function expectSelectDropsEmptyQuantityPeers(): void {
     }),
   });
   const withEmptyWidth = selectOption({
+    measures: {},
     step,
     group: dimensionsGroup,
     option: treadWidth,

@@ -70,6 +70,7 @@ function buildFormatAndArea(input: {
     prev: answers,
   });
   return selectOption({
+    measures: {},
     step,
     group: patternGroup,
     option: pattern,
@@ -128,12 +129,14 @@ const goldenScenarios: {
           throw new Error("missing T06 scenario");
         }
         const withFormat = selectOption({
+          measures: {},
           step,
           group: tileGroup,
           option: t06,
           prev: goldenEmptyStep(),
         });
         return selectOption({
+          measures: {},
           step,
           group: patternGroup,
           option: straight,

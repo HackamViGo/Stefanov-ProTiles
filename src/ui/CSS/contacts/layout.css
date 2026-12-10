@@ -16,14 +16,10 @@
   }
 }
 
-/* Mobile: the hand-off bar sits above the form while the form stays first in the DOM (K4-4). */
+/* Mobile: the hand-off bar is first in the DOM and sits above the form (K4-4). */
 .contact-layout__form,
 .contact-layout__board {
   min-width: 0;
-}
-
-.contact-layout--handoff .contact-layout__board {
-  order: -1;
 }
 
 /* WHY: 960px matches CONTACTS_DESKTOP_MIN_WIDTH_PX in contactsLayoutBreakpoint.ts (CSS cannot import TS). */
@@ -37,8 +33,15 @@
     grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem);
   }
 
+  /* Desktop: the board comes first in the DOM, so it is placed in the right column. */
+  .contact-layout--handoff .contact-layout__form {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
   .contact-layout--handoff .contact-layout__board {
-    order: 0;
+    grid-column: 2;
+    grid-row: 1;
   }
 }
 

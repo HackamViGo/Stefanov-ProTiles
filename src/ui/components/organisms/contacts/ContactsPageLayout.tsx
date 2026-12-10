@@ -16,8 +16,9 @@ export type ContactsPageLayoutProps = {
 };
 
 /**
- * Renders the form slot and, with a hand-off, the board slot after it in DOM
- * order. CSS puts the board above the form on mobile and to its right on desktop.
+ * Renders the form slot and, with a hand-off, the board slot before it in DOM
+ * order, so reading and focus order match the mobile view (board above the
+ * form). CSS places the board right of the form on desktop.
  *
  * @param props - Form slot, optional board slot and hydration state.
  */
@@ -43,10 +44,10 @@ export function ContactsPageLayout(
               : "contact-layout contact-layout--form-only"
           }
         >
-          <div className="contact-layout__form">{props.form}</div>
           {hasBoard ? (
             <div className="contact-layout__board">{props.handoffBoard}</div>
           ) : null}
+          <div className="contact-layout__form">{props.form}</div>
         </div>
       </Container>
     </section>

@@ -21,7 +21,7 @@ describe("ContactsPageLayout", () => {
   });
 
   // spec: K4-4
-  it("puts the form before the board in DOM order with a hand-off", () => {
+  it("puts the board before the form in DOM order with a hand-off", () => {
     const html = renderToStaticMarkup(
       createElement(ContactsPageLayout, {
         form: "FORM",
@@ -32,6 +32,6 @@ describe("ContactsPageLayout", () => {
     expect(html).not.toContain("contact-details");
     expect(html).not.toContain("contact-layout__details");
     expect(html.indexOf("FORM")).toBeGreaterThan(-1);
-    expect(html.indexOf("BOARD")).toBeGreaterThan(html.indexOf("FORM"));
+    expect(html.indexOf("FORM")).toBeGreaterThan(html.indexOf("BOARD"));
   });
 });

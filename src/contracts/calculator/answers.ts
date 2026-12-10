@@ -153,12 +153,9 @@ function withoutEscapeId(answers: StepAnswers): StepAnswers {
   if (answers.escapeId === undefined) {
     return answers;
   }
-  return {
-    selected: answers.selected,
-    quantities: answers.quantities,
-    measures: answers.measures,
-    prompts: answers.prompts,
-  };
+  const rest = { ...answers };
+  delete rest.escapeId;
+  return rest;
 }
 
 function registerMeasure(
@@ -239,13 +236,23 @@ function cleanQuantitySelections(
   return changed ? { ...answers, selected } : answers;
 }
 
+/** Drops prefill marks of options that no longer hold a quantity (SPEC C4.5-8). */
+function pruneStalePrefilled(answers: StepAnswers): StepAnswers {
+  const { prefilled, ...rest } = answers;
+  if (prefilled === undefined) {
+    return answers;
+  }
+  const kept = prefilled.filter((id) => answers.quantities[id] !== undefined);
+  return kept.length === 0 ? rest : { ...rest, prefilled: kept };
+}
+
 function finalizeStepAnswers(
   input: { groups: BranchGroup[]; prompt?: BranchStep["prompt"] },
   answers: StepAnswers,
   keepOptionId?: string,
 ): StepAnswers {
   const cleaned = cleanQuantitySelections(input.groups, answers, keepOptionId);
-  return pruneStalePromptAnswer(input.prompt, cleaned);
+  return pruneStalePromptAnswer(input.prompt, pruneStalePrefilled(cleaned));
 }
 
 /**
@@ -391,7 +398,45 @@ function withPrefilledQuantity(
   return {
     ...answers,
     quantities: { ...answers.quantities, [option.id]: prefill },
+    prefilled: [...(answers.prefilled ?? []), option.id],
   };
+}
+
+/**
+ * Makes every unedited prefilled quantity follow its measure (SPEC C4.5-8).
+ *
+ * @param steps - Branch steps that define `prefillFrom`.
+ * @param answersByStep - Answers keyed by step id.
+ * @param measures - Cross-step measures by id.
+ * @returns Answers with unedited prefilled values set to the current measure;
+ *   the input when nothing changes. Edited values and missing measures stay.
+ */
+export function followPrefilledQuantities(
+  steps: BranchStep[],
+  answersByStep: CommittedAnswers,
+  measures: Record<string, number>,
+): CommittedAnswers {
+  let result = answersByStep;
+  for (const step of steps) {
+    const answers = result[step.id];
+    if (answers?.prefilled === undefined) {
+      continue;
+    }
+    let quantities = answers.quantities;
+    for (const option of step.groups.flatMap((group) => group.options)) {
+      if (!answers.prefilled.includes(option.id)) {
+        continue;
+      }
+      const value = resolvePrefillQuantity(option, measures);
+      if (value !== undefined && quantities[option.id] !== value) {
+        quantities = { ...quantities, [option.id]: value };
+      }
+    }
+    if (quantities !== answers.quantities) {
+      result = { ...result, [step.id]: { ...answers, quantities } };
+    }
+  }
+  return result;
 }
 
 /**
@@ -405,7 +450,7 @@ export function selectOption(input: {
   group: BranchGroup;
   option: BranchOption;
   prev: StepAnswers;
-  measures?: Record<string, number>;
+  measures: Record<string, number>;
 }): StepAnswers {
   const { step, group, option, prev } = input;
   const finalizeInput = { groups: step.groups, prompt: step.prompt };
@@ -457,7 +502,7 @@ export function selectOption(input: {
   };
   return finalizeStepAnswers(
     finalizeInput,
-    withPrefilledQuantity(next, option, input.measures ?? {}),
+    withPrefilledQuantity(next, option, input.measures),
     option.id,
   );
 }
@@ -698,8 +743,11 @@ export function setQuantity(input: {
     input.value,
   );
 
+  // WHY: a typed value is an edit, so it no longer follows its measure (C4.5-8).
+  const prefilled = input.prev.prefilled?.filter((id) => id !== input.optionId);
   const next = {
     ...withoutEscapeId(input.prev),
+    prefilled,
     selected,
     quantities,
     measures,

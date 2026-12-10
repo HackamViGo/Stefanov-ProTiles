@@ -102,3 +102,35 @@ test.describe("calculator interior tile format — check square", () => {
     await expect(page.locator(".calculator-option input")).toHaveCount(0);
   });
 });
+
+test.describe("calculator interior substrate — prefill follows the area", () => {
+  test.beforeEach(async ({ page }) => {
+    await clearCalculatorStorage(page);
+  });
+
+  // spec: C4.5-8
+  test("P02 shows the area and follows a later area change", async ({
+    page,
+  }) => {
+    await openFormatStepWithT03Filled(page);
+    await page.getByRole("radio", { name: "Право полагане" }).click();
+    await page.getByRole("button", { name: "Продължи" }).click();
+    await page.getByRole("button", { name: /Грундиране, еднократно/ }).click();
+    await expect(
+      page.locator(".calculator-option--selected input"),
+    ).toHaveValue("12");
+
+    await page.getByRole("button", { name: "Продължи" }).click();
+    await page.getByRole("button", { name: "Назад" }).click();
+    await page.getByRole("button", { name: "Назад" }).click();
+    await page.locator(".calculator-option--selected input").fill("15");
+    await page.locator(".calculator-step__question").first().click();
+    await page.getByRole("button", { name: "Продължи" }).click();
+    await expect(
+      page.getByRole("button", { name: /Грундиране, еднократно/ }),
+    ).toBeVisible();
+    await expect(
+      page.locator(".calculator-option--selected input"),
+    ).toHaveValue("15");
+  });
+});

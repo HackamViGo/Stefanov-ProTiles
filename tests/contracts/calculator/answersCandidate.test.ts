@@ -53,13 +53,25 @@ function filledA(): StepAnswers {
     optionId: a.id,
     group,
     value: 12,
-    prev: selectOption({ step, group, option: a, prev: goldenEmptyStep() }),
+    prev: selectOption({
+      measures: {},
+      step,
+      group,
+      option: a,
+      prev: goldenEmptyStep(),
+    }),
   });
 }
 
 function withCandidate(): StepAnswers {
   const { group, b } = tileFormat();
-  return selectOption({ step, group, option: b, prev: filledA() });
+  return selectOption({
+    measures: {},
+    step,
+    group,
+    option: b,
+    prev: filledA(),
+  });
 }
 
 function hasQuantity(group: BranchGroup): boolean {
@@ -121,12 +133,19 @@ describe("answers — exclusive candidate", () => {
     expect.hasAssertions();
     const { group, a, b } = tileFormat();
     const empty = selectOption({
+      measures: {},
       step,
       group,
       option: a,
       prev: goldenEmptyStep(),
     });
-    const answers = selectOption({ step, group, option: b, prev: empty });
+    const answers = selectOption({
+      measures: {},
+      step,
+      group,
+      option: b,
+      prev: empty,
+    });
     expect(answers.selected[group.id]).toEqual(["formatT04"]);
   });
 });
@@ -152,6 +171,7 @@ describe("answers — exclusive candidate edge cases", () => {
     expect.hasAssertions();
     const { group, choice } = tileFormat();
     const answers = selectOption({
+      measures: {},
       step,
       group,
       option: choice,
@@ -170,6 +190,7 @@ describe("answers — exclusive candidate edge cases", () => {
       throw new Error("missing formatT05");
     }
     const answers = selectOption({
+      measures: {},
       step,
       group,
       option: other,
@@ -217,6 +238,7 @@ describe("answers — check square deselect", () => {
       group,
       value: 3,
       prev: selectOption({
+        measures: {},
         step: prep,
         group,
         option,
