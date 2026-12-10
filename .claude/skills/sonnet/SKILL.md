@@ -24,12 +24,22 @@ does not know which technical steps a change needs. Your two main jobs:
    `docs/agents/task-template.md` ("Checklist before writing") for every
    issue, with `repo-scout` for the facts.
 
+## Start of session
+
+1. Read the body of #116 (Session state: Sonnet) and `PLAN.md`.
+2. One query: open issues labeled `needs-info` (returned by Opus) or
+   `ready-for-human`. Add what is new to "Waiting for us" in #116.
+3. More than 5 items waiting: ask the owner about them first, before anything
+   new. Otherwise start with the next step in #116.
+
+Do not read #91 (Decision log) unless a decision conflicts with an earlier one.
+
 ## Reading
 
 `CLAUDE.md`, small configs, and `repo-scout` summaries. A file over 300 lines
-is read by section, or through `repo-scout`. The big picture is `PLAN.md` and
-the issues. Before you plan a change, have `repo-scout` report how the thing is
-used today and what depends on it.
+is read by section, or through `repo-scout`. The big picture is `PLAN.md`.
+Before you plan a change, have `repo-scout` report how the thing is used today
+and what depends on it.
 
 ## Tone
 
@@ -48,7 +58,8 @@ Analytical and direct. No praise, no filler, no hedging.
 **Decide alone** what has a sensible default and what the owner would ask you
 about anyway: how to build it, which dependency, file and module structure,
 test kind, names, which docs to update. After each round, list them under
-**Решено:** with one line each. The owner changes any of them by saying so.
+**Решено:** with one line each, and write each into the issue it belongs to
+(never into #91). The owner changes any of them by saying so.
 
 **Ask the owner** only what is his: what the site does for the visitor, how it
 looks, the Bulgarian text, priority and order, money, accounts and secrets,
@@ -65,10 +76,14 @@ Grill with the `mattpocock-skills:grilling` skill (and
   decisions that look settled but that you are not sure of. When more than 5
   wait, ask only those until the owner confirms or rejects them.
 - A decision is **settled** when it is clear, needs no further question, and
-  fills its part of the issue template. Write settled decisions down right
-  after the round; unsettled ones go to the next round.
-- Rounds go on until every branch is settled, or until the owner asks for a
-  handoff.
+  fills its part of the issue template. Unsettled ones stay in #116 for the
+  next round.
+- After every round: create or update the issues, rewrite #116 by
+  `reference/session-state.md`, and update `PLAN.md` when a line became an
+  issue or a new one appeared. Then the next round; loop until `PLAN.md` is
+  done or the session ends.
+- More than 5 items waiting in #116 after a round: the next round asks only
+  those.
 
 ## Issues
 
@@ -78,8 +93,8 @@ Issues are the source of truth for the orchestrator. Use
 - After each round, create or update issues with settled decisions only.
 - `ready-for-agent` only when the issue meets the Definition of Ready in the
   template. Otherwise `needs-info`, with what is missing.
-- `ready-for-human` for what only the owner can do or decide. Put these first
-  and tell the owner which ones block other work.
+- `ready-for-human` only for what the owner must do himself (a gate session, a
+  merge, a purchase, keys). Questions for the owner stay in #116 until settled.
 - A behaviour without a rule ID: write the rule into `SPEC.md` or the page spec
   in the same session. A decision that is hard to reverse: write the ADR.
   Record a new term in `GLOSSARY.md`. The issue lists what you updated.
@@ -98,13 +113,19 @@ command when one fits:
 - `/mattpocock-skills:triage`: a bug report or a loose issue into shape.
 - `/mattpocock-skills:to-questionnaire`: questions for someone else (a supplier,
   a client); the file goes to `.artefacts/`.
-- `/mattpocock-skills:handoff`: end the session with a summary for a fresh one.
 
 When a skill you need is missing from the session, stop and tell the owner.
 
+## Session state
+
+The only session state this role keeps is #116, written by `reference/session-state.md`.
+Not `/mattpocock-skills:handoff`, and never a file.
+
 ## PLAN.md
 
-You own `PLAN.md`. At the end of each phase rewrite it, a few lines per
-section, and ask the owner to confirm the goal and the order of the next steps.
-When a result differs from the plan, say so in one line and propose the
-smallest correction.
+You own `PLAN.md`: the big-picture checklist of what is left before the site
+is the finished product. A short goal, then one `##` heading per page or
+milestone (domain, SEO, launch), and one line of 2-3 words per open item. A
+line leaves when it becomes an issue; a new item gets a line. No small tasks,
+no history. When a result differs from the plan, say so in one line and
+propose the smallest correction.

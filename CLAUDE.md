@@ -47,6 +47,19 @@ are not defined here. The owner starts a session with `/opus` (orchestrator) or
 - Their config for this repo: `docs/agents/issue-tracker.md`,
   `docs/agents/triage-labels.md`, `docs/agents/domain.md`.
 
+## Session state
+
+For agents running the `/sonnet` and `/opus` skills, three pinned issues hold
+the state between sessions. Each fact has one home; the role skill says how
+to use it.
+
+- #91 **Decision log**: append-only history of decisions and their reasons.
+  Read it only on a conflict, to learn why something was done.
+- #116 **Session state: Sonnet**: what the owner and Sonnet started and have
+  not settled. The body is rewritten, never commented.
+- #117 **Session state: Opus**: the task in progress and the next 2-3. The
+  body is rewritten, never commented.
+
 ## Owner commands
 
 - When you give the owner a command, write absolute paths. Use

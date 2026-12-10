@@ -26,8 +26,8 @@ related:
 
 **Reports:** repo-root `reports/` holds remediation / gate notes.
 
-**Plan:** [`PLAN.md`](../PLAN.md) at the repo root holds the goal and the
-order of work.
+**Plan:** [`PLAN.md`](../PLAN.md) at the repo root holds the goal and a
+checklist of what is left, by page.
 
 ## agents/
 
