@@ -4,7 +4,7 @@ id: spec
 title: "Calculator v2 specification"
 status: active
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-11
 owner: human
 ---
 
@@ -242,7 +242,21 @@ contacts: SummaryBoard embedded, read-only, next to the form
   invalid, the card is deselected. A positive valid value keeps the card
   selected with its value.
 - `C4.5-6` Selecting a card deselects the other selected quantity cards
-  whose field is empty (main `cleanEmptyQuantities`).
+  whose field is empty (main `cleanEmptyQuantities`). In an `exclusive`
+  group, a click on a quantity card while another card of the group is
+  selected with a positive value makes the new card a candidate: its field
+  opens and the old card keeps its selection and value. The candidate
+  replaces the old card only when its value is positive, valid and committed
+  (Enter, or focus leaves the card). A candidate left empty, 0 or invalid is
+  deselected (`C4.5-5`) and the old card stays as it was.
+- `C4.5-7` A click on the check square of a selected `QuantityCard`
+  deselects it and clears its value. A click elsewhere on a selected card
+  focuses its field, as before.
+- `C4.5-8` A quantity option may carry `prefillFrom` with a measure id (such
+  as `area`). When it is selected without a value, its field starts with
+  that measure's value and stays editable. Without the measure the field
+  starts empty. The interior step `preparation`, group `substrate` (P02,
+  P03, P04, P05) uses quantity options with `prefillFrom: "area"`.
 
 ## 5. Branches
 

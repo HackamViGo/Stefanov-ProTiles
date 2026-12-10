@@ -14,8 +14,9 @@ tiling business in Varna and the region, mobile first: a visitor gets an
 indicative price, sees the price list and the projects, and contacts the owner.
 
 A checklist of what is left, in the owner's order of work. One `##` per page or
-milestone, one line of 2-3 words per open item. A line leaves when it becomes
-an issue. Tasks live in issues; decisions in #91.
+milestone, one line of 2-3 words per open item. A line leaves when its work
+lands on `dev`. Work is tracked here and in `docs/superpowers/` plans, not in
+GitHub issues (#119–#122 were the last); decisions go into ADRs.
 
 Until the domain is bought, the site uses a temporary Gmail address that the
 owner gives. The address stays out of the repo until then.

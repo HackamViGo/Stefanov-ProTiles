@@ -4,7 +4,7 @@ id: contacts-spec
 title: "Contacts page specification"
 status: active
 created: 2026-12-07
-updated: 2026-12-10
+updated: 2026-12-11
 owner: human
 ---
 
@@ -23,13 +23,11 @@ defined in `SPEC.md` (`C9.2-3`).
 
 ## 2. Content
 
-- `K2-1` The details block shows the phone and the email, and a line that the
-  service area is Varna and up to 20 km (as `site-meta.json`). The phone is
-  shown only through its `ContactButton` (`K2-4`): no „Телефон“ label, and
-  the number is not visible until the visitor clicks the button. The values come
-  from env: `NEXT_PUBLIC_CONTACT_PHONE` (value `0894235435`) and
-  `NEXT_PUBLIC_CONTACT_EMAIL` (empty until the domain move). Their labels stay
-  in `contacts.json`. A missing value hides its line and its button.
+- `K2-1` The page has no details block. The phone is reached only through
+  the call `ContactButton` in the form's submit row (`K2-6`), whose number
+  comes from env `NEXT_PUBLIC_CONTACT_PHONE` (value `0894235435`); its label
+  stays in `contacts.json`. A missing phone hides the button. The service-area
+  line is not shown on this page (owner, 2026-12-11).
 - `K2-2` The form has these fields: name (required), phone (required), email
   (optional), service (a select from `serviceCategories`, optional), location
   (optional), message (a text area) and consent (a checkbox, required).
@@ -40,9 +38,10 @@ defined in `SPEC.md` (`C9.2-3`).
   opens the dialer. On desktop a click opens a small bubble with the number
   `0894 235 435`. The bubble closes on an outside click or Esc. The env holds
   `0894235435`; code builds the link and the display form from it.
-- `K2-5` The email is one `ContactButton` of kind `mail`: an envelope icon and
-  „Пишете ни“. On desktop a click opens Gmail web compose in a new tab with
-  the address filled in. On mobile it is a `mailto:` link.
+- `K2-5` The email button `ContactButton` of kind `mail` („Пишете ни“) is
+  not shown for now (owner, 2026-12-11). When it returns: on desktop a click
+  opens Gmail web compose in a new tab with the address filled in; on mobile
+  it is a `mailto:` link.
 - `K2-6` The form's submit row holds „Изпрати запитване“ (`submitLabel`) and,
   beside it, the same call `ContactButton` as `K2-4`. Submit comes first.
   When the two do not fit on one line they stack, submit on top. Without a
@@ -66,7 +65,7 @@ defined in `SPEC.md` (`C9.2-3`).
   `service`. The visitor can edit both.
 - `K4-3` With a valid hand-off the page also shows the `SummaryBoard`
   read-only, built from the stored payload. It does not recompute anything.
-- `K4-4` On desktop the board sits beside the form. On mobile it sits above
+- `K4-4` On desktop the board sits to the right of the form. On mobile it sits above
   the form, collapsed into a bar with the look of the calculator's mobile
   step bar (as `OfferBar` on `main`: same band, same button style): the
   total on the left, the button „Виж детайлите“ on the right. A click opens
@@ -100,5 +99,5 @@ defined in `SPEC.md` (`C9.2-3`).
 A rule is checked by a test that cites its ID, unless it is listed here.
 
 - gate: `K1-2`.
-- manual: `K1-1`, `K3-3`, `K4-5`, `K4-6`, `K5-1`, `K5-2`, `K5-3`,
+- manual: `K1-1`, `K2-5`, `K3-3`, `K4-5`, `K4-6`, `K5-1`, `K5-2`, `K5-3`,
   `K5-4`, `K6-1`, `K6-2`.
