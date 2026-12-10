@@ -2,7 +2,7 @@
 
 Read `AGENTS.md` first: it holds the rules for every agent in this repo.
 
-Cursor is not part of the regular workflow (`CLAUDE.md`, "Models"). When it is
+Cursor is not part of the workflow (`CLAUDE.md`, "Models"). When it is
 used, it acts as an implementer: it does one task from a plan in
 `docs/superpowers/plans/`, touches only that task's files, and stops.
 

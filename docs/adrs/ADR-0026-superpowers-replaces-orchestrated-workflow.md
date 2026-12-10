@@ -49,6 +49,6 @@ does not need to understand.
 ## Consequences
 
 One skill set and one place for work in progress: the plan file, which every
-agent, Cursor included, can read. The gates, hooks and CI stay as they are;
+agent can read. The gates, hooks and CI stay as they are;
 only the process around them changes. Open issues are moved into plans when
 their work starts.

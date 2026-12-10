@@ -48,6 +48,8 @@ ADR index (`docs/adrs/`):
   need an inline reason and gate files are protected.
 - [ADR-0026](../adrs/ADR-0026-superpowers-replaces-orchestrated-workflow.md):
   Superpowers skills replace the orchestrated issue workflow.
+- [ADR-0027](../adrs/ADR-0027-dev-branch-replaces-calculator.md): The `dev`
+  branch replaces `Calculator` as the working branch.
 
 Deprecated (historical only):
 [docs/adrs/archive/](../adrs/archive/). Do not use as sources of

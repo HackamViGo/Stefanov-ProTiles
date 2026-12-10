@@ -22,14 +22,14 @@ The fallback order is in `AGENTS.md`, "When a task fails".
 
 Change a model here only. Name the model on every dispatch.
 
-| Role                       | Model                                           |
-| -------------------------- | ----------------------------------------------- |
-| Lead                       | the main session (Opus by default)              |
-| Implementer                | Haiku when the plan gives the code, else Sonnet |
-| Task reviewer              | Sonnet                                          |
-| Final branch review        | Opus                                            |
-| Fix loop                   | Haiku, then Sonnet, then the lead               |
-| `repo-scout`, `researcher` | Haiku                                           |
+| Role                       | Model                                                     |
+| -------------------------- | --------------------------------------------------------- |
+| Lead                       | the main session (Opus by default)                        |
+| Implementer                | Haiku when the plan gives the code, else Sonnet           |
+| Task reviewer              | Sonnet                                                    |
+| Final branch review        | Opus                                                      |
+| Fix loop                   | one model up from the implementer; after Sonnet, the lead |
+| `repo-scout`, `researcher` | Haiku                                                     |
 
 ## Subagents
 
