@@ -25,6 +25,7 @@ export default function RootLayout(props: {
       className={siteDocumentFontClassName()}
       data-theme="light"
       data-theme-choice="system"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
