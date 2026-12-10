@@ -13,8 +13,23 @@ owner: human
 ## Workflow
 
 Superpowers skills drive the work (`ADR-0026`): brainstorming, then a spec and
-a plan in `docs/superpowers/`, then the plan's tasks. Cursor writes the code;
-the fallback order is in `AGENTS.md`, "When a task fails".
+a plan in `docs/superpowers/`, then the plan's tasks. The main session is the
+**lead**: it talks with the owner, writes the spec and the plan, dispatches
+each task to an implementer subagent, decides on reviews and commits to `dev`.
+The fallback order is in `AGENTS.md`, "When a task fails".
+
+## Models
+
+Change a model here only. Name the model on every dispatch.
+
+| Role                       | Model                                           |
+| -------------------------- | ----------------------------------------------- |
+| Lead                       | the main session (Opus by default)              |
+| Implementer                | Haiku when the plan gives the code, else Sonnet |
+| Task reviewer              | Sonnet                                          |
+| Final branch review        | Opus                                            |
+| Fix loop                   | Haiku, then Sonnet, then the lead               |
+| `repo-scout`, `researcher` | Haiku                                           |
 
 ## Subagents
 

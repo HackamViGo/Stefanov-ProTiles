@@ -43,3 +43,6 @@ docs/superpowers
 
 # WHY: vendored Superpowers skills 7.0.2, kept byte-identical to upstream (ADR-0026).
 .claude/skills
+# WHY: Superpowers plan workspaces (ledgers, briefs); git-ignored by their own
+# nested .gitignore, which Prettier does not read.
+.superpowers

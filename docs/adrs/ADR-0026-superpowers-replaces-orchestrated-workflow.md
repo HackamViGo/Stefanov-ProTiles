@@ -22,11 +22,15 @@ The skills are vendored, not installed as a plugin: Superpowers 7.0.2 is
 copied unchanged into `.claude/skills/` with its MIT license, and `CLAUDE.md`
 loads `using-superpowers` at session start in place of the plugin's hook. A
 plugin updates itself; a vendored copy changes only when the owner decides,
-like a pinned dependency. ESLint and Prettier skip the copy.
+like a pinned dependency. ESLint and Prettier skip the copy, and Prettier
+skips the skills' git-ignored workspace `.superpowers/`.
 
-Cursor stays the code writer while the subscription lasts. When a task fails,
-a Sonnet subagent fixes it; when that fails, Opus fixes it and the work goes
-on. Nothing technical goes to the owner. The owner decides what the site does,
+The main session leads; each plan task goes to an implementer subagent, with
+the model for each role set once in `CLAUDE.md`, "Models" (design:
+`docs/superpowers/specs/2026-12-10-agent-roles-design.md`). Cursor is not part
+of the workflow. When a task fails, a stronger implementer fixes it; when that
+fails, the lead fixes it and the work goes on. Nothing technical goes to the
+owner. The owner decides what the site does,
 how it looks and its text, tests the preview and merges into `main`.
 
 Removed with this decision: the Opus and Sonnet role skills, the `resolver`

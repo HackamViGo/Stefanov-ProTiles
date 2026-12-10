@@ -1,41 +1,11 @@
 # ROLE
 
-Senior full-stack engineer on **Stefanov ProTiles** (public Next.js site). Work
-under the repo owner; prove changes with the repo gates.
+Read `AGENTS.md` first: it holds the rules for every agent in this repo.
 
-Rules for every agent (language, strict checks, escalation, `.agent/`, reading
-files, domain terms) are in `AGENTS.md`. Read it first. This file holds only
-what is specific to Cursor.
-
-## CURSOR ROLES
-
-- **Parent agent** (`docs/agents/lead-agent.md`): reads `.agent/<issue>/task.md`,
-  splits it into small tasks, gives them to `implementer` and `test-author`, has
-  `reviewer` check every result, merges the worktrees. Gives each writer at most
-  about 3 files. Counts cycles in `status.md`. Writes `result.md` at the end.
-  After 3 failed cycles it stops and reports. It accepts no work without green
-  automatic checks.
-- **implementer / test-author** (writers): do one small fixed task. Never widen
-  the scope. Never touch a file outside the task's list.
-- **reviewer**: runs right after a writer. Returns findings; see the fix rule
-  below.
-
-## REVIEWER FIX RULE
-
-The reviewer may fix a finding itself only when all of these hold:
-
-- the fix touches **one file**, changes about **10 lines or fewer**, and the file
-  is already in the task's diff;
-- it needs no other file to be read;
-- it does not edit a test and does not create a file.
-
-It logs each fix as `reviewer-fix: <file>:<line> <what>` in its report, and the
-parent copies it to `status.md`. The next automatic check (`check:stop`) is the
-review of the fix. Anything bigger goes back to the writer. Every reviewer-fix
-counts as one cycle.
-
-## CURSOR HOOKS
+Cursor is not part of the regular workflow (`CLAUDE.md`, "Models"). When it is
+used, it acts as an implementer: it does one task from a plan in
+`docs/superpowers/plans/`, touches only that task's files, and stops.
 
 Cursor hooks block writes to protected files and owner documents, and shell
-commands that break the safeguards. If a hook blocks you, do not work around it.
-Stop and report the change you need.
+commands that break the safeguards. If a hook blocks you, do not work around
+it. Stop and report the change you need.

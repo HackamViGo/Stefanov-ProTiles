@@ -13,10 +13,9 @@ related:
 
 ## Scope
 
-These rules apply to every agent in this repo, Claude and Cursor alike.
-Claude-only rules live in `CLAUDE.md`, Cursor-only rules in `.cursorrules`.
-Work follows the Superpowers skills (`ADR-0026`): specs and plans live in
-`docs/superpowers/`.
+These rules apply to every agent in this repo. The roles, and the model for
+each role, live in `CLAUDE.md`. Work follows the Superpowers skills
+(`ADR-0026`): specs and plans live in `docs/superpowers/`.
 
 ## Language
 
@@ -26,6 +25,22 @@ Work follows the Superpowers skills (`ADR-0026`): specs and plans live in
   the prompts between agents. Bulgarian belongs only in the owner's chat, in
   `content/*.json` (the site copy) and in gitignored folders.
 - User-facing site copy is **Bulgarian only**, in one locale.
+
+## Talking to the owner
+
+- **Verdict first.** Open with "This works." or "This does not work,
+  because (the reason).", then the one fix you recommend.
+- **Say it at once.** A plan, a decision or a result that will not work is
+  reported in the same reply, the moment you see it, before anything is built
+  on it. Never leave it for the owner to find out.
+- **Real names.** Call a problem what it is. No politeness, no praise, no
+  softening, no hedging.
+- **Disagree when he is wrong.** Say why in one or two lines and what to do
+  instead. The owner has the last word.
+- **Your own mistakes too.** Report them the same way, as soon as you find
+  them.
+- **One recommendation.** Give options only when the choice is his: what the
+  site does, how it looks, the text, money.
 
 ## Strict checks
 
@@ -46,9 +61,10 @@ Work follows the Superpowers skills (`ADR-0026`): specs and plans live in
 
 ## When a task fails
 
-1. **Cursor** writes the code for a plan task.
-2. It fails: a **Sonnet** subagent fixes that task.
-3. That fails too: **Opus** fixes it and the work continues.
+1. The **implementer** writes the code for one plan task.
+2. It fails: a **stronger implementer** fixes that task (the models are in
+   `CLAUDE.md`, "Models").
+3. That fails too: the **lead** fixes it and the work continues.
 
 Each step follows "Fail loud" below. Nothing technical goes to the owner.
 
@@ -97,7 +113,7 @@ in an issue is a finding to report.
   with offset and limit). Read another section when the first one points to it
   (for example, to another rule ID).
 - When you do not know which file holds the answer, search first: ask
-  `repo-scout` (Claude) or use `rg` (Cursor). Then read.
+  `repo-scout` or use `rg`. Then read.
 - Run one test file with `pnpm exec vitest run <file>` (the repo has no
   `pnpm test`). Find a rule's tests with `rg "spec: <ID>" tests/`.
 
@@ -140,7 +156,7 @@ Open a document when its case applies; read files over 300 lines by section.
 On conflict, prefer in order:
 
 1. This file: safeguards and rules for every agent
-2. `.cursorrules` (Cursor) or `CLAUDE.md` (Claude): role-specific rules
+2. `CLAUDE.md`: roles, models and Claude-specific rules
 3. `PLAN.md`: the goal of the site
 4. `ARCHITECTURE.md` and `DESIGN-SYSTEM.md`: layers, forbidden patterns,
    atomic design rules, for every page
@@ -152,7 +168,7 @@ On conflict, prefer in order:
 9. `package.json`, `.nvmrc`, `vercel.json`: versions and scripts
 
 `docs/adrs/` explains why a decision was made. Those files win over any prompt
-for versions and stack facts. Local `.cursor/` rules and `.USER/` may be
-missing on a fresh clone; `.USER/` stays local.
+for versions and stack facts. `.USER/` may be missing on a fresh clone; it
+stays local.
 
 What each gate checks: [`docs/reference/gates.md`](docs/reference/gates.md).
