@@ -138,7 +138,8 @@ A total is an **indicative price**.
 
 Open a document when its case applies; read files over 300 lines by section.
 
-- `PLAN.md`: at the start of a session. The goal, what is done, what is next.
+- `PLAN.md`: at the start of a session. The goal and a checklist of what is
+  left, by page.
 - `ARCHITECTURE.md`: before you create a file, move one, or import across
   layers.
 - `DESIGN-SYSTEM.md`: before you build or style a component.

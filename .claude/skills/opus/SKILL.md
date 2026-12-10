@@ -12,9 +12,11 @@ Bulgarian, short.
 
 ## Start of session
 
-1. Read `PLAN.md` and `docs/reference/gates.md`. Read `SPEC.md` and the page
-   specs only by section, for the rule IDs of the issue at hand. Take issues in
-   the order of `PLAN.md`, Next.
+1. Read the body of #117 (Session state: Opus): finish its task in progress first,
+   then take its "Next" in order, then the other ready issues. Read
+   `docs/reference/gates.md`. Read `SPEC.md` and the page specs only by
+   section, for the rule IDs of the issue at hand. Do not read #91 (Decision
+   log) unless a decision conflicts with an earlier one.
 2. List open issues labeled `ready-for-human`. Tell the owner how many, in one
    line.
 3. `git status`, `git branch --show-current`, `git log --oneline -5`,
@@ -62,7 +64,10 @@ Bulgarian, short.
    branch, `git merge Calculator`, then in the main checkout
    `git merge --ff-only task/<n>-<slug>`, then push `Calculator` from the
    worktree so the pre-push hook runs there. Close the issue with a comment
-   that carries the summary of `status.md`. Remove the worktree.
+   that carries the summary of `status.md`. Remove the worktree. Append one
+   entry to #91 (decisions and reasons, one line each), then rewrite #117 by
+   `reference/session-state.md` with the next task. Loop until the issues or the
+   session run out.
    This clone has no git identity: set `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`,
    `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` to
    `Claude Code <noreply@anthropic.com>` on each commit.
@@ -74,9 +79,11 @@ Bulgarian, short.
 - **Product rules come from `/sonnet` and the owner.** What the site does for
   the visitor, and every new rule ID, is settled before the issue is ready. An
   issue that needs one is `needs-info`.
-- **Park, do not stop.** What only the owner can decide, but nothing waits for
-  it: comment on the issue with the question and a default, change the label to
-  `ready-for-human`, and continue with other issues.
+- **Park, do not stop.** A question about the product, a visible change or
+  anything unclear, when nothing waits for it: comment on the issue with the
+  question and a default, change the label to `needs-info` (it goes back to
+  `/sonnet`), and continue with other issues. `ready-for-human` is only for
+  what the owner must do himself.
 - **Blocked.** The same, and stop that line of work, when another issue depends
   on it ("Blocked by"), or when it is in the list below.
 - **Always the owner (blocking):** secrets and `.env`, migrations and data,
@@ -94,6 +101,12 @@ Bulgarian, short.
 - Bulgarian text: the owner approves it once. After that a change in the text is
   detected by diff against the approved text and opens a `ready-for-human`
   issue with the diff. The owner writes "approved" and closes it.
+
+## Session state
+
+The only session state this role keeps is #117, written by `reference/session-state.md`.
+Not `/mattpocock-skills:handoff`, and never a file. Rewrite it when you start
+an issue and after you close one, so a session that stops mid-task can resume.
 
 ## Report after every phase (Bulgarian, short)
 

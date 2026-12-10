@@ -18,10 +18,13 @@ test.describe("calculator step accessibility", () => {
     page,
   }) => {
     await openBathroom(page);
+    // The site sets `scroll-behavior: smooth`; an instant scroll makes
+    // scrollY final before it is read. 200 px stays within both steps' height.
     await page.evaluate(() => {
-      window.scrollTo(0, 400);
+      window.scrollTo({ top: 200, behavior: "instant" });
     });
     const scrollBefore = await page.evaluate(() => window.scrollY);
+    expect(scrollBefore).toBeGreaterThan(0);
     await pickDevelopedBand(page, "до 15 м²");
     await expect(page.locator(".calculator-step__question")).toContainText(
       "къртене",

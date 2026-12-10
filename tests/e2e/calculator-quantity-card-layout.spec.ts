@@ -137,6 +137,11 @@ async function assertBranchQuantityLayout(
   const quantityCard = cards.nth(quantityIndex);
   const neighbourCard = cards.nth(neighbourIndex);
   const belowCard = cards.nth(belowIndex);
+  // Boxes are viewport coordinates: bring the clicked control into view first,
+  // so the click itself does not scroll the page between the two snapshots.
+  await quantityCard
+    .locator(".calculator-option__button")
+    .scrollIntoViewIfNeeded();
   const before = await captureLayout(quantityCard, neighbourCard, belowCard);
   await selectQuantityCard(quantityCard);
   const after = await captureLayout(quantityCard, neighbourCard, belowCard);
