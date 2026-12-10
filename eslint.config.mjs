@@ -344,6 +344,8 @@ export default defineConfig([
   globalIgnores([
     // WHY: agent runtime tree.
     ".agent/**",
+    // WHY: vendored Superpowers skills 7.0.2, kept identical to upstream (ADR-0026).
+    ".claude/skills/**",
     // WHY: secondary agent metadata tree.
     ".agents/**",
     // WHY: gitignored local scratch folder; holds no tracked source.

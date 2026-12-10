@@ -30,9 +30,13 @@ Subagents read this file too, so keep it short.
 
 ## Skills
 
-Skills come from the Superpowers session plugin; project-only skills live in
-`.claude/skills/`. References to an `.agents/` folder or to Matt Pocock skills
-are deprecated.
+The Superpowers skills 7.0.2 are vendored in `.claude/skills/`, byte-identical
+to upstream; never edit them in place. Where a skill names
+`superpowers:<name>`, use the project skill `<name>`. References to an
+`.agents/` folder or to Matt Pocock skills are deprecated. The skill below is
+loaded at the start of every session:
+
+@.claude/skills/using-superpowers/SKILL.md
 
 ## Owner commands
 

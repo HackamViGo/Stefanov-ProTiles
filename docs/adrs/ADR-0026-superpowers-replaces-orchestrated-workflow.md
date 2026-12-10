@@ -18,6 +18,12 @@ the plan's tasks done one by one with review and verification. Specs and plans
 live in `docs/superpowers/`, which the frontmatter, markdownlint and Prettier
 gates skip because the skills write them in their own format.
 
+The skills are vendored, not installed as a plugin: Superpowers 7.0.2 is
+copied unchanged into `.claude/skills/` with its MIT license, and `CLAUDE.md`
+loads `using-superpowers` at session start in place of the plugin's hook. A
+plugin updates itself; a vendored copy changes only when the owner decides,
+like a pinned dependency. ESLint and Prettier skip the copy.
+
 Cursor stays the code writer while the subscription lasts. When a task fails,
 a Sonnet subagent fixes it; when that fails, Opus fixes it and the work goes
 on. Nothing technical goes to the owner. The owner decides what the site does,

@@ -40,3 +40,6 @@ public
 
 # WHY: specs and plans written by the Superpowers skills (ADR-0026).
 docs/superpowers
+
+# WHY: vendored Superpowers skills 7.0.2, kept byte-identical to upstream (ADR-0026).
+.claude/skills
