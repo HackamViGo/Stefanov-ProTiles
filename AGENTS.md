@@ -68,6 +68,25 @@ Report in this shape:
 If you believe the check itself is wrong, justify that and leave the check as it
 is. Keep explanations concise.
 
+## Fail loud
+
+Every script, test, helper and agent run fails **loudly and early** (`ADR-0024`).
+This covers throwaway scripts in gitignored folders too.
+
+- **No silent errors.** No empty `catch`, no `|| true`, no default value that
+  hides a failure, no "continue on error". An error exits non-zero.
+- **Say what broke.** The message names the step, the input, and what was
+  expected against what was found (for a browser step: the URL and a
+  screenshot).
+- **Every wait ends.** Each wait, poll, retry and request has a timeout of
+  seconds, not minutes. No unbounded loop.
+- **Attempt, retry once, stop.** A failed step is retried once. The second
+  failure throws and stops the whole run; nothing after it runs.
+- **Same step stuck twice: stop.** An agent that sees no progress on the same
+  step twice stops and reports. It does not try a third way on its own.
+- **Then fix and rerun.** Report in the "Failed checks" shape, fix the cause in
+  the code or the script, and rerun from the failing step.
+
 ## Task handoff in `.agent/`
 
 Cursor agents have no GitHub access. Tasks move as files in the gitignored
