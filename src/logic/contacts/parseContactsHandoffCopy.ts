@@ -42,6 +42,10 @@ export function parseContactsHandoffCopy(raw: unknown): ContactsHandoffCopy {
     "contacts.json handoff.detailsToggleBg",
   );
   assertNonEmptyString(
+    root["mobileDetailsToggleBg"],
+    "contacts.json handoff.mobileDetailsToggleBg",
+  );
+  assertNonEmptyString(
     root["changeLabelBg"],
     "contacts.json handoff.changeLabelBg",
   );
@@ -58,6 +62,7 @@ export function parseContactsHandoffCopy(raw: unknown): ContactsHandoffCopy {
     badgeBg: root["badgeBg"],
     totalLabelBg: root["totalLabelBg"],
     detailsToggleBg: root["detailsToggleBg"],
+    mobileDetailsToggleBg: root["mobileDetailsToggleBg"],
     changeLabelBg: root["changeLabelBg"],
     serviceHintBg: root["serviceHintBg"],
     quickEstimateLabelBg: root["quickEstimateLabelBg"],

@@ -5,10 +5,7 @@
 
 import { useMemo } from "react";
 import type { ContactsHandoffCopy } from "@/contracts/contacts/contactsHandoffCopy";
-import {
-  formatHandoffDetailsToggle,
-  formatHandoffMessageText,
-} from "@/contracts/handoff/handoffMessage";
+import { formatHandoffMessageText } from "@/contracts/handoff/handoffMessage";
 import type { HandoffPayload } from "@/contracts/handoff/handoffPayload";
 import { useContactsHandoff } from "./useContactsHandoff";
 import { useContactsHandoffMobileLayout } from "./useContactsHandoffMobileLayout";
@@ -42,12 +39,7 @@ export function useContactsHandoffView(handoffCopy: ContactsHandoffCopy) {
       };
     }
     const mobileCollapse = mobileHandoff
-      ? {
-          toggleLabel: formatHandoffDetailsToggle(
-            handoffCopy.detailsToggleBg,
-            payload.lines.length,
-          ),
-        }
+      ? { toggleLabel: handoffCopy.mobileDetailsToggleBg }
       : undefined;
     return {
       payload,

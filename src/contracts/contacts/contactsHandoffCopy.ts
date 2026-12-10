@@ -14,6 +14,8 @@ export type ContactsHandoffCopy = {
   totalLabelBg: string;
   /** Mobile details toggle pattern with `{count}`. */
   detailsToggleBg: string;
+  /** Mobile summary bar details toggle (K4-4); no line count. */
+  mobileDetailsToggleBg: string;
   /** Link to change the calculation. */
   changeLabelBg: string;
   /** Hint under a calculator-preselected service. */

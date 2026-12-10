@@ -12,6 +12,7 @@ const contactsHandoffFixture = {
   badgeBg: "Калкулацията е прикачена",
   totalLabelBg: "Ориентировъчна цена",
   detailsToggleBg: "Виж детайлите ({count})",
+  mobileDetailsToggleBg: "Виж детайлите",
   changeLabelBg: "Промени калкулацията",
   serviceHintBg: "Избрано от калкулатора",
   quickEstimateLabelBg: "Направи бърза калкулация",

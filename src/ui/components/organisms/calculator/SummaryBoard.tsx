@@ -4,7 +4,7 @@
 /* eslint-disable react-hooks/refs -- WHY: boardRef callback false-positive with sibling props from calculator hooks */
 "use client";
 
-import type { ReactElement } from "react";
+import { useState, type ReactElement } from "react";
 import type { SummaryBoardDisplayLine } from "@/contracts/handoff/handoffSummaryBoard";
 import type { SummaryBoardProps } from "@/contracts/handoff/summaryBoardProps";
 import { Button } from "../../atoms/Button";
@@ -151,12 +151,37 @@ function EmbeddedSummaryBoard(
   }
 
   return (
-    <details className="contact-handoff-board__details">
-      <summary className="contact-handoff-board__toggle">
-        {props.mobileCollapse.toggleLabel}
-      </summary>
-      <div className="contact-handoff-board__panel">{panel}</div>
-    </details>
+    <EmbeddedHandoffMobileBoard
+      panel={panel}
+      toggleLabel={props.mobileCollapse.toggleLabel}
+      total={props.total}
+    />
+  );
+}
+
+function EmbeddedHandoffMobileBoard(props: {
+  panel: ReactElement;
+  toggleLabel: string;
+  total: { label: string; value: string };
+}): ReactElement {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <div className="contact-handoff-board__accordion">
+      <SummaryBar
+        layout="contacts"
+        totalLabel={props.total.label}
+        totalText={props.total.value}
+        totalCopy={!props.total.value.includes("€")}
+        buttonLabel={props.toggleLabel}
+        onButtonClick={() => {
+          setExpanded((open) => !open);
+        }}
+        aria-expanded={expanded}
+      />
+      <div className="contact-handoff-board__panel" hidden={!expanded}>
+        {props.panel}
+      </div>
+    </div>
   );
 }
 

@@ -112,20 +112,6 @@ describe("SummaryBoard rows and totals", () => {
 });
 
 describe("SummaryBoard embedded hand-off", () => {
-  // spec: K4-4
-  it("renders mobile hand-off details collapsed by default", () => {
-    const { payload } = goldenHandoffPayloadFixture();
-    const props = buildHandoffSummaryBoardProps({
-      payload,
-      totalLabelBg: "Ориентировъчна цена",
-      mobileCollapse: { toggleLabel: "Виж детайлите (2)" },
-    });
-    const html = renderToStaticMarkup(createElement(SummaryBoard, props));
-    expect(html).toContain('class="contact-handoff-board__details"');
-    expect(html).toContain("Виж детайлите (2)");
-    expect(html).not.toMatch(/<details[^>]*\bopen\b/);
-  });
-
   // spec: C8-16
   it("labels the embedded hand-off total Ориентировъчна цена", () => {
     const { payload } = goldenHandoffPayloadFixture();

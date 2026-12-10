@@ -29,26 +29,21 @@
   }
 }
 
-.contact-handoff-board__details {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+.contact-handoff-board__accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
 }
 
-.contact-handoff-board__toggle {
-  cursor: pointer;
-  padding: var(--space-3) var(--space-4);
-  font-weight: 600;
-  list-style: none;
-}
-
-.contact-handoff-board__toggle::-webkit-details-marker {
+.contact-handoff-board__panel[hidden] {
   display: none;
 }
 
-.contact-handoff-board__panel .calculator-summary--embedded {
-  border: none;
-  border-radius: 0;
+.contact-handoff-board__accordion .calculator-summary--embedded {
+  border-top: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }
 
 .calculator-summary--embedded {

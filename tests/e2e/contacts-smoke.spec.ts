@@ -158,21 +158,33 @@ test.describe("contacts calculator hand-off seeded", () => {
   });
 
   // spec: K4-4
-  test("mobile shows the collapsed details toggle before expand", async ({
+  test("mobile shows the summary bar accordion collapsed by default", async ({
     page,
   }) => {
     await seedHandoff(page);
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto("/contacts");
-    const toggle = page.getByText("Виж детайлите (2)");
-    const boardLine = page.locator(
-      ".contact-handoff-board__details .calculator-summary__line-label",
-      { hasText: "Баня до 15 м²" },
-    );
+    const bar = page.locator(".calculator-summary-bar");
+    const embedded = page.locator(".calculator-summary--embedded");
+    const toggle = page.getByRole("button", {
+      name: "Виж детайлите",
+      exact: true,
+    });
+    const boardLine = embedded.getByText("Баня до 15 м²", { exact: true });
+    await expect(bar).toBeVisible();
     await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(
+      bar.getByText("Ориентировъчна цена", { exact: true }),
+    ).toBeVisible();
     await expect(boardLine).not.toBeVisible();
     await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(toggle).toHaveText("Виж детайлите");
     await expect(boardLine).toBeVisible();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(boardLine).not.toBeVisible();
   });
 });
 
