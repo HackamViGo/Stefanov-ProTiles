@@ -20,13 +20,18 @@ an issue. Tasks live in issues; decisions in #91.
 Until the domain is bought, the site uses a temporary Gmail address that the
 owner gives. The address stays out of the repo until then.
 
+Every item is built mobile first: the phone layout is done and checked
+before the desktop one.
+
 ## 1. Calculator
 
+- mobile first
 - visible audit findings
 - park SPEC.md
 
 ## 2. Home
 
+- mobile first
 - testimonials section
 - CTA buttons
 - projects section
@@ -34,26 +39,31 @@ owner gives. The address stays out of the repo until then.
 
 ## 3. Services
 
+- mobile first
 - mobile version
 - desktop small fixes
 
 ## 4. Projects
 
+- mobile first
 - review and settings
 - owner's photos (AVIF undecided)
 
 ## 5. About-us
 
+- mobile first
 - build the page
 
 ## 6. Contacts
 
+- mobile first
 - form to temporary Gmail
 - spam protection
 - after-send message
 
 ## 7. SEO, GEO and local search
 
+- mobile first
 - metadata and Open Graph
 - LocalBusiness data
 - sitemap, robots, `llms.txt`
@@ -70,6 +80,7 @@ owner gives. The address stays out of the repo until then.
 ## 9. Launch
 
 - copy of every page
+- mobile check, every page
 - merge to main
 - domain to Vercel
 - remove `noindex`
