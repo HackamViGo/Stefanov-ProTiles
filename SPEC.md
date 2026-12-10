@@ -96,7 +96,7 @@ The price list and contacts pages have their own short specs:
 
 ```text
 hub:      PickerTemplate = PageHero + BranchPicker (4 x BranchPick)
-branch:   BranchTemplate = PageHero(compact) + QuestionBoard + SummaryBoard
+branch:   BranchTemplate = PageHero + QuestionBoard + SummaryBoard
 step:     QuestionBoard visible, SummaryBoard is the live side column
 final:    QuestionBoard off, SummaryBoard full width (isFinal)
 contacts: SummaryBoard embedded, read-only, next to the form

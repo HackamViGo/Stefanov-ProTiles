@@ -35,7 +35,7 @@ function BranchSummaryBoard(props: SummaryBoardHookInput): ReactElement {
 }
 
 /**
- * Renders compact hero, QuestionBoard and SummaryBoard for one branch.
+ * Renders viewport-sized hero, QuestionBoard and SummaryBoard for one branch.
  *
  * @param props - Branch loader output for bathroom or future branches.
  */
@@ -60,12 +60,15 @@ export function BranchTemplate(props: BranchPageModel): ReactElement {
   const onStep = screen === "step";
   return (
     <>
-      <PageHero compact title={props.branch.titleBg} />
+      <PageHero
+        eyebrow={props.branch.finalBg.eyebrowBg}
+        title={props.branch.titleBg}
+      />
       <div
         className={
           onStep
-            ? "calculator-workspace container-content calculator-workspace--step"
-            : "calculator-workspace container-content"
+            ? "calculator-workspace container-content calculator-workspace--branch calculator-workspace--step"
+            : "calculator-workspace container-content calculator-workspace--branch"
         }
       >
         {onStep ? (

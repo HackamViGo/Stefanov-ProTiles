@@ -88,11 +88,10 @@ calculator names, each marked **exists** or **planned**.
 
 Do not reuse `Hero` on inner routes or `PageHero` on home.
 
-**PageHero modes (`C3-7`, target):** the mode follows the viewport on every
-inner page. Below 768px: compact (reduced height and title size, no eyebrow,
-lead kept). From 768px: full band (eyebrow, H1, optional lead). Today the
-`compact` prop is passed only by `BranchTemplate`; the change is tracked in
-an issue.
+**PageHero modes (`C3-7`):** the mode follows the viewport on every inner
+page, by CSS only. Below 768px: compact (reduced height and title size, no
+eyebrow, lead kept). From 768px: full band (eyebrow, H1, optional lead).
+`PageHero` has no mode prop; no page picks the mode.
 
 ## Global shell (every route)
 
@@ -291,10 +290,10 @@ Grouped by folder under `src/ui/components/organisms/`.
 
 ### `shared/`
 
-| Component        | Role                                          |
-| ---------------- | --------------------------------------------- |
-| **PageHero**     | exists; inner-page title band, `compact` prop |
-| **ProseSection** | exists; long-form prose                       |
+| Component        | Role                                            |
+| ---------------- | ----------------------------------------------- |
+| **PageHero**     | exists; inner-page title band, mode by viewport |
+| **ProseSection** | exists; long-form prose                         |
 
 ### `projects/`
 
@@ -351,11 +350,11 @@ template. Function limits: `eslint.config.mjs` (no per-file cap).
 | **PriceListPageTemplate**     | `<price-list>`     | exists; PageHero, PriceListCatalog   |
 | **ContactsPageTemplate**      | `<contacts>`       | exists; PageHero, contacts organisms |
 | **PickerTemplate**            | `<calculator>`     | exists; PageHero + BranchPicker      |
-| **BranchTemplate**            | branch routes      | exists; compact hero + boards        |
+| **BranchTemplate**            | branch routes      | exists; PageHero + boards            |
 
 ```text
 hub:      PickerTemplate = PageHero + BranchPicker (4 × BranchPick)
-branch:   BranchTemplate = PageHero(compact) + QuestionBoard + SummaryBoard
+branch:   BranchTemplate = PageHero + QuestionBoard + SummaryBoard
 ```
 
 ## Client hooks (UI)

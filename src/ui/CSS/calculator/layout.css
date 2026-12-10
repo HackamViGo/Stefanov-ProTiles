@@ -5,7 +5,7 @@
   padding-block: var(--space-6) var(--space-7);
 }
 
-.page-hero--compact + .calculator-workspace {
+.calculator-workspace--branch {
   padding-top: var(--space-4);
 }
 
