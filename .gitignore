@@ -22,8 +22,14 @@ playwright-report/
 
 # Local agent / IDE / scratch (see AGENTS.md)
 skills-lock.json
+
+# Orchestration folder
 .agent/
+
+# Skills 
 .agents/
+
+# Cursor 
 .cursor/*
 !.cursor/agents/
 !.cursor/hooks.json
@@ -32,12 +38,22 @@ skills-lock.json
 .cursor/skills/*
 !.cursor/skills/frontend/
 !.cursor/skills/frontend/**
+
+# Owner`s environment settings 
 .vscode/
+
+# Mainly scouts summaries
 .scratch/
+
+# Everything temporary 
 .tmp/
+
+# Owner`s planning folder
 .artefacts/
+
+# Sensitive reports
 /reports/
-.scratch/
+
 
 
 # Archive not indexed
