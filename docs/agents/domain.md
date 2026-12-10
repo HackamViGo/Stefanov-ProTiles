@@ -9,11 +9,12 @@ exploring the codebase.
   first when a term is unclear).
 - **`GLOSSARY-MAP.md`** at the repo root — jargon → exact symbol / path /
   function.
-- **`docs/adrs/`**: only **active** ADRs apply (today:
-  `ADR-0006-knowledge-memory-protocol.md`). Deprecated ADR-0001…0005 live under
-  [`docs/adrs/archive/`](../adrs/archive/). Layer and product rules:
-  [ARCHITECTURE.md](../../ARCHITECTURE.md). Size caps:
-  `eslint.config.mjs`.
+- **`docs/adrs/`**: every ADR at the top level is active; deprecated ones live
+  under [`docs/adrs/archive/`](../adrs/archive/). List the folder rather than
+  trusting a list here. Layer and product rules:
+  [ARCHITECTURE.md](../../ARCHITECTURE.md).
+- **Rule IDs**: `SPEC.md` (calculator) and `docs/reference/<page>-spec.md`.
+  Issues and tests cite these IDs; a behaviour without one needs a new rule.
 
 ## File structure
 
@@ -21,9 +22,10 @@ exploring the codebase.
 /
 ├── GLOSSARY.md                ← internal dictionary (product language)
 ├── GLOSSARY-MAP.md            ← jargon → code symbols
-├── docs/adrs/
-│   ├── ADR-0006-….md          ← active (memory protocol)
-│   └── archive/               ← deprecated ADR-0001…0005
+├── SPEC.md                    ← calculator rules by ID
+├── docs/reference/*-spec.md   ← other pages' rules by ID
+├── docs/adrs/                 ← active ADRs
+│   └── archive/               ← deprecated ADRs
 └── src/
 ```
 

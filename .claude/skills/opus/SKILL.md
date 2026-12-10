@@ -30,16 +30,20 @@ Bulgarian, short.
 
 ## Issue loop
 
-1. Drop every issue whose "Blocked by" issues are still open. Group the rest by
-   files (the "Allowed files" in each issue).
+1. Drop every issue whose "Blocked by" issues are still open. Check the rest
+   against the Definition of Ready in `docs/agents/task-template.md`. A miss:
+   label `needs-info`, comment the gap, and leave it for `/sonnet`. Have
+   `repo-scout` resolve each ready issue's "Area" into exact files, and group
+   the issues by those files.
 2. Start **at most 2 parent agents at once**, and only for issues with disjoint
    files. Otherwise run one at a time.
 3. For each issue, work in its own worktree:
    `git worktree add -b task/<n>-<slug> /home/agents/wt/task-<n>-<slug> Calculator`,
    then `pnpm install --frozen-lockfile --offline` there. Comment on the issue:
    branch, worktree path, run number. Write `.agent/<n>/task.md` in your own
-   words (goal, rule IDs, allowed files, definition of done, and what must stay
-   unchanged). Do not paste the issue text. Brief the parent from the worktree:
+   words: goal, rule IDs, the exact allowed files, what must stay unchanged,
+   and the template's "Definition of done (every task)". Do not paste the issue
+   text. Brief the parent from the worktree:
    `cursor-agent -p --force --trust --workspace <worktree> --model composer-2.5`
    with `docs/agents/lead-agent.md` and the path of `task.md`. Always name
    `composer-2.5`: the default `auto` may pick any vendor's model. The parent
@@ -67,6 +71,9 @@ Bulgarian, short.
 
 - **Decide alone** anything `git revert` can undo: file structure, names, task
   order, how to split work, wording of docs and issues.
+- **Product rules come from `/sonnet` and the owner.** What the site does for
+  the visitor, and every new rule ID, is settled before the issue is ready. An
+  issue that needs one is `needs-info`.
 - **Park, do not stop.** What only the owner can decide, but nothing waits for
   it: comment on the issue with the question and a default, change the label to
   `ready-for-human`, and continue with other issues.

@@ -97,7 +97,7 @@ Recommended workspace settings: format on save, ESLint fixes on save,
 
 | Path                  | Role                                                                                                |
 | --------------------- | --------------------------------------------------------------------------------------------------- |
-| `.agents/`            | Third-party agent skills (e.g. `npx skills add`); gitignored; skipped by stop-hook tier-1.          |
+| `.agents/`            | Unused. Matt Pocock skills come from the Claude session plugin `mattpocock-skills` (`CLAUDE.md`).   |
 | `.cursor/hook-state/` | Ephemeral hook runtime (session/idempotency); gitignored; not a work ledger.                        |
 | `.cursor/`            | Cursor rules (`memory.mdc`, `architecture.mdc`, …), hooks, skills, knowledge-memory DB; not in git. |
 | `.scratch/`           | Throwaway probe scripts (delete when done).                                                         |

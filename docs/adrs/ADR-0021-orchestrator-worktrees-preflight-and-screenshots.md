@@ -8,6 +8,7 @@ updated: 2026-12-10
 owner: human
 related:
   - ADR-0020-agent-rules-split-and-roles-as-skills.md
+  - ADR-0022-one-issue-contract-sonnet-writes-opus-runs.md
 ---
 
 ## Title

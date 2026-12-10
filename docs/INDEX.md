@@ -4,7 +4,7 @@ id: docs-index
 title: "Documentation index"
 status: active
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 owner: human
 related:
   - ../ARCHITECTURE.md
@@ -26,11 +26,21 @@ related:
 
 **Reports:** repo-root `reports/` holds remediation / gate notes.
 
+**Plan:** [`PLAN.md`](../PLAN.md) at the repo root holds the goal and the
+order of work.
+
 ## agents/
 
+- [task-template.md](agents/task-template.md) — the issue template, Definition
+  of Ready and the checklist before writing.
+- [lead-agent.md](agents/lead-agent.md) — instructions for the Cursor parent
+  agent.
+- [issue-tracker.md](agents/issue-tracker.md) — GitHub conventions for the
+  skills.
+- [triage-labels.md](agents/triage-labels.md) — label vocabulary.
 - [workflows.md](agents/workflows.md) — gates and skill routing.
 - [domain.md](agents/domain.md) — how agents consume `GLOSSARY.md` /
-  `GLOSSARY-MAP.md` and ADRs.
+  `GLOSSARY-MAP.md`, ADRs and rule IDs.
 
 ## guides/
 

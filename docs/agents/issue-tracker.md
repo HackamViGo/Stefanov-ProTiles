@@ -91,7 +91,14 @@ either: resolve with `gh pr view 42` and fall back to `gh issue view 42`.
 
 ## When a skill says "publish to the issue tracker"
 
-Create a GitHub issue.
+Create a GitHub issue. Its body follows
+[task-template.md](task-template.md), whatever template the skill shows.
+
+- `to-spec` publishes a parent issue labeled `spec`, never `ready-for-agent`:
+  a spec is many tasks, and the orchestrator runs only tasks.
+- `to-tickets` and `triage` label a task `ready-for-agent` only when it meets
+  the template's Definition of Ready; otherwise `needs-info`.
+- The triage "Agent Brief" comment is not used: the issue body is the brief.
 
 ## When a skill says "fetch the relevant ticket"
 

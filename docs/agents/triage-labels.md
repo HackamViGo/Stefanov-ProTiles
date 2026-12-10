@@ -14,5 +14,20 @@ roles to the actual label strings used in this repo's issue tracker.
 When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the
 corresponding label string from this table.
 
-Edit the "Label in our tracker" column to match whatever vocabulary you
-actually use.
+Category roles, one per issue:
+
+| Label in mattpocock/skills | Label in our tracker | Meaning                       |
+| -------------------------- | -------------------- | ----------------------------- |
+| `bug`                      | `bug`                | Something is broken           |
+| `enhancement`              | `enhancement`        | New feature or improvement    |
+| _(none)_                   | `chore`              | Docs, tooling, no site change |
+
+Extra labels:
+
+- `spec`: a parent issue from `to-spec`. Never dispatched; its child tasks
+  are.
+- `gate-change`: needs a protected gate file; owner-attended only (see
+  [issue-tracker.md](issue-tracker.md)).
+
+`ready-for-agent` means the issue meets the Definition of Ready in
+[task-template.md](task-template.md).

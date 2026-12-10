@@ -4,7 +4,7 @@ id: claude
 title: "Rules for Claude agents"
 status: active
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-10
 owner: human
 ---
 
@@ -33,6 +33,17 @@ are not defined here. The owner starts a session with `/opus` (orchestrator) or
   ladder).
 - `task-verifier` (Sonnet): checks what no script can check: a diff against the
   spec rule IDs, changed Bulgarian text against the approved text.
+
+## Skills
+
+- Project roles are `.claude/skills/` (`/opus`, `/sonnet`). Matt Pocock skills
+  come from the session plugin `mattpocock-skills`: call them with the Skill
+  tool as `mattpocock-skills:<name>`. The repo has no `.agents/` folder; look
+  nowhere else for them.
+- `triage`, `to-spec`, `to-tickets`, `to-questionnaire` and `handoff` run only
+  when the owner types `/mattpocock-skills:<name>`. Tell him the command.
+- Their config for this repo: `docs/agents/issue-tracker.md`,
+  `docs/agents/triage-labels.md`, `docs/agents/domain.md`.
 
 ## Owner commands
 
