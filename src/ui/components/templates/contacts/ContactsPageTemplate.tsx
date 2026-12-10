@@ -42,6 +42,14 @@ export function ContactsPageTemplate(
       <ContactForm
         serviceCategories={props.serviceCategories}
         labels={props.form}
+        callChannel={
+          props.channels.phone !== null
+            ? {
+                phone: props.channels.phone,
+                label: props.channels.callButtonLabel,
+              }
+            : null
+        }
         {...(handoff.prefill !== undefined
           ? { handoffPrefill: handoff.prefill }
           : {})}

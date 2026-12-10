@@ -5,6 +5,7 @@
 
 import type { ReactElement } from "react";
 import { Button } from "../../atoms/Button";
+import { ContactButton } from "../../molecules/ContactButton";
 import type { ContactFormLabels } from "@/contracts/contacts/contactFormLabels";
 import { useContactForm } from "@/ui/hooks/contacts/useContactForm";
 import { useContactFormHandoffPrefill } from "@/ui/hooks/contacts/useContactFormHandoffPrefill";
@@ -135,6 +136,7 @@ export function ContactForm(props: {
   labels: ContactFormLabels;
   serviceHintBg?: string;
   handoffPrefill?: ContactsHandoffPrefill;
+  callChannel?: { phone: string; label: string } | null;
 }): ReactElement {
   const { unavailableMessage, fieldErrors, handleSubmit } = useContactForm(
     props.labels,
@@ -165,14 +167,23 @@ export function ContactForm(props: {
           {unavailableMessage}
         </p>
       ) : null}
-      <Button
-        type="submit"
-        className="contact-form__submit"
-        variant="primary"
-        isCta={true}
-      >
-        {props.labels.submitLabel}
-      </Button>
+      <div className="contact-form__submit-row">
+        <Button
+          type="submit"
+          className="contact-form__submit"
+          variant="primary"
+          isCta={true}
+        >
+          {props.labels.submitLabel}
+        </Button>
+        {props.callChannel !== null && props.callChannel !== undefined ? (
+          <ContactButton
+            kind="call"
+            label={props.callChannel.label}
+            phone={props.callChannel.phone}
+          />
+        ) : null}
+      </div>
     </form>
   );
 }

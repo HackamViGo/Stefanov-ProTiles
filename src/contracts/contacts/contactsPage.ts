@@ -14,8 +14,6 @@ export type ContactsChannelsViewModel = {
   phone: string | null;
   /** Details block heading from content. */
   title: string;
-  /** Label beside the phone line. */
-  phoneLabel: string;
   /** Label beside the email line. */
   emailLabel: string;
   /** ContactButton label for kind call. */

@@ -30,7 +30,6 @@ export const submitUnavailableBgFixture =
 export const contactsJsonFixture = {
   details: {
     title: "Директен контакт",
-    phoneLabel: "Телефон",
     emailLabel: "Имейл",
     callButtonLabel: "Обадете се",
     mailButtonLabel: "Пишете ни",

@@ -26,7 +26,6 @@ export function loadContactsPage(): ContactsPageViewModel {
     channels: {
       ...channels,
       title: contacts.details.title,
-      phoneLabel: contacts.details.phoneLabel,
       emailLabel: contacts.details.emailLabel,
       callButtonLabel: contacts.details.callButtonLabel,
       mailButtonLabel: contacts.details.mailButtonLabel,
