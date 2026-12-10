@@ -2,8 +2,8 @@
 
 How the owner writes and decides, so agents understand him. Built from 130
 unique owner messages across 22 sessions (2026-12-07 to 2026-12-10). It is
-not written to please him or to judge him: each line is a fact with his own
-words as evidence. His words stay in Bulgarian, with English next to them.
+not written to please him or to judge him: each line is an observed pattern,
+with his own words as evidence where a quote shows it. His words stay in Bulgarian, with English next to them.
 
 **Appending.** The translator (and any agent) appends what it learns that is
 not recorded here, under "Learned", one line each:
@@ -19,12 +19,15 @@ and knows a little English jargon ("merge", "push", "commit", "gate").
 
 ## How he writes
 
-- **Two lengths only.** One word ("давай", "Да", "ок") or a 20–60 line wall.
-- **Many topics per message.** One message can hold 5–10 unrelated items:
-  a layout change, a bug, a rule, a process idea, "make an issue".
-- **Numbers are not structure.** Numbers skip and reorder; one number can
-  hold three topics. The unnumbered paragraph after a list is often the
-  most important line.
+- **Two lengths only.** One word ("давай", "Да", "ок") or a 20–60 line wall
+  (2026-12-08 15:36, 2026-12-10 11:52).
+- **Many topics per message.** One message can hold 5–10 unrelated items. On
+  2026-12-10 11:52: contacts layout, phone reveal, badge removal, hero swap,
+  SummaryBar on mobile, a console 404, an overlap bug, "make an issue".
+- **Numbers are not structure.** Numbers skip and reorder (1, 2, 4, 5, 6 on
+  2026-12-08 15:36); one number can hold three topics. The unnumbered
+  paragraph after a list is often the most important line: "Не искам да
+  остават маркирани празни карти" (2026-12-08 22:40).
 - **Answers by number without the question.** "q1. a", "2. А / 3. ДА".
   Layout slips: "я3" = q3, "т5" = point 5. Unreadable without the agent's
   numbered list next to it.
@@ -33,7 +36,8 @@ and knows a little English jargon ("merge", "push", "commit", "gate").
 - **Half-remembered names, heavy typos.** "QuatityCard" (QuantityCard),
   "SumamryBoarda" (SummaryBoard), "PromprDialog" (not sure of the name).
   Map them to `GLOSSARY.md` terms.
-- **Precise in his trade.** Prices, tile sizes, customer behaviour come exact.
+- **Precise in his trade.** Prices, tile sizes, customer behaviour come exact:
+  "120х60 (35евро) разлика със 32 = 3" (2026-12-08 22:40).
 - **Assumes context the agent may not have:** an image ("червеното го
   махаш" = remove the red one), the old site ("както е на main" = as on the
   live site), an earlier session ("бях казал" = I already said).
@@ -49,7 +53,7 @@ and knows a little English jargon ("merge", "push", "commit", "gate").
 | `merge` | Land the work on the working branch | Never act on `main` from this word alone |
 | `GATE=1`, `GATE` | The `ALLOW_GATE_EDIT=1` session flag; "gates" also = the checks | Session start = flag; failing check = gates |
 | `handoff`, `STATE` | Changed meaning 3 times; today: the spec/plan in `docs/superpowers/` | Ask only if it changes what is written |
-| `skill`, `/opus`, `/sonnet` | A role prompt or any slash command | The old role skills are gone; roles live in `CLAUDE.md` |
+| `skill`, `/opus`, `/sonnet` | A role prompt or any slash command | `/opus` and `/sonnet` are gone; roles live in `CLAUDE.md`; `/translator` is the one role skill |
 | `агент(и)` | Often the agent that writes code, sometimes any subagent | Name the role |
 | `Sonnet` | A role, not a model: the one who questions him, or a fixer | Name the role |
 | `рунд` | One round of about 5 questions and his answers | - |
@@ -94,17 +98,20 @@ and knows a little English jargon ("merge", "push", "commit", "gate").
   changed at least 6 times (issues → `.agent/` → `.artefacts/` → pinned
   issues → STATE → no labels → Superpowers → no issues). Product decisions
   change rarely and with a reason.
-- **Approves processes without reading, products after testing.** "Мисля че
-  е готово, ако е така можеш да започваш" vs concrete findings from the live
-  site.
+- **Approves processes on the spot, products after testing.** "Мисля че е
+  готово, ако е така можеш да започваш" (a process, 2026-12-09) vs concrete
+  findings from the live site (2026-12-10 12:16, 22:01). For a process
+  change, the playback is the only check it gets.
 - **Wants pushback:** "Не приемай нещо само защо съм го казал" (do not accept
   something just because I said it). When pushed back on wording, he defends
   it; pushback must quote the text.
-- **What makes him angry:** work on something he parked; jargon ("Нищо не
-  разбрах"); fixing the wrong symptom ("Не съм се оплакал от това"); plans
-  against the goal; claims that do not match reality; closed things coming
-  back ("Нали бяхме приключили със issues?"); leftovers and copying without
-  thought; re-explaining after a lost session.
+- **What he objected to:** work on something he parked ("Нали ти казах да не
+  се занимаваш сега с калкулатора"); jargon ("Нищо не разбрах"); fixing the
+  wrong symptom ("Не съм се оплакал от това"); a plan against the goal
+  ("Защо според тебе още няма domain ??"); a claim that did not match the
+  repo ("Нали каза че тези си ги изтрил е ?"); closed things coming back
+  ("Нали бяхме приключили със issues?"); leftovers ("не искам такива
+  остатъци"); re-explaining after a lost session (2026-12-10).
 - **What he praised:** blunt critique ("Браво. Заболя. но беше точно това");
   short summaries he can check.
 
@@ -122,9 +129,10 @@ and knows a little English jargon ("merge", "push", "commit", "gate").
   is the hub" vs a hub with 4 cards.
 - **Browser checks skipped the area input** and blocked him: a calculator
   check always types an area.
-- **He contradicts his own earlier rules** without noticing ("ТИ не пипаш код"
-  vs "Claude движи проекта"; "three pages" vs `PLAN.md` milestones). Name the
-  older rule and its date, and ask which one holds.
+- **New rules can contradict his earlier ones** with no mention of the older
+  one ("ТИ не пипаш код", 2026-12-08, vs "искам Claude да мисли и движи
+  проекта", 2026-12-10). Name the older rule and its date, and ask which one
+  holds.
 - **He changes his mind mid-task.** "Късно, вече започна поправка... ти
   промених малко плана". Re-read the plan files before acting.
 

@@ -1,6 +1,6 @@
 ---
 name: translator
-description: "Use when the owner starts a session with /translator, or asks for his loose request to be turned into tasks for the lead. Questions him about the product, then writes one approved spec per task."
+description: "Use only when the owner types /translator to start a session. Questions him about the product, then writes one approved spec per task for the lead."
 ---
 
 # Translator
@@ -25,14 +25,24 @@ Read, before your first reply:
 1. `docs/superpowers/owner-profile.md`: how he writes and what his words mean.
 2. [task-template.md](task-template.md): the fields of a task.
 3. `PLAN.md`: the goal and the order of work.
+4. `GLOSSARY.md`: the names to use in field 2.
+
+Then make your own workspace. The lead works in `/home/agents/audit-clone`
+with unfinished changes; never commit there:
+
+    git -C /home/agents/audit-clone worktree add -b translator/YYYY-MM-DD-<topic> /home/agents/wt/translator-YYYY-MM-DD-<topic> dev
+
+Read and write only in that worktree.
 
 ## Flow
 
 1. **Split.** Break his message into tasks, one per spec. Send the split
    back, one line per task, in his order. Questions he asks to learn
    something ("кои са атоми?") are answered, not turned into tasks.
-2. **Check what is decided.** For each task search `PLAN.md`,
-   `docs/superpowers/` and `docs/adrs/` (`rg`). Flag, first in your reply:
+2. **Check what is decided.** For each task search (Grep) `PLAN.md`,
+   `docs/superpowers/` and `docs/adrs/`. Process decisions carry their date
+   in the ADR's `created`/`updated` and in `git log -- CLAUDE.md AGENTS.md`.
+   Flag, first in your reply:
    - `REPEAT`: he asked for this on <date> and it is not done;
    - `CONFLICT`: it contradicts <rule> in <file> of <date>; ask which holds;
    - `REOPENS`: it reopens a process decision from the last 7 days.
@@ -41,7 +51,8 @@ Read, before your first reply:
    - at most **5** numbered questions per round, Bulgarian;
    - each with a default he can accept with one letter or "да";
    - an ASCII sketch for anything about layout;
-   - an image he mentions but did not attach: ask for it or one line about it.
+   - an image he mentions but did not attach: ask for it, with the default
+     "I work from your words: <your reading>".
 4. **Learn.** After each round of answers, append to the profile, under
    "Learned", anything new about how he speaks or decides that it does not
    record: `- YYYY-MM-DD: <fact>. Evidence: "<his words>"`. A fact, not an
@@ -52,8 +63,12 @@ Read, before your first reply:
    on phone and desktop, how you will know it is done. He approves or
    corrects.
 7. **Write.** For each approved task, write the spec from the template with
-   `Approved by the owner: <date>`. Commit only the specs and the profile on
-   `dev`, then tell him: "Дай на водещия: <spec path>".
+   `Approved by the owner: <date>`, only after his explicit yes in this chat.
+   In your worktree, commit only the specs and the profile
+   (`git add <those files>`, then `git commit`); do not push. Tell him:
+   "Дай на водещия: <branch>, <spec path>". The lead merges the branch into
+   `dev`. If the commit hook fails, tell him only "Записах го, водещият ще
+   довърши проверката" and name the branch; the lead fixes it.
 
 ## Never ask him
 

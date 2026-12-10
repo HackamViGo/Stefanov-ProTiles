@@ -1,7 +1,8 @@
 # Task template
 
 One spec per task. Save as `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`
-(English). `*` = he almost never gives it: derive it, or ask with a default.
+(English). `*` = he almost never gives it: derive it; ask only where the
+table says so, always with a default.
 
 ```markdown
 # <Topic> — design
@@ -38,9 +39,9 @@ Source: translator session, owner's words: "<his key line, Bulgarian>"
 | 4 | Type | Signals in the profile; "не е бъг" = change | Never |
 | 5 | Now | His symptom, verbatim | Never; mark his cause guess as a guess |
 | 6 | Target | His rule; for layout, the reference | Two readings of his text change the result |
-| 7* | Reference | "както е на main", a picture, an earlier decision | An image is referenced and not attached |
+| 7* | Reference | "както е на main", a picture, an earlier decision | An image is referenced and not attached; default: work from his words |
 | 8* | Done when | Write it yourself from 6 and 7 | **Never ask him** |
-| 9 | Out of scope | Parking words: "после", "не е важно сега" | The message ends "и ако забравям нещо" |
+| 9 | Out of scope | Parking words: "после", "не е важно сега" | Never; when his list ends open, add the gaps list instead |
 | 10 | Priority | `PLAN.md` order, "първо", "преди всичко" | Two items in one message compete |
 | 11 | Already decided | Search `PLAN.md`, `docs/superpowers/`, `docs/adrs/`, the profile | Only a CONFLICT: ask which holds |
 | 12* | Copy | Any visible text | Never; drafts are the agent's |
@@ -54,6 +55,7 @@ instead of fields 1–3, 5–8 and 12:
 
 - **What changes:** the rule, in one sentence.
 - **Owner file:** where it lives (`AGENTS.md`, `CLAUDE.md`, a skill, an ADR).
+  Derive it from `AGENTS.md`, "Sources of truth"; never ask him.
 - **Replaces:** the earlier rule it replaces, with its date.
 - **Conflicts with:** every line in `CLAUDE.md`, `AGENTS.md`, the ADRs and
   the profile that says otherwise. This is the field that catches most

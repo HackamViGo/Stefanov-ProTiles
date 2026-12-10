@@ -45,8 +45,8 @@ compaction.
 - `.claude/skills/translator/SKILL.md`: the flow (below).
 - `docs/superpowers/owner-profile.md`: how the owner writes, his
   glossary (his word → what he means → how to check), recurring intents,
-  decision style, failure patterns, blind spots. From the analysis of 163
-  owner messages across 22 sessions (2026-12-11). It lives outside `.claude/`
+  decision style, failure patterns, blind spots. From the analysis of 130
+  unique owner messages across 22 sessions (2026-12-07 to 2026-12-10). It lives outside `.claude/`
   because the hooks protect that folder and the translator must append to
   the profile without `ALLOW_GATE_EDIT`.
 - `.claude/skills/translator/task-template.md`: the 14 fields, which ones he
@@ -72,7 +72,7 @@ compaction.
    earlier rule, a process decision reopened within days.
 5. After each round of questions, append to the profile anything new it
    learned about how he speaks or decides that the profile does not record:
-   one dated line under the right heading, stated as fact, with his words as
+   one dated line under "Learned", stated as fact, with his words as
    evidence. No emotion, no politeness, no softening.
 6. Play the task back in plain Bulgarian; he approves.
 7. Write `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` in English,

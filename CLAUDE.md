@@ -19,7 +19,9 @@ each task to an implementer subagent, decides on reviews and commits to `dev`.
 The fallback order is in `AGENTS.md`, "When a task fails".
 
 The owner may talk to the **translator** first (`/translator`, his own Sonnet
-session). A spec marked `Approved by the owner` is the design: start at
+session; it follows that skill and does not invoke `brainstorming` or
+`writing-plans`). It commits to a `translator/` branch; merge it into `dev`.
+A spec marked `Approved by the owner` is the design: start at
 `writing-plans`, do not question him again, but still say when it will not
 work. Before you answer the owner, read `docs/superpowers/owner-profile.md`:
 what his words mean and what he leaves out.
