@@ -321,6 +321,7 @@ function buildPromptDialog(
   openPrompt: BranchStep["prompt"] | null,
   onConfirm: () => void,
   onCancel: () => void,
+  onDismiss: () => void,
 ) {
   if (openPrompt == null) {
     return { open: false as const };
@@ -333,6 +334,7 @@ function buildPromptDialog(
     cancelLabel: openPrompt.noBg,
     onConfirm,
     onCancel,
+    onDismiss,
   };
 }
 
@@ -354,6 +356,7 @@ type BuildSliceInput = {
     onContinue: () => void;
     onPromptConfirm: () => void;
     onPromptCancel: () => void;
+    onPromptDismiss?: () => void;
   };
 
 function mappedGroups(input: BuildSliceInput) {
@@ -410,6 +413,7 @@ export function buildQuestionBoardSlice(input: BuildSliceInput) {
       input.openPrompt,
       input.onPromptConfirm,
       input.onPromptCancel,
+      input.onPromptDismiss ?? input.onPromptCancel,
     ),
   };
 }

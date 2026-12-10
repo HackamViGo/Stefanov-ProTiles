@@ -21,6 +21,7 @@ import {
   quantityClearsGroupStep,
   twoQuantityGroupStepGroups,
 } from "../../helpers/calculatorFixtures";
+import { bathroomDemolitionStepFixture } from "./bathroomDemolitionFixture";
 import {
   expectClearsGroupClearsQuantities,
   expectCleanQuantitiesDropsEmpty,
@@ -77,22 +78,24 @@ describe("answers — selection and escape", () => {
   });
 
   // spec: C4.1-3
-  it("applyEscape records escape and clears selections", () => {
+  it("applyEscape records escapeId and is idempotent on the same draft", () => {
     const escape = areaBandEscapeStep().escape;
     if (escape === undefined) {
       throw new Error("missing escape");
     }
-    const escaped = applyEscape(escape, {
+    const prev = {
       selected: { g: ["a"] },
       quantities: { a: 2 },
       measures: { area: 15 },
-    });
+    };
+    const escaped = applyEscape(escape, prev);
     expect(escaped.escapeId).toBe(escape.id);
-    expect(escaped.selected).toEqual({});
     const again = applyEscape(escape, escaped);
     expect(again).toBe(escaped);
   });
+});
 
+describe("answers — measures on select", () => {
   // spec: C4.1-4
   it("selectOption registers measureValue on the measure id", () => {
     expect.hasAssertions();
@@ -115,6 +118,29 @@ describe("answers — selection and escape", () => {
   it("exclusive re-pick to another quantity option drops the previous quantity", () => {
     expect.hasAssertions();
     expectExclusiveRepickClearsQuantity();
+  });
+});
+
+describe("answers — escape keeps prior picks", () => {
+  // spec: C4.1-12
+  it("applyEscape keeps existing selections quantities and measures", () => {
+    const { step, group, walls, escape } = bathroomDemolitionStepFixture();
+    const prev = setQuantity({
+      step,
+      optionId: walls.id,
+      group,
+      value: 6,
+      prev: {
+        ...freshStepAnswers(),
+        selected: { [group.id]: [walls.id] },
+        measures: { area: 25 },
+      },
+    });
+    const escaped = applyEscape(escape, prev);
+    expect(escaped.escapeId).toBe(escape.id);
+    expect(escaped.selected).toEqual(prev.selected);
+    expect(escaped.quantities).toEqual(prev.quantities);
+    expect(escaped.measures).toEqual(prev.measures);
   });
 });
 

@@ -914,39 +914,6 @@ function curvedStairShapeSurchargeView() {
   };
 }
 
-describe("summary — coded choices without quantity", () => {
-  const index = tariffIndex;
-
-  // spec: C8-1
-  it("omits m2 catalog lines when a coded choice has no quantity source", () => {
-    const branch = loadStaircaseBranch();
-    const prepStep = branch.steps.find((step) => step.id === "preparation");
-    const prepGroup = prepStep?.groups.find(
-      (group) => group.id === "prepItems",
-    );
-    const primer = prepGroup?.options.find(
-      (option) => option.id === "primerP02",
-    );
-    const p02 = index["P02"];
-    if (
-      prepStep === undefined ||
-      prepGroup === undefined ||
-      primer === undefined ||
-      p02 === undefined
-    ) {
-      throw new Error("missing staircase primer fixture");
-    }
-    const line = materializeLine({
-      item: p02,
-      option: primer,
-      answers: freshStepAnswers(),
-      index,
-      labels,
-    });
-    expect(line).toBeUndefined();
-  });
-});
-
 describe("summary — stair billing", () => {
   const index = tariffIndex;
 

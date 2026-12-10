@@ -1,8 +1,14 @@
 /**
  * @file confirm/cancel prompt: native dialog with two Button atoms.
  */
+"use client";
 
-import type { ReactElement } from "react";
+import {
+  useLayoutEffect,
+  useRef,
+  type ReactElement,
+  type SyntheticEvent,
+} from "react";
 import { Button } from "../atoms/Button";
 
 /**
@@ -18,9 +24,42 @@ export function DecisionDialog(props: {
   cancelLabel: string;
   onConfirm: () => void;
   onCancel: () => void;
+  onDismiss?: () => void;
 }): ReactElement {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (dialog === null) {
+      return;
+    }
+    if (props.open) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+      dialog.querySelector<HTMLButtonElement>(".button--primary")?.focus();
+      return;
+    }
+    if (dialog.open) {
+      dialog.close();
+    }
+  }, [props.open]);
+
+  const handleDialogCancel = (
+    event: SyntheticEvent<HTMLDialogElement>,
+  ): void => {
+    event.preventDefault();
+    if (props.onDismiss !== undefined) {
+      props.onDismiss();
+    }
+  };
+
   return (
-    <dialog className="calculator-prompt" open={props.open}>
+    <dialog
+      ref={dialogRef}
+      className="calculator-prompt"
+      onCancel={handleDialogCancel}
+    >
       <div className="calculator-prompt__panel">
         <h2 className="calculator-prompt__title">{props.title}</h2>
         <p className="calculator-prompt__body">{props.body}</p>

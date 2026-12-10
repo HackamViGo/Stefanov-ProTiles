@@ -190,7 +190,7 @@ describe("calculator v2 molecules — chrome", () => {
     expect(html).toContain("calculator-prompt");
     expect(html).toContain("button--primary");
     expect(html).toContain("button--secondary");
-    expect(html).toContain('open=""');
+    expect(html).toContain("<dialog");
   });
 
   // spec: C6-1

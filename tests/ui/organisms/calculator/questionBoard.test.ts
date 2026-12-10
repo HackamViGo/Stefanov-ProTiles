@@ -189,7 +189,7 @@ describe("QuestionBoard prompt and quantity", () => {
     });
     expect(html).toContain("calculator-prompt");
     expect(html).toContain(step.prompt?.titleBg ?? "");
-    expect(html).toContain('open=""');
+    expect(html).toContain("<dialog");
   });
 
   // spec: C4.5-1

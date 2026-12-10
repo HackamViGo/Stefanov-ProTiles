@@ -154,23 +154,10 @@ export function effectiveCatalogUnitMinor(input: {
   return priced.amountMinor - basePriced.amountMinor;
 }
 
-/**
- * Builds a follow-up inspection line when area is missing (SPEC C5-1).
- *
- * @param input - Option, label and display labels.
- * @returns Badge row when `quantityFrom: "area"` cannot resolve a multiplier.
- */
-export function missingAreaInspectionLine(input: {
-  option: BranchOption;
+function inspectionRequiredSummaryLine(input: {
   label: string;
   labels: PricingDisplayLabels;
-}): SummaryLine | undefined {
-  if (input.option.quantityFrom !== "area") {
-    return undefined;
-  }
-  if (input.option.catalogCode === undefined) {
-    return undefined;
-  }
+}): SummaryLine {
   return {
     label: input.label,
     badge: {
@@ -179,6 +166,42 @@ export function missingAreaInspectionLine(input: {
     },
     countsTowardTotal: false,
   };
+}
+
+/**
+ * Builds a follow-up inspection line when area is missing (SPEC C5-1).
+ *
+ * @param input - Option, label and display labels.
+ * @returns Badge row when a priced row cannot resolve a multiplier.
+ */
+export function missingAreaInspectionLine(input: {
+  option: BranchOption;
+  label: string;
+  labels: PricingDisplayLabels;
+  item?: CatalogItem;
+}): SummaryLine | undefined {
+  if (input.option.catalogCode === undefined) {
+    return undefined;
+  }
+  if (input.option.kind === "quantity") {
+    return undefined;
+  }
+  if (input.option.quantityFrom === "area") {
+    return inspectionRequiredSummaryLine(input);
+  }
+  if (input.item === undefined) {
+    return undefined;
+  }
+  if (
+    input.option.quantityFrom === undefined &&
+    (input.item.unit === "m2" || input.item.unit === "linear_m")
+  ) {
+    return inspectionRequiredSummaryLine(input);
+  }
+  if (input.option.quantityFrom !== undefined) {
+    return inspectionRequiredSummaryLine(input);
+  }
+  return undefined;
 }
 
 function multiplierForUnitWithoutQuantitySource(input: {
@@ -323,6 +346,7 @@ export function materializeLine(input: {
   if (multiplier <= 0) {
     return missingAreaInspectionLine({
       option: input.option,
+      item: input.item,
       label,
       labels: input.labels,
     });
@@ -625,19 +649,20 @@ export function collectStepLines(input: {
   labels: PricingDisplayLabels;
 }): SummaryLine[] {
   const measures = input.measures ?? input.answers.measures;
-  if (input.answers.escapeId !== undefined) {
-    const escape = input.step.escape;
-    if (
-      escape !== undefined &&
-      escape.id === input.answers.escapeId &&
-      escape.effect === "add_inspection_line"
-    ) {
-      return [inspectionEscapeLine(escape, input.labels)];
-    }
-    return [];
-  }
+  const escape = input.step.escape;
+  const escapeActive =
+    input.answers.escapeId !== undefined &&
+    escape !== undefined &&
+    escape.id === input.answers.escapeId;
 
   const lines = catalogLinesForStep({ ...input, measures });
+  if (
+    escapeActive &&
+    escape.effect === "add_inspection_line" &&
+    lines.length === 0
+  ) {
+    return [inspectionEscapeLine(escape, input.labels)];
+  }
   const promptLine = promptInspectionLine({ ...input, measures });
   if (promptLine !== undefined) {
     lines.push(promptLine);

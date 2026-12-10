@@ -32,11 +32,15 @@ export function useQuestionBoardHandlers(
   const handlePromptCancel = useCallback(() => {
     handlePromptAnswer("no");
   }, [handlePromptAnswer]);
+  const handlePromptDismiss = useCallback(() => {
+    core.setOpenPrompt(null);
+  }, [core]);
   return {
     ...selection,
     ...navigation,
     handlePromptConfirm,
     handlePromptCancel,
+    handlePromptDismiss,
     tryContinue: commit.tryContinue,
   };
 }

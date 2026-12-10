@@ -16,10 +16,6 @@ import type {
   StepAnswers,
 } from "./types";
 
-function freshStepAnswers(): StepAnswers {
-  return { selected: {}, quantities: {}, measures: {} };
-}
-
 /**
  * Whether any watched quantity option is positive (SPEC C4.1-10).
  *
@@ -651,7 +647,7 @@ export function cleanQuantities(
  *
  * @param escape - Escape definition from the step.
  * @param prev - Previous answers.
- * @returns Answers with escape id set and selections cleared.
+ * @returns Answers with escape id set; prior picks and quantities unchanged.
  */
 export function applyEscape(
   escape: BranchEscape,
@@ -661,7 +657,7 @@ export function applyEscape(
     return prev;
   }
   return {
-    ...freshStepAnswers(),
+    ...prev,
     escapeId: escape.id,
   };
 }

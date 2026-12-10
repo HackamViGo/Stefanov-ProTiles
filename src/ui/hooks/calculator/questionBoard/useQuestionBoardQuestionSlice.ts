@@ -50,6 +50,7 @@ export function useQuestionBoardQuestionSlice(
         onContinue: handlers.tryContinue,
         onPromptConfirm: handlers.handlePromptConfirm,
         onPromptCancel: handlers.handlePromptCancel,
+        onPromptDismiss: handlers.handlePromptDismiss,
       }),
     [
       branch,
@@ -72,6 +73,7 @@ export function useQuestionBoardQuestionSlice(
       handlers.tryContinue,
       handlers.handlePromptConfirm,
       handlers.handlePromptCancel,
+      handlers.handlePromptDismiss,
     ],
   );
 }

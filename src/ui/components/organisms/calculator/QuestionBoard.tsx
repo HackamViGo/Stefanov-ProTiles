@@ -9,6 +9,7 @@ import {
   questionBoardProgressAnnounce,
   type QuestionBoardSlice,
 } from "@/contracts/calculator/questionBoardViewModel";
+import { useQuestionBoardStepA11y } from "@/ui/hooks/calculator/questionBoard/useQuestionBoardStepA11y";
 import { Button } from "../../atoms/Button";
 import { StepTitle } from "../../atoms/StepTitle";
 import { DecisionDialog } from "../../molecules/DecisionDialog";
@@ -159,18 +160,24 @@ function QuestionBoardGroup(props: {
  * @returns Step column markup, or null when hidden.
  */
 export function QuestionBoard(props: QuestionBoardProps): ReactElement | null {
+  const announce = questionBoardProgressAnnounce(props);
+  const { stepRef, liveRef } = useQuestionBoardStepA11y({
+    progressCurrent: props.progress.current,
+    questionBg: props.questionBg,
+    announce,
+  });
   if (!props.show) {
     return null;
   }
-  const announce = questionBoardProgressAnnounce(props);
 
   return (
-    <section className="calculator-step" aria-label={announce}>
+    <section ref={stepRef} className="calculator-step" aria-label={announce}>
+      <span ref={liveRef} className="sr-only" aria-live="polite" />
       <ProgressBar
         current={props.progress.current}
         total={props.progress.total}
       />
-      <StepTitle>{props.questionBg}</StepTitle>
+      <StepTitle tabIndex={-1}>{props.questionBg}</StepTitle>
       {props.hintBg !== undefined ? (
         <p className="calculator-step__hint">{props.hintBg}</p>
       ) : null}
@@ -205,6 +212,7 @@ export function QuestionBoard(props: QuestionBoardProps): ReactElement | null {
           cancelLabel={props.promptDialog.cancelLabel}
           onConfirm={props.promptDialog.onConfirm}
           onCancel={props.promptDialog.onCancel}
+          onDismiss={props.promptDialog.onDismiss}
         />
       ) : null}
     </section>
