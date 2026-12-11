@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   agentRules: false,
   poweredByHeader: false,
+  // WHY: the owner opens the dev server from his phone on the home Wi-Fi
+  // (http://192.168.68.x:3000); dev only, production ignores it.
+  allowedDevOrigins: ["192.168.68.*"],
   async redirects() {
     return await Promise.resolve([
       { source: "/home", destination: "/", permanent: true },
