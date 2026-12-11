@@ -1,6 +1,5 @@
 /**
- * @file tel, mailto, and Gmail URLs and the masked phone for public contact
- * channels (K2-4, K2-5, C13-2).
+ * @file contact links and phone formats (K2-4, K2-5, C13-2).
  */
 
 /**

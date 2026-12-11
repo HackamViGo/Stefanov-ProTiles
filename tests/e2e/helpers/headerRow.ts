@@ -2,13 +2,29 @@
 
 import { expect, type Locator, type Page } from "@playwright/test";
 
-export type Box = { x: number; y: number; width: number; height: number };
+/** A bounding box in CSS px, as Playwright reports it. */
+export type Box = {
+  /** Left edge. */
+  x: number;
+  /** Top edge. */
+  y: number;
+  /** Width. */
+  width: number;
+  /** Height. */
+  height: number;
+};
 
+/** The boxes of the mobile header row, left to right. */
 export type HeaderRow = {
+  /** The ☰ menu button. */
   toggle: Box;
+  /** The logo mark. */
   mark: Box;
+  /** The brand name, or null when it is hidden below 360 px. */
   name: Box | null;
+  /** The round handset link. */
   handset: Box;
+  /** The „Заяви оглед“ button. */
   cta: Box;
 };
 
@@ -24,6 +40,7 @@ async function boxOf(locator: Locator, what: string): Promise<Box> {
  *
  * @param page - Page already on a route with the header.
  * @param withName - Whether the brand name must be visible (false: must be hidden).
+ * @returns The boxes of ☰, logo mark, name (null when hidden), handset and CTA.
  */
 export async function readHeaderRow(
   page: Page,
@@ -74,6 +91,7 @@ function intersects(a: Box, b: Box): boolean {
  * @param boxes - Boxes that must share a row and not intersect.
  * @param width - Viewport width in px.
  * @param cta - The CTA box.
+ * @throws {Error} When no boxes are given or a box is missing.
  */
 export function expectRow(boxes: Box[], width: number, cta: Box): void {
   const first = boxes[0];

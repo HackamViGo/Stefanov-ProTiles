@@ -7,8 +7,11 @@ import type { ThemeChoice } from "./themeChoice";
 
 /** Theme menu copy shared by the footer and the mobile drawer (C13-4). */
 export type SiteThemeMenuCopy = {
+  /** Accessible name of the theme trigger („Тема“). */
   menuLabel: string;
+  /** Accessible name of the open choice list. */
   choiceLabel: string;
+  /** The three choices with their Bulgarian labels. */
   options: { id: ThemeChoice; label: string }[];
 };
 
