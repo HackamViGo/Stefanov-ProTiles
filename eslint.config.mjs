@@ -344,7 +344,7 @@ export default defineConfig([
   globalIgnores([
     // WHY: agent runtime tree.
     ".agent/**",
-    // WHY: vendored Superpowers skills 7.0.2, kept identical to upstream (ADR-0026).
+    // WHY: vendored Superpowers skills 7.0.2, identical to upstream but one line (ADR-0026, ADR-0030).
     ".claude/skills/**",
     // The project's own frontend skill is linted (its blueprint block below).
     "!.claude/skills/frontend/**",

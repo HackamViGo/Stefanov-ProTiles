@@ -16,48 +16,29 @@ owner-attended session with `ALLOW_GATE_EDIT=1`.
   (port `stop-check.mjs`; on failure, block the stop and show the first 30
   lines). Update `gates.md`.
 
-## 2. Translator writes specs in the main checkout
+## 2. Translator writes specs in the main checkout — replaced by ADR-0030
 
-- Now: the translator creates a worktree and commits there. A new worktree has
-  no `node_modules`, so the commit hook (`check:commit`) always fails and the
-  spec stays uncommitted in a folder the lead does not know.
-- Fix (owner's proposal): no worktree, no branch, no commit. The translator
-  writes the spec into `/home/agents/audit-clone/docs/superpowers/specs/` and
-  tells the owner the path; the lead commits it with an explicit path.
-  Remove the worktree step from `.claude/skills/translator/SKILL.md` and the
-  `translator/` branch merge from `CLAUDE.md`.
+- The translator no longer writes specs; `brainstorming` does.
 
 ## 3. Learning output style — done
 
 - Done 2026-12-11: the owner replaced `Learning` with his own output style
   (`~/.claude/output-styles/insight-proactive.md`). No repo change.
 
-## 4. One design skill, not two
+## 4. One design skill, not two — done (ADR-0030)
 
-- Now: `translator` and `brainstorming` do the same job (question the owner,
-  play back, write a spec). The lead uses `brainstorming`, the owner's session
-  uses `translator`; two formats, two rule sets.
-- Fix: `translator` is the project's brainstorming. `CLAUDE.md`: where a skill
-  names `brainstorming`, use `translator`. Disable `brainstorming` in
-  settings (`skillOverrides`; check that it works for a project skill).
-  Add to `translator` what only `brainstorming` has: the builder check
-  (a subagent reads the spec with the vendored
-  `.claude/skills/brainstorming/builder-check-prompt.md`) and an "Approaches"
-  line decided by the lead, not asked of the owner. Auto-invocation stays on
-  (the owner's choice: if an agent starts it, the agent did not understand).
+- `brainstorming` writes the spec and reads `translator`, now a reference
+  skill with a decision tree into the split owner profile.
 
 ## 5. Default model Sonnet — no change
 
 - Intentional (owner, 2026-12-11). No change.
 
-## 6. Synced engineering skills still load
+## 6. Synced engineering skills — done
 
-- Now: `~/.claude/settings.json` has `"engineering@synced": false`, yet this
-  session still lists `engineering:debug`, `engineering:code-review`,
-  `engineering:architecture`, … and `anthropic-skills:*`. They overlap
-  `systematic-debugging`, `requesting-code-review` and the ADR format.
-- Fix: find the switch that really hides them (plugin id or
-  `skillOverrides` per skill) and verify in a new session.
+- Cause: claude.ai sync was turned off (`syncClaudeAiSkills: false`) after
+  its last round, so the local copies in `~/.claude/plugins/synced/` were
+  never removed. Deleted locally on 2026-12-11 (owner's decision).
 
 ## 7. `.cursor/` moves into `.claude/` — done (ADR-0028)
 

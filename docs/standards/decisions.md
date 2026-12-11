@@ -51,6 +51,8 @@ ADR index (`docs/adrs/`):
   Cursor is removed; agent tooling lives in `.claude/`.
 - [ADR-0029](../adrs/ADR-0029-repo-scout-read-only-shell.md): `repo-scout`
   may run read-only shell commands.
+- [ADR-0030](../adrs/ADR-0030-translator-is-a-reference-for-brainstorming.md):
+  `translator` is a reference skill that `brainstorming` reads.
 
 Deprecated (historical only):
 [docs/adrs/archive/](../adrs/archive/). Do not use as sources of

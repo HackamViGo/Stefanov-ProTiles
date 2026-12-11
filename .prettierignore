@@ -33,7 +33,7 @@ public
 # WHY: specs and plans written by the Superpowers skills (ADR-0026).
 docs/superpowers
 
-# WHY: vendored Superpowers skills 7.0.2, kept byte-identical to upstream (ADR-0026).
+# WHY: vendored Superpowers skills 7.0.2, identical to upstream but one line (ADR-0026, ADR-0030).
 .claude/skills/*
 # The project's own frontend skill is formatted like the rest of the repo.
 !.claude/skills/frontend

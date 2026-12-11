@@ -8,7 +8,7 @@ table says so, always with a default.
 # <Topic> — design
 
 Approved by the owner: YYYY-MM-DD
-Source: translator session, owner's words: "<his key line, Bulgarian>"
+Source: brainstorming with the owner, his words: "<his key line, Bulgarian>"
 
 ## Task
 1. Page: `<slug>`
