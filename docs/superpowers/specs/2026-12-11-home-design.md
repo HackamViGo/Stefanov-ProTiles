@@ -8,10 +8,11 @@ marked elements on `<home>` and numbered them; his words: "Запиши всич
 
 ## Task
 
-1. Page: `<home>` (`/`); the header is shared by every page.
-2. Where: header, hero, services grid, process section, final CTA block.
-3. Viewport: both, mobile first (`PLAN.md`). Mobile placement of the header
-   phone is still open (see Open).
+1. Page: `<home>` (`/`) only. The header and the mobile menu are on every
+   page; they live in [the site header draft](2026-12-11-site-header-design.md).
+2. Where: hero, trust strip, services grid, process section, final CTA
+   block, testimonials, projects section.
+3. Viewport: both, mobile first (`PLAN.md`).
 4. Type: behaviour change, layout, copy.
 5. Now: see each item below.
 6. Target: the tables below.
@@ -24,18 +25,17 @@ marked elements on `<home>` and numbered them; his words: "Запиши всич
     See "Replaces".
 12. Copy: the owner gave drafts or directions; the agent polishes the
     Bulgarian and he approves it once.
-13. Docs affected: `GLOSSARY.md` if the call button in the header gets a new
-    name; `docs/reference/contacts-spec.md` `K2-4` (the call button is reused);
-    `content/home/home-hero.json`, `content/services/services.json`,
-    `content/site/navigation.json`.
+13. Docs affected: `content/home/home-hero.json`,
+    `content/home/trust-points.json`, `content/home/testimonials.json`,
+    `content/services/services.json`.
 14. Open: see the last section.
 
-## Buttons (owner marks 1–7)
+## Buttons (owner marks 3–7)
+
+Marks 1–2 (header) moved to the site header draft.
 
 | # | Place | Now | Target | Link |
 |---|---|---|---|---|
-| 1 | Header, primary | „Заяви оглед“ → `/contacts` | unchanged | `/contacts` |
-| 2 | Header, theme icon spot | `ThemeMenu` icon | the masked phone `+359 89X XXX XXX`; a click does what the call `ContactButton` does on `<contacts>` (`K2-4`: `tel:` on mobile, number bubble on desktop). The `ThemeMenu` moves elsewhere (open) | call |
 | 3 | Hero, primary | „Заяви оглед ↗“ → `/contacts` | „Виж услугите“ | `/services` |
 | 4 | Hero, secondary | „Виж услугите“ → `/services` | „Виж проектите ни“ | `/projects` |
 | 5 | Process section | „Повече за нас ↗“ | unchanged | `/about-us` |
@@ -46,15 +46,13 @@ marked elements on `<home>` and numbered them; his words: "Запиши всич
 
 | Place | 2026-12-08 | 2026-12-11 (holds) |
 |---|---|---|
-| Header | „Изчисли цена“ → `/calculator` (on calculator pages „Виж цените“) | „Заяви оглед“ → `/contacts`, plus the masked phone |
 | Hero, primary | „Заяви оглед“ → `/contacts` | „Виж услугите“ → `/services` |
 | Hero, secondary | „Виж проектите“ → `/projects` | „Виж проектите ни“ → `/projects` |
 | Final CTA, primary | „Виж колко ще струва“ → `/calculator` | „Изчисли“ → `/calculator` |
 | Final CTA, secondary | „Виж цените“ → `/price-list` | same |
 
-Still valid from 2026-12-08 unless he says otherwise: on calculator subpages
-the header is hidden on mobile and stays on desktop; the order at the bottom
-is final CTA → projects → testimonials.
+Still valid from 2026-12-08 unless he says otherwise: the order at the
+bottom is final CTA → projects → testimonials.
 
 ## Trust strip (owner marks 1–6, third round)
 
@@ -156,8 +154,6 @@ them when he reaches those parts.
   `/projects`.
 - Animations: three kinds (heading slide-up, gold underline, button shine),
   combined differently per section; light and cheap.
-- Mobile menu: the ☰ button left of the logo. It peeks twice only, at about
-  15 s and 45 s, and only while the user scrolls.
 
 ## Found by the lead (not marked by the owner)
 
@@ -169,14 +165,9 @@ them when he reaches those parts.
 
 Each item has the lead's default.
 
-- **Theme icon:** where it moves. Default: the footer.
-- **Header button on calculator pages:** on 2026-12-08 it was „Виж цените“
-  there. Default: „Заяви оглед“ on every page, as marked on 2026-12-11.
 - **Step icons:** which icon per step. Lead's call ("Иконка ако не се
   подразбира").
 - **Process photo:** which of the owner's photos replaces the stock one.
-- **Phone on mobile:** the header on mobile has no room for the full masked
-  number. Default: a handset icon only, same behaviour.
 - **Section lead (8):** the new text. Default: the agent drafts three, he
   picks.
 - **Shared texts:** marks 8–12 also change `<services>`. Default: one text
@@ -186,4 +177,5 @@ Each item has the lead's default.
   of 2026-12-08). Default: hidden on production builds, shown on dev and
   preview.
 - **The owner's list continues** ("После ще довърша"): the projects section
-  and the footer are not reviewed yet.
+  is not reviewed yet. The footer is on every page; when he reviews it, it
+  goes to the site header draft or a footer draft, not here.
