@@ -72,8 +72,8 @@ Marks 1–2 (header) moved to the site header draft.
 | 3 | Hero, primary | „Заяви оглед ↗“ → `/contacts` | „Виж услугите“ | `/services` |
 | 4 | Hero, secondary | „Виж услугите“ → `/services` | „Виж проектите ни“ | `/projects` |
 | 5 | Process section | „Повече за нас ↗“ | unchanged | `/about-us` |
-| 6 | Final CTA, primary | „Виж цените“ → `/price-list` | „Изчисли“ | `/calculator` |
-| 7 | Final CTA, secondary | „Свържете се с нас ↗“ → `/contacts` | „Виж цените“ | `/price-list` |
+| 6 | Final CTA, primary | „Виж цените“ → `/price-list` | „Изчислете сега“ (owner, later the same day; replaces „Изчисли“, which was the informal „ти“ form) | `/calculator` |
+| 7 | Final CTA, secondary | „Свържете се с нас ↗“ → `/contacts` | „Свържете се с нас“ (owner, later the same day; REOPENS the earlier mark „Виж цените“, so `/price-list` is no longer linked from the home body, only from the navigation) | `/contacts` |
 
 ### Replaces (decision of 2026-12-08)
 
@@ -81,8 +81,8 @@ Marks 1–2 (header) moved to the site header draft.
 |---|---|---|
 | Hero, primary | „Заяви оглед“ → `/contacts` | „Виж услугите“ → `/services` |
 | Hero, secondary | „Виж проектите“ → `/projects` | „Виж проектите ни“ → `/projects` |
-| Final CTA, primary | „Виж колко ще струва“ → `/calculator` | „Изчисли“ → `/calculator` |
-| Final CTA, secondary | „Виж цените“ → `/price-list` | same |
+| Final CTA, primary | „Виж колко ще струва“ → `/calculator` | „Изчислете сега“ → `/calculator` |
+| Final CTA, secondary | „Виж цените“ → `/price-list` | „Свържете се с нас“ → `/contacts` |
 
 Still valid from 2026-12-08 unless he says otherwise: the order at the
 bottom is final CTA → projects → testimonials.
@@ -104,6 +104,16 @@ answers that.
 | 01 | „Фокус върху детайла“ / „Планиране на разкроя и прецизно изпълнение.“ | „10+ години опит“ | „Под всяка плочка има история.“ / „Ние сме прочели повечето.“ |
 | 02 | „Ясен работен процес“ / „Оглед, подготовка, облицовка и финален контрол.“ | „Опит и практика в Германия“ | „Казват, че лошите навици остават.“ / „Нашият – вече не можем на око.“ |
 | 03 | „Локално обслужване“ / „За обекти във Варна и региона.“ | „Прецизност в детайла“ | „Звучи като реклама за Вас.“ / „Просто „лоши“ навици за нас.“ |
+
+## Final CTA block (owner, 2026-12-11, direction)
+
+- Heading, a question to a visitor who is unsure: „Имате идея и желание, но
+  не знаете дали е моментът и колко ще струва?“ (his words; only the
+  grammar of „моментът“ fixed).
+- Buttons: „Изчислете сега“ → `/calculator` and „Свържете се с нас“ →
+  `/contacts`. Larger than today; on mobile one above the other.
+- The small label above and any line under the heading: not decided; default
+  keep the label as is, no extra line.
 
 ## Copy review before planning
 
@@ -219,7 +229,6 @@ Each item has the lead's default.
 - **Process photo:** which of the owner's photos replaces the stock one.
 - **Shared texts:** marks 8–12 also change `<services>`. Default: one text
   for both pages.
-- **„Изчисли“ (6):** the exact label. Default: as he wrote it.
 - **Testimonials in production:** hidden until real quotes exist (decision
   of 2026-12-08). Default: hidden on production builds, shown on dev and
   preview.
