@@ -59,15 +59,21 @@ test.describe("mobile nav hydration", () => {
     await expect(page.locator(".mobile-nav-drawer--open")).toHaveCount(0);
   });
 
+  // spec: C13-6
   test("opens during peek hint and navigates from a drawer link", async ({
     page,
   }) => {
+    await page.clock.install();
     await page.goto("/");
     await page.evaluate(() => {
       window.sessionStorage.clear();
     });
     await page.reload();
-    await page.waitForTimeout(1200);
+    await expect(
+      page.getByRole("button", { name: "Отвори меню" }),
+    ).toBeVisible();
+    await page.clock.runFor(5100);
+    await expect(page.locator(".mobile-nav-drawer--peek")).toHaveCount(1);
     await page.getByRole("button", { name: "Отвори меню" }).click();
     await expect(page.locator(".mobile-nav-drawer--open")).toBeVisible();
     await expect(page.locator(".mobile-nav-drawer--peek")).toHaveCount(0);

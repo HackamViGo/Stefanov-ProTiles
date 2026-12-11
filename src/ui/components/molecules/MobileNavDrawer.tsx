@@ -29,7 +29,7 @@ export function MobileNavDrawer(props: {
 }): ReactElement {
   const edgeRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
-  const peeking = useMobileNavPeekHint(props.peekEnabled && !props.open);
+  const peeking = useMobileNavPeekHint(props.peekEnabled, props.open);
 
   useMobileNavEdgeGesture({
     enabled: props.peekEnabled,

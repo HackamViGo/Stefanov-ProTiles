@@ -1,6 +1,6 @@
 /** @file site header call pill and handset (C13-1..C13-3). */
 
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 import { stubCoarsePointer } from "./helpers/coarsePointer";
 import { expectRow, readHeaderRow } from "./helpers/headerRow";
 
@@ -148,5 +148,84 @@ test.describe("site header mobile row", () => {
     await toggle.click();
     await expect(page.locator(".mobile-nav-drawer--open")).toBeVisible();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  });
+});
+
+// WHY: CSS animations ignore the fake clock, so the animation is paused at
+// 800 ms (inside the 35%-65% hold of the 1.6 s keyframes) and measured.
+async function measurePeekHold(drawer: Locator): Promise<number> {
+  return drawer.evaluate((el) => {
+    const animation = el.getAnimations()[0];
+    if (animation === undefined) throw new Error("peek has no animation");
+    animation.pause();
+    animation.currentTime = 800;
+    const m41 = new DOMMatrix(getComputedStyle(el).transform).m41;
+    return el.getBoundingClientRect().width + m41;
+  });
+}
+
+test.describe("site header drawer peek", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  const PEEK = ".mobile-nav-drawer--peek";
+
+  test.beforeEach(async ({ page }) => {
+    await page.clock.install();
+    await page.goto("/");
+    await expect(
+      page.getByRole("button", { name: "Отвори меню" }),
+    ).toBeVisible();
+  });
+
+  // spec: C13-6
+  test("peeks after 5 s by 6-7% of the screen width", async ({ page }) => {
+    await page.clock.runFor(4500);
+    await expect(page.locator(PEEK)).toHaveCount(0);
+    await page.clock.runFor(600);
+    await expect(page.locator(PEEK)).toHaveCount(1);
+    const visible = await measurePeekHold(page.locator(PEEK));
+    expect(visible).toBeGreaterThanOrEqual(0.06 * 390);
+    expect(visible).toBeLessThanOrEqual(0.07 * 390);
+  });
+
+  // spec: C13-6
+  test("does not peek again after navigating with a drawer link", async ({
+    page,
+  }) => {
+    await page.clock.runFor(5100);
+    await expect(page.locator(PEEK)).toHaveCount(1);
+    await page.clock.runFor(2000);
+    await expect(page.locator(PEEK)).toHaveCount(0);
+    await page.getByRole("button", { name: "Отвори меню" }).click();
+    // WHY: the drawer slide is a CSS transition the fake clock does not drive.
+    const link = page.locator(".site-nav--mobile a[href='/services']");
+    await expect(link).toBeInViewport({ ratio: 1 });
+    await link.click();
+    await expect(page).toHaveURL(/\/services/);
+    await page.clock.runFor(10_000);
+    await expect(page.locator(PEEK)).toHaveCount(0);
+  });
+
+  // spec: C13-6
+  test("does not peek with reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    await expect(
+      page.getByRole("button", { name: "Отвори меню" }),
+    ).toBeVisible();
+    await page.clock.runFor(10_000);
+    await expect(page.locator(PEEK)).toHaveCount(0);
+  });
+
+  // spec: C13-6
+  test("does not peek after the drawer was opened once", async ({ page }) => {
+    await page.clock.runFor(2000);
+    await page.getByRole("button", { name: "Отвори меню" }).click();
+    await expect(page.locator(".mobile-nav-drawer--open")).toBeVisible();
+    await page.clock.runFor(1000);
+    await page.locator(".mobile-nav-backdrop").click();
+    await expect(page.locator(".mobile-nav-drawer--open")).toHaveCount(0);
+    await page.clock.runFor(12_000);
+    await expect(page.locator(PEEK)).toHaveCount(0);
   });
 });
