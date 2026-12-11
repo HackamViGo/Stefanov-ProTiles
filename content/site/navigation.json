@@ -9,5 +9,6 @@
     { "href": "/contacts", "label": "Контакти" }
   ],
   "contactLabel": "Заяви оглед",
-  "contactHref": "/contacts"
+  "contactHref": "/contacts",
+  "callLabel": "Обадете се"
 }

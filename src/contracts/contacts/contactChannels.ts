@@ -1,5 +1,6 @@
 /**
- * @file tel, mailto, and Gmail URLs for public contact channels (K2-4, K2-5).
+ * @file tel, mailto, and Gmail URLs and the masked phone for public contact
+ * channels (K2-4, K2-5, C13-2).
  */
 
 /**
@@ -62,6 +63,24 @@ export function formatDisplayPhone(phone: string): string {
     return `${digits.slice(0, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`;
   }
   return phone.trim();
+}
+
+/**
+ * Masks a Bulgarian mobile for the header call pill (C13-2).
+ *
+ * @param phone - Raw phone from env.
+ * @returns Masked label such as `+359 89X XXX XXX`.
+ * @throws {Error} When the phone is not a Bulgarian mobile number.
+ */
+export function formatMaskedPhone(phone: string): string {
+  const e164 = toE164Phone(phone);
+  const national = e164?.startsWith("+359") === true ? e164.slice(4) : "";
+  if (!/^\d{9}$/.test(national)) {
+    throw new Error(
+      `formatMaskedPhone: expected a Bulgarian mobile number, got "${phone}"`,
+    );
+  }
+  return `+359 ${national.slice(0, 2)}X XXX XXX`;
 }
 
 /**

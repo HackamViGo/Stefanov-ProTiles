@@ -2,9 +2,14 @@
  * @file header and footer props for the app shell.
  */
 
-import type { SiteChromeViewModel } from "../../contracts/site/siteChrome";
+import { formatMaskedPhone } from "../../contracts/contacts/contactChannels";
+import type {
+  SiteChromeViewModel,
+  SiteThemeMenuCopy,
+} from "../../contracts/site/siteChrome";
 import { formatFooterYear } from "./mapCatalogItems";
 import { readContentJson } from "../shared/readContentJson";
+import { readPublicContactInfo } from "../shared/readPublicContact";
 import { parseChromeUi } from "./parseChromeUi";
 import { parseFooterData, parseNavigationData } from "./parseNavigation";
 import { parseSiteMeta } from "./parseSiteMeta";
@@ -12,7 +17,8 @@ import { parseSiteMeta } from "./parseSiteMeta";
 /**
  * Loads navigation, footer, and chrome UI labels for every route.
  * {@link readContentJson} {@link parseNavigationData} {@link parseFooterData}
- * {@link formatFooterYear}
+ * {@link formatFooterYear} {@link readPublicContactInfo}
+ * {@link formatMaskedPhone}
  *
  * @returns Header and footer props for the site shell.
  */
@@ -25,6 +31,16 @@ export function loadSiteChrome(): SiteChromeViewModel {
   const { brandLockup } = parseSiteMeta(
     readContentJson("content/site/site-meta.json"),
   );
+  const { phone } = readPublicContactInfo();
+  const theme: SiteThemeMenuCopy = {
+    menuLabel: ui.themeMenuLabel,
+    choiceLabel: ui.themeChoiceLabel,
+    options: [
+      { id: "light" as const, label: ui.themeOptions.light },
+      { id: "dark" as const, label: ui.themeOptions.dark },
+      { id: "system" as const, label: ui.themeOptions.system },
+    ],
+  };
   return {
     header: {
       brandLockup,
@@ -36,15 +52,15 @@ export function loadSiteChrome(): SiteChromeViewModel {
       mobileNavLabel: ui.mobileNavLabel,
       brandOpenMenu: ui.brandOpenMenu,
       brandCloseMenu: ui.brandCloseMenu,
-      theme: {
-        menuLabel: ui.themeMenuLabel,
-        choiceLabel: ui.themeChoiceLabel,
-        options: [
-          { id: "light" as const, label: ui.themeOptions.light },
-          { id: "dark" as const, label: ui.themeOptions.dark },
-          { id: "system" as const, label: ui.themeOptions.system },
-        ],
-      },
+      call:
+        phone === null
+          ? null
+          : {
+              phone,
+              maskedLabel: formatMaskedPhone(phone),
+              label: navigation.callLabel,
+            },
+      theme,
     },
     footer: {
       brandLockup,
@@ -52,6 +68,7 @@ export function loadSiteChrome(): SiteChromeViewModel {
       links: navigation.links,
       year: formatFooterYear(footer.companyName),
       navLabel: ui.footerNavLabel,
+      theme,
     },
   };
 }

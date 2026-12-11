@@ -5,7 +5,7 @@
 import type { ContactsPageViewModel } from "../../contracts/contacts/contactsPage";
 import { readContentJson } from "../shared/readContentJson";
 import { parsePagesData } from "../shared/parsePagesData";
-import { readPublicContactInfo } from "./readPublicContact";
+import { readPublicContactInfo } from "../shared/readPublicContact";
 import { parseContactsJson } from "./parseContactsJson";
 
 /**

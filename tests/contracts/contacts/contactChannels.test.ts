@@ -9,6 +9,7 @@ import {
   buildTelHrefFromPhone,
   buildTelUrl,
   formatDisplayPhone,
+  formatMaskedPhone,
   toE164Phone,
 } from "@/contracts/contacts/contactChannels";
 
@@ -38,5 +39,16 @@ describe("contactChannels", () => {
     expect(buildGmailComposeUrl(email)).toBe(
       "https://mail.google.com/mail/?view=cm&fs=1&to=owner%40example.com",
     );
+  });
+
+  // spec: C13-2
+  it("masks all but the first two national digits", () => {
+    expect(formatMaskedPhone("0894235435")).toBe("+359 89X XXX XXX");
+    expect(formatMaskedPhone("+359 894 235 435")).toBe("+359 89X XXX XXX");
+  });
+
+  // spec: C13-2
+  it("throws on a phone that is not a Bulgarian mobile number", () => {
+    expect(() => formatMaskedPhone("12")).toThrow(/12/);
   });
 });

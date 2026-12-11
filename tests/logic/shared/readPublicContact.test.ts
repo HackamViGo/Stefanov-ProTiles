@@ -3,7 +3,7 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { readPublicContactInfo } from "@/logic/contacts/readPublicContact";
+import { readPublicContactInfo } from "@/logic/shared/readPublicContact";
 
 describe("readPublicContactInfo", () => {
   // spec: K2-1

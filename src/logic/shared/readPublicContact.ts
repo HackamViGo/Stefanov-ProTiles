@@ -1,9 +1,9 @@
 /**
- * @file public contact phone from environment (K2-1).
+ * @file public contact phone from environment (K2-1, C13-2).
  */
 
 /**
- * Public contact phone shown on the contacts page.
+ * Public contact phone shown on the contacts page and in the site header.
  */
 export type PublicContactInfo = {
   /** Public contact phone or null when unset. */
