@@ -57,8 +57,11 @@ Review order: section by section, top to bottom (owner, 2026-12-11).
   веднъж – “ is plain. The code now sets the whole second line in italic,
   so line 2 is split into a plain part and an italic part.
 - The dash is an en dash (–) with a space on each side.
-- The hero paragraph under the heading is not changed (owner: „Не“ to a
-  rewrite toward tiles and stone).
+- Hero paragraph under the heading (owner, 2026-12-11, final; replaces the
+  earlier „not changed“): „Баня, под, тераса или стълбище – от керамика до
+  естествен камък, във Варна и региона. Ние мислим за основата, Вие – за
+  цвета на фугите.“ „Под“ stands for the interior service, so all four
+  services are named.
 
 ## Buttons (owner marks 3–7)
 
@@ -90,22 +93,31 @@ The strip under the hero, `content/home/trust-points.json`. The numbers
 „01–03“ stay.
 
 Final text, owner 2026-12-11 ("Запиши и това така"). Each text is two
-lines, kept as he wrote them; no further copy review.
+lines; no further copy review. Point 02 line 2 was corrected with his
+approval: a habit is something you do, so „Нашият е, че…“ became „Нашият –
+…“. Point 03 jokes back at point 02, so the order 01 → 02 → 03 is fixed on
+every viewport. The title of 03 sounds like an ad on purpose: its text
+answers that.
 
 | Point | Now (title / text) | Target title | Target text, line 1 / line 2 |
 |---|---|---|---|
 | 01 | „Фокус върху детайла“ / „Планиране на разкроя и прецизно изпълнение.“ | „10+ години опит“ | „Под всяка плочка има история.“ / „Ние сме прочели повечето.“ |
-| 02 | „Ясен работен процес“ / „Оглед, подготовка, облицовка и финален контрол.“ | „Опит и практика в Германия“ | „Казват, че лошите навици остават.“ / „Нашият е, че вече не можем на око.“ |
+| 02 | „Ясен работен процес“ / „Оглед, подготовка, облицовка и финален контрол.“ | „Опит и практика в Германия“ | „Казват, че лошите навици остават.“ / „Нашият – вече не можем на око.“ |
 | 03 | „Локално обслужване“ / „За обекти във Варна и региона.“ | „Прецизност в детайла“ | „Звучи като реклама за Вас.“ / „Просто „лоши“ навици за нас.“ |
 
 ## Copy review before planning
 
 The owner writes most of this copy on the spot ("на прима виста"). All new
 Bulgarian text in this spec (buttons, service card hooks, section lead,
-process steps; the hero heading and trust strip are final) gets one review pass with him **before this
+process steps; the hero heading, hero paragraph and trust strip are final) gets one review pass with him **before this
 draft becomes a plan**: the lead proposes the polished text next to his
 draft, he approves or edits it once. Facts (years of experience, work in
 Germany) stay exactly as he gives them.
+
+Every text keeps the site voice of `content/README.md` ("Voice"): casual
+but professional, never cold or brochure-like. The rule wins over a single
+wording he picks; when his wording breaks it, the lead says so and offers a
+fix (owner, 2026-12-11).
 
 The review also reads every visible text on `<home>` for words meant for the
 builder, not the visitor (like the services lead, mark 8: „…както в
