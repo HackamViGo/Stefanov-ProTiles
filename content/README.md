@@ -36,6 +36,11 @@ Cross-page reads are listed in
   before merge.
 - Parsers throw on missing or empty required fields; match existing key shapes
   when adding fields.
+- **Voice (owner rule, every page):** casual but professional; it closes the
+  distance without being chummy. Never cold, stiff or brochure-like, never
+  over-friendly. One voice across all copy, held as strictly as the capital
+  "Вие / Вашият". This rule wins over a single wording the owner picks: when
+  his wording breaks it, say so and offer a fix.
 
 **Registry:** `project.config.json` → `data` lists the same paths for tooling.
 
