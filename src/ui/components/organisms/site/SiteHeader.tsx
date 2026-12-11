@@ -11,6 +11,7 @@ import { useMobileNavDismiss } from "@/ui/hooks/site/useMobileNavDismiss";
 import { useThemeDocumentSync } from "@/ui/hooks/site/useThemeDocumentSync";
 import { Button } from "../../atoms/Button";
 import { Container } from "../../atoms/Container";
+import { MenuIcon } from "../../atoms/MenuIcon";
 import { NavLink } from "../../atoms/NavLink";
 import { SkipLink } from "../../atoms/SkipLink";
 import { BrandLockup } from "../../molecules/BrandLockup";
@@ -48,6 +49,16 @@ export function SiteHeader(props: SiteChromeViewModel["header"]): ReactElement {
     <header className="site-header">
       <SkipLink>{props.skipToContent}</SkipLink>
       <Container className="header-content">
+        <button
+          type="button"
+          className="header-menu-toggle"
+          aria-label={props.brandOpenMenu}
+          aria-expanded={mobileOpen}
+          aria-controls={mobileMenuId}
+          onClick={openMobile}
+        >
+          <MenuIcon />
+        </button>
         <BrandLockup brand={props.brandLockup} href="/" />
         <nav
           className="site-nav site-nav--desktop"
@@ -95,7 +106,6 @@ export function SiteHeader(props: SiteChromeViewModel["header"]): ReactElement {
         peekEnabled={isMobileHeaderNav}
         menuId={mobileMenuId}
         mobileNavLabel={props.mobileNavLabel}
-        edgeOpenLabel={props.brandOpenMenu}
         links={props.links}
         linkIsActiveAction={linkIsActive}
         themeMenu={

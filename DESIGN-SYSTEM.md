@@ -216,6 +216,7 @@ Site atoms (**exists** unless noted). SPEC §6 calculator atoms marked.
 | **SkipLink**            | `atoms/SkipLink.tsx`            | exists; skip to `#main`                                  |
 | **Panel**               | `atoms/Panel.tsx`               | exists; generic surfaced panel                           |
 | **ThemeMenuIcon**       | `atoms/ThemeMenuIcon.tsx`       | exists; theme menu icons                                 |
+| **MenuIcon**            | `atoms/MenuIcon.tsx`            | exists; three-line icon of the mobile header menu button |
 | **MediaImage**          | `atoms/MediaImage.tsx`          | exists; responsive media wrapper                         |
 | **AboutUsStandardIcon** | `atoms/AboutUsStandardIcon.tsx` | exists; about-us list icons                              |
 | **ProjectGalleryIcon**  | `atoms/ProjectGalleryIcon.tsx`  | exists; project gallery chrome                           |

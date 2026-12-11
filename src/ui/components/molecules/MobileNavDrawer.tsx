@@ -20,7 +20,6 @@ export function MobileNavDrawer(props: {
   peekEnabled: boolean;
   menuId: string;
   mobileNavLabel: string;
-  edgeOpenLabel: string;
   links: NavLinkItem[];
   linkIsActiveAction: (href: string) => boolean;
   themeMenu: ReactNode;
@@ -55,9 +54,8 @@ export function MobileNavDrawer(props: {
         ref={edgeRef}
         type="button"
         className="mobile-nav-edge"
-        aria-label={props.edgeOpenLabel}
-        aria-expanded={props.open}
-        aria-controls={props.menuId}
+        aria-hidden="true"
+        tabIndex={-1}
         onClick={() => {
           if (!props.open) props.onOpenAction();
         }}

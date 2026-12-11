@@ -85,7 +85,7 @@
 }
 
 /* Round handset; final size comes with the scaling task. */
-.header-call--icon {
+.header-call.header-call--icon {
   width: 42px;
   height: 42px;
   min-height: 0;
@@ -96,14 +96,14 @@
   background: var(--color-surface);
 }
 
-.header-call--icon svg {
+.header-call.header-call--icon svg {
   width: 20px;
   height: 20px;
 }
 
 .mobile-nav-edge {
   position: fixed;
-  inset-block: 0;
+  inset-block: var(--header-height) 0;
   inset-inline-start: 0;
   width: clamp(18px, 5vw, 36px);
   z-index: 51;
@@ -200,9 +200,49 @@
   right: auto;
 }
 
+/* Menu button: below 1024 px only, first in the row (C13-3, C13-5). */
+.header-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
 @media (max-width: 1023px) {
-  .header-content {
-    gap: 0.5rem;
+  .site-header {
+    --header-pad: clamp(10px, 10vw - 26px, 14px);
+    --header-gap: clamp(6px, 5vw - 12px, 8px);
+    --header-menu-w: clamp(32px, 20vw - 40px, 40px);
+    --header-handset: clamp(38px, 10vw + 2px, 42px);
+    --header-cta-h: clamp(40px, 5vw + 22px, 42px);
+    --header-cta-pad: clamp(12px, 10vw - 24px, 16px);
+    --header-mark: clamp(34px, 10vw - 2px, 38px);
+  }
+
+  /* Row padding replaces the container inset for the header only. */
+  .site-header .header-content {
+    width: calc(100% - 2 * var(--header-pad));
+    gap: var(--header-gap);
+  }
+
+  .header-menu-toggle {
+    display: inline-flex;
+    width: var(--header-menu-w);
+  }
+
+  .header-actions {
+    gap: var(--header-gap);
+  }
+
+  .header-call.header-call--icon {
+    width: var(--header-handset);
+    height: var(--header-handset);
   }
 
   .header-call.header-call--pill {
@@ -213,9 +253,18 @@
     display: inline-flex;
   }
 
-  .header-actions__cta .button {
-    padding-inline: 0.85rem;
+  .header-actions__cta.button {
+    min-height: var(--header-cta-h);
+    height: var(--header-cta-h);
+    padding: 0 var(--header-cta-pad);
     font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 359px) {
+  .site-header .brand__name {
+    display: none;
   }
 }
 

@@ -48,14 +48,14 @@ test.describe("mobile nav hydration", () => {
 
   test("opens and closes the mobile drawer", async ({ page }) => {
     await page.goto("/");
-    const edge = page.getByRole("button", { name: "Отвори меню" });
-    await expect(edge).toBeVisible();
-    await edge.click();
-    await expect(edge).toHaveAttribute("aria-expanded", "true");
+    const toggle = page.getByRole("button", { name: "Отвори меню" });
+    await expect(toggle).toBeVisible();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await expect(page.locator(".mobile-nav-drawer--open")).toBeVisible();
 
     await page.locator(".mobile-nav-backdrop").click();
-    await expect(edge).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await expect(page.locator(".mobile-nav-drawer--open")).toHaveCount(0);
   });
 

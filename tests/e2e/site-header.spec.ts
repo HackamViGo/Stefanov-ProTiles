@@ -2,6 +2,7 @@
 
 import { expect, test } from "@playwright/test";
 import { stubCoarsePointer } from "./helpers/coarsePointer";
+import { expectRow, readHeaderRow } from "./helpers/headerRow";
 
 // WHY: CI sets NEXT_PUBLIC_CONTACT_PHONE (ADR-0019); a local run without it
 // has no call control to test, so it skips instead of failing.
@@ -88,5 +89,64 @@ test.describe("site header call control on touch and mobile", () => {
     await expect(
       page.locator(".site-header").getByText("+359 89X XXX XXX"),
     ).not.toBeVisible();
+  });
+});
+
+test.describe("site header mobile row", () => {
+  test.skip(
+    !process.env["NEXT_PUBLIC_CONTACT_PHONE"],
+    "needs NEXT_PUBLIC_CONTACT_PHONE in the next start shell (ADR-0019)",
+  );
+
+  for (const width of [360, 375, 400, 768]) {
+    // spec: C13-3
+    test(`row at ${String(width)}px: one line, no overlap, 8px before the buttons`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/");
+      const r = await readHeaderRow(page, true);
+      if (r.name === null) throw new Error("brand name box missing");
+      expectRow([r.toggle, r.mark, r.name, r.handset, r.cta], width, r.cta);
+      expect(r.handset.x - (r.name.x + r.name.width)).toBeGreaterThanOrEqual(8);
+    });
+  }
+
+  // spec: C13-3
+  test("row at 320px: brand name hidden, the rest fit", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto("/");
+    const r = await readHeaderRow(page, false);
+    expectRow([r.toggle, r.mark, r.handset, r.cta], 320, r.cta);
+  });
+
+  for (const [width, toggleW, handsetW] of [
+    [360, 32, 38],
+    [400, 40, 42],
+    [768, 40, 42],
+  ] as const) {
+    // spec: C13-3
+    test(`sizes at ${String(width)}px: menu ${String(toggleW)}, handset ${String(handsetW)}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/");
+      const r = await readHeaderRow(page, true);
+      expect(Math.abs(r.toggle.width - toggleW)).toBeLessThanOrEqual(0.5);
+      expect(Math.abs(r.handset.width - handsetW)).toBeLessThanOrEqual(0.5);
+    });
+  }
+
+  // spec: C13-5
+  test("the menu button opens the drawer and reports aria-expanded", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const toggle = page.getByRole("button", { name: "Отвори меню" });
+    await expect(toggle).toHaveCount(1);
+    await toggle.click();
+    await expect(page.locator(".mobile-nav-drawer--open")).toBeVisible();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
   });
 });
