@@ -1,7 +1,8 @@
 # Site header and mobile menu — design
 
-Status: **DRAFT, collecting owner input. Not approved. Do not plan or build
-from this file yet.**
+Approved by the owner: 2026-12-11 ("Така е супер"). The open items below
+take their defaults unless he says otherwise. Planning and building are done
+by another agent, when he says so.
 Source: brainstorming with the owner on the dev server, 2026-12-11. He
 marked the header while reviewing `<home>`; the header is the same on every
 page, so these items moved out of
@@ -19,9 +20,26 @@ page, so these items moved out of
 6. Target: the sections below.
 7. Reference: owner marks on the dev server, 2026-12-11; decisions of
    2026-12-08 and 2026-12-09.
-8. Done when: (written by the lead when the spec is approved).
-9. Out of scope: (to be filled when he finishes).
-10. Priority: not set; `<home>` comes first (`PLAN.md`, "2. Home").
+8. Done when:
+   - Screenshots at 360, 375, 400 and 1280 px: the mobile row (☰, logo,
+     name, handset, „Заяви оглед“) is on one line with at least 8 px between
+     the name and the buttons; at 320 px the name is hidden and nothing
+     overlaps; desktop is unchanged apart from the right side.
+   - Desktop: a click on the phone pill opens the bubble with the full
+     number; outside click and Esc close it. Mobile: the handset is a `tel:`
+     link. Same behaviour as `K2-4` on `<contacts>`.
+   - The `ThemeMenu` is in the footer and in the mobile drawer, not in the
+     desktop header.
+   - Mobile: ☰ and a swipe from the left edge both open the drawer. About
+     5 s after the first page of a visit opens, the closed drawer peeks
+     6–7% in and slides back; not again on the next page; never with
+     reduced motion or an open drawer.
+   - Calculator subpages on mobile keep their current header behaviour.
+9. Out of scope: the nav links and their order, the logo, the desktop
+   layout left of the actions, everything in the footer except adding the
+   `ThemeMenu`, every page body.
+10. Priority: can be built in parallel with the `<home>` brainstorming (owner,
+    2026-12-11).
 11. Already decided: CONFLICT with the header button of 2026-12-08 (former
     GitHub issue #77). The 2026-12-11 marks replace it. See "Replaces".
 12. Copy: none new beyond the masked phone.
@@ -35,7 +53,7 @@ page, so these items moved out of
 | # | Place | Now | Target | Link |
 |---|---|---|---|---|
 | 1 | Header, primary button | „Заяви оглед“ → `/contacts` | unchanged | `/contacts` |
-| 2 | Header, theme icon spot | `ThemeMenu` icon | the masked phone `+359 89X XXX XXX`; a click does what the call `ContactButton` does on `<contacts>` (`K2-4`: `tel:` on mobile, number bubble on desktop). The `ThemeMenu` moves elsewhere (open) | call |
+| 2 | Header, theme icon spot | `ThemeMenu` icon | the masked phone `+359 89X XXX XXX`; a click does what the call `ContactButton` does on `<contacts>` (`K2-4`: `tel:` on mobile, number bubble on desktop). The `ThemeMenu` moves to the footer (decided below) | call |
 
 ### Decided 2026-12-11 (mockup `.scratch/mockups/header-theme.html`, option A)
 

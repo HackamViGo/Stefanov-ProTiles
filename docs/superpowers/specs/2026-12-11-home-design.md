@@ -6,6 +6,20 @@ Source: brainstorming with the owner on the dev server, 2026-12-11. He
 marked elements on `<home>` and numbered them; his words: "Запиши всичко до
 тук както съм го маркирал. После ще довърша".
 
+Next steps, in order (the lead plans with the owner; no plan or build until
+he says so):
+
+1. He reviews the rest of `<home>` on the dev server: the projects section.
+   The footer is on every page and gets its own draft.
+2. Copy review: the lead puts a polished version next to each of his drafts
+   (buttons, trust strip, service card hooks, three options for the services
+   lead, process steps); he approves or edits once. See "Copy review before
+   planning".
+3. He settles the Open list or accepts its defaults.
+4. He approves this spec; then `writing-plans`.
+
+Mockups for this work live in `.scratch/mockups/` (gitignored, local only).
+
 ## Task
 
 1. Page: `<home>` (`/`) only. The header and the mobile menu are on every

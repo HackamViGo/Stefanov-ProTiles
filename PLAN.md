@@ -4,7 +4,7 @@ id: plan
 title: "Plan: what is left"
 status: active
 created: 2026-12-09
-updated: 2026-12-10
+updated: 2026-12-11
 owner: human
 ---
 
@@ -37,6 +37,7 @@ before the desktop one.
 - CTA buttons
 - projects section
 - other gaps (audit)
+- site header
 
 ## 3. Services
 
