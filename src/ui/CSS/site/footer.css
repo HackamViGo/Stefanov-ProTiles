@@ -88,10 +88,4 @@
   .footer-grid {
     grid-template-columns: 1fr;
   }
-
-  /* One column: the trigger sits at the left edge, so the panel opens rightwards. */
-  .footer__theme .theme-menu__panel {
-    left: 0;
-    right: auto;
-  }
 }

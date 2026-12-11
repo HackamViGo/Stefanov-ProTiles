@@ -242,6 +242,24 @@
     gap: var(--header-gap);
   }
 
+  /* A larger system font must not push the name under the buttons: the name
+     shrinks with an ellipsis and keeps 8 px to the buttons (C13-3). */
+  .site-header .brand {
+    min-width: 0;
+    margin-inline-end: calc(8px - var(--header-gap));
+  }
+
+  .site-header .brand__text {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .site-header .brand__name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
   .header-call.header-call--icon {
     width: var(--header-handset);
     height: var(--header-handset);
@@ -274,7 +292,31 @@
   .header-call.header-call--icon {
     display: none;
   }
+}
 
+/* Small laptops: the full pill would push the CTA off screen, so it collapses
+   to a round 48 px handset that keeps the bubble (C13-1). The number stays the
+   accessible name. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .header-call--pill.button,
+  .header-call--pill .button {
+    width: 48px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .header-call--pill .contact-button__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) {
   .site-nav--desktop {
     display: flex;
   }

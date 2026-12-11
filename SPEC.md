@@ -569,8 +569,10 @@ spec-ids check reads a site-shell spec of its own (`ADR-0031`). Design:
 
 - `C13-1` Desktop header (from 1024 px), right side: the call pill, then
   „Заяви оглед“ → `/contacts`, on every page. The call pill is an outlined
-  pill with a gold handset icon and the masked phone `+359 89X XXX XXX`. The
-  `ThemeMenu` is not in the header.
+  pill with a gold handset icon and the masked phone `+359 89X XXX XXX`. From
+  1024 to 1199 px it is a round handset button with the same bubble, so
+  „Заяви оглед“ stays on screen; its accessible name is „Обадете се, +359 89X
+  XXX XXX“ at every width. The `ThemeMenu` is not in the header.
 - `C13-2` The call pill is the call `ContactButton` of `K2-4`: a click opens
   the bubble with `0894 235 435`; an outside click or Esc closes it; with a
   coarse pointer it is a `tel:+359894235435` link. The masked text and the

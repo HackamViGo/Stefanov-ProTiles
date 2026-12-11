@@ -44,6 +44,7 @@ function CallContactButton(props: {
   label: string;
   className?: string | undefined;
   iconOnly?: boolean | undefined;
+  accessibleLabel?: string | undefined;
 }): ReactElement {
   const coarse = useCoarsePointer();
   const telHref = buildTelHrefFromPhone(props.phone);
@@ -72,9 +73,10 @@ function CallContactButton(props: {
         href={telHref}
         variant="secondary"
         className={joinClass("contact-button", props.className)}
+        aria-label={props.accessibleLabel}
       >
         <ContactButtonIcon kind="call" />
-        {props.label}
+        <span className="contact-button__label">{props.label}</span>
       </Button>
     );
   }
@@ -90,9 +92,10 @@ function CallContactButton(props: {
         className="contact-button"
         onClick={toggle}
         aria-expanded={open}
+        aria-label={props.accessibleLabel}
       >
         <ContactButtonIcon kind="call" />
-        {props.label}
+        <span className="contact-button__label">{props.label}</span>
       </Button>
       {open ? (
         <div className="contact-button__bubble" role="status">
@@ -138,7 +141,8 @@ function MailContactButton(props: {
 /**
  * Renders one call or mail contact action.
  *
- * @param props - Channel kind, value, Bulgarian label, optional class name, and icon-only call flag.
+ * @param props - Channel kind, value, Bulgarian label, optional class name,
+ *   icon-only call flag, and an optional accessible name that replaces the label.
  * @returns The button node or null when the channel value is missing.
  */
 export function ContactButton(props: {
@@ -148,6 +152,7 @@ export function ContactButton(props: {
   email?: string;
   className?: string | undefined;
   iconOnly?: boolean | undefined;
+  accessibleLabel?: string | undefined;
 }): ReactElement | null {
   if (props.kind === "call") {
     if (props.phone === undefined) {
@@ -159,6 +164,7 @@ export function ContactButton(props: {
         label={props.label}
         className={props.className}
         iconOnly={props.iconOnly}
+        accessibleLabel={props.accessibleLabel}
       />
     );
   }

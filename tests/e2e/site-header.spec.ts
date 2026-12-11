@@ -92,6 +92,63 @@ test.describe("site header call control on touch and mobile", () => {
   });
 });
 
+test.describe("site header call control at 1024px", () => {
+  test.skip(
+    !process.env["NEXT_PUBLIC_CONTACT_PHONE"],
+    "needs NEXT_PUBLIC_CONTACT_PHONE in the next start shell (ADR-0019)",
+  );
+
+  // spec: C13-1
+  test("at 1024px the pill is a round handset and nothing leaves the screen", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1024, height: 720 });
+    await page.goto("/");
+    const actions = page.locator(".site-header .header-actions");
+    const pill = actions.getByRole("button", { name: "+359 89X XXX XXX" });
+    const cta = actions.getByRole("link", { name: "Заяви оглед" });
+    await expect(pill).toBeVisible();
+    await expect(cta).toBeInViewport({ ratio: 1 });
+    const pillBox = await pill.boundingBox();
+    if (pillBox === null) throw new Error("pill has no box at 1024px on /");
+    expect(pillBox.width).toBeLessThanOrEqual(48.5);
+    const links = await page
+      .locator(".site-nav--desktop a")
+      .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+    const first = links[0];
+    if (first === undefined) throw new Error("no desktop nav links at 1024px");
+    for (const height of links) expect(height).toBeCloseTo(first, 0);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+    await pill.click();
+    await expect(
+      page.locator(".site-header").getByRole("status"),
+    ).toContainText("0894 235 435");
+  });
+});
+
+test.describe("site header mobile row with a large system font", () => {
+  test.skip(
+    !process.env["NEXT_PUBLIC_CONTACT_PHONE"],
+    "needs NEXT_PUBLIC_CONTACT_PHONE in the next start shell (ADR-0019)",
+  );
+
+  // spec: C13-3
+  test("row at 360px with a 125% system font: the name never reaches the buttons", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto("/");
+    await page.addStyleTag({ content: "html { font-size: 125%; }" });
+    const r = await readHeaderRow(page, true);
+    if (r.name === null) throw new Error("brand name box missing");
+    expectRow([r.toggle, r.mark, r.name, r.handset, r.cta], 360, r.cta);
+    expect(r.handset.x - (r.name.x + r.name.width)).toBeGreaterThanOrEqual(8);
+  });
+});
+
 test.describe("site header mobile row", () => {
   test.skip(
     !process.env["NEXT_PUBLIC_CONTACT_PHONE"],
@@ -189,19 +246,19 @@ test.describe("site header drawer peek", () => {
   });
 
   // spec: C13-6
-  test("does not peek again after navigating with a drawer link", async ({
+  test("does not peek again on the next page of the visit", async ({
     page,
   }) => {
     await page.clock.runFor(5100);
     await expect(page.locator(PEEK)).toHaveCount(1);
     await page.clock.runFor(2000);
     await expect(page.locator(PEEK)).toHaveCount(0);
-    await page.getByRole("button", { name: "Отвори меню" }).click();
-    // WHY: the drawer slide is a CSS transition the fake clock does not drive.
-    const link = page.locator(".site-nav--mobile a[href='/services']");
-    await expect(link).toBeInViewport({ ratio: 1 });
-    await link.click();
-    await expect(page).toHaveURL(/\/services/);
+    // WHY: a full page load, without opening the drawer, so only the
+    // once-per-visit memory written by the peek can stop a second peek.
+    await page.goto("/services");
+    await expect(
+      page.getByRole("button", { name: "Отвори меню" }),
+    ).toBeVisible();
     await page.clock.runFor(10_000);
     await expect(page.locator(PEEK)).toHaveCount(0);
   });
@@ -227,5 +284,22 @@ test.describe("site header drawer peek", () => {
     await expect(page.locator(".mobile-nav-drawer--open")).toHaveCount(0);
     await page.clock.runFor(12_000);
     await expect(page.locator(PEEK)).toHaveCount(0);
+  });
+});
+
+test.describe("footer theme menu on a small phone", () => {
+  test.use({ viewport: { width: 360, height: 740 } });
+
+  // spec: C13-4
+  test("the open panel stays fully on screen at 360px", async ({ page }) => {
+    await page.goto("/");
+    const theme = page.locator(".footer__theme");
+    await theme.scrollIntoViewIfNeeded();
+    await theme.getByRole("button", { name: "Тема" }).click();
+    await expect(theme.getByRole("menu")).toBeInViewport({ ratio: 1 });
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
   });
 });

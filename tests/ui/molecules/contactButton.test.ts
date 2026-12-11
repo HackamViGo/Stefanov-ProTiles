@@ -81,4 +81,20 @@ describe("ContactButton header variants", () => {
     expect(html).toContain("+359 89X XXX XXX");
     expect(html).not.toContain('href="tel:');
   });
+
+  // spec: C13-2
+  it("names the pill with the action and keeps the number in a label span", () => {
+    const html = renderToStaticMarkup(
+      createElement(ContactButton, {
+        kind: "call",
+        label: "+359 89X XXX XXX",
+        phone: "0894235435",
+        accessibleLabel: "Обадете се, +359 89X XXX XXX",
+      }),
+    );
+    expect(html).toContain('aria-label="Обадете се, +359 89X XXX XXX"');
+    expect(html).toContain(
+      '<span class="contact-button__label">+359 89X XXX XXX</span>',
+    );
+  });
 });

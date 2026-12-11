@@ -111,7 +111,10 @@ Header active link:
 `usePathname()`. Mobile nav:
 [`useMobileHeaderNav`](src/ui/hooks/site/useMobileHeaderNav.ts). A11y labels and
 theme menu copy: [`content/site/chrome-ui.json`](content/site/chrome-ui.json)
-via `parseChromeUi` / chrome loaders.
+via `parseChromeUi` / chrome loaders. Header right side: the call pill (round
+handset from 1024 to 1199 px) and „Заяви оглед“; below 1024 px the row is ☰,
+logo, handset, CTA. The theme menu lives in the footer and in the mobile drawer
+(`SPEC.md` section 13).
 
 Public routes: see `project.config.json` → `ui.routes` (registry refresh is
 issue #68).
