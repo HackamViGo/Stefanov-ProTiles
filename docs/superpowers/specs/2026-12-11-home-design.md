@@ -86,6 +86,51 @@ The trailing „…“ is intentional: the card ends on an open sentence.
   the steps and winds slightly ("пътека").
 - Step texts are his drafts; the agent polishes the Bulgarian, he approves.
 
+## Testimonials (owner mark 1, second round)
+
+Now: a static grid of three cards titled „Примерни отзиви“ with sample text
+(`src/ui/components/organisms/home/Testimonials.tsx`,
+`content/home/testimonials.json`). It is visible on the dev server, and
+`main` has the same code.
+
+Target: like `.artefacts/testimonials-desktop-verify.png` (owner's reference
+image, gitignored): one large italic quote centred on a light band, gold
+opening and closing quote marks, the source below in small text, dots under
+it with the active dot drawn as a wider gold bar.
+
+Behaviour, from his decisions of 2026-12-08 and 2026-12-09 (rounds 2–4 in
+the lead's local notes), confirmed again on 2026-12-11 ("20, 30, 50 отзива"):
+
+- One quote at a time. The carousel takes any number of quotes from
+  `content/home/testimonials.json`; nothing is hard-coded. Simplest possible
+  code.
+- No autoplay.
+- Desktop: left and right arrow icons, at least 10% in from the screen edge.
+  A click anywhere in an edge zone (about 5–15% in from each side) counts as
+  that arrow.
+- Mobile: swipe. The arrows stay as the non-swipe way to move.
+- Dots: a fixed maximum number. With many quotes one dot stands for a group
+  of quotes. After the last quote it loops to the first.
+- Sample quotes: 3–4 now, to finish the styling. Sample quotes must not be
+  visible in production; the section stays hidden there until real quotes
+  exist.
+- The carousel scrolls only inside its own box; the page never scrolls
+  sideways. Arrows and dots are buttons, keyboard operable, with the touch
+  sizes of `DESIGN-SYSTEM.md`.
+
+## Earlier home decisions still standing (2026-12-08 / 2026-12-09)
+
+Not yet re-marked by the owner on 2026-12-11; they hold unless he changes
+them when he reaches those parts.
+
+- Home projects section: two images and a short text, like the lead's
+  reference `ref-home-projects.png`. Both images and one text link go to
+  `/projects`.
+- Animations: three kinds (heading slide-up, gold underline, button shine),
+  combined differently per section; light and cheap.
+- Mobile menu: the ☰ button left of the logo. It peeks twice only, at about
+  15 s and 45 s, and only while the user scrolls.
+
 ## Found by the lead (not marked by the owner)
 
 - The process section photo is a stock picture of engineering students with a
@@ -104,5 +149,8 @@ Each item has the lead's default.
 - **Shared texts:** marks 8–12 also change `<services>`. Default: one text
   for both pages.
 - **„Изчисли“ (6):** the exact label. Default: as he wrote it.
-- **The owner's list continues** ("После ще довърша"): testimonials,
-  projects section and the rest of `<home>` are not reviewed yet.
+- **Testimonials in production:** hidden until real quotes exist (decision
+  of 2026-12-08). Default: hidden on production builds, shown on dev and
+  preview.
+- **The owner's list continues** ("После ще довърша"): the projects section,
+  the trust strip and the footer are not reviewed yet.
