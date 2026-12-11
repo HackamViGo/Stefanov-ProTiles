@@ -69,8 +69,8 @@ Marks 1–2 (header) moved to the site header draft.
 
 | # | Place | Now | Target | Link |
 |---|---|---|---|---|
-| 3 | Hero, primary | „Заяви оглед ↗“ → `/contacts` | „Виж услугите“ | `/services` |
-| 4 | Hero, secondary | „Виж услугите“ → `/services` | „Виж проектите ни“ | `/projects` |
+| 3 | Hero, primary | „Заяви оглед ↗“ → `/contacts` | „Вижте услугите“ (voice: „Вие“ form, not „Виж“) | `/services` |
+| 4 | Hero, secondary | „Виж услугите“ → `/services` | „Вижте проектите ни“ (voice: „Вие“ form) | `/projects` |
 | 5 | Process section | „Повече за нас ↗“ | unchanged | `/about-us` |
 | 6 | Final CTA, primary | „Виж цените“ → `/price-list` | „Изчислете сега“ (owner, later the same day; replaces „Изчисли“, which was the informal „ти“ form) | `/calculator` |
 | 7 | Final CTA, secondary | „Свържете се с нас ↗“ → `/contacts` | „Свържете се с нас“ (owner, later the same day; REOPENS the earlier mark „Виж цените“, so `/price-list` is no longer linked from the home body, only from the navigation) | `/contacts` |
@@ -79,8 +79,8 @@ Marks 1–2 (header) moved to the site header draft.
 
 | Place | 2026-12-08 | 2026-12-11 (holds) |
 |---|---|---|
-| Hero, primary | „Заяви оглед“ → `/contacts` | „Виж услугите“ → `/services` |
-| Hero, secondary | „Виж проектите“ → `/projects` | „Виж проектите ни“ → `/projects` |
+| Hero, primary | „Заяви оглед“ → `/contacts` | „Вижте услугите“ → `/services` |
+| Hero, secondary | „Виж проектите“ → `/projects` | „Вижте проектите ни“ → `/projects` |
 | Final CTA, primary | „Виж колко ще струва“ → `/calculator` | „Изчислете сега“ → `/calculator` |
 | Final CTA, secondary | „Виж цените“ → `/price-list` | „Свържете се с нас“ → `/contacts` |
 
