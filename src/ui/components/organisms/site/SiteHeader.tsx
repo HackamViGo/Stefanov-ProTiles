@@ -14,6 +14,7 @@ import { Container } from "../../atoms/Container";
 import { NavLink } from "../../atoms/NavLink";
 import { SkipLink } from "../../atoms/SkipLink";
 import { BrandLockup } from "../../molecules/BrandLockup";
+import { ContactButton } from "../../molecules/ContactButton";
 import { MobileNavDrawer } from "../../molecules/MobileNavDrawer";
 import { ThemeMenu } from "../../molecules/ThemeMenu";
 
@@ -63,12 +64,23 @@ export function SiteHeader(props: SiteChromeViewModel["header"]): ReactElement {
           ))}
         </nav>
         <div className="header-actions">
-          <ThemeMenu
-            className="header-actions__theme"
-            menuLabel={props.theme.menuLabel}
-            choiceLabel={props.theme.choiceLabel}
-            options={props.theme.options}
-          />
+          {props.call === null ? null : (
+            <>
+              <ContactButton
+                kind="call"
+                phone={props.call.phone}
+                label={props.call.maskedLabel}
+                className="header-call header-call--pill"
+              />
+              <ContactButton
+                kind="call"
+                phone={props.call.phone}
+                label={props.call.label}
+                iconOnly
+                className="header-call header-call--icon"
+              />
+            </>
+          )}
           <Button
             href={props.contactHref}
             isCta

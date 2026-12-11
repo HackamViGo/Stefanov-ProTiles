@@ -60,6 +60,47 @@
   display: none;
 }
 
+/* Pill: outlined like button--secondary, 48 px high, gold handset. */
+.header-call--pill.button,
+.header-call--pill .button {
+  min-height: 48px;
+  padding: 0 20px 0 16px;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.header-call svg {
+  color: var(--color-accent);
+}
+
+/* Bubble sits under the pill, right-aligned (C13-2). */
+.header-call.contact-button-wrap {
+  display: inline-block;
+}
+
+.header-call.contact-button-wrap .contact-button__bubble {
+  top: calc(100% + 10px);
+  left: auto;
+  right: 0;
+}
+
+/* Round handset; final size comes with the scaling task. */
+.header-call--icon {
+  width: 42px;
+  height: 42px;
+  min-height: 0;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+}
+
+.header-call--icon svg {
+  width: 20px;
+  height: 20px;
+}
+
 .mobile-nav-edge {
   position: fixed;
   inset-block: 0;
@@ -164,8 +205,7 @@
     gap: 0.5rem;
   }
 
-  /* Theme stays in the mobile nav panel; frees horizontal space in the bar. */
-  .header-actions__theme {
+  .header-call.header-call--pill {
     display: none;
   }
 
@@ -180,6 +220,10 @@
 }
 
 @media (min-width: 1024px) {
+  .header-call.header-call--icon {
+    display: none;
+  }
+
   .site-nav--desktop {
     display: flex;
   }

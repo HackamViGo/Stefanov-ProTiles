@@ -11,6 +11,7 @@ import {
   finishBathroomGoldenS1,
 } from "./helpers/calculatorFlow";
 import { bathroomHandoffPayloadFixture } from "../helpers/handoffPayloadFixture";
+import { stubCoarsePointer } from "./helpers/coarsePointer";
 
 async function submitValidContactForm(page: Page): Promise<void> {
   await page.locator("#contact-name").fill("Тест");
@@ -244,9 +245,12 @@ test.describe("contacts call button", () => {
   }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/contacts");
-    const callButton = page.getByRole("button", { name: "Обадете се" }).first();
+    const callButton = page
+      .locator("main")
+      .getByRole("button", { name: "Обадете се" })
+      .first();
     await callButton.click();
-    const bubble = page.getByRole("status");
+    const bubble = page.locator("main").getByRole("status");
     await expect(bubble).toContainText("0894 235 435");
     await page.keyboard.press("Escape");
     await expect(bubble).not.toBeVisible();
@@ -258,25 +262,13 @@ test.describe("contacts call button", () => {
 
   // spec: K2-4
   test("coarse pointer renders a tel link", async ({ page }) => {
-    await page.addInitScript(() => {
-      const original = window.matchMedia.bind(window);
-      window.matchMedia = (query: string) => {
-        if (query === "(pointer: coarse)") {
-          return {
-            matches: true,
-            media: query,
-            onchange: null,
-            addEventListener: () => undefined,
-            removeEventListener: () => undefined,
-            dispatchEvent: () => true,
-          } as unknown as MediaQueryList;
-        }
-        return original(query);
-      };
-    });
+    await stubCoarsePointer(page);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/contacts");
-    const link = page.getByRole("link", { name: "Обадете се" }).first();
+    const link = page
+      .locator("main")
+      .getByRole("link", { name: "Обадете се" })
+      .first();
     await expect(link).toHaveAttribute("href", "tel:+359894235435");
   });
 });

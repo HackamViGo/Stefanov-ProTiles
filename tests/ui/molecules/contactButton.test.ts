@@ -47,3 +47,38 @@ describe("ContactButton", () => {
     expect(html).toContain("owner%40example.com");
   });
 });
+
+describe("ContactButton header variants", () => {
+  // spec: C13-3
+  it("renders the icon-only call as a labelled tel link", () => {
+    const html = renderToStaticMarkup(
+      createElement(ContactButton, {
+        kind: "call",
+        label: "Обадете се",
+        phone: "0894235435",
+        iconOnly: true,
+      }),
+    );
+    expect(html).toContain('href="tel:+359894235435"');
+    expect(html).toContain('aria-label="Обадете се"');
+    expect(html).toContain("contact-button--icon");
+    expect(html.replace('aria-label="Обадете се"', "")).not.toContain(
+      "Обадете се",
+    );
+  });
+
+  // spec: C13-2
+  it("adds the class name to the outer call element", () => {
+    const html = renderToStaticMarkup(
+      createElement(ContactButton, {
+        kind: "call",
+        label: "+359 89X XXX XXX",
+        phone: "0894235435",
+        className: "header-call",
+      }),
+    );
+    expect(html).toContain("header-call");
+    expect(html).toContain("+359 89X XXX XXX");
+    expect(html).not.toContain('href="tel:');
+  });
+});
