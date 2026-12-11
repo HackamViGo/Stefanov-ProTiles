@@ -37,6 +37,19 @@ page, so these items moved out of
 | 1 | Header, primary button | „Заяви оглед“ → `/contacts` | unchanged | `/contacts` |
 | 2 | Header, theme icon spot | `ThemeMenu` icon | the masked phone `+359 89X XXX XXX`; a click does what the call `ContactButton` does on `<contacts>` (`K2-4`: `tel:` on mobile, number bubble on desktop). The `ThemeMenu` moves elsewhere (open) | call |
 
+### Decided 2026-12-11 (mockup `.scratch/mockups/header-theme.html`, option A)
+
+- The `ThemeMenu` leaves the desktop header and goes to the footer. On
+  mobile it stays inside the menu drawer, as today. Owner: "харесва ми идеята
+  за A".
+- Desktop header right side: the phone button, then „Заяви оглед“. The phone
+  button is an outlined pill (like the secondary button) with a gold handset
+  icon and `+359 89X XXX XXX`; a click opens a small bubble under it with the
+  full number; outside click or Esc closes it (`K2-4`). Owner: "Харесва ми и
+  като дизайн на бутоните".
+- Mobile header right side: a round handset button (`tel:` link) and
+  „Заяви оглед“. The tagline is hidden on mobile, as today.
+
 ### Replaces (decision of 2026-12-08)
 
 | Place | 2026-12-08 | 2026-12-11 (holds) |
@@ -54,8 +67,8 @@ page, so these items moved out of
 
 Each item has the lead's default.
 
-- **Theme icon:** where it moves. Default: the footer.
 - **Header button on calculator pages:** on 2026-12-08 it was „Виж цените“
   there. Default: „Заяви оглед“ on every page, as marked on 2026-12-11.
-- **Phone on mobile:** the header on mobile has no room for the full masked
-  number. Default: a handset icon only, same behaviour.
+- **Mobile menu button (☰):** placement and how it opens. Under discussion
+  with a mockup (`.scratch/mockups/header-menu.html`). Default: the
+  2026-12-09 decision, ☰ left of the logo.
