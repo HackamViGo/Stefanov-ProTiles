@@ -1,0 +1,108 @@
+# Home — design
+
+Status: **DRAFT, collecting owner input. Not approved. Do not plan or build
+from this file yet.**
+Source: brainstorming with the owner on the dev server, 2026-12-11. He
+marked elements on `<home>` and numbered them; his words: "Запиши всичко до
+тук както съм го маркирал. После ще довърша".
+
+## Task
+
+1. Page: `<home>` (`/`); the header is shared by every page.
+2. Where: header, hero, services grid, process section, final CTA block.
+3. Viewport: both, mobile first (`PLAN.md`). Mobile placement of the header
+   phone is still open (see Open).
+4. Type: behaviour change, layout, copy.
+5. Now: see each item below.
+6. Target: the tables below.
+7. Reference: owner marks on the dev server, 2026-12-11.
+8. Done when: (written by the lead when the spec is approved).
+9. Out of scope: (to be filled when he finishes).
+10. Priority: `PLAN.md`, "2. Home".
+11. Already decided: CONFLICT with the button map of 2026-12-08 (former
+    GitHub issue #77, owner comment). The 2026-12-11 marks below replace it.
+    See "Replaces".
+12. Copy: the owner gave drafts or directions; the agent polishes the
+    Bulgarian and he approves it once.
+13. Docs affected: `GLOSSARY.md` if the call button in the header gets a new
+    name; `docs/reference/contacts-spec.md` `K2-4` (the call button is reused);
+    `content/home/home-hero.json`, `content/services/services.json`,
+    `content/site/navigation.json`.
+14. Open: see the last section.
+
+## Buttons (owner marks 1–7)
+
+| # | Place | Now | Target | Link |
+|---|---|---|---|---|
+| 1 | Header, primary | „Заяви оглед“ → `/contacts` | unchanged | `/contacts` |
+| 2 | Header, theme icon spot | `ThemeMenu` icon | the masked phone `+359 89X XXX XXX`; a click does what the call `ContactButton` does on `<contacts>` (`K2-4`: `tel:` on mobile, number bubble on desktop). The `ThemeMenu` moves elsewhere (open) | call |
+| 3 | Hero, primary | „Заяви оглед ↗“ → `/contacts` | „Виж услугите“ | `/services` |
+| 4 | Hero, secondary | „Виж услугите“ → `/services` | „Виж проектите ни“ | `/projects` |
+| 5 | Process section | „Повече за нас ↗“ | unchanged | `/about-us` |
+| 6 | Final CTA, primary | „Виж цените“ → `/price-list` | „Изчисли“ | `/calculator` |
+| 7 | Final CTA, secondary | „Свържете се с нас ↗“ → `/contacts` | „Виж цените“ | `/price-list` |
+
+### Replaces (decision of 2026-12-08)
+
+| Place | 2026-12-08 | 2026-12-11 (holds) |
+|---|---|---|
+| Header | „Изчисли цена“ → `/calculator` (on calculator pages „Виж цените“) | „Заяви оглед“ → `/contacts`, plus the masked phone |
+| Hero, primary | „Заяви оглед“ → `/contacts` | „Виж услугите“ → `/services` |
+| Hero, secondary | „Виж проектите“ → `/projects` | „Виж проектите ни“ → `/projects` |
+| Final CTA, primary | „Виж колко ще струва“ → `/calculator` | „Изчисли“ → `/calculator` |
+| Final CTA, secondary | „Виж цените“ → `/price-list` | same |
+
+Still valid from 2026-12-08 unless he says otherwise: on calculator subpages
+the header is hidden on mobile and stays on desktop; the order at the bottom
+is final CTA → projects → testimonials.
+
+## Services grid (owner marks 8–12)
+
+The texts live in `content/services/services.json`, which `<services>` also
+reads (`src/logic/services/loadServicesPage.ts`).
+
+| # | Element | Now | Target |
+|---|---|---|---|
+| 8 | Section lead | „Четирите основни посоки — както в калкулатора: баня, интериор, екстериор и стълбища.“ | New copy. The current text is an internal instruction that leaked onto the site. |
+| 9 | Bathroom card text | „Красивата баня започва от скритото под плочките. Основа, хидроизолация и детайли.“ | A hook that stops where it gets interesting, so the visitor clicks. Owner draft: „Красивата баня започва от скритото под плочките. Винаги започваме от…“ |
+| 10 | Interior card text | „Бързо, без изненади и без компромис с качеството. Дори когато не сте на място.“ | Same style. Owner direction: „…дори когато…“, ending at the interesting point. |
+| 11 | Exterior card text | „Докато другите къртят, Вие пиете кафето си. Декинг и естествен камък.“ | Owner draft: „Обикновено зимата е тежка за екстериора, но още по-тежко е…“ |
+| 12 | Stairs card text | „Ние не строим евтино, ние строим вечно.“ | Owner draft: „Стълбите са показателят за майсторство, защото…“ |
+
+The trailing „…“ is intentional: the card ends on an open sentence.
+
+## Process section (owner marks 13–22)
+
+| Step | Label (19–22) | Title | Text |
+|---|---|---|---|
+| 1 | icon + „Стъпка 1“ | „Оглед и консултация“ (unchanged) | „Идваме на място, оглеждаме помещението, вземаме размери и обсъждаме идеите ви.“ (15) |
+| 2 | icon + „Стъпка 2“ | „Подготовка и планиране“ (13, was „Подготовка“) | „Получавате ясни насоки за материали и последователност. Къртене, ВиК, изравняване и хидроизолация.“ (16) |
+| 3 | icon + „Стъпка 3“ | „Професионално изпълнение“ (14, was „Полагане на облицовките“) | „Лепене по немски стандарт. Всички видове и формати. С подходяща система и материал за лепене.“ (17) |
+| 4 | icon + „Стъпка 4“ | „Финален контрол“ (unchanged) | „Съвместен оглед, проверка на фуги, ъгли, цялостно изпълнение.“ (18) |
+
+- Each step gets an icon when the meaning is not obvious from the text
+  ("Иконка ако не се подразбира"), and the label „Стъпка N“.
+- The four steps are joined into one path: a dashed line that runs through
+  the steps and winds slightly ("пътека").
+- Step texts are his drafts; the agent polishes the Bulgarian, he approves.
+
+## Found by the lead (not marked by the owner)
+
+- The process section photo is a stock picture of engineering students with a
+  university logo on the jacket. It is not tiling work and it shows someone
+  else's brand. It should be replaced by one of the owner's own photos.
+
+## Open
+
+Each item has the lead's default.
+
+- **Theme icon:** where it moves. Default: the footer.
+- **Phone on mobile:** the header on mobile has no room for the full masked
+  number. Default: a handset icon only, same behaviour.
+- **Section lead (8):** the new text. Default: the agent drafts three, he
+  picks.
+- **Shared texts:** marks 8–12 also change `<services>`. Default: one text
+  for both pages.
+- **„Изчисли“ (6):** the exact label. Default: as he wrote it.
+- **The owner's list continues** ("После ще довърша"): testimonials,
+  projects section and the rest of `<home>` are not reviewed yet.
