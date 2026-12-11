@@ -56,6 +56,29 @@ Still valid from 2026-12-08 unless he says otherwise: on calculator subpages
 the header is hidden on mobile and stays on desktop; the order at the bottom
 is final CTA → projects → testimonials.
 
+## Trust strip (owner marks 1–6, third round)
+
+The strip under the hero, `content/home/trust-points.json`. The numbers
+„01–03“ stay.
+
+| Point | Now (title / text) | Target title | Target text (owner draft) |
+|---|---|---|---|
+| 1 | „Фокус върху детайла“ / „Планиране на разкроя и прецизно изпълнение.“ | „10+ години опит“ | „Десетилетие практика в лепенето на плочки и цялостния ремонт на бани.“ |
+| 2 | „Ясен работен процес“ / „Оглед, подготовка, облицовка и финален контрол.“ | „Опит и практика в Германия“ | „Години практика както тук, така и навън.“ |
+| 3 | „Локално обслужване“ / „За обекти във Варна и региона.“ | „Качествено изпълнение“ | „Работим за да стане, вечно. Истинската работа се вижда след година, две, пет. Евтиното сега, е скъпото утре.“ |
+
+Note for the copy review: „навън“ in point 2 can read as "abroad" or as
+"outdoors" (exterior work). He means abroad (Germany, from the title).
+
+## Copy review before planning
+
+The owner writes most of this copy on the spot ("на прима виста"). All new
+Bulgarian text in this spec (buttons, service card hooks, section lead,
+process steps, trust strip) gets one review pass with him **before this
+draft becomes a plan**: the lead proposes the polished text next to his
+draft, he approves or edits it once. Facts (years of experience, work in
+Germany) stay exactly as he gives them.
+
 ## Services grid (owner marks 8–12)
 
 The texts live in `content/services/services.json`, which `<services>` also
@@ -152,5 +175,5 @@ Each item has the lead's default.
 - **Testimonials in production:** hidden until real quotes exist (decision
   of 2026-12-08). Default: hidden on production builds, shown on dev and
   preview.
-- **The owner's list continues** ("После ще довърша"): the projects section,
-  the trust strip and the footer are not reviewed yet.
+- **The owner's list continues** ("После ще довърша"): the projects section
+  and the footer are not reviewed yet.
