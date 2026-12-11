@@ -144,16 +144,22 @@ Final texts: owner picks of 2026-12-11 (option „б“ for each of 8–12).
 
 | Step | Label (19–22) | Title | Text |
 |---|---|---|---|
-| 1 | icon + „Стъпка 1“ | „Оглед и консултация“ (unchanged) | „Идваме на място, оглеждаме помещението, вземаме размери и обсъждаме идеите ви.“ (15) |
-| 2 | icon + „Стъпка 2“ | „Подготовка и планиране“ (13, was „Подготовка“) | „Получавате ясни насоки за материали и последователност. Къртене, ВиК, изравняване и хидроизолация.“ (16) |
-| 3 | icon + „Стъпка 3“ | „Професионално изпълнение“ (14, was „Полагане на облицовките“) | „Лепене по немски стандарт. Всички видове и формати. С подходяща система и материал за лепене.“ (17) |
-| 4 | icon + „Стъпка 4“ | „Финален контрол“ (unchanged) | „Съвместен оглед, проверка на фуги, ъгли, цялостно изпълнение.“ (18) |
+| 1 | icon + „Стъпка 1“ | „Оглед и консултация“ (unchanged) | **Final:** „Идваме на място, мерим и оглеждаме. Вие разказвате какво си представяте.“ (15) |
+| 2 | icon + „Стъпка 2“ | „Подготовка и планиране“ (13, was „Подготовка“) | **Final:** „Предлагаме Ви какви материали да вземете и в какъв ред да вървят нужните стъпки.“ (16). „Предлагаме“, not „налагаме“; „нужните стъпки“ so no step is named where it does not apply. |
+| 3 | icon + „Стъпка 3“ | „Професионално изпълнение“ (14, was „Полагане на облицовките“) | **Final:** „Всякакви видове и формати, с правилното лепило за всяка плочка. Бързо, където може, бавно, където трябва.“ (17). Germany is not repeated here: trust point 02 already says it. |
+| 4 | icon + „Стъпка 4“ | „Финален контрол“ (unchanged) | **Final:** „Оглеждаме всичко заедно. Ако сте доволни, ние си тръгваме, а Вие – ако решите – оставяте отзив.“ (18). Leads into the testimonials section. |
 
 - Each step gets an icon when the meaning is not obvious from the text
   ("Иконка ако не се подразбира"), and the label „Стъпка N“.
 - The four steps are joined into one path: a dashed line that runs through
   the steps and winds slightly ("пътека").
-- Step texts are his drafts; the agent polishes the Bulgarian, he approves.
+- Step texts: final, approved by the owner 2026-12-11 (his drafts, polished).
+- Section text under „Нашият подход“ (owner pick, 2026-12-11, final): „Всеки
+  обект е различен, затова започваме с разбиране: каква е основата, какви
+  материали трябват и какво позволява мястото.“ The section title is
+  unchanged.
+- Step 4 promises that the client can leave a review, so the review path
+  must exist: see Open, „Collecting reviews“.
 
 ## Testimonials (owner mark 1, second round)
 
@@ -217,6 +223,13 @@ Each item has the lead's default.
 - **Testimonials in production:** hidden until real quotes exist (decision
   of 2026-12-08). Default: hidden on production builds, shown on dev and
   preview.
+- **Collecting reviews:** step 4 and the testimonials section say clients
+  leave real reviews. Owner gave his Google Business link on 2026-12-11:
+  https://share.google/RbwdRUgy6PFq9sw9f (it redirects to a Google
+  `share.google` page; it is a share link, not necessarily the „write a
+  review“ link). Default: the owner hands the client this review link at the
+  final inspection; no review form on the site. Check that the link opens the
+  „write a review“ dialog before it is used anywhere.
 - **The owner's list continues** ("После ще довърша"): the projects section
   is not reviewed yet. The footer is on every page; when he reviews it, it
   goes to the site header draft or a footer draft, not here.
