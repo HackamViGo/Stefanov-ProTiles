@@ -79,6 +79,11 @@ draft becomes a plan**: the lead proposes the polished text next to his
 draft, he approves or edits it once. Facts (years of experience, work in
 Germany) stay exactly as he gives them.
 
+The review also reads every visible text on `<home>` for words meant for the
+builder, not the visitor (like the services lead, mark 8: „…както в
+калкулатора…“). None may reach the site. Owner, 2026-12-11, pointing at
+mark 8: "Точно така, и после нямаме глупост като тази тук".
+
 ## Services grid (owner marks 8–12)
 
 The texts live in `content/services/services.json`, which `<services>` also
@@ -165,6 +170,11 @@ them when he reaches those parts.
 Each item has the lead's default.
 
 - **Theme icon:** where it moves. Default: the footer.
+- **Header button on calculator pages:** on 2026-12-08 it was „Виж цените“
+  there. Default: „Заяви оглед“ on every page, as marked on 2026-12-11.
+- **Step icons:** which icon per step. Lead's call ("Иконка ако не се
+  подразбира").
+- **Process photo:** which of the owner's photos replaces the stock one.
 - **Phone on mobile:** the header on mobile has no room for the full masked
   number. Default: a handset icon only, same behaviour.
 - **Section lead (8):** the new text. Default: the agent drafts three, he
