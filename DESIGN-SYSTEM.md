@@ -196,13 +196,13 @@ Detailed type scale and per-component sizes live in `sections.css`, `hero.css`,
 
 ### Breakpoints (in site CSS)
 
-| Breakpoint             | Typical effect                                                 |
-| ---------------------- | -------------------------------------------------------------- |
-| **≤750px**             | Single-column site grids, footer stack, hero side note hidden  |
-| **≤1023px**            | Mobile header panel; theme menu in panel; compact brand lockup |
-| **≥1024px**            | Desktop inline nav                                             |
-| **≤1100px**            | Services grid drops to 2 columns (from 4)                      |
-| **≥960px / 768px / …** | Contacts layout (`contacts/layout.css`)                        |
+| Breakpoint             | Typical effect                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------- |
+| **≤750px**             | Single-column site grids, footer stack, hero side note hidden                         |
+| **≤1023px**            | Mobile header row (☰, logo, handset, CTA) with fluid sizes; theme menu in the drawer |
+| **≥1024px**            | Desktop inline nav                                                                    |
+| **≤1100px**            | Services grid drops to 2 columns (from 4)                                             |
+| **≥960px / 768px / …** | Contacts layout (`contacts/layout.css`)                                               |
 
 ## Atoms
 
@@ -258,10 +258,10 @@ Grouped by folder under `src/ui/components/organisms/`.
 
 ### `site/`
 
-| Component      | Role                                       |
-| -------------- | ------------------------------------------ |
-| **SiteHeader** | exists; fixed header, nav, CTA, theme menu |
-| **SiteFooter** | exists; footer grid, links, copyright      |
+| Component      | Role                                                  |
+| -------------- | ----------------------------------------------------- |
+| **SiteHeader** | exists; fixed header, ☰, nav, call pill/handset, CTA |
+| **SiteFooter** | exists; footer grid, links, copyright, theme menu     |
 
 ### `home/` (route `/` only)
 

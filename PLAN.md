@@ -37,7 +37,7 @@ before the desktop one.
 - CTA buttons
 - projects section
 - other gaps (audit)
-- site header
+- site header: done 2026-12-11 (`SPEC.md` section 13)
 
 ## 3. Services
 

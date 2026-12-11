@@ -37,7 +37,8 @@ defined in `SPEC.md` (`C9.2-3`).
   „Обадете се“ in one button. On mobile it is a `tel:+359894235435` link that
   opens the dialer. On desktop a click opens a small bubble with the number
   `0894 235 435`. The bubble closes on an outside click or Esc. The env holds
-  `0894235435`; code builds the link and the display form from it.
+  `0894235435`; code builds the link and the display form from it. The site
+  header reuses this call button with the masked number (`C13-2`).
 - `K2-5` The email button `ContactButton` of kind `mail` („Пишете ни“) is
   not shown for now (owner, 2026-12-11). When it returns: on desktop a click
   opens Gmail web compose in a new tab with the address filled in; on mobile
