@@ -131,13 +131,14 @@ reads (`src/logic/services/loadServicesPage.ts`).
 
 | # | Element | Now | Target |
 |---|---|---|---|
-| 8 | Section lead | „Четирите основни посоки — както в калкулатора: баня, интериор, екстериор и стълбища.“ | New copy. The current text is an internal instruction that leaked onto the site. |
-| 9 | Bathroom card text | „Красивата баня започва от скритото под плочките. Основа, хидроизолация и детайли.“ | A hook that stops where it gets interesting, so the visitor clicks. Owner draft: „Красивата баня започва от скритото под плочките. Винаги започваме от…“ |
-| 10 | Interior card text | „Бързо, без изненади и без компромис с качеството. Дори когато не сте на място.“ | Same style. Owner direction: „…дори когато…“, ending at the interesting point. |
-| 11 | Exterior card text | „Докато другите къртят, Вие пиете кафето си. Декинг и естествен камък.“ | Owner draft: „Обикновено зимата е тежка за екстериора, но още по-тежко е…“ |
-| 12 | Stairs card text | „Ние не строим евтино, ние строим вечно.“ | Owner draft: „Стълбите са показателят за майсторство, защото…“ |
+| 8 | Section lead | „Четирите основни посоки — както в калкулатора: баня, интериор, екстериор и стълбища.“ | **Final:** „Изберете откъде да започнем. Останалото го мислим ние.“ |
+| 9 | Bathroom card text | „Красивата баня започва от скритото под плочките. Основа, хидроизолация и детайли.“ | **Final:** „Плочките са последното, което ще видите. Първо идва…“ |
+| 10 | Interior card text | „Бързо, без изненади и без компромис с качеството. Дори когато не сте на място.“ | **Final:** „Бързо, без изненади и без компромис. Дори когато…“ |
+| 11 | Exterior card text | „Докато другите къртят, Вие пиете кафето си. Декинг и естествен камък.“ | **Final:** „Студът разлепва плочките на терасата. Освен ако…“ |
+| 12 | Stairs card text | „Ние не строим евтино, ние строим вечно.“ | **Final:** „По стълбите се познава майсторът, защото…“ |
 
 The trailing „…“ is intentional: the card ends on an open sentence.
+Final texts: owner picks of 2026-12-11 (option „б“ for each of 8–12).
 
 ## Process section (owner marks 13–22)
 
@@ -210,8 +211,6 @@ Each item has the lead's default.
 - **Step icons:** which icon per step. Lead's call ("Иконка ако не се
   подразбира").
 - **Process photo:** which of the owner's photos replaces the stock one.
-- **Section lead (8):** the new text. Default: the agent drafts three, he
-  picks.
 - **Shared texts:** marks 8–12 also change `<services>`. Default: one text
   for both pages.
 - **„Изчисли“ (6):** the exact label. Default: as he wrote it.
