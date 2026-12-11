@@ -2,7 +2,7 @@
 kind: standard
 id: plan-2026-12-11-site-header
 title: "Plan: site header, mobile menu and footer theme menu"
-status: active
+status: done
 created: 2026-12-11
 updated: 2026-12-11
 owner: human
