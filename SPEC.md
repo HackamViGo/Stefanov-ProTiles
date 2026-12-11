@@ -561,14 +561,47 @@ catalog data but share one badge, „след оглед“. Its short form
 
 Dependency versions are frozen until step 6 is green.
 
-## 13. Open items
+## 13. Site header (every page)
+
+The site header is shared by every page. Its rules live here until the
+spec-ids check reads a site-shell spec of its own (`ADR-0031`). Design:
+`docs/superpowers/specs/2026-12-11-site-header-design.md`.
+
+- `C13-1` Desktop header (from 1024 px), right side: the call pill, then
+  „Заяви оглед“ → `/contacts`, on every page. The call pill is an outlined
+  pill with a gold handset icon and the masked phone `+359 89X XXX XXX`. The
+  `ThemeMenu` is not in the header.
+- `C13-2` The call pill is the call `ContactButton` of `K2-4`: a click opens
+  the bubble with `0894 235 435`; an outside click or Esc closes it; with a
+  coarse pointer it is a `tel:+359894235435` link. The masked text and the
+  link come from env `NEXT_PUBLIC_CONTACT_PHONE`. Without a phone in env the
+  header shows no call control.
+- `C13-3` Mobile header (below 1024 px), one row left to right: ☰, logo mark,
+  „STEFANOV“, a round handset `tel:` link labelled „Обадете се“, „Заяви
+  оглед“. The row never wraps or overlaps. From 360 px up there are at least
+  8 px between the name and the buttons; below 360 px the name is hidden.
+  Sizes grow smoothly from 360 px (compact) to 400 px (full) and stay full up
+  to 1023 px: side padding 10→14 px, gap 6→8 px, ☰ width 32→40 px, handset
+  38→42 px, „Заяви оглед“ height 40→42 px and side padding 12→16 px, logo
+  mark 34→38 px.
+- `C13-4` The `ThemeMenu` is in the footer at every width and in the mobile
+  menu drawer.
+- `C13-5` On mobile, a tap on ☰ and a swipe from the left screen edge both
+  open the menu drawer from the left.
+- `C13-6` About 5 s after the first page of a visit opens, the closed drawer
+  peeks in by 6–7% of the screen width and slides back. Once per visit (the
+  browser session), not again on the next page. Never with reduced motion,
+  never while the drawer is open, and not after the visitor has opened the
+  drawer once.
+
+## 14. Open items
 
 - Catalog names that differ from the old card text are fixed after the
   owner's testing. Until then the catalog changes only by the „м²“ and
   „оферта“ text sweep.
 - Deep link details (section 9.3) are specified when the calculator is done.
 
-## 14. Enforcement map
+## 15. Enforcement map
 
 A rule is checked by a test that cites its ID, unless it is listed here. The
 spec-ids check reads this section.
