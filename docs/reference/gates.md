@@ -139,11 +139,11 @@ The list is `OWNER_DOCS` in `.claude/hooks/lib/rules.mjs`.
 
 Claude Code runs these (`.claude/settings.json`, ADR-0028):
 
-| Hook                 | When                                       | What it does                                                                                                                                                                        |
-| -------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `guard.mjs`          | before every shell, file-edit and MCP call | Blocks forbidden git and shell commands, writes to gate files without `ALLOW_GATE_EDIT=1`, PR merges and deletes through GitHub MCP, writes to `main`; blocks a call it cannot read |
-| `stop-check.mjs`     | end of a lead turn with changed files      | Runs `check:stop`; on failure the turn goes on with the first 30 lines of output                                                                                                    |
-| `scout-git-only.mjs` | before a `repo-scout` shell call           | Allows one read-only `git diff`, `show`, `log` or `status`, nothing else                                                                                                            |
+| Hook                  | When                                       | What it does                                                                                                                                                                                     |
+| --------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `guard.mjs`           | before every shell, file-edit and MCP call | Blocks forbidden git and shell commands, writes to gate files without `ALLOW_GATE_EDIT=1`, PR merges and deletes through GitHub MCP, writes to `main`; blocks a call it cannot read              |
+| `stop-check.mjs`      | end of a lead turn with changed files      | Runs `check:stop`; on failure the turn goes on with the first 30 lines of output                                                                                                                 |
+| `scout-read-only.mjs` | before a `repo-scout` shell call           | Allows one read-only command (`ls`, `tree`, `find`, `rg`, `grep`, `head`, `tail`, `wc`, `du`, `stat`, `file`, `jq`, read-only `git`), no pipes, no options that write or run programs (ADR-0029) |
 
 Husky runs `check:commit` on commit and `check:push` on push.
 
