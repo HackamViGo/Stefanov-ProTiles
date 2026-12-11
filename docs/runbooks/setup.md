@@ -60,6 +60,22 @@ are documented in [standards/testing.md](../standards/testing.md), not in
 pnpm dev
 ```
 
+The dev server listens on every address (`--hostname 0.0.0.0`, port 3000).
+On this computer open `http://localhost:3000`. In Claude Code the `dev` entry of
+the local `.claude/launch.json` starts the same command in the Browser pane.
+
+### Open it on a phone (same Wi-Fi)
+
+1. Start `pnpm dev` as above.
+2. Find the computer's address on the home network: `hostname -I` (today
+   `192.168.68.105`).
+3. On the phone, on the same Wi-Fi, open `http://<that address>:3000`.
+
+`next.config.ts` allows `192.168.68.*` in `allowedDevOrigins`; without it the
+page loads but no button works (see troubleshooting, "Dev server on a phone").
+If the router moves to another network range, add that range there and restart
+`pnpm dev`.
+
 Production-like check:
 
 ```bash
