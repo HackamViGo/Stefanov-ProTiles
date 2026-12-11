@@ -23,8 +23,9 @@ Layer and import rules live in
 `eslint.config.mjs`. Folders live in
 [ARCHITECTURE.md](../../ARCHITECTURE.md). Look and the component inventory live
 in [DESIGN-SYSTEM.md](../../DESIGN-SYSTEM.md). Image files live in
-[images-and-media.md](images-and-media.md). With a local `.cursor/` tree, UI
-work follows `.cursor/skills/frontend/SKILL.md`.
+[images-and-media.md](images-and-media.md). UI work follows
+`.claude/skills/frontend/SKILL.md`, which loads by itself for `src/ui/` and
+`src/app/`.
 
 Authoritative repo rules supersede generic framework blogs when they conflict.
 Product code and this doc are English. Bulgarian copy lives only in
@@ -36,9 +37,9 @@ Product code and this doc are English. Bulgarian copy lives only in
 | Size / complexity / jscpd caps       | `eslint.config.mjs`                            |
 | Which folder                         | [ARCHITECTURE.md](../../ARCHITECTURE.md)       |
 | How it looks, which component exists | [DESIGN-SYSTEM.md](../../DESIGN-SYSTEM.md)     |
-| Token tiers and names                | `.cursor/skills/frontend/reference/tokens.md`  |
-| Where a new component file goes      | `.cursor/skills/frontend/reference/atomic/`    |
-| How to write or audit UI             | `.cursor/skills/frontend/reference/workflows/` |
+| Token tiers and names                | `.claude/skills/frontend/reference/tokens.md`  |
+| Where a new component file goes      | `.claude/skills/frontend/reference/atomic/`    |
+| How to write or audit UI             | `.claude/skills/frontend/reference/workflows/` |
 | Image paths and AVIF                 | [images-and-media.md](images-and-media.md)     |
 | Hooks placement                      | [ARCHITECTURE.md](../../ARCHITECTURE.md)       |
 

@@ -22,14 +22,6 @@ next-env.d.ts
 public
 # WHY: temporary gate/run artefacts.
 .tmp
-# WHY: owner IDE rules; not application source.
-.cursor/rules
-# WHY: local agent memory dumps.
-.cursor/memory
-# WHY: local planning scratch.
-.cursor/plans
-# WHY: local MCP config.
-.cursor/mcp.json
 # WHY: agent runtime tree.
 .agent
 # WHY: local owner notes.
@@ -42,7 +34,9 @@ public
 docs/superpowers
 
 # WHY: vendored Superpowers skills 7.0.2, kept byte-identical to upstream (ADR-0026).
-.claude/skills
+.claude/skills/*
+# The project's own frontend skill is formatted like the rest of the repo.
+!.claude/skills/frontend
 # WHY: Superpowers plan workspaces (ledgers, briefs); git-ignored by their own
 # nested .gitignore, which Prettier does not read.
 .superpowers

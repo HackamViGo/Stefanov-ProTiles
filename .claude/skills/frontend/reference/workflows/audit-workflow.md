@@ -6,7 +6,7 @@ Audit is read-only. It ends with an issue register and stops. Move to `write-wor
 
 ## 1. Start from what is suspicious, not what looks fine
 
-1. Run `.cursor/skills/frontend/scripts/scan-red-flags.sh` and `.cursor/skills/frontend/scripts/check-structure.sh`.
+1. Run `.claude/skills/frontend/scripts/scan-red-flags.sh` and `.claude/skills/frontend/scripts/check-structure.sh`.
 2. Collect more signals: `*PageBody*`, Cyrillic in `.tsx`, stray `src/theme/**/*.ts`, barrel `index.ts`, `fs`/`content/` imports in UI, fat `page.tsx`, forms in `atoms/`/`molecules/`.
 3. If the audit touches UI components or theme CSS, run the probe from `reference/workflows/visual-check.md` on routes for suspicious files. Scripts cannot see appearance.
 4. Each finding = one suspect file.
@@ -38,7 +38,7 @@ The last row of the register is visual check state: `visual: pass`, `visual: n/a
 ## 4. Stop and propose handoff
 
 1. Show the register and stop. Do not mark anything “fixed”: audit does not fix.
-2. Ask whether to switch to `reference/workflows/write-workflow.md` with this register as input (each row becomes a todo step; checks and visual check happen there).
+2. Switch to `reference/workflows/write-workflow.md` with this register as input (each row becomes a todo step; checks and visual check happen there).
 
 ## Do not
 

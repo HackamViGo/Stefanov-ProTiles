@@ -5,6 +5,9 @@ description: >-
   in this repo, changing src/ui/components or src/ui/CSS, reviewing layer or
   import violations, naming or editing design tokens, or when a control looks
   wrong (no border, no hover, unstyled button, classes with no CSS).
+paths:
+  - "src/ui/**"
+  - "src/app/**"
 ---
 
 # Frontend
@@ -31,9 +34,9 @@ Blueprint map only — not a mirror of `src/`.
 
 ## Decision protocol
 
-1. Run `.cursor/skills/frontend/scripts/find-existing.sh <keyword>`. If it exists, reuse or extend it.
+1. Run `.claude/skills/frontend/scripts/find-existing.sh <keyword>`. If it exists, reuse or extend it.
 2. If nothing matches, but a blueprint file fits, copy its shape from that pattern.
-3. If neither exists, STOP and ask the owner ONE question: "No pattern for X. What should it be?"
+3. If neither exists, decide the pattern yourself from `DESIGN-SYSTEM.md` and `ARCHITECTURE.md`, and record the choice in the plan. Never ask the owner a technical question (`AGENTS.md`).
 4. Never ask which component or token to use; look it up with `find-existing.sh`.
 
 ## Hard rules
@@ -69,10 +72,10 @@ Run from the repo root.
 
 | Script                                                  | When                                                         |
 | ------------------------------------------------------- | ------------------------------------------------------------ |
-| `.cursor/skills/frontend/scripts/find-existing.sh`      | Before adding UI; locate real atoms/CSS/loaders/Data         |
-| `.cursor/skills/frontend/scripts/check-structure.sh`    | Start of write or audit                                      |
-| `.cursor/skills/frontend/scripts/scan-red-flags.sh`     | During audit, and before the last todo                       |
-| `.cursor/skills/frontend/scripts/run-project-verify.sh` | Last automated step (`pnpm run check:commit` when it exists) |
+| `.claude/skills/frontend/scripts/find-existing.sh`      | Before adding UI; locate real atoms/CSS/loaders/Data         |
+| `.claude/skills/frontend/scripts/check-structure.sh`    | Start of write or audit                                      |
+| `.claude/skills/frontend/scripts/scan-red-flags.sh`     | During audit, and before the last todo                       |
+| `.claude/skills/frontend/scripts/run-project-verify.sh` | Last automated step (`pnpm run check:commit` when it exists) |
 
 A green script run is not evidence about appearance.
 

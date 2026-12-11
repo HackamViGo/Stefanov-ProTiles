@@ -346,18 +346,12 @@ export default defineConfig([
     ".agent/**",
     // WHY: vendored Superpowers skills 7.0.2, kept identical to upstream (ADR-0026).
     ".claude/skills/**",
+    // The project's own frontend skill is linted (its blueprint block below).
+    "!.claude/skills/frontend/**",
     // WHY: secondary agent metadata tree.
     ".agents/**",
     // WHY: gitignored local scratch folder; holds no tracked source.
     ".artefacts/**",
-    // WHY: Cursor rule prose; not product TypeScript.
-    ".cursor/rules/**",
-    // WHY: local agent memory dumps.
-    ".cursor/memory/**",
-    // WHY: local planning scratch.
-    ".cursor/plans/**",
-    // WHY: local MCP wiring file.
-    ".cursor/mcp.json",
     // WHY: Next build output; regenerated every build.
     ".next/**",
     // WHY: disposable task sandboxes.
@@ -382,7 +376,7 @@ export default defineConfig([
 
   // Skill blueprints: isolation only (not product layer rules).
   {
-    files: [".cursor/skills/frontend/**/*.{ts,tsx}"],
+    files: [".claude/skills/frontend/**/*.{ts,tsx}"],
     languageOptions: {
       parser: tseslint.parser,
       parserOptions: {

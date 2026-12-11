@@ -67,5 +67,4 @@ Active ADRs live under [adrs/](adrs/). Archived ADRs under
 - [deployment.md](runbooks/deployment.md)
 - [troubleshooting.md](runbooks/troubleshooting.md)
 - [projects-gallery-media.md](runbooks/projects-gallery-media.md)
-- [knowledge-memory-backup.md](runbooks/knowledge-memory-backup.md)
 - [add-page-slug.md](runbooks/add-page-slug.md) — add a public page slug.

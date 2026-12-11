@@ -8,7 +8,6 @@ updated: 2026-12-08
 owner: human
 related:
   - setup.md
-  - knowledge-memory-backup.md
   - ../standards/contributing.md
   - ../guides/images-and-media.md
 ---
@@ -97,20 +96,6 @@ alone (for example `pnpm run lint:knip` or `pnpm run lint:dup`). Run
 `pnpm run check:push` before pushing if you want coverage and TSDoc locally.
 **Agents must never** use `--no-verify`. Humans may skip hooks only in a true
 owner-approved emergency.
-
-## Knowledge-memory MCP missing `list_domains` / `list_tags`
-
-**Symptoms:** Cursor tool catalog for `knowledge-memory` lacks `list_domains` or
-`list_tags`, or the whole MCP namespace disappears after a kill/upgrade.
-
-**Cause:** Cursor cached an older stdio session, or the MCP process was stopped.
-The server source already registers both tools.
-
-**Fix:** Reload MCP servers in Cursor (or restart the agent window) so it
-re-reads `.cursor/mcp.json` and starts a fresh
-`node …/knowledge-memory/src/server.ts`. Confirm with a tools list that includes
-`list_domains` and `list_tags`. Protocol: `.cursor/rules/memory.mdc`; backup:
-[knowledge-memory-backup.md](knowledge-memory-backup.md).
 
 ## `next/image` and external URLs
 

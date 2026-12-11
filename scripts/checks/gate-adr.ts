@@ -11,7 +11,7 @@ import { gitOutput, gitRepoRoot } from "./gitRoot";
 
 const requireFromChecks = createRequire(fileURLToPath(import.meta.url));
 const { isProtected } = requireFromChecks(
-  "../../.cursor/hooks/lib/rules.mjs",
+  "../../.claude/hooks/lib/rules.mjs",
 ) as { isProtected: (path: string) => boolean };
 
 type PathChange = { path: string; status: string };

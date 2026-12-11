@@ -4,7 +4,7 @@ id: gates
 title: "Gates, linters and tests"
 status: active
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-11
 owner: human
 ---
 
@@ -26,12 +26,12 @@ Why the set looks like this: `ADR-0013` and `ADR-0014`.
 
 ## 2. Tiers
 
-| Script         | When                                      | Budget      | Runs                                                                                                                                                                                                  |
-| -------------- | ----------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `check:stop`   | end of an agent turn (Cursor `stop` hook) | 2 min       | `tsc --noEmit`, ESLint and dependency-cruiser on changed files, vitest for changed files (`vitest related`)                                                                                           |
-| `check:commit` | `pre-commit`                              | about 1 min | Prettier, ESLint (`--max-warnings 0`), stylelint, markdownlint, `tsc --noEmit`, dependency-cruiser, knip, jscpd, frontmatter, secrets scan, editorconfig, content-schema, spec-ids, contracts-ceiling |
-| `check:push`   | `pre-push`                                | about 3 min | `check:commit` plus vitest with coverage thresholds, TSDoc, gate-adr                                                                                                                                  |
-| `check:ci`     | GitHub job `check`                        | 30 min      | `check:push` plus `next build` and Playwright                                                                                                                                                         |
+| Script         | When                                    | Budget      | Runs                                                                                                                                                                                                  |
+| -------------- | --------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `check:stop`   | end of a lead turn (Claude `Stop` hook) | 2 min       | `tsc --noEmit`, ESLint and dependency-cruiser on changed files, vitest for changed files (`vitest related`)                                                                                           |
+| `check:commit` | `pre-commit`                            | about 1 min | Prettier, ESLint (`--max-warnings 0`), stylelint, markdownlint, `tsc --noEmit`, dependency-cruiser, knip, jscpd, frontmatter, secrets scan, editorconfig, content-schema, spec-ids, contracts-ceiling |
+| `check:push`   | `pre-push`                              | about 3 min | `check:commit` plus vitest with coverage thresholds, TSDoc, gate-adr                                                                                                                                  |
+| `check:ci`     | GitHub job `check`                      | 30 min      | `check:push` plus `next build` and Playwright                                                                                                                                                         |
 
 `commit-msg` runs commitlint. `pre-commit` and `pre-push` never run the
 Playwright suite.
@@ -116,25 +116,36 @@ playwright.config.ts   knip.jsonc   .jscpd.json   stylelint.config.mjs
 commitlint.config.mjs   .markdownlint.json   .markdownlint-cli2.jsonc
 .markdownlintignore   .prettierrc.json   .editorconfig   tsconfig.json
 package.json   pnpm-workspace.yaml   vercel.json   CODEOWNERS
-.cursorrules   .cursor/**   .claude/**   .husky/**   .github/**
+.claude/**   .husky/**   .github/**
 scripts/checks/**   tests/checks/**
 ```
 
-The list lives once in `.cursor/hooks/lib/rules.mjs`. `gate-adr` reads the
+The list lives once in `.claude/hooks/lib/rules.mjs`. `gate-adr` reads the
 same list.
 
 ### Owner documents
 
-Cursor agents never edit these, not even with `ALLOW_GATE_EDIT=1`. Only the
-owner and Claude change them. The Cursor hooks block file tools and
-shell commands that write to them. `gate-adr` does not cover them.
+Only the owner and the lead (Claude) change these. `gate-adr` does not cover
+them.
 
 ```text
 SPEC.md   AGENTS.md   CLAUDE.md   docs/reference/*-spec.md
 docs/reference/gates.md   docs/adrs/**
 ```
 
-The list is `OWNER_DOCS` in `.cursor/hooks/lib/rules.mjs`.
+The list is `OWNER_DOCS` in `.claude/hooks/lib/rules.mjs`.
+
+### Agent hooks
+
+Claude Code runs these (`.claude/settings.json`, ADR-0028):
+
+| Hook                 | When                                       | What it does                                                                                                                                                                        |
+| -------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `guard.mjs`          | before every shell, file-edit and MCP call | Blocks forbidden git and shell commands, writes to gate files without `ALLOW_GATE_EDIT=1`, PR merges and deletes through GitHub MCP, writes to `main`; blocks a call it cannot read |
+| `stop-check.mjs`     | end of a lead turn with changed files      | Runs `check:stop`; on failure the turn goes on with the first 30 lines of output                                                                                                    |
+| `scout-git-only.mjs` | before a `repo-scout` shell call           | Allows one read-only `git diff`, `show`, `log` or `status`, nothing else                                                                                                            |
+
+Husky runs `check:commit` on commit and `check:push` on push.
 
 ## 6. Deviations
 

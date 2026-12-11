@@ -31,7 +31,7 @@ const config = {
     // WHY: Next build output; regenerated every build.
     "**/.next/**",
     // WHY: IDE/agent config tree; not product CSS.
-    "**/.cursor/**",
+    "**/.claude/**",
   ],
   rules: {
     "at-rule-no-unknown": [

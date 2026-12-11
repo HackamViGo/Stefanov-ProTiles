@@ -56,7 +56,7 @@ semantic tokens).
 ## Five UI levels
 
 Atomic levels and workflows:
-`.cursor/skills/frontend/SKILL.md` and `reference/atomic/*.md`. Function size
+`.claude/skills/frontend/SKILL.md` and `reference/atomic/*.md`. Function size
 and shape limits (complexity 12, max params 4, max depth 3, function length):
 `eslint.config.mjs` and [docs/reference/gates.md](docs/reference/gates.md) —
 there is **no per-file line cap** (`C2-10`). Columns and page seam:
@@ -389,7 +389,7 @@ hooks).
 ## Adding or changing UI
 
 1. Classify the piece using the five levels:
-   [`.cursor/skills/frontend/SKILL.md`](.cursor/skills/frontend/SKILL.md)
+   [`.claude/skills/frontend/SKILL.md`](.claude/skills/frontend/SKILL.md)
    (`reference/atomic/*`), [ARCHITECTURE.md](ARCHITECTURE.md) for imports, and
    `eslint.config.mjs` for function limits.
 2. Reuse an existing atom or molecule before inventing a variant.

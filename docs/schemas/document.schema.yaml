@@ -2,7 +2,7 @@ $schema: "https://json-schema.org/draft/2020-12/schema"
 title: Base document frontmatter
 description: >-
   Shared frontmatter contract for every Markdown file in the repo except
-  AGENTS.md, any README.md, anything under .cursor/, and anything under .artefacts/.
+  AGENTS.md, any README.md, anything under .claude/, and anything under .artefacts/.
   Required fields here apply to all such files. A document type that authors fill
   from docs/templates/<kind>.md also has docs/schemas/<kind>.schema.yaml; that
   per-kind schema fixes `kind`, keeps these fields in sync, and sets

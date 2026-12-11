@@ -31,15 +31,9 @@ skills-lock.json
 # Skills 
 .agents/
 
-# Cursor 
-.cursor/*
-!.cursor/agents/
-!.cursor/hooks.json
-!.cursor/hooks/
-!.cursor/skills/
-.cursor/skills/*
-!.cursor/skills/frontend/
-!.cursor/skills/frontend/**
+# Cursor (not part of the workflow, ADR-0028)
+.cursor/
+.cursorrules
 
 # Owner`s environment settings 
 .vscode/

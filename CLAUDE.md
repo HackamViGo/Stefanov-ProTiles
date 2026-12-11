@@ -84,7 +84,7 @@ every session:
 
 ## Protected files
 
-The `.cursor/`, `.claude/`, `.husky/` and `.github/` folders, the gate files and
-the owner documents are protected by a hook. You may edit owner documents
+The `.claude/`, `.husky/` and `.github/` folders, the gate files and the owner
+documents are protected by a hook. You may edit owner documents
 (`SPEC.md`, `AGENTS.md`, this file, ADRs). Gate files need the owner's
 `ALLOW_GATE_EDIT=1`. Never set it yourself.

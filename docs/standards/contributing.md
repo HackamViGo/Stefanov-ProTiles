@@ -70,7 +70,7 @@ dependencies or major version bumps.
 - **New page slug:**
   [add-page-slug.md](../runbooks/add-page-slug.md).
 - **Layers and imports:** [ARCHITECTURE.md](../../ARCHITECTURE.md),
-  `.cursor/skills/frontend/SKILL.md`, `.dependency-cruiser.cjs`.
+  `.claude/skills/frontend/SKILL.md`, `.dependency-cruiser.cjs`.
 - **Copy:** never hardcode Bulgarian in `.tsx`; use `content/`.
 - **Docs:** non-`README` Markdown under the repo needs YAML frontmatter (see
   `scripts/validate-frontmatter.ts`).

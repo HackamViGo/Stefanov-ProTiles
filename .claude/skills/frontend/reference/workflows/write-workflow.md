@@ -6,7 +6,7 @@ Use for new functionality, refactor, porting, or moving components. Do not jump 
 
 1. Open the tree: `content/`, `src/app/`, `src/ui/components/{atoms,molecules,organisms,templates}/`, `src/logic/`, `src/ui/hooks/`, `src/ui/CSS/`.
 2. Confirm where Data / Logic / UI / Page live in **this** repo (names may vary slightly — find equivalents).
-3. Run `.cursor/skills/frontend/scripts/check-structure.sh` from the repo root (verifies `content/`, `src/app/`, component levels, `src/logic/`, hooks, CSS; if folders are missing, record what is missing before you write).
+3. Run `.claude/skills/frontend/scripts/check-structure.sh` from the repo root (verifies `content/`, `src/app/`, component levels, `src/logic/`, hooks, CSS; if folders are missing, record what is missing before you write).
 
 ## 2. Trace the business path (atom → page or reverse)
 
@@ -36,8 +36,8 @@ Follow the todo in order. Do not mark a step done before it is done.
 
 ## 5. Final step — verification (always)
 
-1. `.cursor/skills/frontend/scripts/scan-red-flags.sh` — antipatterns.
-2. `.cursor/skills/frontend/scripts/run-project-verify.sh` — `check` / `lint` / `arch` / `typecheck` / `build`, whatever exists.
+1. `.claude/skills/frontend/scripts/scan-red-flags.sh` — antipatterns.
+2. `.claude/skills/frontend/scripts/run-project-verify.sh` — `check` / `lint` / `arch` / `typecheck` / `build`, whatever exists.
 3. Manually: does the result match structure and the planned work? (level, import direction, no PageBody, data flows top-down.)
 4. Visual check with exactly one state: `pass`, `n/a — reason`, or `NOT VERIFIED — reason` (format: `reference/workflows/visual-check.md` §7).
 5. Only then close the last todo. With `NOT VERIFIED`, the report starts with that and does not say “done” or “success”.

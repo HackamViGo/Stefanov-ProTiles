@@ -54,8 +54,8 @@ each role, live in `CLAUDE.md`. Work follows the Superpowers skills
 - Gate files (`docs/reference/gates.md`, section 5) are edited only in an
   owner-attended session (`ALLOW_GATE_EDIT=1`). Owner documents (`gates.md`,
   "Owner documents") are edited only by the owner and Claude. Hooks enforce
-  both. The hooks live in `.cursor/hooks/` and `.claude/hooks/`; the shared
-  rules are `.cursor/hooks/lib/rules.mjs`. The OS also blocks writes for the
+  both. The hooks live in `.claude/hooks/`; the shared rules are
+  `.claude/hooks/lib/rules.mjs`. The OS also blocks writes for the
   `agents` profile; when you need a change in a blocked file, report it and ask
   the owner.
 

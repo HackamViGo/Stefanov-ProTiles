@@ -5,9 +5,7 @@
 # CI, git hooks and agent hooks
 /.github/                          @HackamViGo
 /.husky/                           @HackamViGo
-/.cursor/                          @HackamViGo
 /.claude/                          @HackamViGo
-/.cursorrules                      @HackamViGo
 
 # Custom checks and their tests
 /scripts/checks/                   @HackamViGo

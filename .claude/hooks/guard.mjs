@@ -4,14 +4,23 @@ import {
   isProtected,
   gateEditAllowed,
   readStdin,
-} from "../../.cursor/hooks/lib/rules.mjs";
-const input = await readStdin();
+} from "./lib/rules.mjs";
+
+let input;
+try {
+  input = await readStdin();
+} catch (error) {
+  // WHY: exit 2 blocks the tool call; a guard that cannot read its input
+  // must not let the call through (ADR-0024).
+  console.error(`Blocked by repo guard: ${error.message}`);
+  process.exit(2);
+}
 const tool = String(input.tool_name || "");
 const ti = input.tool_input || {};
 let why = null;
 
-// The orchestrator may edit owner documents (SPEC, ADRs, agent docs); Cursor
-// agents may not (see .cursor/hooks/guard-paths.mjs).
+// The lead may edit owner documents (SPEC, ADRs, agent docs); only gate
+// files need ALLOW_GATE_EDIT=1.
 if (tool === "Bash") {
   const cmd = String(ti.command || "");
   why =

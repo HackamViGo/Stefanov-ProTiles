@@ -10,7 +10,6 @@ applies_to: ["docs/adrs/**"]
 related:
   - ../templates/decision.md
   - ../schemas/decision.schema.yaml
-  - ../adrs/ADR-0006-knowledge-memory-protocol.md
   - naming.md
 ---
 
@@ -28,8 +27,6 @@ An ADR uses `docs/templates/decision.md` and
 
 ADR index (`docs/adrs/`):
 
-- [ADR-0006-knowledge-memory-protocol.md](../adrs/ADR-0006-knowledge-memory-protocol.md)
-  — knowledge-memory protocol, Incident/Trap README lines, confidence (**active**).
 - [ADR-0007](../adrs/ADR-0007-hub-and-json-driven-branches.md): Calculator is a
   hub plus four JSON-driven branch pages.
 - [ADR-0008](../adrs/ADR-0008-exterior-one-json-path-field.md): Exterior branch
@@ -50,6 +47,8 @@ ADR index (`docs/adrs/`):
   Superpowers skills replace the orchestrated issue workflow.
 - [ADR-0027](../adrs/ADR-0027-dev-branch-replaces-calculator.md): The `dev`
   branch replaces `Calculator` as the working branch.
+- [ADR-0028](../adrs/ADR-0028-cursor-removed-agent-tooling-in-claude.md):
+  Cursor is removed; agent tooling lives in `.claude/`.
 
 Deprecated (historical only):
 [docs/adrs/archive/](../adrs/archive/). Do not use as sources of

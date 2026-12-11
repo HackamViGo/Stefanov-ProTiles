@@ -2,14 +2,10 @@
 kind: decision
 id: ADR-0006
 title: "Knowledge-memory protocol for agent learnings and folder README traps"
-status: active
+status: deprecated
 created: 2026-11-15
-updated: 2026-11-25
+updated: 2026-12-11
 owner: human
-related:
-  - ../standards/decisions.md
-  - ../runbooks/knowledge-memory-backup.md
-  - ../runbooks/setup.md
 ---
 
 ## Knowledge-memory protocol for agent learnings and folder README traps

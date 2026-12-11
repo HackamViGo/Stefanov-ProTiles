@@ -1,11 +1,11 @@
-// Shared rules for Cursor and Claude Code guards. Single source of truth.
-// Owned by the repo owner. Agents must not edit this file.
+// Shared rules for the Claude Code hooks and the gate-adr check. Single
+// source of truth. Owned by the repo owner. Agents must not edit this file.
 
 import { homedir } from "node:os";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// This file lives at <repo>/.cursor/hooks/lib, also inside a git worktree.
+// This file lives at <repo>/.claude/hooks/lib, also inside a git worktree.
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 
 export const PROTECTED = [
@@ -25,8 +25,6 @@ export const PROTECTED = [
   /^pnpm-workspace\.yaml$/,
   /^vercel\.json$/,
   /^(\.github\/)?CODEOWNERS$/,
-  /^\.cursorrules$/,
-  /^\.cursor\//,
   /^\.claude\//,
   /^\.husky\//,
   /^\.github\//,
@@ -35,9 +33,9 @@ export const PROTECTED = [
 ];
 
 /**
- * Owner documents: the contract and the agent instructions. Cursor agents
- * never edit them, not even with ALLOW_GATE_EDIT=1. Only the owner and the
- * orchestrator (Claude Code) change them. gate-adr does not read this list.
+ * Owner documents: the contract and the agent instructions. Only the owner
+ * and the lead (Claude Code) change them. `checkShellWrite` blocks shell
+ * writes to them when asked to. gate-adr does not read this list.
  */
 export const OWNER_DOCS = [
   /^SPEC\.md$/,
@@ -65,7 +63,7 @@ function legacyRepoPath(raw) {
   // is not a checkout of this repo; never map it onto the protected .claude/.
   if (raw.startsWith(`${homedir().replace(/\\/g, "/")}/.claude/`)) return null;
   const m = raw.match(
-    /\/(\.cursor|\.claude|\.github|\.husky|scripts\/checks|tests\/checks|docs\/(?:adrs|reference|agents))\/.*$/,
+    /\/(\.claude|\.github|\.husky|scripts\/checks|tests\/checks|docs\/(?:adrs|reference))\/.*$/,
   );
   return m ? m[0].slice(1) : null;
 }
@@ -136,12 +134,19 @@ export function checkShellWrite(cmd, block) {
   return null;
 }
 
+/**
+ * Reads the hook input. Throws on input that is not JSON, so a guard never
+ * allows a tool call it could not read (ADR-0024).
+ */
 export async function readStdin() {
   let s = "";
   for await (const c of process.stdin) s += c;
   try {
     return JSON.parse(s || "{}");
-  } catch {
-    return {};
+  } catch (error) {
+    throw new Error(
+      `hook input is not JSON (${error.message}); got: ${s.slice(0, 200)}`,
+      { cause: error },
+    );
   }
 }

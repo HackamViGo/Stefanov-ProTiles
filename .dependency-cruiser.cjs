@@ -49,7 +49,7 @@ module.exports = {
           // WHY: Local dev helper invoked by package scripts only.
           "^scripts/stop-dev\\.mjs$",
           // WHY: Agent skill blueprints are read by humans/agents, not compiled into src/.
-          "^\\.cursor/skills/frontend/assets/blueprint/",
+          "^\\.claude/skills/frontend/assets/blueprint/",
         ],
       },
       to: {},
@@ -307,20 +307,20 @@ module.exports = {
       severity: SEV,
       comment:
         "Skill blueprints are agent patterns; never import src/ or content/.",
-      from: { path: "^\\.cursor/skills/frontend/" },
+      from: { path: "^\\.claude/skills/frontend/" },
       to: { path: "^(src|content)/" },
     },
     {
-      name: "no-imports-from-cursor",
+      name: "no-imports-from-agent-tooling",
       severity: SEV,
       comment:
-        ".cursor/ is agent tooling (skills, blueprints, rules, hooks, memory). Project code never imports it; blueprints there are read-only for agents and never compiled into the project.",
+        ".claude/ is agent tooling (skills, blueprints, hooks). Project code never imports it; blueprints there are read-only for agents and never compiled into the project.",
       from: {
         path: "^(src|tests|scripts|content)/|^[^/]+\\.config\\.ts$",
-        // WHY: gate-adr reads the protected-path list from .cursor/hooks/lib/rules.mjs (C2-8).
+        // WHY: gate-adr reads the protected-path list from .claude/hooks/lib/rules.mjs (C2-8).
         pathNot: "^scripts/checks/gate-adr\\.ts$",
       },
-      to: { path: "^\\.cursor/" },
+      to: { path: "^\\.claude/" },
     },
     {
       name: "temp-helper-tests-only",
@@ -378,10 +378,10 @@ module.exports = {
   options: {
     // WHY: Cruise tests/, scripts/, and root *.config.ts so layer rules apply to
     // tooling, not only src/. content/ and fs/path stay for data/IO rules.
-    // .cursor/ stays so no-imports-from-cursor can see edges into agent assets;
-    // nothing starts a scan there, so those files never become orphans.
+    // .claude/ stays so no-imports-from-agent-tooling can see edges into agent
+    // assets; nothing starts a scan there, so those files never become orphans.
     includeOnly:
-      "^(src/|tests/|scripts/|content/|\\.cursor/|node_modules/|[^/]+\\.config\\.ts$|(node:)?(fs|path)(/|$))",
+      "^(src/|tests/|scripts/|content/|\\.claude/|node_modules/|[^/]+\\.config\\.ts$|(node:)?(fs|path)(/|$))",
     doNotFollow: { path: "node_modules" },
     tsPreCompilationDeps: true,
     tsConfig: { fileName: "tsconfig.json" },
