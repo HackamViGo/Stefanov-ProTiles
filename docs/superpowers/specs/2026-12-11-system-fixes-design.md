@@ -6,7 +6,7 @@ session. Source: lead audit of 2026-12-11.
 Most items touch `.claude/`, `.cursor/` or gate files, so they run in one
 owner-attended session with `ALLOW_GATE_EDIT=1`.
 
-## 1. Turn-end check runs again
+## 1. Turn-end check runs again — done (ADR-0028)
 
 - Now: `check:stop` ran from the Cursor `stop` hook
   (`.cursor/hooks/stop-check.mjs`, `docs/reference/gates.md:31`). Cursor left
@@ -27,11 +27,10 @@ owner-attended session with `ALLOW_GATE_EDIT=1`.
   Remove the worktree step from `.claude/skills/translator/SKILL.md` and the
   `translator/` branch merge from `CLAUDE.md`.
 
-## 3. Learning output style stays
+## 3. Learning output style — done
 
-- The owner keeps it: the insights are for him to learn.
-- Fix: one line in `CLAUDE.md`: insights yes, in Bulgarian; never a
-  "Learn by Doing" / `TODO(human)` code task for the owner.
+- Done 2026-12-11: the owner replaced `Learning` with his own output style
+  (`~/.claude/output-styles/insight-proactive.md`). No repo change.
 
 ## 4. One design skill, not two
 
@@ -47,7 +46,7 @@ owner-attended session with `ALLOW_GATE_EDIT=1`.
   line decided by the lead, not asked of the owner. Auto-invocation stays on
   (the owner's choice: if an agent starts it, the agent did not understand).
 
-## 5. Default model Sonnet
+## 5. Default model Sonnet — no change
 
 - Intentional (owner, 2026-12-11). No change.
 
@@ -60,7 +59,7 @@ owner-attended session with `ALLOW_GATE_EDIT=1`.
 - Fix: find the switch that really hides them (plugin id or
   `skillOverrides` per skill) and verify in a new session.
 
-## 7. `.cursor/` moves into `.claude/`
+## 7. `.cursor/` moves into `.claude/` — done (ADR-0028)
 
 | Part | Decision |
 |---|---|
