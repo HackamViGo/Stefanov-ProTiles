@@ -50,6 +50,39 @@ page, so these items moved out of
 - Mobile header right side: a round handset button (`tel:` link) and
   „Заяви оглед“. The tagline is hidden on mobile, as today.
 
+### Mobile header size (decided 2026-12-11, mockup `.scratch/mockups/header-menu.html`)
+
+Owner: "при по-големи телефони, по голям header, при по малките, по малък
+сбит който се събира ... Декстопа ... остава както си е сега фиксиран."
+
+- Mobile row, left to right: ☰, logo mark, „STEFANOV“, round handset
+  button, „Заяви оглед“. All on one line, never wrapping or overlapping.
+- The row scales with the screen width. Between 360 px and 400 px every size
+  grows smoothly (fluid sizing, e.g. CSS `clamp()`); from 400 px up to the
+  desktop breakpoint it stays at the full size.
+
+  | Size | 360 px (compact) | 400 px and wider (full) |
+  |---|---|---|
+  | Side padding | 10 px | 14 px |
+  | Gap between items | 6 px | 8 px |
+  | ☰ button | 32 px wide | 40 px wide |
+  | Handset button | 38 px | 42 px |
+  | „Заяви оглед“ | 40 px high, 12 px side padding | 42 px high, 16 px side padding |
+  | Logo mark | 34 px | 38 px |
+
+- Why: in the mockup, the full sizes do not fit at 375 px (the name touches
+  the buttons) or at 360 px (it runs 16 px under them); the compact sizes
+  leave 22 px at 360 px.
+- Below 360 px (rare, older small phones): the name „STEFANOV“ hides and the
+  logo mark stays. Lead's call, so the row still fits.
+- At least 8 px between the name and the buttons at every width; this is
+  what "fits" means for the check.
+- Touch targets stay at least 32 px, aiming for 44 px where room allows
+  (`DESIGN-SYSTEM.md`).
+- Desktop: unchanged, fixed as today.
+- Placement of ☰: left, before the logo, as decided on 2026-12-09 (mockup
+  variant 1). The menu drawer opens from the left.
+
 ### Replaces (decision of 2026-12-08)
 
 | Place | 2026-12-08 | 2026-12-11 (holds) |
@@ -60,8 +93,10 @@ page, so these items moved out of
 
 - On calculator subpages the header is hidden on mobile and stays on
   desktop. A small menu button is acceptable there.
-- Mobile menu: the ☰ button left of the logo. It peeks twice only, at about
-  15 s and 45 s, and only while the user scrolls or moves.
+- Mobile menu: the ☰ button left of the logo (now detailed in "Mobile
+  header size" above). The peek of that decision is under review (see
+  Open). Today the drawer opens from an invisible 23 px edge strip
+  (`mobile-nav-edge`); the visible ☰ replaces it.
 
 ## Open
 
@@ -69,6 +104,8 @@ Each item has the lead's default.
 
 - **Header button on calculator pages:** on 2026-12-08 it was „Виж цените“
   there. Default: „Заяви оглед“ on every page, as marked on 2026-12-11.
-- **Mobile menu button (☰):** placement and how it opens. Under discussion
-  with a mockup (`.scratch/mockups/header-menu.html`). Default: the
-  2026-12-09 decision, ☰ left of the logo.
+- **☰ left or right:** the owner chose the compact size but did not name
+  variant 1 or 2 explicitly. Default: left (his decision of 2026-12-09).
+- **Menu peek:** decided on 2026-12-09 (twice, at about 15 s and 45 s) when
+  the menu was a hidden edge strip. With a visible ☰ it is not needed.
+  Default: drop the peek.
