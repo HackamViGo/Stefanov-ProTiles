@@ -12,13 +12,19 @@ he says so):
 1. He reviews the rest of `<home>` on the dev server: the projects section.
    The footer is on every page and gets its own draft.
 2. Copy review: the lead puts a polished version next to each of his drafts
-   (buttons, trust strip, service card hooks, three options for the services
+   (buttons, service card hooks, three options for the services
    lead, process steps); he approves or edits once. See "Copy review before
    planning".
 3. He settles the Open list or accepts its defaults.
 4. He approves this spec; then `writing-plans`.
 
 Mockups for this work live in `.scratch/mockups/` (gitignored, local only).
+
+Reference images (his and the lead's) show the idea only, never the final
+result. Owner, 2026-12-11: "Изображенията които съм давал са образни. Само
+идеята."
+
+Review order: section by section, top to bottom (owner, 2026-12-11).
 
 ## Task
 
@@ -43,6 +49,16 @@ Mockups for this work live in `.scratch/mockups/` (gitignored, local only).
     `content/home/trust-points.json`, `content/home/testimonials.json`,
     `content/services/services.json`.
 14. Open: see the last section.
+
+## Hero heading (owner, 2026-12-11, final text)
+
+- Line 1: „Седем пъти мерим.“
+- Line 2: „Лепим веднъж – завинаги.“ Only „завинаги.“ is italic; „Лепим
+  веднъж – “ is plain. The code now sets the whole second line in italic,
+  so line 2 is split into a plain part and an italic part.
+- The dash is an en dash (–) with a space on each side.
+- The hero paragraph under the heading is not changed (owner: „Не“ to a
+  rewrite toward tiles and stone).
 
 ## Buttons (owner marks 3–7)
 
@@ -73,20 +89,20 @@ bottom is final CTA → projects → testimonials.
 The strip under the hero, `content/home/trust-points.json`. The numbers
 „01–03“ stay.
 
-| Point | Now (title / text) | Target title | Target text (owner draft) |
-|---|---|---|---|
-| 1 | „Фокус върху детайла“ / „Планиране на разкроя и прецизно изпълнение.“ | „10+ години опит“ | „Десетилетие практика в лепенето на плочки и цялостния ремонт на бани.“ |
-| 2 | „Ясен работен процес“ / „Оглед, подготовка, облицовка и финален контрол.“ | „Опит и практика в Германия“ | „Години практика както тук, така и навън.“ |
-| 3 | „Локално обслужване“ / „За обекти във Варна и региона.“ | „Качествено изпълнение“ | „Работим за да стане, вечно. Истинската работа се вижда след година, две, пет. Евтиното сега, е скъпото утре.“ |
+Final text, owner 2026-12-11 ("Запиши и това така"). Each text is two
+lines, kept as he wrote them; no further copy review.
 
-Note for the copy review: „навън“ in point 2 can read as "abroad" or as
-"outdoors" (exterior work). He means abroad (Germany, from the title).
+| Point | Now (title / text) | Target title | Target text, line 1 / line 2 |
+|---|---|---|---|
+| 01 | „Фокус върху детайла“ / „Планиране на разкроя и прецизно изпълнение.“ | „10+ години опит“ | „Под всяка плочка има история.“ / „Ние сме прочели повечето.“ |
+| 02 | „Ясен работен процес“ / „Оглед, подготовка, облицовка и финален контрол.“ | „Опит и практика в Германия“ | „Казват, че лошите навици остават.“ / „Нашият е, че вече не можем на око.“ |
+| 03 | „Локално обслужване“ / „За обекти във Варна и региона.“ | „Прецизност в детайла“ | „Звучи като реклама за Вас.“ / „Просто „лоши“ навици за нас.“ |
 
 ## Copy review before planning
 
 The owner writes most of this copy on the spot ("на прима виста"). All new
 Bulgarian text in this spec (buttons, service card hooks, section lead,
-process steps, trust strip) gets one review pass with him **before this
+process steps; the hero heading and trust strip are final) gets one review pass with him **before this
 draft becomes a plan**: the lead proposes the polished text next to his
 draft, he approves or edits it once. Facts (years of experience, work in
 Germany) stay exactly as he gives them.
