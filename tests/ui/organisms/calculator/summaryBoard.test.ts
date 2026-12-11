@@ -88,7 +88,7 @@ describe("SummaryBoard rows and totals", () => {
 
   // spec: C3-6
   it("does not render the home free-visit CTA", () => {
-    expect(renderSummary()).not.toContain("Заяви оглед");
+    expect(renderSummary()).not.toContain("Заявете оглед");
   });
 
   // spec: C8-15

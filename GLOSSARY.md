@@ -166,7 +166,7 @@ Calculator SPEC §6 components (`BranchPick`, `QuestionBoard`, …): see
   this visit; **reviewer** is an agent role; documents audit is unrelated
   work.
 
-- `Site visit request` (Заяви оглед) — Navigation label for `<contacts>`. Not
+- `Site visit request` (Заявете оглед) — Navigation label for `<contacts>`. Not
   a `Service`, not a catalog line, not a badge.
 
 - `Badge kind (non-priced row)` — Catalog `laborPriceKind` with amount 0 and
@@ -184,7 +184,7 @@ Calculator SPEC §6 components (`BranchPick`, `QuestionBoard`, …): see
 
 ## Homonyms
 
-- Заяви оглед → `Site visit request`
+- Заявете оглед → `Site visit request`
 - Badge strings from `C8-5` → see `Badge kind` / `After-visit price status`
 - Обобщение / ориентировъчна цена (UI) → `SummaryBoard`
 - Calculator left column → `QuestionBoard`

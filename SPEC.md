@@ -568,10 +568,10 @@ spec-ids check reads a site-shell spec of its own (`ADR-0031`). Design:
 `docs/superpowers/specs/2026-12-11-site-header-design.md`.
 
 - `C13-1` Desktop header (from 1024 px), right side: the call pill, then
-  „Заяви оглед“ → `/contacts`, on every page. The call pill is an outlined
+  „Заявете оглед“ → `/contacts`, on every page. The call pill is an outlined
   pill with a gold handset icon and the masked phone `+359 89X XXX XXX`. From
   1024 to 1199 px it is a round handset button with the same bubble, so
-  „Заяви оглед“ stays on screen; its accessible name is „Обадете се, +359 89X
+  „Заявете оглед“ stays on screen; its accessible name is „Обадете се, +359 89X
   XXX XXX“ at every width. The `ThemeMenu` is not in the header.
 - `C13-2` The call pill is the call `ContactButton` of `K2-4`: a click opens
   the bubble with `0894 235 435`; an outside click or Esc closes it; with a
@@ -584,7 +584,7 @@ spec-ids check reads a site-shell spec of its own (`ADR-0031`). Design:
   8 px between the name and the buttons; below 360 px the name is hidden.
   Sizes grow smoothly from 360 px (compact) to 400 px (full) and stay full up
   to 1023 px: side padding 10→14 px, gap 6→8 px, ☰ width 32→40 px, handset
-  38→42 px, „Заяви оглед“ height 40→42 px and side padding 12→16 px, logo
+  38→42 px, „Заявете оглед“ height 40→42 px and side padding 12→16 px, logo
   mark 34→38 px.
 - `C13-4` The `ThemeMenu` is in the footer at every width and in the mobile
   menu drawer.

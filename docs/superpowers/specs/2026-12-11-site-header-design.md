@@ -15,14 +15,14 @@ page, so these items moved out of
 2. Where: header actions (right side), mobile menu.
 3. Viewport: both, mobile first (`PLAN.md`).
 4. Type: behaviour change, layout.
-5. Now: header right side holds the `ThemeMenu` icon and „Заяви оглед“ →
+5. Now: header right side holds the `ThemeMenu` icon and „Заявете оглед“ →
    `/contacts`.
 6. Target: the sections below.
 7. Reference: owner marks on the dev server, 2026-12-11; decisions of
    2026-12-08 and 2026-12-09.
 8. Done when:
    - Screenshots at 360, 375, 400 and 1280 px: the mobile row (☰, logo,
-     name, handset, „Заяви оглед“) is on one line with at least 8 px between
+     name, handset, „Заявете оглед“) is on one line with at least 8 px between
      the name and the buttons; at 320 px the name is hidden and nothing
      overlaps; desktop is unchanged apart from the right side.
    - Desktop: a click on the phone pill opens the bubble with the full
@@ -52,7 +52,7 @@ page, so these items moved out of
 
 | # | Place | Now | Target | Link |
 |---|---|---|---|---|
-| 1 | Header, primary button | „Заяви оглед“ → `/contacts` | unchanged | `/contacts` |
+| 1 | Header, primary button | „Заявете оглед“ → `/contacts` | unchanged | `/contacts` |
 | 2 | Header, theme icon spot | `ThemeMenu` icon | the masked phone `+359 89X XXX XXX`; a click does what the call `ContactButton` does on `<contacts>` (`K2-4`: `tel:` on mobile, number bubble on desktop). The `ThemeMenu` moves to the footer (decided below) | call |
 
 ### Decided 2026-12-11 (mockup `.scratch/mockups/header-theme.html`, option A)
@@ -60,13 +60,13 @@ page, so these items moved out of
 - The `ThemeMenu` leaves the desktop header and goes to the footer. On
   mobile it stays inside the menu drawer, as today. Owner: "харесва ми идеята
   за A".
-- Desktop header right side: the phone button, then „Заяви оглед“. The phone
+- Desktop header right side: the phone button, then „Заявете оглед“. The phone
   button is an outlined pill (like the secondary button) with a gold handset
   icon and `+359 89X XXX XXX`; a click opens a small bubble under it with the
   full number; outside click or Esc closes it (`K2-4`). Owner: "Харесва ми и
   като дизайн на бутоните".
 - Mobile header right side: a round handset button (`tel:` link) and
-  „Заяви оглед“. The tagline is hidden on mobile, as today.
+  „Заявете оглед“. The tagline is hidden on mobile, as today.
 
 ### Mobile header size (decided 2026-12-11, mockup `.scratch/mockups/header-menu.html`)
 
@@ -74,7 +74,7 @@ Owner: "при по-големи телефони, по голям header, пр�
 сбит който се събира ... Декстопа ... остава както си е сега фиксиран."
 
 - Mobile row, left to right: ☰, logo mark, „STEFANOV“, round handset
-  button, „Заяви оглед“. All on one line, never wrapping or overlapping.
+  button, „Заявете оглед“. All on one line, never wrapping or overlapping.
 - The row scales with the screen width. Between 360 px and 400 px every size
   grows smoothly (fluid sizing, e.g. CSS `clamp()`); from 400 px up to the
   desktop breakpoint it stays at the full size.
@@ -85,7 +85,7 @@ Owner: "при по-големи телефони, по голям header, пр�
   | Gap between items | 6 px | 8 px |
   | ☰ button | 32 px wide | 40 px wide |
   | Handset button | 38 px | 42 px |
-  | „Заяви оглед“ | 40 px high, 12 px side padding | 42 px high, 16 px side padding |
+  | „Заявете оглед“ | 40 px high, 12 px side padding | 42 px high, 16 px side padding |
   | Logo mark | 34 px | 38 px |
 
 - Why: in the mockup, the full sizes do not fit at 375 px (the name touches
@@ -123,7 +123,7 @@ Owner: "Надникването го върни, веднъж някъде ок
 
 | Place | 2026-12-08 | 2026-12-11 (holds) |
 |---|---|---|
-| Header | „Изчисли цена“ → `/calculator` (on calculator pages „Виж цените“ → `/price-list`) | „Заяви оглед“ → `/contacts`, plus the masked phone |
+| Header | „Изчисли цена“ → `/calculator` (on calculator pages „Виж цените“ → `/price-list`) | „Заявете оглед“ → `/contacts`, plus the masked phone |
 
 ## Earlier decisions still standing (2026-12-08 / 2026-12-09)
 
@@ -139,7 +139,7 @@ Owner: "Надникването го върни, веднъж някъде ок
 Each item has the lead's default.
 
 - **Header button on calculator pages:** on 2026-12-08 it was „Виж цените“
-  there. Default: „Заяви оглед“ on every page, as marked on 2026-12-11.
+  there. Default: „Заявете оглед“ on every page, as marked on 2026-12-11.
 - **☰ left or right:** the owner chose the compact size but did not name
   variant 1 or 2 explicitly. Default: left (his decision of 2026-12-09).
 - **Peek, once per visit or once per page:** his words allow both

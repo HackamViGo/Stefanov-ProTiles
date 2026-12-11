@@ -12,7 +12,7 @@ owner: human
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** The header shows the masked phone and „Заяви оглед“, the mobile row
+**Goal:** The header shows the masked phone and „Заявете оглед“, the mobile row
 gets ☰ and fluid sizes, the theme menu moves to the footer, and the drawer
 peeks once per visit after 5 s.
 
@@ -50,7 +50,7 @@ Vitest 4.1.12 (node, static markup), Playwright 1.65.1.
 ## Review Focus
 
 - No phone in env: the header shows no call pill and no handset, the row still
-  fits, „Заяви оглед“ stays. (Task 1 loader test, Task 2 static markup test.)
+  fits, „Заявете оглед“ stays. (Task 1 loader test, Task 2 static markup test.)
 - Visitor opens the drawer before the 5 s peek: no peek later in the visit.
   (Task 5 e2e.)
 - Touch screen at 1024 px or wider (coarse pointer): the pill is a `tel:`
@@ -166,7 +166,7 @@ E2E in `tests/e2e/site-header.spec.ts` (skip without the phone env):
 ```ts
 // spec: C13-1 — at 1280×720 on "/": `.site-header .theme-menu` count 0;
 //   in `.header-actions` the pill (button named "+359 89X XXX XXX") comes
-//   before the link "Заяви оглед" whose href is "/contacts".
+//   before the link "Заявете оглед" whose href is "/contacts".
 // spec: C13-2 — pill click → role "status" in `.site-header` has
 //   "0894 235 435"; Esc hides it; click again, click body at (8, 400) hides it.
 // spec: C13-2 — coarse pointer (matchMedia stub as in contacts-smoke) at

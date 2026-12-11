@@ -24,7 +24,7 @@ export type HeaderRow = {
   name: Box | null;
   /** The round handset link. */
   handset: Box;
-  /** The „Заяви оглед“ button. */
+  /** The „Заявете оглед“ button. */
   cta: Box;
 };
 
@@ -59,7 +59,7 @@ export async function readHeaderRow(
   const cta = await boxOf(
     header
       .locator(".header-actions")
-      .getByRole("link", { name: "Заяви оглед" }),
+      .getByRole("link", { name: "Заявете оглед" }),
     "CTA",
   );
   const nameLocator = header.locator(".brand__name");

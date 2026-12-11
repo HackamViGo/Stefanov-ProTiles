@@ -30,7 +30,7 @@ test.describe("site header call control", () => {
       .getByRole("button", { name: "+359 89X XXX XXX" });
     const cta = page
       .locator(".site-header .header-actions")
-      .getByRole("link", { name: "Заяви оглед" });
+      .getByRole("link", { name: "Заявете оглед" });
     await expect(pill).toBeVisible();
     await expect(cta).toHaveAttribute("href", "/contacts");
     const pillBox = await pill.boundingBox();
@@ -106,7 +106,7 @@ test.describe("site header call control at 1024px", () => {
     await page.goto("/");
     const actions = page.locator(".site-header .header-actions");
     const pill = actions.getByRole("button", { name: "+359 89X XXX XXX" });
-    const cta = actions.getByRole("link", { name: "Заяви оглед" });
+    const cta = actions.getByRole("link", { name: "Заявете оглед" });
     await expect(pill).toBeVisible();
     await expect(cta).toBeInViewport({ ratio: 1 });
     const pillBox = await pill.boundingBox();
