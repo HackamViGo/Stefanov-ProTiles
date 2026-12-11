@@ -13,8 +13,19 @@ test.describe("theme menu hydration", () => {
     await page.goto("/");
     await expect(page.locator("body")).toBeVisible();
 
-    const desktopTheme = page.locator(".header-actions__theme").first();
+    const desktopTheme = page.locator(".footer__theme");
+    await desktopTheme.scrollIntoViewIfNeeded();
     await desktopTheme.getByRole("button", { name: "Тема" }).click();
+    // spec: C13-4
+    const panelBox = await desktopTheme.getByRole("menu").boundingBox();
+    const viewport = page.viewportSize();
+    expect(panelBox, "footer theme panel must be rendered").not.toBeNull();
+    expect(viewport, "viewport must be set").not.toBeNull();
+    if (panelBox === null || viewport === null) return;
+    expect(panelBox.x).toBeGreaterThanOrEqual(0);
+    expect(panelBox.y).toBeGreaterThanOrEqual(0);
+    expect(panelBox.x + panelBox.width).toBeLessThanOrEqual(viewport.width);
+    expect(panelBox.y + panelBox.height).toBeLessThanOrEqual(viewport.height);
     await desktopTheme.getByRole("menuitemradio", { name: "Тъмна" }).click();
     await expectHtmlThemeDataset(page, "theme", "dark");
     await expectHtmlThemeDataset(page, "themeChoice", "dark");
