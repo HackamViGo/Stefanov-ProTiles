@@ -227,9 +227,12 @@ Each item has the lead's default.
   leave real reviews. Owner gave his Google Business link on 2026-12-11:
   https://share.google/RbwdRUgy6PFq9sw9f (it redirects to a Google
   `share.google` page; it is a share link, not necessarily the „write a
-  review“ link). Default: the owner hands the client this review link at the
-  final inspection; no review form on the site. Check that the link opens the
-  „write a review“ dialog before it is used anywhere.
+  review“ link). Checked by the owner's screenshot, 2026-12-11: the page
+  shows the „Добавете отзив“ button, so the link works as a review path
+  (one extra click). The profile has no reviews yet. Default: the owner
+  hands the client this link at the final inspection; no review form on the
+  site. A direct „ask for reviews“ link from Google Business would save the
+  click; optional.
 - **The owner's list continues** ("После ще довърша"): the projects section
   is not reviewed yet. The footer is on every page; when he reviews it, it
   goes to the site header draft or a footer draft, not here.
