@@ -41,6 +41,9 @@ Cross-page reads are listed in
   over-friendly. One voice across all copy, held as strictly as the capital
   "Вие / Вашият". This rule wins over a single wording the owner picks: when
   his wording breaks it, say so and offer a fix.
+- **Formal „Вие“ everywhere, buttons included (owner rule, 2026-12-11):**
+  „Вижте“, „Изчислете“, „Заявете“, „Свържете се“; never the informal „Виж“,
+  „Изчисли“, „Заяви“. Pronouns „Вие / Вашият“ start with a capital.
 - **Show, do not boast (owner rule, 2026-12-11):** never say we are the best
   or stress a strength in every sentence (Germany, quality, precision). Name
   a fact once, in passing; the context proves it. Do not repeat the same
