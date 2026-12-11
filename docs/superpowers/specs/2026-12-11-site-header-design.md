@@ -83,6 +83,24 @@ Owner: "при по-големи телефони, по голям header, пр�
 - Placement of ☰: left, before the logo, as decided on 2026-12-09 (mockup
   variant 1). The menu drawer opens from the left.
 
+### Opening the mobile menu (decided 2026-12-11)
+
+Owner: "Надникването го върни, веднъж някъде около 5 сек след отваряне на
+някоя страница. плавно 6-7% навътре. И плавно се прибира. (все пак още
+остава отварянето със слайд."
+
+- Two ways to open: a tap on ☰, and a swipe from the left screen edge
+  (kept from today: `useMobileNavEdgeGesture`, the edge strip
+  `mobile-nav-edge`; the strip stays invisible).
+- Peek: about 5 s after a page opens, the closed drawer slides in smoothly by
+  6–7% of the screen width, then slides back smoothly. Once per visit, not
+  on every page (lead's call, so it does not nag; see Open). The existing
+  `mobile-nav-drawer--peek` style is reused where it fits.
+- No peek when the drawer is already open, or when the user has asked for
+  reduced motion (`prefers-reduced-motion`; the CSS already handles it).
+- No scroll condition: the 2026-12-09 "only while the user scrolls" is
+  replaced by the 5 s timer.
+
 ### Replaces (decision of 2026-12-08)
 
 | Place | 2026-12-08 | 2026-12-11 (holds) |
@@ -94,9 +112,9 @@ Owner: "при по-големи телефони, по голям header, пр�
 - On calculator subpages the header is hidden on mobile and stays on
   desktop. A small menu button is acceptable there.
 - Mobile menu: the ☰ button left of the logo (now detailed in "Mobile
-  header size" above). The peek of that decision is under review (see
-  Open). Today the drawer opens from an invisible 23 px edge strip
-  (`mobile-nav-edge`); the visible ☰ replaces it.
+  header size" above). Its peek is replaced by "Opening the mobile menu"
+  above. Today the drawer opens only from an invisible 23 px edge strip
+  (`mobile-nav-edge`); the visible ☰ is added and the strip stays.
 
 ## Open
 
@@ -106,6 +124,5 @@ Each item has the lead's default.
   there. Default: „Заяви оглед“ on every page, as marked on 2026-12-11.
 - **☰ left or right:** the owner chose the compact size but did not name
   variant 1 or 2 explicitly. Default: left (his decision of 2026-12-09).
-- **Menu peek:** decided on 2026-12-09 (twice, at about 15 s and 45 s) when
-  the menu was a hidden edge strip. With a visible ☰ it is not needed.
-  Default: drop the peek.
+- **Peek, once per visit or once per page:** his words allow both
+  ("веднъж ... след отваряне на някоя страница"). Default: once per visit.
