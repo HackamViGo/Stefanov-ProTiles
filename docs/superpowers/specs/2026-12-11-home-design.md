@@ -11,9 +11,9 @@ he says so):
 
 1. He reviews the rest of `<home>` on the dev server: the projects section.
    The footer is on every page and gets its own draft.
-2. Copy review: the lead puts a polished version next to each of his drafts
-   (buttons, service card hooks, three options for the services
-   lead, process steps); he approves or edits once. See "Copy review before
+2. Copy review: done. Every text on `<home>` that he touched is final (owner,
+   2026-12-11: "Текстовете съм ги решил"). What is left is the lead's read
+   of all visible text on `<home>` for builder words; see "Copy review before
    planning".
 3. He settles the Open list or accepts its defaults.
 4. He approves this spec; then `writing-plans`.
