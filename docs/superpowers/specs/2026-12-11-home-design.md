@@ -115,6 +115,35 @@ answers that.
 - The small label above and any line under the heading: not decided; default
   keep the label as is, no extra line.
 
+## Projects and reviews, one section (owner, 2026-12-13, not yet confirmed)
+
+The lead's reading of his message; he corrects it on the mockup. It would
+replace the standalone testimonials carousel and the 2026-12-08 projects
+section (two images and a text).
+
+- Mockup: `/home/agents/audit-clone/.scratch/mockups/home-projects-reviews.html`
+  (local only). It becomes the agents' reference once he accepts it.
+- Desktop, left: the `/projects` cover images slide left and right, with arrows
+  on the cover.
+- Desktop, right: reviews stacked one under another. Each slides up from below
+  with a light animation; the first stops level with the top of the cover, the
+  next under it, until the box is full (3–4). Then they scroll up until the
+  last one.
+- Mobile: projects first, reviews under them.
+- At least 4 reviews, all from real clients. Text written by us appears only
+  as marked sample text, never in production.
+- Lead's proposals, not decided: the scroll stops at the last review (no
+  loop), pauses on hover and has a pause button; this section goes before the
+  final CTA block.
+- Final CTA: the two buttons have the same size. Label „Вашият следващ проект“
+  kept unless he changes it.
+- Service cards (lead's reading of "add the 2 lines on top of the current
+  ones"): the new text goes on top, the old text stays under it and is not
+  deleted; it is the base for a later rewrite of the `<services>` text.
+- Later: step icons as one set (next message), the process photo.
+- `/projects` has no covers yet: `public/media/projects/` does not exist and
+  `content/projects/manifest.json` lists template sample collections.
+
 ## Copy review before planning
 
 The owner writes most of this copy on the spot ("на прима виста"). All new
