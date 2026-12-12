@@ -84,8 +84,8 @@ Marks 1–2 (header) moved to the site header draft.
 | Final CTA, primary | „Виж колко ще струва“ → `/calculator` | „Изчислете сега“ → `/calculator` |
 | Final CTA, secondary | „Виж цените“ → `/price-list` | „Свържете се с нас“ → `/contacts` |
 
-Still valid from 2026-12-08 unless he says otherwise: the order at the
-bottom is final CTA → projects → testimonials.
+The order at the bottom stays final CTA → projects → reviews (confirmed
+2026-12-13).
 
 ## Trust strip (owner marks 1–6, third round)
 
@@ -115,34 +115,39 @@ answers that.
 - The small label above and any line under the heading: not decided; default
   keep the label as is, no extra line.
 
-## Projects and reviews, one section (owner, 2026-12-13, not yet confirmed)
+## Projects and reviews, one section (owner, 2026-12-13, confirmed)
 
-The lead's reading of his message; he corrects it on the mockup. It would
-replace the standalone testimonials carousel and the 2026-12-08 projects
+It replaces the standalone testimonials carousel and the 2026-12-08 projects
 section (two images and a text).
 
-- Mockup: `/home/agents/audit-clone/.scratch/mockups/home-projects-reviews.html`
-  (local only). It becomes the agents' reference once he accepts it.
+- Reference mockup: `/home/agents/audit-clone/.scratch/mockups/home-projects-reviews.html`
+  (local only). He accepted the animation: „Точно така трябва да стане.“
 - Desktop, left: the `/projects` cover images slide left and right, with arrows
-  on the cover.
-- Desktop, right: reviews stacked one under another. Each slides up from below
-  with a light animation; the first stops level with the top of the cover, the
-  next under it, until the box is full (3–4). Then they scroll up until the
-  last one.
-- Mobile: projects first, reviews under them.
-- At least 4 reviews, all from real clients. Text written by us appears only
-  as marked sample text, never in production.
-- Lead's proposals, not decided: the scroll stops at the last review (no
-  loop), pauses on hover and has a pause button; this section goes before the
-  final CTA block.
-- Final CTA: the two buttons have the same size. Label „Вашият следващ проект“
-  kept unless he changes it.
+  on the cover. Right: reviews stacked one under another.
+- Three reviews slide up from below, once. Nothing scrolls by itself after
+  that; the visitor scrolls the rest inside the box.
+- Order on every viewport: final CTA block, then projects, then reviews. On
+  mobile they are one column in that order. His reason: a visitor on a phone
+  may never reach a CTA placed at the bottom.
+- Reviews are mock text for now, marked as sample and never in production; he
+  replaces them with real ones (at least 4).
+- Final CTA: both buttons have the same size; the label „Вашият следващ
+  проект“ stays; the italic gold part of the heading is „колко ще струва?“.
 - Service cards (lead's reading of "add the 2 lines on top of the current
   ones"): the new text goes on top, the old text stays under it and is not
   deleted; it is the base for a later rewrite of the `<services>` text.
-- Later: step icons as one set (next message), the process photo.
+- Later: the process photo.
 - `/projects` has no covers yet: `public/media/projects/` does not exist and
   `content/projects/manifest.json` lists template sample collections.
+
+## Icons (owner, 2026-12-13)
+
+- One line-icon set for the whole site:
+  `/home/agents/audit-clone/.scratch/mockups/icons/` (local only; see its
+  `README.md`). Waiting for his approval.
+- Used by: the four process steps on `<home>`, the four calculator category
+  icons, the three standards on `<about-us>` (he rejects the current ones),
+  and later cases.
 
 ## Copy review before planning
 
@@ -253,8 +258,7 @@ them when he reaches those parts.
 
 Each item has the lead's default.
 
-- **Step icons:** which icon per step. Lead's call ("Иконка ако не се
-  подразбира").
+- **Icons:** he approves the set; see "Icons".
 - **Process photo:** which of the owner's photos replaces the stock one.
 - **Shared texts:** marks 8–12 also change `<services>`. Default: one text
   for both pages.
