@@ -4,11 +4,11 @@
     "eyebrow": "УСЛУГА",
     "title": "Интериор"
   },
-  "storyImageSrc": "/media/services/interior/interior-story.avif",
+  "storyImageSrc": "/media/services/interior/2.avif",
   "storyImageAlt": "Интериор с положени плочки.",
   "zigzag": {
     "splitAfterSectionIndex": 1,
-    "secondStoryImageSrc": "/media/services/interior/interior-2.avif",
+    "secondStoryImageSrc": "/media/services/interior/3.avif",
     "secondStoryImageAlt": "Интериор – колона с черен мрамор и златни акценти."
   },
   "intro": {
