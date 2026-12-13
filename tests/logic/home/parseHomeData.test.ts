@@ -4,7 +4,7 @@
 
 import { describe, expect, it } from "vitest";
 
-import { parseTrustData } from "@/logic/home/parseHomeData";
+import { parseHomeData, parseTrustData } from "@/logic/home/parseHomeData";
 
 function trustWith(lines: unknown): unknown {
   return { sectionLabel: "x", points: [{ title: "t", lines }] };
@@ -33,5 +33,61 @@ describe("parseTrustData", () => {
     ["a non-array", "ab"],
   ])("throws on %s", (_name, lines) => {
     expect(() => parseTrustData(trustWith(lines))).toThrow(/lines/);
+  });
+});
+
+function homeWithIcon(icon: unknown): unknown {
+  const str = "x";
+  return {
+    hero: {
+      label: str,
+      titleLead: str,
+      titleSecond: str,
+      titleItalic: str,
+      text: str,
+      primaryLabel: str,
+      primaryHref: str,
+      secondaryLabel: str,
+      secondaryHref: str,
+      chip: str,
+      photoSrc: str,
+      photoAlt: str,
+    },
+    process: {
+      label: str,
+      title: str,
+      text: str,
+      photoSrc: str,
+      photoAlt: str,
+      moreHref: str,
+      moreLabel: str,
+      stepLabel: "Стъпка",
+      steps: [{ title: str, text: str, icon }],
+    },
+    finalCta: {
+      label: str,
+      title: str,
+      titleItalic: str,
+      primaryLabel: str,
+      primaryHref: str,
+      secondaryLabel: str,
+      secondaryHref: str,
+    },
+  };
+}
+
+describe("parseHomeData process icons", () => {
+  // spec: C14-6
+  it("accepts a known icon", () => {
+    const result = parseHomeData(homeWithIcon("step-final"));
+    expect(result.process.steps[0]?.icon).toBe("step-final");
+    expect(result.process.stepLabel).toBe("Стъпка");
+  });
+
+  // spec: C14-6
+  it("throws on an unknown icon and names the path and allowed values", () => {
+    expect(() => parseHomeData(homeWithIcon("step-nope"))).toThrow(
+      /process\.steps\[0\]\.icon.*step-inspection/,
+    );
   });
 });

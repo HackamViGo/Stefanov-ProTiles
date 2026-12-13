@@ -9,6 +9,7 @@ import {
   resolveHubResumeBranches,
 } from "@/contracts/calculator/persistence";
 import type { BranchDocument } from "@/contracts/calculator/types";
+import type { BranchIconPlace } from "../../atoms/BranchIcon";
 import { BranchPick } from "../../molecules/BranchPick";
 import { DecisionDialog } from "../../molecules/DecisionDialog";
 import { createCalculatorStorage } from "@/ui/hooks/calculator/createCalculatorStorage";
@@ -21,11 +22,13 @@ type ResumeTarget = {
   branchId: BranchDocument["id"];
 };
 
-const branchPickerIconPaths: Readonly<Record<BranchDocument["id"], string>> = {
-  bathroom: "/media/categories/bathtub.png",
-  interior: "/media/categories/interior-room.png",
-  exterior: "/media/categories/exterior.png",
-  staircase: "/media/categories/stairs.png",
+const branchPickerIcons: Readonly<
+  Record<BranchDocument["id"], BranchIconPlace>
+> = {
+  bathroom: "calc-bathroom",
+  interior: "calc-interior",
+  exterior: "calc-exterior",
+  staircase: "calc-stairs",
 };
 
 /**
@@ -72,8 +75,7 @@ export function BranchPicker(props: {
                 key={category.id}
                 title={category.titleBg}
                 description={category.descriptionBg}
-                iconSrc={branchPickerIconPaths[category.id]}
-                iconFallbackVariant={category.id}
+                icon={branchPickerIcons[category.id]}
                 disabled={disabled}
                 {...(disabled
                   ? {

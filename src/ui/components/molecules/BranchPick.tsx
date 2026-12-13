@@ -4,10 +4,7 @@
 
 import type { MouseEvent, ReactElement } from "react";
 import { BranchButton } from "../atoms/BranchButton";
-import {
-  BranchIcon,
-  type BranchIconFallbackVariant,
-} from "../atoms/BranchIcon";
+import { BranchIcon, type BranchIconPlace } from "../atoms/BranchIcon";
 import { StatusBadge, type StatusBadgeVariant } from "../atoms/StatusBadge";
 
 /**
@@ -18,9 +15,7 @@ import { StatusBadge, type StatusBadgeVariant } from "../atoms/StatusBadge";
 export function BranchPick(props: {
   title: string;
   description: string;
-  iconSrc: string;
-  iconFallbackVariant: BranchIconFallbackVariant;
-  useIconFallback?: boolean;
+  icon: BranchIconPlace;
   disabled?: boolean;
   badge?: { variant: StatusBadgeVariant; label: string };
   onClick: (event: MouseEvent<HTMLButtonElement>) => void;
@@ -30,11 +25,7 @@ export function BranchPick(props: {
       onClick={props.onClick}
       {...(props.disabled === true ? { disabled: true } : {})}
     >
-      <BranchIcon
-        src={props.iconSrc}
-        fallbackVariant={props.iconFallbackVariant}
-        {...(props.useIconFallback === true ? { useFallback: true } : {})}
-      />
+      <BranchIcon icon={props.icon} />
       <h3 className="calculator-category__title">{props.title}</h3>
       <p className="calculator-category__description">{props.description}</p>
       {props.badge !== undefined ? (

@@ -62,6 +62,8 @@ export function assembleHomePageViewModel(
       moreLabel: content.home.process.moreLabel,
       steps: content.home.process.steps.map((step, index) => ({
         number: formatStepNumber(index),
+        label: `${content.home.process.stepLabel} ${String(index + 1)}`,
+        icon: step.icon,
         title: step.title,
         text: step.text,
       })),

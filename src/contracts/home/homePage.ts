@@ -2,6 +2,17 @@
  * @file home page view model shared by Logic and templates.
  */
 
+/** Icon places of the process steps (C14-6, C14-11). */
+export const PROCESS_STEP_ICONS = [
+  "step-inspection",
+  "step-planning",
+  "step-execution",
+  "step-final",
+] as const;
+
+/** One process step icon place. */
+export type ProcessStepIcon = (typeof PROCESS_STEP_ICONS)[number];
+
 /** Props for the home route template. */
 export type HomePageViewModel = {
   /** Hero section copy and imagery. */
@@ -54,7 +65,13 @@ export type HomePageViewModel = {
     photoAlt: string;
     moreHref?: string;
     moreLabel?: string;
-    steps: { number: string; title: string; text: string }[];
+    steps: {
+      number: string;
+      label: string;
+      icon: ProcessStepIcon;
+      title: string;
+      text: string;
+    }[];
   };
   /** Bottom call-to-action block. */
   finalCta: {

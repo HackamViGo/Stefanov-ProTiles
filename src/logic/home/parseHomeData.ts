@@ -2,7 +2,11 @@
  * @file validates home-related Data JSON before mapping.
  */
 
-import type { HomePageViewModel } from "../../contracts/home/homePage";
+import {
+  PROCESS_STEP_ICONS,
+  type HomePageViewModel,
+  type ProcessStepIcon,
+} from "../../contracts/home/homePage";
 import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
 import { parseCatalogItem } from "../shared/parseCatalogItem";
 import { readRequiredStrings } from "../site/assertContentStrings";
@@ -34,7 +38,8 @@ type HomeData = {
   > & {
     moreHref: string;
     moreLabel: string;
-    steps: { title: string; text: string }[];
+    stepLabel: string;
+    steps: { title: string; text: string; icon: ProcessStepIcon }[];
   };
   finalCta: Omit<HomePageViewModel["finalCta"], "id">;
 };
@@ -72,6 +77,7 @@ const PROCESS_FIELDS = [
   "photoAlt",
   "moreHref",
   "moreLabel",
+  "stepLabel",
 ] as const;
 
 function parseTitleTextPoint(
@@ -82,6 +88,21 @@ function parseTitleTextPoint(
     "title",
     "text",
   ] as const);
+}
+
+function parseProcessStep(
+  raw: unknown,
+  path: string,
+): { title: string; text: string; icon: ProcessStepIcon } {
+  const point = parseTitleTextPoint(raw, path);
+  const icon = assertJsonRecord(raw, path)["icon"];
+  const allowed: readonly unknown[] = PROCESS_STEP_ICONS;
+  if (!allowed.includes(icon)) {
+    throw new Error(
+      `${path}.icon must be one of ${PROCESS_STEP_ICONS.join(", ")}, found ${JSON.stringify(icon)}`,
+    );
+  }
+  return { ...point, icon: icon as ProcessStepIcon };
 }
 
 function parseTrustPoint(
@@ -199,7 +220,7 @@ function parseProcess(raw: unknown, path: string): HomeData["process"] {
     throw new Error(`${path}.steps must be an array`);
   }
   const steps = record["steps"].map((entry, index) =>
-    parseTitleTextPoint(entry, `${path}.steps[${String(index)}]`),
+    parseProcessStep(entry, `${path}.steps[${String(index)}]`),
   );
   return { ...strings, steps };
 }

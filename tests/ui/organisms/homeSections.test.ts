@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import { CtaBanner } from "@/ui/components/organisms/home/CtaBanner";
+import { ProcessSection } from "@/ui/components/organisms/home/ProcessSection";
 import { Hero } from "@/ui/components/organisms/home/Hero";
 import { TrustStrip } from "@/ui/components/organisms/home/TrustStrip";
 
@@ -71,5 +72,43 @@ describe("home organisms", () => {
     );
     expect(html).toMatch(/<h2>[^<]*<em>колко ще струва\?<\/em><\/h2>/);
     expect(html).not.toContain("<p>");
+  });
+});
+
+describe("home process organism", () => {
+  // spec: C14-6
+  it("ProcessSection shows an icon and a step label per step, and a path", () => {
+    const icons = [
+      "step-inspection",
+      "step-planning",
+      "step-execution",
+      "step-final",
+    ] as const;
+    const html = renderToStaticMarkup(
+      createElement(ProcessSection, {
+        id: "process",
+        label: "l",
+        title: "t",
+        text: "x",
+        photoSrc: "/media/process-precision-finishing.jpg",
+        photoAlt: "a",
+        steps: icons.map((icon, index) => ({
+          number: `0${String(index + 1)}`,
+          label: `Стъпка ${String(index + 1)}`,
+          icon,
+          title: `title ${String(index)}`,
+          text: `text ${String(index)}`,
+        })),
+      }),
+    );
+    const found = [...html.matchAll(/site-icon--(step-[a-z]+)/g)].map(
+      (m) => m[1],
+    );
+    expect(found).toEqual([...icons]);
+    const labels = [
+      ...html.matchAll(/<span class="steps__label">([^<]*)<\/span>/g),
+    ].map((m) => m[1]);
+    expect(labels).toEqual(["Стъпка 1", "Стъпка 2", "Стъпка 3", "Стъпка 4"]);
+    expect(html).toMatch(/<svg[^>]*steps__path[^>]*aria-hidden="true"/);
   });
 });

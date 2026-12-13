@@ -37,6 +37,18 @@ describe("home copy: hero, trust, process, final CTA", () => {
       "Всеки обект е различен, затова започваме с разбиране: каква е основата, какви материали трябват и какво позволява мястото.",
     );
     expect(process.moreLabel).toBe("Повече за нас ↗");
+    expect(process.steps.map((s) => s.label)).toEqual([
+      "Стъпка 1",
+      "Стъпка 2",
+      "Стъпка 3",
+      "Стъпка 4",
+    ]);
+    expect(process.steps.map((s) => s.icon)).toEqual([
+      "step-inspection",
+      "step-planning",
+      "step-execution",
+      "step-final",
+    ]);
     expect(process.steps.map((s) => [s.title, s.text])).toEqual([
       [
         "Оглед и консултация",

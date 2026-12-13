@@ -32,28 +32,13 @@ describe("calculator v2 atoms — controls", () => {
   });
 
   // spec: C6-1
-  it("BranchIcon renders next/image when not in CSS fallback mode", () => {
+  it("BranchIcon renders the site icon span for its place", () => {
     const html = renderToStaticMarkup(
-      createElement(BranchIcon, {
-        src: "/media/categories/bathtub.png",
-        fallbackVariant: "bathroom",
-      }),
+      createElement(BranchIcon, { icon: "calc-bathroom" }),
     );
-    expect(html).toContain('alt=""');
-    expect(html).toContain("calculator-category__icon--asset");
-    expect(html).toContain('width="48"');
-  });
-
-  // spec: C6-1
-  it("BranchIcon renders CSS fallback span when useFallback is true", () => {
-    const html = renderToStaticMarkup(
-      createElement(BranchIcon, {
-        src: "/media/categories/bathtub.png",
-        fallbackVariant: "staircase",
-        useFallback: true,
-      }),
-    );
-    expect(html).toContain("calculator-category__icon--staircase");
+    expect(html).toContain("calculator-category__icon");
+    expect(html).toContain("site-icon--calc-bathroom");
+    expect(html).toContain("aria-hidden");
     expect(html).not.toContain("<img");
   });
 
