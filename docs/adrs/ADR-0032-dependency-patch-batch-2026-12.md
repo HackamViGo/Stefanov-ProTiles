@@ -22,9 +22,10 @@ gate file.
 - Alerts, lockfile only: `cross-spawn` 7.1.2, `minimatch` 11.0.12.
 - `eslint` 10.16.0, `globals` 17.15.0, `@types/node` 26.6.11,
   `@commitlint/cli` 21.3.0, `postcss` 8.5.34.
+- `actions/setup-node` 7.2.0 in the quality gate workflow. The agents profile
+  cannot write to `.github/`, so the owner made this change too.
 
 ## Consequences
 
 Versions stay exact and frozen until the owner asks again. Dependabot closes
-its pull requests when `main` has the versions. `actions/setup-node` 7.2.0 is
-not part of this batch: the agents profile cannot write to `.github/`.
+its pull requests when `main` has the versions.
