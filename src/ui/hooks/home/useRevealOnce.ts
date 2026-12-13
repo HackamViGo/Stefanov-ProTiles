@@ -33,6 +33,7 @@ function getMotionAllowed(): boolean {
  * Runs idle, armed, in, done once per mount. Server render and reduced motion
  * stay `idle`.
  *
+ * @typeParam T - Element type the ref is attached to.
  * @returns The element ref and the current phase.
  */
 export function useRevealOnce<T extends Element>(): {

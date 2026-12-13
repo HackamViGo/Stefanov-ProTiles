@@ -787,12 +787,12 @@
   align-self: start;
   width: 3rem;
   height: 3rem;
-  color: var(--color-accent);
+  color: var(--color-accent-on-inverse);
 }
 
 .steps__label {
   grid-column: 2;
-  color: var(--color-accent);
+  color: var(--color-accent-on-inverse);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -815,12 +815,15 @@
   line-height: 1.55;
 }
 
+/* The heading sits above the buttons at every width (approved mockup); a row
+   squeezed the heading and pushed the buttons off screen from 751 px. */
 .cta-panel {
   padding: clamp(1.75rem, 4vw, 3.5rem);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
+  text-align: center;
+  gap: 1.75rem;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
@@ -828,8 +831,11 @@
 }
 
 .cta-panel h2 {
+  max-width: 22em;
+  margin-inline: auto;
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   margin-bottom: 0.5rem;
+  text-wrap: balance;
 }
 
 .cta-panel h2 em {
@@ -847,7 +853,6 @@
 .cta-panel__actions {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  flex-shrink: 0;
   width: 100%;
   max-width: 35rem;
   align-items: stretch;

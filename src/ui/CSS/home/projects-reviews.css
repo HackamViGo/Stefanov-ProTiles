@@ -41,7 +41,13 @@
   position: relative;
   flex: 0 0 100%;
   scroll-snap-align: start;
-  color: var(--primitive-warm-white);
+  color: var(--color-hero-fg);
+}
+
+/* WHY inset: the track and .project-covers clip overflow, so an outside ring
+   on a slide would be cut off and keyboard focus would be invisible. */
+.project-covers__slide:focus-visible {
+  outline-offset: -0.375rem;
 }
 
 .project-covers__image {
@@ -53,10 +59,7 @@
   inset: auto 0 0;
   display: block;
   padding: 3rem 1.25rem 1.9rem;
-  background: linear-gradient(
-    transparent,
-    color-mix(in srgb, var(--primitive-black) 80%, transparent)
-  );
+  background: var(--gradient-cover-caption);
 }
 
 .project-covers__caption strong {
@@ -68,7 +71,7 @@
 
 .project-covers__caption span {
   font-size: var(--text-sm);
-  color: var(--primitive-footer-text-muted);
+  color: var(--color-hero-fg-muted);
 }
 
 .project-covers__arrow {

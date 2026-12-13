@@ -6,7 +6,14 @@
 export type Deployment = "development" | "preview" | "production";
 
 /** One review row from Data. */
-export type Review = { quote: string; source: string; sample: boolean };
+export type Review = {
+  /** The client's words. */
+  quote: string;
+  /** Who said it and about which job. */
+  source: string;
+  /** True for placeholder text that must never reach production. */
+  sample: boolean;
+};
 
 /**
  * Reads the deployment from the environment; anything unknown is production.

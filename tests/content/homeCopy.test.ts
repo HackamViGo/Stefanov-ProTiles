@@ -2,7 +2,7 @@
  * @file home copy from the design spec, read through loadHomePage (C14-12).
  */
 
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { loadHomePage } from "@/logic/home/loadHomePage";
 import { loadServicesPage } from "@/logic/services/loadServicesPage";
@@ -147,5 +147,25 @@ describe("home copy: projects and reviews", () => {
       "Тераса с настилка и стена от естествен камък и каменна пътека през градината.",
       "Хол в топли тонове с бежов диван, осветени рафтове и светъл под.",
     ]);
+  });
+});
+
+describe("home reviews in production", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  // spec: C14-8
+  it("drops every sample review from the real testimonials.json", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("VERCEL_ENV", "production");
+    expect(loadHomePage().reviews.items).toEqual([]);
+  });
+
+  // spec: C14-8
+  it("keeps the sample reviews on a Vercel preview", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("VERCEL_ENV", "preview");
+    expect(loadHomePage().reviews.items.length).toBeGreaterThan(0);
   });
 });

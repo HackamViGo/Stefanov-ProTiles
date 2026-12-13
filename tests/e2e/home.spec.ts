@@ -4,6 +4,8 @@ import { expect, test } from "@playwright/test";
 
 const VIEWPORTS = [
   { width: 360, height: 800 },
+  // WHY: 751-775 px once overflowed (final CTA row); tablet portrait guards it.
+  { width: 768, height: 1024 },
   { width: 1280, height: 800 },
 ];
 

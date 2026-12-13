@@ -14,6 +14,7 @@
   --color-accent: var(--primitive-gold-light-theme);
   --color-accent-muted: var(--primitive-gold-muted-light);
   --color-accent-text: var(--primitive-gold-text-light);
+  --color-accent-on-inverse: var(--primitive-gold-light-theme);
 
   --color-border: var(--primitive-border-light);
   --color-border-strong: var(--primitive-border-strong-light);
@@ -91,6 +92,7 @@
   --color-accent: var(--primitive-gold-dark);
   --color-accent-muted: var(--primitive-gold-muted-dark);
   --color-accent-text: var(--primitive-gold-light);
+  --color-accent-on-inverse: var(--primitive-gold-text-light);
 
   --color-border: var(--primitive-border-dark);
   --color-border-strong: var(--primitive-border-strong-dark);
@@ -182,6 +184,10 @@
 
   --color-hero-fg: var(--primitive-warm-white);
   --color-hero-fg-muted: var(--primitive-stone-light);
+  --gradient-cover-caption: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--primitive-charcoal) 80%, transparent)
+  );
   --color-hero-eyebrow: var(--primitive-gold-light);
   --color-hero-side-note-bg: color-mix(
     in srgb,

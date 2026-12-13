@@ -10,10 +10,15 @@ import { useProjectCovers } from "@/ui/hooks/home/useProjectCovers";
 
 /** One cover slide. */
 export type ProjectCover = {
+  /** Link target of the slide. */
   href: string;
+  /** Caption title. */
   title: string;
+  /** Caption line under the title. */
   text: string;
+  /** Photo path under public/. */
   photoSrc: string;
+  /** Accessible photo description. */
   photoAlt: string;
 };
 
@@ -34,7 +39,7 @@ export function ProjectCovers(props: {
   return (
     <div className="project-covers">
       <div className="project-covers__track" ref={trackRef}>
-        {props.items.map((item, index) => (
+        {props.items.map((item) => (
           <Link
             key={item.photoSrc}
             className="project-covers__slide"
@@ -46,7 +51,6 @@ export function ProjectCovers(props: {
               className="project-covers__image"
               fill
               sizes="(min-width: 47rem) 60vw, 100vw"
-              priority={index === 0}
             />
             <span className="project-covers__caption">
               <strong>{item.title}</strong>

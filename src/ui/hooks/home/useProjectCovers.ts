@@ -25,18 +25,30 @@ export function useProjectCovers(count: number): {
 } {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [current, setCurrent] = useState(0);
+  // Cover an arrow asked for while the smooth scroll is still on its way;
+  // a second fast click steps on from there instead of repeating a step.
+  const targetRef = useRef<number | null>(null);
 
   useEffect(() => {
     const track = trackRef.current;
     if (track === null) return undefined;
     const onScroll = (): void => {
-      setCurrent(
-        coverIndexFromScroll(track.scrollLeft, track.clientWidth, count),
+      const index = coverIndexFromScroll(
+        track.scrollLeft,
+        track.clientWidth,
+        count,
       );
+      setCurrent(index);
+      if (targetRef.current === index) targetRef.current = null;
+    };
+    const onScrollEnd = (): void => {
+      targetRef.current = null;
     };
     track.addEventListener("scroll", onScroll, { passive: true });
+    track.addEventListener("scrollend", onScrollEnd);
     return () => {
       track.removeEventListener("scroll", onScroll);
+      track.removeEventListener("scrollend", onScrollEnd);
     };
   }, [count]);
 
@@ -44,18 +56,18 @@ export function useProjectCovers(count: number): {
     (index: number): void => {
       const track = trackRef.current;
       if (track === null) return;
-      track.scrollTo({
-        left: wrapCoverIndex(index, count) * track.clientWidth,
-      });
+      const target = wrapCoverIndex(index, count);
+      targetRef.current = target;
+      track.scrollTo({ left: target * track.clientWidth });
     },
     [count],
   );
 
   const showPrevious = useCallback((): void => {
-    goTo(current - 1);
+    goTo((targetRef.current ?? current) - 1);
   }, [goTo, current]);
   const showNext = useCallback((): void => {
-    goTo(current + 1);
+    goTo((targetRef.current ?? current) + 1);
   }, [goTo, current]);
 
   return { trackRef, current, showPrevious, showNext };
