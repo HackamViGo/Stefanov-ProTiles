@@ -1,12 +1,14 @@
 /**
- * @file anthracite footer with the brand, navigation, and the year.
+ * @file anthracite footer with the brand, navigation, the year, and the theme menu.
  */
 
 import Link from "next/link";
 import type { ReactElement } from "react";
 import { Container } from "../../atoms/Container";
+import type { SiteThemeMenuCopy } from "@/contracts/site/siteChrome";
 import type { SiteBrandLockup } from "@/contracts/site/siteMeta";
 import { BrandLockup } from "../../molecules/BrandLockup";
+import { ThemeMenu } from "../../molecules/ThemeMenu";
 
 /**
  * Renders the site footer.
@@ -20,6 +22,7 @@ export function SiteFooter(props: {
   links: { href: string; label: string }[];
   year: string;
   navLabel: string;
+  theme: SiteThemeMenuCopy;
 }): ReactElement {
   return (
     <footer className="footer">
@@ -35,7 +38,15 @@ export function SiteFooter(props: {
             </Link>
           ))}
         </nav>
-        <p className="footer__copy">{props.year}</p>
+        <div className="footer__copy">
+          <span>{props.year}</span>
+          <ThemeMenu
+            className="footer__theme"
+            menuLabel={props.theme.menuLabel}
+            choiceLabel={props.theme.choiceLabel}
+            options={props.theme.options}
+          />
+        </div>
       </Container>
     </footer>
   );

@@ -56,7 +56,7 @@ semantic tokens).
 ## Five UI levels
 
 Atomic levels and workflows:
-`.cursor/skills/frontend/SKILL.md` and `reference/atomic/*.md`. Function size
+`.claude/skills/frontend/SKILL.md` and `reference/atomic/*.md`. Function size
 and shape limits (complexity 12, max params 4, max depth 3, function length):
 `eslint.config.mjs` and [docs/reference/gates.md](docs/reference/gates.md) —
 there is **no per-file line cap** (`C2-10`). Columns and page seam:
@@ -111,7 +111,10 @@ Header active link:
 `usePathname()`. Mobile nav:
 [`useMobileHeaderNav`](src/ui/hooks/site/useMobileHeaderNav.ts). A11y labels and
 theme menu copy: [`content/site/chrome-ui.json`](content/site/chrome-ui.json)
-via `parseChromeUi` / chrome loaders.
+via `parseChromeUi` / chrome loaders. Header right side: the call pill (round
+handset from 1024 to 1199 px) and „Заявете оглед“; below 1024 px the row is ☰,
+logo, handset, CTA. The theme menu lives in the footer and in the mobile drawer
+(`SPEC.md` section 13).
 
 Public routes: see `project.config.json` → `ui.routes` (registry refresh is
 issue #68).
@@ -196,13 +199,13 @@ Detailed type scale and per-component sizes live in `sections.css`, `hero.css`,
 
 ### Breakpoints (in site CSS)
 
-| Breakpoint             | Typical effect                                                 |
-| ---------------------- | -------------------------------------------------------------- |
-| **≤750px**             | Single-column site grids, footer stack, hero side note hidden  |
-| **≤1023px**            | Mobile header panel; theme menu in panel; compact brand lockup |
-| **≥1024px**            | Desktop inline nav                                             |
-| **≤1100px**            | Services grid drops to 2 columns (from 4)                      |
-| **≥960px / 768px / …** | Contacts layout (`contacts/layout.css`)                        |
+| Breakpoint             | Typical effect                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------- |
+| **≤750px**             | Single-column site grids, footer stack, hero side note hidden                         |
+| **≤1023px**            | Mobile header row (☰, logo, handset, CTA) with fluid sizes; theme menu in the drawer |
+| **≥1024px**            | Desktop inline nav                                                                    |
+| **≤1100px**            | Services grid drops to 2 columns (from 4)                                             |
+| **≥960px / 768px / …** | Contacts layout (`contacts/layout.css`)                                               |
 
 ## Atoms
 
@@ -216,6 +219,7 @@ Site atoms (**exists** unless noted). SPEC §6 calculator atoms marked.
 | **SkipLink**            | `atoms/SkipLink.tsx`            | exists; skip to `#main`                                  |
 | **Panel**               | `atoms/Panel.tsx`               | exists; generic surfaced panel                           |
 | **ThemeMenuIcon**       | `atoms/ThemeMenuIcon.tsx`       | exists; theme menu icons                                 |
+| **MenuIcon**            | `atoms/MenuIcon.tsx`            | exists; three-line icon of the mobile header menu button |
 | **MediaImage**          | `atoms/MediaImage.tsx`          | exists; responsive media wrapper                         |
 | **AboutUsStandardIcon** | `atoms/AboutUsStandardIcon.tsx` | exists; about-us list icons                              |
 | **ProjectGalleryIcon**  | `atoms/ProjectGalleryIcon.tsx`  | exists; project gallery chrome                           |
@@ -257,10 +261,10 @@ Grouped by folder under `src/ui/components/organisms/`.
 
 ### `site/`
 
-| Component      | Role                                       |
-| -------------- | ------------------------------------------ |
-| **SiteHeader** | exists; fixed header, nav, CTA, theme menu |
-| **SiteFooter** | exists; footer grid, links, copyright      |
+| Component      | Role                                                  |
+| -------------- | ----------------------------------------------------- |
+| **SiteHeader** | exists; fixed header, ☰, nav, call pill/handset, CTA |
+| **SiteFooter** | exists; footer grid, links, copyright, theme menu     |
 
 ### `home/` (route `/` only)
 
@@ -326,11 +330,10 @@ add **no** other component name. Without a phone in env the block is hidden
 
 ### `contacts/`
 
-| Component              | Role                                        |
-| ---------------------- | ------------------------------------------- |
-| **ContactsPageLayout** | exists; channel sidebar + form slot         |
-| **ContactDetails**     | exists; phone, email, service area (`K2-1`) |
-| **ContactForm**        | exists; contact form and field groups       |
+| Component              | Role                                                                                                                         |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **ContactsPageLayout** | exists; form slot plus optional embedded SummaryBoard (`K2-1`, `K4-4`): right of the form on desktop, bar above it on mobile |
+| **ContactForm**        | exists; contact form and field groups                                                                                        |
 
 ## Templates and pages
 
@@ -390,7 +393,7 @@ hooks).
 ## Adding or changing UI
 
 1. Classify the piece using the five levels:
-   [`.cursor/skills/frontend/SKILL.md`](.cursor/skills/frontend/SKILL.md)
+   [`.claude/skills/frontend/SKILL.md`](.claude/skills/frontend/SKILL.md)
    (`reference/atomic/*`), [ARCHITECTURE.md](ARCHITECTURE.md) for imports, and
    `eslint.config.mjs` for function limits.
 2. Reuse an existing atom or molecule before inventing a variant.

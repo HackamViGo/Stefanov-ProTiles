@@ -894,6 +894,7 @@ function curvedStairShapeSurchargeView() {
   }
   const committed = {
     material: selectOption({
+      measures: {},
       step: materialStep,
       group: materialGroup,
       option: tile,

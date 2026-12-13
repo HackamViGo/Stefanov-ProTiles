@@ -61,6 +61,7 @@ function questionBoardSliceFixture(
     openPrompt: null,
     showStep: true,
     onSelect: noop,
+    onDeselect: noop,
     onQuantityChange: noop,
     onQuantityBlurClear: () => {
       noop();

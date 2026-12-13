@@ -29,6 +29,7 @@ describe("advance — auto and required groups", () => {
     }
     expect(shouldAutoAdvance(step, { ...freshStepAnswers() })).toBe(false);
     const answered = selectOption({
+      measures: {},
       step,
       group,
       option,

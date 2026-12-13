@@ -42,6 +42,7 @@ export function useQuestionBoardCore(props: QuestionBoardRuntimeProps) {
       wizard.setActiveNudgeGroupId,
       wizard.setOpenPrompt,
       wizard.setSkippedToFinal,
+      derived.measures,
       derived.currentStep,
       derived.currentWorkspaceStep,
       derived.visibleSteps,

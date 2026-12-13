@@ -13,8 +13,19 @@ test.describe("theme menu hydration", () => {
     await page.goto("/");
     await expect(page.locator("body")).toBeVisible();
 
-    const desktopTheme = page.locator(".header-actions__theme").first();
+    const desktopTheme = page.locator(".footer__theme");
+    await desktopTheme.scrollIntoViewIfNeeded();
     await desktopTheme.getByRole("button", { name: "Тема" }).click();
+    // spec: C13-4
+    const panelBox = await desktopTheme.getByRole("menu").boundingBox();
+    const viewport = page.viewportSize();
+    expect(panelBox, "footer theme panel must be rendered").not.toBeNull();
+    expect(viewport, "viewport must be set").not.toBeNull();
+    if (panelBox === null || viewport === null) return;
+    expect(panelBox.x).toBeGreaterThanOrEqual(0);
+    expect(panelBox.y).toBeGreaterThanOrEqual(0);
+    expect(panelBox.x + panelBox.width).toBeLessThanOrEqual(viewport.width);
+    expect(panelBox.y + panelBox.height).toBeLessThanOrEqual(viewport.height);
     await desktopTheme.getByRole("menuitemradio", { name: "Тъмна" }).click();
     await expectHtmlThemeDataset(page, "theme", "dark");
     await expectHtmlThemeDataset(page, "themeChoice", "dark");
@@ -37,26 +48,32 @@ test.describe("mobile nav hydration", () => {
 
   test("opens and closes the mobile drawer", async ({ page }) => {
     await page.goto("/");
-    const edge = page.getByRole("button", { name: "Отвори меню" });
-    await expect(edge).toBeVisible();
-    await edge.click();
-    await expect(edge).toHaveAttribute("aria-expanded", "true");
+    const toggle = page.getByRole("button", { name: "Отвори меню" });
+    await expect(toggle).toBeVisible();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await expect(page.locator(".mobile-nav-drawer--open")).toBeVisible();
 
     await page.locator(".mobile-nav-backdrop").click();
-    await expect(edge).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await expect(page.locator(".mobile-nav-drawer--open")).toHaveCount(0);
   });
 
+  // spec: C13-6
   test("opens during peek hint and navigates from a drawer link", async ({
     page,
   }) => {
+    await page.clock.install();
     await page.goto("/");
     await page.evaluate(() => {
       window.sessionStorage.clear();
     });
     await page.reload();
-    await page.waitForTimeout(1200);
+    await expect(
+      page.getByRole("button", { name: "Отвори меню" }),
+    ).toBeVisible();
+    await page.clock.runFor(5100);
+    await expect(page.locator(".mobile-nav-drawer--peek")).toHaveCount(1);
     await page.getByRole("button", { name: "Отвори меню" }).click();
     await expect(page.locator(".mobile-nav-drawer--open")).toBeVisible();
     await expect(page.locator(".mobile-nav-drawer--peek")).toHaveCount(0);

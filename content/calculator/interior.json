@@ -178,27 +178,35 @@
           "options": [
             {
               "id": "primerP02",
-              "kind": "choice",
+              "kind": "quantity",
               "catalogCode": "P02",
-              "quantityFrom": "area"
+              "unit": "m2",
+              "step": 0.1,
+              "prefillFrom": "area"
             },
             {
               "id": "cleanP03",
-              "kind": "choice",
+              "kind": "quantity",
               "catalogCode": "P03",
-              "quantityFrom": "area"
+              "unit": "m2",
+              "step": 0.1,
+              "prefillFrom": "area"
             },
             {
               "id": "patchP04",
-              "kind": "choice",
+              "kind": "quantity",
               "catalogCode": "P04",
-              "quantityFrom": "area"
+              "unit": "m2",
+              "step": 0.1,
+              "prefillFrom": "area"
             },
             {
               "id": "plasterP05",
-              "kind": "choice",
+              "kind": "quantity",
               "catalogCode": "P05",
-              "quantityFrom": "area"
+              "unit": "m2",
+              "step": 0.1,
+              "prefillFrom": "area"
             },
             {
               "id": "selfLevelP09",

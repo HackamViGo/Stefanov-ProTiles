@@ -36,6 +36,18 @@ Cross-page reads are listed in
   before merge.
 - Parsers throw on missing or empty required fields; match existing key shapes
   when adding fields.
+- **Voice (owner rule, every page):** casual but professional; it closes the
+  distance without being chummy. Never cold, stiff or brochure-like, never
+  over-friendly. One voice across all copy, held as strictly as the capital
+  "Вие / Вашият". This rule wins over a single wording the owner picks: when
+  his wording breaks it, say so and offer a fix.
+- **Formal „Вие“ everywhere, buttons included (owner rule, 2026-12-11):**
+  „Вижте“, „Изчислете“, „Заявете“, „Свържете се“; never the informal „Виж“,
+  „Изчисли“, „Заяви“. Pronouns „Вие / Вашият“ start with a capital.
+- **Show, do not boast (owner rule, 2026-12-11):** never say we are the best
+  or stress a strength in every sentence (Germany, quality, precision). Name
+  a fact once, in passing; the context proves it. Do not repeat the same
+  word or number (like "4" services) across neighbouring texts.
 
 **Registry:** `project.config.json` → `data` lists the same paths for tooling.
 

@@ -41,6 +41,7 @@ function stairPrepPrimerFixture() {
     throw new Error("missing staircase primer fixture");
   }
   const answers = selectOption({
+    measures: {},
     step: prepStep,
     group: prepGroup,
     option: primer,

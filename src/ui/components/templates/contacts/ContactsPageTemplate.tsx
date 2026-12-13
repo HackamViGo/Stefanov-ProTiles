@@ -9,13 +9,12 @@ import { buildHandoffSummaryBoardProps } from "@/contracts/handoff/handoffSummar
 import { useContactsHandoffView } from "@/ui/hooks/contacts/useContactsHandoffView";
 import { SummaryBoard } from "../../organisms/calculator/SummaryBoard";
 import { ContactsPageLayout } from "../../organisms/contacts/ContactsPageLayout";
-import { ContactDetails } from "../../organisms/contacts/ContactDetails";
 import { ContactForm } from "../../organisms/contacts/ContactForm";
 import { PageHero } from "../../organisms/shared/PageHero";
 import { Button } from "../../atoms/Button";
 
 /**
- * Arranges the contacts hero with channels and the contact form.
+ * Arranges the contacts hero with the contact form.
  *
  * @param props - Contacts page view model from Logic.
  */
@@ -71,9 +70,7 @@ export function ContactsPageTemplate(
         {hero.lead}
       </PageHero>
       <ContactsPageLayout
-        channels={props.channels}
         form={form}
-        details={<ContactDetails {...props.channels} />}
         {...(handoffBoard !== undefined ? { handoffBoard } : {})}
         {...(handoff.handoffHydration !== undefined
           ? { handoffHydration: handoff.handoffHydration }

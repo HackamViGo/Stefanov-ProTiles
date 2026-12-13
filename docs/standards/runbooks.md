@@ -10,7 +10,6 @@ applies_to: ["docs/runbooks/**"]
 related:
   - ../templates/runbook.md
   - ../schemas/runbook.schema.yaml
-  - ../runbooks/knowledge-memory-backup.md
   - ../runbooks/add-page-slug.md
 ---
 
@@ -27,11 +26,10 @@ allowed; do not mass-rekind them without an owner decision.
 
 ## Active runbooks
 
-| File                                                                 | Kind     | Role                                          |
-| -------------------------------------------------------------------- | -------- | --------------------------------------------- |
-| [setup.md](../runbooks/setup.md)                                     | standard | Local Node/pnpm, env, Husky, editor           |
-| [deployment.md](../runbooks/deployment.md)                           | standard | Build artifact and hosting notes              |
-| [troubleshooting.md](../runbooks/troubleshooting.md)                 | standard | Common local and CI failures                  |
-| [add-page-slug.md](../runbooks/add-page-slug.md)                     | runbook  | New page slug + JSON + loader checklist       |
-| [projects-gallery-media.md](../runbooks/projects-gallery-media.md)   | runbook  | `/projects` manifest + AVIF folders           |
-| [knowledge-memory-backup.md](../runbooks/knowledge-memory-backup.md) | runbook  | Biweekly zip of `.cursor/` (memory db, rules) |
+| File                                                               | Kind     | Role                                    |
+| ------------------------------------------------------------------ | -------- | --------------------------------------- |
+| [setup.md](../runbooks/setup.md)                                   | standard | Local Node/pnpm, env, Husky, editor     |
+| [deployment.md](../runbooks/deployment.md)                         | standard | Build artifact and hosting notes        |
+| [troubleshooting.md](../runbooks/troubleshooting.md)               | standard | Common local and CI failures            |
+| [add-page-slug.md](../runbooks/add-page-slug.md)                   | runbook  | New page slug + JSON + loader checklist |
+| [projects-gallery-media.md](../runbooks/projects-gallery-media.md) | runbook  | `/projects` manifest + AVIF folders     |

@@ -5,8 +5,6 @@
 declare global {
   namespace NodeJS {
     interface ProcessEnv {
-      /** Public contact email shown on the contacts page. */
-      readonly NEXT_PUBLIC_CONTACT_EMAIL?: string;
       /** Public contact phone shown on the contacts page. */
       readonly NEXT_PUBLIC_CONTACT_PHONE?: string;
     }

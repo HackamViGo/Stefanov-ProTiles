@@ -60,9 +60,50 @@
   display: none;
 }
 
+/* Pill: outlined like button--secondary, 48 px high, gold handset. */
+.header-call--pill.button,
+.header-call--pill .button {
+  min-height: 48px;
+  padding: 0 20px 0 16px;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.header-call svg {
+  color: var(--color-accent);
+}
+
+/* Bubble sits under the pill, right-aligned (C13-2). */
+.header-call.contact-button-wrap {
+  display: inline-block;
+}
+
+.header-call.contact-button-wrap .contact-button__bubble {
+  top: calc(100% + 10px);
+  left: auto;
+  right: 0;
+}
+
+/* Round handset, 42 px; the mobile row scales it down at narrow widths. */
+.header-call.header-call--icon {
+  width: 42px;
+  height: 42px;
+  min-height: 0;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+}
+
+.header-call.header-call--icon svg {
+  width: 20px;
+  height: 20px;
+}
+
 .mobile-nav-edge {
   position: fixed;
-  inset-block: 0;
+  inset-block: var(--header-height) 0;
   inset-inline-start: 0;
   width: clamp(18px, 5vw, 36px);
   z-index: 51;
@@ -117,7 +158,8 @@
 }
 
 .mobile-nav-drawer--peek {
-  animation: mobile-nav-drawer-peek 0.9s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+  /* WHY: 1.6s equals HINT_DURATION_MS in useMobileNavPeekHint. */
+  animation: mobile-nav-drawer-peek 1.6s ease-in-out forwards;
 }
 
 @keyframes mobile-nav-drawer-peek {
@@ -126,8 +168,9 @@
     transform: translateX(-100%);
   }
 
-  42% {
-    transform: translateX(calc(-100% + clamp(3rem, 22vw, 5.5rem)));
+  35%,
+  65% {
+    transform: translateX(calc(-100% + 6.5vw));
   }
 }
 
@@ -159,13 +202,70 @@
   right: auto;
 }
 
+/* Menu button: below 1024 px only, first in the row (C13-3, C13-5). */
+.header-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
 @media (max-width: 1023px) {
-  .header-content {
-    gap: 0.5rem;
+  .site-header {
+    --header-pad: clamp(10px, 10vw - 26px, 14px);
+    --header-gap: clamp(6px, 5vw - 12px, 8px);
+    --header-menu-w: clamp(32px, 20vw - 40px, 40px);
+    --header-handset: clamp(38px, 10vw + 2px, 42px);
+    --header-cta-h: clamp(40px, 5vw + 22px, 42px);
+    --header-cta-pad: clamp(12px, 10vw - 24px, 16px);
+    --header-mark: clamp(34px, 10vw - 2px, 38px);
   }
 
-  /* Theme stays in the mobile nav panel; frees horizontal space in the bar. */
-  .header-actions__theme {
+  /* Row padding replaces the container inset for the header only. */
+  .site-header .header-content {
+    width: calc(100% - 2 * var(--header-pad));
+    gap: var(--header-gap);
+  }
+
+  .header-menu-toggle {
+    display: inline-flex;
+    width: var(--header-menu-w);
+  }
+
+  .header-actions {
+    gap: var(--header-gap);
+  }
+
+  /* A larger system font must not push the name under the buttons: the name
+     shrinks with an ellipsis and keeps 8 px to the buttons (C13-3). */
+  .site-header .brand {
+    min-width: 0;
+    margin-inline-end: calc(8px - var(--header-gap));
+  }
+
+  .site-header .brand__text {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .site-header .brand__name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .header-call.header-call--icon {
+    width: var(--header-handset);
+    height: var(--header-handset);
+  }
+
+  .header-call.header-call--pill {
     display: none;
   }
 
@@ -173,9 +273,46 @@
     display: inline-flex;
   }
 
-  .header-actions__cta .button {
-    padding-inline: 0.85rem;
+  .header-actions__cta.button {
+    min-height: var(--header-cta-h);
+    height: var(--header-cta-h);
+    padding: 0 var(--header-cta-pad);
     font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 359px) {
+  .site-header .brand__name {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header-call.header-call--icon {
+    display: none;
+  }
+}
+
+/* Small laptops: the full pill would push the CTA off screen, so it collapses
+   to a round 48 px handset that keeps the bubble (C13-1). The number stays the
+   accessible name. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .header-call--pill.button,
+  .header-call--pill .button {
+    width: 48px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .header-call--pill .contact-button__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 

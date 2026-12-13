@@ -4,7 +4,7 @@ id: setup
 title: "Local development setup"
 status: active
 created: 2026-11-07
-updated: 2026-11-25
+updated: 2026-12-11
 owner: human
 applies_to: ["**"]
 related:
@@ -13,8 +13,6 @@ related:
   - ../standards/contributing.md
   - deployment.md
   - troubleshooting.md
-  - knowledge-memory-backup.md
-  - ../adrs/ADR-0006-knowledge-memory-protocol.md
   - ../../SECURITY.md
 ---
 
@@ -47,10 +45,9 @@ pnpm install
 2. Set values as described below and in
    [standards/secrets.md](../standards/secrets.md).
 
-| Variable                    | Required?                                | Where it is read          |
-| --------------------------- | ---------------------------------------- | ------------------------- |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | No (contacts page hides values if empty) | `readPublicContactInfo()` |
-| `NEXT_PUBLIC_CONTACT_PHONE` | No                                       | same                      |
+| Variable                    | Required?                           | Where it is read          |
+| --------------------------- | ----------------------------------- | ------------------------- |
+| `NEXT_PUBLIC_CONTACT_PHONE` | No (the call button hides if empty) | `readPublicContactInfo()` |
 
 Never commit real secrets. Types for these keys:
 [`src/env.d.ts`](../../src/env.d.ts). Tooling-only keys (test registry approval)
@@ -63,13 +60,29 @@ are documented in [standards/testing.md](../standards/testing.md), not in
 pnpm dev
 ```
 
+The dev server listens on every address (`--hostname 0.0.0.0`, port 3000).
+On this computer open `http://localhost:3000`. In Claude Code the `dev` entry of
+the local `.claude/launch.json` starts the same command in the Browser pane.
+
+### Open it on a phone (same Wi-Fi)
+
+1. Start `pnpm dev` as above.
+2. Find the computer's address on the home network: `hostname -I` (today
+   `192.168.68.105`).
+3. On the phone, on the same Wi-Fi, open `http://<that address>:3000`.
+
+`next.config.ts` allows `192.168.68.*` in `allowedDevOrigins`; without it the
+page loads but no button works (see troubleshooting, "Dev server on a phone").
+If the router moves to another network range, add that range there and restart
+`pnpm dev`.
+
 Production-like check:
 
 ```bash
 pnpm run check:ci     # full gate: check:push + build + e2e
 ```
 
-## Editor setup (VS Code / Cursor)
+## Editor setup (VS Code)
 
 **`.vscode/` is gitignored** so editor preferences stay on each machine; a fresh
 clone does not ship workspace settings. The repo root
@@ -95,38 +108,16 @@ Recommended workspace settings: format on save, ESLint fixes on save,
 
 ## Agent and scratch directories (local only)
 
-| Path                  | Role                                                                                                |
-| --------------------- | --------------------------------------------------------------------------------------------------- |
-| `.agents/`            | Unused. Matt Pocock skills come from the Claude session plugin `mattpocock-skills` (`CLAUDE.md`).   |
-| `.cursor/hook-state/` | Ephemeral hook runtime (session/idempotency); gitignored; not a work ledger.                        |
-| `.cursor/`            | Cursor rules (`memory.mdc`, `architecture.mdc`, …), hooks, skills, knowledge-memory DB; not in git. |
-| `.scratch/`           | Throwaway probe scripts (delete when done).                                                         |
-| `.tmp/`               | Scratch outputs and gate logs (not product images).                                                 |
-| `.USER/`              | Owner secrets (e.g. owner-hooks key); never commit or share.                                        |
+| Path        | Role                                                |
+| ----------- | --------------------------------------------------- |
+| `.scratch/` | Throwaway probe scripts (delete when done).         |
+| `.tmp/`     | Scratch outputs and gate logs (not product images). |
+| `.USER/`    | Owner secrets; never commit or share.               |
 
 Tracked agent entry points: [`AGENTS.md`](../../AGENTS.md),
-[`.cursorrules`](../../.cursorrules), and architecture docs under
-`docs/adrs/` (including
-[ADR-0006](../adrs/ADR-0006-knowledge-memory-protocol.md)). Runtime hooks are
-tracked under `.cursor/hooks*`. Full `.cursor/skills` and rules stay local.
-Knowledge-memory MCP is configured in `.cursor/mcp.json`
-(`KNOWLEDGE_MEMORY_DIR` → `.cursor/memory`). After upgrading MemoryMCP,
-**reload/restart the MCP server in Cursor** so tools such as `list_domains` /
-`list_tags` appear. Biweekly backup:
-[knowledge-memory-backup.md](knowledge-memory-backup.md).
-
-### Hook layers
-
-| Layer              | Owner toggle                                    | What it does                                                                                          |
-| ------------------ | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Ship (git/deploy)  | **Always on** after `pnpm install`              | Blocks `--no-verify`, force push, destructive git in Cursor + owner `git` wrapper (`~/.bash_aliases`) |
-| Agent (safeguards) | `pt start` / `pt stop` (`.USER/owner-hooks.sh`) | Blocks edits to allowlist, Husky, workflows, lint configs; stop-hook runs targeted `pnpm run` checks  |
-
-During a multi-axis audit the owner may run **`pt stop`** so agent
-stop/validation does not interrupt long audits. **Ship hooks stay active**; only
-the agent layer is disabled. Re-enable with `pt start` when you want agents
-blocked from weakening safeguards again. Keep `.USER/owner-hooks.sh` synced from
-`scripts/owner-hooks.sh`.
+[`CLAUDE.md`](../../CLAUDE.md), the skills in `.claude/skills/`, the subagents
+in `.claude/agents/` and the hooks in `.claude/hooks/` (ADR-0028). What each
+hook does: [gates.md](../reference/gates.md), section 5.
 
 ## Husky hooks
 

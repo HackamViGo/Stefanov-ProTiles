@@ -153,12 +153,9 @@ function withoutEscapeId(answers: StepAnswers): StepAnswers {
   if (answers.escapeId === undefined) {
     return answers;
   }
-  return {
-    selected: answers.selected,
-    quantities: answers.quantities,
-    measures: answers.measures,
-    prompts: answers.prompts,
-  };
+  const rest = { ...answers };
+  delete rest.escapeId;
+  return rest;
 }
 
 function registerMeasure(
@@ -239,13 +236,23 @@ function cleanQuantitySelections(
   return changed ? { ...answers, selected } : answers;
 }
 
+/** Drops prefill marks of options that no longer hold a quantity (SPEC C4.5-8). */
+function pruneStalePrefilled(answers: StepAnswers): StepAnswers {
+  const { prefilled, ...rest } = answers;
+  if (prefilled === undefined) {
+    return answers;
+  }
+  const kept = prefilled.filter((id) => answers.quantities[id] !== undefined);
+  return kept.length === 0 ? rest : { ...rest, prefilled: kept };
+}
+
 function finalizeStepAnswers(
   input: { groups: BranchGroup[]; prompt?: BranchStep["prompt"] },
   answers: StepAnswers,
   keepOptionId?: string,
 ): StepAnswers {
   const cleaned = cleanQuantitySelections(input.groups, answers, keepOptionId);
-  return pruneStalePromptAnswer(input.prompt, cleaned);
+  return pruneStalePromptAnswer(input.prompt, pruneStalePrefilled(cleaned));
 }
 
 /**
@@ -270,9 +277,172 @@ export function applyClearsGroup(
 }
 
 /**
+ * Finds the filled quantity card that a clicked quantity card must not replace
+ * until its own value is committed (SPEC C4.5-6).
+ */
+function filledExclusiveHolderId(
+  group: BranchGroup,
+  option: BranchOption,
+  current: string[],
+  prev: StepAnswers,
+): string | undefined {
+  if (group.mode !== "exclusive" || !isQuantityOption(option)) {
+    return undefined;
+  }
+  return current.find(
+    (id) =>
+      id !== option.id &&
+      group.options.some(
+        (entry) => entry.id === id && isQuantityOption(entry),
+      ) &&
+      isQuantityFilled(prev.quantities[id]),
+  );
+}
+
+// C4.5-6: the clicked card is a candidate; the filled card keeps its value.
+function candidateAnswers(
+  group: BranchGroup,
+  selectedIds: string[],
+  prev: StepAnswers,
+): StepAnswers {
+  return {
+    ...withoutEscapeId(prev),
+    selected: { ...prev.selected, [group.id]: selectedIds },
+  };
+}
+
+/**
+ * Whether an option is an open candidate: selected without a positive value
+ * while another quantity card of its exclusive group holds one (SPEC C4.5-6).
+ *
+ * @param group - Group definition.
+ * @param answers - Draft answers for the step.
+ * @param optionId - Option to test.
+ * @returns True when the option is a pending candidate.
+ */
+function isOpenCandidate(
+  group: BranchGroup,
+  answers: StepAnswers,
+  optionId: string,
+): boolean {
+  if (
+    group.mode !== "exclusive" ||
+    isQuantityFilled(answers.quantities[optionId])
+  ) {
+    return false;
+  }
+  return (answers.selected[group.id] ?? []).some(
+    (id) => id !== optionId && isQuantityFilled(answers.quantities[id]),
+  );
+}
+
+/**
+ * Deselects one option and clears its value (SPEC C4.5-7, check square).
+ *
+ * @param input - Step, group, option and previous answers.
+ * @returns Answers without the option, its quantity and its measure.
+ */
+export function deselectOption(input: {
+  step: BranchStep;
+  group: BranchGroup;
+  option: BranchOption;
+  prev: StepAnswers;
+}): StepAnswers {
+  const { step, group, option, prev } = input;
+  return finalizeStepAnswers(
+    { groups: step.groups, prompt: step.prompt },
+    {
+      ...withoutEscapeId(prev),
+      selected: {
+        ...prev.selected,
+        [group.id]: (prev.selected[group.id] ?? []).filter(
+          (id) => id !== option.id,
+        ),
+      },
+      quantities: withoutQuantityKey(prev.quantities, option.id),
+      measures: dropOptionMeasure(prev.measures, option),
+    },
+  );
+}
+
+/**
+ * Resolves the starting field value of a quantity option (SPEC C4.5-8).
+ *
+ * @param option - Quantity option, possibly carrying `prefillFrom`.
+ * @param measures - Cross-step measures by id.
+ * @returns The positive measure value, or undefined when there is none.
+ */
+export function resolvePrefillQuantity(
+  option: BranchOption,
+  measures: Record<string, number>,
+): number | undefined {
+  if (option.prefillFrom === undefined) {
+    return undefined;
+  }
+  const value = measures[option.prefillFrom];
+  return value !== undefined && value > 0 ? value : undefined;
+}
+
+function withPrefilledQuantity(
+  answers: StepAnswers,
+  option: BranchOption,
+  measures: Record<string, number>,
+): StepAnswers {
+  if (answers.quantities[option.id] !== undefined) {
+    return answers;
+  }
+  const prefill = resolvePrefillQuantity(option, measures);
+  if (prefill === undefined) {
+    return answers;
+  }
+  return {
+    ...answers,
+    quantities: { ...answers.quantities, [option.id]: prefill },
+    prefilled: [...(answers.prefilled ?? []), option.id],
+  };
+}
+
+/**
+ * Makes every unedited prefilled quantity follow its measure (SPEC C4.5-8).
+ *
+ * @param steps - Branch steps that define `prefillFrom`.
+ * @param answersByStep - Answers keyed by step id.
+ * @param measures - Cross-step measures by id.
+ * @returns Answers with unedited prefilled values set to the current measure;
+ *   the input when nothing changes. Edited values and missing measures stay.
+ */
+export function followPrefilledQuantities(
+  steps: BranchStep[],
+  answersByStep: CommittedAnswers,
+  measures: Record<string, number>,
+): CommittedAnswers {
+  let result = answersByStep;
+  for (const step of steps) {
+    const answers = result[step.id];
+    if (answers?.prefilled === undefined) {
+      continue;
+    }
+    let quantities = answers.quantities;
+    for (const option of step.groups.flatMap((group) => group.options)) {
+      if (!answers.prefilled.includes(option.id)) {
+        continue;
+      }
+      const value = resolvePrefillQuantity(option, measures);
+      if (value !== undefined && quantities[option.id] !== value) {
+        quantities = { ...quantities, [option.id]: value };
+      }
+    }
+    if (quantities !== answers.quantities) {
+      result = { ...result, [step.id]: { ...answers, quantities } };
+    }
+  }
+  return result;
+}
+
+/**
  * Applies one option click for exclusive or multiple groups.
  *
- * @param input - Group, all step groups, option, and previous answers (`group.mode` drives behavior).
+ * @param input - Group, all step groups, option, previous answers and the cross-step measures that feed `prefillFrom` (`group.mode` drives behavior).
  * @returns Updated step answers.
  */
 export function selectOption(input: {
@@ -280,6 +450,7 @@ export function selectOption(input: {
   group: BranchGroup;
   option: BranchOption;
   prev: StepAnswers;
+  measures: Record<string, number>;
 }): StepAnswers {
   const { step, group, option, prev } = input;
   const finalizeInput = { groups: step.groups, prompt: step.prompt };
@@ -295,11 +466,18 @@ export function selectOption(input: {
   const current = [...(prev.selected[group.id] ?? [])].filter(
     (id) => !clearsIds.has(id),
   );
+  const holderId = filledExclusiveHolderId(group, option, current, prev);
+  if (holderId !== undefined) {
+    return finalizeStepAnswers(
+      finalizeInput,
+      candidateAnswers(group, [holderId, option.id], prev),
+      option.id,
+    );
+  }
 
   let nextSelected: string[];
   let quantities = { ...prev.quantities };
   let measures = { ...prev.measures };
-
   if (group.mode === "exclusive") {
     const previousId = current[0];
     const previousOption = group.options.find(
@@ -311,19 +489,7 @@ export function selectOption(input: {
       measures = dropOptionMeasure(measures, previousOption);
     }
   } else if (current.includes(option.id)) {
-    nextSelected = current.filter((id) => id !== option.id);
-    quantities = withoutQuantityKey(quantities, option.id);
-    measures = dropOptionMeasure(measures, option);
-    return finalizeStepAnswers(
-      finalizeInput,
-      {
-        ...withoutEscapeId(prev),
-        selected: { ...prev.selected, [group.id]: nextSelected },
-        quantities,
-        measures,
-      },
-      option.id,
-    );
+    return deselectOption({ step, group, option, prev });
   } else {
     nextSelected = [...current, option.id];
   }
@@ -334,7 +500,34 @@ export function selectOption(input: {
     quantities,
     measures: registerMeasure(measures, option),
   };
-  return finalizeStepAnswers(finalizeInput, next, option.id);
+  return finalizeStepAnswers(
+    finalizeInput,
+    withPrefilledQuantity(next, option, input.measures),
+    option.id,
+  );
+}
+
+/**
+ * Whether a candidate's text is not a positive valid value, so it must not
+ * replace the old card (SPEC C4.5-6).
+ *
+ * @param group - Group definition.
+ * @param option - Quantity option.
+ * @param answers - Draft answers for the step.
+ * @param raw - Field text.
+ * @returns True for an open candidate whose text has a validation issue.
+ */
+export function isInvalidCandidateText(
+  group: BranchGroup,
+  option: BranchOption,
+  answers: StepAnswers,
+  raw: string,
+): boolean {
+  return (
+    isOpenCandidate(group, answers, option.id) &&
+    resolveQuantityInputIssue(raw, quantityLimitsForOption(option)) !==
+      undefined
+  );
 }
 
 /**
@@ -380,6 +573,9 @@ export function mergePendingQuantityStrings(
         continue;
       }
       const raw = quantityStrings[option.id] ?? "";
+      if (isInvalidCandidateText(group, option, next, raw)) {
+        continue;
+      }
       const parsed = parseQuantityInput(raw);
       const current = next.quantities[option.id];
       if (parsed === current) {
@@ -547,8 +743,11 @@ export function setQuantity(input: {
     input.value,
   );
 
+  // WHY: a typed value is an edit, so it no longer follows its measure (C4.5-8).
+  const prefilled = input.prev.prefilled?.filter((id) => id !== input.optionId);
   const next = {
     ...withoutEscapeId(input.prev),
+    prefilled,
     selected,
     quantities,
     measures,

@@ -35,35 +35,67 @@ function ContactButtonIcon(props: { kind: "call" | "mail" }): ReactElement {
   );
 }
 
+function joinClass(base: string, extra: string | undefined): string {
+  return extra === undefined ? base : `${base} ${extra}`;
+}
+
 function CallContactButton(props: {
   phone: string;
   label: string;
+  className?: string | undefined;
+  iconOnly?: boolean | undefined;
+  accessibleLabel?: string | undefined;
 }): ReactElement {
   const coarse = useCoarsePointer();
   const telHref = buildTelHrefFromPhone(props.phone);
   const display = formatDisplayPhone(props.phone);
   const { open, toggle, rootRef } = useContactCallBubble();
 
+  if (props.iconOnly === true) {
+    return (
+      <Button
+        href={telHref}
+        variant="secondary"
+        className={joinClass(
+          "contact-button contact-button--icon",
+          props.className,
+        )}
+        aria-label={props.label}
+      >
+        <ContactButtonIcon kind="call" />
+      </Button>
+    );
+  }
+
   if (coarse) {
     return (
-      <Button href={telHref} variant="secondary" className="contact-button">
+      <Button
+        href={telHref}
+        variant="secondary"
+        className={joinClass("contact-button", props.className)}
+        aria-label={props.accessibleLabel}
+      >
         <ContactButtonIcon kind="call" />
-        {props.label}
+        <span className="contact-button__label">{props.label}</span>
       </Button>
     );
   }
 
   return (
-    <div className="contact-button-wrap" ref={rootRef}>
+    <div
+      className={joinClass("contact-button-wrap", props.className)}
+      ref={rootRef}
+    >
       <Button
         type="button"
         variant="secondary"
         className="contact-button"
         onClick={toggle}
         aria-expanded={open}
+        aria-label={props.accessibleLabel}
       >
         <ContactButtonIcon kind="call" />
-        {props.label}
+        <span className="contact-button__label">{props.label}</span>
       </Button>
       {open ? (
         <div className="contact-button__bubble" role="status">
@@ -77,6 +109,7 @@ function CallContactButton(props: {
 function MailContactButton(props: {
   email: string;
   label: string;
+  className?: string | undefined;
 }): ReactElement {
   const coarse = useCoarsePointer();
   if (coarse) {
@@ -84,7 +117,7 @@ function MailContactButton(props: {
       <Button
         href={buildMailtoUrl(props.email)}
         variant="secondary"
-        className="contact-button"
+        className={joinClass("contact-button", props.className)}
       >
         <ContactButtonIcon kind="mail" />
         {props.label}
@@ -95,7 +128,7 @@ function MailContactButton(props: {
     <Button
       href={buildGmailComposeUrl(props.email)}
       variant="secondary"
-      className="contact-button"
+      className={joinClass("contact-button", props.className)}
       target="_blank"
       rel="noopener noreferrer"
     >
@@ -108,7 +141,8 @@ function MailContactButton(props: {
 /**
  * Renders one call or mail contact action.
  *
- * @param props - Channel kind, value, and Bulgarian label.
+ * @param props - Channel kind, value, Bulgarian label, optional class name,
+ *   icon-only call flag, and an optional accessible name that replaces the label.
  * @returns The button node or null when the channel value is missing.
  */
 export function ContactButton(props: {
@@ -116,15 +150,32 @@ export function ContactButton(props: {
   label: string;
   phone?: string;
   email?: string;
+  className?: string | undefined;
+  iconOnly?: boolean | undefined;
+  accessibleLabel?: string | undefined;
 }): ReactElement | null {
   if (props.kind === "call") {
     if (props.phone === undefined) {
       return null;
     }
-    return <CallContactButton phone={props.phone} label={props.label} />;
+    return (
+      <CallContactButton
+        phone={props.phone}
+        label={props.label}
+        className={props.className}
+        iconOnly={props.iconOnly}
+        accessibleLabel={props.accessibleLabel}
+      />
+    );
   }
   if (props.email === undefined) {
     return null;
   }
-  return <MailContactButton email={props.email} label={props.label} />;
+  return (
+    <MailContactButton
+      email={props.email}
+      label={props.label}
+      className={props.className}
+    />
+  );
 }

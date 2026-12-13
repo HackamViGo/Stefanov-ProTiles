@@ -4,11 +4,10 @@ id: troubleshooting
 title: "Troubleshooting"
 status: active
 created: 2026-11-07
-updated: 2026-12-08
+updated: 2026-12-11
 owner: human
 related:
   - setup.md
-  - knowledge-memory-backup.md
   - ../standards/contributing.md
   - ../guides/images-and-media.md
 ---
@@ -98,20 +97,6 @@ alone (for example `pnpm run lint:knip` or `pnpm run lint:dup`). Run
 **Agents must never** use `--no-verify`. Humans may skip hooks only in a true
 owner-approved emergency.
 
-## Knowledge-memory MCP missing `list_domains` / `list_tags`
-
-**Symptoms:** Cursor tool catalog for `knowledge-memory` lacks `list_domains` or
-`list_tags`, or the whole MCP namespace disappears after a kill/upgrade.
-
-**Cause:** Cursor cached an older stdio session, or the MCP process was stopped.
-The server source already registers both tools.
-
-**Fix:** Reload MCP servers in Cursor (or restart the agent window) so it
-re-reads `.cursor/mcp.json` and starts a fresh
-`node …/knowledge-memory/src/server.ts`. Confirm with a tools list that includes
-`list_domains` and `list_tags`. Protocol: `.cursor/rules/memory.mdc`; backup:
-[knowledge-memory-backup.md](knowledge-memory-backup.md).
-
 ## `next/image` and external URLs
 
 **Symptoms:** Build error about unconfigured host for an image URL.
@@ -122,3 +107,68 @@ today**.
 
 **Fix:** Put files in `public/media/` and reference `/media/filename` in JSON
 ([images-and-media.md](../guides/images-and-media.md)).
+
+## Dev server on a phone: page loads, buttons do nothing
+
+**Symptoms:** `http://192.168.68.x:3000` opens on a phone, but the ☰ menu and
+other buttons do not react. The `pnpm dev` log shows
+`Blocked cross-origin request to Next.js dev resource /_next/hmr`.
+
+**Cause:** Next.js 16 blocks its dev-only resources for any host other than
+`localhost` unless the host is listed in `allowedDevOrigins`. Without them the
+page never becomes interactive (no hydration).
+
+**Fix:** `next.config.ts` lists `192.168.68.*` (one `*` matches one part of the
+address). For another network range add it there, then restart `pnpm dev`; the
+setting is read only at start. Steps: [setup.md](setup.md), "Open it on a
+phone".
+
+## Agent commits fail: "Author identity unknown"
+
+**Symptoms:** `git commit` stops with `Please tell me who you are` in the
+`agents` profile.
+
+**Cause:** The `agents` profile has no git identity configured.
+
+**Fix:** Do not change the git config. Pass the identity for that command only:
+`GIT_AUTHOR_NAME="Claude Code" GIT_AUTHOR_EMAIL="noreply@anthropic.com"
+GIT_COMMITTER_NAME="Claude Code" GIT_COMMITTER_EMAIL="noreply@anthropic.com"`
+before `git commit`, as the earlier commits did.
+
+## `pnpm run build` breaks a running dev server
+
+**Symptoms:** The dev server starts failing right after a build or an e2e run.
+
+**Cause:** `build` starts with `rm -rf .next`, the folder the dev server uses.
+
+**Fix:** Run builds and e2e in a separate git worktree (for example under
+`/home/agents/audit-clone-wt/`), never in the checkout that serves `pnpm dev`.
+
+## E2E: header or contacts call tests skip or fail
+
+**Symptoms:** Call-button tests are skipped, or the header has no phone.
+
+**Cause:** `NEXT_PUBLIC_CONTACT_PHONE` is read at build time and by the tests.
+
+**Fix:** Set it for both steps (CI does, ADR-0019):
+`NEXT_PUBLIC_CONTACT_PHONE=0894235435 pnpm run build`, then
+`NEXT_PUBLIC_CONTACT_PHONE=0894235435 pnpm exec playwright test <file>`.
+Playwright serves the build on port 3099 (`PLAYWRIGHT_PORT`).
+
+## Push fails on TSDoc after a clean commit
+
+**Symptoms:** The commit hook passes, the push hook fails in `lint:tsdoc`
+(`missing summary`, `missing @returns`, `@file must be one line`).
+
+**Cause:** TSDoc is checked only on push (`check:push`), not on commit.
+
+**Fix:** Every exported type and each of its fields gets a `/** ... */` line,
+exported functions get `@returns` and, when they throw, `@throws {Error}`, and
+`@file` stays on one line. Run `pnpm run lint:tsdoc` before pushing.
+
+## ESLint `max-lines-per-function` on a Playwright `describe`
+
+**Symptoms:** The commit hook fails on a long `test.describe` callback.
+
+**Fix:** Split the tests into more `describe` blocks or move measuring code to
+`tests/e2e/helpers/`. Do not raise the limit.

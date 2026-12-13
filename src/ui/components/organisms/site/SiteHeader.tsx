@@ -11,9 +11,11 @@ import { useMobileNavDismiss } from "@/ui/hooks/site/useMobileNavDismiss";
 import { useThemeDocumentSync } from "@/ui/hooks/site/useThemeDocumentSync";
 import { Button } from "../../atoms/Button";
 import { Container } from "../../atoms/Container";
+import { MenuIcon } from "../../atoms/MenuIcon";
 import { NavLink } from "../../atoms/NavLink";
 import { SkipLink } from "../../atoms/SkipLink";
 import { BrandLockup } from "../../molecules/BrandLockup";
+import { ContactButton } from "../../molecules/ContactButton";
 import { MobileNavDrawer } from "../../molecules/MobileNavDrawer";
 import { ThemeMenu } from "../../molecules/ThemeMenu";
 
@@ -47,6 +49,16 @@ export function SiteHeader(props: SiteChromeViewModel["header"]): ReactElement {
     <header className="site-header">
       <SkipLink>{props.skipToContent}</SkipLink>
       <Container className="header-content">
+        <button
+          type="button"
+          className="header-menu-toggle"
+          aria-label={props.brandOpenMenu}
+          aria-expanded={mobileOpen}
+          aria-controls={mobileMenuId}
+          onClick={openMobile}
+        >
+          <MenuIcon />
+        </button>
         <BrandLockup brand={props.brandLockup} href="/" />
         <nav
           className="site-nav site-nav--desktop"
@@ -63,12 +75,24 @@ export function SiteHeader(props: SiteChromeViewModel["header"]): ReactElement {
           ))}
         </nav>
         <div className="header-actions">
-          <ThemeMenu
-            className="header-actions__theme"
-            menuLabel={props.theme.menuLabel}
-            choiceLabel={props.theme.choiceLabel}
-            options={props.theme.options}
-          />
+          {props.call === null ? null : (
+            <>
+              <ContactButton
+                kind="call"
+                phone={props.call.phone}
+                label={props.call.maskedLabel}
+                accessibleLabel={`${props.call.label}, ${props.call.maskedLabel}`}
+                className="header-call header-call--pill"
+              />
+              <ContactButton
+                kind="call"
+                phone={props.call.phone}
+                label={props.call.label}
+                iconOnly
+                className="header-call header-call--icon"
+              />
+            </>
+          )}
           <Button
             href={props.contactHref}
             isCta
@@ -83,7 +107,6 @@ export function SiteHeader(props: SiteChromeViewModel["header"]): ReactElement {
         peekEnabled={isMobileHeaderNav}
         menuId={mobileMenuId}
         mobileNavLabel={props.mobileNavLabel}
-        edgeOpenLabel={props.brandOpenMenu}
         links={props.links}
         linkIsActiveAction={linkIsActive}
         themeMenu={

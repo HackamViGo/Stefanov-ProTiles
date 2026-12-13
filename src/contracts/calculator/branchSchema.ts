@@ -78,6 +78,7 @@ const optionBaseSchema = z
     measureId: z.string().min(1).optional(),
     measureValue: z.number().positive().optional(),
     quantityFrom: z.string().min(1).optional(),
+    prefillFrom: z.string().min(1).optional(),
     baseCatalogCode: z.string().min(1).optional(),
     includedInPackage: z.literal(true).optional(),
     surchargePercent: z.number().positive().optional(),
@@ -86,6 +87,19 @@ const optionBaseSchema = z
     ...optionalQuantityLimits,
   })
   .strict();
+
+function checkPrefillKind(
+  option: z.infer<typeof optionBaseSchema>,
+  ctx: z.RefinementCtx,
+): void {
+  if (option.prefillFrom !== undefined && option.kind !== "quantity") {
+    ctx.addIssue({
+      code: "custom",
+      message: "prefillFrom requires a quantity option",
+      path: ["prefillFrom"],
+    });
+  }
+}
 
 export const branchOptionSchema = optionBaseSchema.superRefine(
   (option, ctx) => {
@@ -111,6 +125,7 @@ export const branchOptionSchema = optionBaseSchema.superRefine(
         path: ["unit"],
       });
     }
+    checkPrefillKind(option, ctx);
     if (option.measureValue !== undefined && option.measureId === undefined) {
       ctx.addIssue({
         code: "custom",

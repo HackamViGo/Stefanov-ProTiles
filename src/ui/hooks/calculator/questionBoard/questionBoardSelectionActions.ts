@@ -5,7 +5,9 @@
 import {
   applyEscape,
   cleanQuantities,
+  deselectOption,
   deselectQuantityOptionOnBlur,
+  isInvalidCandidateText,
   mergePendingQuantityStrings,
   parseQuantityInput,
   selectOption,
@@ -33,18 +35,18 @@ function optionOnActiveStep(
   );
 }
 
-function dropExclusiveGroupQuantityStrings(
+function dropUnselectedGroupQuantityStrings(
   live: QuestionBoardSelectionLive,
   group: BranchGroup,
-  selectedOptionId: string,
+  next: StepAnswers,
 ): void {
   if (group.mode !== "exclusive") {
     return;
   }
+  // WHY: a kept candidate pair [old, candidate] must keep the old card's field text (C4.5-6).
+  const keepIds = new Set(next.selected[group.id] ?? []);
   const dropIds = new Set(
-    group.options
-      .map((entry) => entry.id)
-      .filter((id) => id !== selectedOptionId),
+    group.options.map((entry) => entry.id).filter((id) => !keepIds.has(id)),
   );
   if (dropIds.size === 0) {
     return;
@@ -93,10 +95,38 @@ export function runSelect(
     group,
     option,
     prev: base,
+    measures: live.core.measures,
   });
   live.core.setDraft(next);
-  dropExclusiveGroupQuantityStrings(live, group, option.id);
+  dropUnselectedGroupQuantityStrings(live, group, next);
   live.commit.scheduleAutoAdvance(next);
+}
+
+/**
+ * Deselects one card from its check square and clears its field (SPEC C4.5-7).
+ *
+ * @param live - Current wizard state and commit helpers.
+ * @param group - Target group definition.
+ * @param option - Option whose check square was clicked.
+ */
+export function runDeselect(
+  live: QuestionBoardSelectionLive,
+  group: BranchGroup,
+  option: BranchOption,
+): void {
+  const currentStep = live.core.currentStep;
+  if (currentStep === undefined) {
+    return;
+  }
+  live.commit.clearAdvanceTimer();
+  live.core.setDraft((prev) =>
+    deselectOption({ step: currentStep, group, option, prev }),
+  );
+  live.core.setQuantityStrings((strings) =>
+    Object.fromEntries(
+      Object.entries(strings).filter(([key]) => key !== option.id),
+    ),
+  );
 }
 
 /**
@@ -188,6 +218,17 @@ export function runQuantityBlurCommit(
   if (parseQuantityInput(raw) === undefined) {
     return;
   }
+  const group = currentStep.groups.find((entry) =>
+    entry.options.some((candidate) => candidate.id === option.id),
+  );
+  if (
+    group !== undefined &&
+    isInvalidCandidateText(group, option, live.core.draft, raw)
+  ) {
+    // C4.5-6: an invalid candidate is dropped like an empty one.
+    runQuantityBlurClear(live, group, option, raw);
+    return;
+  }
   live.commit.clearAdvanceTimer();
   const strings = { ...live.core.quantityStrings, [option.id]: raw };
   live.core.setQuantityStrings(strings);
@@ -197,6 +238,9 @@ export function runQuantityBlurCommit(
     strings,
   );
   live.core.setDraft(next);
+  if (group !== undefined) {
+    dropUnselectedGroupQuantityStrings(live, group, next);
+  }
 }
 
 /**

@@ -10,6 +10,7 @@ type NavigationData = {
   links: { href: string; label: string }[];
   contactLabel: string;
   contactHref: string;
+  callLabel: string;
 };
 
 type FooterData = {
@@ -46,10 +47,12 @@ export function parseNavigationData(raw: unknown): NavigationData {
   assertNonEmptyString(record["contactLabel"], "navigation.json contactLabel");
   assertNonEmptyString(record["contactHref"], "navigation.json contactHref");
   assertSafeSiteHref(record["contactHref"], "navigation.json contactHref");
+  assertNonEmptyString(record["callLabel"], "navigation.json callLabel");
   return {
     links,
     contactLabel: record["contactLabel"],
     contactHref: record["contactHref"],
+    callLabel: record["callLabel"],
   };
 }
 

@@ -53,7 +53,7 @@ from components.
 | `site/footer.css`                                                         | `organisms/site/SiteFooter.tsx`, BrandLockup (footer)                                                                                                                                                       |
 | `price-list/catalog.css`                                                  | `organisms/price-list/PriceListCatalog.tsx`                                                                                                                                                                 |
 | `atoms/status-badge.css`                                                  | `atoms/StatusBadge.tsx`                                                                                                                                                                                     |
-| `contacts/layout.css`, `contacts/form.css`, `contacts/contact-button.css` | `organisms/contacts/ContactForm.tsx`, ContactFormFields, ContactDetails, `molecules/ContactButton.tsx`                                                                                                      |
+| `contacts/layout.css`, `contacts/form.css`, `contacts/contact-button.css` | `organisms/contacts/ContactForm.tsx`, ContactFormFields, `molecules/ContactButton.tsx`                                                                                                                      |
 
 ## Token catalogue
 
@@ -119,8 +119,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Defined in:** `src/ui/CSS/tokens/themes.css`
 - **Value (sample):** `#b42318`
 - **Used in site CSS:** `contacts/layout.css`
-- **UI surfaces:** organisms/contacts/ContactForm.tsx,
-  ContactDetails
+- **UI surfaces:** organisms/contacts/ContactForm.tsx
 
 ### `--color-field`
 
@@ -287,7 +286,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **Value (sample):** `var(--primitive-charcoal-muted)`
 - **Used in site CSS:** `brand.css`, `contacts/layout.css`, `sections.css`
 - **UI surfaces:** molecules/BrandLockup.tsx,
-  organisms/contacts/ContactForm.tsx, ContactDetails,
+  organisms/contacts/ContactForm.tsx,
   PageHero, TrustStrip, SectionHeading, ServiceCard…
 - **Also:** (alias in themes.css)
 
@@ -315,7 +314,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
   organisms/... (global),
-  organisms/contacts/ContactForm.tsx, ContactDetails
+  organisms/contacts/ContactForm.tsx
 
 ### `--color-textarea-border`
 
@@ -325,7 +324,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
   organisms/... (global),
-  organisms/contacts/ContactForm.tsx, ContactDetails
+  organisms/contacts/ContactForm.tsx
 
 ### `--color-textarea-placeholder`
 
@@ -335,7 +334,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
   organisms/... (global),
-  organisms/contacts/ContactForm.tsx, ContactDetails
+  organisms/contacts/ContactForm.tsx
 
 ### `--container-max`
 
@@ -396,7 +395,7 @@ For each token: where it is **defined**, and which **site CSS** files call
 - **UI surfaces:** src/app/layout.tsx, atoms/Container, atoms/SkipLink,
   atoms/Button, atoms/NavLink, molecules/SectionHeading,
   organisms/... (global),
-  molecules/BrandLockup.tsx, organisms/contacts/ContactForm.tsx, ContactDetails…
+  molecules/BrandLockup.tsx, organisms/contacts/ContactForm.tsx…
 
 ### `--footer-accent`
 

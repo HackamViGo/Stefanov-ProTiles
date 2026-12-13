@@ -8,6 +8,7 @@
     { "href": "/about-us", "label": "За нас" },
     { "href": "/contacts", "label": "Контакти" }
   ],
-  "contactLabel": "Заяви оглед",
-  "contactHref": "/contacts"
+  "contactLabel": "Заявете оглед",
+  "contactHref": "/contacts",
+  "callLabel": "Обадете се"
 }

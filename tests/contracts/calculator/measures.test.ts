@@ -30,7 +30,7 @@ describe("buildMeasuresFromCommits", () => {
     const tileGroup = formatStep.groups.find((g) => g.id === "tileFormat");
     const formatT03 = tileGroup?.options.find((o) => o.id === "formatT03");
     const substrateGroup = prepStep.groups.find((g) => g.id === "substrate");
-    const primer = substrateGroup?.options.find((o) => o.id === "primerP02");
+    const primer = substrateGroup?.options.find((o) => o.id === "selfLevelP09");
     if (
       tileGroup === undefined ||
       formatT03 === undefined ||
@@ -68,8 +68,8 @@ describe("buildMeasuresFromCommits", () => {
       labels,
     });
     const primerLine = view.lines.find(
-      (line) => line.label === index["P02"]?.titleBg,
+      (line) => line.label === index["P09"]?.titleBg,
     );
-    expect(primerLine?.roundedMinor).toBe(2400);
+    expect(primerLine?.roundedMinor).toBe(12000);
   });
 });

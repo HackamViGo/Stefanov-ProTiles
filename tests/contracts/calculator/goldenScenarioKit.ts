@@ -86,6 +86,7 @@ export function goldenSelectExclusive(input: {
     );
   }
   return selectOption({
+    measures: {},
     step,
     group,
     option,
@@ -146,6 +147,7 @@ export function goldenStairDimensionsAnswers(
     prev: withCount,
   });
   return selectOption({
+    measures: {},
     step: dimStep,
     group: shapeGroup,
     option: shapeOption,

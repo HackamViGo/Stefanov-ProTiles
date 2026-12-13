@@ -4,7 +4,10 @@
 "use client";
 
 import { filterVisibleSteps } from "@/contracts/calculator/flow";
-import { buildSummaryViewModel } from "@/contracts/calculator/summary";
+import {
+  buildMeasuresFromCommits,
+  buildSummaryViewModel,
+} from "@/contracts/calculator/summary";
 import type { QuestionBoardWorkspaceStep } from "@/contracts/calculator/questionBoardViewModel";
 import { useMemo } from "react";
 import type { QuestionBoardRuntimeProps } from "./questionBoardRuntimeProps";
@@ -84,7 +87,17 @@ export function useQuestionBoardDerived(
       wizard.draft,
     ],
   );
+  // WHY: committed steps only; a step's own draft never feeds its prefill (C4.5-8).
+  const measures = useMemo(
+    () =>
+      buildMeasuresFromCommits({
+        branch: props.branch,
+        committed: wizard.committed,
+      }),
+    [props.branch, wizard.committed],
+  );
   return {
+    measures,
     currentStep,
     currentWorkspaceStep,
     visibleSteps,

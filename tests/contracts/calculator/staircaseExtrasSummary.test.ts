@@ -41,6 +41,7 @@ function prepAnswers(optionId: "primerP02" | "cleanP03") {
     throw new Error(`missing prep option ${optionId}`);
   }
   return selectOption({
+    measures: {},
     step: prep,
     group,
     option,
@@ -56,6 +57,7 @@ function finishingImpregnateAnswers() {
     throw new Error("missing impregnateF07");
   }
   return selectOption({
+    measures: {},
     step: finishing,
     group,
     option,

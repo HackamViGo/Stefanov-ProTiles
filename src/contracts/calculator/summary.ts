@@ -15,6 +15,7 @@ import {
   type CatalogIndex,
 } from "./catalog";
 import {
+  followPrefilledQuantities,
   mergeCommittedDraftAnswers,
   promptTriggeredByQuantities,
 } from "./answers";
@@ -808,7 +809,7 @@ export function buildSummaryViewModel(input: {
   labels: PricingDisplayLabels;
   stairsRules?: StairsPricingRules;
 }): SummaryViewModel {
-  const answersByStep = mergeCommittedDraftAnswers(input);
+  const merged = mergeCommittedDraftAnswers(input);
   const measures = buildMeasuresFromCommits({
     branch: input.branch,
     committed: input.committed,
@@ -816,6 +817,12 @@ export function buildSummaryViewModel(input: {
       ? { draftStepId: input.draftStepId, draft: input.draft }
       : {}),
   });
+  // WHY: an unedited prefilled quantity follows its measure (SPEC C4.5-8).
+  const answersByStep = followPrefilledQuantities(
+    input.branch.steps,
+    merged,
+    measures,
+  );
 
   const lines: SummaryLine[] = [];
   for (const step of input.visibleSteps) {

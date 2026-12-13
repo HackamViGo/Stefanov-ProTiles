@@ -24,6 +24,7 @@ export function Button(props: {
   onClick?: () => void;
   disabled?: boolean;
   "aria-expanded"?: boolean;
+  "aria-label"?: string | undefined;
   target?: string;
   rel?: string;
 }): ReactElement {
@@ -43,7 +44,12 @@ export function Button(props: {
   if (props.href !== undefined) {
     if (isAppPath(props.href)) {
       return (
-        <Link href={props.href} className={classes} {...cta}>
+        <Link
+          href={props.href}
+          className={classes}
+          aria-label={props["aria-label"]}
+          {...cta}
+        >
           {props.children}
         </Link>
       );
@@ -52,6 +58,7 @@ export function Button(props: {
       <a
         href={props.href}
         className={classes}
+        aria-label={props["aria-label"]}
         target={props.target}
         rel={props.rel}
         {...cta}
@@ -67,6 +74,7 @@ export function Button(props: {
       onClick={props.onClick}
       disabled={props.disabled === true}
       aria-expanded={props["aria-expanded"]}
+      aria-label={props["aria-label"]}
       {...cta}
     >
       {props.children}

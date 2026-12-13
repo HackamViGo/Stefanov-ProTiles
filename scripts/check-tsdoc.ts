@@ -117,7 +117,7 @@ const sourceExt = new Set([
 ]);
 
 function shouldScanFile(fileRel: string): boolean {
-  if (fileRel.startsWith(".cursor/hooks/")) return false;
+  if (fileRel.startsWith(".claude/hooks/")) return false;
   if (pathFilter && !pathFilter.has(fileRel)) return false;
   return true;
 }
@@ -756,7 +756,7 @@ function markdownDocsWithFrontmatter(): string[] {
     if (fileRel.includes("node_modules")) return false;
     if (fileRel === "AGENTS.md") return false;
     if (path.basename(fileRel) === "README.md") return false;
-    if (fileRel === ".cursor" || fileRel.startsWith(".cursor/")) return false;
+    if (fileRel === ".claude" || fileRel.startsWith(".claude/")) return false;
     if (fileRel === ".artefacts" || fileRel.startsWith(".artefacts/"))
       return false;
     if (isDocsPlanArchiveRel(fileRel)) return false;

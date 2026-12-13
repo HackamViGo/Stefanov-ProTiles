@@ -4,7 +4,7 @@ id: spec
 title: "Calculator v2 specification"
 status: active
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-11
 owner: human
 ---
 
@@ -242,7 +242,24 @@ contacts: SummaryBoard embedded, read-only, next to the form
   invalid, the card is deselected. A positive valid value keeps the card
   selected with its value.
 - `C4.5-6` Selecting a card deselects the other selected quantity cards
-  whose field is empty (main `cleanEmptyQuantities`).
+  whose field is empty (main `cleanEmptyQuantities`). In an `exclusive`
+  group, a click on a quantity card while another card of the group is
+  selected with a positive value makes the new card a candidate: its field
+  opens and the old card keeps its selection and value. The candidate
+  replaces the old card only when its value is positive, valid and committed
+  (Enter, or focus leaves the card). A candidate left empty, 0 or invalid is
+  deselected (`C4.5-5`) and the old card stays as it was.
+- `C4.5-7` A click on the check square of a selected `QuantityCard`
+  deselects it and clears its value. A click elsewhere on a selected card
+  focuses its field, as before.
+- `C4.5-8` A quantity option may carry `prefillFrom` with a measure id (such
+  as `area`). When it is selected without a value, its field starts with
+  that measure's value and stays editable. Without the measure the field
+  starts empty. A prefilled value the visitor has not edited follows the
+  measure: when the measure changes (Back to its step), the value changes
+  with it. An edited value stays as the visitor typed it. The interior step
+  `preparation`, group `substrate` (P02, P03, P04, P05) uses quantity
+  options with `prefillFrom: "area"`.
 
 ## 5. Branches
 
@@ -544,14 +561,49 @@ catalog data but share one badge, „след оглед“. Its short form
 
 Dependency versions are frozen until step 6 is green.
 
-## 13. Open items
+## 13. Site header (every page)
+
+The site header is shared by every page. Its rules live here until the
+spec-ids check reads a site-shell spec of its own (`ADR-0031`). Design:
+`docs/superpowers/specs/2026-12-11-site-header-design.md`.
+
+- `C13-1` Desktop header (from 1024 px), right side: the call pill, then
+  „Заявете оглед“ → `/contacts`, on every page. The call pill is an outlined
+  pill with a gold handset icon and the masked phone `+359 89X XXX XXX`. From
+  1024 to 1199 px it is a round handset button with the same bubble, so
+  „Заявете оглед“ stays on screen; its accessible name is „Обадете се, +359 89X
+  XXX XXX“ at every width. The `ThemeMenu` is not in the header.
+- `C13-2` The call pill is the call `ContactButton` of `K2-4`: a click opens
+  the bubble with `0894 235 435`; an outside click or Esc closes it; with a
+  coarse pointer it is a `tel:+359894235435` link. The masked text and the
+  link come from env `NEXT_PUBLIC_CONTACT_PHONE`. Without a phone in env the
+  header shows no call control.
+- `C13-3` Mobile header (below 1024 px), one row left to right: ☰, logo mark,
+  „STEFANOV“, a round handset `tel:` link labelled „Обадете се“, „Заяви
+  оглед“. The row never wraps or overlaps. From 360 px up there are at least
+  8 px between the name and the buttons; below 360 px the name is hidden.
+  Sizes grow smoothly from 360 px (compact) to 400 px (full) and stay full up
+  to 1023 px: side padding 10→14 px, gap 6→8 px, ☰ width 32→40 px, handset
+  38→42 px, „Заявете оглед“ height 40→42 px and side padding 12→16 px, logo
+  mark 34→38 px.
+- `C13-4` The `ThemeMenu` is in the footer at every width and in the mobile
+  menu drawer.
+- `C13-5` On mobile, a tap on ☰ and a swipe from the left screen edge both
+  open the menu drawer from the left.
+- `C13-6` About 5 s after the first page of a visit opens, the closed drawer
+  peeks in by 6–7% of the screen width and slides back. Once per visit (the
+  browser session), not again on the next page. Never with reduced motion,
+  never while the drawer is open, and not after the visitor has opened the
+  drawer once.
+
+## 14. Open items
 
 - Catalog names that differ from the old card text are fixed after the
   owner's testing. Until then the catalog changes only by the „м²“ and
   „оферта“ text sweep.
 - Deep link details (section 9.3) are specified when the calculator is done.
 
-## 14. Enforcement map
+## 15. Enforcement map
 
 A rule is checked by a test that cites its ID, unless it is listed here. The
 spec-ids check reads this section.

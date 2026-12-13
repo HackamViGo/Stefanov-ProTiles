@@ -63,8 +63,7 @@ JSON per branch (location planned).
 - `message` — text field on that form
 - `ContactButton` — molecule, kind `call` | `mail` (`K2-4`, `K2-5`) —
   **planned**
-- Phone and email values — env `NEXT_PUBLIC_CONTACT_PHONE` and
-  `NEXT_PUBLIC_CONTACT_EMAIL` (`K2-1`); labels in
+- Phone value — env `NEXT_PUBLIC_CONTACT_PHONE` (`K2-1`); label in
   `content/contacts/contacts.json`
 - Payload read — hand-off validators (`K1-2`); see
   [ARCHITECTURE.md](./ARCHITECTURE.md)

@@ -3,6 +3,8 @@ name: brainstorming
 description: "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation)."
 ---
 
+> **Project line (ADR-0030):** When you talk with the owner, or an agent does not understand him, read `.claude/skills/translator/SKILL.md`.
+
 # Brainstorming
 
 You are very good at building. You build what you believe your human

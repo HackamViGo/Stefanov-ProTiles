@@ -25,7 +25,7 @@ type GateAdrFixture = {
 
 function copyGateAdrTree(repo: string): void {
   mkdirSync(join(repo, "scripts/checks"), { recursive: true });
-  mkdirSync(join(repo, ".cursor/hooks/lib"), { recursive: true });
+  mkdirSync(join(repo, ".claude/hooks/lib"), { recursive: true });
   const root = process.cwd();
   writeFileSync(
     join(repo, "scripts/checks/gitRoot.ts"),
@@ -36,8 +36,8 @@ function copyGateAdrTree(repo: string): void {
     readFileSync(join(root, "scripts/checks/gate-adr.ts"), "utf8"),
   );
   writeFileSync(
-    join(repo, ".cursor/hooks/lib/rules.mjs"),
-    readFileSync(join(root, ".cursor/hooks/lib/rules.mjs"), "utf8"),
+    join(repo, ".claude/hooks/lib/rules.mjs"),
+    readFileSync(join(root, ".claude/hooks/lib/rules.mjs"), "utf8"),
   );
 }
 

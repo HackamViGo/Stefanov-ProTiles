@@ -21,7 +21,6 @@ playwright-report/
 # WHY: agent runtime trees, not prose.
 .agent/
 # WHY: IDE/agent config (except docs under tracked paths elsewhere).
-.cursor/
 .vscode/
 # WHY: disposable task sandboxes.
 .scratch/

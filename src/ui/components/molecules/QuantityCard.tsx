@@ -5,7 +5,13 @@
 
 import { parseQuantityInput } from "@/contracts/calculator/answers";
 import type { BranchGroup, BranchOption } from "@/contracts/calculator/types";
-import type { FocusEvent, KeyboardEvent, ReactElement, RefObject } from "react";
+import type {
+  FocusEvent,
+  KeyboardEvent,
+  MouseEvent,
+  ReactElement,
+  RefObject,
+} from "react";
 import { memo, useEffect, useRef } from "react";
 import { flushSync } from "react-dom";
 import { QuantityInput } from "../atoms/QuantityInput";
@@ -63,6 +69,7 @@ type QuantityCardProps = {
   branchGroup?: BranchGroup;
   branchOption?: BranchOption;
   onSelect?: (group: BranchGroup, option: BranchOption) => void;
+  onDeselect?: (group: BranchGroup, option: BranchOption) => void;
   quantityValue?: string;
   onQuantityChange?: (
     group: BranchGroup,
@@ -126,6 +133,38 @@ function runDeferredQuantityBlur(
     return;
   }
   handlers.onCommit?.(handlers.group, handlers.option, raw);
+}
+
+function isCheckSquareClick(
+  card: QuantityCardProps,
+  event: MouseEvent<HTMLButtonElement>,
+): boolean {
+  return (
+    card.quantityValue !== undefined &&
+    card.onDeselect !== undefined &&
+    event.target instanceof Element &&
+    event.target.closest(".calculator-option__check") !== null
+  );
+}
+
+function pickOrDeselect(
+  card: QuantityCardProps,
+  action: "select" | "deselect",
+): void {
+  const group = card.branchGroup;
+  const option = card.branchOption;
+  const handler = action === "select" ? card.onSelect : card.onDeselect;
+  if (group === undefined || option === undefined || handler === undefined) {
+    return;
+  }
+  if (action === "deselect") {
+    handler(group, option);
+    return;
+  }
+  // WHY: sync re-render keeps input.focus() inside the user-gesture handler (#98, iOS).
+  flushSync(() => {
+    handler(group, option);
+  });
 }
 
 function optionErrorMessage(message?: string): ReactElement | null {
@@ -235,24 +274,21 @@ export const QuantityCard = memo(function QuantityCard(
     event.currentTarget.blur();
   };
 
-  const handleSurfaceClick = (): void => {
-    const group = props.branchGroup;
-    const option = props.branchOption;
+  const handleSurfaceClick = (event: MouseEvent<HTMLButtonElement>): void => {
+    if (selected && isCheckSquareClick(props, event)) {
+      // WHY: a pending field blur must not write the cleared value back (C4.5-7).
+      clearBlurTimer();
+      pickOrDeselect(props, "deselect");
+      return;
+    }
     if (selected && props.quantityValue !== undefined) {
       quantityInputRef.current?.focus();
       return;
     }
-    const onSelect = props.onSelect;
-    if (group !== undefined && option !== undefined && onSelect !== undefined) {
-      // WHY: sync re-render keeps input.focus() inside the user-gesture handler (#98, iOS).
-      flushSync(() => {
-        onSelect(group, option);
-      });
+    pickOrDeselect(props, "select");
+    if (props.quantityValue !== undefined) {
+      quantityInputRef.current?.focus();
     }
-    if (props.quantityValue === undefined) {
-      return;
-    }
-    quantityInputRef.current?.focus();
   };
 
   const showsQuantityField = selected && props.quantityValue !== undefined;

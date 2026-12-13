@@ -39,6 +39,7 @@ function quantityCardMemoSnapshot(option: MappedOption) {
     quantityInvalid: option.quantityInvalid,
     invalidMessage: option.invalidMessage,
     onSelect: option.onSelect,
+    onDeselect: option.onDeselect,
     onQuantityChange: option.onQuantityChange,
     onQuantityBlurClear: option.onQuantityBlurClear,
     onQuantityBlurCommit: option.onQuantityBlurCommit,
@@ -60,6 +61,7 @@ describe("QuestionBoard quantity peer props", () => {
     };
     const handlers = {
       onSelect: () => {},
+      onDeselect: () => {},
       onQuantityChange: () => {},
       onQuantityBlurClear: () => {},
       onQuantityBlurCommit: () => {},
