@@ -1,20 +1,10 @@
-/* Site icon set (C14-11). Line icons take the text colour; picture icons
-   have a light and a dark file and the theme picks one. */
+/* Site icon set (C14-11). Every place is an SVG mask filled with
+   currentcolor, so the icon takes the colour of the surface it sits on. */
 .site-icon {
   display: inline-block;
   width: 1em;
   height: 1em;
   flex: none;
-}
-
-.site-icon--step-inspection,
-.site-icon--step-planning,
-.site-icon--step-final,
-.site-icon--calc-bathroom,
-.site-icon--calc-interior,
-.site-icon--calc-exterior,
-.site-icon--about-schedule,
-.site-icon--about-substrate {
   background-color: currentcolor;
   mask-position: center;
   mask-repeat: no-repeat;
@@ -27,6 +17,10 @@
 
 .site-icon--step-planning {
   mask-image: url("/media/icons/step-planning.svg");
+}
+
+.site-icon--step-execution {
+  mask-image: url("/media/icons/step-execution.svg");
 }
 
 .site-icon--step-final {
@@ -45,6 +39,10 @@
   mask-image: url("/media/icons/calc-exterior.svg");
 }
 
+.site-icon--calc-stairs {
+  mask-image: url("/media/icons/calc-stairs.svg");
+}
+
 .site-icon--about-schedule {
   mask-image: url("/media/icons/about-schedule.svg");
 }
@@ -53,44 +51,6 @@
   mask-image: url("/media/icons/about-substrate.svg");
 }
 
-.site-icon--step-execution,
-.site-icon--calc-stairs,
 .site-icon--about-silicone {
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-}
-
-.site-icon--step-execution {
-  background-image: url("/media/icons/tile-cutter.png");
-}
-
-.site-icon--calc-stairs {
-  background-image: url("/media/icons/stairs.png");
-}
-
-.site-icon--about-silicone {
-  background-image: url("/media/icons/silicone.png");
-}
-
-[data-theme="dark"] .site-icon--step-execution {
-  background-image: url("/media/icons/tile-cutter-dark.png");
-}
-
-[data-theme="dark"] .site-icon--calc-stairs {
-  background-image: url("/media/icons/stairs-dark.png");
-}
-
-[data-theme="dark"] .site-icon--about-silicone {
-  background-image: url("/media/icons/silicone-dark.png");
-}
-
-/* The process band is inverse: its surface is dark in the light theme and
-   light in the dark theme, so the picture file is the opposite one. */
-.steps .site-icon--step-execution {
-  background-image: url("/media/icons/tile-cutter-dark.png");
-}
-
-[data-theme="dark"] .steps .site-icon--step-execution {
-  background-image: url("/media/icons/tile-cutter.png");
+  mask-image: url("/media/icons/about-silicone.svg");
 }

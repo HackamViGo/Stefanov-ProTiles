@@ -268,9 +268,9 @@ route-specific molecules (all **exists**); see organism tables for hosts.
 **Icons (`C14-11`):** one set in `public/media/icons/`, drawn by CSS only
 (`src/ui/CSS/icons/icons.css`). Markup is
 `<span class="site-icon site-icon--<place>" aria-hidden="true">`. A line
-icon is an SVG mask filled with `currentColor`; a picture icon is a PNG
-background with a `-dark.png` twin under `[data-theme="dark"]`. Used by the
-home process steps, `BranchIcon` and `AboutUsStandardIcon`.
+icon is an SVG mask filled with `currentcolor`, so it follows the surface. Every
+icon is one of these; there are no picture icons and no theme overrides. Used
+by the home process steps, `BranchIcon` and `AboutUsStandardIcon`.
 
 ## Organisms
 

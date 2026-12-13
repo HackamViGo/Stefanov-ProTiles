@@ -633,9 +633,9 @@ Design: `docs/superpowers/specs/2026-12-11-home-design.md`.
   loop: after the last cover the first one slides in from the right, in the
   same direction as the other steps, and before the first comes the last
   (owner, 2026-12-13).
-- `C14-11` Icons come from one set in `public/media/icons/`. A line icon
-  takes the text colour. A picture icon has a light and a dark file; the theme
-  picks one.
+- `C14-11` Icons come from one set in `public/media/icons/`. Every icon is an
+  SVG mask filled with `currentcolor`, so it takes the colour of the surface it
+  sits on. There are no picture icons and no theme-specific files.
 - `C14-12` `<home>` copy is the final text of the design spec, verbatim, and
   lives only in `content/` JSON.
 - `C14-13` Home animations are the three kinds: heading slide-up, gold

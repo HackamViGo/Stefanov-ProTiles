@@ -143,6 +143,7 @@ section (two images and a text).
 - Used by: the four process steps on `<home>`, the four calculator category
   icons, the three standards on `<about-us>` (he rejects the current ones),
   and later cases.
+- Replaced on 2026-12-13 by the owner's new set (Icons_v2, built with `/home/agents/TOOLS/Icons`). The notes above are the history.
 
 ## Words for the builder
 
