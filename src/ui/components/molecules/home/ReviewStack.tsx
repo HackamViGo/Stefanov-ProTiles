@@ -28,8 +28,11 @@ export function ReviewStack(props: {
       data-reveal={state}
       ref={ref}
     >
-      {props.items.map((item) => (
-        <article key={item.source} className="review-stack__item">
+      {props.items.map((item, index) => (
+        <article
+          key={`${String(index)}-${item.source}`}
+          className="review-stack__item"
+        >
           <p>{item.quote}</p>
           <small>{item.source}</small>
         </article>

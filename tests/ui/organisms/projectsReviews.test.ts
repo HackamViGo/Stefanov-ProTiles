@@ -89,4 +89,22 @@ describe("ProjectsReviews", () => {
     expect(html).toContain("Няма качени обекти.");
     expect(html).not.toContain("project-covers");
   });
+
+  // spec: C14-8
+  it("renders two reviews with the same text, each with its own key", () => {
+    const twin = { quote: "Същият отзив.", source: "ПРИМЕР · Варна" };
+    const errors: unknown[][] = [];
+    const original = console.error;
+    console.error = (...args: unknown[]): void => {
+      errors.push(args);
+    };
+    let html: string;
+    try {
+      html = render({ label: "Отзиви", items: [twin, twin] });
+    } finally {
+      console.error = original;
+    }
+    expect(html.match(/<article/g)).toHaveLength(2);
+    expect(errors).toEqual([]);
+  });
 });
