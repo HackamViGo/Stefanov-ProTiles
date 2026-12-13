@@ -5,7 +5,9 @@
   background: var(--color-bg);
 }
 
+/* Phones: the animation comes before the text. */
 .service-detail__stairs-visual {
+  order: -1;
   display: flex;
   flex-direction: column;
   gap: clamp(1.75rem, 3.5vw, 2.5rem);
@@ -37,6 +39,18 @@
   height: auto;
   max-height: calc(100svh - var(--header-height));
   aspect-ratio: var(--stairs-frame-w) / var(--stairs-frame-h);
+  overflow: hidden;
+}
+
+/* Full photo ratio, so the step layers stay aligned when the frame is shorter.
+   70% cuts mostly the wall and the top of the flight, less of the lower steps. */
+.stairs-reveal__stage {
+  position: absolute;
+  top: 70%;
+  left: 0;
+  width: 100%;
+  aspect-ratio: var(--stairs-frame-w) / var(--stairs-frame-h);
+  transform: translateY(-70%);
 }
 
 .stairs-reveal__base,
@@ -75,15 +89,36 @@
   height: 100%;
 }
 
+/* Two equal columns: the animation starts at the middle of the page. */
 @media (min-width: 900px) {
-  .stairs-reveal--story-aside .stairs-reveal__frame {
-    max-height: min(
-      calc(100svh - var(--header-height)),
-      calc(
-        clamp(18rem, 34vw, 32rem) * var(--stairs-frame-h) /
-          var(--stairs-frame-w)
-      )
-    );
+  .service-detail__stairs-visual {
+    order: 0;
+  }
+
+  .about-us-story__layout:has(.service-detail__stairs-visual) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* The frame stays pinned only while the text scrolls: its bottom meets the
+   bottom of the buttons. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .service-detail__stairs-visual {
+    align-self: stretch;
+  }
+
+  .service-detail__stairs-visual > .stairs-reveal {
+    flex: 1;
+  }
+
+  .stairs-reveal__track {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+
+  .stairs-reveal__sticky {
+    height: auto;
   }
 }
 

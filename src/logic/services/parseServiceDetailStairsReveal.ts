@@ -88,8 +88,8 @@ export function parseOptionalStairsReveal(
     record["scrollScreens"],
     `${path}.scrollScreens`,
   );
-  if (scrollScreens < 3 || scrollScreens > 4) {
-    throw new Error(`${path}.scrollScreens must be 3 or 4`);
+  if (scrollScreens < 2 || scrollScreens > 4) {
+    throw new Error(`${path}.scrollScreens must be from 2 to 4`);
   }
   assertNonEmptyString(record["baseSrc"], `${path}.baseSrc`);
   assertNonEmptyString(record["baseAlt"], `${path}.baseAlt`);

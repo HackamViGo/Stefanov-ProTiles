@@ -89,26 +89,28 @@ export function StairsScrollReveal(
       <div className="stairs-reveal__track">
         <div className="stairs-reveal__sticky">
           <div className="stairs-reveal__frame">
-            <StairsRevealScrollProvider trackRef={trackRef}>
-              <MediaImage
-                className="stairs-reveal__base"
-                src={reveal.baseSrc}
-                alt={reveal.baseAlt}
-                width={reveal.frameWidth}
-                height={reveal.frameHeight}
-                tier="near-fold"
-              />
-              {reveal.steps.map((step, index) => (
-                <StairsRevealStepLayer
-                  key={step.src}
-                  step={step}
-                  frameWidth={reveal.frameWidth}
-                  frameHeight={reveal.frameHeight}
-                  index={index}
+            <div className="stairs-reveal__stage">
+              <StairsRevealScrollProvider trackRef={trackRef}>
+                <MediaImage
+                  className="stairs-reveal__base"
+                  src={reveal.baseSrc}
+                  alt={reveal.baseAlt}
+                  width={reveal.frameWidth}
+                  height={reveal.frameHeight}
+                  tier="near-fold"
                 />
-              ))}
-              <StairsRevealFinalCrossfade reveal={reveal} />
-            </StairsRevealScrollProvider>
+                {reveal.steps.map((step, index) => (
+                  <StairsRevealStepLayer
+                    key={step.src}
+                    step={step}
+                    frameWidth={reveal.frameWidth}
+                    frameHeight={reveal.frameHeight}
+                    index={index}
+                  />
+                ))}
+                <StairsRevealFinalCrossfade reveal={reveal} />
+              </StairsRevealScrollProvider>
+            </div>
           </div>
         </div>
       </div>

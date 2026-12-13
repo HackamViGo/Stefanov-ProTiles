@@ -7,7 +7,7 @@
   "stairsReveal": {
     "frameWidth": 1202,
     "frameHeight": 2060,
-    "scrollScreens": 4,
+    "scrollScreens": 2,
     "baseSrc": "/media/services/stairs-reveal/base.avif",
     "baseAlt": "Стълбище преди облицовка",
     "finalSrc": "/media/services/stairs-reveal/final.avif",
@@ -71,8 +71,6 @@
       }
     ]
   },
-  "storyImageSrc": "/media/services/stairs-story.avif",
-  "storyImageAlt": "Облицовано стълбище.",
   "intro": {
     "paragraphs": [
       "По стълбата минавате всеки ден, по няколко пъти на ден, с години.",

@@ -91,15 +91,7 @@ export function ServiceDetailClassicBody(
             </figure>
           ) : null}
           {asideVisual !== undefined ? (
-            <div className="service-detail__stairs-visual">
-              {asideVisual}
-              {hasStoryImage ? (
-                <ServiceStoryVisual
-                  storyImageSrc={storyImageSrc}
-                  storyImageAlt={storyImageAlt}
-                />
-              ) : null}
-            </div>
+            <div className="service-detail__stairs-visual">{asideVisual}</div>
           ) : null}
           {asideVisual === undefined && hasStoryImage ? (
             <ServiceStoryVisual
