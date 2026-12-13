@@ -41,15 +41,48 @@
   font-size: clamp(2.5rem, 6vw, 4.25rem);
   margin: 1rem 0 1.25rem;
   max-width: 14ch;
+  animation: hero-rise 0.6s ease-out both;
 }
 
 .hero h1 em {
   font-style: italic;
   color: var(--color-accent);
-  background: var(--gradient-gold-text);
-  -webkit-background-clip: text;
-  background-clip: text;
   -webkit-text-fill-color: transparent;
+  background:
+    var(--gradient-gold-text),
+    linear-gradient(var(--color-accent), var(--color-accent));
+  background-position:
+    0 0,
+    0 100%;
+  background-size:
+    100% 100%,
+    100% 0.08em;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
+  animation: hero-underline 0.8s ease-out 0.5s both;
+}
+
+/* Transform only: the headline must be visible from the first paint (LCP). */
+@keyframes hero-rise {
+  from {
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes hero-underline {
+  from {
+    background-size:
+      100% 100%,
+      0% 0.08em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1,
+  .hero h1 em {
+    animation: none;
+  }
 }
 
 .hero p {

@@ -65,8 +65,50 @@
   filter: none;
 }
 
+/* Shine (C14-13): a light band sweeps once across a CTA button. */
+.button[data-cta] {
+  position: relative;
+  overflow: hidden;
+}
+
+.button[data-cta]::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(
+    105deg,
+    transparent,
+    color-mix(in srgb, var(--color-hero-fg) 45%, transparent),
+    transparent
+  );
+  transform: translateX(-150%);
+  pointer-events: none;
+}
+
+.button[data-cta]:hover::after,
+.button[data-cta]:focus-visible::after {
+  animation: button-shine 0.7s ease-out;
+}
+
+@keyframes button-shine {
+  from {
+    transform: translateX(-150%);
+  }
+
+  to {
+    transform: translateX(350%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button:hover {
     transform: none;
+  }
+
+  .button[data-cta]:hover::after,
+  .button[data-cta]:focus-visible::after {
+    animation: none;
   }
 }
