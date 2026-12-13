@@ -38,7 +38,7 @@ export function assembleHomePageViewModel(
       points: content.trust.points.map((point, index) => ({
         number: formatStepNumber(index),
         title: point.title,
-        text: point.text,
+        lines: point.lines,
       })),
     },
     services: {

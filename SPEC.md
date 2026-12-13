@@ -626,7 +626,7 @@ Design: `docs/superpowers/specs/2026-12-11-home-design.md`.
   first enters the screen. Nothing scrolls by itself afterwards; the visitor
   scrolls the rest inside the box. With reduced motion nothing moves.
 - `C14-10` Project covers slide left and right: arrows on the cover from
-  761 px, swipe on touch; the arrows wrap from the last cover to the first and
+  751 px, swipe on touch; the arrows wrap from the last cover to the first and
   back.
 - `C14-11` Icons come from one set in `public/media/icons/`. A line icon
   takes the text colour. A picture icon has a light and a dark file; the theme

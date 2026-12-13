@@ -17,6 +17,7 @@ export function Hero(props: {
   id: string;
   label: string;
   titleLead: string;
+  titleSecond: string;
   titleItalic: string;
   text: string;
   primaryLabel: string;
@@ -54,7 +55,7 @@ export function Hero(props: {
         <h1>
           {props.titleLead}
           <br />
-          <em>{props.titleItalic}</em>
+          {props.titleSecond} <em>{props.titleItalic}</em>
         </h1>
         <p>{props.text}</p>
         <div className="hero-actions">

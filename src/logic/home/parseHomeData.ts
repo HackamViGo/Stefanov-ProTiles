@@ -9,7 +9,7 @@ import { readRequiredStrings } from "../site/assertContentStrings";
 
 type TrustData = {
   sectionLabel: string;
-  points: { title: string; text: string }[];
+  points: { title: string; lines: [string, string] }[];
 };
 
 type ProjectsData = {
@@ -41,7 +41,7 @@ type HomeData = {
 const CTA_FIELDS = [
   "label",
   "title",
-  "text",
+  "titleItalic",
   "primaryLabel",
   "primaryHref",
   "secondaryLabel",
@@ -51,6 +51,7 @@ const CTA_FIELDS = [
 const HERO_FIELDS = [
   "label",
   "titleLead",
+  "titleSecond",
   "titleItalic",
   "text",
   "primaryLabel",
@@ -82,6 +83,23 @@ function parseTitleTextPoint(
   ] as const);
 }
 
+function parseTrustPoint(
+  raw: unknown,
+  path: string,
+): { title: string; lines: [string, string] } {
+  const record = assertJsonRecord(raw, path);
+  const { title } = readRequiredStrings(record, path, ["title"] as const);
+  const lines = record["lines"];
+  if (
+    !Array.isArray(lines) ||
+    lines.length !== 2 ||
+    !lines.every((line) => typeof line === "string" && line.trim() !== "")
+  ) {
+    throw new Error(`${path}.lines must be exactly 2 non-empty strings`);
+  }
+  return { title, lines: [String(lines[0]), String(lines[1])] };
+}
+
 function parseQuoteSource(
   raw: unknown,
   path: string,
@@ -108,7 +126,7 @@ export function parseTrustData(raw: unknown): TrustData {
     throw new Error("trust-points.json points must be an array");
   }
   const points = record["points"].map((entry, index) =>
-    parseTitleTextPoint(entry, `trust-points.json points[${String(index)}]`),
+    parseTrustPoint(entry, `trust-points.json points[${String(index)}]`),
   );
   return { sectionLabel, points };
 }

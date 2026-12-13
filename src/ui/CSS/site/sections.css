@@ -77,6 +77,10 @@
   font-size: 0.9rem;
 }
 
+.trust-point__line {
+  display: block;
+}
+
 .trust-point p {
   font-size: 0.8rem;
   line-height: 1.6;
@@ -799,15 +803,22 @@
   margin-bottom: 0.5rem;
 }
 
+.cta-panel h2 em {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
 .cta-panel p {
   margin-bottom: 0;
   color: var(--color-text-muted);
 }
 
 .cta-panel__actions {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   flex-shrink: 0;
-  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 35rem;
   align-items: stretch;
   gap: 0.75rem 1rem;
 }
@@ -816,9 +827,15 @@
   text-align: center;
   white-space: normal;
   line-height: 1.35;
-  min-height: 3rem;
+  min-height: 3.5rem;
   height: auto;
   padding-block: 0.75rem;
+}
+
+@media (max-width: 750px) {
+  .cta-panel__actions {
+    grid-template-columns: 1fr;
+  }
 }
 
 .muted-note {

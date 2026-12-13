@@ -43,7 +43,7 @@ export function CtaBanner(props: {
   id?: string;
   label: string;
   title: string;
-  text: string;
+  titleItalic: string;
   primaryLabel: string;
   primaryHref: string;
   secondaryLabel: string;
@@ -54,8 +54,9 @@ export function CtaBanner(props: {
       <Container className="cta-panel">
         <div>
           <span className="eyebrow">{props.label}</span>
-          <h2>{props.title}</h2>
-          <p>{props.text}</p>
+          <h2>
+            {props.title} <em>{props.titleItalic}</em>
+          </h2>
         </div>
         {renderDualCtaButtons({
           className: "cta-panel__actions",

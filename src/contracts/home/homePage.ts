@@ -9,6 +9,7 @@ export type HomePageViewModel = {
     id: string;
     label: string;
     titleLead: string;
+    titleSecond: string;
     titleItalic: string;
     text: string;
     primaryLabel: string;
@@ -22,7 +23,11 @@ export type HomePageViewModel = {
   /** Trust strip with numbered points. */
   trust: {
     label: string;
-    points: { number: string; title: string; text: string }[];
+    points: {
+      number: string;
+      title: string;
+      lines: [string, string];
+    }[];
   };
   /** Services preview section. */
   services: {
@@ -56,7 +61,7 @@ export type HomePageViewModel = {
     id: string;
     label: string;
     title: string;
-    text: string;
+    titleItalic: string;
     primaryLabel: string;
     primaryHref: string;
     secondaryLabel: string;
