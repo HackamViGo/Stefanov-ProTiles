@@ -1,0 +1,212 @@
+/* Home: project covers beside the reviews box (C14-8, C14-9, C14-10). */
+
+.projects-reviews {
+  --projects-reviews-height: 28.75rem;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.projects-reviews--solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.projects-reviews > * {
+  min-width: 0;
+}
+
+.project-covers {
+  position: relative;
+  height: var(--projects-reviews-height);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.project-covers__track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+.project-covers__track::-webkit-scrollbar {
+  display: none;
+}
+
+.project-covers__slide {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  color: var(--primitive-warm-white);
+}
+
+.project-covers__image {
+  object-fit: cover;
+}
+
+.project-covers__caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: block;
+  padding: 3rem 1.25rem 1.9rem;
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--primitive-black) 80%, transparent)
+  );
+}
+
+.project-covers__caption strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.project-covers__caption span {
+  font-size: var(--text-sm);
+  color: var(--primitive-footer-text-muted);
+}
+
+.project-covers__arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  cursor: pointer;
+}
+
+.project-covers__arrow:hover {
+  border-color: var(--color-accent);
+}
+
+.project-covers__arrow--prev {
+  left: 0.9rem;
+}
+
+.project-covers__arrow--next {
+  right: 0.9rem;
+}
+
+.project-covers__dots {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.project-covers__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+  transition: width 0.3s;
+}
+
+.project-covers__dot--on {
+  width: 1.5rem;
+  background: var(--color-accent);
+}
+
+.review-stack {
+  --review-gap: 0.875rem;
+
+  height: var(--projects-reviews-height);
+  display: flex;
+  flex-direction: column;
+  gap: var(--review-gap);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+.review-stack[data-reveal="armed"],
+.review-stack[data-reveal="in"] {
+  overflow-y: hidden;
+}
+
+.review-stack__item {
+  flex: 0 0 calc((var(--projects-reviews-height) - 2 * var(--review-gap)) / 3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 1.125rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.review-stack__item p {
+  font-size: var(--text-base);
+}
+
+.review-stack__item small {
+  color: var(--color-accent-text);
+  font-size: var(--text-xs);
+}
+
+.review-stack[data-reveal="armed"] .review-stack__item:nth-child(-n + 3) {
+  opacity: 0;
+  transform: translateY(var(--projects-reviews-height));
+}
+
+.review-stack[data-reveal="in"] .review-stack__item:nth-child(-n + 3) {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.5s;
+}
+
+.review-stack[data-reveal="in"] .review-stack__item:nth-child(2) {
+  transition-delay: 0.7s;
+}
+
+.review-stack[data-reveal="in"] .review-stack__item:nth-child(3) {
+  transition-delay: 1.4s;
+}
+
+@media (width <= 750px) {
+  .projects-reviews {
+    --projects-reviews-height: 26.25rem;
+
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-covers {
+    height: 20rem;
+  }
+
+  .project-covers__arrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-covers__track {
+    scroll-behavior: auto;
+  }
+
+  .review-stack {
+    overflow-y: auto;
+  }
+
+  .review-stack .review-stack__item {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}

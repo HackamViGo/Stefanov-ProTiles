@@ -72,6 +72,8 @@ export type HomePageViewModel = {
     label: string;
     title: string;
     empty: string;
+    previousLabel: string;
+    nextLabel: string;
     items: {
       href: string;
       number: string;
@@ -79,13 +81,11 @@ export type HomePageViewModel = {
       text: string;
       photoSrc: string;
       photoAlt: string;
-      tall?: boolean;
     }[];
   };
-  /** Testimonials carousel section. */
-  testimonials: {
+  /** Reviews box beside the project covers; empty list hides the box. */
+  reviews: {
     label: string;
-    title: string;
     items: { quote: string; source: string }[];
   };
 };

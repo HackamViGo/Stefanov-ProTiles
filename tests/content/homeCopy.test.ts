@@ -106,3 +106,34 @@ describe("home copy: final CTA and trust", () => {
     expect(loadServicesPage().items.map((i) => i.text)).toEqual(CARD_TEXTS);
   });
 });
+
+describe("home copy: projects and reviews", () => {
+  // spec: C14-12
+  it("projects carry the final text", () => {
+    const { projects } = loadHomePage();
+    expect([projects.previousLabel, projects.nextLabel]).toEqual([
+      "Предишен проект",
+      "Следващ проект",
+    ]);
+    expect(projects.items.map((i) => [i.title, i.text, i.photoSrc])).toEqual([
+      ["Баня", "Душ зона в топъл бежов камък.", "/media/banya.jpeg"],
+      [
+        "Интериор",
+        "Светъл под с мраморен ефект в целия хол.",
+        "/media/interior.avif",
+      ],
+      [
+        "Екстериор",
+        "Тераса и стена от естествен камък.",
+        "/media/exterior.jpeg",
+      ],
+      ["Хол", "Топли тонове и светъл под.", "/media/project-detail-edge.jpeg"],
+    ]);
+    expect(projects.items.map((i) => i.photoAlt)).toEqual([
+      "Баня с бежови плочки, стъклена душ преграда и ниша за козметика.",
+      "Хол с подови плочки със светъл мраморен ефект, камина и сив диван.",
+      "Тераса с настилка и стена от естествен камък и каменна пътека през градината.",
+      "Хол в топли тонове с бежов диван, осветени рафтове и светъл под.",
+    ]);
+  });
+});

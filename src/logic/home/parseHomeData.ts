@@ -16,13 +16,14 @@ type ProjectsData = {
   sectionLabel: string;
   title: string;
   emptyMessage: string;
+  previousLabel: string;
+  nextLabel: string;
   items: ReturnType<typeof parseCatalogItem>[];
 };
 
 type TestimonialsData = {
   sectionLabel: string;
-  title: string;
-  items: { quote: string; source: string }[];
+  items: { quote: string; source: string; sample: boolean }[];
 };
 
 type HomeData = {
@@ -100,14 +101,20 @@ function parseTrustPoint(
   return { title, lines: [String(lines[0]), String(lines[1])] };
 }
 
-function parseQuoteSource(
+function parseReview(
   raw: unknown,
   path: string,
-): { quote: string; source: string } {
-  return readRequiredStrings(assertJsonRecord(raw, path), path, [
+): { quote: string; source: string; sample: boolean } {
+  const record = assertJsonRecord(raw, path);
+  const strings = readRequiredStrings(record, path, [
     "quote",
     "source",
   ] as const);
+  const sample = record["sample"];
+  if (typeof sample !== "boolean") {
+    throw new Error(`${path}.sample must be a boolean`);
+  }
+  return { ...strings, sample };
 }
 
 /**
@@ -144,6 +151,8 @@ export function parseProjectsData(raw: unknown): ProjectsData {
     "sectionLabel",
     "title",
     "emptyMessage",
+    "previousLabel",
+    "nextLabel",
   ] as const);
   if (!Array.isArray(record["items"])) {
     throw new Error("projects.json items must be an array");
@@ -165,13 +174,12 @@ export function parseTestimonialsData(raw: unknown): TestimonialsData {
   const record = assertJsonRecord(raw, "testimonials.json");
   const strings = readRequiredStrings(record, "testimonials.json", [
     "sectionLabel",
-    "title",
   ] as const);
   if (!Array.isArray(record["items"])) {
     throw new Error("testimonials.json items must be an array");
   }
   const items = record["items"].map((entry, index) =>
-    parseQuoteSource(entry, `testimonials.json items[${String(index)}]`),
+    parseReview(entry, `testimonials.json items[${String(index)}]`),
   );
   return { ...strings, items };
 }

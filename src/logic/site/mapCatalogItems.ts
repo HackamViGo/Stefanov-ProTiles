@@ -42,10 +42,7 @@ function mapCatalogCardFields(item: CatalogCardFields, index: number) {
  * @returns Card props for the services grid layout.
  */
 export function mapProjectItems(items: ProjectCatalogItem[]) {
-  return items.map((item, index) => ({
-    ...mapCatalogCardFields(item, index),
-    ...(item.tall === true ? { tall: true as const } : {}),
-  }));
+  return items.map((item, index) => mapCatalogCardFields(item, index));
 }
 
 /**

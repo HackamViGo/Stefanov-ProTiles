@@ -2,40 +2,40 @@
   "sectionLabel": "Проекти",
   "title": "Избрани обекти",
   "emptyMessage": "Няма качени обекти.",
+  "previousLabel": "Предишен проект",
+  "nextLabel": "Следващ проект",
   "items": [
     {
       "id": "bathroom",
       "href": "/projects",
       "title": "Баня",
-      "summary": "Светла баня с тъмен под.",
-      "photoSrc": "/media/interior.avif",
-      "photoAlt": "Интериорна облицовка.",
-      "tall": true
+      "summary": "Душ зона в топъл бежов камък.",
+      "photoSrc": "/media/banya.jpeg",
+      "photoAlt": "Баня с бежови плочки, стъклена душ преграда и ниша за козметика."
     },
     {
       "id": "interior",
       "href": "/projects",
       "title": "Интериор",
-      "summary": "Подова и стенна облицовка.",
-      "photoSrc": "/media/banya.jpeg",
-      "photoAlt": "Баня с облицовка."
+      "summary": "Светъл под с мраморен ефект в целия хол.",
+      "photoSrc": "/media/interior.avif",
+      "photoAlt": "Хол с подови плочки със светъл мраморен ефект, камина и сив диван."
     },
     {
       "id": "exterior",
       "href": "/projects",
       "title": "Екстериор",
-      "summary": "Външна площ до къщата.",
+      "summary": "Тераса и стена от естествен камък.",
       "photoSrc": "/media/exterior.jpeg",
-      "photoAlt": "Външна настилка.",
-      "tall": true
+      "photoAlt": "Тераса с настилка и стена от естествен камък и каменна пътека през градината."
     },
     {
-      "id": "detail",
+      "id": "living-room",
       "href": "/projects",
-      "title": "Детайл",
-      "summary": "Ръб, фуга и среща на плоскости.",
+      "title": "Хол",
+      "summary": "Топли тонове и светъл под.",
       "photoSrc": "/media/project-detail-edge.jpeg",
-      "photoAlt": "Близък кадър на фуга и ръб."
+      "photoAlt": "Хол в топли тонове с бежов диван, осветени рафтове и светъл под."
     }
   ]
 }
