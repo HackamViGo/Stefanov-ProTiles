@@ -899,15 +899,26 @@
   }
 }
 
-/* WHY 860 px: the three points need about 790 px on one row without a
-   wrapped line (C14-4); narrower, they stack the way they do on a phone. */
+/* WHY 860 px: with the number beside the text the three points need about
+   790 px on one row without a wrapped line (C14-4). Narrower, the number
+   moves above the title, which saves about 120 px; that row fits down to
+   about 730 px. At 750 px and below the points stack, as on a phone. */
 @media (max-width: 860px) {
+  .trust-point {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
+
+@media (max-width: 750px) {
   .trust-grid {
     grid-template-columns: 1fr;
   }
 
   .trust-point,
   .trust-point:last-child {
+    flex-direction: row;
+    gap: 1rem;
     padding: 1.1rem 0;
     border-right: 0;
     border-bottom: 1px solid var(--color-border);

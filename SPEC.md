@@ -608,7 +608,9 @@ Design: `docs/superpowers/specs/2026-12-11-home-design.md`.
 - `C14-3` Hero heading: line 1, then line 2 split into a plain part and an
   italic part; only the italic part is set in `<em>`.
 - `C14-4` Trust strip: three points in the fixed order 01, 02, 03; each text
-  is two lines from Data.
+  is two lines from Data, and no line ever wraps. From 861 px the number sits
+  beside the text; from 751 px to 860 px it sits above the title; at 750 px
+  and below the points stack (owner, 2026-12-13).
 - `C14-5` The service cards on `<home>` and `<services>` show the same short
   text, the `summary` in `services.json`; the old longer texts are gone (owner,
   2026-12-13).
@@ -626,9 +628,11 @@ Design: `docs/superpowers/specs/2026-12-11-home-design.md`.
   first enters the screen. Nothing scrolls by itself afterwards; the visitor
   scrolls the rest inside the box. With reduced motion nothing moves.
 - `C14-10` Project covers slide left and right: arrows on the cover from
-  751 px, swipe on touch. The covers form a loop: after the last cover the
-  first one slides in from the right, in the same direction as the other
-  steps, and before the first comes the last (owner, 2026-12-13).
+  751 px, swipe on touch. Each arrow takes a click up to 1.5rem around its
+  circle, so a near miss does not open the slide link. The covers form a
+  loop: after the last cover the first one slides in from the right, in the
+  same direction as the other steps, and before the first comes the last
+  (owner, 2026-12-13).
 - `C14-11` Icons come from one set in `public/media/icons/`. A line icon
   takes the text colour. A picture icon has a light and a dark file; the theme
   picks one.

@@ -88,6 +88,15 @@
   cursor: pointer;
 }
 
+/* WHY: a near miss of the 48 px circle landed on the slide link and opened
+   /projects; an invisible ring takes the click up to 1.5rem around it. */
+.project-covers__arrow::before {
+  content: "";
+  position: absolute;
+  inset: -1.5rem;
+  border-radius: var(--radius-full);
+}
+
 .project-covers__arrow:hover {
   border-color: var(--color-accent);
 }
