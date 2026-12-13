@@ -34,7 +34,7 @@ describe("home copy: hero, trust, process, final CTA", () => {
   it("process text and steps carry the final text", () => {
     const { process } = loadHomePage();
     expect(process.text).toBe(
-      "Всеки обект е различен, затова започваме с разбиране: каква е основата, какви материали трябват и какво позволява мястото.",
+      "Всеки обект е различен, затова започваме с разбирането на основата, какви материали ще са подходящи и какво позволява мястото.",
     );
     expect(process.moreLabel).toBe("Повече за нас ↗");
     expect(process.steps.map((s) => s.label)).toEqual([

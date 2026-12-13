@@ -233,6 +233,13 @@ Site atoms (**exists** unless noted). SPEC §6 calculator atoms marked.
 | **StepTitle**           | `atoms/StepTitle.tsx`           | exists; SPEC §6 step heading                             |
 | **GroupTitle**          | `atoms/GroupTitle.tsx`          | exists; SPEC §6 group title                              |
 
+**Button row (every page, `C14-14`).** Two or more pill buttons side by side
+always have the same size: wrap them in `.button-row` (`site/buttons.css`).
+Each takes the width of the widest label; at 750 px and below they stack at
+full width. A `text` button is a link, not a pill: keep it outside the row.
+Owner's reason: on a phone the buttons stand one above the other, and a
+different width shows much more there.
+
 ## Molecules
 
 | Component            | File                             | Notes                                                                                                                                                            |

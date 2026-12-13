@@ -63,7 +63,7 @@ export function DecisionDialog(props: {
       <div className="calculator-prompt__panel">
         <h2 className="calculator-prompt__title">{props.title}</h2>
         <p className="calculator-prompt__body">{props.body}</p>
-        <div className="calculator-prompt__actions">
+        <div className="calculator-prompt__actions button-row">
           <Button variant="primary" type="button" onClick={props.onConfirm}>
             {props.confirmLabel}
           </Button>

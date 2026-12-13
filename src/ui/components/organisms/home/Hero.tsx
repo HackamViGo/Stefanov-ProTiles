@@ -58,7 +58,7 @@ export function Hero(props: {
           {props.titleSecond} <em>{props.titleItalic}</em>
         </h1>
         <p>{props.text}</p>
-        <div className="hero-actions">
+        <div className="hero-actions button-row">
           <Button href={primaryAction.href} isCta>
             {primaryAction.label}
           </Button>

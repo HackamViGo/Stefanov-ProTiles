@@ -69,3 +69,6 @@ Thumbs.db
 
 # ESLint cache
 .eslintcache
+
+# Desktop app preview config, written per machine by the Claude app.
+.claude/launch.json

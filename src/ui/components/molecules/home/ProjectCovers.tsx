@@ -23,6 +23,30 @@ export type ProjectCover = {
 };
 
 /**
+ * Renders the photo and caption of one cover.
+ *
+ * @param item - The cover.
+ * @returns Slide content.
+ */
+function renderCoverBody(item: ProjectCover): ReactElement {
+  return (
+    <>
+      <Image
+        src={item.photoSrc}
+        alt={item.photoAlt}
+        className="project-covers__image"
+        fill
+        sizes="(min-width: 47rem) 60vw, 100vw"
+      />
+      <span className="project-covers__caption">
+        <strong>{item.title}</strong>
+        <span>{item.text}</span>
+      </span>
+    </>
+  );
+}
+
+/**
  * Renders the cover track, the arrows and the position dots.
  *
  * @param props - Covers and the two arrow labels.
@@ -36,6 +60,10 @@ export function ProjectCovers(props: {
   const { trackRef, current, showPrevious, showNext } = useProjectCovers(
     props.items.length,
   );
+  const first = props.items[0];
+  // C14-10: the track ends with a copy of the first cover, so "next" on the
+  // last cover slides on to it; it is hidden from readers and from Tab.
+  const repeat = props.items.length > 1 ? first : undefined;
   return (
     <div className="project-covers">
       <div className="project-covers__track" ref={trackRef}>
@@ -45,19 +73,20 @@ export function ProjectCovers(props: {
             className="project-covers__slide"
             href={item.href}
           >
-            <Image
-              src={item.photoSrc}
-              alt={item.photoAlt}
-              className="project-covers__image"
-              fill
-              sizes="(min-width: 47rem) 60vw, 100vw"
-            />
-            <span className="project-covers__caption">
-              <strong>{item.title}</strong>
-              <span>{item.text}</span>
-            </span>
+            {renderCoverBody(item)}
           </Link>
         ))}
+        {repeat === undefined ? null : (
+          <Link
+            className="project-covers__slide"
+            href={repeat.href}
+            aria-hidden="true"
+            tabIndex={-1}
+            inert
+          >
+            {renderCoverBody(repeat)}
+          </Link>
+        )}
       </div>
       <button
         type="button"

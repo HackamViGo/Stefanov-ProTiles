@@ -82,14 +82,17 @@ export function ServiceDetailCta(
   const showHeading = props.showHeading ?? true;
   const actions = (
     <div className="service-detail__cta-actions">
-      <Button href={props.calculatorHref} isCta>
-        {props.calculatorLabel}
-      </Button>
-      {props.contactsHref !== undefined && props.contactsLabel !== undefined ? (
-        <Button href={props.contactsHref} variant="secondary">
-          {props.contactsLabel}
+      <div className="button-row">
+        <Button href={props.calculatorHref} isCta>
+          {props.calculatorLabel}
         </Button>
-      ) : null}
+        {props.contactsHref !== undefined &&
+        props.contactsLabel !== undefined ? (
+          <Button href={props.contactsHref} variant="secondary">
+            {props.contactsLabel}
+          </Button>
+        ) : null}
+      </div>
       {props.projectsHref !== undefined && props.projectsLabel !== undefined ? (
         <Button href={props.projectsHref} variant="text">
           {props.projectsLabel}

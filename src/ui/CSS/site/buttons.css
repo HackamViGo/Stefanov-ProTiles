@@ -65,6 +65,28 @@
   filter: none;
 }
 
+/* Button row (C14-14): pill buttons side by side share one width, the
+   widest label's; at 750 px and below they stack at full width. */
+.button-row {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.button-row > .button {
+  text-align: center;
+}
+
+@media (max-width: 750px) {
+  .button-row {
+    display: grid;
+    grid-auto-flow: row;
+    width: 100%;
+    max-width: 35rem;
+  }
+}
+
 /* Shine (C14-13): a light band sweeps once across a CTA button. */
 .button[data-cta] {
   position: relative;

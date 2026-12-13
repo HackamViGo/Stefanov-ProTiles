@@ -626,8 +626,9 @@ Design: `docs/superpowers/specs/2026-12-11-home-design.md`.
   first enters the screen. Nothing scrolls by itself afterwards; the visitor
   scrolls the rest inside the box. With reduced motion nothing moves.
 - `C14-10` Project covers slide left and right: arrows on the cover from
-  751 px, swipe on touch; the arrows wrap from the last cover to the first and
-  back.
+  751 px, swipe on touch. The covers form a loop: after the last cover the
+  first one slides in from the right, in the same direction as the other
+  steps, and before the first comes the last (owner, 2026-12-13).
 - `C14-11` Icons come from one set in `public/media/icons/`. A line icon
   takes the text colour. A picture icon has a light and a dark file; the theme
   picks one.
@@ -635,6 +636,9 @@ Design: `docs/superpowers/specs/2026-12-11-home-design.md`.
   lives only in `content/` JSON.
 - `C14-13` Home animations are the three kinds: heading slide-up, gold
   underline and button shine. With reduced motion nothing moves.
+- `C14-14` On every page, two or more pill buttons side by side have the same
+  size (`.button-row`, DESIGN-SYSTEM.md "Button row"); stacked on mobile, they
+  keep one width too (owner, 2026-12-13).
 
 ## 15. Open items
 

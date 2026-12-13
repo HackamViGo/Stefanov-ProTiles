@@ -1,5 +1,5 @@
 /**
- * @file Hero, TrustStrip and CtaBanner render tests (C14-3, C14-4, C14-7).
+ * @file Hero, TrustStrip and CtaBanner render tests (C14-3, C14-4, C14-7, C14-14).
  */
 
 import { createElement } from "react";
@@ -110,5 +110,31 @@ describe("home process organism", () => {
     ].map((m) => m[1]);
     expect(labels).toEqual(["Стъпка 1", "Стъпка 2", "Стъпка 3", "Стъпка 4"]);
     expect(html).toMatch(/<svg[^>]*steps__path[^>]*aria-hidden="true"/);
+  });
+});
+
+describe("button row", () => {
+  // spec: C14-14
+  it("puts the two hero buttons in one equal-width row", () => {
+    const html = renderToStaticMarkup(
+      createElement(Hero, {
+        id: "home",
+        label: "l",
+        titleLead: "a",
+        titleSecond: "b",
+        titleItalic: "c",
+        text: "t",
+        primaryLabel: "p",
+        primaryHref: "/services",
+        secondaryLabel: "s",
+        secondaryHref: "/projects",
+        chip: "c",
+        photoSrc: "/media/hero-luxury-bathroom-tiles.jpg",
+        photoAlt: "a",
+      }),
+    );
+    expect(html).toMatch(
+      /<div class="hero-actions button-row"><a class="button button--primary"[^>]*>p<\/a><a class="button button--secondary"[^>]*>s<\/a><\/div>/,
+    );
   });
 });

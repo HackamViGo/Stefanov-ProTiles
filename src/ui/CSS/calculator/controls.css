@@ -311,12 +311,6 @@
   color: var(--color-text-muted);
 }
 
-.calculator-prompt__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
 .calculator-summary-bar {
   position: sticky;
   inset-inline: 0;

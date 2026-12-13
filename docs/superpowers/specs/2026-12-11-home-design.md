@@ -181,10 +181,10 @@ Final texts: owner picks of 2026-12-11 (option „б“ for each of 8–12).
 - The four steps are joined into one path: a dashed line that runs through
   the steps and winds slightly ("пътека").
 - Step texts: final, approved by the owner 2026-12-11 (his drafts, polished).
-- Section text under „Нашият подход“ (owner pick, 2026-12-11, final): „Всеки
-  обект е различен, затова започваме с разбиране: каква е основата, какви
-  материали трябват и какво позволява мястото.“ The section title is
-  unchanged.
+- Section text under „Нашият подход“ (owner pick, changed by the owner
+  2026-12-13, final): „Всеки обект е различен, затова започваме с
+  разбирането на основата, какви материали ще са подходящи и какво позволява
+  мястото.“ The section title is unchanged.
 - Step 4 promises that the client can leave a review, so the review path
   must exist: see „Calls by the lead“, „Collecting reviews“.
 

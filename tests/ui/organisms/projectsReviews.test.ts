@@ -108,3 +108,24 @@ describe("ProjectsReviews", () => {
     expect(errors).toEqual([]);
   });
 });
+
+describe("ProjectCovers loop", () => {
+  // spec: C14-10
+  it("ends the track with a hidden repeat of the first cover", () => {
+    const html = render(reviews);
+    const slides = html.match(/class="project-covers__slide"[^>]*>/g) ?? [];
+    expect(slides).toHaveLength(3);
+    expect(slides[2]).toContain('aria-hidden="true"');
+    expect(slides[2]).toContain('tabindex="-1"');
+    expect(slides[0]).not.toContain("aria-hidden");
+    const dots = html.match(/<i class="project-covers__dot/g) ?? [];
+    expect(dots).toHaveLength(2);
+  });
+
+  // spec: C14-10
+  it("does not repeat a single cover", () => {
+    const one = { ...projects, items: projects.items.slice(0, 1) };
+    const html = render(reviews, one);
+    expect(html.match(/class="project-covers__slide"/g)).toHaveLength(1);
+  });
+});
