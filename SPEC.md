@@ -115,8 +115,8 @@ contacts: SummaryBoard embedded, read-only, next to the form
 - `C3-12` The resume dialog on the hub is local state of `BranchPicker`. It
   is not a hook file.
 - `C3-13` A `BranchPick` is a `BranchButton` with a `BranchIcon`. The icons
-  are the PNGs from main, `/media/categories/<name>.png` with `bathtub`,
-  `interior-room`, `exterior` and `stairs`. Tile titles and descriptions
+  come from the site icon set (`C14-11`, owner 2026-12-13): `calc-bathroom`,
+  `calc-interior`, `calc-exterior` and `calc-stairs`. Tile titles and descriptions
   come from `categories` in `calculator-page.json`, as in the old JSON.
 - `C3-14` A branch that is not built yet keeps its tile visible but disabled,
   with a `StatusBadge` „Скоро“. The tile opens nothing. The hub knows it from
@@ -596,14 +596,54 @@ spec-ids check reads a site-shell spec of its own (`ADR-0031`). Design:
   never while the drawer is open, and not after the visitor has opened the
   drawer once.
 
-## 14. Open items
+## 14. Home
+
+The `<home>` rules live here for the same reason as section 13 (`ADR-0031`).
+Design: `docs/superpowers/specs/2026-12-11-home-design.md`.
+
+- `C14-1` Section order on every viewport: hero, trust strip, services,
+  process, final CTA block, then one projects-and-reviews section (covers
+  first, reviews second; one column on mobile).
+- `C14-2` At 360 px width `<home>` never scrolls sideways.
+- `C14-3` Hero heading: line 1, then line 2 split into a plain part and an
+  italic part; only the italic part is set in `<em>`.
+- `C14-4` Trust strip: three points in the fixed order 01, 02, 03; each text
+  is two lines from Data.
+- `C14-5` A service card has a short `teaser` next to its old `summary` in
+  `services.json`. `<home>` shows the teaser only. `<services>` shows the
+  teaser above the summary. The summary is never deleted.
+- `C14-6` Each process step shows an icon and the label „Стъпка N“ (word
+  from Data, number from its position). A dashed, slightly winding line joins
+  the steps.
+- `C14-7` Final CTA block: the heading ends in an italic gold part; no text
+  line under the heading; the two buttons have the same size, side by side on
+  desktop, one above the other on mobile.
+- `C14-8` Reviews marked `sample` show only on dev (`NODE_ENV` development)
+  and on Vercel preview (`VERCEL_ENV` preview); everywhere else they are
+  dropped (`ADR-0034`). With no review left, the reviews box is not rendered
+  and the covers take the full width. The reviews have no heading.
+- `C14-9` The first three reviews slide up from below once, when the box
+  first enters the screen. Nothing scrolls by itself afterwards; the visitor
+  scrolls the rest inside the box. With reduced motion nothing moves.
+- `C14-10` Project covers slide left and right: arrows on the cover from
+  761 px, swipe on touch; the arrows wrap from the last cover to the first and
+  back.
+- `C14-11` Icons come from one set in `public/media/icons/`. A line icon
+  takes the text colour. A picture icon has a light and a dark file; the theme
+  picks one.
+- `C14-12` `<home>` copy is the final text of the design spec, verbatim, and
+  lives only in `content/` JSON.
+- `C14-13` Home animations are the three kinds: heading slide-up, gold
+  underline and button shine. With reduced motion nothing moves.
+
+## 15. Open items
 
 - Catalog names that differ from the old card text are fixed after the
   owner's testing. Until then the catalog changes only by the „м²“ and
   „оферта“ text sweep.
 - Deep link details (section 9.3) are specified when the calculator is done.
 
-## 15. Enforcement map
+## 16. Enforcement map
 
 A rule is checked by a test that cites its ID, unless it is listed here. The
 spec-ids check reads this section.
@@ -617,4 +657,4 @@ spec-ids check reads this section.
   `C8-16`, `C9.1-2`, `C9.1-3`, `C9.1-4`, `C9.1-5`, `C9.1-6`, `C9.1-7`,
   `C9.3-1`, `C9.3-2`, `C9.3-3`, `C9.3-4`, `C10-1`, `C10-2`, `C10-3`, `C10-5`,
   `C10-6`, `C10-7`, `C10-8`, `C10-9`, `C11-2`, `C11-3`, `C11-4`, `C11-5`,
-  `C11-6`.
+  `C11-6`, `C14-9`, `C14-11`, `C14-13`.
