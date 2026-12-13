@@ -122,10 +122,24 @@ section (two images and a text).
 
 ## Icons (owner, 2026-12-13)
 
-- One line-icon set for the whole site:
+- One icon set for the whole site:
   `/home/agents/audit-clone/.scratch/mockups/icons/` (local only; see its
-  `README.md`). He approved it; `crops/` holds 8 pictures cut from his own
-  sheet.
+  `README.md`). He approved it. `icons-preview.html` shows the final pick for
+  every place, on a dark and a light background.
+- Most are line SVGs in `svg/`. Eight places use pictures cut from his own
+  sheet, in `crops/` (his numbered picks, 2026-12-13). Light theme:
+  `<name>.png`. Dark theme: `<name>-dark.png`, the sharp flat version (he
+  rejected the originals on dark: they look like they glow).
+
+  | Place | Picture in `crops/` |
+  |---|---|
+  | `step-execution`, `tile-cutter` | `tile-cutter` |
+  | `calc-stairs` | `stairs` |
+  | `about-silicone` | `silicone` |
+  | `wet-saw` | `wet-saw` |
+  | `demolition` | `demolition` |
+  | `laying` | `laying` |
+  | `priming` | `priming` |
 - Used by: the four process steps on `<home>`, the four calculator category
   icons, the three standards on `<about-us>` (he rejects the current ones),
   and later cases.
@@ -200,8 +214,8 @@ differently per section; light and cheap. With reduced motion nothing moves.
   "да се добавят 2та реда най-отгоре на сегашните").
 - **Icons:** the four process steps use `step-inspection`, `step-planning`,
   `step-execution`, `step-final`. The calculator category icons and the three
-  `<about-us>` standards are replaced with `calc-*` and `about-*`. The site
-  uses the SVG files; the pictures cut from his sheet stay as a reference.
+  `<about-us>` standards are replaced with `calc-*` and `about-*`. Where the
+  table in „Icons“ names a picture, it is used instead of an SVG.
 - **Collecting reviews:** no review form on the site. He hands the client his
   Google Business link at the final inspection:
   https://share.google/RbwdRUgy6PFq9sw9f (the page has „Добавете отзив“).
