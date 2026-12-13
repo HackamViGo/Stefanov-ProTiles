@@ -4,7 +4,7 @@ id: plan
 title: "Plan: what is left"
 status: active
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-13
 owner: human
 ---
 
@@ -33,11 +33,11 @@ before the desktop one.
 ## 2. Home
 
 - mobile first
-- testimonials section
-- CTA buttons
-- projects section
 - other gaps (audit)
+- real reviews (owner)
+- process photo (owner)
 - site header: done 2026-12-11 (`SPEC.md` section 13)
+- home redesign: done 2026-12-13 (`SPEC.md` section 14)
 
 ## 3. Services
 

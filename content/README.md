@@ -70,11 +70,11 @@ Cross-page reads are listed in
 
 ## `home/` (`/`)
 
-| File                | Purpose                                         | Loaded by                                    | Surfaces on        |
-| ------------------- | ----------------------------------------------- | -------------------------------------------- | ------------------ |
-| `home-hero.json`    | Hero, process section, gallery intro, CTA strip | `loadHomePage()` → `parseHomeData()`         | `HomePageTemplate` |
-| `trust-points.json` | Trust strip items                               | `loadHomePage()` → `parseTrustData()`        | `TrustStrip`       |
-| `testimonials.json` | Testimonial quotes                              | `loadHomePage()` → `parseTestimonialsData()` | `Testimonials`     |
+| File                | Purpose                                                          | Loaded by                                    | Surfaces on        |
+| ------------------- | ---------------------------------------------------------------- | -------------------------------------------- | ------------------ |
+| `home-hero.json`    | Hero, process section (step label, icons), final CTA             | `loadHomePage()` → `parseHomeData()`         | `HomePageTemplate` |
+| `trust-points.json` | Trust strip items, two `lines` each                              | `loadHomePage()` → `parseTrustData()`        | `TrustStrip`       |
+| `testimonials.json` | Reviews; `"sample": true` ones never reach production (ADR-0034) | `loadHomePage()` → `parseTestimonialsData()` | `ReviewStack`      |
 
 Home also reads **`services/services.json`** and **`projects/projects.json`**
 (whitelisted cross-page).
@@ -99,7 +99,7 @@ Uses `site/page-hero.json` → `services` hero. Detail slugs: `bathroom`,
 | ---------------------- | ------------------------------------------------------------ | ------------------------------ |
 | `manifest.json`        | Gallery registry (slugs, titles, overlay chrome, cover alts) | `loadProjectsPage()`           |
 | `manifest.schema.yaml` | Machine-readable manifest shape                              | (documentation)                |
-| `projects.json`        | Teaser cards (home)                                          | `loadHomePage()` via whitelist |
+| `projects.json`        | Home cover slides and their arrow labels                     | `loadHomePage()` via whitelist |
 
 See [content/projects/README.md](projects/README.md) and
 [projects-gallery-media.md](../docs/runbooks/projects-gallery-media.md). Raster

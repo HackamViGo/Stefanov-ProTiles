@@ -252,8 +252,18 @@ Site atoms (**exists** unless noted). SPEC §6 calculator atoms marked.
 | **SummaryBar**       | `molecules/SummaryBar.tsx`       | exists; SPEC §6 mobile summary bar                                                                                                                               |
 | **ContactButton**    | `molecules/ContactButton.tsx`    | exists; kind `call` / `mail`, icon + label (uses `Button`, hooks in `hooks/shared`); desktop bubble or Gmail compose, mobile `tel:` / `mailto:` (`K2-4`, `K2-5`) |
 
-Subfolders **`about-us/`**, **`projects/`**, **`services/`** hold route-specific
-molecules (all **exists**); see organism tables for hosts.
+Subfolders **`about-us/`**, **`home/`**, **`projects/`**, **`services/`** hold
+route-specific molecules (all **exists**); see organism tables for hosts.
+`home/ProjectCovers` (cover track, arrows, dots; `C14-10`) and
+`home/ReviewStack` (scrollable review box, one-time reveal; `C14-9`) live in
+`ProjectsReviews`.
+
+**Icons (`C14-11`):** one set in `public/media/icons/`, drawn by CSS only
+(`src/ui/CSS/icons/icons.css`). Markup is
+`<span class="site-icon site-icon--<place>" aria-hidden="true">`. A line
+icon is an SVG mask filled with `currentColor`; a picture icon is a PNG
+background with a `-dark.png` twin under `[data-theme="dark"]`. Used by the
+home process steps, `BranchIcon` and `AboutUsStandardIcon`.
 
 ## Organisms
 
@@ -268,14 +278,13 @@ Grouped by folder under `src/ui/components/organisms/`.
 
 ### `home/` (route `/` only)
 
-| Component          | Role                         |
-| ------------------ | ---------------------------- |
-| **Hero**           | exists; full-bleed home hero |
-| **TrustStrip**     | exists; three trust points   |
-| **ProcessSection** | exists; process steps grid   |
-| **ProjectGallery** | exists; project thumbnails   |
-| **Testimonials**   | exists; testimonial cards    |
-| **CtaBanner**      | exists; home final CTA band  |
+| Component           | Role                                                                       |
+| ------------------- | -------------------------------------------------------------------------- |
+| **Hero**            | exists; full-bleed home hero                                               |
+| **TrustStrip**      | exists; three trust points                                                 |
+| **ProcessSection**  | exists; process steps grid                                                 |
+| **CtaBanner**       | exists; home final CTA band                                                |
+| **ProjectsReviews** | exists; one section: `ProjectCovers` then `ReviewStack` (`C14-1`, `C14-8`) |
 
 ### `services/`
 
@@ -379,6 +388,8 @@ Hook rules: [ARCHITECTURE.md](ARCHITECTURE.md) (`C2-3`).
 | **useProjectGalleryAccordion**    | `src/ui/hooks/projects/useProjectGalleryAccordion.ts`    |
 | **useProjectGalleryImagePreload** | `src/ui/hooks/projects/useProjectGalleryImagePreload.ts` |
 | **useProjectPhotoLightbox**       | `src/ui/hooks/projects/useProjectPhotoLightbox.ts`       |
+| **useProjectCovers**              | `src/ui/hooks/home/useProjectCovers.ts`                  |
+| **useRevealOnce**                 | `src/ui/hooks/home/useRevealOnce.ts`                     |
 
 ### Calculator hooks (**exists**)
 
