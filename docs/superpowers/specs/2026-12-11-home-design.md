@@ -209,9 +209,10 @@ differently per section; light and cheap. With reduced motion nothing moves.
   sample ones show on dev and preview only. In production, with no real
   review, the reviews box is hidden and the covers take the full width. The
   reviews have no heading of their own.
-- **Service cards:** `<home>` shows the new text. `<services>` shows the new
-  text on top and the old one under it; the old text is not deleted (owner:
-  "да се добавят 2та реда най-отгоре на сегашните").
+- **Service cards:** `<home>` and `<services>` show only the new text; the
+  old texts are removed (owner, 2026-12-13, in the brainstorm session: "кажи
+  ми да остави само новия текст"; it replaces his earlier "да се добавят 2та
+  реда най-отгоре на сегашните").
 - **Icons:** the four process steps use `step-inspection`, `step-planning`,
   `step-execution`, `step-final`. The calculator category icons and the three
   `<about-us>` standards are replaced with `calc-*` and `about-*`. Where the

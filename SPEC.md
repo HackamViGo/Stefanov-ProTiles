@@ -609,9 +609,9 @@ Design: `docs/superpowers/specs/2026-12-11-home-design.md`.
   italic part; only the italic part is set in `<em>`.
 - `C14-4` Trust strip: three points in the fixed order 01, 02, 03; each text
   is two lines from Data.
-- `C14-5` A service card has a short `teaser` next to its old `summary` in
-  `services.json`. `<home>` shows the teaser only. `<services>` shows the
-  teaser above the summary. The summary is never deleted.
+- `C14-5` The service cards on `<home>` and `<services>` show the same short
+  text, the `summary` in `services.json`; the old longer texts are gone (owner,
+  2026-12-13).
 - `C14-6` Each process step shows an icon and the label „Стъпка N“ (word
   from Data, number from its position). A dashed, slightly winding line joins
   the steps.

@@ -5,6 +5,14 @@
 import { describe, expect, it } from "vitest";
 
 import { loadHomePage } from "@/logic/home/loadHomePage";
+import { loadServicesPage } from "@/logic/services/loadServicesPage";
+
+const CARD_TEXTS = [
+  "Плочките са последното, което ще видите. Първо идва…",
+  "Бързо, без изненади и без компромис. Дори когато…",
+  "Студът разлепва плочките на терасата. Освен ако…",
+  "По стълбите се познава майсторът, защото…",
+];
 
 describe("home copy: hero, trust, process, final CTA", () => {
   // spec: C14-12
@@ -82,5 +90,19 @@ describe("home copy: final CTA and trust", () => {
         ["Звучи като реклама за Вас.", "Просто „лоши“ навици за нас."],
       ],
     ]);
+  });
+
+  // spec: C14-12
+  it("services lead and card texts carry the final text", () => {
+    const { services } = loadHomePage();
+    expect(services.text).toBe(
+      "Изберете откъде да започнем. Останалото го мислим ние.",
+    );
+    expect(services.items.map((i) => i.text)).toEqual(CARD_TEXTS);
+  });
+
+  // spec: C14-5
+  it("services page cards carry the same texts in order", () => {
+    expect(loadServicesPage().items.map((i) => i.text)).toEqual(CARD_TEXTS);
   });
 });
