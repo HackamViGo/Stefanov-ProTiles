@@ -1,22 +1,10 @@
 # Home — design
 
-Status: **DRAFT, collecting owner input. Not approved. Do not plan or build
-from this file yet.**
+Status: **Approved by the owner**, 2026-12-13 ("направи само spec да го дам на
+opus да се занимава"). Start at `writing-plans`.
 Source: brainstorming with the owner on the dev server, 2026-12-11. He
 marked elements on `<home>` and numbered them; his words: "Запиши всичко до
 тук както съм го маркирал. После ще довърша".
-
-Next steps, in order (the lead plans with the owner; no plan or build until
-he says so):
-
-1. He reviews the rest of `<home>` on the dev server: the projects section.
-   The footer is on every page and gets its own draft.
-2. Copy review: done. Every text on `<home>` that he touched is final (owner,
-   2026-12-11: "Текстовете съм ги решил"). What is left is the lead's read
-   of all visible text on `<home>` for builder words; see "Copy review before
-   planning".
-3. He settles the Open list or accepts its defaults.
-4. He approves this spec; then `writing-plans`.
 
 Mockups for this work live in `.scratch/mockups/` (gitignored, local only).
 
@@ -24,31 +12,29 @@ Reference images (his and the lead's) show the idea only, never the final
 result. Owner, 2026-12-11: "Изображенията които съм давал са образни. Само
 идеята."
 
-Review order: section by section, top to bottom (owner, 2026-12-11).
-
 ## Task
 
-1. Page: `<home>` (`/`) only. The header and the mobile menu are on every
-   page; they live in [the site header draft](2026-12-11-site-header-design.md).
-2. Where: hero, trust strip, services grid, process section, final CTA
-   block, testimonials, projects section.
+1. Page: `<home>` (`/`), plus the icon swap named in „Calls by the lead“.
+2. Where: hero, trust strip, services grid, process section, final CTA block,
+   projects and reviews section.
 3. Viewport: both, mobile first (`PLAN.md`).
 4. Type: behaviour change, layout, copy.
 5. Now: see each item below.
-6. Target: the tables below.
-7. Reference: owner marks on the dev server, 2026-12-11.
-8. Done when: (written by the lead when the spec is approved).
-9. Out of scope: (to be filled when he finishes).
+6. Target: the sections below. All Bulgarian text in them is final.
+7. Reference: owner marks on the dev server; the mockup in „Projects and
+   reviews“.
+8. Done when: `<home>` shows every final text and link below; the order is
+   hero, trust strip, services, process, final CTA, projects and reviews; the
+   page never scrolls sideways on a phone; the checks pass.
+9. Out of scope: header and mobile menu ([their own
+   spec](2026-12-11-site-header-design.md)); footer; the process photo; the
+   `/projects` galleries and covers; real reviews; rewriting the old
+   `<services>` texts.
 10. Priority: `PLAN.md`, "2. Home".
-11. Already decided: CONFLICT with the button map of 2026-12-08 (former
-    GitHub issue #77, owner comment). The 2026-12-11 marks below replace it.
-    See "Replaces".
-12. Copy: the owner gave drafts or directions; the agent polishes the
-    Bulgarian and he approves it once.
-13. Docs affected: `content/home/home-hero.json`,
-    `content/home/trust-points.json`, `content/home/testimonials.json`,
-    `content/services/services.json`.
-14. Open: see the last section.
+11. Copy: final, as written here. The site voice is in `content/README.md`
+    ("Voice").
+12. Docs affected: `content/home/*.json`, `content/services/services.json`,
+    `content/projects/projects.json`.
 
 ## Hero heading (owner, 2026-12-11, final text)
 
@@ -105,15 +91,15 @@ answers that.
 | 02 | „Ясен работен процес“ / „Оглед, подготовка, облицовка и финален контрол.“ | „Опит и практика в Германия“ | „Казват, че лошите навици остават.“ / „Нашият – вече не можем на око.“ |
 | 03 | „Локално обслужване“ / „За обекти във Варна и региона.“ | „Прецизност в детайла“ | „Звучи като реклама за Вас.“ / „Просто „лоши“ навици за нас.“ |
 
-## Final CTA block (owner, 2026-12-11, direction)
+## Final CTA block (owner, 2026-12-11 and 2026-12-13)
 
-- Heading, a question to a visitor who is unsure: „Имате идея и желание, но
-  не знаете дали е моментът и колко ще струва?“ (his words; only the
-  grammar of „моментът“ fixed).
+- Label above the heading: „Вашият следващ проект“, as today.
+- Heading: „Имате идея и желание, но не знаете дали е моментът и колко ще
+  струва?“ Only „колко ще струва?“ is italic and gold.
+- No line under the heading.
 - Buttons: „Изчислете сега“ → `/calculator` and „Свържете се с нас“ →
-  `/contacts`. Larger than today; on mobile one above the other.
-- The small label above and any line under the heading: not decided; default
-  keep the label as is, no extra line.
+  `/contacts`. Both the same size, larger than today; on mobile one above the
+  other.
 
 ## Projects and reviews, one section (owner, 2026-12-13, confirmed)
 
@@ -131,12 +117,6 @@ section (two images and a text).
   may never reach a CTA placed at the bottom.
 - Reviews are mock text for now, marked as sample and never in production; he
   replaces them with real ones (at least 4).
-- Final CTA: both buttons have the same size; the label „Вашият следващ
-  проект“ stays; the italic gold part of the heading is „колко ще струва?“.
-- Service cards (lead's reading of "add the 2 lines on top of the current
-  ones"): the new text goes on top, the old text stays under it and is not
-  deleted; it is the base for a later rewrite of the `<services>` text.
-- Later: the process photo.
 - `/projects` has no covers yet: `public/media/projects/` does not exist and
   `content/projects/manifest.json` lists template sample collections.
 
@@ -144,29 +124,18 @@ section (two images and a text).
 
 - One line-icon set for the whole site:
   `/home/agents/audit-clone/.scratch/mockups/icons/` (local only; see its
-  `README.md`). Waiting for his approval.
+  `README.md`). He approved it; `crops/` holds 8 pictures cut from his own
+  sheet.
 - Used by: the four process steps on `<home>`, the four calculator category
   icons, the three standards on `<about-us>` (he rejects the current ones),
   and later cases.
 
-## Copy review before planning
+## Words for the builder
 
-The owner writes most of this copy on the spot ("на прима виста"). All new
-Bulgarian text in this spec (buttons, service card hooks, section lead,
-process steps; the hero heading, hero paragraph and trust strip are final) gets one review pass with him **before this
-draft becomes a plan**: the lead proposes the polished text next to his
-draft, he approves or edits it once. Facts (years of experience, work in
-Germany) stay exactly as he gives them.
-
-Every text keeps the site voice of `content/README.md` ("Voice"): casual
-but professional, never cold or brochure-like. The rule wins over a single
-wording he picks; when his wording breaks it, the lead says so and offers a
-fix (owner, 2026-12-11).
-
-The review also reads every visible text on `<home>` for words meant for the
-builder, not the visitor (like the services lead, mark 8: „…както в
-калкулатора…“). None may reach the site. Owner, 2026-12-11, pointing at
-mark 8: "Точно така, и после нямаме глупост като тази тук".
+No text written for the builder may reach the site. Owner, 2026-12-11,
+pointing at the old services lead („…както в калкулатора…“): "Точно така, и
+после нямаме глупост като тази тук". The lead read the home content files on
+2026-12-13; the old lead was the only one.
 
 ## Services grid (owner marks 8–12)
 
@@ -191,7 +160,7 @@ Final texts: owner picks of 2026-12-11 (option „б“ for each of 8–12).
 | 1 | icon + „Стъпка 1“ | „Оглед и консултация“ (unchanged) | **Final:** „Идваме на място, мерим и оглеждаме. Вие разказвате какво си представяте.“ (15) |
 | 2 | icon + „Стъпка 2“ | „Подготовка и планиране“ (13, was „Подготовка“) | **Final:** „Предлагаме Ви какви материали да вземете и в какъв ред да вървят нужните стъпки.“ (16). „Предлагаме“, not „налагаме“; „нужните стъпки“ so no step is named where it does not apply. |
 | 3 | icon + „Стъпка 3“ | „Професионално изпълнение“ (14, was „Полагане на облицовките“) | **Final:** „Всякакви видове и формати, с правилното лепило за всяка плочка. Бързо, където може, бавно, където трябва.“ (17). Germany is not repeated here: trust point 02 already says it. |
-| 4 | icon + „Стъпка 4“ | „Финален контрол“ (unchanged) | **Final:** „Оглеждаме всичко заедно. Ако сте доволни, ние си тръгваме, а Вие – ако решите – оставяте отзив.“ (18). Leads into the testimonials section. |
+| 4 | icon + „Стъпка 4“ | „Финален контрол“ (unchanged) | **Final:** „Оглеждаме всичко заедно. Ако сте доволни, ние си тръгваме, а Вие – ако решите – оставяте отзив.“ (18). Leads into the reviews. |
 
 - Each step gets an icon when the meaning is not obvious from the text
   ("Иконка ако не се подразбира"), and the label „Стъпка N“.
@@ -203,50 +172,12 @@ Final texts: owner picks of 2026-12-11 (option „б“ for each of 8–12).
   материали трябват и какво позволява мястото.“ The section title is
   unchanged.
 - Step 4 promises that the client can leave a review, so the review path
-  must exist: see Open, „Collecting reviews“.
+  must exist: see „Calls by the lead“, „Collecting reviews“.
 
-## Testimonials (owner mark 1, second round)
+## Animations (2026-12-08, still standing)
 
-Now: a static grid of three cards titled „Примерни отзиви“ with sample text
-(`src/ui/components/organisms/home/Testimonials.tsx`,
-`content/home/testimonials.json`). It is visible on the dev server, and
-`main` has the same code.
-
-Target: like `.artefacts/testimonials-desktop-verify.png` (owner's reference
-image, gitignored): one large italic quote centred on a light band, gold
-opening and closing quote marks, the source below in small text, dots under
-it with the active dot drawn as a wider gold bar.
-
-Behaviour, from his decisions of 2026-12-08 and 2026-12-09 (rounds 2–4 in
-the lead's local notes), confirmed again on 2026-12-11 ("20, 30, 50 отзива"):
-
-- One quote at a time. The carousel takes any number of quotes from
-  `content/home/testimonials.json`; nothing is hard-coded. Simplest possible
-  code.
-- No autoplay.
-- Desktop: left and right arrow icons, at least 10% in from the screen edge.
-  A click anywhere in an edge zone (about 5–15% in from each side) counts as
-  that arrow.
-- Mobile: swipe. The arrows stay as the non-swipe way to move.
-- Dots: a fixed maximum number. With many quotes one dot stands for a group
-  of quotes. After the last quote it loops to the first.
-- Sample quotes: 3–4 now, to finish the styling. Sample quotes must not be
-  visible in production; the section stays hidden there until real quotes
-  exist.
-- The carousel scrolls only inside its own box; the page never scrolls
-  sideways. Arrows and dots are buttons, keyboard operable, with the touch
-  sizes of `DESIGN-SYSTEM.md`.
-
-## Earlier home decisions still standing (2026-12-08 / 2026-12-09)
-
-Not yet re-marked by the owner on 2026-12-11; they hold unless he changes
-them when he reaches those parts.
-
-- Home projects section: two images and a short text, like the lead's
-  reference `ref-home-projects.png`. Both images and one text link go to
-  `/projects`.
-- Animations: three kinds (heading slide-up, gold underline, button shine),
-  combined differently per section; light and cheap.
+Three kinds (heading slide-up, gold underline, button shine), combined
+differently per section; light and cheap. With reduced motion nothing moves.
 
 ## Found by the lead (not marked by the owner)
 
@@ -254,27 +185,23 @@ them when he reaches those parts.
   university logo on the jacket. It is not tiling work and it shows someone
   else's brand. It should be replaced by one of the owner's own photos.
 
-## Open
+## Calls by the lead
 
-Each item has the lead's default.
-
-- **Icons:** he approves the set; see "Icons".
-- **Process photo:** which of the owner's photos replaces the stock one.
-- **Shared texts:** marks 8–12 also change `<services>`. Default: one text
-  for both pages.
-- **Testimonials in production:** hidden until real quotes exist (decision
-  of 2026-12-08). Default: hidden on production builds, shown on dev and
-  preview.
-- **Collecting reviews:** step 4 and the testimonials section say clients
-  leave real reviews. Owner gave his Google Business link on 2026-12-11:
-  https://share.google/RbwdRUgy6PFq9sw9f (it redirects to a Google
-  `share.google` page; it is a share link, not necessarily the „write a
-  review“ link). Checked by the owner's screenshot, 2026-12-11: the page
-  shows the „Добавете отзив“ button, so the link works as a review path
-  (one extra click). The profile has no reviews yet. Default: the owner
-  hands the client this link at the final inspection; no review form on the
-  site. A direct „ask for reviews“ link from Google Business would save the
-  click; optional.
-- **The owner's list continues** ("После ще довърша"): the projects section
-  is not reviewed yet. The footer is on every page; when he reviews it, it
-  goes to the site header draft or a footer draft, not here.
+- **Covers until `/projects` has photos:** the projects block shows the photos
+  already in `content/projects/projects.json`. Each title and alt text must
+  describe its own photo (today „Баня“ and „Интериор“ are swapped and
+  „Детайл“ shows a living room).
+- **Reviews:** they stay in `content/home/testimonials.json`, any number. The
+  sample ones show on dev and preview only. In production, with no real
+  review, the reviews box is hidden and the covers take the full width. The
+  reviews have no heading of their own.
+- **Service cards:** `<home>` shows the new text. `<services>` shows the new
+  text on top and the old one under it; the old text is not deleted (owner:
+  "да се добавят 2та реда най-отгоре на сегашните").
+- **Icons:** the four process steps use `step-inspection`, `step-planning`,
+  `step-execution`, `step-final`. The calculator category icons and the three
+  `<about-us>` standards are replaced with `calc-*` and `about-*`. The site
+  uses the SVG files; the pictures cut from his sheet stay as a reference.
+- **Collecting reviews:** no review form on the site. He hands the client his
+  Google Business link at the final inspection:
+  https://share.google/RbwdRUgy6PFq9sw9f (the page has „Добавете отзив“).
