@@ -45,7 +45,7 @@ Layout: **nine folders** (`site/` + eight main routes) per
    until delivery is wired (step 3). Public phone and email still come from env
    ([setup.md](../runbooks/setup.md)).
 
-Technical registry for developers: [content/README.md](../../content/README.md).
+Developer rules for `content/`: `.claude/rules/content.md`.
 
 ## Site-wide (every page)
 

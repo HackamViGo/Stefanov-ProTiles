@@ -84,7 +84,7 @@ skill below is loaded at the start of every session:
 
 ## Protected files
 
-The `.claude/`, `.husky/` and `.github/` folders, the gate files and the owner
-documents are protected by a hook. You may edit owner documents
-(`SPEC.md`, `AGENTS.md`, this file, ADRs). Gate files need the owner's
-`ALLOW_GATE_EDIT=1`. Never set it yourself.
+`.claude/settings.json` and `.claude/hooks/` are read-only for agents; only the
+owner changes them. The rest of `.claude/` is writable. You may edit owner
+documents (`SPEC.md`, `AGENTS.md`, this file, ADRs). Change a gate file
+(`docs/reference/gates.md`, section 5) only when the owner asks, with an ADR.

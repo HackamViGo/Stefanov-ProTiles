@@ -95,7 +95,7 @@ as current).
 | `src/ui/`                   | Components, hooks, CSS                      | DESIGN-SYSTEM.md                  |
 | `src/ui/hooks/`             | Client behavior only (`C2-3`)               | this file                         |
 | `public/`                   | Product static assets                       | images guide                      |
-| `scripts/`                  | Repo maintenance and gates                  | scripts/README.md                 |
+| `scripts/`                  | Repo maintenance and gates                  | .claude/rules/scripts.md          |
 | `docs/`                     | Documentation index                         | docs/INDEX.md                     |
 
 Scratch images: only under `.tmp/`; delete when done; never commit. Details:

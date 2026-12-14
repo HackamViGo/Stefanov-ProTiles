@@ -79,8 +79,7 @@ request. Real delivery is a later task ([contacts-spec.md](../reference/contacts
 
 **Cause:** A content parser rejected a missing or empty field.
 
-**Fix:** Compare your JSON to a sibling route file and
-[content/README.md](../../content/README.md). Run `pnpm dev` to see the stack
+**Fix:** Compare your JSON to a sibling route file. Run `pnpm dev` to see the stack
 trace.
 
 ## Pre-commit hook is slow

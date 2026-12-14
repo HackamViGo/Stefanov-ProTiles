@@ -38,8 +38,7 @@ components and templates stay in English and receive props from Logic at the
 page seam.
 
 **Token values and CSS ownership:** `src/ui/CSS/tokens/` (primitives, scale,
-themes) and the mapping tables in
-[`src/ui/CSS/tokens/README.md`](src/ui/CSS/tokens/README.md). **Site
+themes). **Site
 presentation CSS:** `src/ui/CSS/site/*.css` and route sheets under
 `src/ui/CSS/projects/`, imported from
 [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css) (pulled in by
@@ -195,7 +194,7 @@ From [`src/ui/CSS/site/base.css`](src/ui/CSS/site/base.css) and section sheets:
   `buttons.css` / `sections.css`.
 
 Detailed type scale and per-component sizes live in `sections.css`, `hero.css`,
-`header.css`, etc.; see token README consumer tables when touching a sheet.
+`header.css`, etc.; find a token's users with `rg "var\(--<token>\)" src/ui/CSS`.
 
 ### Breakpoints (in site CSS)
 

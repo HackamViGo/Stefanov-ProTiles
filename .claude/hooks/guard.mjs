@@ -1,10 +1,4 @@
-import {
-  checkShell,
-  checkShellWrite,
-  isProtected,
-  gateEditAllowed,
-  readStdin,
-} from "./lib/rules.mjs";
+import { checkShell, checkShellWrite, readStdin } from "./lib/rules.mjs";
 
 let input;
 try {
@@ -19,17 +13,11 @@ const tool = String(input.tool_name || "");
 const ti = input.tool_input || {};
 let why = null;
 
-// The lead may edit owner documents (SPEC, ADRs, agent docs); only gate
-// files need ALLOW_GATE_EDIT=1.
 if (tool === "Bash") {
   const cmd = String(ti.command || "");
   why =
     checkShell(cmd) ||
     checkShellWrite(cmd, { ownerDocs: false, gateFiles: false });
-} else if (/^(Write|Edit|MultiEdit)$/.test(tool)) {
-  const p = ti.file_path || ti.path || "";
-  if (p && isProtected(p) && !gateEditAllowed())
-    why = `${p} is a protected gate file (ALLOW_GATE_EDIT=1 is owner-only)`;
 } else if (tool.startsWith("mcp__")) {
   if (
     /merge_pull_request|delete_branch|delete_repository|delete_file|update_pull_request_branch/i.test(

@@ -51,13 +51,11 @@ each role, live in `CLAUDE.md`. Work follows the Superpowers skills
   A change to how the project is tested or checked comes with an ADR.
 - Every commit and push runs its hooks; `--no-verify` is blocked. A failing gate
   is fixed in the code, and the gate stays as it is.
-- Gate files (`docs/reference/gates.md`, section 5) are edited only in an
-  owner-attended session (`ALLOW_GATE_EDIT=1`). Owner documents (`gates.md`,
-  "Owner documents") are edited only by the owner and Claude. Hooks enforce
-  both. The hooks live in `.claude/hooks/`; the shared rules are
-  `.claude/hooks/lib/rules.mjs`. The OS also blocks writes for the
-  `agents` profile; when you need a change in a blocked file, report it and ask
-  the owner.
+- Gate files (`docs/reference/gates.md`, section 5) change only when the owner
+  asks, with an ADR. Owner documents (`gates.md`, "Owner documents") are edited
+  only by the owner and Claude. `.claude/settings.json` and `.claude/hooks/`
+  are read-only for the `agents` profile (ADR-0035); when you need a change in
+  a blocked file, report it and ask the owner.
 
 ## When a task fails
 
@@ -132,6 +130,10 @@ glossary's Avoid list before you name something. Write page routes as `<slug>`.
 A total is an **indicative price**.
 
 ## Documents
+
+Folder rules in `.claude/rules/` load by themselves when you read a file they
+match (ADR-0035). The repo has no folder READMEs; a new trap goes into the
+matching rule file.
 
 Open a document when its case applies; read files over 300 lines by section.
 

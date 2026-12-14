@@ -207,7 +207,7 @@ repo:
 - Manual: axe / keyboard pass on drawer; OS reduced-motion; 320px reflow zoom
 
 When fixing a mobile defect, search knowledge memory (domain `UI`, page tags as
-needed) and record README Incident/Trap with `kb:<id>` per memory protocol.
+needed) and add a trap line to the matching file in `.claude/rules/`.
 
 ---
 
