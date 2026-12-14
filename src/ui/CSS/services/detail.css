@@ -46,10 +46,10 @@
   width: 100%;
 }
 
-.service-detail__ending-actions .contact-button__label {
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
+/* Like the header: the number pill from 900px up, the handset alone below it.
+   One of the two is display: none at any width. */
+.service-detail__ending-actions .service-detail__ending-call--pill {
+  display: none;
 }
 
 .service-detail__ending-body {
@@ -68,4 +68,17 @@
   .service-detail__ending-actions > :first-child {
     grid-column: auto;
   }
+
+  .service-detail__ending-actions .service-detail__ending-call--pill {
+    display: flex;
+  }
+
+  .service-detail__ending-actions .service-detail__ending-call--icon {
+    display: none;
+  }
+}
+
+/* Gold handset, as in the header. */
+.service-detail__ending-call svg {
+  color: var(--color-accent);
 }

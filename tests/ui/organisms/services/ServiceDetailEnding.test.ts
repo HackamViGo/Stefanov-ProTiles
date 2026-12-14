@@ -50,17 +50,24 @@ describe("ServiceDetailEnding", () => {
     expect(html).toContain("Към Калкулатора");
     expect(html).toContain("Заявете оглед");
     expect(html).not.toContain("tel:");
+    expect(html).not.toContain("service-detail__ending-call");
     expect(html).not.toContain("Обадете се");
   });
 
   // design: service-pages — End of every page
-  it("renders the call button when a phone is configured", () => {
+  it("renders both call controls when a phone is configured", () => {
     const html = render({ ...actions, call });
-    // Without a touch screen the call control is a button that opens the number.
-    expect(hrefs(html)).toEqual([cta.calculatorHref, "/contacts"]);
-    expect(html).toContain('<button type="button"');
+    // The number pill (a toggle button without a touch screen) and the handset link.
+    expect(html).toContain("service-detail__ending-call--pill");
+    expect(html).toContain("service-detail__ending-call--icon");
     expect(html).toContain("+359 88X XXX XXX");
     expect(html).toContain('aria-label="Обадете се, +359 88X XXX XXX"');
+    expect(html).toContain('aria-label="Обадете се"');
+    expect(hrefs(html)).toEqual([
+      cta.calculatorHref,
+      "/contacts",
+      "tel:+359881234567",
+    ]);
     expect(html).not.toContain(">Обадете се<");
   });
 

@@ -36,12 +36,22 @@ export function ServiceDetailEnding(props: {
               {actions.inspectionLabel}
             </Button>
             {actions.call !== null ? (
-              <ContactButton
-                kind="call"
-                phone={actions.call.phone}
-                label={actions.call.maskedLabel}
-                accessibleLabel={`${actions.call.label}, ${actions.call.maskedLabel}`}
-              />
+              <>
+                <ContactButton
+                  kind="call"
+                  phone={actions.call.phone}
+                  label={actions.call.maskedLabel}
+                  accessibleLabel={`${actions.call.label}, ${actions.call.maskedLabel}`}
+                  className="service-detail__ending-call service-detail__ending-call--pill"
+                />
+                <ContactButton
+                  kind="call"
+                  phone={actions.call.phone}
+                  label={actions.call.label}
+                  iconOnly
+                  className="service-detail__ending-call service-detail__ending-call--icon"
+                />
+              </>
             ) : null}
           </div>
         </div>
