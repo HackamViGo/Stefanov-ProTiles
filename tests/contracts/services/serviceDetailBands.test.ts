@@ -100,3 +100,32 @@ describe("buildServiceDetailGrid bathroom", () => {
     ]);
   });
 });
+
+describe("buildServiceDetailGrid text-only and invalid bands", () => {
+  // design: service-pages — Interior
+  it("gives a sections-only band the full width", () => {
+    const bands: ServiceDetailBand[] = [
+      { sectionIndexes: [0], visual: img("a.avif", 0), visualSide: "end" },
+      { sectionIndexes: [1, 2] },
+      { sectionIndexes: [3], visual: img("b.avif", 3), visualSide: "start" },
+    ];
+    expect(buildServiceDetailGrid(bands)).toEqual([
+      { kind: "section", index: 0, row: 1, column: 1, rowSpan: 1 },
+      { kind: "visual", index: 0, row: 1, column: 2, rowSpan: 1 },
+      { kind: "section", index: 1, row: 2, column: 0, rowSpan: 1 },
+      { kind: "section", index: 2, row: 3, column: 0, rowSpan: 1 },
+      { kind: "section", index: 3, row: 4, column: 2, rowSpan: 1 },
+      { kind: "visual", index: 2, row: 4, column: 1, rowSpan: 1 },
+    ]);
+  });
+
+  // design: service-pages — Interior
+  it("throws when a band with sections and a visual has no visualSide", () => {
+    const bands: ServiceDetailBand[] = [
+      { sectionIndexes: [0], visual: img("a.avif", 0) },
+    ];
+    expect(() => buildServiceDetailGrid(bands)).toThrow(
+      /band 0 has sections and a visual but no visualSide/,
+    );
+  });
+});

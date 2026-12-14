@@ -91,6 +91,16 @@ export type ServiceDetailGridItem = {
 
 type PlacedVisual = { item: ServiceDetailGridItem; after: number };
 
+/** Column of a band's sections: 0 (both columns) unless a visual shares the row. */
+function sectionColumnOf(band: ServiceDetailBand, bandIndex: number): number {
+  if (band.visual === undefined || band.sectionIndexes.length === 0) return 0;
+  if (band.visualSide === "start") return 2;
+  if (band.visualSide === "end") return 1;
+  throw new Error(
+    `band ${String(bandIndex)} has sections and a visual but no visualSide`,
+  );
+}
+
 function placeBand(
   band: ServiceDetailBand,
   bandIndex: number,
@@ -98,7 +108,7 @@ function placeBand(
   out: { sections: ServiceDetailGridItem[]; visuals: PlacedVisual[] },
 ): number {
   const count = band.sectionIndexes.length;
-  const sectionColumn = band.visualSide === "start" ? 2 : 1;
+  const sectionColumn = sectionColumnOf(band, bandIndex);
   band.sectionIndexes.forEach((index, offset) => {
     out.sections.push({
       kind: "section",

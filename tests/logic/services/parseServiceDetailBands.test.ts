@@ -169,3 +169,92 @@ describe("parseServiceDetailBands shape", () => {
     ).toThrow(/\[0\]\.visual\.kind must be/);
   });
 });
+
+const compare = (over: Record<string, unknown> = {}) => ({
+  kind: "compare",
+  beforeSrc: "/media/b.avif",
+  beforeAlt: "before",
+  afterSrc: "/media/a.avif",
+  afterAlt: "after",
+  sliderLabel: "slider",
+  phoneAfterSectionIndex: -1,
+  ...over,
+});
+
+describe("parseServiceDetailBands field checks", () => {
+  // design: service-pages — Bathroom
+  it("parses a compare visual with all five fields", () => {
+    const parsed = parseServiceDetailBands(
+      [{ sectionIndexes: [0], visual: compare(), visualSide: "end" }],
+      PATH,
+      1,
+      resolve,
+    );
+    expect(parsed[0]?.visual).toEqual(compare());
+  });
+
+  // design: service-pages — Bathroom
+  it.each(["beforeSrc", "beforeAlt", "afterSrc", "afterAlt", "sliderLabel"])(
+    "throws when a compare visual lacks %s",
+    (field) => {
+      expect(
+        run(
+          [
+            {
+              sectionIndexes: [0],
+              visual: compare({ [field]: undefined }),
+              visualSide: "end",
+            },
+          ],
+          1,
+        ),
+      ).toThrow(new RegExp(`\\[0\\]\\.visual\\.${field} must be a non-empty`));
+    },
+  );
+
+  // design: service-pages — Code
+  it("throws when an image visual lacks src", () => {
+    const visual = { ...image(0), src: "" };
+    expect(
+      run([{ sectionIndexes: [0], visual, visualSide: "end" }], 1),
+    ).toThrow(/\[0\]\.visual\.src must be a non-empty/);
+  });
+
+  // design: service-pages — Code
+  it("throws when a reveal visual has an empty revealRef", () => {
+    const visual = { kind: "reveal", revealRef: "", phoneAfterSectionIndex: 0 };
+    expect(
+      run([{ sectionIndexes: [0], visual, visualSide: "end" }], 1),
+    ).toThrow(/\[0\]\.visual\.revealRef must be a non-empty/);
+  });
+});
+
+describe("parseServiceDetailBands index checks", () => {
+  // design: service-pages — Code
+  it("throws when a sectionIndexes element is a string or negative", () => {
+    const band = (sectionIndexes: unknown[]) => [
+      { sectionIndexes, visual: image(0), visualSide: "end" },
+    ];
+    expect(run(band(["0"]), 1)).toThrow(
+      /sectionIndexes\[0\] must be a non-negative integer/,
+    );
+    expect(run(band([-1]), 1)).toThrow(
+      /sectionIndexes\[0\] must be a non-negative integer/,
+    );
+  });
+
+  // design: service-pages — Code
+  it("throws when phoneAfterSectionIndex is not an integer", () => {
+    expect(
+      run(
+        [{ sectionIndexes: [0, 1], visual: image(0.5), visualSide: "end" }],
+        2,
+      ),
+    ).toThrow(/\[0\]\.visual\.phoneAfterSectionIndex must be an integer/);
+  });
+
+  // design: service-pages — Code
+  it("throws when a band is not an object", () => {
+    expect(run(["x"], 1)).toThrow(/bands\[0\] must be a JSON object/);
+  });
+});
