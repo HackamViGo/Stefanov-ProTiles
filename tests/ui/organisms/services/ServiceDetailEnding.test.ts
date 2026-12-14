@@ -59,7 +59,9 @@ describe("ServiceDetailEnding", () => {
     // Without a touch screen the call control is a button that opens the number.
     expect(hrefs(html)).toEqual([cta.calculatorHref, "/contacts"]);
     expect(html).toContain('<button type="button"');
-    expect(html).toContain("Обадете се");
+    expect(html).toContain("+359 88X XXX XXX");
+    expect(html).toContain('aria-label="Обадете се, +359 88X XXX XXX"');
+    expect(html).not.toContain(">Обадете се<");
   });
 
   // design: service-pages — End of every page
@@ -67,7 +69,7 @@ describe("ServiceDetailEnding", () => {
     const html = render({ ...actions, call });
     const heading = html.indexOf(cta.heading);
     const firstButton = html.indexOf("Към Калкулатора");
-    const lastButton = html.indexOf("Обадете се");
+    const lastButton = html.indexOf("+359 88X XXX XXX");
     const body = html.indexOf(cta.body);
     expect(heading).toBeGreaterThan(-1);
     expect(heading).toBeLessThan(firstButton);

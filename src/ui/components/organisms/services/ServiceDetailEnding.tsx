@@ -39,7 +39,8 @@ export function ServiceDetailEnding(props: {
               <ContactButton
                 kind="call"
                 phone={actions.call.phone}
-                label={actions.call.label}
+                label={actions.call.maskedLabel}
+                accessibleLabel={`${actions.call.label}, ${actions.call.maskedLabel}`}
               />
             ) : null}
           </div>
