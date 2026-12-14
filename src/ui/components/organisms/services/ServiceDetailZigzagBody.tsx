@@ -6,8 +6,7 @@ import type { ReactElement } from "react";
 import type { ServiceDetailPageViewModel } from "@/contracts/services/serviceDetailPage";
 import { Container } from "../../atoms/Container";
 import {
-  ServiceDetailCta,
-  ServiceDetailCtaHeading,
+  ServiceDetailEnding,
   ServiceDetailIntro,
   ServiceSection,
 } from "../../molecules/services/ServiceDetailBlocks";
@@ -78,10 +77,7 @@ export function ServiceDetailZigzagBody(
             ))}
           </div>
         </div>
-        <ServiceDetailCtaHeading heading={cta.heading} />
-        <div className="service-detail__cta-band">
-          <ServiceDetailCta {...cta} showHeading={false} />
-        </div>
+        <ServiceDetailEnding {...cta} />
       </Container>
     </section>
   );

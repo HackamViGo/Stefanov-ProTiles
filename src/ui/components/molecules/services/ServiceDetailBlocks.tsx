@@ -2,9 +2,21 @@
  * @file shared blocks for service detail story copy.
  */
 
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 import type { ServiceDetailPageViewModel } from "@/contracts/services/serviceDetailPage";
 import { Button } from "../../atoms/Button";
+
+/** Bolds the text before the first colon; a bullet without one stays plain. */
+function labelledBullet(item: string): ReactNode {
+  const colon = item.indexOf(":");
+  if (colon === -1) return item;
+  return (
+    <>
+      <strong>{item.slice(0, colon)}</strong>
+      {item.slice(colon)}
+    </>
+  );
+}
 
 /**
  * One editorial section (paragraphs, bullets, subsections).
@@ -23,7 +35,9 @@ export function ServiceSection(
       {props.bullets !== undefined && props.bullets.length > 0 ? (
         <ul className="service-detail__bullets">
           {props.bullets.map((item) => (
-            <li key={item.slice(0, 32)}>{item}</li>
+            <li key={item.slice(0, 32)}>
+              {props.boldLabels === true ? labelledBullet(item) : item}
+            </li>
           ))}
         </ul>
       ) : null}
@@ -57,29 +71,40 @@ export function ServiceDetailIntro(props: {
 }
 
 /**
- * Centred mid-page CTA prompt between story bands and actions.
+ * Closing question and actions, the same under every service story.
  *
- * @param props - CTA heading copy.
+ * @param props - CTA block.
  */
-export function ServiceDetailCtaHeading(props: {
-  heading: string;
-}): ReactElement {
+export function ServiceDetailEnding(
+  props: ServiceDetailPageViewModel["cta"],
+): ReactElement {
   return (
-    <p className="service-detail__mid-prompt" role="doc-subtitle">
-      {props.heading}
-    </p>
+    <>
+      <p className="service-detail__mid-prompt" role="doc-subtitle">
+        {props.heading}
+      </p>
+      <div className="service-detail__cta-band">
+        <ServiceDetailCta {...props} />
+      </div>
+    </>
   );
 }
 
 /**
- * Calculator and optional secondary links at the end of the story.
+ * Calculator and optional secondary links under the closing question.
  *
- * @param props - CTA block and optional heading visibility.
+ * @param props - CTA block.
  */
-export function ServiceDetailCta(
-  props: ServiceDetailPageViewModel["cta"] & { showHeading?: boolean },
+function ServiceDetailCta(
+  props: ServiceDetailPageViewModel["cta"],
 ): ReactElement {
-  const showHeading = props.showHeading ?? true;
+  if (props.note !== undefined) {
+    return (
+      <div className="service-detail__cta">
+        <p>{props.note}</p>
+      </div>
+    );
+  }
   const actions = (
     <div className="service-detail__cta-actions">
       <div className="button-row">
@@ -100,22 +125,11 @@ export function ServiceDetailCta(
       ) : null}
     </div>
   );
-  const body = <p>{props.body}</p>;
 
   return (
     <div className="service-detail__cta">
-      {showHeading ? <h2>{props.heading}</h2> : null}
-      {showHeading ? (
-        <>
-          {body}
-          {actions}
-        </>
-      ) : (
-        <>
-          {actions}
-          {body}
-        </>
-      )}
+      {actions}
+      <p>{props.body}</p>
     </div>
   );
 }

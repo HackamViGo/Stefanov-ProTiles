@@ -244,7 +244,7 @@
 .about-us-story__block h2 {
   margin: 0 0 1rem;
   font-family: var(--font-serif);
-  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  font-size: clamp(1.3125rem, 2.2vw, 1.45rem);
   font-weight: 600;
   line-height: 1.25;
   color: var(--color-accent-text);
@@ -461,14 +461,20 @@
   gap: 0.5rem;
 }
 
+.service-detail .about-us-story__block:not(.about-us-story__block--intro) > p {
+  font-style: italic;
+}
+
 .service-detail__subsection {
   margin-top: 1.25rem;
 }
 
 .service-detail__subsection h3 {
   margin: 0 0 0.5rem;
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-accent-text);
 }
 
 .service-detail--zigzag .about-us-story__figure {
@@ -488,7 +494,8 @@
 
 .service-detail__mid-prompt {
   margin: clamp(2.5rem, 5vw, 3.75rem) auto;
-  max-width: 22rem;
+  font-size: clamp(1rem, 4.8vw, 1.9rem);
+  white-space: nowrap;
   text-align: center;
 }
 

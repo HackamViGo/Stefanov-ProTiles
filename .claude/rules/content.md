@@ -30,5 +30,10 @@ page. To see who reads a file: `rg "<file>.json" src/logic`.
 - **Show, do not boast:** never say we are the best or stress a strength in
   every sentence (Germany, quality, precision). Name a fact once, in passing.
   Do not repeat the same word or number across neighbouring texts.
+- **Keep the line clear, neither above nor below the client:** we owe nothing
+  and expect nothing; we give as much as we get. Never claim what is not so,
+  and never justify ourselves: no warnings or explanations around buttons or
+  page by page. The price caveat lives once, where the calculator shows the
+  final sum.
 
 Check with: `pnpm dev` (loader errors), then the commit hook.

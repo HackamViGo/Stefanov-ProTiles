@@ -75,6 +75,7 @@ function parseSection(raw: unknown, path: string): ServiceDetailSection {
   if (paragraphs !== undefined) section.paragraphs = paragraphs;
   const bullets = optionalStringArray(record["bullets"], `${path}.bullets`);
   if (bullets !== undefined) section.bullets = bullets;
+  if (record["boldLabels"] === true) section.boldLabels = true;
   const subsections = parseSubsections(
     record["subsections"],
     `${path}.subsections`,
@@ -98,6 +99,10 @@ function parseCta(raw: unknown, path: string): ServiceDetailCta {
     calculatorHref: record["calculatorHref"],
     calculatorLabel: record["calculatorLabel"],
   };
+  if (record["note"] !== undefined) {
+    assertNonEmptyString(record["note"], `${path}.note`);
+    cta.note = record["note"];
+  }
   if (record["contactsHref"] !== undefined) {
     assertNonEmptyString(record["contactsHref"], `${path}.contactsHref`);
     assertNonEmptyString(record["contactsLabel"], `${path}.contactsLabel`);

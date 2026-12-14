@@ -26,6 +26,8 @@ export type ServiceDetailSection = {
   paragraphs?: string[];
   /** Bullet list when present. */
   bullets?: string[];
+  /** Bold the part of each bullet before its first colon. */
+  boldLabels?: boolean;
   /** Nested subsections when present. */
   subsections?: ServiceDetailSubsection[];
 };
@@ -48,6 +50,8 @@ export type ServiceDetailZigzagLayout = {
 
 /** Closing CTA block with calculator and optional links. */
 export type ServiceDetailCta = {
+  /** Placeholder that replaces the whole block until the buttons are built. */
+  note?: string;
   /** CTA heading. */
   heading: string;
   /** Supporting copy under the heading. */

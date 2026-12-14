@@ -8,7 +8,7 @@ import { Container } from "../../atoms/Container";
 import { MediaImage } from "../../atoms/MediaImage";
 import { BeforeAfterSlide } from "../../molecules/BeforeAfterSlide";
 import {
-  ServiceDetailCta,
+  ServiceDetailEnding,
   ServiceDetailIntro,
   ServiceSection,
 } from "../../molecules/services/ServiceDetailBlocks";
@@ -61,7 +61,6 @@ export function ServiceDetailClassicBody(
             {sections.map((section) => (
               <ServiceSection key={section.title} {...section} />
             ))}
-            <ServiceDetailCta {...cta} />
           </div>
           {storyCompare !== undefined ? (
             <figure className="about-us-story__figure about-us-story__figure--compare">
@@ -100,6 +99,7 @@ export function ServiceDetailClassicBody(
             />
           ) : null}
         </div>
+        <ServiceDetailEnding {...cta} />
       </Container>
     </section>
   );
