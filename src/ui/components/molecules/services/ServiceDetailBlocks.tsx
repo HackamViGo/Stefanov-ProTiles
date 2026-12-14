@@ -4,7 +4,6 @@
 
 import type { ReactElement, ReactNode } from "react";
 import type { ServiceDetailPageViewModel } from "@/contracts/services/serviceDetailPage";
-import { Button } from "../../atoms/Button";
 
 /** Bolds the text before the first colon; a bullet without one stays plain. */
 function labelledBullet(item: string): ReactNode {
@@ -66,70 +65,6 @@ export function ServiceDetailIntro(props: {
       {props.paragraphs.map((paragraph) => (
         <p key={paragraph.slice(0, 32)}>{paragraph}</p>
       ))}
-    </div>
-  );
-}
-
-/**
- * Closing question and actions, the same under every service story.
- *
- * @param props - CTA block.
- */
-export function ServiceDetailEnding(
-  props: ServiceDetailPageViewModel["cta"],
-): ReactElement {
-  return (
-    <>
-      <p className="service-detail__mid-prompt" role="doc-subtitle">
-        {props.heading}
-      </p>
-      <div className="service-detail__cta-band">
-        <ServiceDetailCta {...props} />
-      </div>
-    </>
-  );
-}
-
-/**
- * Calculator and optional secondary links under the closing question.
- *
- * @param props - CTA block.
- */
-function ServiceDetailCta(
-  props: ServiceDetailPageViewModel["cta"],
-): ReactElement {
-  if (props.note !== undefined) {
-    return (
-      <div className="service-detail__cta">
-        <p>{props.note}</p>
-      </div>
-    );
-  }
-  const actions = (
-    <div className="service-detail__cta-actions">
-      <div className="button-row">
-        <Button href={props.calculatorHref} isCta>
-          {props.calculatorLabel}
-        </Button>
-        {props.contactsHref !== undefined &&
-        props.contactsLabel !== undefined ? (
-          <Button href={props.contactsHref} variant="secondary">
-            {props.contactsLabel}
-          </Button>
-        ) : null}
-      </div>
-      {props.projectsHref !== undefined && props.projectsLabel !== undefined ? (
-        <Button href={props.projectsHref} variant="text">
-          {props.projectsLabel}
-        </Button>
-      ) : null}
-    </div>
-  );
-
-  return (
-    <div className="service-detail__cta">
-      {actions}
-      <p>{props.body}</p>
     </div>
   );
 }

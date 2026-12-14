@@ -59,12 +59,6 @@
   "cta": {
     "heading": "Колко би струвал Вашият интериор?",
     "body": "Безплатен оглед, ориентировъчна цена от калкулатора и нула ангажимент. Просто виждате числата.",
-    "calculatorHref": "/calculator?category=interior",
-    "calculatorLabel": "Отвори калкулатора",
-    "note": "Бутони за: „Към Калкулатора / Заявете оглед / телефон“.",
-    "contactsHref": "/contacts",
-    "contactsLabel": "Свържете се с нас",
-    "projectsHref": "/projects",
-    "projectsLabel": "Разгледайте проектите"
+    "calculatorHref": "/calculator?category=interior"
   }
 }

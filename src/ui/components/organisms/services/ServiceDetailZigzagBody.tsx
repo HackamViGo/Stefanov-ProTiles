@@ -6,7 +6,6 @@ import type { ReactElement } from "react";
 import type { ServiceDetailPageViewModel } from "@/contracts/services/serviceDetailPage";
 import { Container } from "../../atoms/Container";
 import {
-  ServiceDetailEnding,
   ServiceDetailIntro,
   ServiceSection,
 } from "../../molecules/services/ServiceDetailBlocks";
@@ -14,7 +13,7 @@ import { ServiceStoryVisual } from "../../molecules/services/ServiceStoryVisual"
 
 type ServiceDetailBodyProps = Omit<
   ServiceDetailPageViewModel,
-  "slug" | "chrome"
+  "slug" | "chrome" | "cta" | "actions"
 >;
 
 /**
@@ -26,7 +25,7 @@ type ServiceDetailBodyProps = Omit<
 export function ServiceDetailZigzagBody(
   props: ServiceDetailBodyProps,
 ): ReactElement {
-  const { intro, sections, cta, storyImageSrc, storyImageAlt, zigzag } = props;
+  const { intro, sections, storyImageSrc, storyImageAlt, zigzag } = props;
   if (zigzag === undefined) {
     throw new Error("ServiceDetailZigzagBody requires zigzag layout");
   }
@@ -77,7 +76,6 @@ export function ServiceDetailZigzagBody(
             ))}
           </div>
         </div>
-        <ServiceDetailEnding {...cta} />
       </Container>
     </section>
   );

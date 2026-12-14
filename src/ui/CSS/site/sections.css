@@ -440,8 +440,7 @@
   text-align: center;
 }
 
-.about-us-story__quote p,
-.service-detail__mid-prompt {
+.about-us-story__quote p {
   font-family: var(--font-serif);
   font-size: clamp(1.45rem, 3.2vw, 1.9rem);
   font-style: italic;
@@ -490,13 +489,6 @@
 
 .service-detail__band + .service-detail__band {
   margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
-}
-
-.service-detail__mid-prompt {
-  margin: clamp(2.5rem, 5vw, 3.75rem) auto;
-  font-size: clamp(1rem, 4.8vw, 1.9rem);
-  white-space: nowrap;
-  text-align: center;
 }
 
 @media (min-width: 900px) {
@@ -552,52 +544,6 @@
     .about-us-story__copy {
     max-width: min(22rem, 100%);
   }
-}
-
-.service-detail__cta-band {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  padding-top: clamp(1.75rem, 3vw, 2.5rem);
-  border-top: 1px solid var(--color-border);
-}
-
-.service-detail__cta-band .service-detail__cta {
-  margin: 0 auto;
-  max-width: 40rem;
-  text-align: center;
-  padding-top: 0;
-  border-top: none;
-}
-
-.service-detail__cta-band .service-detail__cta-actions {
-  justify-content: center;
-}
-
-.service-detail__cta-band .service-detail__cta-actions + p {
-  margin-top: 1rem;
-  margin-bottom: 0;
-}
-
-.service-detail__cta {
-  margin-top: clamp(1.5rem, 3vw, 2rem);
-  padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
-  border-top: 1px solid var(--color-border);
-}
-
-.service-detail__cta h2 {
-  margin: 0 0 0.75rem;
-  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-}
-
-.service-detail__cta p {
-  margin: 0 0 1rem;
-  color: var(--color-text-muted);
-  line-height: 1.7;
-}
-
-.service-detail__cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
 }
 
 .section-heading {

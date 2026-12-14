@@ -44,6 +44,7 @@
     "privacyPolicy": "content/privacy-policy/privacy-policy.json",
     "trust": "content/home/trust-points.json",
     "testimonials": "content/home/testimonials.json",
-    "footer": "content/site/footer.json"
+    "footer": "content/site/footer.json",
+    "serviceActions": "content/services/service-actions.json"
   }
 }

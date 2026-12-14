@@ -4,7 +4,7 @@
 
 import type {
   ServiceDetailCta,
-  ServiceDetailPageViewModel,
+  ServiceDetailPageData,
   ServiceDetailSection,
   ServiceDetailSlug,
   ServiceDetailStoryCompare,
@@ -87,39 +87,27 @@ function parseSection(raw: unknown, path: string): ServiceDetailSection {
   return section;
 }
 
+const CTA_KEYS = ["heading", "body", "calculatorHref"];
+
 function parseCta(raw: unknown, path: string): ServiceDetailCta {
   const record = assertJsonRecord(raw, path);
+  for (const key of Object.keys(record)) {
+    if (!CTA_KEYS.includes(key)) {
+      throw new Error(`${path}.${key} is not rendered; remove it`);
+    }
+  }
   assertNonEmptyString(record["heading"], `${path}.heading`);
   assertNonEmptyString(record["body"], `${path}.body`);
   assertNonEmptyString(record["calculatorHref"], `${path}.calculatorHref`);
-  assertNonEmptyString(record["calculatorLabel"], `${path}.calculatorLabel`);
-  const cta: ServiceDetailCta = {
+  return {
     heading: record["heading"],
     body: record["body"],
     calculatorHref: record["calculatorHref"],
-    calculatorLabel: record["calculatorLabel"],
   };
-  if (record["note"] !== undefined) {
-    assertNonEmptyString(record["note"], `${path}.note`);
-    cta.note = record["note"];
-  }
-  if (record["contactsHref"] !== undefined) {
-    assertNonEmptyString(record["contactsHref"], `${path}.contactsHref`);
-    assertNonEmptyString(record["contactsLabel"], `${path}.contactsLabel`);
-    cta.contactsHref = record["contactsHref"];
-    cta.contactsLabel = record["contactsLabel"];
-  }
-  if (record["projectsHref"] !== undefined) {
-    assertNonEmptyString(record["projectsHref"], `${path}.projectsHref`);
-    assertNonEmptyString(record["projectsLabel"], `${path}.projectsLabel`);
-    cta.projectsHref = record["projectsHref"];
-    cta.projectsLabel = record["projectsLabel"];
-  }
-  return cta;
 }
 
 type StoryVisualFields = Pick<
-  ServiceDetailPageViewModel,
+  ServiceDetailPageData,
   "storyImageSrc" | "storyImageAlt" | "storyCompare"
 >;
 
@@ -208,7 +196,7 @@ function buildServiceDetailBase(
   record: Record<string, unknown>,
   slug: ServiceDetailSlug,
   label: string,
-): ServiceDetailPageViewModel {
+): ServiceDetailPageData {
   assertSlugMatches(record, slug, label);
   const chrome = assertJsonRecord(record["chrome"], `${label}.chrome`);
   assertNonEmptyString(chrome["eyebrow"], `${label}.chrome.eyebrow`);
@@ -255,7 +243,7 @@ function buildServiceDetailBase(
 export function parseServiceDetailData(
   raw: unknown,
   slug: ServiceDetailSlug,
-): ServiceDetailPageViewModel {
+): ServiceDetailPageData {
   const label = `services/${slug}.json`;
   const record = assertJsonRecord(raw, label);
   const base = buildServiceDetailBase(record, slug, label);

@@ -6,6 +6,7 @@ import type { ReactElement } from "react";
 import type { ServiceDetailPageViewModel } from "@/contracts/services/serviceDetailPage";
 import { ServiceDetailClassicBody } from "../../organisms/services/ServiceDetailClassicBody";
 import { ServiceDetailZigzagBody } from "../../organisms/services/ServiceDetailZigzagBody";
+import { ServiceDetailEnding } from "../../organisms/services/ServiceDetailEnding";
 import { StairsScrollReveal } from "../../organisms/services/StairsScrollReveal";
 import { PageHero } from "../../organisms/shared/PageHero";
 
@@ -17,7 +18,7 @@ import { PageHero } from "../../organisms/shared/PageHero";
 export function ServiceDetailPageTemplate(
   props: ServiceDetailPageViewModel,
 ): ReactElement {
-  const { chrome, slug, stairsReveal, ...body } = props;
+  const { chrome, slug, stairsReveal, cta, actions, ...body } = props;
   const stairsAsideVisual =
     stairsReveal !== undefined ? (
       <StairsScrollReveal reveal={stairsReveal} />
@@ -34,6 +35,7 @@ export function ServiceDetailPageTemplate(
           asideVisual={stairsAsideVisual}
         />
       )}
+      <ServiceDetailEnding cta={cta} actions={actions} />
     </>
   );
 }

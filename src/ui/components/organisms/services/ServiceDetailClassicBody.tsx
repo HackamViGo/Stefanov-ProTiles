@@ -8,7 +8,6 @@ import { Container } from "../../atoms/Container";
 import { MediaImage } from "../../atoms/MediaImage";
 import { BeforeAfterSlide } from "../../molecules/BeforeAfterSlide";
 import {
-  ServiceDetailEnding,
   ServiceDetailIntro,
   ServiceSection,
 } from "../../molecules/services/ServiceDetailBlocks";
@@ -19,7 +18,7 @@ const STORY_COMPARE_HEIGHT = 683;
 
 type ServiceDetailBodyProps = Omit<
   ServiceDetailPageViewModel,
-  "slug" | "chrome" | "stairsReveal"
+  "slug" | "chrome" | "stairsReveal" | "cta" | "actions"
 > & {
   /** Optional right-column visual from the page template (stairs reveal). */
   asideVisual?: ReactNode;
@@ -36,7 +35,6 @@ export function ServiceDetailClassicBody(
   const {
     intro,
     sections,
-    cta,
     storyImageSrc,
     storyImageAlt,
     storyCompare,
@@ -99,7 +97,6 @@ export function ServiceDetailClassicBody(
             />
           ) : null}
         </div>
-        <ServiceDetailEnding {...cta} />
       </Container>
     </section>
   );

@@ -8,6 +8,7 @@ import {
   isServiceDetailSlug,
   SERVICE_DETAIL_SLUGS,
 } from "./serviceDetailSlugs";
+import { loadServiceActions } from "./loadServiceActions";
 import { parseServiceDetailData } from "./parseServiceDetailData";
 
 /**
@@ -24,7 +25,10 @@ export function loadServiceDetailPage(
     throw new Error(`unknown service detail slug: ${slug}`);
   }
   const raw = readContentJson(`content/services/${slug}.json`);
-  return parseServiceDetailData(raw, slug);
+  return {
+    ...parseServiceDetailData(raw, slug),
+    actions: loadServiceActions(),
+  };
 }
 
 /**

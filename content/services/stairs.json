@@ -111,12 +111,6 @@
   "cta": {
     "heading": "Колко би струвало Вашето стълбище?",
     "body": "Безплатен оглед, ориентировъчна цена от калкулатора и нула ангажимент. Просто виждате числата.",
-    "calculatorHref": "/calculator?category=staircase",
-    "calculatorLabel": "Отвори калкулатора",
-    "note": "Бутони за: „Към Калкулатора / Заявете оглед / телефон“.",
-    "contactsHref": "/contacts",
-    "contactsLabel": "Свържете се с нас",
-    "projectsHref": "/projects",
-    "projectsLabel": "Разгледайте проектите"
+    "calculatorHref": "/calculator?category=staircase"
   }
 }

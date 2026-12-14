@@ -82,12 +82,6 @@
   "cta": {
     "heading": "Колко би струвал Вашият екстериор?",
     "body": "Безплатен оглед, ориентировъчна цена от калкулатора и нула ангажимент.",
-    "calculatorHref": "/calculator?category=exterior",
-    "calculatorLabel": "Отвори калкулатора",
-    "note": "Бутони за: „Към Калкулатора / Заявете оглед / телефон“.",
-    "contactsHref": "/contacts",
-    "contactsLabel": "Свържете се с нас",
-    "projectsHref": "/projects",
-    "projectsLabel": "Разгледайте проектите"
+    "calculatorHref": "/calculator?category=exterior"
   }
 }

@@ -2,6 +2,8 @@
  * @file service detail route view model (`/services/<slug>`).
  */
 
+import type { SiteCallAction } from "../site/siteChrome";
+
 /** Eyebrow + title band (no lead). */
 type ServiceDetailChrome = {
   /** Short label above the H1. */
@@ -48,26 +50,26 @@ export type ServiceDetailZigzagLayout = {
   firstBandStackedImageAlt?: string;
 };
 
-/** Closing CTA block with calculator and optional links. */
+/** Closing question and the line under the buttons; the buttons come from {@link ServiceDetailActions}. */
 export type ServiceDetailCta = {
-  /** Placeholder that replaces the whole block until the buttons are built. */
-  note?: string;
-  /** CTA heading. */
+  /** The gold question above the buttons. */
   heading: string;
-  /** Supporting copy under the heading. */
+  /** Supporting line under the buttons. */
   body: string;
   /** Calculator deep link for this branch. */
   calculatorHref: string;
-  /** Primary button label. */
+};
+
+/** The three end-of-page actions, shared by every service page. */
+export type ServiceDetailActions = {
+  /** Calculator button label. */
   calculatorLabel: string;
-  /** Optional contacts route. */
-  contactsHref?: string;
-  /** Contacts button label when href is set. */
-  contactsLabel?: string;
-  /** Optional projects route. */
-  projectsHref?: string;
-  /** Projects button label when href is set. */
-  projectsLabel?: string;
+  /** Inspection request route (the contacts page). */
+  inspectionHref: string;
+  /** Inspection button label. */
+  inspectionLabel: string;
+  /** Call button data, or null when no public phone is configured. */
+  call: SiteCallAction | null;
 };
 
 /** Before/after story column (slider) for a service detail page. */
@@ -132,6 +134,8 @@ export type ServiceDetailPageViewModel = {
   sections: ServiceDetailSection[];
   /** Footer CTA block. */
   cta: ServiceDetailCta;
+  /** The three end-of-page buttons. */
+  actions: ServiceDetailActions;
   /** Story column image URL when a photo is used. */
   storyImageSrc?: string;
   /** Story image alt text when a photo is used. */
@@ -143,6 +147,9 @@ export type ServiceDetailPageViewModel = {
   /** Optional stairs-only scroll reveal (mutually exclusive with zigzag). */
   stairsReveal?: ServiceDetailStairsReveal;
 };
+
+/** What one `content/services/<slug>.json` file holds, before the shared actions are added. */
+export type ServiceDetailPageData = Omit<ServiceDetailPageViewModel, "actions">;
 
 /** Known service detail slugs (URLs + JSON filenames). */
 export type ServiceDetailSlug = "bathroom" | "interior" | "exterior" | "stairs";

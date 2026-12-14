@@ -3,7 +3,7 @@
  */
 
 import type {
-  ServiceDetailPageViewModel,
+  ServiceDetailPageData,
   ServiceDetailZigzagLayout,
 } from "../../contracts/services/serviceDetailPage";
 import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
@@ -86,8 +86,8 @@ function parseZigzag(
 export function attachServiceDetailStoryLayouts(
   record: Record<string, unknown>,
   label: string,
-  base: ServiceDetailPageViewModel,
-): ServiceDetailPageViewModel {
+  base: ServiceDetailPageData,
+): ServiceDetailPageData {
   const zigzag = parseZigzag(
     record["zigzag"],
     `${label}.zigzag`,
