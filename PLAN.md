@@ -4,7 +4,7 @@ id: plan
 title: "Plan: what is left"
 status: active
 created: 2026-12-09
-updated: 2026-12-13
+updated: 2026-12-14
 owner: human
 ---
 
@@ -18,19 +18,25 @@ milestone, one line of 2-3 words per open item. A line leaves when its work
 lands on `dev`. Work is tracked here and in `docs/superpowers/` plans, not in
 GitHub issues (#119–#122 were the last); decisions go into ADRs.
 
-Until the domain is bought, the site uses a temporary Gmail address that the
-owner gives. The address stays out of the repo until then.
+The domain protiles.bg is bought (2026-12-13) and shows a "coming soon" page
+on a separate Netlify project. Until mail on the domain works, the site uses a
+temporary Gmail address that the owner gives; it stays out of the repo. The
+site stays on Vercel until the launch version moves to Netlify.
 
 Every item is built mobile first: the phone layout is done and checked
 before the desktop one.
 
 ## 1. Calculator
 
+Status (owner, 2026-12-14): ready enough to launch.
+
 - mobile first
 - visible audit findings
 - park SPEC.md
 
 ## 2. Home
+
+Status (owner, 2026-12-14): done.
 
 - mobile first
 - other gaps (audit)
@@ -41,11 +47,15 @@ before the desktop one.
 
 ## 3. Services
 
+Status (owner, 2026-12-14): a spec for an Opus session comes later.
+
 - mobile first
 - mobile version
 - desktop small fixes
 
 ## 4. Projects
+
+Status (owner, 2026-12-14): a short Sonnet spec session first.
 
 - mobile first
 - review and settings
@@ -53,10 +63,14 @@ before the desktop one.
 
 ## 5. About-us
 
+Status (owner, 2026-12-14): a Sonnet spec session first.
+
 - mobile first
 - build the page
 
 ## 6. Contacts
+
+Status (owner, 2026-12-14): ready enough to launch.
 
 - mobile first
 - form to temporary Gmail
@@ -74,7 +88,6 @@ before the desktop one.
 
 ## 8. Domain and email
 
-- pick and buy domain
 - mail on the domain
 - form to new mail
 - site stays `noindex`
@@ -84,7 +97,7 @@ before the desktop one.
 - copy of every page
 - mobile check, every page
 - merge to main
-- domain to Vercel
+- deploy to Netlify, move the domain
 - remove `noindex`
 - Search Console, Business Profile
 

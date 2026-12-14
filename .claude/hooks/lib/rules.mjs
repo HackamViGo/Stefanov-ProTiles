@@ -25,7 +25,10 @@ export const PROTECTED = [
   /^pnpm-workspace\.yaml$/,
   /^vercel\.json$/,
   /^(\.github\/)?CODEOWNERS$/,
-  /^\.claude\//,
+  // WHY: the gate covers only the settings and the hooks. Instruction text
+  // (CLAUDE.md, .claude/rules, agents, skills, lead.md) is not a gate and
+  // needs no ADR per edit; the new ADR records this narrowing.
+  /^\.claude\/(settings\.json$|hooks\/)/,
   /^\.husky\//,
   /^\.github\//,
   /^scripts\/checks\//,

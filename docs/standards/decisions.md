@@ -49,10 +49,11 @@ ADR index (`docs/adrs/`):
   branch replaces `Calculator` as the working branch.
 - [ADR-0028](../adrs/ADR-0028-cursor-removed-agent-tooling-in-claude.md):
   Cursor is removed; agent tooling lives in `.claude/`.
-- [ADR-0029](../adrs/ADR-0029-repo-scout-read-only-shell.md): `repo-scout`
-  may run read-only shell commands.
 - [ADR-0030](../adrs/ADR-0030-translator-is-a-reference-for-brainstorming.md):
   `translator` is a reference skill that `brainstorming` reads.
+- [ADR-0036](../adrs/ADR-0036-global-explore-agent-lead-text-by-hook-narrower-gate.md):
+  The global `Explore` agent replaces `repo-scout`; lead text comes from a
+  SessionStart hook; the gate covers only `settings.json` and `hooks/`.
 
 Deprecated (historical only):
 [docs/adrs/archive/](../adrs/archive/). Do not use as sources of

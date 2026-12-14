@@ -3,7 +3,7 @@ paths:
   - "content/**"
 ---
 
-# content/ (Data: JSON only)
+# content/ (Data: JSON, plus one YAML whitelist)
 
 Start at: `content/site/` for text on every page, `content/<slug>/` for one
 page. To see who reads a file: `rg "<file>.json" src/logic`.

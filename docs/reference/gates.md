@@ -116,7 +116,7 @@ playwright.config.ts   knip.jsonc   .jscpd.json   stylelint.config.mjs
 commitlint.config.mjs   .markdownlint.json   .markdownlint-cli2.jsonc
 .markdownlintignore   .prettierrc.json   .editorconfig   tsconfig.json
 package.json   pnpm-workspace.yaml   vercel.json   CODEOWNERS
-.claude/**   .husky/**   .github/**
+.claude/settings.json   .claude/hooks/**   .husky/**   .github/**
 scripts/checks/**   tests/checks/**
 ```
 
@@ -139,11 +139,12 @@ The list is `OWNER_DOCS` in `.claude/hooks/lib/rules.mjs`.
 
 Claude Code runs these (`.claude/settings.json`, ADR-0028):
 
-| Hook                  | When                                       | What it does                                                                                                                                                                                     |
-| --------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `guard.mjs`           | before every shell, file-edit and MCP call | Blocks forbidden git and shell commands, PR merges and deletes through GitHub MCP, writes to `main`; blocks a call it cannot read                                                                |
-| `stop-check.mjs`      | end of a lead turn with changed files      | Runs `check:stop`; on failure the turn goes on with the first 30 lines of output                                                                                                                 |
-| `scout-read-only.mjs` | before a `repo-scout` shell call           | Allows one read-only command (`ls`, `tree`, `find`, `rg`, `grep`, `head`, `tail`, `wc`, `du`, `stat`, `file`, `jq`, read-only `git`), no pipes, no options that write or run programs (ADR-0029) |
+| Hook                  | When                                                        | What it does                                                                                                                                                                                     |
+| --------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `guard.mjs`           | before every shell and GitHub MCP call                      | Blocks forbidden git and shell commands, PR merges and deletes through GitHub MCP, writes to `main`; blocks a call it cannot read                                                                |
+| `stop-check.mjs`      | end of a lead turn with changed files                       | Runs `check:stop`; on failure the turn goes on with the first 30 lines of output                                                                                                                 |
+| `scout-read-only.mjs` | before an `Explore` shell call; lives in `~/.claude/hooks/` | Allows one read-only command (`ls`, `tree`, `find`, `rg`, `grep`, `head`, `tail`, `wc`, `du`, `stat`, `file`, `jq`, read-only `git`), no pipes, no options that write or run programs (ADR-0036) |
+| `session-start.mjs`   | session start, resume, clear and compaction                 | Prints the branch, changed files, the plan with `status: active` and its next step, the `PLAN.md` sections, then `.claude/lead.md`; fails loud over 9,000 characters (ADR-0036)                  |
 
 Husky runs `check:commit` on commit and `check:push` on push.
 

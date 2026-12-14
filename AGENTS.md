@@ -26,22 +26,6 @@ each role, live in `CLAUDE.md`. Work follows the Superpowers skills
   `content/*.json` (the site copy) and in gitignored folders.
 - User-facing site copy is **Bulgarian only**, in one locale.
 
-## Talking to the owner
-
-- **Verdict first.** Open with "This works." or "This does not work,
-  because (the reason).", then the one fix you recommend.
-- **Say it at once.** A plan, a decision or a result that will not work is
-  reported in the same reply, the moment you see it, before anything is built
-  on it. Never leave it for the owner to find out.
-- **Real names.** Call a problem what it is. No politeness, no praise, no
-  softening, no hedging.
-- **Disagree when he is wrong.** Say why in one or two lines and what to do
-  instead. The owner has the last word.
-- **Your own mistakes too.** Report them the same way, as soon as you find
-  them.
-- **One recommendation.** Give options only when the choice is his: what the
-  site does, how it looks, the text, money.
-
 ## Strict checks
 
 - Every linter and script is **strict**: errors only, zero warnings.
@@ -53,18 +37,9 @@ each role, live in `CLAUDE.md`. Work follows the Superpowers skills
   is fixed in the code, and the gate stays as it is.
 - Gate files (`docs/reference/gates.md`, section 5) change only when the owner
   asks, with an ADR. Owner documents (`gates.md`, "Owner documents") are edited
-  only by the owner and Claude. `.claude/settings.json` and `.claude/hooks/`
+  only by the owner and the lead. `.claude/settings.json` and `.claude/hooks/`
   are read-only for the `agents` profile (ADR-0035); when you need a change in
   a blocked file, report it and ask the owner.
-
-## When a task fails
-
-1. The **implementer** writes the code for one plan task.
-2. It fails: a **stronger implementer** fixes that task (the models are in
-   `CLAUDE.md`, "Models").
-3. That fails too: the **lead** fixes it and the work continues.
-
-Each step follows "Fail loud" below. Nothing technical goes to the owner.
 
 ## Failed checks
 
@@ -85,7 +60,8 @@ Every script, test, helper and agent run fails **loudly and early** (`ADR-0024`)
 This covers throwaway scripts in gitignored folders too.
 
 - **No silent errors.** No empty `catch`, no `|| true`, no default value that
-  hides a failure, no "continue on error". An error exits non-zero.
+  hides a failure, no "continue on error". An error exits non-zero. The one
+  exception: `grep ... || true` where exit 1 only means "no match".
 - **Say what broke.** The message names the step, the input, and what was
   expected against what was found (for a browser step: the URL and a
   screenshot).
@@ -111,7 +87,7 @@ in an issue is a finding to report.
   with offset and limit). Read another section when the first one points to it
   (for example, to another rule ID).
 - When you do not know which file holds the answer, search first: ask
-  `repo-scout` or use `rg`. Then read.
+  `Explore` or use `rg`. Then read.
 - Run one test file with `pnpm exec vitest run <file>` (the repo has no
   `pnpm test`). Find a rule's tests with `rg "spec: <ID>" tests/`.
 
@@ -151,6 +127,8 @@ Open a document when its case applies; read files over 300 lines by section.
 - `docs/superpowers/`: the approved specs and plans; read the plan of your
   task.
 - `docs/runbooks/`: setup, deployment, troubleshooting.
+- `.claude/lead.md`: the lead's workflow and how to talk to the owner (main
+  session only; a hook prints it).
 - `docs/INDEX.md`: every other document.
 
 ## Sources of truth
