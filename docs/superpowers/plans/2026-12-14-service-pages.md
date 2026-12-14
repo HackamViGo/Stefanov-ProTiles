@@ -332,8 +332,13 @@ export type ServiceDetailGridItem = {
 export function buildServiceDetailGrid(bands: ServiceDetailBand[]): ServiceDetailGridItem[];
 ```
 
-  `ServiceDetailReveal` is defined in Task 5; until then type it as the existing
-  `ServiceDetailStairsReveal`. Task 4 consumes `buildServiceDetailGrid`.
+  `serviceDetailBands.ts` also becomes the home of `ServiceDetailReveal` and its
+  layer type: move them out of `serviceDetailPage.ts` (where they are
+  `ServiceDetailStairsReveal` / `…Step` at `:88-121`) and re-export nothing.
+  `serviceDetailPage.ts` then imports from `serviceDetailBands.ts` and never the
+  other way, so there is no import cycle for `dependency-cruiser` to reject.
+  Task 5 edits the reveal types in their new home. Task 4 consumes
+  `buildServiceDetailGrid`.
 - Produces, from `src/logic/services/parseServiceDetailBands.ts`:
 
 ```ts
@@ -431,10 +436,17 @@ git -c user.name="Claude Code" -c user.email="noreply@anthropic.com" commit -m "
 
 ---
 
-### Task 4: One body, bathroom, interior and stairs on bands
+### Task 4: One body, all four pages on bands
 
 The visible switch. Afterwards no service component carries an `about-us-*`
 class and the two body organisms are one.
+
+All four pages migrate here, exterior included. The `zigzag` field and
+`parseServiceDetailLayouts.ts` die in this task, so a page left on the old
+shape would throw on load. Exterior gets a **placeholder** visual — the
+existing `/media/services/exterior/decking.avif` as a landscape image in band 1
+— and Task 7 replaces it with the animation and the stone photo. Every task
+ends with a site that runs.
 
 **Files:**
 
@@ -446,7 +458,8 @@ class and the two body organisms are one.
 - Modify: `src/contracts/services/serviceDetailPage.ts` (drop `zigzag`, `storyImageSrc`, `storyImageAlt`, `storyCompare`, `stairsReveal`; add `bands`)
 - Delete: `src/logic/services/parseServiceDetailLayouts.ts`
 - Modify: `src/logic/services/parseServiceDetailData.ts`
-- Modify: `content/services/{bathroom,interior,stairs}.json`
+- Modify: `content/services/{bathroom,interior,exterior,stairs}.json`
+- Create: `content/services/stairs-reveal.json`
 - Modify: `src/ui/CSS/services/detail.css`, `src/ui/CSS/site/sections.css` (delete the service rules at 464-466, 480-483, 485-555)
 - Test: `tests/ui/organisms/services/ServiceDetailBody.test.tsx`
 
@@ -498,7 +511,20 @@ boasting), describing what the photo shows.
 `sectionIndexes` 0-4, `visualSide: "end"`, visual
 `{ "kind": "reveal", "phoneAfterSectionIndex": -1, "revealRef": "stairs-reveal" }`.
 A copy file never holds layer geometry; Task 7 adds the decking manifest the
-same way.
+same way. The resolver this task passes to `parseServiceDetailBands` calls the
+parser as it stands today — `parseServiceDetailStairsReveal(raw, path, "stairs")`;
+Task 5 drops the third argument.
+
+`exterior.json`: replace `storyImageSrc` / `storyImageAlt` / `zigzag` with two
+bands — `sectionIndexes` `[0]` with `visualSide: "end"` and a **placeholder**
+visual `{ "kind": "image", "phoneAfterSectionIndex": -1, "shape": "landscape",
+"src": "/media/services/exterior/decking.avif", "alt": …the existing
+`secondStoryImageAlt`… }`, then `sectionIndexes` `[1, 2]` with
+`visualSide: "start"` and the existing
+`/media/services/exterior/exterior-terrace-stone.avif` as a portrait image with
+`phoneAfterSectionIndex: 0`, carrying its current alt text across. Task 7
+replaces both visuals. Write no new Bulgarian here: every `alt` in this step is
+a string that already exists in the file.
 
 - [ ] **Step 2: Write the failing body test**
 
@@ -816,8 +842,8 @@ screens is the starting value — check it by eye in Step 6 and adjust
 
 - [ ] **Step 5: Wire the content**
 
-In `exterior.json`, replace `storyImageSrc` / `storyImageAlt` / `zigzag` with
-two bands:
+In `exterior.json`, replace the two placeholder visuals Task 4 left behind, so
+the bands read:
 
 ```json
 "bands": [
