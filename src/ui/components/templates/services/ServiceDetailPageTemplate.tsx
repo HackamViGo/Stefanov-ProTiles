@@ -4,8 +4,7 @@
 
 import type { ReactElement } from "react";
 import type { ServiceDetailPageViewModel } from "@/contracts/services/serviceDetailPage";
-import { ServiceDetailClassicBody } from "../../organisms/services/ServiceDetailClassicBody";
-import { ServiceDetailZigzagBody } from "../../organisms/services/ServiceDetailZigzagBody";
+import { ServiceDetailBody } from "../../organisms/services/ServiceDetailBody";
 import { ServiceDetailEnding } from "../../organisms/services/ServiceDetailEnding";
 import { StairsScrollReveal } from "../../organisms/services/StairsScrollReveal";
 import { PageHero } from "../../organisms/shared/PageHero";
@@ -18,23 +17,24 @@ import { PageHero } from "../../organisms/shared/PageHero";
 export function ServiceDetailPageTemplate(
   props: ServiceDetailPageViewModel,
 ): ReactElement {
-  const { chrome, slug, stairsReveal, cta, actions, ...body } = props;
-  const stairsAsideVisual =
-    stairsReveal !== undefined ? (
-      <StairsScrollReveal reveal={stairsReveal} />
+  const { chrome, slug, cta, actions, intro, sections, bands } = props;
+  const revealVisual = bands.find(
+    (band) => band.visual?.kind === "reveal",
+  )?.visual;
+  const revealSlot =
+    revealVisual?.kind === "reveal" ? (
+      <StairsScrollReveal reveal={revealVisual.reveal} />
     ) : undefined;
   return (
     <>
       <PageHero eyebrow={chrome.eyebrow} title={chrome.title} />
-      {body.zigzag !== undefined ? (
-        <ServiceDetailZigzagBody key={slug} {...body} />
-      ) : (
-        <ServiceDetailClassicBody
-          key={slug}
-          {...body}
-          asideVisual={stairsAsideVisual}
-        />
-      )}
+      <ServiceDetailBody
+        key={slug}
+        intro={intro}
+        sections={sections}
+        bands={bands}
+        revealSlot={revealSlot}
+      />
       <ServiceDetailEnding cta={cta} actions={actions} />
     </>
   );

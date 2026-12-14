@@ -3,7 +3,7 @@
  */
 
 import type { SiteCallAction } from "../site/siteChrome";
-import type { ServiceDetailReveal } from "./serviceDetailBands";
+import type { ServiceDetailBand } from "./serviceDetailBands";
 
 /** Eyebrow + title band (no lead). */
 type ServiceDetailChrome = {
@@ -35,22 +35,6 @@ export type ServiceDetailSection = {
   subsections?: ServiceDetailSubsection[];
 };
 
-/** Two-row story layout: text|image then image|text. */
-export type ServiceDetailZigzagLayout = {
-  /** Last section index on the first (text-left) band (inclusive). */
-  splitAfterSectionIndex: number;
-  /** Image for the second band (left column on desktop). */
-  secondStoryImageSrc: string;
-  /** Alt text for the second band image. */
-  secondStoryImageAlt: string;
-  /** Widen the second-band photo column (exterior wide AVIF only). */
-  wideSecondBandImage?: boolean;
-  /** Optional image stacked under the first-band story photo. */
-  firstBandStackedImageSrc?: string;
-  /** Alt text for the stacked first-band photo. */
-  firstBandStackedImageAlt?: string;
-};
-
 /** Closing question and the line under the buttons; the buttons come from {@link ServiceDetailActions}. */
 export type ServiceDetailCta = {
   /** The gold question above the buttons. */
@@ -73,20 +57,6 @@ export type ServiceDetailActions = {
   call: SiteCallAction | null;
 };
 
-/** Before/after story column (slider) for a service detail page. */
-export type ServiceDetailStoryCompare = {
-  /** Before image path under `/media/…`. */
-  beforeSrc: string;
-  /** Alt text for the before image. */
-  beforeAlt: string;
-  /** After image path under `/media/…`. */
-  afterSrc: string;
-  /** Alt text for the after image. */
-  afterAlt: string;
-  /** Accessible name for the slider control. */
-  sliderLabel: string;
-};
-
 /** Props for the service detail template. */
 export type ServiceDetailPageViewModel = {
   /** Route slug matching JSON filename. */
@@ -101,16 +71,8 @@ export type ServiceDetailPageViewModel = {
   cta: ServiceDetailCta;
   /** The three end-of-page buttons. */
   actions: ServiceDetailActions;
-  /** Story column image URL when a photo is used. */
-  storyImageSrc?: string;
-  /** Story image alt text when a photo is used. */
-  storyImageAlt?: string;
-  /** Before/after slider story column (mutually exclusive with storyImage*). */
-  storyCompare?: ServiceDetailStoryCompare;
-  /** Optional zigzag story bands; omit for single-column layout. */
-  zigzag?: ServiceDetailZigzagLayout;
-  /** Optional stairs-only scroll reveal (mutually exclusive with zigzag). */
-  stairsReveal?: ServiceDetailReveal;
+  /** Section runs laid out beside (or without) one visual each. */
+  bands: ServiceDetailBand[];
 };
 
 /** What one `content/services/<slug>.json` file holds, before the shared actions are added. */

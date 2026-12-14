@@ -26,7 +26,7 @@ export function ServiceSection(
   props: ServiceDetailPageViewModel["sections"][number],
 ): ReactElement {
   return (
-    <div className="about-us-story__block">
+    <div className="service-detail__block">
       <h2>{props.title}</h2>
       {props.paragraphs?.map((paragraph) => (
         <p key={paragraph.slice(0, 32)}>{paragraph}</p>
@@ -61,7 +61,7 @@ export function ServiceDetailIntro(props: {
   paragraphs: string[];
 }): ReactElement {
   return (
-    <div className="about-us-story__block about-us-story__block--intro">
+    <div className="service-detail__block service-detail__block--intro">
       {props.paragraphs.map((paragraph) => (
         <p key={paragraph.slice(0, 32)}>{paragraph}</p>
       ))}

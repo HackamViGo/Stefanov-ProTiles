@@ -4,13 +4,21 @@
     "eyebrow": "УСЛУГА",
     "title": "Ремонт на баня"
   },
-  "storyCompare": {
-    "beforeSrc": "/media/services/bathroom/before2-crop.avif",
-    "beforeAlt": "Баня преди ремонт — подготвени стени и инсталации.",
-    "afterSrc": "/media/services/bathroom/after.avif",
-    "afterAlt": "Баня с облицовка след ремонт.",
-    "sliderLabel": "Преди и след ремонта"
-  },
+  "bands": [
+    {
+      "sectionIndexes": [0, 1, 2, 3],
+      "visualSide": "end",
+      "visual": {
+        "kind": "compare",
+        "phoneAfterSectionIndex": -1,
+        "beforeSrc": "/media/services/bathroom/before2-crop.avif",
+        "beforeAlt": "Баня преди ремонт — подготвени стени и инсталации.",
+        "afterSrc": "/media/services/bathroom/after.avif",
+        "afterAlt": "Баня с облицовка след ремонт.",
+        "sliderLabel": "Преди и след ремонта"
+      }
+    }
+  ],
   "intro": {
     "paragraphs": [
       "Красивата баня не започва от плочките. Започва от това, което остава скрито под тях.",

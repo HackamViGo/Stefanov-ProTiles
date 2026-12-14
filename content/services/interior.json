@@ -4,13 +4,40 @@
     "eyebrow": "УСЛУГА",
     "title": "Интериор"
   },
-  "storyImageSrc": "/media/services/interior/2.avif",
-  "storyImageAlt": "Интериор с положени плочки.",
-  "zigzag": {
-    "splitAfterSectionIndex": 2,
-    "secondStoryImageSrc": "/media/services/interior/3.avif",
-    "secondStoryImageAlt": "Интериор – колона с черен мрамор и златни акценти."
-  },
+  "bands": [
+    {
+      "sectionIndexes": [0, 1, 2],
+      "visualSide": "end",
+      "visual": {
+        "kind": "image",
+        "shape": "portrait",
+        "phoneAfterSectionIndex": 1,
+        "src": "/media/services/interior/1.avif",
+        "alt": "Положени плочки на пода с тъмна орнаментна рамка до прозорец."
+      }
+    },
+    {
+      "sectionIndexes": [],
+      "visual": {
+        "kind": "image",
+        "shape": "landscape",
+        "phoneAfterSectionIndex": 5,
+        "src": "/media/services/interior/2.avif",
+        "alt": "Интериор с положени плочки."
+      }
+    },
+    {
+      "sectionIndexes": [3, 4, 5],
+      "visualSide": "start",
+      "visual": {
+        "kind": "image",
+        "shape": "portrait",
+        "phoneAfterSectionIndex": 3,
+        "src": "/media/services/interior/3.avif",
+        "alt": "Интериор – колона с черен мрамор и златни акценти."
+      }
+    }
+  ],
   "intro": {
     "paragraphs": [
       "Плочките вкъщи се гледат отблизо и с години. Стига една крива фуга и после виждате само нея."

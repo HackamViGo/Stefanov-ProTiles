@@ -7,13 +7,12 @@ import type {
   ServiceDetailPageData,
   ServiceDetailSection,
   ServiceDetailSlug,
-  ServiceDetailStoryCompare,
   ServiceDetailSubsection,
 } from "../../contracts/services/serviceDetailPage";
 import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
 import { assertNonEmptyString } from "../site/assertContentStrings";
-import { attachServiceDetailStoryLayouts } from "./parseServiceDetailLayouts";
-import { parseOptionalStairsReveal } from "./parseServiceDetailStairsReveal";
+import type { ServiceDetailReveal } from "../../contracts/services/serviceDetailBands";
+import { parseServiceDetailBands } from "./parseServiceDetailBands";
 
 function parseStringArray(raw: unknown, path: string): string[] {
   if (!Array.isArray(raw)) {
@@ -106,62 +105,25 @@ function parseCta(raw: unknown, path: string): ServiceDetailCta {
   };
 }
 
-type StoryVisualFields = Pick<
-  ServiceDetailPageData,
-  "storyImageSrc" | "storyImageAlt" | "storyCompare"
->;
+const REMOVED_KEYS = [
+  "storyImageSrc",
+  "storyImageAlt",
+  "storyCompare",
+  "zigzag",
+  "stairsReveal",
+];
 
-function parseOptionalStoryCompare(
-  raw: unknown,
-  path: string,
-): ServiceDetailStoryCompare | undefined {
-  if (raw === undefined) return undefined;
-  const record = assertJsonRecord(raw, path);
-  assertNonEmptyString(record["beforeSrc"], `${path}.beforeSrc`);
-  assertNonEmptyString(record["beforeAlt"], `${path}.beforeAlt`);
-  assertNonEmptyString(record["afterSrc"], `${path}.afterSrc`);
-  assertNonEmptyString(record["afterAlt"], `${path}.afterAlt`);
-  assertNonEmptyString(record["sliderLabel"], `${path}.sliderLabel`);
-  return {
-    beforeSrc: record["beforeSrc"],
-    beforeAlt: record["beforeAlt"],
-    afterSrc: record["afterSrc"],
-    afterAlt: record["afterAlt"],
-    sliderLabel: record["sliderLabel"],
-  };
-}
-
-function parseOptionalStoryImages(
+function assertNoRemovedKeys(
   record: Record<string, unknown>,
   label: string,
-): StoryVisualFields {
-  const storyImageSrc = record["storyImageSrc"];
-  const storyImageAlt = record["storyImageAlt"];
-  const hasSrc = storyImageSrc !== undefined;
-  const hasAlt = storyImageAlt !== undefined;
-  if (hasSrc !== hasAlt) {
-    throw new Error(
-      `${label} must set both storyImageSrc and storyImageAlt, or omit both`,
-    );
+): void {
+  for (const key of REMOVED_KEYS) {
+    if (key in record) {
+      throw new Error(
+        `${label}.${key} is no longer read; describe it in bands`,
+      );
+    }
   }
-  const storyCompare = parseOptionalStoryCompare(
-    record["storyCompare"],
-    `${label}.storyCompare`,
-  );
-  if (hasSrc && storyCompare !== undefined) {
-    throw new Error(
-      `${label} must not set both storyImageSrc/storyImageAlt and storyCompare`,
-    );
-  }
-  if (storyCompare !== undefined) {
-    return { storyCompare };
-  }
-  if (!hasSrc) {
-    return {};
-  }
-  assertNonEmptyString(storyImageSrc, `${label}.storyImageSrc`);
-  assertNonEmptyString(storyImageAlt, `${label}.storyImageAlt`);
-  return { storyImageSrc, storyImageAlt };
 }
 
 function assertSlugMatches(
@@ -196,6 +158,7 @@ function buildServiceDetailBase(
   record: Record<string, unknown>,
   slug: ServiceDetailSlug,
   label: string,
+  resolveReveal: (ref: string) => ServiceDetailReveal,
 ): ServiceDetailPageData {
   assertSlugMatches(record, slug, label);
   const chrome = assertJsonRecord(record["chrome"], `${label}.chrome`);
@@ -210,25 +173,20 @@ function buildServiceDetailBase(
     throw new Error(`${label}.intro.paragraphs must not be empty`);
   }
   const sections = parseServiceDetailSections(record, label);
-  const storyImages = parseOptionalStoryImages(record, label);
-  const stairsReveal = parseOptionalStairsReveal(
-    record["stairsReveal"],
-    `${label}.stairsReveal`,
-    slug,
+  assertNoRemovedKeys(record, label);
+  const bands = parseServiceDetailBands(
+    record["bands"],
+    `${label}.bands`,
+    sections.length,
+    resolveReveal,
   );
-  if (stairsReveal !== undefined && record["zigzag"] !== undefined) {
-    throw new Error(
-      `${label} must not set both stairsReveal and zigzag layout fields`,
-    );
-  }
   return {
     slug,
     chrome: { eyebrow: chrome["eyebrow"], title: chrome["title"] },
     intro: { paragraphs: introParagraphs },
     sections,
     cta: parseCta(record["cta"], `${label}.cta`),
-    ...storyImages,
-    ...(stairsReveal !== undefined ? { stairsReveal } : {}),
+    bands,
   };
 }
 
@@ -237,15 +195,16 @@ function buildServiceDetailBase(
  *
  * @param raw - Parsed JSON from `content/services/<slug>.json`.
  * @param slug - Route slug (must match file).
+ * @param resolveReveal - Turns a band's `revealRef` into a parsed reveal.
  * @returns Parsed service detail view model.
  * @throws {Error} When JSON shape or slug do not match expectations.
  */
 export function parseServiceDetailData(
   raw: unknown,
   slug: ServiceDetailSlug,
+  resolveReveal: (ref: string) => ServiceDetailReveal,
 ): ServiceDetailPageData {
   const label = `services/${slug}.json`;
   const record = assertJsonRecord(raw, label);
-  const base = buildServiceDetailBase(record, slug, label);
-  return attachServiceDetailStoryLayouts(record, label, base);
+  return buildServiceDetailBase(record, slug, label, resolveReveal);
 }

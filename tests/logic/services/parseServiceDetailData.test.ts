@@ -7,6 +7,16 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parseServiceDetailData } from "../../../src/logic/services/parseServiceDetailData";
 
+function noReveal(ref: string): never {
+  throw new Error(`unexpected revealRef ${ref}`);
+}
+
+function bathroomRaw(): Record<string, unknown> {
+  return JSON.parse(
+    readFileSync(join(process.cwd(), "content/services/bathroom.json"), "utf8"),
+  ) as Record<string, unknown>;
+}
+
 function bathroomWithCtaKey(key: string, value: string): unknown {
   const raw = JSON.parse(
     readFileSync(join(process.cwd(), "content/services/bathroom.json"), "utf8"),
@@ -21,6 +31,7 @@ describe("parseServiceDetailData cta", () => {
     const cta = parseServiceDetailData(
       bathroomWithCtaKey("heading", "Въпрос?"),
       "bathroom",
+      noReveal,
     ).cta;
     expect(Object.keys(cta).sort()).toEqual([
       "body",
@@ -32,7 +43,11 @@ describe("parseServiceDetailData cta", () => {
   // design: service-pages — End of every page
   it("rejects a cta that still carries the temporary note", () => {
     expect(() =>
-      parseServiceDetailData(bathroomWithCtaKey("note", "x"), "bathroom"),
+      parseServiceDetailData(
+        bathroomWithCtaKey("note", "x"),
+        "bathroom",
+        noReveal,
+      ),
     ).toThrow(/note/);
   });
 
@@ -46,8 +61,58 @@ describe("parseServiceDetailData cta", () => {
       "projectsLabel",
     ]) {
       expect(() =>
-        parseServiceDetailData(bathroomWithCtaKey(key, "/x"), "bathroom"),
+        parseServiceDetailData(
+          bathroomWithCtaKey(key, "/x"),
+          "bathroom",
+          noReveal,
+        ),
       ).toThrow(key);
     }
+  });
+});
+
+describe("parseServiceDetailData bands", () => {
+  // design: service-pages — Code
+  it("parses the bathroom page into one compare band over all sections", () => {
+    const data = parseServiceDetailData(bathroomRaw(), "bathroom", noReveal);
+    expect(data.bands).toHaveLength(1);
+    expect(data.bands[0]?.sectionIndexes).toEqual([0, 1, 2, 3]);
+    expect(data.bands[0]?.visual?.kind).toBe("compare");
+  });
+
+  // design: service-pages — Code
+  it("rejects every field the band model replaced", () => {
+    for (const key of [
+      "storyImageSrc",
+      "storyImageAlt",
+      "storyCompare",
+      "zigzag",
+      "stairsReveal",
+    ]) {
+      const raw = { ...bathroomRaw(), [key]: {} };
+      expect(() => parseServiceDetailData(raw, "bathroom", noReveal)).toThrow(
+        key,
+      );
+    }
+  });
+
+  // design: service-pages — Code
+  it("rejects a page with no bands", () => {
+    const raw = bathroomRaw();
+    delete raw["bands"];
+    expect(() => parseServiceDetailData(raw, "bathroom", noReveal)).toThrow(
+      /bands/,
+    );
+  });
+
+  // design: service-pages — Code
+  it("rejects bands that leave a section out", () => {
+    const raw = bathroomRaw();
+    const [band] = raw["bands"] as { sectionIndexes: number[] }[];
+    if (band === undefined) throw new Error("bathroom has no band");
+    band.sectionIndexes = [0, 1, 2];
+    expect(() => parseServiceDetailData(raw, "bathroom", noReveal)).toThrow(
+      /3 of 4|covers/,
+    );
   });
 });

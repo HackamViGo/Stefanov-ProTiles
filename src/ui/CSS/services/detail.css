@@ -1,3 +1,95 @@
+/* Service page body: intro, then sections and visuals on one band grid. Phone: a
+   flex column in DOM order. From 900px: two columns, each child placed inline. */
+.service-detail {
+  padding-block: clamp(1.5rem, 3vw, 2.25rem)
+    clamp(2.75rem, 5vw, var(--section-padding-y));
+}
+
+.service-detail__block p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.78;
+  color: var(--color-text);
+}
+
+.service-detail__block p + p {
+  margin-top: 1rem;
+}
+
+.service-detail__block:not(.service-detail__block--intro) > p {
+  font-style: italic;
+}
+
+.service-detail__block--intro {
+  max-width: 46rem;
+  margin-bottom: clamp(2rem, 4vw, 2.75rem);
+}
+
+.service-detail__bullets {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.service-detail__subsection {
+  margin-top: 1.25rem;
+}
+
+.service-detail__subsection h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-accent-text);
+}
+
+.service-detail__bands {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.service-detail__bands > * {
+  min-width: 0;
+}
+
+@media (width >= 900px) {
+  .service-detail__bands {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+}
+
+.service-detail__figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--color-bg) 45%, transparent);
+}
+
+/* The whole photo at its own proportions, never cropped. */
+.service-detail__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.service-detail__figure[data-kind="compare"] {
+  position: relative;
+  aspect-ratio: 512 / 683;
+}
+
+.service-detail__figure[data-shape="landscape"] {
+  justify-self: center;
+  width: 100%;
+  max-width: 60rem;
+}
+
 /* Service page end block: the gold question, three buttons, one line under them. */
 .service-detail__ending {
   padding-block: 0 clamp(2.75rem, 5vw, var(--section-padding-y));

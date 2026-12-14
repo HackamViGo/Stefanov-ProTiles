@@ -83,13 +83,23 @@ function stairsRevealFixture(): Record<string, unknown> {
 }
 
 describe("parseOptionalStairsReveal", () => {
-  it("parses stairs.json stairsReveal block", () => {
+  it("parses the stairs-reveal block that stairs.json references", () => {
     const raw = JSON.parse(
       readFileSync(join(repoRoot, "content/services/stairs.json"), "utf8"),
     ) as unknown;
-    const model = parseServiceDetailData(raw, "stairs");
-    expect(model.stairsReveal?.steps).toHaveLength(7);
-    expect(model.stairsReveal?.baseSrc).toBe(
+    const model = parseServiceDetailData(raw, "stairs", (ref) => {
+      const block = JSON.parse(
+        readFileSync(join(repoRoot, `content/services/${ref}.json`), "utf8"),
+      ) as unknown;
+      const reveal = parseOptionalStairsReveal(block, ref, "stairs");
+      if (reveal === undefined) throw new Error(`${ref} is empty`);
+      return reveal;
+    });
+    const visual = model.bands[0]?.visual;
+    if (visual?.kind !== "reveal")
+      throw new Error("stairs band is not a reveal");
+    expect(visual.reveal.steps).toHaveLength(7);
+    expect(visual.reveal.baseSrc).toBe(
       "/media/services/stairs-reveal/base.avif",
     );
   });

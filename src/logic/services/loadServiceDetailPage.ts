@@ -2,6 +2,7 @@
  * @file service detail route view model.
  */
 
+import type { ServiceDetailReveal } from "../../contracts/services/serviceDetailBands";
 import type { ServiceDetailPageViewModel } from "../../contracts/services/serviceDetailPage";
 import { readContentJson } from "../shared/readContentJson";
 import {
@@ -10,6 +11,21 @@ import {
 } from "./serviceDetailSlugs";
 import { loadServiceActions } from "./loadServiceActions";
 import { parseServiceDetailData } from "./parseServiceDetailData";
+import { parseOptionalStairsReveal } from "./parseServiceDetailStairsReveal";
+
+/** Reads `content/services/<ref>.json` as a scroll-reveal manifest. */
+function resolveRevealRef(ref: string): ServiceDetailReveal {
+  const path = `services/${ref}.json`;
+  const reveal = parseOptionalStairsReveal(
+    readContentJson(`content/${path}`),
+    path,
+    "stairs",
+  );
+  if (reveal === undefined) {
+    throw new Error(`${path} is empty; a revealRef needs a manifest`);
+  }
+  return reveal;
+}
 
 /**
  * Builds the view model for `/services/<slug>`.
@@ -26,7 +42,7 @@ export function loadServiceDetailPage(
   }
   const raw = readContentJson(`content/services/${slug}.json`);
   return {
-    ...parseServiceDetailData(raw, slug),
+    ...parseServiceDetailData(raw, slug, resolveRevealRef),
     actions: loadServiceActions(),
   };
 }
