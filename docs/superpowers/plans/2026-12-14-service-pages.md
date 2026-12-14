@@ -47,6 +47,13 @@ becomes an organism rendered by the template, full width under the columns.
 - Tests carry `// design: service-pages — <section>`, **not** `// spec: <ID>`.
   There is no `docs/reference/services-spec.md`, and registering one would
   change `scripts/checks/spec-ids.ts`, a protected gate file (owner + ADR).
+- Every test file is `tests/**/*.test.ts`, never `.tsx`: `vitest.config.ts`
+  includes only that pattern and runs in the `node` environment, and it is a
+  protected gate file. There is no testing-library here. A component test
+  renders with `renderToStaticMarkup` from `react-dom/server` and asserts on
+  the markup, as `tests/ui/organisms/contacts/contactsPageLayout.test.ts` does.
+  Server-rendered markup is what you assert: a control that becomes a link only
+  after hydration is a `<button>` in the string.
 - Dependency versions are frozen. Add no package.
 - `.artefacts/` and `.scratch/` are gitignored and local: a build step reads
   them and writes its output into the repo.
@@ -528,11 +535,11 @@ a string that already exists in the file.
 
 - [ ] **Step 2: Write the failing body test**
 
-```tsx
+```ts
 // design: service-pages — Interior
 it("renders the phone order: sections in order with each visual after its section", () => {
-  const { container } = render(<ServiceDetailBody {...interiorProps} />);
-  expect(textOfChildren(container.querySelector(".service-detail__bands"))).toEqual([
+  const html = renderToStaticMarkup(createElement(ServiceDetailBody, interiorProps));
+  expect(orderedLandmarks(html)).toEqual([
     "Работим бързо, без да прескачаме стъпки",
     "Мерим, преди да почнем",
     "[img 1.avif]",
@@ -552,9 +559,13 @@ it("writes the desktop grid position of every child as an inline style", () => {
 });
 
 it("uses no about-us class", () => {
-  expect(container.querySelector("[class*='about-us']")).toBeNull();
+  expect(renderToStaticMarkup(createElement(ServiceDetailBody, interiorProps)))
+    .not.toContain("about-us");
 });
 ```
+
+`orderedLandmarks` is a helper this test file owns: it pulls the section
+headings and the figure `src` values out of the markup in document order.
 
 - [ ] **Step 3: Run it and watch it fail**
 
