@@ -3,10 +3,10 @@
  */
 
 import type {
-  ServiceDetailSlug,
-  ServiceDetailStairsReveal,
-  ServiceDetailStairsRevealStep,
-} from "../../contracts/services/serviceDetailPage";
+  ServiceDetailReveal,
+  ServiceDetailRevealStep,
+} from "../../contracts/services/serviceDetailBands";
+import type { ServiceDetailSlug } from "../../contracts/services/serviceDetailPage";
 import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
 import { assertNonEmptyString } from "../site/assertContentStrings";
 
@@ -37,7 +37,7 @@ function parseStairsRevealStep(
   raw: unknown,
   path: string,
   index: number,
-): ServiceDetailStairsRevealStep {
+): ServiceDetailRevealStep {
   const record = assertJsonRecord(raw, path);
   assertNonEmptyString(record["src"], `${path}.src`);
   const expectedSuffix = `step-${String(index + 1)}.avif`;
@@ -70,7 +70,7 @@ export function parseOptionalStairsReveal(
   raw: unknown,
   path: string,
   slug: ServiceDetailSlug,
-): ServiceDetailStairsReveal | undefined {
+): ServiceDetailReveal | undefined {
   if (raw === undefined) return undefined;
   if (slug !== "stairs") {
     throw new Error(`${path} is only allowed on services/stairs.json`);

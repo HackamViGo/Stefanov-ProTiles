@@ -5,7 +5,7 @@
 
 import { motion } from "motion/react";
 import { useRef, type CSSProperties, type ReactElement } from "react";
-import type { ServiceDetailStairsReveal } from "@/contracts/services/serviceDetailPage";
+import type { ServiceDetailReveal } from "@/contracts/services/serviceDetailBands";
 import { useStairsRevealFinalOpacity } from "@/ui/hooks/services/stairsRevealMotion";
 import {
   StairsRevealScrollProvider,
@@ -15,10 +15,10 @@ import { MediaImage } from "../../atoms/MediaImage";
 import { StairsRevealStepLayer } from "../../molecules/services/StairsRevealStepLayer";
 
 type StairsScrollRevealProps = {
-  reveal: ServiceDetailStairsReveal;
+  reveal: ServiceDetailReveal;
 };
 
-function frameStyle(reveal: ServiceDetailStairsReveal): CSSProperties {
+function frameStyle(reveal: ServiceDetailReveal): CSSProperties {
   return {
     "--stairs-frame-w": String(reveal.frameWidth),
     "--stairs-frame-h": String(reveal.frameHeight),
@@ -27,7 +27,7 @@ function frameStyle(reveal: ServiceDetailStairsReveal): CSSProperties {
 }
 
 type StairsRevealFinalCrossfadeProps = {
-  reveal: ServiceDetailStairsReveal;
+  reveal: ServiceDetailReveal;
 };
 
 function StairsRevealFinalCrossfade(

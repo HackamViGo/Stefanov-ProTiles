@@ -1,0 +1,148 @@
+/**
+ * @file band parser validation.
+ */
+
+import { describe, expect, it } from "vitest";
+import type { ServiceDetailReveal } from "../../../src/contracts/services/serviceDetailBands";
+import { parseServiceDetailBands } from "../../../src/logic/services/parseServiceDetailBands";
+
+const PATH = "content/services/x.json bands";
+const stubReveal = { frameWidth: 1 } as ServiceDetailReveal;
+const resolve = (): ServiceDetailReveal => stubReveal;
+
+const image = (after: number, shape = "landscape") => ({
+  kind: "image",
+  src: "/media/a.avif",
+  alt: "a",
+  shape,
+  phoneAfterSectionIndex: after,
+});
+
+function run(bands: unknown, count: number) {
+  return () => parseServiceDetailBands(bands, PATH, count, resolve);
+}
+
+describe("parseServiceDetailBands", () => {
+  // design: service-pages — Code
+  it("parses valid bands and resolves a revealRef", () => {
+    const parsed = parseServiceDetailBands(
+      [
+        {
+          sectionIndexes: [0, 1],
+          visual: {
+            kind: "reveal",
+            revealRef: "stairs",
+            phoneAfterSectionIndex: -1,
+          },
+          visualSide: "end",
+        },
+        { sectionIndexes: [], visual: image(1) },
+      ],
+      PATH,
+      2,
+      resolve,
+    );
+    expect(parsed[0]?.visual).toEqual({
+      kind: "reveal",
+      reveal: stubReveal,
+      phoneAfterSectionIndex: -1,
+    });
+    expect(parsed[1]).toEqual({ sectionIndexes: [], visual: image(1) });
+  });
+
+  // design: service-pages — Code
+  it("throws when a section belongs to no band", () => {
+    expect(
+      run([{ sectionIndexes: [0, 1], visual: image(0), visualSide: "end" }], 3),
+    ).toThrow(/covers 2 of 3 sections/);
+  });
+
+  // design: service-pages — Code
+  it("throws when a section belongs to two bands", () => {
+    expect(
+      run(
+        [
+          { sectionIndexes: [0, 1], visual: image(0), visualSide: "end" },
+          { sectionIndexes: [1, 2], visual: image(1), visualSide: "end" },
+        ],
+        3,
+      ),
+    ).toThrow(/\[1\] lists section 1 twice/);
+  });
+
+  // design: service-pages — Code
+  it("throws when the band indexes are not 0..n-1 in order", () => {
+    expect(
+      run([{ sectionIndexes: [1, 0], visual: image(0), visualSide: "end" }], 2),
+    ).toThrow(/\[0\] lists section 1 where 0 was expected/);
+  });
+});
+
+describe("parseServiceDetailBands visuals", () => {
+  // design: service-pages — Code
+  it("throws when phoneAfterSectionIndex is out of range", () => {
+    const band = (after: number) => [
+      { sectionIndexes: [0], visual: image(after), visualSide: "end" },
+    ];
+    expect(run(band(-2), 1)).toThrow(/\[0\]\.visual\.phoneAfterSectionIndex/);
+    expect(run(band(1), 1)).toThrow(/\[0\]\.visual\.phoneAfterSectionIndex/);
+  });
+
+  // design: service-pages — Code
+  it("throws when two visuals share phoneAfterSectionIndex", () => {
+    expect(
+      run(
+        [
+          { sectionIndexes: [0], visual: image(0), visualSide: "end" },
+          { sectionIndexes: [1], visual: image(0), visualSide: "end" },
+        ],
+        2,
+      ),
+    ).toThrow(
+      /\[1\]\.visual\.phoneAfterSectionIndex 0 is already used by band 0/,
+    );
+  });
+
+  // design: service-pages — Code
+  it("throws when a band without sections has no visual", () => {
+    expect(
+      run(
+        [
+          { sectionIndexes: [0], visual: image(0), visualSide: "end" },
+          { sectionIndexes: [] },
+        ],
+        1,
+      ),
+    ).toThrow(/\[1\] has no sections and no visual/);
+  });
+
+  // design: service-pages — Code
+  it("throws when a band with sections and a visual has no visualSide", () => {
+    expect(run([{ sectionIndexes: [0], visual: image(0) }], 1)).toThrow(
+      /\[0\]\.visualSide must be/,
+    );
+  });
+
+  // design: service-pages — Code
+  it("throws when a band without sections carries visualSide", () => {
+    expect(
+      run([{ sectionIndexes: [], visual: image(0), visualSide: "end" }], 1),
+    ).toThrow(/\[0\]\.visualSide is allowed only/);
+  });
+
+  // design: service-pages — Code
+  it("throws when an image visual has an invalid shape", () => {
+    expect(
+      run(
+        [
+          {
+            sectionIndexes: [0],
+            visual: image(0, "square"),
+            visualSide: "end",
+          },
+        ],
+        1,
+      ),
+    ).toThrow(/\[0\]\.visual\.shape must be "landscape" or "portrait"/);
+  });
+});

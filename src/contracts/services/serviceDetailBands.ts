@@ -1,0 +1,149 @@
+/**
+ * @file band model and grid placement for the `/services/<slug>` pages.
+ */
+
+/** One composited step layer in a scroll-reveal visual. */
+export type ServiceDetailRevealStep = {
+  /** AVIF path under `/media/…`. */
+  src: string;
+  /** Alt text (empty when decorative). */
+  alt: string;
+  /** Left offset in frame pixels. */
+  x: number;
+  /** Top offset in frame pixels. */
+  y: number;
+  /** Layer width in frame pixels. */
+  width: number;
+  /** Layer height in frame pixels. */
+  height: number;
+};
+
+/** Scroll-driven tile reveal shown as a band visual. */
+export type ServiceDetailReveal = {
+  /** Compositing frame width (px). */
+  frameWidth: number;
+  /** Compositing frame height (px). */
+  frameHeight: number;
+  /** Scroll track length as a multiple of viewport height. */
+  scrollScreens: number;
+  /** Base photo before tiling. */
+  baseSrc: string;
+  /** Alt text for the base (untiled) photo. */
+  baseAlt: string;
+  /** Finished photo crossfade target. */
+  finalSrc: string;
+  /** Alt text for the finished photo. */
+  finalAlt: string;
+  /** Bottom-to-top step layers (seven tiles). */
+  steps: ServiceDetailRevealStep[];
+};
+
+/**
+ * The visual of a band. `phoneAfterSectionIndex` is the section it follows on
+ * a phone; -1 means right after the intro, before section 0.
+ */
+export type ServiceDetailVisual =
+  | {
+      kind: "image";
+      src: string;
+      alt: string;
+      shape: "landscape" | "portrait";
+      phoneAfterSectionIndex: number;
+    }
+  | {
+      kind: "compare";
+      beforeSrc: string;
+      beforeAlt: string;
+      afterSrc: string;
+      afterAlt: string;
+      sliderLabel: string;
+      phoneAfterSectionIndex: number;
+    }
+  | {
+      kind: "reveal";
+      reveal: ServiceDetailReveal;
+      phoneAfterSectionIndex: number;
+    };
+
+/** A run of sections laid out beside (or without) one visual. */
+export type ServiceDetailBand = {
+  /** Section indexes in this band; empty for a full-width visual. */
+  sectionIndexes: number[];
+  /** The band's visual, when it has one. */
+  visual?: ServiceDetailVisual;
+  /** Which side the visual takes at ≥900px; required with sections and a visual. */
+  visualSide?: "start" | "end";
+};
+
+/** One placed element of the band grid, in phone DOM order. */
+export type ServiceDetailGridItem = {
+  /** Whether the item is a text section or a band visual. */
+  kind: "section" | "visual";
+  /** Section index, or the index of the band that owns the visual. */
+  index: number;
+  /** 1-based grid row at ≥900px. */
+  row: number;
+  /** 1-based grid column at ≥900px; 0 means "span both columns". */
+  column: number;
+  /** Number of grid rows the item spans. */
+  rowSpan: number;
+};
+
+type PlacedVisual = { item: ServiceDetailGridItem; after: number };
+
+function placeBand(
+  band: ServiceDetailBand,
+  bandIndex: number,
+  startRow: number,
+  out: { sections: ServiceDetailGridItem[]; visuals: PlacedVisual[] },
+): number {
+  const count = band.sectionIndexes.length;
+  const sectionColumn = band.visualSide === "start" ? 2 : 1;
+  band.sectionIndexes.forEach((index, offset) => {
+    out.sections.push({
+      kind: "section",
+      index,
+      row: startRow + offset,
+      column: sectionColumn,
+      rowSpan: 1,
+    });
+  });
+  if (band.visual !== undefined) {
+    out.visuals.push({
+      after: band.visual.phoneAfterSectionIndex,
+      item: {
+        kind: "visual",
+        index: bandIndex,
+        row: startRow,
+        column: count === 0 ? 0 : 3 - sectionColumn,
+        rowSpan: Math.max(count, 1),
+      },
+    });
+  }
+  return startRow + Math.max(count, 1);
+}
+
+/**
+ * Places bands on a two-column grid and returns the items in phone DOM order:
+ * visuals after the intro first, then each section followed by its visuals.
+ *
+ * @param bands - Bands in page order.
+ * @returns Grid items with 1-based row/column coordinates.
+ */
+export function buildServiceDetailGrid(
+  bands: ServiceDetailBand[],
+): ServiceDetailGridItem[] {
+  const sections: ServiceDetailGridItem[] = [];
+  const visuals: PlacedVisual[] = [];
+  let row = 1;
+  bands.forEach((band, bandIndex) => {
+    row = placeBand(band, bandIndex, row, { sections, visuals });
+  });
+  const visualsAfter = (after: number): ServiceDetailGridItem[] =>
+    visuals.filter((v) => v.after === after).map((v) => v.item);
+  const ordered = [...sections].sort((a, b) => a.index - b.index);
+  return [
+    ...visualsAfter(-1),
+    ...ordered.flatMap((section) => [section, ...visualsAfter(section.index)]),
+  ];
+}

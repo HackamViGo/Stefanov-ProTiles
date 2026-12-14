@@ -5,7 +5,7 @@
 
 import { motion } from "motion/react";
 import type { CSSProperties, ReactElement } from "react";
-import type { ServiceDetailStairsRevealStep } from "@/contracts/services/serviceDetailPage";
+import type { ServiceDetailRevealStep } from "@/contracts/services/serviceDetailBands";
 import {
   useStairsRevealStepOffsetY,
   useStairsRevealStepOpacity,
@@ -14,7 +14,7 @@ import { useStairsRevealScrollContext } from "@/ui/hooks/services/StairsRevealSc
 import { MediaImage } from "../../atoms/MediaImage";
 
 type StairsRevealStepLayerProps = {
-  step: ServiceDetailStairsRevealStep;
+  step: ServiceDetailRevealStep;
   frameWidth: number;
   frameHeight: number;
   index: number;
@@ -25,7 +25,7 @@ function toPercent(value: number, total: number): string {
 }
 
 function stepLayerStyle(
-  step: ServiceDetailStairsRevealStep,
+  step: ServiceDetailRevealStep,
   frameWidth: number,
   frameHeight: number,
 ): CSSProperties {

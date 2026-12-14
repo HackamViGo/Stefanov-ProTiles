@@ -3,6 +3,7 @@
  */
 
 import type { SiteCallAction } from "../site/siteChrome";
+import type { ServiceDetailReveal } from "./serviceDetailBands";
 
 /** Eyebrow + title band (no lead). */
 type ServiceDetailChrome = {
@@ -86,42 +87,6 @@ export type ServiceDetailStoryCompare = {
   sliderLabel: string;
 };
 
-/** One composited step layer in the stairs scroll-reveal block. */
-export type ServiceDetailStairsRevealStep = {
-  /** AVIF path under `/media/…`. */
-  src: string;
-  /** Alt text (empty when decorative). */
-  alt: string;
-  /** Left offset in frame pixels. */
-  x: number;
-  /** Top offset in frame pixels. */
-  y: number;
-  /** Layer width in frame pixels. */
-  width: number;
-  /** Layer height in frame pixels. */
-  height: number;
-};
-
-/** Scroll-driven tile reveal above the stairs story photo. */
-export type ServiceDetailStairsReveal = {
-  /** Compositing frame width (px). */
-  frameWidth: number;
-  /** Compositing frame height (px). */
-  frameHeight: number;
-  /** Scroll track length as a multiple of viewport height. */
-  scrollScreens: number;
-  /** Base photo before tiling. */
-  baseSrc: string;
-  /** Alt text for the base (untiled) photo. */
-  baseAlt: string;
-  /** Finished photo crossfade target. */
-  finalSrc: string;
-  /** Alt text for the finished stair photo. */
-  finalAlt: string;
-  /** Bottom-to-top step layers (seven tiles). */
-  steps: ServiceDetailStairsRevealStep[];
-};
-
 /** Props for the service detail template. */
 export type ServiceDetailPageViewModel = {
   /** Route slug matching JSON filename. */
@@ -145,7 +110,7 @@ export type ServiceDetailPageViewModel = {
   /** Optional zigzag story bands; omit for single-column layout. */
   zigzag?: ServiceDetailZigzagLayout;
   /** Optional stairs-only scroll reveal (mutually exclusive with zigzag). */
-  stairsReveal?: ServiceDetailStairsReveal;
+  stairsReveal?: ServiceDetailReveal;
 };
 
 /** What one `content/services/<slug>.json` file holds, before the shared actions are added. */
