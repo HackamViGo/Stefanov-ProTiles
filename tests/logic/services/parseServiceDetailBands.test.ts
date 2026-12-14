@@ -146,3 +146,26 @@ describe("parseServiceDetailBands visuals", () => {
     ).toThrow(/\[0\]\.visual\.shape must be "landscape" or "portrait"/);
   });
 });
+
+describe("parseServiceDetailBands shape", () => {
+  // design: service-pages — Code
+  it("throws when bands is not a non-empty array", () => {
+    expect(run({}, 1)).toThrow(/bands must be a non-empty array/);
+    expect(run([], 1)).toThrow(/bands must be a non-empty array/);
+  });
+
+  // design: service-pages — Code
+  it("throws when sectionIndexes is not an array", () => {
+    expect(run([{ sectionIndexes: 0, visual: image(0) }], 1)).toThrow(
+      /\[0\]\.sectionIndexes must be an array/,
+    );
+  });
+
+  // design: service-pages — Code
+  it("throws when a visual kind is unknown", () => {
+    const visual = { kind: "video", phoneAfterSectionIndex: 0 };
+    expect(
+      run([{ sectionIndexes: [0], visual, visualSide: "end" }], 1),
+    ).toThrow(/\[0\]\.visual\.kind must be/);
+  });
+});
