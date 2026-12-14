@@ -1,6 +1,7 @@
 # Service pages — design
 
-Status: **Draft**, waiting for the owner's approval.
+Status: **Approved by the owner**, 2026-12-14 („другото е ок“). Start at
+`writing-plans`.
 Source: brainstorming with the owner, 2026-12-13 and 2026-12-14.
 
 ## Task
@@ -85,8 +86,10 @@ Phone: intro, animation, decking text, image, stone text, end block.
     pedestal rows, a tile row, then pedestal row, tile row;
   - 3:4 crop, half the page wide on desktop, never taller than the screen;
   - with reduced motion only the final photo shows.
-- `base.jpg` is the floor with the tiles erased by software; the erased areas
-  show as blotches until the tiles cover them. Retouch it to one even floor.
+- The bare floor frame is `base-clean.jpg`, next to the layers: `base.jpg`
+  retouched with the owner's photo of the bare floor
+  (`bare-floor-source.webp`). Use it instead of `base.jpg`. The source photo
+  is taken from another angle, so it cannot replace the frame itself.
 
 ## Stairs
 
