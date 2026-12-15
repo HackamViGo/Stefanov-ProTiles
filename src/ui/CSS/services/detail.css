@@ -146,7 +146,7 @@
 .service-detail__ending-prompt {
   margin: 0 0 clamp(1.25rem, 2.5vw, 1.75rem);
   font-family: var(--font-serif);
-  font-size: clamp(1rem, 4.8vw, 1.9rem);
+  font-size: clamp(0.9rem, 4.3vw, 1.9rem);
   font-style: italic;
   font-weight: 500;
   line-height: 1.45;
