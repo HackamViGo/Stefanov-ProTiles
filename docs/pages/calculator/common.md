@@ -191,7 +191,7 @@ contacts: SummaryBoard embedded, read-only, next to the form
 
 - `C4.3-1` Each branch has its own progress key, so several branches can be
   interrupted at once.
-- `C4.3-2` The 7 days count from the last write of that key. An expired or
+- `C4.3-2` The 30 days count from the last write of that key. An expired or
   invalid entry is treated as absent, never as an error.
 - `C4.3-3` If the stored `tariffVersion` differs from the catalog's, the
   progress is discarded and the hub shows no resume badge.
@@ -217,7 +217,7 @@ contacts: SummaryBoard embedded, read-only, next to the form
 | ------------------ | ------------------------------------------------------------- |
 | `resumeBadgeBg`    | „Започната“                                                   |
 | `resumeTitleBg`    | „Да продължим ли оттам, докъдето стигнахте?“                  |
-| `resumeBodyBg`     | „Имате започната калкулация в тази категория. Пазим я 7 дни.“ |
+| `resumeBodyBg`     | „Имате започната калкулация в тази категория. Пазим я 30 дни.“ |
 | `resumeContinueBg` | „Продължи“                                                    |
 | `resumeRestartBg`  | „От начало“                                                   |
 

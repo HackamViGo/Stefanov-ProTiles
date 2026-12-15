@@ -59,7 +59,7 @@ defined in `SPEC.md` (`C9.2-3`).
 ## 4. Hand-off from the calculator
 
 - `K4-1` After mount the page reads `calc:handoff`. It uses the stored value
-  only when it exists, is fresh (7 days from `savedAt`) and has a valid shape.
+  only when it exists, is fresh (30 days from `savedAt`) and has a valid shape.
   Otherwise it renders the plain page and shows no error.
 - `K4-2` With a valid hand-off the message field is prefilled with the
   summary text (lines and total) and the service select is preselected from

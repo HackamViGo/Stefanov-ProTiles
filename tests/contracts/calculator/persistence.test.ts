@@ -124,10 +124,16 @@ describe("persistence — TTL and tariff version", () => {
   });
 
   // spec: C4.3-2
-  it("isSnapshotFresh uses the shared seven-day TTL helper", () => {
-    const sevenDays = 7 * 24 * 60 * 60 * 1000;
-    expect(isSnapshotFresh(sample, sample.savedAt + sevenDays)).toBe(true);
-    expect(isSnapshotFresh(sample, sample.savedAt + sevenDays + 1)).toBe(false);
+  it("isSnapshotFresh uses the shared 30-day TTL helper", () => {
+    const day = 24 * 60 * 60 * 1000;
+    const thirtyDays = 30 * day;
+    expect(isSnapshotFresh(sample, sample.savedAt + 8 * day)).toBe(true);
+    expect(isSnapshotFresh(sample, sample.savedAt + 29 * day)).toBe(true);
+    expect(isSnapshotFresh(sample, sample.savedAt + 31 * day)).toBe(false);
+    expect(isSnapshotFresh(sample, sample.savedAt + thirtyDays)).toBe(true);
+    expect(isSnapshotFresh(sample, sample.savedAt + thirtyDays + 1)).toBe(
+      false,
+    );
   });
 
   // spec: C4.3-3
@@ -144,9 +150,9 @@ describe("persistence — TTL and tariff version", () => {
     expect(parseStoredProgress(null, TARIFF, now)).toBeUndefined();
     const ok = JSON.stringify(sample);
     expect(parseStoredProgress(ok, TARIFF, now)?.tariffVersion).toBe(TARIFF);
-    const sevenDays = 7 * 24 * 60 * 60 * 1000;
+    const thirtyDays = 30 * 24 * 60 * 60 * 1000;
     expect(
-      parseStoredProgress(ok, TARIFF, sample.savedAt + sevenDays + 1),
+      parseStoredProgress(ok, TARIFF, sample.savedAt + thirtyDays + 1),
     ).toBeUndefined();
   });
 });

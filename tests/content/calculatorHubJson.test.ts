@@ -71,7 +71,7 @@ describe("calculator-page.json", () => {
       "Да продължим ли оттам, докъдето стигнахте?",
     );
     expect(hub.resumeBodyBg).toBe(
-      "Имате започната калкулация в тази категория. Пазим я 7 дни.",
+      "Имате започната калкулация в тази категория. Пазим я 30 дни.",
     );
     expect(hub.resumeContinueBg).toBe("Продължи");
     expect(hub.resumeRestartBg).toBe("От начало");
