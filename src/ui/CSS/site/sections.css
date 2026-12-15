@@ -18,6 +18,10 @@
 
 .section-heading__brand {
   display: block;
+  text-align: center;
+  font-size: 1.3em;
+  line-height: 1.2;
+  margin-bottom: 0.15em;
 }
 
 .page-hero .section-heading > p {
