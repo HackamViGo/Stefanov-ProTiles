@@ -51,4 +51,18 @@ describe("contactChannels", () => {
   it("throws on a phone that is not a Bulgarian mobile number", () => {
     expect(() => formatMaskedPhone("12")).toThrow(/12/);
   });
+
+  // spec: K3-1
+  it("prefills subject and body in the Gmail compose and mailto links", () => {
+    const draft = { subject: "Запитване", body: "Име: Иван\nТелефон: 1" };
+    const gmail = new URL(buildGmailComposeUrl("a@b.bg", draft));
+    expect(gmail.searchParams.get("to")).toBe("a@b.bg");
+    expect(gmail.searchParams.get("su")).toBe("Запитване");
+    expect(gmail.searchParams.get("body")).toBe(draft.body);
+    const mailto = buildMailtoUrl("a@b.bg", draft);
+    expect(mailto.startsWith("mailto:a@b.bg?subject=")).toBe(true);
+    const query = new URLSearchParams(mailto.slice(mailto.indexOf("?")));
+    expect(query.get("subject")).toBe("Запитване");
+    expect(query.get("body")).toBe("Име: Иван\r\nТелефон: 1");
+  });
 });

@@ -44,9 +44,10 @@ pnpm install
 2. Set values as described below and in
    [standards/secrets.md](../standards/secrets.md).
 
-| Variable                    | Required?                           | Where it is read          |
-| --------------------------- | ----------------------------------- | ------------------------- |
-| `NEXT_PUBLIC_CONTACT_PHONE` | No (the call button hides if empty) | `readPublicContactInfo()` |
+| Variable                    | Required?                                               | Where it is read          |
+| --------------------------- | ------------------------------------------------------- | ------------------------- |
+| `NEXT_PUBLIC_CONTACT_PHONE` | No (the call button hides if empty)                     | `readPublicContactInfo()` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | No (the form shows the "not available" notice if empty) | `readPublicContactInfo()` |
 
 Never commit real secrets. Types for these keys:
 [`src/env.d.ts`](../../src/env.d.ts). Tooling-only keys (test registry approval)

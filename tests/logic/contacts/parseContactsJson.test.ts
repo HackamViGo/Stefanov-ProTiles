@@ -38,6 +38,20 @@ describe("parseContactsJson", () => {
     expect(() => parseContactsJson(raw)).toThrow(/handoffAsk\.noteBg/);
   });
 
+  // spec: K3-1
+  it("parses the mailDialog copy and throws when a field is missing", () => {
+    const parsed = parseContactsJson(loadContactsJson());
+    expect(parsed.mailDialog.confirmLabelBg).toBe("Отворете пощата");
+    expect(parsed.mailDialog.strongNoteBg).toBe(
+      "Сайтът не съхранява имейл адреси и не възнамерява да го прави.",
+    );
+    const raw = structuredClone(loadContactsJson()) as {
+      mailDialog: Record<string, unknown>;
+    };
+    delete raw.mailDialog["subjectBg"];
+    expect(() => parseContactsJson(raw)).toThrow(/mailDialog\.subjectBg/);
+  });
+
   // spec: K5-3
   it("keeps approved handoff hero lead and total label from contacts.json", () => {
     const parsed = parseContactsJson(loadContactsJson());

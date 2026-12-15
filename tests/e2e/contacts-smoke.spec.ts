@@ -56,6 +56,13 @@ function isIgnoredSubmitSideEffectRequest(
 }
 
 test.describe("contacts page", () => {
+  // WHY: with an inquiry email the submit opens the mail dialog instead (K3-1);
+  // CI leaves the variable unset (ADR-0039), so this path runs there.
+  test.skip(
+    Boolean(process.env["NEXT_PUBLIC_CONTACT_EMAIL"]),
+    "valid submit opens the mail dialog when NEXT_PUBLIC_CONTACT_EMAIL is set",
+  );
+
   // spec: K3-2
   test("valid submit shows the unavailable notice without console errors", async ({
     page,
@@ -383,4 +390,53 @@ test.describe("contacts form pill row", () => {
       ).toBeLessThan(2);
     });
   }
+});
+
+test.describe("contacts mail dialog", () => {
+  // WHY: the mail flow needs the inquiry email in the next start shell (ADR-0039).
+  test.skip(
+    !process.env["NEXT_PUBLIC_CONTACT_EMAIL"],
+    "needs NEXT_PUBLIC_CONTACT_EMAIL in the next start shell (ADR-0039)",
+  );
+
+  // spec: K3-1
+  test("valid submit asks first; Cancel closes it, Open fills Gmail compose in a new tab", async ({
+    page,
+    context,
+  }) => {
+    await context.route("https://mail.google.com/**", (route) =>
+      route.fulfill({ body: "gmail stub" }),
+    );
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/contacts");
+    await page.locator("#contact-name").fill("Иван");
+    await page.locator("#contact-phone").fill("0888123456");
+    await page.locator("#contact-message").fill("Нова баня");
+    await page.locator("#contact-consent").check();
+    await page.getByRole("button", { name: "Изпратете запитване" }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByText("Да отворим пощата Ви?")).toBeVisible();
+    await expect(
+      dialog.locator("strong", {
+        hasText:
+          "Сайтът не съхранява имейл адреси и не възнамерява да го прави.",
+      }),
+    ).toBeVisible();
+    await dialog.getByRole("button", { name: "Отказ" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.locator("#contact-name")).toHaveValue("Иван");
+    await page.getByRole("button", { name: "Изпратете запитване" }).click();
+    const popupPromise = page.waitForEvent("popup", { timeout: 10_000 });
+    await dialog.getByRole("button", { name: "Отворете пощата" }).click();
+    const popup = await popupPromise;
+    const url = new URL(popup.url());
+    expect(url.hostname).toBe("mail.google.com");
+    expect(url.searchParams.get("to")).toBe(
+      process.env["NEXT_PUBLIC_CONTACT_EMAIL"],
+    );
+    expect(url.searchParams.get("su")).toBe("Запитване от сайта");
+    expect(url.searchParams.get("body")).toBe(
+      "Име: Иван\nТелефон: 0888123456\n\nНова баня",
+    );
+  });
 });

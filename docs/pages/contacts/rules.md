@@ -66,11 +66,26 @@ defined in `SPEC.md` (`C9.2-3`).
 
 ## 3. Submit
 
-- `K3-1` The form sends nothing. There is no network request and no webhook.
-- `K3-2` After valid input, submit shows a message that sending is not
-  working at the moment. The text is the existing `notConfiguredMessage` in
-  `contacts.json`.
-- `K3-3` Turning on real delivery is a later task, after the domain move.
+- `K3-1` The submit button sends nothing and the site stores nothing: no
+  network request, no webhook, no Netlify Forms (that plan is superseded,
+  `ADR-0039`). After valid input (`K2-3`) a permission dialog asks „Да отворим
+  пощата Ви?“ (`DecisionDialog`, copy in the `mailDialog` block of
+  `contacts.json`). It says that the mail only fills in the whole message so
+  it is ready to send with one click, and that nothing is sent without the
+  visitor's click. Buttons: „Отворете пощата“ and „Отказ“. Under the buttons
+  a bold line: „Сайтът не съхранява имейл адреси и не възнамерява да го
+  прави.“ On confirm, a fine pointer opens Gmail web compose in a new tab; a
+  coarse pointer follows a `mailto:` link. Both are addressed to env
+  `NEXT_PUBLIC_CONTACT_EMAIL`, with the subject `mailDialog.subjectBg` and a
+  body built by `buildInquiryMailDraft`: name, phone, optional email, service,
+  location, then the message field (after a hand-off it holds the calculation
+  text of `K4-2`). „Отказ“ closes the dialog. The form data stays in the form.
+- `K3-2` Without `NEXT_PUBLIC_CONTACT_EMAIL` a valid submit shows the message
+  that sending is not working at the moment (`notConfiguredMessage` in
+  `contacts.json`, key `submitUnavailableBg`) and opens no dialog.
+- `K3-3` Real server-side delivery is not planned. The mailbox in env must be
+  a working address (mail to `@protiles.bg` is not delivered until that
+  mailbox exists).
 
 ## 4. Hand-off from the calculator
 

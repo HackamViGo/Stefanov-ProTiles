@@ -82,23 +82,45 @@ export function formatMaskedPhone(phone: string): string {
   return `+359 ${national.slice(0, 2)}X XXX XXX`;
 }
 
+/** Subject and body to prefill in a mail compose window (K3-1). */
+export type MailDraft = {
+  /** Mail subject. */
+  subject: string;
+  /** Plain-text mail body, lines separated by `\n`. */
+  body: string;
+};
+
 /**
- * Gmail web compose URL with the recipient prefilled (K2-5).
+ * Gmail web compose URL with the recipient prefilled (K2-5, K3-1).
  *
  * @param email - Public contact email.
+ * @param draft - Optional subject and body to prefill.
  * @returns https compose href.
  */
-export function buildGmailComposeUrl(email: string): string {
+export function buildGmailComposeUrl(email: string, draft?: MailDraft): string {
   const to = encodeURIComponent(email.trim());
-  return `https://mail.google.com/mail/?view=cm&fs=1&to=${to}`;
+  const base = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}`;
+  if (draft === undefined) {
+    return base;
+  }
+  const su = encodeURIComponent(draft.subject);
+  const body = encodeURIComponent(draft.body);
+  return `${base}&su=${su}&body=${body}`;
 }
 
 /**
  * mailto link for mobile mail clients.
  *
  * @param email - Public contact email.
- * @returns mailto href.
+ * @param draft - Optional subject and body to prefill.
+ * @returns mailto href; body lines use CRLF as RFC 6068 asks.
  */
-export function buildMailtoUrl(email: string): string {
-  return `mailto:${email.trim()}`;
+export function buildMailtoUrl(email: string, draft?: MailDraft): string {
+  const base = `mailto:${email.trim()}`;
+  if (draft === undefined) {
+    return base;
+  }
+  const subject = encodeURIComponent(draft.subject);
+  const body = encodeURIComponent(draft.body.replace(/\n/g, "\r\n"));
+  return `${base}?subject=${subject}&body=${body}`;
 }

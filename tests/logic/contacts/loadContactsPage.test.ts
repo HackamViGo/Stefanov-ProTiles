@@ -31,11 +31,21 @@ describe("loadContactsPage", () => {
   // spec: K2-1
   it("passes only the phone and the call label, with no details block copy", () => {
     vi.stubEnv("NEXT_PUBLIC_CONTACT_PHONE", "0894235435");
+    vi.stubEnv("NEXT_PUBLIC_CONTACT_EMAIL", "");
     const page = loadContactsPage();
     expect(page.channels).toEqual({
       phone: "0894235435",
+      email: null,
       callButtonLabel: "Обадете се",
     });
+  });
+
+  // spec: K3-1
+  it("passes the inquiry email from env and the mail dialog copy", () => {
+    vi.stubEnv("NEXT_PUBLIC_CONTACT_EMAIL", " office@example.com ");
+    const page = loadContactsPage();
+    expect(page.channels.email).toBe("office@example.com");
+    expect(page.mailDialog.confirmLabelBg).toBe("Отворете пощата");
   });
 
   // spec: K2-1

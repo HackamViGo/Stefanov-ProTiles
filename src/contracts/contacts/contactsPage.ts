@@ -4,6 +4,7 @@
 
 import type { ContactFormLabels } from "./contactFormLabels";
 import type { ContactsHandoffAskCopy } from "./contactsHandoffAskCopy";
+import type { ContactsMailDialogCopy } from "./contactsMailDialogCopy";
 import type { ContactsHandoffCopy } from "./contactsHandoffCopy";
 import type { PageHeroViewModel } from "../site/pageHero";
 
@@ -11,6 +12,8 @@ import type { PageHeroViewModel } from "../site/pageHero";
 export type ContactsChannelsViewModel = {
   /** Public phone or null when unset. */
   phone: string | null;
+  /** Public inquiry mailbox or null when unset (K3-1). */
+  email: string | null;
   /** ContactButton label for kind call. */
   callButtonLabel: string;
 };
@@ -31,4 +34,6 @@ export type ContactsPageViewModel = {
   handoffCopy: ContactsHandoffCopy;
   /** Dialog copy when a saved calculation exists but the mark is missing (K4-1). */
   handoffAsk: ContactsHandoffAskCopy;
+  /** Permission dialog copy shown before the inquiry mail opens (K3-1). */
+  mailDialog: ContactsMailDialogCopy;
 };

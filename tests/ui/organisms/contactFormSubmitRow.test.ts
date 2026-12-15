@@ -15,6 +15,7 @@ function renderContactFormMarkup(
     createElement(ContactForm, {
       serviceCategories: contactsJsonFixture.serviceCategories,
       labels: contactsJsonFixture.form,
+      mail: { email: null, copy: contactsJsonFixture.mailDialog },
       ...extra,
     }),
   );
@@ -93,5 +94,20 @@ describe("ContactForm submit row", () => {
       },
     });
     expect(html).toContain("Направете бърза калкулация");
+  });
+});
+
+describe("ContactForm mail dialog", () => {
+  // spec: K3-1
+  it("renders the mail permission dialog with the bold no-storage line", () => {
+    const html = renderContactFormMarkup({});
+    const copy = contactsJsonFixture.mailDialog;
+    expect(html).toContain(copy.titleBg);
+    expect(html).toContain(copy.confirmLabelBg);
+    expect(html).toContain(copy.cancelLabelBg);
+    expect(html).toContain(`<strong>${copy.strongNoteBg}</strong>`);
+    expect(indexAfter(html, copy.cancelLabelBg)).toBeLessThan(
+      indexAfter(html, copy.strongNoteBg),
+    );
   });
 });

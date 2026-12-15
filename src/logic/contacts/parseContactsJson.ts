@@ -10,6 +10,8 @@ import type { ContactsHandoffAskCopy } from "../../contracts/contacts/contactsHa
 import type { ContactsHandoffCopy } from "../../contracts/contacts/contactsHandoffCopy";
 import { assertNonEmptyString } from "../site/assertContentStrings";
 import { assertIsJsonRecord } from "../../contracts/shared/assertJsonRecord";
+import type { ContactsMailDialogCopy } from "../../contracts/contacts/contactsMailDialogCopy";
+import { parseContactsMailDialogCopy } from "./parseContactsMailDialogCopy";
 import { parseContactsHandoffAskCopy } from "./parseContactsHandoffAskCopy";
 import { parseContactsHandoffCopy } from "./parseContactsHandoffCopy";
 
@@ -75,6 +77,7 @@ export function parseContactsJson(raw: unknown): {
   form: ContactsPageViewModel["form"];
   handoffCopy: ContactsHandoffCopy;
   handoffAsk: ContactsHandoffAskCopy;
+  mailDialog: ContactsMailDialogCopy;
 } {
   assertIsJsonRecord(raw, "contacts.json");
   const root = raw;
@@ -96,5 +99,6 @@ export function parseContactsJson(raw: unknown): {
     form: parseFormCopy(root["form"]),
     handoffCopy: parseContactsHandoffCopy(root["handoff"]),
     handoffAsk: parseContactsHandoffAskCopy(root["handoffAsk"]),
+    mailDialog: parseContactsMailDialogCopy(root["mailDialog"]),
   };
 }

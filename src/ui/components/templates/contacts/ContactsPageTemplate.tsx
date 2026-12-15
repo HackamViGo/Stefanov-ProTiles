@@ -54,6 +54,7 @@ export function ContactsPageTemplate(
       {...(handoff.prefill !== undefined
         ? { serviceHintBg: props.handoffCopy.serviceHintBg }
         : {})}
+      mail={{ email: props.channels.email, copy: props.mailDialog }}
       quickEstimate={{
         href: "/calculator",
         label: props.quickEstimateLabelBg,
