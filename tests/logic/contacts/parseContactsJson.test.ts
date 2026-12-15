@@ -24,6 +24,18 @@ describe("parseContactsJson", () => {
     const parsed = parseContactsJson(loadContactsJson());
     expect(parsed.handoffAsk.showLabelBg).toBe("Покажете я");
     expect(parsed.handoffAsk.skipLabelBg).toBe("Без нея");
+    expect(parsed.handoffAsk.noteBg).toBe(
+      "За Ваше удобство запазваме последната Ви калкулация за срок от 30 дни. Тя се съхранява единствено във Вашия браузър, а не на наши сървъри. Информацията достига до нас само ако изпратите запитване по имейл или ни се обадите по телефона.",
+    );
+  });
+
+  // spec: K4-1
+  it("throws when the handoffAsk note is missing", () => {
+    const raw = structuredClone(loadContactsJson()) as {
+      handoffAsk: Record<string, unknown>;
+    };
+    delete raw.handoffAsk["noteBg"];
+    expect(() => parseContactsJson(raw)).toThrow(/handoffAsk\.noteBg/);
   });
 
   // spec: K5-3

@@ -7,6 +7,7 @@ import {
   useLayoutEffect,
   useRef,
   type ReactElement,
+  type ReactNode,
   type SyntheticEvent,
 } from "react";
 import { Button } from "../atoms/Button";
@@ -25,6 +26,7 @@ export function DecisionDialog(props: {
   onConfirm: () => void;
   onCancel: () => void;
   onDismiss?: () => void;
+  footer?: ReactNode;
 }): ReactElement {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -71,6 +73,7 @@ export function DecisionDialog(props: {
             {props.cancelLabel}
           </Button>
         </div>
+        {props.footer}
       </div>
     </dialog>
   );

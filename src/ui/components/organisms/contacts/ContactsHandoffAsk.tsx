@@ -28,6 +28,7 @@ export function ContactsHandoffAsk(props: {
       onConfirm={props.onShow}
       onCancel={props.onSkip}
       onDismiss={props.onSkip}
+      footer={<p className="calculator-prompt__note">{props.copy.noteBg}</p>}
     />
   );
 }

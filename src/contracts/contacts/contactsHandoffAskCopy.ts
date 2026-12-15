@@ -12,4 +12,6 @@ export type ContactsHandoffAskCopy = {
   showLabelBg: string;
   /** Cancel button: continue with the plain page. */
   skipLabelBg: string;
+  /** Small muted note under the buttons: where the calculation is kept. */
+  noteBg: string;
 };

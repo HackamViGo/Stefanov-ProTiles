@@ -244,7 +244,9 @@ test.describe("contacts hand-off dialog", () => {
       dialog.getByText("Да покажем ли запазената калкулация?"),
     ).toBeVisible();
     await expect(
-      dialog.getByText("Имате запазена калкулация. Пазим я 30 дни."),
+      dialog.getByText(
+        "Желаете ли да довършите калкулацията, която направихте по-рано?",
+      ),
     ).toBeVisible();
     await dialog.getByRole("button", { name: "Покажете я" }).click();
     await expect(page.locator(".calculator-summary--embedded")).toBeVisible();

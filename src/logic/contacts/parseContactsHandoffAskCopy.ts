@@ -28,10 +28,12 @@ export function parseContactsHandoffAskCopy(
     root["skipLabelBg"],
     "contacts.json handoffAsk.skipLabelBg",
   );
+  assertNonEmptyString(root["noteBg"], "contacts.json handoffAsk.noteBg");
   return {
     titleBg: root["titleBg"],
     bodyBg: root["bodyBg"],
     showLabelBg: root["showLabelBg"],
     skipLabelBg: root["skipLabelBg"],
+    noteBg: root["noteBg"],
   };
 }

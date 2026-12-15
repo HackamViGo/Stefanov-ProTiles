@@ -80,11 +80,14 @@ defined in `SPEC.md` (`C9.2-3`).
   The mark is exactly `?from=calculator` and nothing else (set only by The
   Hook; any other query is no mark). With a valid value and the mark the
   board shows (K4-2 to K4-5), with no dialog. With a valid value and no mark a
-  dialog asks „Да покажем ли запазената калкулация?“ (body „Имате запазена
-  калкулация. Пазим я 30 дни.“): „Покажете я“ works as the mark, „Без нея“
+  dialog asks „Да покажем ли запазената калкулация?“ (body „Желаете ли да
+  довършите калкулацията, която направихте по-рано?“): „Покажете я“ works as the mark, „Без нея“
   shows the plain page and deletes nothing. The answer is not stored, so a
   reload asks again. The dialog copy is the `handoffAsk` block in
-  `contacts.json`.
+  `contacts.json`. Under the buttons a small muted note (`noteBg`) says that
+  the last calculation is kept for 30 days, only in the visitor's browser and
+  not on our servers, and that the information reaches us only through an
+  email inquiry or a phone call.
 - `K4-2` With a valid hand-off the message field is prefilled with the
   summary text (lines and total) and the service select is preselected from
   `service`. The visitor can edit both.
