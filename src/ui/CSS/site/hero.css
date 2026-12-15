@@ -44,7 +44,8 @@
   animation: hero-rise 0.6s ease-out both;
 }
 
-.hero h1 em {
+.hero h1 em,
+.section-heading__brand em {
   font-style: italic;
   color: var(--color-accent);
   -webkit-text-fill-color: transparent;
@@ -60,6 +61,9 @@
   background-repeat: no-repeat;
   -webkit-background-clip: text, border-box;
   background-clip: text, border-box;
+}
+
+.hero h1 em {
   animation: hero-underline 0.8s ease-out 0.5s both;
 }
 

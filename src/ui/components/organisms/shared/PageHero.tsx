@@ -15,6 +15,7 @@ import { SectionHeading } from "../../molecules/SectionHeading";
 export function PageHero(props: {
   eyebrow?: string;
   title: string;
+  brand?: string;
   children?: ReactNode;
 }): ReactElement {
   return (
@@ -23,6 +24,7 @@ export function PageHero(props: {
         <SectionHeading
           level={1}
           {...(props.eyebrow === undefined ? {} : { eyebrow: props.eyebrow })}
+          {...(props.brand === undefined ? {} : { brand: props.brand })}
           title={props.title}
         >
           {props.children ?? null}

@@ -10,4 +10,6 @@ export type PageHeroViewModel = {
   title: string;
   /** Supporting paragraph under the title. */
   lead: string;
+  /** Optional gold italic brand line above the title text. */
+  brand?: string;
 };

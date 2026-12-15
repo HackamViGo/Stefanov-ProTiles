@@ -33,4 +33,21 @@ describe("PageHero viewport", () => {
     expect(html).toContain("Eyebrow stays in the DOM");
     expect(html).toContain("Lead copy stays in the DOM");
   });
+
+  // spec: C3-7
+  it("renders the brand line as em inside the h1 before the title", () => {
+    const html = renderToStaticMarkup(
+      createElement(PageHero, { title: "Branch title", brand: "Brand" }),
+    );
+    expect(html).toMatch(/<h1[^>]*>.*<em>Brand<\/em>.*Branch title.*<\/h1>/);
+  });
+
+  // spec: C3-7
+  it("renders no em when brand is absent", () => {
+    const html = renderToStaticMarkup(
+      createElement(PageHero, { title: "Branch title" }),
+    );
+    expect(html).not.toContain("<em>");
+    expect(html).not.toContain("section-heading__brand");
+  });
 });

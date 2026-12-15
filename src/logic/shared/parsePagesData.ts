@@ -12,6 +12,7 @@ type PageHeroCopy = {
   eyebrow: string;
   title: string;
   lead: string;
+  brand?: string;
   emptyMessage?: string;
 };
 
@@ -38,6 +39,10 @@ export function parsePageHeroBlock(raw: unknown, path: string): PageHeroCopy {
     "title",
     "lead",
   ] as const);
+  if (record["brand"] !== undefined) {
+    assertNonEmptyString(record["brand"], `${path}.brand`);
+    hero.brand = record["brand"];
+  }
   if (record["emptyMessage"] !== undefined) {
     assertNonEmptyString(record["emptyMessage"], `${path}.emptyMessage`);
     hero.emptyMessage = record["emptyMessage"];
