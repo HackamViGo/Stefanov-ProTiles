@@ -67,6 +67,20 @@ function parseSeconds(raw: unknown, path: string): number {
   return raw;
 }
 
+function parseCropHeight(
+  raw: unknown,
+  path: string,
+  frameHeight: number,
+): number {
+  const value = parsePositiveInt(raw, path);
+  if (value > frameHeight) {
+    throw new Error(
+      `${path} must be at most frameHeight ${String(frameHeight)}, found ${String(value)}`,
+    );
+  }
+  return value;
+}
+
 /**
  * Parses a scroll-reveal manifest.
  *
@@ -97,6 +111,13 @@ export function parseServiceDetailReveal(
     finalAlt: record["finalAlt"],
     layers: parseLayers(record["layers"], `${path}.layers`),
   };
+  if (record["cropHeight"] !== undefined) {
+    reveal.cropHeight = parseCropHeight(
+      record["cropHeight"],
+      `${path}.cropHeight`,
+      reveal.frameHeight,
+    );
+  }
   if (record["phoneAutoplaySeconds"] !== undefined) {
     reveal.phoneAutoplaySeconds = parseSeconds(
       record["phoneAutoplaySeconds"],

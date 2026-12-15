@@ -23,7 +23,20 @@ function frameStyle(reveal: ServiceDetailReveal): CSSProperties {
     "--reveal-frame-w": String(reveal.frameWidth),
     "--reveal-frame-h": String(reveal.frameHeight),
     "--service-reveal-scroll-screens": String(reveal.scrollScreens),
+    ...(reveal.cropHeight === undefined
+      ? {}
+      : { "--reveal-crop-h": String(reveal.cropHeight) }),
   } as CSSProperties;
+}
+
+function revealClassName(reveal: ServiceDetailReveal): string {
+  return [
+    "service-reveal service-reveal--story-aside",
+    ...(reveal.cropHeight === undefined ? [] : ["service-reveal--cropped"]),
+    ...(reveal.phoneAutoplaySeconds === undefined
+      ? []
+      : ["service-reveal--autoplay"]),
+  ].join(" ");
 }
 
 type RevealFinalCrossfadeProps = {
@@ -80,7 +93,7 @@ export function ServiceRevealAnimation(
   return (
     <section
       ref={trackRef}
-      className="service-reveal service-reveal--story-aside"
+      className={revealClassName(reveal)}
       aria-label="Tiling animation"
       style={frameStyle(reveal)}
     >

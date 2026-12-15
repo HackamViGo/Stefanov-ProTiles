@@ -117,3 +117,21 @@ describe("parseServiceDetailReveal", () => {
     }
   });
 });
+
+describe("parseServiceDetailReveal cropHeight", () => {
+  // design: service-pages — Exterior
+  it("accepts a crop no taller than the frame", () => {
+    const model = parseServiceDetailReveal(
+      revealFixture({ cropHeight: 1600 }),
+      PATH,
+    );
+    expect(model.cropHeight).toBe(1600);
+  });
+
+  // design: service-pages — Exterior
+  it("rejects a crop taller than the frame", () => {
+    expect(() =>
+      parseServiceDetailReveal(revealFixture({ cropHeight: 2061 }), PATH),
+    ).toThrow(/cropHeight must be at most frameHeight 2060, found 2061/);
+  });
+});

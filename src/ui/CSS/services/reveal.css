@@ -53,6 +53,25 @@
   transform: translateY(-70%);
 }
 
+/* A reveal with its own crop keeps that shape: a short screen narrows the frame
+   instead of cutting more. Its layers drop onto the floor, so their boxes must
+   not clip them. */
+.service-reveal--cropped .service-reveal__frame {
+  justify-self: center;
+  width: min(
+    100%,
+    (100svh - var(--header-height)) * var(--reveal-frame-w) /
+      var(--reveal-crop-h)
+  );
+  max-height: none;
+  aspect-ratio: var(--reveal-frame-w) / var(--reveal-crop-h);
+}
+
+.service-reveal--cropped .service-reveal__stage {
+  top: 0;
+  transform: none;
+}
+
 .service-reveal__base,
 .service-reveal__final,
 .service-reveal__final-static,
@@ -84,9 +103,25 @@
   overflow: hidden;
 }
 
+.service-reveal--cropped .service-reveal__layer {
+  overflow: visible;
+}
+
 .service-reveal__layer-motion {
   width: 100%;
   height: 100%;
+}
+
+/* A phone run plays by itself: no scroll stretch, the text follows at once. */
+@media (width < 900px) {
+  .service-reveal--autoplay .service-reveal__track {
+    height: auto;
+  }
+
+  .service-reveal--autoplay .service-reveal__sticky {
+    position: static;
+    height: auto;
+  }
 }
 
 /* The frame stays pinned only while the text scrolls: its bottom meets the

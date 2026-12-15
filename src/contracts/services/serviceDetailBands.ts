@@ -36,6 +36,8 @@ export type ServiceDetailReveal = {
   finalAlt: string;
   /** Layers in laying order. */
   layers: ServiceDetailRevealLayer[];
+  /** Frame pixels shown, from the top down; absent means the stage-crop default. */
+  cropHeight?: number;
   /** Seconds for the phone autoplay run; absent means phone scrolls too. */
   phoneAutoplaySeconds?: number;
 };

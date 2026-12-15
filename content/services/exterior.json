@@ -9,11 +9,9 @@
       "sectionIndexes": [0],
       "visualSide": "end",
       "visual": {
-        "kind": "image",
-        "shape": "landscape",
+        "kind": "reveal",
         "phoneAfterSectionIndex": -1,
-        "src": "/media/services/exterior/decking.avif",
-        "alt": "Декинг на тераса — плочки, положени слой по слой."
+        "revealRef": "exterior-deck"
       }
     },
     {
@@ -23,8 +21,8 @@
         "kind": "image",
         "shape": "portrait",
         "phoneAfterSectionIndex": 0,
-        "src": "/media/services/exterior/exterior-terrace-stone.avif",
-        "alt": "Тераса с естествен камък и каменна облицовка."
+        "src": "/media/services/exterior/terrace-stone.avif",
+        "alt": "Двор с пътека от естествен камък покрай къщата и мушкато в саксии."
       }
     }
   ],
