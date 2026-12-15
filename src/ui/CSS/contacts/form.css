@@ -78,6 +78,15 @@
   }
 }
 
+/* Desktop: the submit button and both pills share one row. */
+@media (width >= 1024px) {
+  .contact-form__submit-row {
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: flex-start;
+  }
+}
+
 /* Call pill and quick-calc pill: one row, centered under the submit button
    with equal free space on both sides. When the row is too narrow for both
    at full size the call pill collapses to the round handset (K2-6). */
@@ -89,6 +98,15 @@
   gap: 0.75rem;
   width: 100%;
   container-type: inline-size;
+}
+
+/* On desktop the pills sit beside the submit button and always have room, so
+   the row sizes to its content and needs no container query. */
+@media (width >= 1024px) {
+  .contact-form__alt-row {
+    width: auto;
+    container-type: normal;
+  }
 }
 
 /* The number bubble sits in the flow under the call pill, so it never covers

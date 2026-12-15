@@ -10,14 +10,18 @@ import { planWideRun, type WideRun } from "./revealRun";
 function measure(
   track: HTMLElement,
   timing: ServiceDetailRevealWideRun | undefined,
-): WideRun {
+): WideRun | undefined {
   const frame = track.querySelector<HTMLElement>(".service-reveal__frame");
   const sticky = track.querySelector<HTMLElement>(".service-reveal__sticky");
   if (frame === null || sticky === null) {
     throw new Error("reveal run: the track has no frame or sticky element");
   }
   const box = track.getBoundingClientRect();
-  const headerHeight = Number.parseFloat(getComputedStyle(sticky).top);
+  const style = getComputedStyle(sticky);
+  // While the window crosses a breakpoint the CSS can unpin the element before
+  // React turns this hook off: there is no desktop run to plan then.
+  if (style.position !== "sticky") return undefined;
+  const headerHeight = Number.parseFloat(style.top);
   if (!Number.isFinite(headerHeight)) {
     throw new Error("reveal run: the sticky element has no pixel top");
   }
@@ -56,7 +60,8 @@ export function useWideRun(
       throw new Error("reveal run: the track element is not mounted");
     }
     const update = (): void => {
-      setRun(measure(track, timing));
+      const next = measure(track, timing);
+      if (next !== undefined) setRun(next);
     };
     // The observer reports once on `observe`, which takes the first measurement.
     const observer = new ResizeObserver(update);
