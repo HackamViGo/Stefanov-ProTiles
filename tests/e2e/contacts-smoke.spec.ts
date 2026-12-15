@@ -3,7 +3,7 @@
 // /contacts uses force-dynamic so NEXT_PUBLIC_* are read at request time; export
 // NEXT_PUBLIC_CONTACT_PHONE for next start when exercising call actions (issue #92).
 
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { attachConsoleErrorCollector } from "./attachConsoleErrorCollector";
 import {
@@ -40,6 +40,43 @@ async function seedHandoff(page: Page): Promise<void> {
       value: JSON.stringify(seededHandoffPayload),
     },
   );
+}
+
+async function expectSummaryBarLayout(
+  bar: Locator,
+  toggle: Locator,
+): Promise<void> {
+  const label = bar.locator(".calculator-summary-bar__total-label");
+  const price = bar.locator(".calculator-summary-bar__total");
+  const [barBox, labelBox, priceBox, toggleBox] = await Promise.all([
+    bar.boundingBox(),
+    label.boundingBox(),
+    price.boundingBox(),
+    toggle.boundingBox(),
+  ]);
+  if (
+    barBox === null ||
+    labelBox === null ||
+    priceBox === null ||
+    toggleBox === null
+  ) {
+    throw new Error("summary bar parts have no box at 375px on /contacts");
+  }
+  // the label is one line; the price is big and centered under the label text
+  expect(labelBox.height).toBeLessThan(26);
+  expect(
+    await price.evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
+  ).toBeGreaterThanOrEqual(28);
+  expect(
+    Math.abs(
+      priceBox.x + priceBox.width / 2 - (labelBox.x + labelBox.width / 2),
+    ),
+  ).toBeLessThan(2);
+  // the button stays inside the bar and is small
+  expect(toggleBox.x + toggleBox.width).toBeLessThanOrEqual(
+    barBox.x + barBox.width,
+  );
+  expect(toggleBox.height).toBeLessThan(44);
 }
 
 function isIgnoredSubmitSideEffectRequest(
@@ -186,6 +223,7 @@ test.describe("contacts calculator hand-off seeded", () => {
       bar.getByText("Ориентировъчна цена", { exact: true }),
     ).toBeVisible();
     await expect(boardLine).not.toBeVisible();
+    await expectSummaryBarLayout(bar, toggle);
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await expect(toggle).toHaveText("Вижте детайлите");

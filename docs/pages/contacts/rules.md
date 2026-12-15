@@ -115,7 +115,11 @@ defined in `SPEC.md` (`C9.2-3`).
 - `K4-4` On desktop the board sits to the right of the form. On mobile it sits above
   the form, collapsed into a bar with the look of the calculator's mobile
   step bar (as `OfferBar` on `main`: same band, same button style): the
-  total on the left, the button „Вижте детайлите“ on the right. A click opens
+  total on the left, the button „Вижте детайлите“ on the right. The label
+  „Ориентировъчна цена“ is on one line, the price below it is 30 px gold serif
+  and centered under the label text, the block fills the bar's height with
+  padding on both sides; the button is small (13 px or less). These sizes
+  apply to this bar only, not to the calculator's own bar. A click opens
   the full board below the bar as an accordion; a second click closes it,
   and the button's chevron turns. The bar is not sticky and does not scroll
   the page.
