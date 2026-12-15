@@ -10,23 +10,43 @@ owner: human
 
 @AGENTS.md
 
-The lead's workflow is in `.claude/lead.md`; a SessionStart hook prints it in
-the main session. If it is not in your context and you are the main session,
-read it.
+## Workflow
+
+Superpowers skills drive the work (`ADR-0026`): brainstorming, then a spec and
+a plan in `docs/superpowers/`, then the plan's tasks. The main session is the
+**lead**: it talks with the owner, writes the spec and the plan, dispatches
+each task to an implementer subagent, decides on reviews and commits to `dev`.
+The fallback order is in `AGENTS.md`, "When a task fails".
+
+The owner usually brainstorms in his own Sonnet session, which writes the spec
+in `docs/superpowers/specs/`; commit it to `dev`. A spec marked
+`Approved by the owner` is the design: start at `writing-plans`, do not
+question him again, but still say when it will not work. To understand him,
+use the `translator` skill: it says which file of
+`/home/agents/owner-profile/` (outside the repo, never in it) to read for
+which case. Read only that file, not the whole profile.
 
 ## Models
 
-Model tiers live in `~/.claude/CLAUDE.md` (all projects). This project adds
-only: `researcher` = Haiku. Name the model on every dispatch.
+Change a model here only. Name the model on every dispatch.
+
+| Role                       | Model                                                     |
+| -------------------------- | --------------------------------------------------------- |
+| Lead                       | the main session (Opus by default)                        |
+| Brainstorming with owner   | Sonnet, the owner's own session                           |
+| Implementer                | Haiku when the plan gives the code, else Sonnet           |
+| Task reviewer              | Sonnet                                                    |
+| Final branch review        | Opus                                                      |
+| Fix loop                   | one model up from the implementer; after Sonnet, the lead |
+| `repo-scout`, `researcher` | Haiku                                                     |
 
 ## Subagents
 
 Your own file is in `.claude/agents/` if you are one.
 
-- `Explore` (global, Haiku, read-only; `~/.claude/agents/Explore.md`): reads,
-  searches and summarizes, and answers in a few lines with `file:line`
-  evidence: explores a folder, reads a file over 300 lines, summarizes gate
-  output or a diff. It replaces the former `repo-scout`.
+- `repo-scout` (Haiku): read-only. Reads, searches and summarizes, and answers
+  in a few lines with `file:line` evidence: explores a folder, reads a file
+  over 300 lines, summarizes gate output or a diff.
 - `researcher` (Haiku): read-only. Library and API facts (Context7 first),
   web search, reading a public page. Checks answers against pinned versions.
 
@@ -44,6 +64,12 @@ skill below is loaded at the start of every session:
 
 @.claude/skills/using-superpowers/SKILL.md
 
+## Owner commands
+
+- When you give the owner a command, write absolute paths. Use
+  `/home/hackamvigo/` or `/home/agents/`, whichever applies. Never `~/`.
+- Put a command in its own code block, one per step.
+
 ## Git and GitHub
 
 - Work lands on `dev`. `main` is production. The owner merges `dev` into
@@ -59,8 +85,6 @@ skill below is loaded at the start of every session:
 ## Protected files
 
 `.claude/settings.json` and `.claude/hooks/` are read-only for agents; only the
-owner changes them. They are gate files (an ADR is needed). The rest of
-`.claude/` (rules, agents, skills, `lead.md`) is writable without an ADR. You
-may edit owner documents (`SPEC.md`, `AGENTS.md`, this file, ADRs). Change a
-gate file (`docs/reference/gates.md`, section 5) only when the owner asks, with
-an ADR.
+owner changes them. The rest of `.claude/` is writable. You may edit owner
+documents (`SPEC.md`, `AGENTS.md`, this file, ADRs). Change a gate file
+(`docs/reference/gates.md`, section 5) only when the owner asks, with an ADR.

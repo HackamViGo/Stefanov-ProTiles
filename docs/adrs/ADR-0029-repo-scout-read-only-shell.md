@@ -2,9 +2,9 @@
 kind: decision
 id: ADR-0029
 title: "repo-scout may run read-only shell commands"
-status: deprecated
+status: active
 created: 2026-12-11
-updated: 2026-12-14
+updated: 2026-12-11
 owner: human
 ---
 
@@ -32,6 +32,3 @@ hook, is deleted so only the project agent exists.
 Scouts answer folder and search questions themselves. A new read-only command
 is added to the hook's list with this ADR updated; a command that can write
 never is.
-
-Superseded by ADR-0036 on 2026-12-14: the global `Explore` agent replaces
-`repo-scout`.
