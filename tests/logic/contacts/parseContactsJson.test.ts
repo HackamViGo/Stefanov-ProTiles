@@ -19,6 +19,13 @@ describe("parseContactsJson", () => {
     expect(parsed.handoffCopy.steps.length).toBeGreaterThan(0);
   });
 
+  // spec: K4-1
+  it("parses the handoffAsk dialog copy", () => {
+    const parsed = parseContactsJson(loadContactsJson());
+    expect(parsed.handoffAsk.showLabelBg).toBe("Покажете я");
+    expect(parsed.handoffAsk.skipLabelBg).toBe("Без нея");
+  });
+
   // spec: K5-3
   it("keeps approved handoff hero lead and total label from contacts.json", () => {
     const parsed = parseContactsJson(loadContactsJson());

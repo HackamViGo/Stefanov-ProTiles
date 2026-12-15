@@ -134,7 +134,7 @@ test.describe("contacts calculator hand-off seeded", () => {
   }) => {
     await seedHandoff(page);
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto("/contacts");
+    await page.goto("/contacts?from=calculator");
     await expect(
       page.getByRole("heading", {
         level: 1,
@@ -164,7 +164,7 @@ test.describe("contacts calculator hand-off seeded", () => {
   }) => {
     await seedHandoff(page);
     await page.setViewportSize({ width: 375, height: 667 });
-    await page.goto("/contacts");
+    await page.goto("/contacts?from=calculator");
     const bar = page.locator(".calculator-summary-bar");
     const embedded = page.locator(".calculator-summary--embedded");
     const toggle = page.getByRole("button", {
@@ -196,7 +196,7 @@ test.describe("contacts desktop hand-off layout", () => {
   }) => {
     await seedHandoff(page);
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto("/contacts");
+    await page.goto("/contacts?from=calculator");
     const form = await page.locator(".contact-layout__form").boundingBox();
     const board = await page.locator(".contact-layout__board").boundingBox();
     if (form === null || board === null) {
@@ -222,12 +222,63 @@ test.describe("contacts calculator hand-off full flow", () => {
     await page
       .getByRole("button", { name: "Изпрати запитване с тази калкулация" })
       .click();
-    await expect(page).toHaveURL(/\/contacts$/);
+    await expect(page).toHaveURL(/\/contacts\?from=calculator$/);
     await expect(page.locator('[data-handoff-state="loaded"]')).toBeVisible();
     const board = page.locator(".calculator-summary--embedded");
     await expect(board.locator(".calculator-summary__total-value")).toHaveText(
       finalTotal.trim(),
     );
+  });
+});
+
+test.describe("contacts hand-off dialog", () => {
+  // spec: K4-1
+  test("direct visit with a saved calculation asks; Show opens the board", async ({
+    page,
+  }) => {
+    await seedHandoff(page);
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto("/contacts");
+    const dialog = page.getByRole("dialog");
+    await expect(
+      dialog.getByText("Да покажем ли запазената калкулация?"),
+    ).toBeVisible();
+    await expect(
+      dialog.getByText("Имате запазена калкулация. Пазим я 30 дни."),
+    ).toBeVisible();
+    await dialog.getByRole("button", { name: "Покажете я" }).click();
+    await expect(page.locator(".calculator-summary--embedded")).toBeVisible();
+    await expect(page.locator("#contact-message")).toHaveValue(/от 1250 €/);
+  });
+
+  // spec: K4-1
+  test("Skip shows the plain page, keeps the payload and asks again on reload", async ({
+    page,
+  }) => {
+    await seedHandoff(page);
+    await page.goto("/contacts");
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: "Без нея" })
+      .click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.locator(".calculator-summary--embedded")).toHaveCount(0);
+    await expect(page.locator("#contact-message")).toHaveValue("");
+    expect(
+      await page.evaluate(() => window.localStorage.getItem("calc:handoff")),
+    ).not.toBeNull();
+    await page.reload();
+    await expect(
+      page.getByText("Да покажем ли запазената калкулация?"),
+    ).toBeVisible();
+  });
+
+  // spec: K4-1
+  test("the mark shows the board with no dialog", async ({ page }) => {
+    await seedHandoff(page);
+    await page.goto("/contacts?from=calculator");
+    await expect(page.locator(".calculator-summary--embedded")).toBeVisible();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 });
 

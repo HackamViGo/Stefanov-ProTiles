@@ -51,5 +51,11 @@ export const contactsJsonFixture = {
     requiredError: "Попълнете задължителните полета.",
     consentError: "Моля, потвърдете съгласието за обработка на данни.",
   },
+  handoffAsk: {
+    titleBg: "Да покажем ли запазената калкулация?",
+    bodyBg: "Имате запазена калкулация. Пазим я 30 дни.",
+    showLabelBg: "Покажете я",
+    skipLabelBg: "Без нея",
+  },
   handoff: contactsHandoffFixture,
 };

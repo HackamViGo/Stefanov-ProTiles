@@ -260,7 +260,7 @@ test.describe("calculator bathroom hand-off", () => {
     await page
       .getByRole("button", { name: "Изпрати запитване с тази калкулация" })
       .click();
-    await expect(page).toHaveURL(/\/contacts$/);
+    await expect(page).toHaveURL(/\/contacts\?from=calculator$/);
     expect(await readHandoffKey(page)).not.toBeNull();
   });
 
@@ -270,7 +270,7 @@ test.describe("calculator bathroom hand-off", () => {
     await page
       .getByRole("button", { name: "Изпрати запитване с тази калкулация" })
       .click();
-    await expect(page).toHaveURL(/\/contacts$/);
+    await expect(page).toHaveURL(/\/contacts\?from=calculator$/);
     expect(await readHandoffKey(page)).not.toBeNull();
     await page.goBack();
     await page.getByRole("button", { name: "Нова калкулация" }).click();
@@ -284,7 +284,7 @@ test.describe("calculator bathroom hand-off", () => {
     await page
       .getByRole("button", { name: "Изпрати запитване с тази калкулация" })
       .click();
-    await expect(page).toHaveURL(/\/contacts$/);
+    await expect(page).toHaveURL(/\/contacts\?from=calculator$/);
   });
 });
 

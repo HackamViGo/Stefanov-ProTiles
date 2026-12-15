@@ -402,7 +402,8 @@ catalog data but share one badge, „след оглед“. Its short form
   strings the board header needs. It holds no raw answers and no personal
   data. A payload of an older shape is invalid (`K4-1`).
 - `C9.2-4` The payload is written to `calc:handoff`, then the page opens
-  `<contacts>`.
+  `<contacts>` with the mark `?from=calculator`. Only The Hook sets the mark;
+  without it `<contacts>` asks before showing the payload (`K4-1`).
 
 ### 9.3 Deep links (later, after the calculator)
 

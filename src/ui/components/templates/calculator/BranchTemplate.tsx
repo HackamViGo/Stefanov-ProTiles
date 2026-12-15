@@ -54,7 +54,7 @@ export function BranchTemplate(props: BranchPageModel): ReactElement {
       router.push("/calculator");
     },
     navigateToContacts: () => {
-      router.push("/contacts");
+      router.push("/contacts?from=calculator");
     },
   });
   const onStep = screen === "step";

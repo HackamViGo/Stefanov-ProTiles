@@ -58,9 +58,17 @@ defined in `SPEC.md` (`C9.2-3`).
 
 ## 4. Hand-off from the calculator
 
-- `K4-1` After mount the page reads `calc:handoff`. It uses the stored value
-  only when it exists, is fresh (30 days from `savedAt`) and has a valid shape.
-  Otherwise it renders the plain page and shows no error.
+- `K4-1` After mount the page reads `calc:handoff` and the address. It uses
+  the stored value only when it exists, is fresh (30 days from `savedAt`) and
+  has a valid shape; otherwise it renders the plain page and shows no error.
+  The mark is exactly `?from=calculator` and nothing else (set only by The
+  Hook; any other query is no mark). With a valid value and the mark the
+  board shows (K4-2 to K4-5), with no dialog. With a valid value and no mark a
+  dialog asks „Да покажем ли запазената калкулация?“ (body „Имате запазена
+  калкулация. Пазим я 30 дни.“): „Покажете я“ works as the mark, „Без нея“
+  shows the plain page and deletes nothing. The answer is not stored, so a
+  reload asks again. The dialog copy is the `handoffAsk` block in
+  `contacts.json`.
 - `K4-2` With a valid hand-off the message field is prefilled with the
   summary text (lines and total) and the service select is preselected from
   `service`. The visitor can edit both.

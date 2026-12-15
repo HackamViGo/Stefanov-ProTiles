@@ -3,6 +3,7 @@
  */
 
 import type { ContactFormLabels } from "./contactFormLabels";
+import type { ContactsHandoffAskCopy } from "./contactsHandoffAskCopy";
 import type { ContactsHandoffCopy } from "./contactsHandoffCopy";
 import type { PageHeroViewModel } from "../site/pageHero";
 
@@ -28,4 +29,6 @@ export type ContactsPageViewModel = {
   quickEstimateLabelBg: string;
   /** Hand-off copy block for client read path (K5-2). */
   handoffCopy: ContactsHandoffCopy;
+  /** Dialog copy when a saved calculation exists but the mark is missing (K4-1). */
+  handoffAsk: ContactsHandoffAskCopy;
 };

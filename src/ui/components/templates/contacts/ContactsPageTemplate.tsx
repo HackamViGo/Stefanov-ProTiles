@@ -8,6 +8,7 @@ import type { ContactsPageViewModel } from "@/contracts/contacts/contactsPage";
 import { buildHandoffSummaryBoardProps } from "@/contracts/handoff/handoffSummaryBoard";
 import { useContactsHandoffView } from "@/ui/hooks/contacts/useContactsHandoffView";
 import { SummaryBoard } from "../../organisms/calculator/SummaryBoard";
+import { ContactsHandoffAsk } from "../../organisms/contacts/ContactsHandoffAsk";
 import { ContactsPageLayout } from "../../organisms/contacts/ContactsPageLayout";
 import { ContactForm } from "../../organisms/contacts/ContactForm";
 import { PageHero } from "../../organisms/shared/PageHero";
@@ -75,6 +76,12 @@ export function ContactsPageTemplate(
         {...(handoff.handoffHydration !== undefined
           ? { handoffHydration: handoff.handoffHydration }
           : {})}
+      />
+      <ContactsHandoffAsk
+        open={handoff.state === "ask"}
+        copy={props.handoffAsk}
+        onShow={handoff.showSaved}
+        onSkip={handoff.skipSaved}
       />
     </>
   );
