@@ -85,7 +85,6 @@ skill below is loaded at the start of every session:
 
 ## Protected files
 
-Agents change `.claude/settings.json` and `.claude/hooks/` only when the owner
-asks. The rest of `.claude/` is writable. You may edit owner
-documents (`SPEC.md`, `AGENTS.md`, this file, ADRs). Change a gate file
-(`docs/reference/gates.md`, section 5) only when the owner asks, with an ADR.
+Gate files (`docs/reference/gates.md`, section 5) include all of `.claude/`.
+Change them only when the owner asks, with an ADR. You may edit owner
+documents (`SPEC.md`, `AGENTS.md`, this file, ADRs).

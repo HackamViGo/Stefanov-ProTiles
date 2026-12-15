@@ -44,6 +44,9 @@ skills-lock.json
 # Everything temporary 
 .tmp/
 
+# Superpowers workspace (ledgers, task briefs)
+.superpowers/
+
 # Owner`s planning folder
 .artefacts/
 
