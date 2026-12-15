@@ -31,7 +31,7 @@ function frameStyle(reveal: ServiceDetailReveal): CSSProperties {
 
 function revealClassName(reveal: ServiceDetailReveal): string {
   return [
-    "service-reveal service-reveal--story-aside",
+    "service-reveal",
     ...(reveal.cropHeight === undefined ? [] : ["service-reveal--cropped"]),
     ...(reveal.phoneAutoplaySeconds === undefined
       ? []

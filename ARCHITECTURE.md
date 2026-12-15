@@ -4,7 +4,7 @@ id: architecture
 title: "Architecture — Stefanov ProTiles"
 status: active
 created: 2026-11-04
-updated: 2026-12-08
+updated: 2026-12-15
 owner: human
 related:
   - DESIGN-SYSTEM.md
@@ -169,6 +169,12 @@ Public HTML is dynamically rendered so each response can carry a CSP nonce from
 Nine top-level folders under `content/` today: `site/`, `home/`, `services/`,
 `projects/`, `price-list/`, `about-us/`, `contacts/`, `privacy-policy/`,
 `calculator/`. Page-owned JSON under `content/<slug>/`.
+
+**`content/services/`:** `services.json` (the cards), one `<slug>.json` per
+detail page (copy, `cta`, `bands`), `service-actions.json` (the calculator
+button label; the other two end buttons reuse `content/site/navigation.json`)
+and the reveal manifests a band names by `revealRef` (`stairs-reveal.json`,
+`exterior-deck.json`).
 
 **Price catalog (sole source):** `content/site/list-of-prices.json` —
 `<price-list>`, every `<calculator>` branch, and every `SummaryBoard` line.

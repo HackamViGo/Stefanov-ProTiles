@@ -4,7 +4,7 @@ id: design-system
 title: "Design system — Stefanov ProTiles"
 status: active
 created: 2026-11-03
-updated: 2026-12-08
+updated: 2026-12-15
 owner: human
 related:
   - ARCHITECTURE.md
@@ -123,23 +123,27 @@ Import order in [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css) (today):
 
 1. `@import "tailwindcss"`
 2. `./tokens.css`
-3. `./site/base.css`
-4. `./site/brand.css`
-5. `./site/header.css`
-6. `./site/theme-menu.css`
-7. `./site/buttons.css`
-8. `./site/hero.css`
-9. `./site/sections.css`
-10. `./services/reveal.css`
-11. `./site/footer.css`
-12. `./atoms/status-badge.css`
-13. `./price-list/catalog.css`
-14. `./calculator/controls.css`
-15. `./calculator/layout.css`
-16. `./contacts/layout.css`
-17. `./contacts/form.css`
-18. `./contacts/contact-button.css`
-19. `./projects/gallery.css`
+3. `./icons/icons.css`
+4. `./site/base.css`
+5. `./site/brand.css`
+6. `./site/header.css`
+7. `./site/theme-menu.css`
+8. `./site/buttons.css`
+9. `./site/hero.css`
+10. `./site/sections.css`
+11. `./services/detail.css`
+12. `./home/projects-reviews.css`
+13. `./services/reveal.css`
+14. `./site/footer.css`
+15. `./atoms/status-badge.css`
+16. `./price-list/catalog.css`
+17. `./calculator/controls.css`
+18. `./calculator/layout.css`
+19. `./contacts/layout.css`
+20. `./contacts/form.css`
+21. `./contacts/handoff.css`
+22. `./contacts/contact-button.css`
+23. `./projects/gallery.css`
 
 `./site/pricing.css` and `./site/calculator.css` were removed in issues before
 `<price-list>`; catalog styling lives under `./price-list/`.
@@ -202,6 +206,7 @@ Detailed type scale and per-component sizes live in `sections.css`, `hero.css`,
 | **≤750px**             | Single-column site grids, footer stack, hero side note hidden                         |
 | **≤1023px**            | Mobile header row (☰, logo, handset, CTA) with fluid sizes; theme menu in the drawer |
 | **≥1024px**            | Desktop inline nav                                                                    |
+| **≥900px**             | Service pages: two-column band grid, end buttons in one row, reveal tied to the text  |
 | **≤1100px**            | Services grid drops to 2 columns (from 4)                                             |
 | **≥960px / 768px / …** | Contacts layout (`contacts/layout.css`)                                               |
 
@@ -293,12 +298,24 @@ Grouped by folder under `src/ui/components/organisms/`.
 
 ### `services/`
 
-| Component                    | Role                                |
-| ---------------------------- | ----------------------------------- |
-| **ServicesGrid**             | exists; grid of `ServiceCard` tiles |
-| **ServiceDetailClassicBody** | exists; classic service detail body |
-| **ServiceDetailZigzagBody**  | exists; zigzag service detail body  |
-| **ServiceRevealAnimation**   | exists; layer-reveal scroll effect  |
+| Component                  | Role                                                                                |
+| -------------------------- | ----------------------------------------------------------------------------------- |
+| **ServicesGrid**           | exists; grid of `ServiceCard` tiles                                                 |
+| **ServiceDetailBody**      | exists; intro, then sections and visuals on the band grid, one body for every page  |
+| **ServiceDetailEnding**    | exists; gold question, calculator, inspection and call buttons, one line under them |
+| **ServiceRevealAnimation** | exists; layer-by-layer reveal (stairs, decking), by scroll or as a timed run        |
+
+A page is a list of **bands** in `content/services/<slug>.json`: a run of
+sections and at most one visual (image, before/after compare or reveal). An
+image is `landscape` or `portrait`. `visualSide` picks the column from 900px;
+`phoneAfterSectionIndex` places the visual on a phone (`-1` after the intro,
+`-2` above it). Model and grid placement:
+`src/contracts/services/serviceDetailBands.ts`. Styles:
+`services/detail.css` and `services/reveal.css`.
+
+A reveal manifest may set `cropHeight` (frame pixels shown, from the top),
+`wideRun` (desktop scroll timing) and `phoneAutoplaySeconds` (the phone run
+starts by itself). With reduced motion only the final photo shows.
 
 ### `about-us/`
 
@@ -359,7 +376,7 @@ template. Function limits: `eslint.config.mjs` (no per-file cap).
 | **SiteShellTemplate**         | layout             | exists; header, main, footer         |
 | **HomePageTemplate**          | `/`                | exists; home organisms               |
 | **ServicesPageTemplate**      | `/services`        | exists; PageHero, ServicesGrid       |
-| **ServiceDetailPageTemplate** | `/services/[slug]` | exists; detail bodies                |
+| **ServiceDetailPageTemplate** | `/services/[slug]` | exists; PageHero, body, end block    |
 | **ProjectsPageTemplate**      | `/projects`        | exists; gallery or empty             |
 | **AboutUsPageTemplate**       | `/about-us`        | exists; PageHero, AboutUsStory       |
 | **PrivacyPolicyPageTemplate** | `/privacy-policy`  | exists; PageHero, ProseSection       |
@@ -388,6 +405,7 @@ Hook rules: [ARCHITECTURE.md](ARCHITECTURE.md) (`C2-3`).
 | **useMobileNavEdgeGesture**       | `src/ui/hooks/site/useMobileNavEdgeGesture.ts`           |
 | **useMobileNavPeekHint**          | `src/ui/hooks/site/useMobileNavPeekHint.ts`              |
 | **useScrollReveal**               | `src/ui/hooks/services/useScrollReveal.ts`               |
+| **useWideRun**                    | `src/ui/hooks/services/useWideRun.ts`                    |
 | **useBeforeAfterSlider**          | `src/ui/hooks/shared/useBeforeAfterSlider.ts`            |
 | **useProjectGalleryRoute**        | `src/ui/hooks/projects/useProjectGalleryRoute.ts`        |
 | **useProjectGalleryAccordion**    | `src/ui/hooks/projects/useProjectGalleryAccordion.ts`    |

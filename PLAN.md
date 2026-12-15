@@ -4,7 +4,7 @@ id: plan
 title: "Plan: what is left"
 status: active
 created: 2026-12-09
-updated: 2026-12-14
+updated: 2026-12-15
 owner: human
 ---
 
@@ -47,11 +47,10 @@ Status (owner, 2026-12-14): done.
 
 ## 3. Services
 
-Status (owner, 2026-12-14): a spec for an Opus session comes later.
+Status (2026-12-15): done.
 
 - mobile first
-- mobile version
-- desktop small fixes
+- service pages: done 2026-12-15 (`docs/superpowers/specs/2026-12-14-service-pages-design.md`)
 
 ## 4. Projects
 

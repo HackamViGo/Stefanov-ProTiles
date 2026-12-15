@@ -2,9 +2,9 @@
 kind: standard
 id: plan-2026-12-14-service-pages
 title: "Plan: service pages — end block, layouts, decking animation, cleanup"
-status: active
+status: done
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 owner: human
 ---
 

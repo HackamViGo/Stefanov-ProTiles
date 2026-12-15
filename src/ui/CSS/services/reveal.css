@@ -2,20 +2,14 @@
   position: relative;
   width: 100%;
   max-width: 100%;
-  background: var(--color-bg);
 }
 
 /* The reveal's grid child; phones read it before the text, by DOM order. */
 .service-detail__reveal {
   display: flex;
   flex-direction: column;
-  gap: clamp(1.75rem, 3.5vw, 2.5rem);
   min-width: 0;
   width: 100%;
-}
-
-.service-reveal--story-aside {
-  background: transparent;
 }
 
 .service-reveal__track {
