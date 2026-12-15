@@ -12,7 +12,6 @@ import { ContactsHandoffAsk } from "../../organisms/contacts/ContactsHandoffAsk"
 import { ContactsPageLayout } from "../../organisms/contacts/ContactsPageLayout";
 import { ContactForm } from "../../organisms/contacts/ContactForm";
 import { PageHero } from "../../organisms/shared/PageHero";
-import { Button } from "../../atoms/Button";
 
 /**
  * Arranges the contacts hero with the contact form.
@@ -38,31 +37,28 @@ export function ContactsPageTemplate(
     );
 
   const form = (
-    <>
-      <ContactForm
-        serviceCategories={props.serviceCategories}
-        labels={props.form}
-        callChannel={
-          props.channels.phone !== null
-            ? {
-                phone: props.channels.phone,
-                label: props.channels.callButtonLabel,
-              }
-            : null
-        }
-        {...(handoff.prefill !== undefined
-          ? { handoffPrefill: handoff.prefill }
-          : {})}
-        {...(handoff.prefill !== undefined
-          ? { serviceHintBg: props.handoffCopy.serviceHintBg }
-          : {})}
-      />
-      <p className="contact-form__quick-estimate">
-        <Button href="/calculator" variant="text">
-          {props.quickEstimateLabelBg}
-        </Button>
-      </p>
-    </>
+    <ContactForm
+      serviceCategories={props.serviceCategories}
+      labels={props.form}
+      callChannel={
+        props.channels.phone !== null
+          ? {
+              phone: props.channels.phone,
+              label: props.channels.callButtonLabel,
+            }
+          : null
+      }
+      {...(handoff.prefill !== undefined
+        ? { handoffPrefill: handoff.prefill }
+        : {})}
+      {...(handoff.prefill !== undefined
+        ? { serviceHintBg: props.handoffCopy.serviceHintBg }
+        : {})}
+      quickEstimate={{
+        href: "/calculator",
+        label: props.quickEstimateLabelBg,
+      }}
+    />
   );
 
   return (

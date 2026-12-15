@@ -138,6 +138,7 @@ export function ContactForm(props: {
   serviceHintBg?: string;
   handoffPrefill?: ContactsHandoffPrefill;
   callChannel?: { phone: string; label: string } | null;
+  quickEstimate?: { href: string; label: string };
 }): ReactElement {
   const { unavailableMessage, fieldErrors, handleSubmit } = useContactForm(
     props.labels,
@@ -177,15 +178,26 @@ export function ContactForm(props: {
         >
           {props.labels.submitLabel}
         </Button>
-        {props.callChannel !== null && props.callChannel !== undefined ? (
-          <ContactButton
-            kind="call"
-            label={formatMaskedPhone(props.callChannel.phone)}
-            accessibleLabel={`${props.callChannel.label}, ${formatMaskedPhone(props.callChannel.phone)}`}
-            phone={props.callChannel.phone}
-            className="contact-button--pill"
-          />
-        ) : null}
+        <div className="contact-form__alt-row">
+          {props.callChannel !== null && props.callChannel !== undefined ? (
+            <ContactButton
+              kind="call"
+              label={formatMaskedPhone(props.callChannel.phone)}
+              accessibleLabel={`${props.callChannel.label}, ${formatMaskedPhone(props.callChannel.phone)}`}
+              phone={props.callChannel.phone}
+              className="contact-button--pill"
+            />
+          ) : null}
+          {props.quickEstimate !== undefined ? (
+            <Button
+              href={props.quickEstimate.href}
+              variant="secondary"
+              className="contact-button--pill contact-form__quick-estimate"
+            >
+              {props.quickEstimate.label}
+            </Button>
+          ) : null}
+        </div>
       </div>
     </form>
   );

@@ -52,8 +52,17 @@ defined in `SPEC.md` (`C9.2-3`).
   label, „Обадете се, <masked number>“ as the accessible name, the shared
   `contact-button--pill` class. The full number shows on tap or click.
   Submit comes first.
-  When the two do not fit on one line they stack, submit on top. Without a
-  phone in env only the submit button is shown.
+  On the next row, side by side, sit the call pill and the quick-calc pill
+  („Направете бърза калкулация“ → `/calculator`, the same outlined pill look,
+  no icon), on phone and on desktop. They wrap to a second line only when they
+  do not fit; stacked, they are centered under the submit button and under
+  each other. The number bubble opens in the flow under the call pill, centered
+  on it, so it never covers the quick-calc pill. Without a phone in env the
+  call pill is not shown.
+- `K2-7` On a coarse pointer the call pill is a real `tel:` link (the dialer
+  opens with the number typed in); on a fine pointer it shows the bubble. A
+  web page cannot place the call itself: the visitor still presses the call
+  button of the dialer. The header button follows the same rule (`C13-2`).
 
 ## 3. Submit
 

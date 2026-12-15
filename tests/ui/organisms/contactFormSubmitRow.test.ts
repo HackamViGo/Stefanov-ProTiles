@@ -62,4 +62,36 @@ describe("ContactForm submit row", () => {
     expect(html).toContain(labels.submitLabel);
     expect(html).not.toContain(callLabel);
   });
+
+  // spec: K2-6
+  it("renders the quick-calc pill after the call pill in the same row", () => {
+    const html = renderContactFormMarkup({
+      callChannel: { phone: "0894235435", label: "Обадете се" },
+      quickEstimate: {
+        href: "/calculator",
+        label: "Направете бърза калкулация",
+      },
+    });
+    const rowIndex = indexAfter(html, "contact-form__alt-row");
+    const callIndex = indexAfter(html, "+359 89X XXX XXX");
+    const quickIndex = indexAfter(html, "Направете бърза калкулация");
+    expect(rowIndex).toBeLessThan(callIndex);
+    expect(callIndex).toBeLessThan(quickIndex);
+    expect(html).toMatch(
+      /<a [^>]*href="\/calculator"[^>]*button--secondary[^>]*contact-button--pill|<a [^>]*contact-button--pill[^>]*href="\/calculator"/,
+    );
+    expect(html).not.toContain("button--text");
+  });
+
+  // spec: K2-6
+  it("keeps the quick-calc pill when no public phone is set", () => {
+    const html = renderContactFormMarkup({
+      callChannel: null,
+      quickEstimate: {
+        href: "/calculator",
+        label: "Направете бърза калкулация",
+      },
+    });
+    expect(html).toContain("Направете бърза калкулация");
+  });
 });

@@ -15,7 +15,7 @@ const contactsHandoffFixture = {
   mobileDetailsToggleBg: "Вижте детайлите",
   changeLabelBg: "Промени калкулацията",
   serviceHintBg: "Избрано от калкулатора",
-  quickEstimateLabelBg: "Направи бърза калкулация",
+  quickEstimateLabelBg: "Направете бърза калкулация",
   steps: [
     { id: "calculator", labelBg: "Калкулатор" },
     { id: "details", labelBg: "Вашите данни" },

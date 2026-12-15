@@ -325,7 +325,7 @@ test.describe("contacts call button", () => {
     );
   });
 
-  // spec: K2-4
+  // spec: K2-4, K2-7
   test("coarse pointer renders a tel link", async ({ page }) => {
     await stubCoarsePointer(page);
     await page.setViewportSize({ width: 390, height: 844 });
@@ -336,4 +336,49 @@ test.describe("contacts call button", () => {
       .first();
     await expect(link).toHaveAttribute("href", "tel:+359894235435");
   });
+});
+
+test.describe("contacts form pill row", () => {
+  // WHY: same as the call button block, the pill needs the phone env (ADR-0019).
+  test.skip(
+    !process.env["NEXT_PUBLIC_CONTACT_PHONE"],
+    "needs NEXT_PUBLIC_CONTACT_PHONE in the next start shell (ADR-0019)",
+  );
+
+  // spec: K2-6
+  for (const width of [390, 1280]) {
+    test(`call and quick-calc pills share a row and the bubble does not cover the quick pill at ${String(width)}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("/contacts");
+      const call = page.locator(".contact-form__alt-row .contact-button");
+      const quick = page.getByRole("link", {
+        name: "Направете бърза калкулация",
+      });
+      const callBox = await call.boundingBox();
+      const quickBox = await quick.boundingBox();
+      if (callBox === null || quickBox === null) {
+        throw new Error(`pills have no box at ${String(width)}px on /contacts`);
+      }
+      expect(Math.abs(callBox.y - quickBox.y)).toBeLessThan(2);
+      await call.click();
+      const bubbleBox = await page
+        .locator(".contact-button__bubble")
+        .boundingBox();
+      if (bubbleBox === null) {
+        throw new Error("bubble has no box after the call pill click");
+      }
+      const overlapsQuick =
+        bubbleBox.x < quickBox.x + quickBox.width &&
+        bubbleBox.x + bubbleBox.width > quickBox.x &&
+        bubbleBox.y < quickBox.y + quickBox.height &&
+        bubbleBox.y + bubbleBox.height > quickBox.y;
+      expect(overlapsQuick).toBe(false);
+      const callCenter = callBox.x + callBox.width / 2;
+      expect(
+        Math.abs(bubbleBox.x + bubbleBox.width / 2 - callCenter),
+      ).toBeLessThan(2);
+    });
+  }
 });
