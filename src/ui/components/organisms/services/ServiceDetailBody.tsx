@@ -11,7 +11,10 @@ import {
   type ServiceDetailVisual,
   serviceDetailGridRows,
 } from "@/contracts/services/serviceDetailBands";
-import type { ServiceDetailSection } from "@/contracts/services/serviceDetailPage";
+import type {
+  ServiceDetailIntroData,
+  ServiceDetailSection,
+} from "@/contracts/services/serviceDetailPage";
 import { Container } from "../../atoms/Container";
 import { MediaImage } from "../../atoms/MediaImage";
 import { BeforeAfterSlide } from "../../molecules/BeforeAfterSlide";
@@ -22,7 +25,7 @@ import {
 import { ServiceDetailFigure } from "../../molecules/services/ServiceDetailFigure";
 
 type ServiceDetailBodyProps = {
-  intro: { paragraphs: string[] };
+  intro: ServiceDetailIntroData;
   sections: ServiceDetailSection[];
   bands: ServiceDetailBand[];
   /** The reveal organism, built by the template; an organism imports no organism. */
@@ -109,7 +112,7 @@ export function ServiceDetailBody(props: ServiceDetailBodyProps): ReactElement {
       <Container
         {...(visualLeads ? { className: "service-detail__lead" } : {})}
       >
-        <ServiceDetailIntro paragraphs={props.intro.paragraphs} />
+        <ServiceDetailIntro {...props.intro} />
         <div
           className="service-detail__bands"
           style={{ gridTemplateRows: serviceDetailGridRows(props.bands) }}

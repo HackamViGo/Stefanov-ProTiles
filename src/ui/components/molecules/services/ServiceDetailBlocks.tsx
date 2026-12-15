@@ -59,9 +59,16 @@ export function ServiceSection(
  */
 export function ServiceDetailIntro(props: {
   paragraphs: string[];
+  statement?: boolean;
 }): ReactElement {
   return (
-    <div className="service-detail__block service-detail__block--intro">
+    <div
+      className={[
+        "service-detail__block",
+        "service-detail__block--intro",
+        ...(props.statement ? ["service-detail__block--statement"] : []),
+      ].join(" ")}
+    >
       {props.paragraphs.map((paragraph) => (
         <p key={paragraph.slice(0, 32)}>{paragraph}</p>
       ))}

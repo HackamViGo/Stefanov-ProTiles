@@ -116,3 +116,55 @@ describe("parseServiceDetailData bands", () => {
     );
   });
 });
+
+describe("parseServiceDetailData intro", () => {
+  function bathroomWithIntro(intro: Record<string, unknown>): unknown {
+    const raw = bathroomRaw() as { intro: Record<string, unknown> };
+    return { ...raw, intro: { ...raw.intro, ...intro } };
+  }
+
+  // design: service-pages — Interior
+  it("reads the statement flag and keeps the line breaks of the interior intro", () => {
+    const raw = JSON.parse(
+      readFileSync(
+        join(process.cwd(), "content/services/interior.json"),
+        "utf8",
+      ),
+    ) as unknown;
+    const intro = parseServiceDetailData(raw, "interior", noReveal).intro;
+    expect(intro.statement).toBe(true);
+    expect(intro.paragraphs[0]?.split("\n")).toEqual([
+      "Плочките вкъщи се гледат отблизо и с години.",
+      "Стига една крива фуга и после",
+      "виждате само нея.",
+    ]);
+  });
+
+  // design: service-pages — Interior
+  it("leaves the statement off on a page that does not ask for it", () => {
+    const intro = parseServiceDetailData(
+      bathroomRaw(),
+      "bathroom",
+      noReveal,
+    ).intro;
+    expect(intro.statement).toBeUndefined();
+  });
+
+  // design: service-pages — Interior
+  it("rejects an unknown intro field and a false statement", () => {
+    expect(() =>
+      parseServiceDetailData(
+        bathroomWithIntro({ big: true }),
+        "bathroom",
+        noReveal,
+      ),
+    ).toThrow("intro.big");
+    expect(() =>
+      parseServiceDetailData(
+        bathroomWithIntro({ statement: false }),
+        "bathroom",
+        noReveal,
+      ),
+    ).toThrow("intro.statement");
+  });
+});

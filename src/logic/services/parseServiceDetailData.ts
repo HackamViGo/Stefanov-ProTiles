@@ -14,6 +14,22 @@ import { assertNonEmptyString } from "../site/assertContentStrings";
 import type { ServiceDetailReveal } from "../../contracts/services/serviceDetailBands";
 import { parseServiceDetailBands } from "./parseServiceDetailBands";
 
+function parseIntroStatement(
+  intro: Record<string, unknown>,
+  label: string,
+): boolean {
+  for (const key of Object.keys(intro)) {
+    if (key !== "paragraphs" && key !== "statement") {
+      throw new Error(`${label}.intro.${key} is not a known intro field`);
+    }
+  }
+  const statement = intro["statement"];
+  if (statement !== undefined && statement !== true) {
+    throw new Error(`${label}.intro.statement must be true when present`);
+  }
+  return statement === true;
+}
+
 function parseStringArray(raw: unknown, path: string): string[] {
   if (!Array.isArray(raw)) {
     throw new Error(`${path} must be an array`);
@@ -172,6 +188,7 @@ function buildServiceDetailBase(
   if (introParagraphs.length === 0) {
     throw new Error(`${label}.intro.paragraphs must not be empty`);
   }
+  const statement = parseIntroStatement(introRaw, label);
   const sections = parseServiceDetailSections(record, label);
   assertNoRemovedKeys(record, label);
   const bands = parseServiceDetailBands(
@@ -183,7 +200,10 @@ function buildServiceDetailBase(
   return {
     slug,
     chrome: { eyebrow: chrome["eyebrow"], title: chrome["title"] },
-    intro: { paragraphs: introParagraphs },
+    intro: {
+      paragraphs: introParagraphs,
+      ...(statement ? { statement } : {}),
+    },
     sections,
     cta: parseCta(record["cta"], `${label}.cta`),
     bands,

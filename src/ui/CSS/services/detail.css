@@ -232,3 +232,20 @@
 .service-detail__ending-call svg {
   color: var(--color-accent);
 }
+
+/* A statement intro: large italic lead. Its "\n" breaks show as lines from 900px
+   and collapse to a space on a phone. The clamp keeps the longest line (43 characters)
+   inside the container at 900px. */
+@media (width >= 900px) {
+  .service-detail__block--statement {
+    max-width: none;
+    white-space: pre-line;
+  }
+
+  .service-detail__block--statement > p {
+    font-family: var(--font-serif);
+    font-size: clamp(var(--text-xl), 3vw, 2.25rem);
+    font-style: italic;
+    line-height: 1.4;
+  }
+}

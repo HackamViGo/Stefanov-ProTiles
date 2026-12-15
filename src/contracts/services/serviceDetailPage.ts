@@ -5,6 +5,14 @@
 import type { SiteCallAction } from "../site/siteChrome";
 import type { ServiceDetailBand } from "./serviceDetailBands";
 
+/** Lead paragraphs of a service page. */
+export type ServiceDetailIntroData = {
+  /** Lead paragraphs before sections; "\n" is a line break on desktop. */
+  paragraphs: string[];
+  /** Show the lead as a large statement. */
+  statement?: boolean;
+};
+
 /** Eyebrow + title band (no lead). */
 type ServiceDetailChrome = {
   /** Short label above the H1. */
@@ -64,7 +72,7 @@ export type ServiceDetailPageViewModel = {
   /** Thin page hero copy. */
   chrome: ServiceDetailChrome;
   /** Lead paragraphs before sections. */
-  intro: { paragraphs: string[] };
+  intro: ServiceDetailIntroData;
   /** Main editorial sections. */
   sections: ServiceDetailSection[];
   /** Footer CTA block. */

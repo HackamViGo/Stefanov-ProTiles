@@ -97,6 +97,22 @@ describe("ServiceDetailBody", () => {
     expect(html.indexOf("Intro text")).toBeLessThan(html.indexOf("Section 0"));
   });
 
+  // design: service-pages — Interior
+  it("marks a statement intro with its own class and keeps the line breaks", () => {
+    const html = renderToStaticMarkup(
+      createElement(ServiceDetailBody, {
+        intro: { paragraphs: ["Line one.\nLine two."], statement: true },
+        sections,
+        bands: interiorBands,
+      }),
+    );
+    expect(html).toContain(
+      "service-detail__block service-detail__block--intro service-detail__block--statement",
+    );
+    expect(html).toContain("Line one.\nLine two.");
+    expect(renderInterior()).not.toContain("service-detail__block--statement");
+  });
+
   // design: service-pages — Code
   it("writes the desktop grid position of every child as an inline style", () => {
     const html = renderInterior();
