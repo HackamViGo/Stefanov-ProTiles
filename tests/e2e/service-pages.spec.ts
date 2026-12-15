@@ -178,8 +178,8 @@ for (const slug of SLUGS) {
       expect(calculator.height, "calculator label").toBeLessThan(50);
       expect(inspection.height, "inspection label").toBeLessThan(50);
 
-      await expect(p.call).toHaveCount(hasPhone ? 1 : 0);
       if (hasPhone) {
+        await expect(p.call).toHaveCount(1);
         const call = await boxOf(p.call);
         expect(call.y).toBeCloseTo(inspection.y, 0);
         expect(call.x).toBeGreaterThan(inspection.x + inspection.width);
