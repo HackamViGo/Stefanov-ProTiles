@@ -6,17 +6,13 @@ status: active
 created: 2026-11-27
 updated: 2026-11-27
 owner: human
-related:
-  - ../reference/mobile-experience-technical.md
 ---
 
 ## Mobile experience — plain-language rules
 
 This guide is for a non-technical reader. It explains what a good phone
 version of the site must feel like, what is mandatory, and what is strongly
-recommended. The matching technical document is
-[mobile-experience-technical.md](../reference/mobile-experience-technical.md).
-Each section there maps back to the same numbered rules below.
+recommended.
 
 **Calculator note:** for the calculator, treat only the **Summary** area as a
 stable design reference. Other calculator controls and layout will change; do
@@ -251,5 +247,3 @@ replace watching real users.
 - [Nielsen — testing with 5 users](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/)
 - [Laws of UX](https://lawsofux.com)
 - [WCAG 2.2 overview](https://www.w3.org/WAI/standards-guidelines/wcag/)
-- Technical twin:
-  [mobile-experience-technical.md](../reference/mobile-experience-technical.md)

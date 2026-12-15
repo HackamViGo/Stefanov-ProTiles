@@ -62,7 +62,7 @@ listed in [setup.md](../runbooks/setup.md).
 ## Dependency updates
 
 Exact pins in `package.json`; after bump: `pnpm install`, `pnpm audit --prod`,
-`pnpm run check:push` — [tech-stack.md](./tech-stack.md). Ask the owner before new
+`pnpm run check:push` — versions are frozen. Ask the owner before new
 dependencies or major version bumps.
 
 ## Code structure (developers)

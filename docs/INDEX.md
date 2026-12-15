@@ -42,7 +42,6 @@ checklist of what is left, by page.
   `public/media/` and JSON URLs.
 - [seo-and-analytics.md](guides/seo-and-analytics.md) — SEO metadata and
   analytics hooks.
-- [agent-reference-ui-architecture.md](guides/agent-reference-ui-architecture.md)
   — UX, cache, and stack. Layers, folders, and tokens are linked, not repeated.
 - [mobile-experience-plain-language.md](guides/mobile-experience-plain-language.md)
   — Mobile rules in plain language (non-technical).
@@ -52,14 +51,11 @@ checklist of what is left, by page.
 - [price-list rules](pages/price-list/rules.md)
 - [contacts rules](pages/contacts/rules.md)
 - [gates.md](reference/gates.md)
-- [backlog.md](reference/backlog.md)
-- [mobile-experience-technical.md](reference/mobile-experience-technical.md)
   — Mobile rules mapped to WCAG, heuristics, Motion, Next.js.
 
 ## adrs/
 
-Active ADRs live under [adrs/](adrs/). Archived ADRs under
-[adrs/archive/](adrs/archive/).
+Active ADRs live under [adrs/](adrs/).
 
 ## runbooks/
 

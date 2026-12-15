@@ -8,7 +8,6 @@ updated: 2026-12-11
 owner: human
 applies_to: ["**"]
 related:
-  - ../standards/tech-stack.md
   - ../standards/secrets.md
   - ../standards/contributing.md
   - deployment.md

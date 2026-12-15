@@ -27,14 +27,6 @@ An ADR uses `docs/templates/decision.md` and
 
 ADR index (`docs/adrs/`):
 
-- [ADR-0007](../adrs/ADR-0007-hub-and-json-driven-branches.md): Calculator is a
-  hub plus four JSON-driven branch pages.
-- [ADR-0008](../adrs/ADR-0008-exterior-one-json-path-field.md): Exterior branch
-  is one JSON with a path field.
-- [ADR-0009](../adrs/ADR-0009-save-answers-on-advance.md): Answers are saved
-  when the visitor advances.
-- [ADR-0010](../adrs/ADR-0010-catalog-price-times-multiplier.md): One price
-  rule: catalog price times multiplier.
 - [ADR-0011](../adrs/ADR-0011-deep-links-not-a-server-route.md): Deep links
   instead of a server route for delivery.
 - [ADR-0012](../adrs/ADR-0012-two-hooks-six-helper-files.md): Two hooks, six
@@ -54,7 +46,5 @@ ADR index (`docs/adrs/`):
 - [ADR-0030](../adrs/ADR-0030-translator-is-a-reference-for-brainstorming.md):
   `translator` is a reference skill that `brainstorming` reads.
 
-Deprecated (historical only):
-[docs/adrs/archive/](../adrs/archive/). Do not use as sources of
-truth; current layer rules are in [ARCHITECTURE.md](../../ARCHITECTURE.md).
+Current layer rules are in [ARCHITECTURE.md](../../ARCHITECTURE.md).
 What the calculator does is in [docs/pages/calculator/](../pages/calculator/common.md).

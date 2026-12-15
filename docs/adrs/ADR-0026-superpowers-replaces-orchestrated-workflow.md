@@ -25,19 +25,18 @@ plugin updates itself; a vendored copy changes only when the owner decides,
 like a pinned dependency. ESLint and Prettier skip the copy, and Prettier
 skips the skills' git-ignored workspace `.superpowers/`.
 
-The main session leads; each plan task goes to an implementer subagent, with
-the model for each role set once in `CLAUDE.md`, "Models" (design:
-`docs/superpowers/specs/2026-12-10-agent-roles-design.md`). Cursor is not part
-of the workflow. When a task fails, a stronger implementer fixes it; when that
-fails, the lead fixes it and the work goes on. Nothing technical goes to the
-owner. The owner decides what the site does,
-how it looks and its text, tests the preview and merges into `main`.
+The main session leads; each plan task goes to an implementer subagent, with the
+model for each role set once in `CLAUDE.md`, "Models" (design: in git history).
+Cursor is not part of the workflow. When a task fails, a stronger implementer
+fixes it; when that fails, the lead fixes it and the work goes on. Nothing
+technical goes to the owner. The owner decides what the site does, how it looks
+and its text, tests the preview and merges into `main`.
 
-Removed with this decision: the Opus and Sonnet role skills, the `resolver`
-and `task-verifier` subagents, the Cursor parent, reviewer and test-author
-agents, the issue contract in `docs/agents/`, the `.agent/` handoff files, the
-pinned session-state issues and the triage labels. ADR-0015, ADR-0020,
-ADR-0021, ADR-0022 and ADR-0025 move to `docs/adrs/archive/`.
+Removed with this decision: the Opus and Sonnet role skills, the `resolver` and
+`task-verifier` subagents, the Cursor parent, reviewer and test-author agents,
+the issue contract in `docs/agents/`, the `.agent/` handoff files, the pinned
+session-state issues and the triage labels. ADR-0015, ADR-0020, ADR-0021,
+ADR-0022 and ADR-0025 move to the archive (removed 2026-12-15; in git history).
 
 Trigger (2026-12-10): the process had grown larger than the three-page site.
 It mixed two skill sets (Superpowers, then Matt Pocock), sent technical

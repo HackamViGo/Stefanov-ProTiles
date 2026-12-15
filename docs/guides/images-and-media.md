@@ -12,7 +12,6 @@ related:
   - ../runbooks/troubleshooting.md
   - content-guide.md
   - ../standards/naming.md
-  - agent-reference-ui-architecture.md
 ---
 
 ## Images and media

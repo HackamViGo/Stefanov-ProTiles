@@ -12,7 +12,6 @@ related:
   - GLOSSARY-MAP.md
   - project.config.json
   - .dependency-cruiser.cjs
-  - docs/guides/agent-reference-ui-architecture.md
   - docs/standards/contributing.md
   - docs/standards/error-handling.md
   - docs/standards/naming.md

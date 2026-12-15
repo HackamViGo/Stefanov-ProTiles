@@ -8,7 +8,6 @@ updated: 2026-12-08
 owner: human
 related:
   - ARCHITECTURE.md
-  - docs/guides/agent-reference-ui-architecture.md
   - docs/standards/naming.md
   - project.config.json
   - stylelint.config.mjs
