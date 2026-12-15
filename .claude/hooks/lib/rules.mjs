@@ -41,7 +41,7 @@ export const OWNER_DOCS = [
   /^SPEC\.md$/,
   /^AGENTS\.md$/,
   /^CLAUDE\.md$/,
-  /^docs\/reference\/[^/]+-spec\.md$/,
+  /^docs\/pages\//,
   /^docs\/reference\/gates\.md$/,
   /^docs\/adrs\//,
 ];

@@ -27,10 +27,11 @@ path rule is in `naming.md`.
 
 ## Rules come from the specs
 
-Test rules for the rebuilt pages are in [SPEC.md](../../SPEC.md) (section 11),
-[price-list-spec.md](../reference/price-list-spec.md) and
-[contacts-spec.md](../reference/contacts-spec.md). Every test names its rule
-with `// spec: <ID>`. The reasons for the gates are in
+Test rules for the rebuilt pages are in [the calculator
+rules](../pages/calculator/common.md) (section 11), [price-list
+rules](../pages/price-list/rules.md) and [contacts
+rules](../pages/contacts/rules.md). Every test names its rule with `// spec:
+<ID>`. The reasons for the gates are in
 [ADR-0013](../adrs/ADR-0013-stock-gates-and-few-custom-checks.md) and
 [ADR-0014](../adrs/ADR-0014-deviations-need-an-inline-reason.md).
 

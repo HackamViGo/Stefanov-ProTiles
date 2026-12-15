@@ -26,7 +26,7 @@ is a background that swaps on `[data-theme="dark"]`.
 **Tech Stack:** Next.js App Router, React, TypeScript, CSS (tokens), Vitest
 (`renderToStaticMarkup`, node env), Playwright.
 
-**Spec:** `docs/superpowers/specs/2026-12-11-home-design.md`. Rule IDs:
+**Spec:** `docs/pages/home/design.md`. Rule IDs:
 `SPEC.md` section 14 (`C14-1` to `C14-13`), `C3-13`. Sample reviews:
 `ADR-0034`.
 
@@ -92,27 +92,27 @@ is a background that swaps on `[data-theme="dark"]`.
 
 **JSON values** (keys → exact strings):
 
-| File / key | Value |
-| --- | --- |
-| hero.titleLead | `Седем пъти мерим.` |
-| hero.titleSecond | `Лепим веднъж –` |
-| hero.titleItalic | `завинаги.` |
-| hero.text | `Баня, под, тераса или стълбище – от керамика до естествен камък, във Варна и региона. Ние мислим за основата, Вие – за цвета на фугите.` |
-| hero.primaryLabel / Href | `Вижте услугите` / `/services` |
-| hero.secondaryLabel / Href | `Вижте проектите ни` / `/projects` |
-| process.text | `Всеки обект е различен, затова започваме с разбиране: каква е основата, какви материали трябват и какво позволява мястото.` |
-| process.steps[0] | `Оглед и консултация` / `Идваме на място, мерим и оглеждаме. Вие разказвате какво си представяте.` |
-| process.steps[1] | `Подготовка и планиране` / `Предлагаме Ви какви материали да вземете и в какъв ред да вървят нужните стъпки.` |
-| process.steps[2] | `Професионално изпълнение` / `Всякакви видове и формати, с правилното лепило за всяка плочка. Бързо, където може, бавно, където трябва.` |
-| process.steps[3] | `Финален контрол` / `Оглеждаме всичко заедно. Ако сте доволни, ние си тръгваме, а Вие – ако решите – оставяте отзив.` |
-| finalCta.title | `Имате идея и желание, но не знаете дали е моментът и` |
-| finalCta.titleItalic | `колко ще струва?` |
-| finalCta.primaryLabel / Href | `Изчислете сега` / `/calculator` |
-| finalCta.secondaryLabel / Href | `Свържете се с нас` / `/contacts` |
-| finalCta (remove) | `text` |
-| trust points[0] | title `10+ години опит`; lines `Под всяка плочка има история.`, `Ние сме прочели повечето.` |
-| trust points[1] | title `Опит и практика в Германия`; lines `Казват, че лошите навици остават.`, `Нашият – вече не можем на око.` |
-| trust points[2] | title `Прецизност в детайла`; lines `Звучи като реклама за Вас.`, `Просто „лоши“ навици за нас.` |
+| File / key                     | Value                                                                                                                                     |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| hero.titleLead                 | `Седем пъти мерим.`                                                                                                                       |
+| hero.titleSecond               | `Лепим веднъж –`                                                                                                                          |
+| hero.titleItalic               | `завинаги.`                                                                                                                               |
+| hero.text                      | `Баня, под, тераса или стълбище – от керамика до естествен камък, във Варна и региона. Ние мислим за основата, Вие – за цвета на фугите.` |
+| hero.primaryLabel / Href       | `Вижте услугите` / `/services`                                                                                                            |
+| hero.secondaryLabel / Href     | `Вижте проектите ни` / `/projects`                                                                                                        |
+| process.text                   | `Всеки обект е различен, затова започваме с разбиране: каква е основата, какви материали трябват и какво позволява мястото.`              |
+| process.steps[0]               | `Оглед и консултация` / `Идваме на място, мерим и оглеждаме. Вие разказвате какво си представяте.`                                        |
+| process.steps[1]               | `Подготовка и планиране` / `Предлагаме Ви какви материали да вземете и в какъв ред да вървят нужните стъпки.`                             |
+| process.steps[2]               | `Професионално изпълнение` / `Всякакви видове и формати, с правилното лепило за всяка плочка. Бързо, където може, бавно, където трябва.`  |
+| process.steps[3]               | `Финален контрол` / `Оглеждаме всичко заедно. Ако сте доволни, ние си тръгваме, а Вие – ако решите – оставяте отзив.`                     |
+| finalCta.title                 | `Имате идея и желание, но не знаете дали е моментът и`                                                                                    |
+| finalCta.titleItalic           | `колко ще струва?`                                                                                                                        |
+| finalCta.primaryLabel / Href   | `Изчислете сега` / `/calculator`                                                                                                          |
+| finalCta.secondaryLabel / Href | `Свържете се с нас` / `/contacts`                                                                                                         |
+| finalCta (remove)              | `text`                                                                                                                                    |
+| trust points[0]                | title `10+ години опит`; lines `Под всяка плочка има история.`, `Ние сме прочели повечето.`                                               |
+| trust points[1]                | title `Опит и практика в Германия`; lines `Казват, че лошите навици остават.`, `Нашият – вече не можем на око.`                           |
+| trust points[2]                | title `Прецизност в детайла`; lines `Звучи като реклама за Вас.`, `Просто „лоши“ навици за нас.`                                          |
 
 Unchanged: hero `label`, `chip`, `photo*`; process `label`, `title`,
 `photo*`, `moreHref`, `moreLabel` (`Повече за нас ↗`); finalCta `label`.
@@ -134,14 +134,14 @@ of `text`.
     block (`// spec: C14-7`).
 - [ ] **Step 2:** `pnpm exec vitest run tests/content/homeCopy.test.ts tests/logic/home/parseHomeData.test.ts tests/ui/organisms/homeSections.test.ts` → FAIL.
 - [ ] **Step 3: Implement.** Parser fields: `HERO_FIELDS` adds `titleSecond`;
-  `CTA_FIELDS` drops `text`, adds `titleItalic`; trust point parser reads
-  `title` and `lines`. `Hero`: `{titleLead}<br />{titleSecond}{" "}<em>{titleItalic}</em>`.
-  `TrustStrip`: two `<span className="trust-point__line">` (block) in the
-  `<p>`. `CtaBanner`: `<h2>{title} <em>{titleItalic}</em></h2>`, no `<p>`;
-  CSS: `.cta-panel h2 em` gold (existing accent token, as `.hero h1 em`);
-  the actions become a grid of two equal columns, `min-height` 3.5rem each,
-  max width ~35rem, one column at 750 px and below. Hero CSS: only `em` is italic
-  (remove italic from line 2 if set on a wrapper).
+      `CTA_FIELDS` drops `text`, adds `titleItalic`; trust point parser reads
+      `title` and `lines`. `Hero`: `{titleLead}<br />{titleSecond}{" "}<em>{titleItalic}</em>`.
+      `TrustStrip`: two `<span className="trust-point__line">` (block) in the
+      `<p>`. `CtaBanner`: `<h2>{title} <em>{titleItalic}</em></h2>`, no `<p>`;
+      CSS: `.cta-panel h2 em` gold (existing accent token, as `.hero h1 em`);
+      the actions become a grid of two equal columns, `min-height` 3.5rem each,
+      max width ~35rem, one column at 750 px and below. Hero CSS: only `em` is italic
+      (remove italic from line 2 if set on a wrapper).
 - [ ] **Step 4:** rerun Step 2 → PASS; `pnpm run check:stop` → PASS.
 
 ## Task 2: Service card texts
@@ -156,18 +156,18 @@ change.
 **JSON:** `lead` → `Изберете откъде да започнем. Останалото го мислим ние.`
 Each item's `summary` becomes:
 
-| id | summary |
-| --- | --- |
+| id       | summary                                                |
+| -------- | ------------------------------------------------------ |
 | bathroom | `Плочките са последното, което ще видите. Първо идва…` |
-| interior | `Бързо, без изненади и без компромис. Дори когато…` |
-| exterior | `Студът разлепва плочките на терасата. Освен ако…` |
-| stairs | `По стълбите се познава майсторът, защото…` |
+| interior | `Бързо, без изненади и без компромис. Дори когато…`    |
+| exterior | `Студът разлепва плочките на терасата. Освен ако…`     |
+| stairs   | `По стълбите се познава майсторът, защото…`            |
 
 - [ ] **Step 1: Failing tests:** `homeCopy.test.ts` asserts the lead and
-  the four texts from `loadHomePage()` (`// spec: C14-12`) and the same four
-  from `loadServicesPage()` (`// spec: C14-5`).
+      the four texts from `loadHomePage()` (`// spec: C14-12`) and the same four
+      from `loadServicesPage()` (`// spec: C14-5`).
 - [ ] **Step 2:** run → FAIL. **Step 3:** edit the JSON. **Step 4:** PASS;
-  `pnpm run check:stop` PASS.
+      `pnpm run check:stop` PASS.
 
 ## Task 3: Projects and reviews section (Data, Logic, UI)
 
@@ -253,12 +253,12 @@ source `ПРИМЕР · Име на клиент · <обект>, Варна` wi
 `"previousLabel": "Предишен проект"`, `"nextLabel": "Следващ проект"`;
 items (remove every `tall`):
 
-| id | photoSrc | title | summary | photoAlt |
-| --- | --- | --- | --- | --- |
-| bathroom | `/media/banya.jpeg` | `Баня` | `Душ зона в топъл бежов камък.` | `Баня с бежови плочки, стъклена душ преграда и ниша за козметика.` |
-| interior | `/media/interior.avif` | `Интериор` | `Светъл под с мраморен ефект в целия хол.` | `Хол с подови плочки със светъл мраморен ефект, камина и сив диван.` |
-| exterior | `/media/exterior.jpeg` | `Екстериор` | `Тераса и стена от естествен камък.` | `Тераса с настилка и стена от естествен камък и каменна пътека през градината.` |
-| living-room | `/media/project-detail-edge.jpeg` | `Хол` | `Топли тонове и светъл под.` | `Хол в топли тонове с бежов диван, осветени рафтове и светъл под.` |
+| id          | photoSrc                          | title       | summary                                    | photoAlt                                                                        |
+| ----------- | --------------------------------- | ----------- | ------------------------------------------ | ------------------------------------------------------------------------------- |
+| bathroom    | `/media/banya.jpeg`               | `Баня`      | `Душ зона в топъл бежов камък.`            | `Баня с бежови плочки, стъклена душ преграда и ниша за козметика.`              |
+| interior    | `/media/interior.avif`            | `Интериор`  | `Светъл под с мраморен ефект в целия хол.` | `Хол с подови плочки със светъл мраморен ефект, камина и сив диван.`            |
+| exterior    | `/media/exterior.jpeg`            | `Екстериор` | `Тераса и стена от естествен камък.`       | `Тераса с настилка и стена от естествен камък и каменна пътека през градината.` |
+| living-room | `/media/project-detail-edge.jpeg` | `Хол`       | `Топли тонове и светъл под.`               | `Хол в топли тонове с бежов диван, осветени рафтове и светъл под.`              |
 
 All `href` stay `/projects`.
 
@@ -302,11 +302,11 @@ transform, opacity 1, `scroll-behavior: auto`. Every grid child
     located by the section ids/classes the organisms render.
 - [ ] **Step 2:** run the unit files → FAIL.
 - [ ] **Step 3:** implement Logic and contracts; then hooks, molecules,
-  organism, template (`<CtaBanner …/>` then `<ProjectsReviews projects={…} reviews={…} />`),
-  CSS; delete the two old organisms.
+      organism, template (`<CtaBanner …/>` then `<ProjectsReviews projects={…} reviews={…} />`),
+      CSS; delete the two old organisms.
 - [ ] **Step 4:** unit tests PASS; `pnpm run check:stop` PASS;
-  `pnpm run build` PASS; `pnpm exec playwright test tests/e2e/home.spec.ts`
-  PASS.
+      `pnpm run build` PASS; `pnpm exec playwright test tests/e2e/home.spec.ts`
+      PASS.
 
 ## Task 4: Icons (process steps, calculator hub, about-us)
 
@@ -341,8 +341,8 @@ transform, opacity 1, `scroll-behavior: auto`. Every grid child
 **Interfaces:**
 
 - `src/contracts/home/homePage.ts`: `export const PROCESS_STEP_ICONS =
-  ["step-inspection","step-planning","step-execution","step-final"] as const;
-  export type ProcessStepIcon = (typeof PROCESS_STEP_ICONS)[number];`
+["step-inspection","step-planning","step-execution","step-final"] as const;
+export type ProcessStepIcon = (typeof PROCESS_STEP_ICONS)[number];`
   Process steps in the view model:
   `{ number: string; label: string; icon: ProcessStepIcon; title: string; text: string }`.
 - JSON `process.stepLabel`: `Стъпка`; steps get `"icon"` in the order of the
@@ -374,16 +374,16 @@ transform, opacity 1, `scroll-behavior: auto`. Every grid child
   mobile.
 
 - [ ] **Step 1: Failing tests** — `homeSections.test.ts`
-  (`// spec: C14-6`): every step renders `site-icon--step-*` in order and the
-  labels `Стъпка 1`..`Стъпка 4`; the path `svg` is `aria-hidden`.
-  `parseHomeData.test.ts` (`// spec: C14-6`): unknown icon throws. Update the
-  `C3-13` tests to assert `site-icon--calc-bathroom` (and `calc-stairs` for
-  the staircase tile) instead of `bathtub.png`; update the `C6-1` BranchIcon
-  tests to the new props. Add `stepLabel` to `homeCopy.test.ts`.
+      (`// spec: C14-6`): every step renders `site-icon--step-*` in order and the
+      labels `Стъпка 1`..`Стъпка 4`; the path `svg` is `aria-hidden`.
+      `parseHomeData.test.ts` (`// spec: C14-6`): unknown icon throws. Update the
+      `C3-13` tests to assert `site-icon--calc-bathroom` (and `calc-stairs` for
+      the staircase tile) instead of `bathtub.png`; update the `C6-1` BranchIcon
+      tests to the new props. Add `stepLabel` to `homeCopy.test.ts`.
 - [ ] **Step 2:** run → FAIL.
 - [ ] **Step 3:** copy files, implement.
 - [ ] **Step 4:** tests PASS; `pnpm run check:stop` PASS; `pnpm run build`
-  PASS.
+      PASS.
 
 ## Task 5: Animations (CSS only)
 
@@ -409,7 +409,7 @@ transform, opacity 1, `scroll-behavior: auto`. Every grid child
   headings and underlines in their final state.
 
 - [ ] **Step 1:** implement; `pnpm run lint:style` PASS;
-  `pnpm run check:stop` PASS.
+      `pnpm run check:stop` PASS.
 - [ ] **Step 2:** lead checks in the browser (normal and reduced motion).
 
 ## Task 6 (lead): docs, review, verification, push

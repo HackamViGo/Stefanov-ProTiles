@@ -11,7 +11,7 @@ owner: human
 ## Sample reviews show only on dev and Vercel preview
 
 The home reviews are sample text until the owner has real ones
-(`docs/superpowers/specs/2026-12-11-home-design.md`). A sample must never
+(`docs/pages/home/design.md`). A sample must never
 reach production. Each review in `content/home/testimonials.json` carries
 `"sample": true` or `false`, and Logic (`src/logic/home/`) drops the sample
 ones unless the page renders on dev (`NODE_ENV` is `development`) or on a

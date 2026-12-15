@@ -49,8 +49,8 @@ checklist of what is left, by page.
 
 ## reference/
 
-- [price-list-spec.md](reference/price-list-spec.md)
-- [contacts-spec.md](reference/contacts-spec.md)
+- [price-list rules](pages/price-list/rules.md)
+- [contacts rules](pages/contacts/rules.md)
 - [gates.md](reference/gates.md)
 - [backlog.md](reference/backlog.md)
 - [mobile-experience-technical.md](reference/mobile-experience-technical.md)

@@ -42,8 +42,8 @@ Status (owner, 2026-12-14): done.
 - other gaps (audit)
 - real reviews (owner)
 - process photo (owner)
-- site header: done 2026-12-11 (`SPEC.md` section 13)
-- home redesign: done 2026-12-13 (`SPEC.md` section 14)
+- site header: done 2026-12-11 (`docs/pages/header/`)
+- home redesign: done 2026-12-13 (`docs/pages/home/`)
 
 ## 3. Services
 

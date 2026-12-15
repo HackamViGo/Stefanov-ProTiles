@@ -129,7 +129,7 @@ Only the owner and the lead (Claude) change these. `gate-adr` does not cover
 them.
 
 ```text
-SPEC.md   AGENTS.md   CLAUDE.md   docs/reference/*-spec.md
+SPEC.md   AGENTS.md   CLAUDE.md   docs/pages/**
 docs/reference/gates.md   docs/adrs/**
 ```
 

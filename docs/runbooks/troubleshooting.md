@@ -72,7 +72,7 @@ official ESLint 10 support (see comment in `pnpm-workspace.yaml`).
 
 **Expected:** Step 3 keeps The Hook client-only: valid submit shows
 `submitUnavailableBg` from `content/contacts/contacts.json` with no network
-request. Real delivery is a later task ([contacts-spec.md](../reference/contacts-spec.md)
+request. Real delivery is a later task ([contacts rules](../pages/contacts/rules.md)
 `K3-3`).
 
 ## Loader throws on JSON edit

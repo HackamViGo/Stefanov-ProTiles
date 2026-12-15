@@ -11,8 +11,8 @@ const BUILT_SPECS: string[] = ["price-list-spec.md"];
 
 const SPEC_FILES: Record<string, string> = {
   "SPEC.md": "SPEC.md",
-  "price-list-spec.md": "docs/reference/price-list-spec.md",
-  "contacts-spec.md": "docs/reference/contacts-spec.md",
+  "price-list-spec.md": "docs/pages/price-list/rules.md",
+  "contacts-spec.md": "docs/pages/contacts/rules.md",
 };
 
 const RULE_ID = /`([CPK][\d.]+-\d+)`/g;

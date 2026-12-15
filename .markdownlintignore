@@ -31,6 +31,8 @@ playwright-report/
 .vercel/
 # WHY: specs and plans written by the Superpowers skills (ADR-0026).
 docs/superpowers/
+# WHY: page rules, designs and plans are working documents (ADR-0038).
+docs/pages/
 
 # --- all directories starting with a dot ---
 # WHY: catch any future dot-dir (e.g. .superpowers) without listing each one.

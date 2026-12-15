@@ -27,7 +27,7 @@ result. Owner, 2026-12-11: "Изображенията които съм дав�
    hero, trust strip, services, process, final CTA, projects and reviews; the
    page never scrolls sideways on a phone; the checks pass.
 9. Out of scope: header and mobile menu ([their own
-   spec](2026-12-11-site-header-design.md)); footer; the process photo; the
+   spec](../header/design.md)); footer; the process photo; the
    `/projects` galleries and covers; real reviews; rewriting the old
    `<services>` texts.
 10. Priority: `PLAN.md`, "2. Home".
@@ -53,22 +53,22 @@ result. Owner, 2026-12-11: "Изображенията които съм дав�
 
 Marks 1–2 (header) moved to the site header draft.
 
-| # | Place | Now | Target | Link |
-|---|---|---|---|---|
-| 3 | Hero, primary | „Заяви оглед ↗“ → `/contacts` | „Вижте услугите“ (voice: „Вие“ form, not „Виж“) | `/services` |
-| 4 | Hero, secondary | „Виж услугите“ → `/services` | „Вижте проектите ни“ (voice: „Вие“ form) | `/projects` |
-| 5 | Process section | „Повече за нас ↗“ | unchanged | `/about-us` |
-| 6 | Final CTA, primary | „Виж цените“ → `/price-list` | „Изчислете сега“ (owner, later the same day; replaces „Изчисли“, which was the informal „ти“ form) | `/calculator` |
-| 7 | Final CTA, secondary | „Свържете се с нас ↗“ → `/contacts` | „Свържете се с нас“ (owner, later the same day; REOPENS the earlier mark „Виж цените“, so `/price-list` is no longer linked from the home body, only from the navigation) | `/contacts` |
+| #   | Place                | Now                                 | Target                                                                                                                                                                    | Link          |
+| --- | -------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| 3   | Hero, primary        | „Заяви оглед ↗“ → `/contacts`       | „Вижте услугите“ (voice: „Вие“ form, not „Виж“)                                                                                                                           | `/services`   |
+| 4   | Hero, secondary      | „Виж услугите“ → `/services`        | „Вижте проектите ни“ (voice: „Вие“ form)                                                                                                                                  | `/projects`   |
+| 5   | Process section      | „Повече за нас ↗“                   | unchanged                                                                                                                                                                 | `/about-us`   |
+| 6   | Final CTA, primary   | „Виж цените“ → `/price-list`        | „Изчислете сега“ (owner, later the same day; replaces „Изчисли“, which was the informal „ти“ form)                                                                        | `/calculator` |
+| 7   | Final CTA, secondary | „Свържете се с нас ↗“ → `/contacts` | „Свържете се с нас“ (owner, later the same day; REOPENS the earlier mark „Виж цените“, so `/price-list` is no longer linked from the home body, only from the navigation) | `/contacts`   |
 
 ### Replaces (decision of 2026-12-08)
 
-| Place | 2026-12-08 | 2026-12-11 (holds) |
-|---|---|---|
-| Hero, primary | „Заяви оглед“ → `/contacts` | „Вижте услугите“ → `/services` |
-| Hero, secondary | „Виж проектите“ → `/projects` | „Вижте проектите ни“ → `/projects` |
-| Final CTA, primary | „Виж колко ще струва“ → `/calculator` | „Изчислете сега“ → `/calculator` |
-| Final CTA, secondary | „Виж цените“ → `/price-list` | „Свържете се с нас“ → `/contacts` |
+| Place                | 2026-12-08                            | 2026-12-11 (holds)                 |
+| -------------------- | ------------------------------------- | ---------------------------------- |
+| Hero, primary        | „Заяви оглед“ → `/contacts`           | „Вижте услугите“ → `/services`     |
+| Hero, secondary      | „Виж проектите“ → `/projects`         | „Вижте проектите ни“ → `/projects` |
+| Final CTA, primary   | „Виж колко ще струва“ → `/calculator` | „Изчислете сега“ → `/calculator`   |
+| Final CTA, secondary | „Виж цените“ → `/price-list`          | „Свържете се с нас“ → `/contacts`  |
 
 The order at the bottom stays final CTA → projects → reviews (confirmed
 2026-12-13).
@@ -85,11 +85,11 @@ approval: a habit is something you do, so „Нашият е, че…“ became 
 every viewport. The title of 03 sounds like an ad on purpose: its text
 answers that.
 
-| Point | Now (title / text) | Target title | Target text, line 1 / line 2 |
-|---|---|---|---|
-| 01 | „Фокус върху детайла“ / „Планиране на разкроя и прецизно изпълнение.“ | „10+ години опит“ | „Под всяка плочка има история.“ / „Ние сме прочели повечето.“ |
-| 02 | „Ясен работен процес“ / „Оглед, подготовка, облицовка и финален контрол.“ | „Опит и практика в Германия“ | „Казват, че лошите навици остават.“ / „Нашият – вече не можем на око.“ |
-| 03 | „Локално обслужване“ / „За обекти във Варна и региона.“ | „Прецизност в детайла“ | „Звучи като реклама за Вас.“ / „Просто „лоши“ навици за нас.“ |
+| Point | Now (title / text)                                                        | Target title                 | Target text, line 1 / line 2                                           |
+| ----- | ------------------------------------------------------------------------- | ---------------------------- | ---------------------------------------------------------------------- |
+| 01    | „Фокус върху детайла“ / „Планиране на разкроя и прецизно изпълнение.“     | „10+ години опит“            | „Под всяка плочка има история.“ / „Ние сме прочели повечето.“          |
+| 02    | „Ясен работен процес“ / „Оглед, подготовка, облицовка и финален контрол.“ | „Опит и практика в Германия“ | „Казват, че лошите навици остават.“ / „Нашият – вече не можем на око.“ |
+| 03    | „Локално обслужване“ / „За обекти във Варна и региона.“                   | „Прецизност в детайла“       | „Звучи като реклама за Вас.“ / „Просто „лоши“ навици за нас.“          |
 
 ## Final CTA block (owner, 2026-12-11 and 2026-12-13)
 
@@ -131,15 +131,16 @@ section (two images and a text).
   `<name>.png`. Dark theme: `<name>-dark.png`, the sharp flat version (he
   rejected the originals on dark: they look like they glow).
 
-  | Place | Picture in `crops/` |
-  |---|---|
-  | `step-execution`, `tile-cutter` | `tile-cutter` |
-  | `calc-stairs` | `stairs` |
-  | `about-silicone` | `silicone` |
-  | `wet-saw` | `wet-saw` |
-  | `demolition` | `demolition` |
-  | `laying` | `laying` |
-  | `priming` | `priming` |
+  | Place                           | Picture in `crops/` |
+  | ------------------------------- | ------------------- |
+  | `step-execution`, `tile-cutter` | `tile-cutter`       |
+  | `calc-stairs`                   | `stairs`            |
+  | `about-silicone`                | `silicone`          |
+  | `wet-saw`                       | `wet-saw`           |
+  | `demolition`                    | `demolition`        |
+  | `laying`                        | `laying`            |
+  | `priming`                       | `priming`           |
+
 - Used by: the four process steps on `<home>`, the four calculator category
   icons, the three standards on `<about-us>` (he rejects the current ones),
   and later cases.
@@ -157,25 +158,25 @@ pointing at the old services lead („…както в калкулатора…
 The texts live in `content/services/services.json`, which `<services>` also
 reads (`src/logic/services/loadServicesPage.ts`).
 
-| # | Element | Now | Target |
-|---|---|---|---|
-| 8 | Section lead | „Четирите основни посоки — както в калкулатора: баня, интериор, екстериор и стълбища.“ | **Final:** „Изберете откъде да започнем. Останалото го мислим ние.“ |
-| 9 | Bathroom card text | „Красивата баня започва от скритото под плочките. Основа, хидроизолация и детайли.“ | **Final:** „Плочките са последното, което ще видите. Първо идва…“ |
-| 10 | Interior card text | „Бързо, без изненади и без компромис с качеството. Дори когато не сте на място.“ | **Final:** „Бързо, без изненади и без компромис. Дори когато…“ |
-| 11 | Exterior card text | „Докато другите къртят, Вие пиете кафето си. Декинг и естествен камък.“ | **Final:** „Студът разлепва плочките на терасата. Освен ако…“ |
-| 12 | Stairs card text | „Ние не строим евтино, ние строим вечно.“ | **Final:** „По стълбите се познава майсторът, защото…“ |
+| #   | Element            | Now                                                                                    | Target                                                              |
+| --- | ------------------ | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| 8   | Section lead       | „Четирите основни посоки — както в калкулатора: баня, интериор, екстериор и стълбища.“ | **Final:** „Изберете откъде да започнем. Останалото го мислим ние.“ |
+| 9   | Bathroom card text | „Красивата баня започва от скритото под плочките. Основа, хидроизолация и детайли.“    | **Final:** „Плочките са последното, което ще видите. Първо идва…“   |
+| 10  | Interior card text | „Бързо, без изненади и без компромис с качеството. Дори когато не сте на място.“       | **Final:** „Бързо, без изненади и без компромис. Дори когато…“      |
+| 11  | Exterior card text | „Докато другите къртят, Вие пиете кафето си. Декинг и естествен камък.“                | **Final:** „Студът разлепва плочките на терасата. Освен ако…“       |
+| 12  | Stairs card text   | „Ние не строим евтино, ние строим вечно.“                                              | **Final:** „По стълбите се познава майсторът, защото…“              |
 
 The trailing „…“ is intentional: the card ends on an open sentence.
 Final texts: owner picks of 2026-12-11 (option „б“ for each of 8–12).
 
 ## Process section (owner marks 13–22)
 
-| Step | Label (19–22) | Title | Text |
-|---|---|---|---|
-| 1 | icon + „Стъпка 1“ | „Оглед и консултация“ (unchanged) | **Final:** „Идваме на място, мерим и оглеждаме. Вие разказвате какво си представяте.“ (15) |
-| 2 | icon + „Стъпка 2“ | „Подготовка и планиране“ (13, was „Подготовка“) | **Final:** „Предлагаме Ви какви материали да вземете и в какъв ред да вървят нужните стъпки.“ (16). „Предлагаме“, not „налагаме“; „нужните стъпки“ so no step is named where it does not apply. |
-| 3 | icon + „Стъпка 3“ | „Професионално изпълнение“ (14, was „Полагане на облицовките“) | **Final:** „Всякакви видове и формати, с правилното лепило за всяка плочка. Бързо, където може, бавно, където трябва.“ (17). Germany is not repeated here: trust point 02 already says it. |
-| 4 | icon + „Стъпка 4“ | „Финален контрол“ (unchanged) | **Final:** „Оглеждаме всичко заедно. Ако сте доволни, ние си тръгваме, а Вие – ако решите – оставяте отзив.“ (18). Leads into the reviews. |
+| Step | Label (19–22)     | Title                                                          | Text                                                                                                                                                                                            |
+| ---- | ----------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | icon + „Стъпка 1“ | „Оглед и консултация“ (unchanged)                              | **Final:** „Идваме на място, мерим и оглеждаме. Вие разказвате какво си представяте.“ (15)                                                                                                      |
+| 2    | icon + „Стъпка 2“ | „Подготовка и планиране“ (13, was „Подготовка“)                | **Final:** „Предлагаме Ви какви материали да вземете и в какъв ред да вървят нужните стъпки.“ (16). „Предлагаме“, not „налагаме“; „нужните стъпки“ so no step is named where it does not apply. |
+| 3    | icon + „Стъпка 3“ | „Професионално изпълнение“ (14, was „Полагане на облицовките“) | **Final:** „Всякакви видове и формати, с правилното лепило за всяка плочка. Бързо, където може, бавно, където трябва.“ (17). Germany is not repeated here: trust point 02 already says it.      |
+| 4    | icon + „Стъпка 4“ | „Финален контрол“ (unchanged)                                  | **Final:** „Оглеждаме всичко заедно. Ако сте доволни, ние си тръгваме, а Вие – ако решите – оставяте отзив.“ (18). Leads into the reviews.                                                      |
 
 - Each step gets an icon when the meaning is not obvious from the text
   ("Иконка ако не се подразбира"), and the label „Стъпка N“.

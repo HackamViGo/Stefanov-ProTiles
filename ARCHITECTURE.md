@@ -25,7 +25,7 @@ related:
 ## Architecture
 
 Layers, folder placement, and import boundaries for this repo. A page spec
-([SPEC.md](SPEC.md) and `docs/reference/*-spec.md`) says what a page does; this
+(`docs/pages/<page>/rules.md`) says what a page does; this
 file says where its code lives. On conflict, this file wins (see
 [AGENTS.md](AGENTS.md), Sources of truth). Product terms:
 [GLOSSARY.md](GLOSSARY.md) (`QuestionBoard`, `SummaryBoard`, `The Hook`). Code

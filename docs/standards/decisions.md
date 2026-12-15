@@ -57,4 +57,4 @@ ADR index (`docs/adrs/`):
 Deprecated (historical only):
 [docs/adrs/archive/](../adrs/archive/). Do not use as sources of
 truth; current layer rules are in [ARCHITECTURE.md](../../ARCHITECTURE.md).
-What the calculator does is in [SPEC.md](../../SPEC.md).
+What the calculator does is in [docs/pages/calculator/](../pages/calculator/common.md).

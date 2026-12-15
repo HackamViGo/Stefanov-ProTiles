@@ -44,14 +44,15 @@ function runSpecIds(cwd: string): { status: number | null; out: string } {
 }
 
 function seedSpecs(repo: string, specBody?: string): void {
-  mkdirSync(join(repo, "docs/reference"), { recursive: true });
+  mkdirSync(join(repo, "docs/pages/price-list"), { recursive: true });
+  mkdirSync(join(repo, "docs/pages/contacts"), { recursive: true });
   writeFileSync(
     join(repo, "SPEC.md"),
     specBody ??
       "# Spec\n\n- `C99-9` Example.\n\n## 14. Enforcement map\n\n- gate: `C99-9`.\n",
   );
-  writeFileSync(join(repo, "docs/reference/price-list-spec.md"), "# P\n");
-  writeFileSync(join(repo, "docs/reference/contacts-spec.md"), "# K\n");
+  writeFileSync(join(repo, "docs/pages/price-list/rules.md"), "# P\n");
+  writeFileSync(join(repo, "docs/pages/contacts/rules.md"), "# K\n");
 }
 
 function initSpecIdsRepo(
@@ -173,18 +174,19 @@ it("spec-ids accepts comma-separated spec IDs on one line", () => {
 it("spec-ids passes in a linked git worktree", () => {
   const repo = makeTempDir("spec-ids-wt-");
   const root = process.cwd();
-  mkdirSync(join(repo, "docs/reference"), { recursive: true });
+  mkdirSync(join(repo, "docs/pages/price-list"), { recursive: true });
+  mkdirSync(join(repo, "docs/pages/contacts"), { recursive: true });
   writeFileSync(
     join(repo, "SPEC.md"),
     readFileSync(join(root, "SPEC.md"), "utf8"),
   );
   writeFileSync(
-    join(repo, "docs/reference/price-list-spec.md"),
-    readFileSync(join(root, "docs/reference/price-list-spec.md"), "utf8"),
+    join(repo, "docs/pages/price-list/rules.md"),
+    readFileSync(join(root, "docs/pages/price-list/rules.md"), "utf8"),
   );
   writeFileSync(
-    join(repo, "docs/reference/contacts-spec.md"),
-    readFileSync(join(root, "docs/reference/contacts-spec.md"), "utf8"),
+    join(repo, "docs/pages/contacts/rules.md"),
+    readFileSync(join(root, "docs/pages/contacts/rules.md"), "utf8"),
   );
   // WHY: built specs (ADR-0016) need a test for every unmapped rule, so the
   // worktree copy carries the real tests folder, not a placeholder.

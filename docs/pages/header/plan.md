@@ -24,7 +24,7 @@ gets the `ThemeMenu`; the drawer hook changes its timer, amount and memory.
 **Tech Stack:** Next.js 16.4.6, React 19.3.1, plain CSS in `src/ui/CSS/`,
 Vitest 4.1.12 (node, static markup), Playwright 1.65.1.
 
-**Spec:** `docs/superpowers/specs/2026-12-11-site-header-design.md`; rules
+**Spec:** `docs/pages/header/design.md`; rules
 `C13-1` to `C13-6` in `SPEC.md` section 13 (`ADR-0031`).
 
 ## Global Constraints
@@ -271,15 +271,15 @@ E2E in `tests/e2e/site-header.spec.ts` (skip without the phone env):
   - CSS, below 1024 px, as custom properties on `.site-header` (px shown;
     rem equivalents are fine if stylelint wants them):
 
-    | Property | Value |
-    |---|---|
-    | row side padding | `clamp(10px, 10vw - 26px, 14px)` |
-    | row gap and actions gap | `clamp(6px, 5vw - 12px, 8px)` |
+    | Property                             | Value                            |
+    | ------------------------------------ | -------------------------------- |
+    | row side padding                     | `clamp(10px, 10vw - 26px, 14px)` |
+    | row gap and actions gap              | `clamp(6px, 5vw - 12px, 8px)`    |
     | ☰ width (height 40 px, transparent) | `clamp(32px, 20vw - 40px, 40px)` |
-    | handset size | `clamp(38px, 10vw + 2px, 42px)` |
-    | CTA height | `clamp(40px, 5vw + 22px, 42px)` |
-    | CTA side padding | `clamp(12px, 10vw - 24px, 16px)` |
-    | logo mark | `clamp(34px, 10vw - 2px, 38px)` |
+    | handset size                         | `clamp(38px, 10vw + 2px, 42px)`  |
+    | CTA height                           | `clamp(40px, 5vw + 22px, 42px)`  |
+    | CTA side padding                     | `clamp(12px, 10vw - 24px, 16px)` |
+    | logo mark                            | `clamp(34px, 10vw - 2px, 38px)`  |
 
   - Below 360 px: `.site-header .brand__name { display: none; }`.
   - The edge strip starts below the header (`top: var(--header-height)`), so
@@ -337,7 +337,7 @@ E2E in `tests/e2e/site-header.spec.ts` (skip without the phone env):
 
 - [ ] `DESIGN-SYSTEM.md` breakpoint row and "Global shell": theme menu in
       footer and drawer, ☰ in the mobile row, call pill and handset.
-- [ ] `docs/reference/contacts-spec.md` `K2-4`: one line that the header
+- [ ] `docs/pages/contacts/rules.md` `K2-4`: one line that the header
       reuses this call button (`C13-2`). No new glossary term: the header uses
       the call `ContactButton`.
 - [ ] `PLAN.md`: tick the header item.

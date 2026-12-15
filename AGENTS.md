@@ -119,8 +119,8 @@ in an issue is a finding to report.
 
 - A decision that is hard to reverse, surprising, and a real trade-off gets a
   small ADR in `docs/adrs/` (one decision per file) before the code.
-- Every test names the rule it checks with `// spec: <ID>` from `SPEC.md` or
-  the page specs. Write a test only for a rule that has an ID.
+- Every test names the rule it checks with `// spec: <ID>`, listed in
+  `SPEC.md` or a page's rules. Write a test only for a rule that has an ID.
 
 ## Domain
 
@@ -142,8 +142,8 @@ Open a document when its case applies; read files over 300 lines by section.
 - `ARCHITECTURE.md`: before you create a file, move one, or import across
   layers.
 - `DESIGN-SYSTEM.md`: before you build or style a component.
-- `SPEC.md`: the calculator rules by ID. `docs/reference/<page>-spec.md`: the
-  rules of the other pages.
+- `docs/pages/<page>/rules.md`: the rules of a page (calculator: `common.md`
+  and one file per branch). `SPEC.md`: only the list of rule IDs.
 - `GLOSSARY.md` + `GLOSSARY-MAP.md`: before you name a term, a symbol or a
   route.
 - `docs/reference/gates.md`: when a check fails, or before you touch a gate.
@@ -162,8 +162,7 @@ On conflict, prefer in order:
 3. `PLAN.md`: the goal of the site
 4. `ARCHITECTURE.md` and `DESIGN-SYSTEM.md`: layers, forbidden patterns,
    atomic design rules, for every page
-5. `SPEC.md`, `docs/reference/price-list-spec.md`,
-   `docs/reference/contacts-spec.md`: what one page does
+5. `docs/pages/<page>/rules.md`: what one page does
 6. `GLOSSARY.md` + `GLOSSARY-MAP.md`: terms and page slugs
 7. `docs/reference/gates.md`: gates
 8. `project.config.json`: route registry
