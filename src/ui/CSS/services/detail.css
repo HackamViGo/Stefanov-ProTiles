@@ -176,6 +176,13 @@
   display: none;
 }
 
+/* Phone, no phone configured: inspection has no neighbour and takes the row. */
+@media (width < 900px) {
+  .service-detail__ending-actions:not(:has(.service-detail__ending-call)) > * {
+    grid-column: 1 / -1;
+  }
+}
+
 .service-detail__ending-body {
   max-width: 40rem;
   margin: 1.25rem auto 0;
@@ -197,18 +204,23 @@
     display: flex;
   }
 
-  /* The number stays on one line; in a narrow third it clips at the end. */
+  /* A short question must not squeeze the thirds below the number. */
+  .service-detail__ending-lead {
+    min-width: min(100%, 35rem);
+  }
+
   .service-detail__ending-call--pill .button {
     gap: 0.25rem;
-    justify-content: safe center;
     padding-inline: 0.4rem;
-    font-size: 0.75rem;
   }
 
   .service-detail__ending-call--pill .contact-button__label {
-    min-width: 0;
-    overflow: hidden;
     white-space: nowrap;
+  }
+
+  /* No phone configured: the two buttons fill the row. */
+  .service-detail__ending-actions:not(:has(.service-detail__ending-call)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .service-detail__ending-actions .service-detail__ending-call--icon {

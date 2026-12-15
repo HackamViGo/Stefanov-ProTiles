@@ -147,6 +147,19 @@
   }
 }
 
+/* Tall screen: a cropped frame at full column width is about as tall as its
+   text. It stays one run (18.75rem) shorter than the text, so it can stay
+   pinned; the width narrows with the height, keeping the crop. */
+@media (width >= 900px) and (height > 900px) and (prefers-reduced-motion: no-preference) {
+  .service-reveal--cropped .service-reveal__frame {
+    width: min(
+      100%,
+      min(100svh - var(--header-height), 100cqh - 18.75rem) *
+        var(--reveal-frame-w) / var(--reveal-crop-h)
+    );
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .service-reveal__track {
     height: auto;

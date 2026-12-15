@@ -47,10 +47,10 @@ Status (owner, 2026-12-14): done.
 
 ## 3. Services
 
-Status (2026-12-15): done.
+Status (2026-12-15): built, awaiting the owner's review.
 
 - mobile first
-- service pages: done 2026-12-15 (`docs/superpowers/specs/2026-12-14-service-pages-design.md`)
+- service pages: built 2026-12-15, awaiting the owner's review (`docs/superpowers/specs/2026-12-14-service-pages-design.md`)
 
 ## 4. Projects
 

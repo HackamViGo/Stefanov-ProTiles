@@ -17,6 +17,7 @@ import { attachConsoleErrorCollector } from "./attachConsoleErrorCollector";
 
 const PHONE_SIZE = { width: 390, height: 844 };
 const DESKTOP_SIZE = { width: 1280, height: 900 };
+const TALL_SIZE = { width: 1920, height: 1080 };
 const NARROW_SIZE = { width: 320, height: 720 };
 const SLUGS = ["bathroom", "interior", "exterior", "stairs"] as const;
 const phone = process.env["NEXT_PUBLIC_CONTACT_PHONE"]?.trim() ?? "";
@@ -262,6 +263,13 @@ test("desktop call button shows the masked number of the header", async ({
   const fontSize = await label.evaluate((element) =>
     Number.parseFloat(getComputedStyle(element).fontSize),
   );
+  // Clipped text makes the content wider than its box.
+  for (const box of [label, call.getByRole("button")]) {
+    const overflow = await box.evaluate(
+      (element) => element.scrollWidth - element.clientWidth,
+    );
+    expect(overflow, "the number is not clipped").toBeLessThanOrEqual(0);
+  }
   // Two lines of text would be at least twice the font size.
   expect((await boxOf(label)).height, "the number is on one line").toBeLessThan(
     2 * fontSize,
@@ -402,6 +410,36 @@ test("exterior desktop layout and finished deck", async ({ page }) => {
   await expect(final).toHaveCSS("opacity", "0");
   await scrollToScreenBottom(p.heading(1));
   await expect(final).toHaveCSS("opacity", "1");
+});
+
+test("exterior tall desktop: deck finished before the stone, frame in view", async ({
+  page,
+}) => {
+  await open(page, "exterior", TALL_SIZE);
+  const stone = interiorFigure(page, STONE_ALT);
+  const final = page.locator(".service-reveal__final");
+  const frame = page.locator(".service-reveal__frame");
+  await expect(final).toHaveCSS("opacity", "0");
+
+  // The last scroll position before the stone photo enters the screen.
+  await scrollToScreenBottom(stone);
+  await expect(final).toHaveCSS("opacity", "1");
+  const done = await boxOf(frame);
+  expect(done.width / done.height).toBeCloseTo(3 / 4, 2);
+  const header = await page
+    .locator(".service-reveal__sticky")
+    .evaluate((element) => Number.parseFloat(getComputedStyle(element).top));
+  expect(done.y).toBeGreaterThanOrEqual(header - 1);
+  expect(done.y + done.height).toBeLessThanOrEqual(TALL_SIZE.height);
+
+  // Scrolled on, the finished deck stays pinned under the header.
+  await page.evaluate(
+    (by) => {
+      window.scrollBy({ top: by, behavior: "instant" });
+    },
+    done.y - header + 100,
+  );
+  expect((await boxOf(frame)).y).toBeCloseTo(header, 0);
 });
 
 test("stairs phone: animation before the text, two screens long", async ({
