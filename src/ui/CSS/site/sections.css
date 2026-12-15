@@ -24,6 +24,12 @@
   margin-bottom: 0.15em;
 }
 
+/* Italic "ProTiles": a little tracking and no ligatures keep the T and the i apart. */
+.section-heading__brand em {
+  letter-spacing: 0.03em;
+  font-variant-ligatures: none;
+}
+
 .page-hero .section-heading > p {
   color: var(--color-text-muted);
   font-size: 0.9375rem;
