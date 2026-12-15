@@ -93,6 +93,32 @@
   height: 20px;
 }
 
+.mobile-nav-edge {
+  position: fixed;
+  inset-block: var(--header-height) 0;
+  inset-inline-start: 0;
+  width: var(--mobile-edge-width);
+  z-index: 51;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.mobile-nav-edge::before {
+  content: "";
+  position: absolute;
+  inset-block: 22%;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: color-mix(in srgb, var(--color-accent) 58%, transparent);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
 .mobile-nav-backdrop {
   position: fixed;
   inset: var(--header-height) 0 0;
@@ -257,6 +283,14 @@
   }
 }
 
+/* The edge strip (C13-5) covers the left of the page below the header, so the
+   page content starts to the right of it and the strip never overlaps a tap. */
+@media (max-width: 1023px) {
+  main {
+    padding-inline-start: var(--mobile-edge-width);
+  }
+}
+
 @media (min-width: 1024px) {
   .header-call.header-call--icon {
     display: none;
@@ -294,6 +328,7 @@
     display: inline-flex;
   }
 
+  .mobile-nav-edge,
   .mobile-nav-drawer {
     display: none;
   }

@@ -38,6 +38,7 @@
 
   --container-max: 1440px;
   --header-height: 6rem;
+  --mobile-edge-width: clamp(18px, 5vw, 36px);
   --section-padding-y: clamp(3.75rem, 6vw, 6rem);
   --focus-ring-width: 2px;
   --focus-ring-offset: 3px;

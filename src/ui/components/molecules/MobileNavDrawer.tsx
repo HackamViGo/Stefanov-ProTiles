@@ -1,5 +1,5 @@
 /**
- * @file slide-in drawer with a left-edge swipe for mobile/tablet navigation.
+ * @file left-edge strip and slide-in drawer for mobile/tablet navigation.
  */
 "use client";
 
@@ -11,7 +11,7 @@ import { NavLink } from "../atoms/NavLink";
 type NavLinkItem = { href: string; label: string };
 
 /**
- * Backdrop and navigation drawer (opened by the left-edge swipe) below the header breakpoint.
+ * Edge handle, backdrop, and navigation drawer below the header breakpoint.
  *
  * @param props - Open state, labels, links, theme menu, and navigation callbacks.
  */
@@ -27,12 +27,14 @@ export function MobileNavDrawer(props: {
   onCloseAction: () => void;
   onNavigateAction: () => void;
 }): ReactElement {
+  const edgeRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
   const peeking = useMobileNavPeekHint(props.peekEnabled, props.open);
 
   useMobileNavEdgeGesture({
     enabled: props.peekEnabled,
     open: props.open,
+    edgeRef,
     drawerRef,
     onOpenAction: props.onOpenAction,
     onCloseAction: props.onCloseAction,
@@ -48,6 +50,16 @@ export function MobileNavDrawer(props: {
 
   return (
     <>
+      <button
+        ref={edgeRef}
+        type="button"
+        className="mobile-nav-edge"
+        aria-hidden="true"
+        tabIndex={-1}
+        onClick={() => {
+          if (!props.open) props.onOpenAction();
+        }}
+      />
       {props.open ? (
         <button
           type="button"

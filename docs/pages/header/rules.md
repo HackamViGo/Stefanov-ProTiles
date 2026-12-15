@@ -29,10 +29,15 @@ spec-ids check reads a site-shell spec of its own (`ADR-0031`). Design:
   mark 34→38 px.
 - `C13-4` The `ThemeMenu` is in the footer at every width and in the mobile
   menu drawer.
-- `C13-5` On mobile, a tap on ☰ and a swipe from the left screen edge both
-  open the menu drawer from the left.
+- `C13-5` On mobile, a tap on ☰, a tap on the left edge strip and a swipe from
+  the left screen edge all open the menu drawer from the left. The strip
+  (`.mobile-nav-edge`, `--mobile-edge-width` = 18 to 36 px, full height under
+  the header, a thin gold accent bar) shows below 1024 px. The page content
+  (`main` and the footer) has a left inset of the same width, so the strip
+  never covers a tappable control; the header is above the strip and is not
+  shifted.
 - `C13-6` About 5 s after the first page of a visit opens, the closed drawer
-  peeks in by 6–7% of the screen width and slides back. Once per visit (the
+  peeks in by 6–7% of the screen width and slides back (the strip stays). Once per visit (the
   browser session), not again on the next page. Never with reduced motion,
   never while the drawer is open, and not after the visitor has opened the
   drawer once.

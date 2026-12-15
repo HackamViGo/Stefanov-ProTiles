@@ -11,6 +11,13 @@
   margin-top: auto;
 }
 
+/* The left edge strip (C13-5) covers the page below 1024 px: start right of it. */
+@media (max-width: 1023px) {
+  .footer {
+    padding-inline-start: var(--mobile-edge-width);
+  }
+}
+
 .footer-grid {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
