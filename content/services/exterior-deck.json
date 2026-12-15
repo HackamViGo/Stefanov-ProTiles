@@ -2,6 +2,7 @@
   "frameWidth": 1056,
   "frameHeight": 1872,
   "cropHeight": 1408,
+  "wideRun": { "startTop": 400, "endBottom": 0.95, "minPx": 500 },
   "scrollScreens": 2,
   "phoneAutoplaySeconds": 7,
   "baseSrc": "/media/services/exterior-deck/base.webp",

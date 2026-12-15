@@ -5,6 +5,7 @@
 import type {
   ServiceDetailReveal,
   ServiceDetailRevealLayer,
+  ServiceDetailRevealWideRun,
 } from "../../contracts/services/serviceDetailBands";
 import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
 import { assertNonEmptyString } from "../site/assertContentStrings";
@@ -60,7 +61,7 @@ function parseScrollScreens(raw: unknown, path: string): number {
   return value;
 }
 
-function parseSeconds(raw: unknown, path: string): number {
+function parsePositiveNumber(raw: unknown, path: string): number {
   if (typeof raw !== "number" || !Number.isFinite(raw) || raw <= 0) {
     throw new Error(`${path} must be a positive number`);
   }
@@ -79,6 +80,15 @@ function parseCropHeight(
     );
   }
   return value;
+}
+
+function parseWideRun(raw: unknown, path: string): ServiceDetailRevealWideRun {
+  const record = assertJsonRecord(raw, path);
+  return {
+    startTop: parsePositiveNumber(record["startTop"], `${path}.startTop`),
+    endBottom: parsePositiveNumber(record["endBottom"], `${path}.endBottom`),
+    minPx: parsePositiveNumber(record["minPx"], `${path}.minPx`),
+  };
 }
 
 /**
@@ -118,8 +128,11 @@ export function parseServiceDetailReveal(
       reveal.frameHeight,
     );
   }
+  if (record["wideRun"] !== undefined) {
+    reveal.wideRun = parseWideRun(record["wideRun"], `${path}.wideRun`);
+  }
   if (record["phoneAutoplaySeconds"] !== undefined) {
-    reveal.phoneAutoplaySeconds = parseSeconds(
+    reveal.phoneAutoplaySeconds = parsePositiveNumber(
       record["phoneAutoplaySeconds"],
       `${path}.phoneAutoplaySeconds`,
     );

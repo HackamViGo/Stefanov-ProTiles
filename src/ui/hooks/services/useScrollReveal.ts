@@ -13,6 +13,8 @@ import {
 import { useEffect, type RefObject } from "react";
 import type { ServiceDetailReveal } from "@/contracts/services/serviceDetailBands";
 import { useMatchMedia } from "@/ui/hooks/shared/useMatchMedia";
+import { wideProgress } from "./revealRun";
+import { useWideRun } from "./useWideRun";
 
 /** Same breakpoint as the two-column rules in `reveal.css`. */
 const WIDE_QUERY = "(min-width: 900px)";
@@ -22,22 +24,8 @@ const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 /** Part of the reveal that must be in view before the phone run starts. */
 const AUTOPLAY_THRESHOLD = 0.4;
 
-/**
- * Wide screens: the track is as tall as the text column. It starts below 260px
- * from the top, so the base photo is bare on load; it ends before the frame unpins.
- */
-const WIDE_OFFSET: ["start 260px", "end 108%"] = ["start 260px", "end 108%"];
-
-/**
- * Wide screens, a reveal with its own crop: the frame is shorter than the screen
- * and the text beside it barely longer, so the run starts with the first scroll
- * and lasts until the frame unpins. With the offsets above it was over in a third
- * of that.
- */
-const WIDE_CROPPED_OFFSET: ["start 400px", "end 95%"] = [
-  "start 400px",
-  "end 95%",
-];
+/** Length of the timed run when a manifest names none for phones. */
+const FALLBACK_SECONDS = 5;
 
 /** Narrow screens: the reveal runs over its own tall track. */
 const NARROW_OFFSET: ["start start", "end end"] = ["start start", "end end"];
@@ -113,25 +101,34 @@ export function useScrollReveal(
   reveal: ServiceDetailReveal,
 ): ScrollRevealMotion {
   const wide = useMatchMedia(WIDE_QUERY, false);
-  const wideOffset =
-    reveal.cropHeight === undefined ? WIDE_OFFSET : WIDE_CROPPED_OFFSET;
   const { scrollYProgress } = useScroll({
     target: trackRef,
-    offset: wide ? wideOffset : NARROW_OFFSET,
+    offset: NARROW_OFFSET,
   });
-
-  // `motion` keeps the native scroll timeline of the first offset (the server
-  // renders the narrow one). A derived value drops it, so the offset can change.
-  const scrolled = useTransform(scrollYProgress, (value) => value);
-
+  const { scrollY } = useScroll();
   const reducedMotion = useMatchMedia(REDUCED_MOTION_QUERY, false);
-  const seconds = reveal.phoneAutoplaySeconds;
-  const source = revealSource(wide, reducedMotion, seconds);
+  const picked = revealSource(wide, reducedMotion, reveal.phoneAutoplaySeconds);
+  const wideRun = useWideRun(
+    trackRef,
+    reveal.wideRun,
+    wide && picked === "scroll",
+  );
+  // A desktop page too short to scroll through the run plays it on a clock.
+  const source = wideRun?.kind === "timed" ? "autoplay" : picked;
+  const seconds = reveal.phoneAutoplaySeconds ?? FALLBACK_SECONDS;
+
+  // `motion` keeps the native scroll timeline of an offset. A derived value
+  // drops it, so the source can change.
+  const narrowed = useTransform(scrollYProgress, (value) => value);
+  const widened = useTransform(scrollY, (value) =>
+    wideRun?.kind === "scroll" ? wideProgress(value, wideRun) : 0,
+  );
+  const scrolled = wide ? widened : narrowed;
   const timed = useMotionValue(0);
 
   useEffect(() => {
     if (source === "final") timed.set(1);
-    if (source !== "autoplay" || seconds === undefined) return undefined;
+    if (source !== "autoplay") return undefined;
     const element = trackRef.current;
     if (element === null) {
       throw new Error("reveal autoplay: the track element is not mounted");

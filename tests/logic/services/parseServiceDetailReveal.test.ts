@@ -135,3 +135,22 @@ describe("parseServiceDetailReveal cropHeight", () => {
     ).toThrow(/cropHeight must be at most frameHeight 2060, found 2061/);
   });
 });
+
+describe("parseServiceDetailReveal wideRun", () => {
+  // design: service-pages — Exterior
+  it("parses the desktop timing", () => {
+    const wideRun = { startTop: 400, endBottom: 0.95, minPx: 500 };
+    const model = parseServiceDetailReveal(revealFixture({ wideRun }), PATH);
+    expect(model.wideRun).toEqual(wideRun);
+  });
+
+  // design: service-pages — Exterior
+  it("rejects a run without a minimum length", () => {
+    expect(() =>
+      parseServiceDetailReveal(
+        revealFixture({ wideRun: { startTop: 400, endBottom: 0.95 } }),
+        PATH,
+      ),
+    ).toThrow(/wideRun\.minPx must be a positive number/);
+  });
+});

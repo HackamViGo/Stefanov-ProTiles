@@ -18,6 +18,16 @@ export type ServiceDetailRevealLayer = {
   height: number;
 };
 
+/** Desktop scroll timing of a reveal. */
+export type ServiceDetailRevealWideRun = {
+  /** The run starts when the track top is this many px below the screen top. */
+  startTop: number;
+  /** It ends when the track bottom is at this share of the screen height. */
+  endBottom: number;
+  /** Shortest run in scroll px. */
+  minPx: number;
+};
+
 /** Scroll-driven layer reveal shown as a band visual. */
 export type ServiceDetailReveal = {
   /** Compositing frame width (px). */
@@ -36,6 +46,8 @@ export type ServiceDetailReveal = {
   finalAlt: string;
   /** Layers in laying order. */
   layers: ServiceDetailRevealLayer[];
+  /** Desktop timing; absent means the default. */
+  wideRun?: ServiceDetailRevealWideRun;
   /** Frame pixels shown, from the top down; absent means the stage-crop default. */
   cropHeight?: number;
   /** Seconds for the phone autoplay run; absent means phone scrolls too. */

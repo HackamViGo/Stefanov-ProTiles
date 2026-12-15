@@ -139,10 +139,17 @@
     position: absolute;
     inset: 0;
     height: auto;
+    container-type: size;
   }
 
   .service-reveal__sticky {
     height: auto;
+  }
+
+  /* On a tall screen a wide frame would outgrow the text and cover what follows:
+     it stops at the track and the stage crops. */
+  .service-reveal__frame {
+    max-height: min(100svh - var(--header-height), 100cqh);
   }
 }
 
