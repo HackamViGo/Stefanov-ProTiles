@@ -36,3 +36,6 @@ spec-ids check reads a site-shell spec of its own (`ADR-0031`). Design:
   browser session), not again on the next page. Never with reduced motion,
   never while the drawer is open, and not after the visitor has opened the
   drawer once.
+- `C13-7` The open menu drawer and its backdrop start under the header, never
+  over it: ☰, the logo mark, the call button and „Заявете оглед“ stay visible
+  and tappable, and ☰ closes the drawer again.

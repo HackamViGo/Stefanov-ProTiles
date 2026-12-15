@@ -55,7 +55,7 @@ export function SiteHeader(props: SiteChromeViewModel["header"]): ReactElement {
           aria-label={props.brandOpenMenu}
           aria-expanded={mobileOpen}
           aria-controls={mobileMenuId}
-          onClick={openMobile}
+          onClick={mobileOpen ? closeMobile : openMobile}
         >
           <MenuIcon />
         </button>

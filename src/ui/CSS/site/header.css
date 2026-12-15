@@ -121,7 +121,7 @@
 
 .mobile-nav-backdrop {
   position: fixed;
-  inset: 0;
+  inset: var(--header-height) 0 0;
   z-index: 54;
   margin: 0;
   padding: 0;
@@ -132,7 +132,9 @@
 
 .mobile-nav-drawer {
   position: fixed;
-  inset-block: 0;
+
+  /* WHY: the drawer starts under the header so the header stays usable (C13-7). */
+  inset-block: var(--header-height) 0;
   inset-inline-start: 0;
   z-index: 55;
   width: min(18.5rem, 86vw);
@@ -170,7 +172,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  padding-block: calc(var(--header-height) + 1rem) 1.5rem;
+  padding-block: 1rem 1.5rem;
 }
 
 .site-nav--mobile {

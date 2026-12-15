@@ -43,7 +43,7 @@ there and its ID is added here.
 
 ## [header/rules](docs/pages/header/rules.md)
 
-`C13-1`, `C13-2`, `C13-3`, `C13-4`, `C13-5`, `C13-6`.
+`C13-1`, `C13-2`, `C13-3`, `C13-4`, `C13-5`, `C13-6`, `C13-7`.
 
 ## [home/rules](docs/pages/home/rules.md)
 
