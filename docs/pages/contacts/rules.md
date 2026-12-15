@@ -144,6 +144,16 @@ defined in `SPEC.md` (`C9.2-3`).
 - `K6-1` A form test covers required fields and the unavailable message.
 - `K6-2` A hand-off test covers a valid payload, an expired payload and an
   invalid payload.
+- `K6-3` The form remembers „Име“ and „Телефон“ in the visitor's browser only
+  (`localStorage`, key `contact:profile`, value `{ name, phone, savedAt }`;
+  nothing is sent). The next visit prefills them after mount, so the page stays
+  static. The entry lives 30 days from the last edit (the same window as the
+  hand-off, `isWithinCalcStorageTtl`); an expired or malformed entry is ignored
+  and removed. A field the visitor has already typed in is not overwritten.
+  Both fields empty removes the key. Email, location, the message and the
+  consent are never stored (the message comes from the hand-off, which has its
+  own 30-day storage, `K4-1`). The dialog note and the privacy policy do not
+  mention this storage yet.
 
 ## 7. Enforcement map
 

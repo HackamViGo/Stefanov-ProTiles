@@ -497,3 +497,37 @@ test.describe("contacts mail dialog", () => {
     );
   });
 });
+
+test.describe("contacts remembered name and phone", () => {
+  // spec: K6-3
+  test("name and phone come back after a reload, nothing else is stored", async ({
+    page,
+  }) => {
+    await page.goto("/contacts");
+    await page.locator("#contact-name").fill("Иван Петров");
+    await page.locator("#contact-phone").fill("0888123456");
+    await page.locator("#contact-email").fill("ivan@example.com");
+    await page.reload();
+    await expect(page.locator("#contact-name")).toHaveValue("Иван Петров");
+    await expect(page.locator("#contact-phone")).toHaveValue("0888123456");
+    await expect(page.locator("#contact-email")).toHaveValue("");
+    const stored = await page.evaluate(() =>
+      window.localStorage.getItem("contact:profile"),
+    );
+    expect(stored).not.toContain("ivan@example.com");
+  });
+
+  // spec: K6-3
+  test("a malformed entry is ignored and removed without a crash", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem("contact:profile", "{broken");
+    });
+    await page.goto("/contacts");
+    await expect(page.locator("#contact-name")).toHaveValue("");
+    expect(
+      await page.evaluate(() => window.localStorage.getItem("contact:profile")),
+    ).toBeNull();
+  });
+});

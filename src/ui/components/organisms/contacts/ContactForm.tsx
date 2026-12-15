@@ -3,7 +3,7 @@
  */
 "use client";
 
-import type { ReactElement } from "react";
+import { useRef, type ReactElement } from "react";
 import { Button } from "../../atoms/Button";
 import { DecisionDialog } from "../../molecules/DecisionDialog";
 import { ContactButton } from "../../molecules/ContactButton";
@@ -11,6 +11,7 @@ import { formatMaskedPhone } from "@/contracts/contacts/contactChannels";
 import type { ContactFormLabels } from "@/contracts/contacts/contactFormLabels";
 import type { ContactsMailDialogCopy } from "@/contracts/contacts/contactsMailDialogCopy";
 import { useContactForm } from "@/ui/hooks/contacts/useContactForm";
+import { useContactProfileMemory } from "@/ui/hooks/contacts/useContactProfileMemory";
 import { useContactFormHandoffPrefill } from "@/ui/hooks/contacts/useContactFormHandoffPrefill";
 import type { ContactsHandoffPrefill } from "@/ui/hooks/contacts/useContactsHandoffView";
 
@@ -155,6 +156,8 @@ export function ContactForm(props: {
     subjectBg: props.mail.copy.subjectBg,
     serviceCategories: props.serviceCategories,
   });
+  const formRef = useRef<HTMLFormElement>(null);
+  useContactProfileMemory(formRef);
   const prefillBinding = useContactFormHandoffPrefill(props.handoffPrefill);
   const showServiceHint =
     props.serviceHintBg !== undefined && props.handoffPrefill !== undefined;
@@ -162,6 +165,7 @@ export function ContactForm(props: {
   return (
     <>
       <form
+        ref={formRef}
         className="contact-form"
         name="contactForm"
         onSubmit={handleSubmit}
