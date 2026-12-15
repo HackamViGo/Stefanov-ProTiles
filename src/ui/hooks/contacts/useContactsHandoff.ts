@@ -3,7 +3,7 @@
  */
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   CALC_HANDOFF_STORAGE_KEY,
   type HandoffPayload,
@@ -16,12 +16,10 @@ export type ContactsHandoffHydration = "none" | "loaded";
 /** Hand-off visibility: `show` the board, `ask` the dialog, or `none` (K4-1). */
 export type ContactsHandoffState = "show" | "ask" | "none";
 
-/** The only mark The Hook sets; any other query is no mark (K4-1). */
-const HANDOFF_MARK = "from=calculator";
-
+/** The only mark The Hook sets is `?from=calculator`; any other query is no mark (K4-1). */
 function hasHandoffMark(search: string): boolean {
   const params = new URLSearchParams(search);
-  return params.size === 1 && params.toString() === HANDOFF_MARK;
+  return params.get("from") === "calculator" && [...params].length === 1;
 }
 
 /**
@@ -41,6 +39,17 @@ export function resolveContactsHandoffState(
     return "none";
   }
   return hasHandoffMark(search) ? "show" : "ask";
+}
+
+/** Applies the visitor's dialog answer; only `ask` reacts to it (K4-1). */
+function applyAnswer(
+  state: ContactsHandoffState,
+  answer: "show" | "skip" | undefined,
+): ContactsHandoffState {
+  if (state !== "ask" || answer === undefined) {
+    return state;
+  }
+  return answer === "show" ? "show" : "none";
 }
 
 /**
@@ -72,16 +81,14 @@ export function useContactsHandoff(): {
     /* eslint-enable react-hooks/set-state-in-effect -- re-enable after mount read */
   }, []);
 
-  const state: ContactsHandoffState =
-    found === null
-      ? "none"
-      : found.state === "ask"
-        ? answer === "show"
-          ? "show"
-          : answer === "skip"
-            ? "none"
-            : "ask"
-        : found.state;
+  const showSaved = useCallback(() => {
+    setAnswer("show");
+  }, []);
+  const skipSaved = useCallback(() => {
+    setAnswer("skip");
+  }, []);
+
+  const state = applyAnswer(found?.state ?? "none", answer);
   const payload = state === "show" && found !== null ? found.payload : null;
   const handoffHydration: ContactsHandoffHydration | undefined =
     found === null ? undefined : payload === null ? "none" : "loaded";
@@ -90,11 +97,7 @@ export function useContactsHandoff(): {
     payload,
     state,
     handoffHydration,
-    showSaved: () => {
-      setAnswer("show");
-    },
-    skipSaved: () => {
-      setAnswer("skip");
-    },
+    showSaved,
+    skipSaved,
   };
 }
