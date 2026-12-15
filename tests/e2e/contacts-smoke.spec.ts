@@ -311,6 +311,20 @@ test.describe("contacts call button", () => {
     await expect(bubble).not.toBeVisible();
   });
 
+  // spec: K2-6
+  test("form call button is the masked pill and opens the full number", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto("/contacts");
+    const pill = page.locator(".contact-form__submit-row .contact-button");
+    await expect(pill).toContainText("+359 89X XXX XXX");
+    await pill.click();
+    await expect(page.locator("main").getByRole("status")).toContainText(
+      "0894 235 435",
+    );
+  });
+
   // spec: K2-4
   test("coarse pointer renders a tel link", async ({ page }) => {
     await stubCoarsePointer(page);

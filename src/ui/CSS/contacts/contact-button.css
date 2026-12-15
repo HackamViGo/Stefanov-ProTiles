@@ -4,6 +4,20 @@
   gap: 0.5rem;
 }
 
+/* Pill: outlined like button--secondary, 48 px high, gold handset. Shared by
+   the header and the contacts form (K2-6, C13-2). */
+.contact-button--pill.button,
+.contact-button--pill .button {
+  min-height: 48px;
+  padding: 0 20px 0 16px;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.contact-button--pill svg {
+  color: var(--color-accent);
+}
+
 .contact-button-wrap {
   position: relative;
   display: inline-block;

@@ -12,7 +12,11 @@ spec-ids check reads a site-shell spec of its own (`ADR-0031`). Design:
   XXX XXX“ at every width. The `ThemeMenu` is not in the header.
 - `C13-2` The call pill is the call `ContactButton` of `K2-4`: a click opens
   the bubble with `0894 235 435`; an outside click or Esc closes it; with a
-  coarse pointer it is a `tel:+359894235435` link. The masked text and the
+  coarse pointer it is a `tel:+359894235435` link. The round handset
+  (`C13-1`, `C13-3`) follows the same rule: a `tel:` link on a coarse
+  pointer, a button with the bubble on a fine one. The pill look is the
+  shared `contact-button--pill` class, also used on the contacts form
+  (`K2-6`). The masked text and the
   link come from env `NEXT_PUBLIC_CONTACT_PHONE`. Without a phone in env the
   header shows no call control.
 - `C13-3` Mobile header (below 1024 px), one row left to right: ☰, logo mark,

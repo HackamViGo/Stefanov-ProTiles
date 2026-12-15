@@ -6,6 +6,7 @@
 import type { ReactElement } from "react";
 import { Button } from "../../atoms/Button";
 import { ContactButton } from "../../molecules/ContactButton";
+import { formatMaskedPhone } from "@/contracts/contacts/contactChannels";
 import type { ContactFormLabels } from "@/contracts/contacts/contactFormLabels";
 import { useContactForm } from "@/ui/hooks/contacts/useContactForm";
 import { useContactFormHandoffPrefill } from "@/ui/hooks/contacts/useContactFormHandoffPrefill";
@@ -179,8 +180,10 @@ export function ContactForm(props: {
         {props.callChannel !== null && props.callChannel !== undefined ? (
           <ContactButton
             kind="call"
-            label={props.callChannel.label}
+            label={formatMaskedPhone(props.callChannel.phone)}
+            accessibleLabel={`${props.callChannel.label}, ${formatMaskedPhone(props.callChannel.phone)}`}
             phone={props.callChannel.phone}
+            className="contact-button--pill"
           />
         ) : null}
       </div>

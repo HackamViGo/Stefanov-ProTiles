@@ -82,7 +82,7 @@ export function SiteHeader(props: SiteChromeViewModel["header"]): ReactElement {
                 phone={props.call.phone}
                 label={props.call.maskedLabel}
                 accessibleLabel={`${props.call.label}, ${props.call.maskedLabel}`}
-                className="header-call header-call--pill"
+                className="contact-button--pill header-call header-call--pill"
               />
               <ContactButton
                 kind="call"

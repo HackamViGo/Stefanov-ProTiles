@@ -36,7 +36,10 @@ defined in `SPEC.md` (`C9.2-3`).
 - `K2-4` The phone is one `ContactButton` of kind `call`: a handset icon and
   „Обадете се“ in one button. On mobile it is a `tel:+359894235435` link that
   opens the dialer. On desktop a click opens a small bubble with the number
-  `0894 235 435`. The bubble closes on an outside click or Esc. The env holds
+  `0894 235 435`. The bubble closes on an outside click or Esc. The icon-only
+  variant (a round handset, no label) follows the same rule: a `tel:` link on
+  a coarse pointer, a button with the bubble on a fine one; it never navigates
+  on a desktop. The env holds
   `0894235435`; code builds the link and the display form from it. The site
   header reuses this call button with the masked number (`C13-2`).
 - `K2-5` The email button `ContactButton` of kind `mail` („Пишете ни“) is
@@ -44,7 +47,11 @@ defined in `SPEC.md` (`C9.2-3`).
   opens Gmail web compose in a new tab with the address filled in; on mobile
   it is a `mailto:` link.
 - `K2-6` The form's submit row holds „Изпрати запитване“ (`submitLabel`) and,
-  beside it, the same call `ContactButton` as `K2-4`. Submit comes first.
+  beside it, the same call `ContactButton` as `K2-4`, looking like the
+  header's call pill (`C13-2`): the masked number `+359 89X XXX XXX` as the
+  label, „Обадете се, <masked number>“ as the accessible name, the shared
+  `contact-button--pill` class. The full number shows on tap or click.
+  Submit comes first.
   When the two do not fit on one line they stack, submit on top. Without a
   phone in env only the submit button is shown.
 

@@ -60,15 +60,6 @@
   display: none;
 }
 
-/* Pill: outlined like button--secondary, 48 px high, gold handset. */
-.header-call--pill.button,
-.header-call--pill .button {
-  min-height: 48px;
-  padding: 0 20px 0 16px;
-  gap: 10px;
-  white-space: nowrap;
-}
-
 .header-call svg {
   color: var(--color-accent);
 }
@@ -85,7 +76,8 @@
 }
 
 /* Round handset, 42 px; the mobile row scales it down at narrow widths. */
-.header-call.header-call--icon {
+.header-call--icon.button,
+.header-call--icon .button {
   width: 42px;
   height: 42px;
   min-height: 0;
@@ -260,7 +252,8 @@
     text-overflow: ellipsis;
   }
 
-  .header-call.header-call--icon {
+  .header-call--icon.button,
+  .header-call--icon .button {
     width: var(--header-handset);
     height: var(--header-handset);
   }
@@ -298,8 +291,8 @@
    to a round 48 px handset that keeps the bubble (C13-1). The number stays the
    accessible name. */
 @media (min-width: 1024px) and (max-width: 1199px) {
-  .header-call--pill.button,
-  .header-call--pill .button {
+  .header-call.header-call--pill.button,
+  .header-call.header-call--pill .button {
     width: 48px;
     padding: 0;
     justify-content: center;

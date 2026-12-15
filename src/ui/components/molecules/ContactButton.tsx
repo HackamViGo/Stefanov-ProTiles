@@ -51,32 +51,29 @@ function CallContactButton(props: {
   const display = formatDisplayPhone(props.phone);
   const { open, toggle, rootRef } = useContactCallBubble();
 
-  if (props.iconOnly === true) {
-    return (
-      <Button
-        href={telHref}
-        variant="secondary"
-        className={joinClass(
-          "contact-button contact-button--icon",
-          props.className,
-        )}
-        aria-label={props.label}
-      >
-        <ContactButtonIcon kind="call" />
-      </Button>
-    );
-  }
+  const iconOnly = props.iconOnly === true;
+  const buttonClass = iconOnly
+    ? "contact-button contact-button--icon"
+    : "contact-button";
+  const ariaLabel = iconOnly ? props.label : props.accessibleLabel;
+  const content = (
+    <>
+      <ContactButtonIcon kind="call" />
+      {iconOnly ? null : (
+        <span className="contact-button__label">{props.label}</span>
+      )}
+    </>
+  );
 
   if (coarse) {
     return (
       <Button
         href={telHref}
         variant="secondary"
-        className={joinClass("contact-button", props.className)}
-        aria-label={props.accessibleLabel}
+        className={joinClass(buttonClass, props.className)}
+        aria-label={ariaLabel}
       >
-        <ContactButtonIcon kind="call" />
-        <span className="contact-button__label">{props.label}</span>
+        {content}
       </Button>
     );
   }
@@ -89,13 +86,12 @@ function CallContactButton(props: {
       <Button
         type="button"
         variant="secondary"
-        className="contact-button"
+        className={buttonClass}
         onClick={toggle}
         aria-expanded={open}
-        aria-label={props.accessibleLabel}
+        aria-label={ariaLabel}
       >
-        <ContactButtonIcon kind="call" />
-        <span className="contact-button__label">{props.label}</span>
+        {content}
       </Button>
       {open ? (
         <div className="contact-button__bubble" role="status">

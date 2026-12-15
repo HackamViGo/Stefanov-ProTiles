@@ -57,17 +57,14 @@ describe("ServiceDetailEnding", () => {
   // design: service-pages — End of every page
   it("renders both call controls when a phone is configured", () => {
     const html = render({ ...actions, call });
-    // The number pill (a toggle button without a touch screen) and the handset link.
+    // The number pill and the handset, both toggle buttons without a touch screen (K2-4).
     expect(html).toContain("service-detail__ending-call--pill");
     expect(html).toContain("service-detail__ending-call--icon");
     expect(html).toContain("+359 88X XXX XXX");
     expect(html).toContain('aria-label="Обадете се, +359 88X XXX XXX"');
     expect(html).toContain('aria-label="Обадете се"');
-    expect(hrefs(html)).toEqual([
-      cta.calculatorHref,
-      "/contacts",
-      "tel:+359881234567",
-    ]);
+    // Both call controls are buttons here (no touch screen): only two links.
+    expect(hrefs(html)).toEqual([cta.calculatorHref, "/contacts"]);
     expect(html).not.toContain(">Обадете се<");
   });
 

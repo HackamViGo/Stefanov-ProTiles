@@ -79,6 +79,7 @@ test.describe("site header call control on touch and mobile", () => {
   test("mobile header shows the handset link and hides the pill", async ({
     page,
   }) => {
+    await stubCoarsePointer(page);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     const handset = page
@@ -89,6 +90,22 @@ test.describe("site header call control on touch and mobile", () => {
     await expect(
       page.locator(".site-header").getByText("+359 89X XXX XXX"),
     ).not.toBeVisible();
+  });
+
+  // spec: K2-4
+  test("mobile header handset on a fine pointer shows the number, no navigation", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const handset = page
+      .locator(".site-header")
+      .getByRole("button", { name: "Обадете се" });
+    await handset.click();
+    await expect(
+      page.locator(".site-header").getByRole("status"),
+    ).toContainText("0894 235 435");
+    await expect(page).toHaveURL(/\/$/);
   });
 });
 
