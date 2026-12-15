@@ -1,5 +1,5 @@
 /**
- * @file edge strip tap and horizontal drag to open/close the mobile drawer.
+ * @file left-edge swipe and horizontal drag to open/close the mobile drawer.
  */
 "use client";
 
@@ -7,7 +7,6 @@ import { useEffect, type RefObject } from "react";
 
 const OPEN_DRAG_PX = 44;
 const CLOSE_DRAG_PX = 52;
-const TAP_MOVE_TOLERANCE_PX = 12;
 
 function isDrawerInteractiveTarget(target: EventTarget | null): boolean {
   if (!(target instanceof Element)) return false;
@@ -18,54 +17,57 @@ function isDrawerInteractiveTarget(target: EventTarget | null): boolean {
   );
 }
 
-function bindEdgeOpenGesture(
-  edge: HTMLButtonElement,
-  open: boolean,
-  onOpen: () => void,
-): () => void {
+/** Width of the left-edge swipe zone: 5% of the screen, 18 to 36 px. */
+function edgeZonePx(): number {
+  return Math.min(36, Math.max(18, window.innerWidth * 0.05));
+}
+
+// WHY: no overlay element sits on the page, so nothing is blocked; the swipe
+// is read from passive touch listeners on the document (C13-5).
+function bindEdgeOpenGesture(open: boolean, onOpen: () => void): () => void {
   let startX = 0;
+  let startY = 0;
   let tracking = false;
 
-  const release = (pointerId: number): void => {
+  const onTouchStart = (event: TouchEvent): void => {
+    const touch = event.touches[0];
+    tracking =
+      !open &&
+      event.touches.length === 1 &&
+      touch !== undefined &&
+      touch.clientX <= edgeZonePx();
+    if (tracking && touch !== undefined) {
+      startX = touch.clientX;
+      startY = touch.clientY;
+    }
+  };
+
+  const onTouchMove = (event: TouchEvent): void => {
+    const touch = event.touches[0];
+    if (!tracking || touch === undefined) return;
+    const dx = touch.clientX - startX;
+    const dy = Math.abs(touch.clientY - startY);
+    if (dx >= OPEN_DRAG_PX && dx > dy) {
+      tracking = false;
+      onOpen();
+    }
+  };
+
+  const stop = (): void => {
     tracking = false;
-    if (edge.hasPointerCapture(pointerId)) {
-      edge.releasePointerCapture(pointerId);
-    }
   };
 
-  const onPointerDown = (event: PointerEvent): void => {
-    if (open) return;
-    startX = event.clientX;
-    tracking = true;
-    edge.setPointerCapture(event.pointerId);
-  };
-
-  const onPointerMove = (event: PointerEvent): void => {
-    if (!tracking || open) return;
-    if (event.clientX - startX >= OPEN_DRAG_PX) {
-      onOpen();
-      release(event.pointerId);
-    }
-  };
-
-  const onPointerUp = (event: PointerEvent): void => {
-    if (!tracking) return;
-    if (!open && Math.abs(event.clientX - startX) < TAP_MOVE_TOLERANCE_PX) {
-      onOpen();
-    }
-    release(event.pointerId);
-  };
-
-  edge.addEventListener("pointerdown", onPointerDown);
-  edge.addEventListener("pointermove", onPointerMove);
-  edge.addEventListener("pointerup", onPointerUp);
-  edge.addEventListener("pointercancel", onPointerUp);
+  const options = { passive: true } as const;
+  document.addEventListener("touchstart", onTouchStart, options);
+  document.addEventListener("touchmove", onTouchMove, options);
+  document.addEventListener("touchend", stop, options);
+  document.addEventListener("touchcancel", stop, options);
 
   return () => {
-    edge.removeEventListener("pointerdown", onPointerDown);
-    edge.removeEventListener("pointermove", onPointerMove);
-    edge.removeEventListener("pointerup", onPointerUp);
-    edge.removeEventListener("pointercancel", onPointerUp);
+    document.removeEventListener("touchstart", onTouchStart);
+    document.removeEventListener("touchmove", onTouchMove);
+    document.removeEventListener("touchend", stop);
+    document.removeEventListener("touchcancel", stop);
   };
 }
 
@@ -116,27 +118,22 @@ function bindDrawerCloseGesture(
 }
 
 /**
- * Wires pointer drag on the edge (open) and drawer (close).
+ * Wires a left-edge touch swipe on the document (open) and a drag on the drawer (close).
  *
  * @param params - Open state, refs, and callbacks; no-op when disabled.
  */
 export function useMobileNavEdgeGesture(params: {
   enabled: boolean;
   open: boolean;
-  edgeRef: RefObject<HTMLButtonElement | null>;
   drawerRef: RefObject<HTMLElement | null>;
   onOpenAction: () => void;
   onCloseAction: () => void;
 }): void {
-  const { enabled, open, edgeRef, drawerRef, onOpenAction, onCloseAction } =
-    params;
+  const { enabled, open, drawerRef, onOpenAction, onCloseAction } = params;
 
   useEffect(() => {
     if (!enabled) return undefined;
-    const edge = edgeRef.current;
-    if (!edge) return undefined;
-
-    const unbindEdge = bindEdgeOpenGesture(edge, open, onOpenAction);
+    const unbindEdge = bindEdgeOpenGesture(open, onOpenAction);
     const drawer = drawerRef.current;
     const unbindDrawer = drawer
       ? bindDrawerCloseGesture(drawer, open, onCloseAction)
@@ -146,5 +143,5 @@ export function useMobileNavEdgeGesture(params: {
       unbindEdge();
       unbindDrawer?.();
     };
-  }, [enabled, open, edgeRef, drawerRef, onOpenAction, onCloseAction]);
+  }, [enabled, open, drawerRef, onOpenAction, onCloseAction]);
 }
