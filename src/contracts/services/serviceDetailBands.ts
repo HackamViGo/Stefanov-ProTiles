@@ -2,8 +2,8 @@
  * @file band model and grid placement for the `/services/<slug>` pages.
  */
 
-/** One composited step layer in a scroll-reveal visual. */
-export type ServiceDetailRevealStep = {
+/** One composited layer in a scroll-reveal visual. */
+export type ServiceDetailRevealLayer = {
   /** AVIF path under `/media/…`. */
   src: string;
   /** Alt text (empty when decorative). */
@@ -18,7 +18,7 @@ export type ServiceDetailRevealStep = {
   height: number;
 };
 
-/** Scroll-driven tile reveal shown as a band visual. */
+/** Scroll-driven layer reveal shown as a band visual. */
 export type ServiceDetailReveal = {
   /** Compositing frame width (px). */
   frameWidth: number;
@@ -34,8 +34,10 @@ export type ServiceDetailReveal = {
   finalSrc: string;
   /** Alt text for the finished photo. */
   finalAlt: string;
-  /** Bottom-to-top step layers (seven tiles). */
-  steps: ServiceDetailRevealStep[];
+  /** Layers in laying order. */
+  layers: ServiceDetailRevealLayer[];
+  /** Seconds for the phone autoplay run; absent means phone scrolls too. */
+  phoneAutoplaySeconds?: number;
 };
 
 /**

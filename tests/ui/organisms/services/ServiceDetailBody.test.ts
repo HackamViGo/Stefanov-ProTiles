@@ -182,7 +182,7 @@ describe("ServiceDetailBody reveal", () => {
                 baseAlt: "b",
                 finalSrc: "/f.avif",
                 finalAlt: "f",
-                steps: [],
+                layers: [],
               },
             },
           },

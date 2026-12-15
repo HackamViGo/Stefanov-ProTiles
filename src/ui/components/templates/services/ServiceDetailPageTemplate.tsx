@@ -6,7 +6,7 @@ import type { ReactElement } from "react";
 import type { ServiceDetailPageViewModel } from "@/contracts/services/serviceDetailPage";
 import { ServiceDetailBody } from "../../organisms/services/ServiceDetailBody";
 import { ServiceDetailEnding } from "../../organisms/services/ServiceDetailEnding";
-import { StairsScrollReveal } from "../../organisms/services/StairsScrollReveal";
+import { ServiceRevealAnimation } from "../../organisms/services/ServiceRevealAnimation";
 import { PageHero } from "../../organisms/shared/PageHero";
 
 /**
@@ -23,7 +23,7 @@ export function ServiceDetailPageTemplate(
   )?.visual;
   const revealSlot =
     revealVisual?.kind === "reveal" ? (
-      <StairsScrollReveal reveal={revealVisual.reveal} />
+      <ServiceRevealAnimation reveal={revealVisual.reveal} />
     ) : undefined;
   return (
     <>

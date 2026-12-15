@@ -11,20 +11,12 @@ import {
 } from "./serviceDetailSlugs";
 import { loadServiceActions } from "./loadServiceActions";
 import { parseServiceDetailData } from "./parseServiceDetailData";
-import { parseOptionalStairsReveal } from "./parseServiceDetailStairsReveal";
+import { parseServiceDetailReveal } from "./parseServiceDetailReveal";
 
 /** Reads `content/services/<ref>.json` as a scroll-reveal manifest. */
 function resolveRevealRef(ref: string): ServiceDetailReveal {
   const path = `services/${ref}.json`;
-  const reveal = parseOptionalStairsReveal(
-    readContentJson(`content/${path}`),
-    path,
-    "stairs",
-  );
-  if (reveal === undefined) {
-    throw new Error(`${path} is empty; a revealRef needs a manifest`);
-  }
-  return reveal;
+  return parseServiceDetailReveal(readContentJson(`content/${path}`), path);
 }
 
 /**

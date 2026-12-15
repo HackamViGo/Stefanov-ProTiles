@@ -6,7 +6,7 @@
   "baseAlt": "Стълбище преди облицовка",
   "finalSrc": "/media/services/stairs-reveal/final.avif",
   "finalAlt": "Облицовано стълбище",
-  "steps": [
+  "layers": [
     {
       "src": "/media/services/stairs-reveal/step-1.avif",
       "alt": "",

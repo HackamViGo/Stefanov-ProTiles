@@ -130,7 +130,7 @@ Import order in [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css) (today):
 7. `./site/buttons.css`
 8. `./site/hero.css`
 9. `./site/sections.css`
-10. `./site/stairs-reveal.css`
+10. `./services/reveal.css`
 11. `./site/footer.css`
 12. `./atoms/status-badge.css`
 13. `./price-list/catalog.css`
@@ -298,7 +298,7 @@ Grouped by folder under `src/ui/components/organisms/`.
 | **ServicesGrid**             | exists; grid of `ServiceCard` tiles |
 | **ServiceDetailClassicBody** | exists; classic service detail body |
 | **ServiceDetailZigzagBody**  | exists; zigzag service detail body  |
-| **StairsScrollReveal**       | exists; stairs scroll effect        |
+| **ServiceRevealAnimation**   | exists; layer-reveal scroll effect  |
 
 ### `about-us/`
 
@@ -387,7 +387,7 @@ Hook rules: [ARCHITECTURE.md](ARCHITECTURE.md) (`C2-3`).
 | **useMobileNavDismiss**           | `src/ui/hooks/site/useMobileNavDismiss.ts`               |
 | **useMobileNavEdgeGesture**       | `src/ui/hooks/site/useMobileNavEdgeGesture.ts`           |
 | **useMobileNavPeekHint**          | `src/ui/hooks/site/useMobileNavPeekHint.ts`              |
-| **useStairsScrollReveal**         | `src/ui/hooks/services/useStairsScrollReveal.ts`         |
+| **useScrollReveal**               | `src/ui/hooks/services/useScrollReveal.ts`               |
 | **useBeforeAfterSlider**          | `src/ui/hooks/shared/useBeforeAfterSlider.ts`            |
 | **useProjectGalleryRoute**        | `src/ui/hooks/projects/useProjectGalleryRoute.ts`        |
 | **useProjectGalleryAccordion**    | `src/ui/hooks/projects/useProjectGalleryAccordion.ts`    |

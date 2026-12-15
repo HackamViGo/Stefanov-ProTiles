@@ -10,7 +10,7 @@
 @import "./site/sections.css";
 @import "./services/detail.css";
 @import "./home/projects-reviews.css";
-@import "./site/stairs-reveal.css";
+@import "./services/reveal.css";
 @import "./site/footer.css";
 @import "./atoms/status-badge.css";
 @import "./price-list/catalog.css";
