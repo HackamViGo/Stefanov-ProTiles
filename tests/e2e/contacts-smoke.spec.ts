@@ -358,14 +358,14 @@ test.describe("contacts form pill row", () => {
 
   // spec: K2-6
   for (const width of [390, 1280]) {
-    test(`call and quick-calc pills share a row and the bubble does not cover the quick pill at ${String(width)}px`, async ({
+    test(`pills share a row, the call pill collapses when narrow, the row is centered under submit and the bubble does not cover the quick pill at ${String(width)}px`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height: 844 });
       await page.goto("/contacts");
       const call = page.locator(".contact-form__alt-row .contact-button");
       const quick = page.getByRole("link", {
-        name: "Направете бърза калкулация",
+        name: "Бърза калкулация",
       });
       const callBox = await call.boundingBox();
       const quickBox = await quick.boundingBox();
@@ -373,6 +373,23 @@ test.describe("contacts form pill row", () => {
         throw new Error(`pills have no box at ${String(width)}px on /contacts`);
       }
       expect(Math.abs(callBox.y - quickBox.y)).toBeLessThan(2);
+      if (width < 400) {
+        expect(callBox.width).toBeCloseTo(48, 0);
+      } else {
+        expect(callBox.width).toBeGreaterThan(150);
+      }
+      expect(quickBox.width).toBeGreaterThan(120);
+      expect(quickBox.height).toBeLessThan(60);
+      const submitBox = await page
+        .locator(".contact-form__submit")
+        .boundingBox();
+      if (submitBox === null) throw new Error("no submit box on /contacts");
+      expect(
+        Math.abs(
+          (callBox.x + quickBox.x + quickBox.width) / 2 -
+            (submitBox.x + submitBox.width / 2),
+        ),
+      ).toBeLessThan(2);
       await call.click();
       const bubbleBox = await page
         .locator(".contact-button__bubble")

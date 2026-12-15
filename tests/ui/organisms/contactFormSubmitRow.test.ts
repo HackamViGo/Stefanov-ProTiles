@@ -70,12 +70,12 @@ describe("ContactForm submit row", () => {
       callChannel: { phone: "0894235435", label: "Обадете се" },
       quickEstimate: {
         href: "/calculator",
-        label: "Направете бърза калкулация",
+        label: "Бърза калкулация",
       },
     });
     const rowIndex = indexAfter(html, "contact-form__alt-row");
     const callIndex = indexAfter(html, "+359 89X XXX XXX");
-    const quickIndex = indexAfter(html, "Направете бърза калкулация");
+    const quickIndex = indexAfter(html, "Бърза калкулация");
     expect(rowIndex).toBeLessThan(callIndex);
     expect(callIndex).toBeLessThan(quickIndex);
     expect(html).toMatch(
@@ -90,10 +90,10 @@ describe("ContactForm submit row", () => {
       callChannel: null,
       quickEstimate: {
         href: "/calculator",
-        label: "Направете бърза калкулация",
+        label: "Бърза калкулация",
       },
     });
-    expect(html).toContain("Направете бърза калкулация");
+    expect(html).toContain("Бърза калкулация");
   });
 });
 

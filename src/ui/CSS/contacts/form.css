@@ -78,8 +78,9 @@
   }
 }
 
-/* Call pill and quick-calc pill: side by side, wrap only when they do not
-   fit, centered under the submit button when stacked (K2-6). */
+/* Call pill and quick-calc pill: one row, centered under the submit button
+   with equal free space on both sides. When the row is too narrow for both
+   at full size the call pill collapses to the round handset (K2-6). */
 .contact-form__alt-row {
   display: flex;
   flex-flow: row wrap;
@@ -87,6 +88,7 @@
   justify-content: center;
   gap: 0.75rem;
   width: 100%;
+  container-type: inline-size;
 }
 
 /* The number bubble sits in the flow under the call pill, so it never covers
@@ -113,12 +115,33 @@
   }
 }
 
-/* The quick-calc label may wrap to two lines so both pills fit one row at
-   390 px; the pill grows to its full text width when there is room. */
+/* The quick-calc label stays on one line (K2-6). */
 .contact-form__alt-row .contact-form__quick-estimate.button {
-  flex: 1 1 8rem;
-  max-width: max-content;
+  flex: 0 0 auto;
   padding: 0.5rem 20px;
   text-align: center;
-  white-space: normal;
+  white-space: nowrap;
+}
+
+/* Both pills need about 372 px. Narrower than 384 px the call pill collapses to
+   the round handset with the same bubble; the number stays its accessible
+   name (K2-6). */
+@container (width < 24rem) {
+  .contact-form__alt-row
+    .contact-button--pill.button:not(.contact-form__quick-estimate),
+  .contact-form__alt-row .contact-button--pill .button {
+    width: 48px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .contact-form__alt-row .contact-button--pill .contact-button__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
