@@ -10,7 +10,7 @@
       "visualSide": "end",
       "visual": {
         "kind": "reveal",
-        "phoneAfterSectionIndex": -1,
+        "phoneAfterSectionIndex": -2,
         "revealRef": "stairs-reveal"
       }
     }

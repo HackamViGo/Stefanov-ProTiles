@@ -78,13 +78,24 @@ describe("parseServiceDetailBands", () => {
   });
 });
 
+describe("parseServiceDetailBands lead visual", () => {
+  // design: service-pages — Stairs
+  it("accepts -2, a visual above the intro", () => {
+    const bands = run(
+      [{ sectionIndexes: [0], visual: image(-2), visualSide: "end" }],
+      1,
+    )();
+    expect(bands[0]?.visual?.phoneAfterSectionIndex).toBe(-2);
+  });
+});
+
 describe("parseServiceDetailBands visuals", () => {
   // design: service-pages — Code
   it("throws when phoneAfterSectionIndex is out of range", () => {
     const band = (after: number) => [
       { sectionIndexes: [0], visual: image(after), visualSide: "end" },
     ];
-    expect(run(band(-2), 1)).toThrow(/\[0\]\.visual\.phoneAfterSectionIndex/);
+    expect(run(band(-3), 1)).toThrow(/\[0\]\.visual\.phoneAfterSectionIndex/);
     expect(run(band(1), 1)).toThrow(/\[0\]\.visual\.phoneAfterSectionIndex/);
   });
 

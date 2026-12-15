@@ -4,6 +4,7 @@
 
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import {
+  BEFORE_INTRO,
   buildServiceDetailGrid,
   type ServiceDetailBand,
   type ServiceDetailGridItem,
@@ -99,9 +100,15 @@ function GridChild(
  */
 export function ServiceDetailBody(props: ServiceDetailBodyProps): ReactElement {
   const items = buildServiceDetailGrid(props.bands);
+  // The grid puts that visual first; on a phone the stylesheet lifts it above the intro.
+  const visualLeads = props.bands.some(
+    (band) => band.visual?.phoneAfterSectionIndex === BEFORE_INTRO,
+  );
   return (
     <section className="section service-detail" aria-label="Service detail">
-      <Container>
+      <Container
+        {...(visualLeads ? { className: "service-detail__lead" } : {})}
+      >
         <ServiceDetailIntro paragraphs={props.intro.paragraphs} />
         <div
           className="service-detail__bands"

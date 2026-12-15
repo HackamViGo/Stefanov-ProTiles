@@ -8,13 +8,20 @@ import { readFileSync } from "node:fs";
 
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
+import {
+  buildTelHrefFromPhone,
+  formatDisplayPhone,
+  formatMaskedPhone,
+} from "../../src/contracts/contacts/contactChannels";
 import { attachConsoleErrorCollector } from "./attachConsoleErrorCollector";
 
 const PHONE_SIZE = { width: 390, height: 844 };
 const DESKTOP_SIZE = { width: 1280, height: 900 };
 const NARROW_SIZE = { width: 320, height: 720 };
 const SLUGS = ["bathroom", "interior", "exterior", "stairs"] as const;
-const hasPhone = Boolean(process.env["NEXT_PUBLIC_CONTACT_PHONE"]);
+const phone = process.env["NEXT_PUBLIC_CONTACT_PHONE"]?.trim() ?? "";
+const hasPhone = phone !== "";
+const NO_PHONE = "needs NEXT_PUBLIC_CONTACT_PHONE (ADR-0019)";
 
 type ServiceCopy = {
   sections: { title: string }[];
@@ -178,15 +185,23 @@ for (const slug of SLUGS) {
       expect(calculator.height, "calculator label").toBeLessThan(50);
       expect(inspection.height, "inspection label").toBeLessThan(50);
 
-      if (hasPhone) {
-        await expect(p.call).toHaveCount(1);
-        const call = await boxOf(p.call);
-        expect(call.y).toBeCloseTo(inspection.y, 0);
-        expect(call.x).toBeGreaterThan(inspection.x + inspection.width);
-        expect(call.width).toBeCloseTo(inspection.width, 0);
-        expect(call.height).toBeCloseTo(inspection.height, 0);
-      }
       expect(consoleErrors).toEqual([]);
+    });
+
+    test(`${at} has the call button beside inspection, same size`, async ({
+      page,
+    }) => {
+      test.skip(!hasPhone, NO_PHONE);
+      await open(page, slug, size);
+      const p = parts(page, slug);
+      await expect(p.call).toHaveCount(1);
+      await expectStacked([p.question, p.call, p.body]);
+      const inspection = await boxOf(p.inspection);
+      const call = await boxOf(p.call);
+      expect(call.y).toBeCloseTo(inspection.y, 0);
+      expect(call.x).toBeGreaterThan(inspection.x + inspection.width);
+      expect(call.width).toBeCloseTo(inspection.width, 0);
+      expect(call.height).toBeCloseTo(inspection.height, 0);
     });
 
     test(`${at} never scrolls sideways`, async ({ page }) => {
@@ -221,7 +236,7 @@ for (const slug of SLUGS) {
 test("the call button opens the dialer on a touch phone", async ({
   browser,
 }) => {
-  test.skip(!hasPhone, "needs NEXT_PUBLIC_CONTACT_PHONE (ADR-0019)");
+  test.skip(!hasPhone, NO_PHONE);
   const context = await browser.newContext({
     viewport: PHONE_SIZE,
     hasTouch: true,
@@ -231,7 +246,7 @@ test("the call button opens the dialer on a touch phone", async ({
   await page.goto("/services/bathroom");
   await expect(parts(page, "bathroom").call).toHaveAttribute(
     "href",
-    "tel:+359894235435",
+    buildTelHrefFromPhone(phone),
   );
   await context.close();
 });
@@ -239,18 +254,22 @@ test("the call button opens the dialer on a touch phone", async ({
 test("desktop call button shows the masked number of the header", async ({
   page,
 }) => {
-  test.skip(!hasPhone, "needs NEXT_PUBLIC_CONTACT_PHONE (ADR-0019)");
+  test.skip(!hasPhone, NO_PHONE);
   await open(page, "bathroom", DESKTOP_SIZE);
   const { call } = parts(page, "bathroom");
-  await expect(call).toContainText("+359 89X XXX XXX");
-  const lines = await call
-    .locator(".contact-button__label")
-    .evaluate((element) => element.getClientRects().length);
-  const label = await boxOf(call.locator(".contact-button__label"));
-  expect(lines).toBe(1);
-  expect(label.height, "the number is on one line").toBeLessThan(30);
+  await expect(call).toContainText(formatMaskedPhone(phone));
+  const label = call.locator(".contact-button__label");
+  const fontSize = await label.evaluate((element) =>
+    Number.parseFloat(getComputedStyle(element).fontSize),
+  );
+  // Two lines of text would be at least twice the font size.
+  expect((await boxOf(label)).height, "the number is on one line").toBeLessThan(
+    2 * fontSize,
+  );
   await call.getByRole("button").click();
-  await expect(call.getByRole("status")).toContainText("0894 235 435");
+  await expect(call.getByRole("status")).toContainText(
+    formatDisplayPhone(phone),
+  );
 });
 
 test("bathroom phone puts the whole slider between intro and first section", async ({
@@ -390,7 +409,11 @@ test("stairs phone: animation before the text, two screens long", async ({
 }) => {
   await open(page, "stairs", PHONE_SIZE);
   const p = parts(page, "stairs");
-  await expectStacked([p.intro, p.reveal, p.heading(0)]);
+  // Visual order only: the DOM keeps the intro first for reading.
+  const reveal = await boxOf(p.reveal);
+  const intro = await boxOf(p.intro);
+  expect(reveal.y + reveal.height).toBeLessThanOrEqual(intro.y);
+  await expectStacked([p.intro, p.heading(0)]);
   const track = await boxOf(page.locator(".service-reveal__track"));
   expect(track.height).toBeCloseTo(2 * PHONE_SIZE.height, 0);
 });

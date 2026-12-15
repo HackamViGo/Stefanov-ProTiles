@@ -63,6 +63,28 @@
   }
 }
 
+/* Phone, a visual that leads the page: the bands give up their box, so their
+   first child can go above the intro. The reading order keeps the intro first. */
+@media (width < 900px) {
+  .service-detail__lead {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  .service-detail__lead > .service-detail__block--intro {
+    margin-bottom: 0;
+  }
+
+  .service-detail__lead > .service-detail__bands {
+    display: contents;
+  }
+
+  .service-detail__lead > .service-detail__bands > :first-child {
+    order: -1;
+  }
+}
+
 .service-detail__figure {
   margin: 0;
   overflow: hidden;

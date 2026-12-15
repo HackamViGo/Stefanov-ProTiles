@@ -146,3 +146,21 @@ describe("serviceDetailGridRows", () => {
     expect(serviceDetailGridRows(bands)).toBe("auto 1fr auto auto 1fr auto");
   });
 });
+
+describe("buildServiceDetailGrid lead visual", () => {
+  // design: service-pages — Stairs
+  it("orders a visual above the intro first, desktop cell unchanged", () => {
+    const bands: ServiceDetailBand[] = [
+      { sectionIndexes: [0], visual: img("a.avif", -1), visualSide: "end" },
+      { sectionIndexes: [1], visual: img("b.avif", -2), visualSide: "end" },
+    ];
+    expect(
+      buildServiceDetailGrid(bands).map((item) => [item.kind, item.index]),
+    ).toEqual([
+      ["visual", 1],
+      ["visual", 0],
+      ["section", 0],
+      ["section", 1],
+    ]);
+  });
+});

@@ -54,9 +54,13 @@ export type ServiceDetailReveal = {
   phoneAutoplaySeconds?: number;
 };
 
+/** `phoneAfterSectionIndex` of a visual that leads the page on a phone. */
+export const BEFORE_INTRO = -2;
+
 /**
  * The visual of a band. `phoneAfterSectionIndex` is the section it follows on
- * a phone; -1 means right after the intro, before section 0.
+ * a phone; -1 means right after the intro, before section 0, and
+ * {@link BEFORE_INTRO} means above the intro.
  */
 export type ServiceDetailVisual =
   | {
@@ -196,6 +200,7 @@ export function buildServiceDetailGrid(
     visuals.filter((v) => v.after === after).map((v) => v.item);
   const ordered = [...sections].sort((a, b) => a.index - b.index);
   return [
+    ...visualsAfter(BEFORE_INTRO),
     ...visualsAfter(-1),
     ...ordered.flatMap((section) => [section, ...visualsAfter(section.index)]),
   ];

@@ -2,10 +2,11 @@
  * @file band parsing and validation for service detail JSON.
  */
 
-import type {
-  ServiceDetailBand,
-  ServiceDetailReveal,
-  ServiceDetailVisual,
+import {
+  BEFORE_INTRO,
+  type ServiceDetailBand,
+  type ServiceDetailReveal,
+  type ServiceDetailVisual,
 } from "../../contracts/services/serviceDetailBands";
 import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
 import { assertNonEmptyString } from "../site/assertContentStrings";
@@ -35,11 +36,11 @@ function parsePhoneIndex(
   if (
     typeof value !== "number" ||
     !Number.isInteger(value) ||
-    value < -1 ||
+    value < BEFORE_INTRO ||
     value >= sectionCount
   ) {
     throw new Error(
-      `${label}.phoneAfterSectionIndex must be an integer from -1 to ${String(sectionCount - 1)}, found ${String(value)}`,
+      `${label}.phoneAfterSectionIndex must be an integer from ${String(BEFORE_INTRO)} to ${String(sectionCount - 1)}, found ${String(value)}`,
     );
   }
   return value;
