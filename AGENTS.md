@@ -53,9 +53,9 @@ each role, live in `CLAUDE.md`. Work follows the Superpowers skills
   is fixed in the code, and the gate stays as it is.
 - Gate files (`docs/reference/gates.md`, section 5) change only when the owner
   asks, with an ADR. Owner documents (`gates.md`, "Owner documents") are edited
-  only by the owner and Claude. `.claude/settings.json` and `.claude/hooks/`
-  are read-only for the `agents` profile (ADR-0035); when you need a change in
-  a blocked file, report it and ask the owner.
+  only by the owner and Claude. Agents
+  change `.claude/settings.json` and `.claude/hooks/` only when the owner
+  asks.
 
 ## When a task fails
 

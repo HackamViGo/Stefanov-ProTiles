@@ -60,6 +60,7 @@ Status (owner, 2026-12-14): a short Sonnet spec session first.
 - mobile first
 - review and settings
 - owner's photos (AVIF undecided)
+- molecule import exceptions (C2-1)
 
 ## 5. About-us
 
