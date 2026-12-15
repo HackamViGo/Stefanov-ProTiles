@@ -90,15 +90,12 @@
 }
 
 .calculator-picker__label {
-  margin: 0 0 var(--space-2);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.calculator-picker__duration {
   margin: 0 0 var(--space-4);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  color: var(--color-accent);
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-style: italic;
+  text-align: center;
 }
 
 .calculator-category-grid,

@@ -422,7 +422,9 @@ catalog data but share one badge, „след оглед“. Its short form
 ## 10. Copy sources
 
 - `C10-1` Hub: `calculator-page.json` (hero keys, `pickerLabelBg`,
-  `pickerDurationBg`, `categories`, the five `resume*` keys, `soonBadgeBg`).
+  `categories`, the five `resume*` keys, `soonBadgeBg`). The label `pickerLabelBg` is centered, in the gold italic serif
+  of the home hero accent, `clamp(1.5rem, 4vw, 2rem)`; the hub shows no
+  duration line.
 - `C10-2` Branch: its own JSON carries all text shown on that page.
 - `C10-3` Offer lines: catalog `titleBg` plus `pricing-display-labels.json`.
 - `C10-4` No shared UI copy file. Each page JSON is self-contained.

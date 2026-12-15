@@ -63,9 +63,6 @@ export function BranchPicker(props: {
     <>
       <div className="calculator-picker">
         <p className="calculator-picker__label">{props.page.pickerLabelBg}</p>
-        <p className="calculator-picker__duration">
-          {props.page.pickerDurationBg}
-        </p>
         <div className="calculator-category-grid">
           {props.page.categories.map((category) => {
             const disabled = category.available === false;
