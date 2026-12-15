@@ -71,6 +71,11 @@
   box-shadow: 0 18px 40px color-mix(in srgb, var(--color-bg) 45%, transparent);
 }
 
+/* A photo beside text is centred on it vertically. */
+.service-detail__figure[data-kind="image"] {
+  align-self: center;
+}
+
 /* The whole photo at its own proportions, never cropped. */
 .service-detail__figure img {
   display: block;
@@ -138,6 +143,11 @@
   width: 100%;
 }
 
+/* A third of a short question is narrow: less padding keeps a label on one line. */
+.service-detail__ending-actions .button {
+  padding-inline: 0.5rem;
+}
+
 /* Like the header: the number pill from 900px up, the handset alone below it.
    One of the two is display: none at any width. */
 .service-detail__ending-actions .service-detail__ending-call--pill {
@@ -163,6 +173,20 @@
 
   .service-detail__ending-actions .service-detail__ending-call--pill {
     display: flex;
+  }
+
+  /* The number stays on one line; in a narrow third it clips at the end. */
+  .service-detail__ending-call--pill .button {
+    gap: 0.25rem;
+    justify-content: safe center;
+    padding-inline: 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .service-detail__ending-call--pill .contact-button__label {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
   }
 
   .service-detail__ending-actions .service-detail__ending-call--icon {

@@ -101,17 +101,17 @@ describe("ServiceDetailBody", () => {
   it("writes the desktop grid position of every child as an inline style", () => {
     const html = renderInterior();
     expect(styleAround(html, 'src="/media/1.avif"')).toContain(
-      "grid-row:1 / span 3",
+      "grid-row:1 / span 5",
     );
     expect(styleAround(html, 'src="/media/1.avif"')).toContain("grid-column:2");
     expect(styleAround(html, 'src="/media/2.avif"')).toContain(
       "grid-column:1 / -1",
     );
     expect(styleAround(html, 'src="/media/2.avif"')).toContain(
-      "grid-row:4 / span 1",
+      "grid-row:6 / span 1",
     );
     expect(styleAround(html, 'src="/media/3.avif"')).toContain(
-      "grid-row:5 / span 3",
+      "grid-row:7 / span 5",
     );
     expect(styleAround(html, 'src="/media/3.avif"')).toContain("grid-column:1");
     expect(styleAround(html, "Section 0</h2>")).toContain("grid-column:1");

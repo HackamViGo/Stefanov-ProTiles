@@ -117,6 +117,31 @@ function sectionColumnOf(band: ServiceDetailBand, bandIndex: number): number {
   );
 }
 
+/** A photo beside text gets a flexible spacer row above and below the text. */
+function spacerRowsOf(band: ServiceDetailBand): number {
+  const beside =
+    band.visual?.kind === "image" && band.sectionIndexes.length > 0;
+  return beside ? 1 : 0;
+}
+
+/**
+ * Desktop row tracks of the band grid. The spacers take up the height a photo
+ * has over its text, so the sections stay together, centred beside it.
+ *
+ * @param bands - Bands in page order.
+ * @returns A `grid-template-rows` value matching {@link buildServiceDetailGrid}.
+ */
+export function serviceDetailGridRows(bands: ServiceDetailBand[]): string {
+  return bands
+    .flatMap((band) => {
+      const content = Array<string>(
+        Math.max(band.sectionIndexes.length, 1),
+      ).fill("auto");
+      return spacerRowsOf(band) === 0 ? content : ["1fr", ...content, "1fr"];
+    })
+    .join(" ");
+}
+
 function placeBand(
   band: ServiceDetailBand,
   bandIndex: number,
@@ -125,11 +150,13 @@ function placeBand(
 ): number {
   const count = band.sectionIndexes.length;
   const sectionColumn = sectionColumnOf(band, bandIndex);
+  const spacer = spacerRowsOf(band);
+  const rows = Math.max(count, 1) + 2 * spacer;
   band.sectionIndexes.forEach((index, offset) => {
     out.sections.push({
       kind: "section",
       index,
-      row: startRow + offset,
+      row: startRow + spacer + offset,
       column: sectionColumn,
       rowSpan: 1,
     });
@@ -142,11 +169,11 @@ function placeBand(
         index: bandIndex,
         row: startRow,
         column: count === 0 ? 0 : 3 - sectionColumn,
-        rowSpan: Math.max(count, 1),
+        rowSpan: rows,
       },
     });
   }
-  return startRow + Math.max(count, 1);
+  return startRow + rows;
 }
 
 /**

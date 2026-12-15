@@ -9,7 +9,7 @@ import {
   type WideRunGeometry,
 } from "../../../src/ui/hooks/services/revealRun";
 
-const DECK_TIMING = { startTop: 400, endBottom: 0.95, minPx: 500 };
+const DECK_TIMING = { startTop: 400, endBottom: 0.97, minPx: 500 };
 
 /** As measured on the pages; `maxScroll` leaves room for the rest of the page. */
 function deck(viewportHeight: number): WideRunGeometry {

@@ -8,6 +8,7 @@ import {
   type ServiceDetailBand,
   type ServiceDetailGridItem,
   type ServiceDetailVisual,
+  serviceDetailGridRows,
 } from "@/contracts/services/serviceDetailBands";
 import type { ServiceDetailSection } from "@/contracts/services/serviceDetailPage";
 import { Container } from "../../atoms/Container";
@@ -102,7 +103,10 @@ export function ServiceDetailBody(props: ServiceDetailBodyProps): ReactElement {
     <section className="section service-detail" aria-label="Service detail">
       <Container>
         <ServiceDetailIntro paragraphs={props.intro.paragraphs} />
-        <div className="service-detail__bands">
+        <div
+          className="service-detail__bands"
+          style={{ gridTemplateRows: serviceDetailGridRows(props.bands) }}
+        >
           {items.map((item) => (
             <GridChild
               key={`${item.kind}-${String(item.index)}`}
