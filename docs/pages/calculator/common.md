@@ -208,7 +208,7 @@ contacts: SummaryBoard embedded, read-only, next to the form
   „Започната“ in its muted (grey) variant. On tile hover the badge lights up
   in the „след оглед“ badge colours.
 - `C4.4-2` Clicking a tile with progress opens `DecisionDialog`: primary
-  „Продължи“, secondary „От начало“. Continue opens the branch, which
+  „Продължете“, secondary „От начало“. Continue opens the branch, which
   restores the snapshot. Restart clears that branch, then opens it.
 - `C4.4-3` A tile without progress opens the branch directly.
 - `C4.4-4` Hub copy keys in `calculator-page.json`, with their text:
@@ -218,7 +218,7 @@ contacts: SummaryBoard embedded, read-only, next to the form
 | `resumeBadgeBg`    | „Започната“                                                   |
 | `resumeTitleBg`    | „Да продължим ли оттам, докъдето стигнахте?“                  |
 | `resumeBodyBg`     | „Имате започната калкулация в тази категория. Пазим я 30 дни.“ |
-| `resumeContinueBg` | „Продължи“                                                    |
+| `resumeContinueBg` | „Продължете“                                                    |
 | `resumeRestartBg`  | „От начало“                                                   |
 
 ### 4.5 Quantity fields
@@ -417,7 +417,7 @@ catalog data but share one badge, „след оглед“. Its short form
   the domain move.
 - `C9.3-5` Without a phone in env (`NEXT_PUBLIC_CONTACT_PHONE`, `K2-1`) the
   whole channel block (WhatsApp, Viber, phone) is hidden. Only The Hook
-  „Изпрати запитване с тази калкулация“ remains.
+  „Изпратете запитване с тази калкулация“ remains.
 
 ## 10. Copy sources
 
@@ -432,7 +432,7 @@ catalog data but share one badge, „след оглед“. Its short form
   „Калкулатор за труд“, lead „Разберете колко ще струва вашият ремонт за
   по-малко от минута — отговорете с няколко клика.“ Category titles and
   descriptions come from the old JSON. The disabled-tile badge is „Скоро“.
-- `C10-7` Approved branch copy: „Назад“ / „Продължи“; „Изберете вариант, за
+- `C10-7` Approved branch copy: „Назад“ / „Продължете“; „Изберете вариант, за
   да продължите.“; „Въведете число от {min} до {max}.“; „Обобщение“;
   „+{count} още“; the bar „Към обобщението ↓“; the final title „Вашата
   ориентировъчна цена“; „Какво включва ({count})“ / „Обсъждаме при оглед

@@ -30,8 +30,8 @@ describe("handoffMessage", () => {
 
   // spec: K4-4
   it("formatHandoffDetailsToggle substitutes the line count", () => {
-    expect(formatHandoffDetailsToggle("Виж детайлите ({count})", 2)).toBe(
-      "Виж детайлите (2)",
+    expect(formatHandoffDetailsToggle("Вижте детайлите ({count})", 2)).toBe(
+      "Вижте детайлите (2)",
     );
   });
 });

@@ -73,7 +73,7 @@ describe("calculator-page.json", () => {
     expect(hub.resumeBodyBg).toBe(
       "Имате започната калкулация в тази категория. Пазим я 30 дни.",
     );
-    expect(hub.resumeContinueBg).toBe("Продължи");
+    expect(hub.resumeContinueBg).toBe("Продължете");
     expect(hub.resumeRestartBg).toBe("От начало");
   });
 });

@@ -59,7 +59,7 @@ export async function pickDevelopedBand(
  * @param page - Playwright page handle.
  */
 export async function continueManualStep(page: Page): Promise<void> {
-  await page.getByRole("button", { name: "Продължи" }).click();
+  await page.getByRole("button", { name: "Продължете" }).click();
 }
 
 /**

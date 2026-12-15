@@ -71,7 +71,7 @@ function summaryBoardLineFromHandoff(
 
 /** Mobile collapse chrome for embedded SummaryBoard on `<contacts>` (K4-4). */
 export type SummaryBoardEmbeddedCollapse = {
-  /** Filled toggle label (e.g. „Виж детайлите (3)“). */
+  /** Filled toggle label (e.g. „Вижте детайлите (3)“). */
   toggleLabel: string;
 };
 

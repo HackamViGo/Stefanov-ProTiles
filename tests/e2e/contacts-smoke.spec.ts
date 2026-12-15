@@ -17,7 +17,7 @@ async function submitValidContactForm(page: Page): Promise<void> {
   await page.locator("#contact-name").fill("Тест");
   await page.locator("#contact-phone").fill("0894235435");
   await page.locator("#contact-consent").check();
-  await page.getByRole("button", { name: "Изпрати запитване" }).click();
+  await page.getByRole("button", { name: "Изпратете запитване" }).click();
 }
 
 const UNAVAILABLE_COPY =
@@ -75,7 +75,7 @@ test.describe("contacts page", () => {
     page,
   }) => {
     await page.goto("/contacts");
-    await page.getByRole("button", { name: "Изпрати запитване" }).click();
+    await page.getByRole("button", { name: "Изпратете запитване" }).click();
     await expect(
       page
         .getByText("Попълнете задължителните полета.", { exact: true })
@@ -103,7 +103,7 @@ test.describe("contacts page", () => {
     await page.locator("#contact-phone").fill("0894235435");
     await page.locator("#contact-consent").check();
     recordFromSubmit = true;
-    await page.getByRole("button", { name: "Изпрати запитване" }).click();
+    await page.getByRole("button", { name: "Изпратете запитване" }).click();
     await expect(page.getByText(UNAVAILABLE_COPY)).toBeVisible();
     expect(sentRequests).toEqual([]);
   });
@@ -168,7 +168,7 @@ test.describe("contacts calculator hand-off seeded", () => {
     const bar = page.locator(".calculator-summary-bar");
     const embedded = page.locator(".calculator-summary--embedded");
     const toggle = page.getByRole("button", {
-      name: "Виж детайлите",
+      name: "Вижте детайлите",
       exact: true,
     });
     const boardLine = embedded.getByText("Баня до 15 м²", { exact: true });
@@ -181,7 +181,7 @@ test.describe("contacts calculator hand-off seeded", () => {
     await expect(boardLine).not.toBeVisible();
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    await expect(toggle).toHaveText("Виж детайлите");
+    await expect(toggle).toHaveText("Вижте детайлите");
     await expect(boardLine).toBeVisible();
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -220,7 +220,7 @@ test.describe("contacts calculator hand-off full flow", () => {
       .first()
       .innerText();
     await page
-      .getByRole("button", { name: "Изпрати запитване с тази калкулация" })
+      .getByRole("button", { name: "Изпратете запитване с тази калкулация" })
       .click();
     await expect(page).toHaveURL(/\/contacts\?from=calculator$/);
     await expect(page.locator('[data-handoff-state="loaded"]')).toBeVisible();

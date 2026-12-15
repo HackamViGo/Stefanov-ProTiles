@@ -2,7 +2,7 @@
   "id": "bathroom",
   "titleBg": "Калкулатор — Баня",
   "backLabelBg": "Назад",
-  "nextLabelBg": "Продължи",
+  "nextLabelBg": "Продължете",
   "chooseToContinueBg": "Изберете вариант, за да продължите.",
   "offerJumpLabelBg": "Към обобщението",
   "stepProgressAnnounceBg": "Стъпка {current} от {total}",
@@ -18,7 +18,7 @@
   },
   "finalBg": {
     "titleBg": "Вашата ориентировъчна цена",
-    "inquiryCtaBg": "Изпрати запитване с тази калкулация",
+    "inquiryCtaBg": "Изпратете запитване с тази калкулация",
     "offerTitleBg": "Обобщение",
     "emptyOfferBg": "Изберете опции, за да видите цената",
     "includedGroupBg": "Включено в сумата",

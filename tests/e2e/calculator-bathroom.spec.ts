@@ -183,7 +183,7 @@ test.describe("calculator bathroom resume", () => {
     await expect(page.getByText("Да продължим ли оттам")).toBeVisible();
     await page
       .locator(".calculator-prompt")
-      .getByRole("button", { name: "Продължи", exact: true })
+      .getByRole("button", { name: "Продължете", exact: true })
       .click();
     await expect(page.locator(".calculator-step__question")).toContainText(
       "Допълнителни",
@@ -258,7 +258,7 @@ test.describe("calculator bathroom hand-off", () => {
     await finishBathroomGoldenS1(page);
     expect(await readHandoffKey(page)).toBeNull();
     await page
-      .getByRole("button", { name: "Изпрати запитване с тази калкулация" })
+      .getByRole("button", { name: "Изпратете запитване с тази калкулация" })
       .click();
     await expect(page).toHaveURL(/\/contacts\?from=calculator$/);
     expect(await readHandoffKey(page)).not.toBeNull();
@@ -268,7 +268,7 @@ test.describe("calculator bathroom hand-off", () => {
   test("Нова калкулация clears the hand-off payload", async ({ page }) => {
     await finishBathroomGoldenS1(page);
     await page
-      .getByRole("button", { name: "Изпрати запитване с тази калкулация" })
+      .getByRole("button", { name: "Изпратете запитване с тази калкулация" })
       .click();
     await expect(page).toHaveURL(/\/contacts\?from=calculator$/);
     expect(await readHandoffKey(page)).not.toBeNull();
@@ -282,7 +282,7 @@ test.describe("calculator bathroom hand-off", () => {
   test("final hook opens contacts after inquiry CTA", async ({ page }) => {
     await finishBathroomGoldenS1(page);
     await page
-      .getByRole("button", { name: "Изпрати запитване с тази калкулация" })
+      .getByRole("button", { name: "Изпратете запитване с тази калкулация" })
       .click();
     await expect(page).toHaveURL(/\/contacts\?from=calculator$/);
   });
