@@ -73,11 +73,14 @@ describe("parseServiceDetailData cta", () => {
 
 describe("parseServiceDetailData bands", () => {
   // design: service-pages — Code
-  it("parses the bathroom page into one compare band over all sections", () => {
+  it("parses the bathroom page into a compare band, then a photo band", () => {
     const data = parseServiceDetailData(bathroomRaw(), "bathroom", noReveal);
-    expect(data.bands).toHaveLength(1);
-    expect(data.bands[0]?.sectionIndexes).toEqual([0, 1, 2, 3]);
+    expect(data.bands).toHaveLength(2);
+    expect(data.bands[0]?.sectionIndexes).toEqual([0, 1]);
     expect(data.bands[0]?.visual?.kind).toBe("compare");
+    expect(data.bands[1]?.sectionIndexes).toEqual([2, 3]);
+    expect(data.bands[1]?.visualSide).toBe("start");
+    expect(data.bands[1]?.visual?.kind).toBe("image");
   });
 
   // design: service-pages — Code
@@ -108,9 +111,9 @@ describe("parseServiceDetailData bands", () => {
   // design: service-pages — Code
   it("rejects bands that leave a section out", () => {
     const raw = bathroomRaw();
-    const [band] = raw["bands"] as { sectionIndexes: number[] }[];
-    if (band === undefined) throw new Error("bathroom has no band");
-    band.sectionIndexes = [0, 1, 2];
+    const [, band] = raw["bands"] as { sectionIndexes: number[] }[];
+    if (band === undefined) throw new Error("bathroom has no second band");
+    band.sectionIndexes = [2];
     expect(() => parseServiceDetailData(raw, "bathroom", noReveal)).toThrow(
       /3 of 4|covers/,
     );

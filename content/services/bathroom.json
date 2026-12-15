@@ -6,7 +6,7 @@
   },
   "bands": [
     {
-      "sectionIndexes": [0, 1, 2, 3],
+      "sectionIndexes": [0, 1],
       "visualSide": "end",
       "visual": {
         "kind": "compare",
@@ -16,6 +16,17 @@
         "afterSrc": "/media/services/bathroom/after.avif",
         "afterAlt": "Баня с облицовка след ремонт.",
         "sliderLabel": "Преди и след ремонта"
+      }
+    },
+    {
+      "sectionIndexes": [2, 3],
+      "visualSide": "start",
+      "visual": {
+        "kind": "image",
+        "shape": "landscape",
+        "phoneAfterSectionIndex": 1,
+        "src": "/media/services/bathroom/palm-wall.avif",
+        "alt": "Стена с плочки с принт на тропически листа и тукан, между стени от бял мрамор."
       }
     }
   ],

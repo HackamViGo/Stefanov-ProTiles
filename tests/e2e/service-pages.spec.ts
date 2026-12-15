@@ -303,6 +303,56 @@ test("bathroom phone puts the whole slider between intro and first section", asy
   }
 });
 
+const PALM_WALL_ALT =
+  "Стена с плочки с принт на тропически листа и тукан, между стени от бял мрамор.";
+
+test("bathroom phone order puts the palm wall after the waterproofing", async ({
+  page,
+}) => {
+  await open(page, "bathroom", PHONE_SIZE);
+  const p = parts(page, "bathroom");
+  const slider = page.locator('figure[data-kind="compare"]');
+  await expectStacked([
+    p.intro,
+    slider,
+    p.section(0),
+    p.section(1),
+    interiorFigure(page, PALM_WALL_ALT),
+    p.section(2),
+    p.section(3),
+  ]);
+});
+
+test("bathroom desktop: slider right of the first text, palm wall left of the rest", async ({
+  page,
+}) => {
+  await open(page, "bathroom", DESKTOP_SIZE);
+  const p = parts(page, "bathroom");
+  const slider = await boxOf(page.locator('figure[data-kind="compare"]'));
+  const photoLocator = interiorFigure(page, PALM_WALL_ALT);
+  const photo = await boxOf(photoLocator);
+  const bands = await boxOf(page.locator(".service-detail__bands"));
+  const middle = bands.x + bands.width / 2;
+  expect(slider.x).toBeGreaterThan(middle);
+  expect(
+    (await boxOf(p.section(1))).x + (await boxOf(p.section(1))).width,
+  ).toBeLessThan(middle);
+  expect(photo.x + photo.width).toBeLessThan(middle);
+  expect((await boxOf(p.section(2))).x).toBeGreaterThan(middle);
+  expect((await boxOf(p.section(3))).x).toBeGreaterThan(middle);
+  expect(photo.y).toBeGreaterThanOrEqual(slider.y + slider.height);
+  // The toucan is in the photo, so it must not be cropped: the image keeps its own shape.
+  const image = photoLocator.locator("img");
+  await image.scrollIntoViewIfNeeded();
+  const ratio = await image.evaluate(
+    (element) =>
+      (element as HTMLImageElement).naturalWidth /
+      (element as HTMLImageElement).naturalHeight,
+  );
+  const shown = await boxOf(image);
+  expect(Math.abs(ratio - shown.width / shown.height)).toBeLessThan(0.02);
+});
+
 const INTERIOR_ALTS = {
   one: "Положени плочки на пода с тъмна орнаментна рамка до прозорец.",
   two: "Интериор с положени плочки.",
