@@ -65,11 +65,21 @@ function parseVisual(
         `${label}.shape must be "landscape" or "portrait", found ${JSON.stringify(rec["shape"])}`,
       );
     }
+    const focusX = rec["focusX"];
+    if (
+      focusX !== undefined &&
+      (typeof focusX !== "number" || !(focusX >= 0 && focusX <= 100))
+    ) {
+      throw new Error(
+        `${label}.focusX must be a number from 0 to 100, found ${JSON.stringify(focusX)}`,
+      );
+    }
     return {
       kind: "image",
       src: str("src"),
       alt: str("alt"),
       shape: rec["shape"],
+      ...(focusX === undefined ? {} : { focusX }),
       phoneAfterSectionIndex,
     };
   }

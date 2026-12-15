@@ -23,7 +23,8 @@
       "visualSide": "start",
       "visual": {
         "kind": "image",
-        "shape": "landscape",
+        "shape": "portrait",
+        "focusX": 33.3,
         "phoneAfterSectionIndex": 1,
         "src": "/media/services/bathroom/palm-wall.avif",
         "alt": "Стена с плочки с принт на тропически листа и тукан, между стени от бял мрамор."

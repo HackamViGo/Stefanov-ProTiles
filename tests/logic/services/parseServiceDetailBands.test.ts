@@ -268,4 +268,19 @@ describe("parseServiceDetailBands index checks", () => {
   it("throws when a band is not an object", () => {
     expect(run(["x"], 1)).toThrow(/bands\[0\] must be a JSON object/);
   });
+
+  // design: service-pages — Code
+  it("keeps a valid focusX and rejects one out of range", () => {
+    const band = (focusX: unknown) => [
+      {
+        sectionIndexes: [0],
+        visual: { ...image(0, "portrait"), focusX },
+        visualSide: "start",
+      },
+    ];
+    const parsed = parseServiceDetailBands(band(33.3), PATH, 1, resolve);
+    expect(parsed[0]?.visual).toMatchObject({ focusX: 33.3 });
+    expect(run(band(101), 1)).toThrow(/\[0\]\.visual\.focusX must be/);
+    expect(run(band("left"), 1)).toThrow(/\[0\]\.visual\.focusX must be/);
+  });
 });

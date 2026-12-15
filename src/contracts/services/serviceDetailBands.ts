@@ -68,6 +68,11 @@ export type ServiceDetailVisual =
       src: string;
       alt: string;
       shape: "landscape" | "portrait";
+      /**
+       * Share (0-100) of the removed width cut from the left when the photo is
+       * cropped to its shape; absent means the whole photo shows, uncropped.
+       */
+      focusX?: number;
       phoneAfterSectionIndex: number;
     }
   | {

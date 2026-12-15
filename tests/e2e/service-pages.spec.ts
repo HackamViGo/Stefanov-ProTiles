@@ -341,16 +341,16 @@ test("bathroom desktop: slider right of the first text, palm wall left of the re
   expect((await boxOf(p.section(2))).x).toBeGreaterThan(middle);
   expect((await boxOf(p.section(3))).x).toBeGreaterThan(middle);
   expect(photo.y).toBeGreaterThanOrEqual(slider.y + slider.height);
-  // The toucan is in the photo, so it must not be cropped: the image keeps its own shape.
+  // Portrait crop of a landscape photo: a third of the removed width goes left.
   const image = photoLocator.locator("img");
   await image.scrollIntoViewIfNeeded();
-  const ratio = await image.evaluate(
-    (element) =>
-      (element as HTMLImageElement).naturalWidth /
-      (element as HTMLImageElement).naturalHeight,
+  await expect(image).toHaveCSS("object-fit", "cover");
+  const position = await image.evaluate(
+    (element) => getComputedStyle(element).objectPosition,
   );
+  expect(Number.parseFloat(position)).toBeCloseTo(33.3, 1);
   const shown = await boxOf(image);
-  expect(Math.abs(ratio - shown.width / shown.height)).toBeLessThan(0.02);
+  expect(shown.height).toBeGreaterThan(shown.width);
 });
 
 const INTERIOR_ALTS = {

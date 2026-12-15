@@ -30,6 +30,15 @@ function ImageFigure(props: {
         width={portrait ? IMAGE_SHORT_SIDE : IMAGE_LONG_SIDE}
         height={portrait ? IMAGE_LONG_SIDE : IMAGE_SHORT_SIDE}
         tier="near-fold"
+        {...(visual.focusX === undefined
+          ? {}
+          : {
+              style: {
+                objectFit: "cover",
+                aspectRatio: `${String(portrait ? IMAGE_SHORT_SIDE : IMAGE_LONG_SIDE)} / ${String(portrait ? IMAGE_LONG_SIDE : IMAGE_SHORT_SIDE)}`,
+                objectPosition: `${String(visual.focusX)}% 50%`,
+              },
+            })}
       />
     </figure>
   );

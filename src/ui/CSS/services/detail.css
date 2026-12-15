@@ -98,7 +98,7 @@
   align-self: center;
 }
 
-/* The whole photo at its own proportions, never cropped. */
+/* The whole photo at its own proportions, never cropped (unless the visual sets focusX). */
 .service-detail__figure img {
   display: block;
   width: 100%;
