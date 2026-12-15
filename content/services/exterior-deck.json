@@ -1,0 +1,300 @@
+{
+  "frameWidth": 1056,
+  "frameHeight": 1872,
+  "scrollScreens": 2,
+  "phoneAutoplaySeconds": 7,
+  "baseSrc": "/media/services/exterior-deck/base.webp",
+  "baseAlt": "Тераса преди полагането на двоен под",
+  "finalSrc": "/media/services/exterior-deck/final.webp",
+  "finalAlt": "Двоен под на тераса",
+  "layers": [
+    {
+      "src": "/media/services/exterior-deck/pedestal-01.webp",
+      "alt": "",
+      "x": 291,
+      "y": 401,
+      "width": 40,
+      "height": 39
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-02.webp",
+      "alt": "",
+      "x": 353,
+      "y": 402,
+      "width": 41,
+      "height": 39
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-03.webp",
+      "alt": "",
+      "x": 343,
+      "y": 424,
+      "width": 45,
+      "height": 43
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-04.webp",
+      "alt": "",
+      "x": 415,
+      "y": 423,
+      "width": 45,
+      "height": 43
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-05.webp",
+      "alt": "",
+      "x": 479,
+      "y": 421,
+      "width": 44,
+      "height": 43
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-06.webp",
+      "alt": "",
+      "x": 630,
+      "y": 484,
+      "width": 55,
+      "height": 55
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-07.webp",
+      "alt": "",
+      "x": 800,
+      "y": 546,
+      "width": 67,
+      "height": 67
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-08.webp",
+      "alt": "",
+      "x": 251,
+      "y": 401,
+      "width": 40,
+      "height": 39
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-09.webp",
+      "alt": "",
+      "x": 479,
+      "y": 518,
+      "width": 62,
+      "height": 61
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-10.webp",
+      "alt": "",
+      "x": 664,
+      "y": 587,
+      "width": 73,
+      "height": 73
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-11.webp",
+      "alt": "",
+      "x": 834,
+      "y": 691,
+      "width": 92,
+      "height": 92
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-12.webp",
+      "alt": "",
+      "x": 946,
+      "y": 647,
+      "width": 84,
+      "height": 85
+    },
+    {
+      "src": "/media/services/exterior-deck/tile-01.webp",
+      "alt": "",
+      "x": 307,
+      "y": 404,
+      "width": 200,
+      "height": 24
+    },
+    {
+      "src": "/media/services/exterior-deck/tile-05.webp",
+      "alt": "",
+      "x": 368,
+      "y": 427,
+      "width": 292,
+      "height": 97
+    },
+    {
+      "src": "/media/services/exterior-deck/tile-06.webp",
+      "alt": "",
+      "x": 512,
+      "y": 489,
+      "width": 322,
+      "height": 104
+    },
+    {
+      "src": "/media/services/exterior-deck/tile-10.webp",
+      "alt": "",
+      "x": 702,
+      "y": 551,
+      "width": 284,
+      "height": 147
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-13.webp",
+      "alt": "",
+      "x": 51,
+      "y": 431,
+      "width": 46,
+      "height": 45
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-14.webp",
+      "alt": "",
+      "x": 116,
+      "y": 471,
+      "width": 52,
+      "height": 52
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-15.webp",
+      "alt": "",
+      "x": 277,
+      "y": 563,
+      "width": 69,
+      "height": 70
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-16.webp",
+      "alt": "",
+      "x": 453,
+      "y": 651,
+      "width": 84,
+      "height": 86
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-17.webp",
+      "alt": "",
+      "x": 658,
+      "y": 773,
+      "width": 104,
+      "height": 108
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-18.webp",
+      "alt": "",
+      "x": 940,
+      "y": 898,
+      "width": 116,
+      "height": 130
+    },
+    {
+      "src": "/media/services/exterior-deck/tile-03.webp",
+      "alt": "",
+      "x": 77,
+      "y": 404,
+      "width": 288,
+      "height": 72
+    },
+    {
+      "src": "/media/services/exterior-deck/tile-04.webp",
+      "alt": "",
+      "x": 144,
+      "y": 428,
+      "width": 365,
+      "height": 142
+    },
+    {
+      "src": "/media/services/exterior-deck/tile-09.webp",
+      "alt": "",
+      "x": 313,
+      "y": 524,
+      "width": 387,
+      "height": 134
+    },
+    {
+      "src": "/media/services/exterior-deck/tile-13.webp",
+      "alt": "",
+      "x": 497,
+      "y": 593,
+      "width": 382,
+      "height": 180
+    },
+    {
+      "src": "/media/services/exterior-deck/tile-14.webp",
+      "alt": "",
+      "x": 881,
+      "y": 653,
+      "width": 175,
+      "height": 129
+    },
+    {
+      "src": "/media/services/exterior-deck/tile-15.webp",
+      "alt": "",
+      "x": 703,
+      "y": 698,
+      "width": 353,
+      "height": 192
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-19.webp",
+      "alt": "",
+      "x": 21,
+      "y": 622,
+      "width": 80,
+      "height": 80
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-20.webp",
+      "alt": "",
+      "x": 183,
+      "y": 745,
+      "width": 101,
+      "height": 102
+    },
+    {
+      "src": "/media/services/exterior-deck/pedestal-21.webp",
+      "alt": "",
+      "x": 398,
+      "y": 869,
+      "width": 121,
+      "height": 123
+    },
+    {
+      "src": "/media/services/exterior-deck/tile-02.webp",
+      "alt": "",
+      "x": 0,
+      "y": 434,
+      "width": 141,
+      "height": 68
+    },
+    {
+      "src": "/media/services/exterior-deck/tile-07.webp",
+      "alt": "",
+      "x": 0,
+      "y": 476,
+      "width": 310,
+      "height": 164
+    },
+    {
+      "src": "/media/services/exterior-deck/tile-08.webp",
+      "alt": "",
+      "x": 63,
+      "y": 570,
+      "width": 432,
+      "height": 166
+    },
+    {
+      "src": "/media/services/exterior-deck/tile-12.webp",
+      "alt": "",
+      "x": 235,
+      "y": 659,
+      "width": 713,
+      "height": 233
+    },
+    {
+      "src": "/media/services/exterior-deck/tile-11.webp",
+      "alt": "",
+      "x": 0,
+      "y": 628,
+      "width": 443,
+      "height": 246
+    }
+  ]
+}
