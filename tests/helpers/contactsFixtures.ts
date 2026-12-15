@@ -52,7 +52,6 @@ export const contactsJsonFixture = {
     consentError: "Моля, потвърдете съгласието за обработка на данни.",
   },
   handoffAsk: {
-    titleBg: "Да покажем ли запазената калкулация?",
     bodyBg: "Желаете ли да довършите калкулацията, която направихте по-рано?",
     showLabelBg: "Покажете я",
     skipLabelBg: "Без нея",

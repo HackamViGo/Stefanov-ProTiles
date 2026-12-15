@@ -247,9 +247,9 @@ test.describe("contacts hand-off dialog", () => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/contacts");
     const dialog = page.getByRole("dialog");
-    await expect(
-      dialog.getByText("Да покажем ли запазената калкулация?"),
-    ).toBeVisible();
+    await expect(dialog).toHaveAccessibleName(
+      "Желаете ли да довършите калкулацията, която направихте по-рано?",
+    );
     await expect(
       dialog.getByText(
         "Желаете ли да довършите калкулацията, която направихте по-рано?",
@@ -278,7 +278,9 @@ test.describe("contacts hand-off dialog", () => {
     ).not.toBeNull();
     await page.reload();
     await expect(
-      page.getByText("Да покажем ли запазената калкулация?"),
+      page.getByText(
+        "Желаете ли да довършите калкулацията, която направихте по-рано?",
+      ),
     ).toBeVisible();
   });
 

@@ -21,7 +21,6 @@ export function ContactsHandoffAsk(props: {
   return (
     <DecisionDialog
       open={props.open}
-      title={props.copy.titleBg}
       body={props.copy.bodyBg}
       confirmLabel={props.copy.showLabelBg}
       cancelLabel={props.copy.skipLabelBg}

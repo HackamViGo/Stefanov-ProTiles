@@ -4,8 +4,6 @@
 
 /** `handoffAsk` object in content/contacts/contacts.json. */
 export type ContactsHandoffAskCopy = {
-  /** Dialog title. */
-  titleBg: string;
   /** Dialog body. */
   bodyBg: string;
   /** Confirm button: show the saved calculation. */

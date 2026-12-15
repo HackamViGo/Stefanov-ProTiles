@@ -311,6 +311,16 @@
   color: var(--color-text-muted);
 }
 
+/* Without a title the body is the heading line: the look the title had. */
+.calculator-prompt__body--lead {
+  color: inherit;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
 .calculator-prompt__note {
   margin: var(--space-4) 0 0;
   color: var(--color-text-muted);

@@ -18,7 +18,6 @@ export function parseContactsHandoffAskCopy(
 ): ContactsHandoffAskCopy {
   assertIsJsonRecord(raw, "contacts.json handoffAsk");
   const root = raw;
-  assertNonEmptyString(root["titleBg"], "contacts.json handoffAsk.titleBg");
   assertNonEmptyString(root["bodyBg"], "contacts.json handoffAsk.bodyBg");
   assertNonEmptyString(
     root["showLabelBg"],
@@ -30,7 +29,6 @@ export function parseContactsHandoffAskCopy(
   );
   assertNonEmptyString(root["noteBg"], "contacts.json handoffAsk.noteBg");
   return {
-    titleBg: root["titleBg"],
     bodyBg: root["bodyBg"],
     showLabelBg: root["showLabelBg"],
     skipLabelBg: root["skipLabelBg"],

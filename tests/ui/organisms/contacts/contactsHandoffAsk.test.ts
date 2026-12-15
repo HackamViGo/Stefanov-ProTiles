@@ -10,7 +10,7 @@ import { contactsJsonFixture } from "../../../helpers/contactsFixtures";
 
 describe("ContactsHandoffAsk", () => {
   // spec: K4-1
-  it("renders the title, body and both answers from the copy", () => {
+  it("renders the body as the dialog label, no title, and both answers", () => {
     const html = renderToStaticMarkup(
       createElement(ContactsHandoffAsk, {
         open: true,
@@ -19,7 +19,15 @@ describe("ContactsHandoffAsk", () => {
         onSkip: () => undefined,
       }),
     );
-    expect(html).toContain("Да покажем ли запазената калкулация?");
+    expect(html).not.toContain("Да покажем ли запазената калкулация?");
+    expect(html).not.toContain("<h2");
+    const labelledBy = /aria-labelledby="([^"]+)"/.exec(html)?.[1];
+    if (labelledBy === undefined)
+      throw new Error("dialog has no aria-labelledby");
+    expect(html).toContain(`id="${labelledBy}"`);
+    expect(html).toMatch(
+      /<p id="[^"]+" class="calculator-prompt__body calculator-prompt__body--lead">Желаете ли/,
+    );
     expect(html).toContain(
       "Желаете ли да довършите калкулацията, която направихте по-рано?",
     );
