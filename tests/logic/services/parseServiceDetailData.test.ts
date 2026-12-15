@@ -171,3 +171,26 @@ describe("parseServiceDetailData intro", () => {
     ).toThrow("intro.statement");
   });
 });
+
+describe("parseServiceDetailData devNote", () => {
+  // design: service-pages — Code
+  it("passes a devNote string through and omits it when absent", () => {
+    const raw = { ...bathroomRaw(), devNote: "Temporary" };
+    expect(parseServiceDetailData(raw, "bathroom", noReveal).devNote).toBe(
+      "Temporary",
+    );
+    expect(
+      "devNote" in parseServiceDetailData(bathroomRaw(), "bathroom", noReveal),
+    ).toBe(false);
+  });
+
+  // design: service-pages — Code
+  it("rejects an empty or non-string devNote", () => {
+    for (const bad of ["", 7, null, ["x"]]) {
+      const raw = { ...bathroomRaw(), devNote: bad };
+      expect(() => parseServiceDetailData(raw, "bathroom", noReveal)).toThrow(
+        /devNote/,
+      );
+    }
+  });
+});

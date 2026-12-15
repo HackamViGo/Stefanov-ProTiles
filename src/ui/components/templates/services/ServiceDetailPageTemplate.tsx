@@ -17,7 +17,7 @@ import { PageHero } from "../../organisms/shared/PageHero";
 export function ServiceDetailPageTemplate(
   props: ServiceDetailPageViewModel,
 ): ReactElement {
-  const { chrome, slug, cta, actions, intro, sections, bands } = props;
+  const { chrome, slug, cta, actions, intro, sections, bands, devNote } = props;
   const revealVisual = bands.find(
     (band) => band.visual?.kind === "reveal",
   )?.visual;
@@ -34,6 +34,7 @@ export function ServiceDetailPageTemplate(
         sections={sections}
         bands={bands}
         revealSlot={revealSlot}
+        {...(devNote === undefined ? {} : { devNote })}
       />
       <ServiceDetailEnding cta={cta} actions={actions} />
     </>

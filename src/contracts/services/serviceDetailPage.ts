@@ -81,6 +81,8 @@ export type ServiceDetailPageViewModel = {
   actions: ServiceDetailActions;
   /** Section runs laid out beside (or without) one visual each. */
   bands: ServiceDetailBand[];
+  /** Temporary owner note, shown only under `next dev`. */
+  devNote?: string;
 };
 
 /** What one `content/services/<slug>.json` file holds, before the shared actions are added. */

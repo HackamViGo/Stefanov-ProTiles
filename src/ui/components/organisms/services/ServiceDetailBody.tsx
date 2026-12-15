@@ -30,6 +30,8 @@ type ServiceDetailBodyProps = {
   bands: ServiceDetailBand[];
   /** The reveal organism, built by the template; an organism imports no organism. */
   revealSlot?: ReactNode;
+  /** Temporary note; Logic passes it only under `next dev`. */
+  devNote?: string;
 };
 
 /** Desktop placement; below 900px the bands are a flex column and this is inert. */
@@ -113,6 +115,11 @@ export function ServiceDetailBody(props: ServiceDetailBodyProps): ReactElement {
         {...(visualLeads ? { className: "service-detail__lead" } : {})}
       >
         <ServiceDetailIntro {...props.intro} />
+        {props.devNote !== undefined ? (
+          <p className="service-detail__dev-note" role="note">
+            {props.devNote}
+          </p>
+        ) : null}
         <div
           className="service-detail__bands"
           style={{ gridTemplateRows: serviceDetailGridRows(props.bands) }}

@@ -217,3 +217,22 @@ describe("ServiceDetailBody classes", () => {
     expect(renderInterior()).not.toContain("about-us");
   });
 });
+
+describe("ServiceDetailBody devNote", () => {
+  // design: service-pages — Code
+  it("draws the note under the intro only when given one", () => {
+    const withNote = renderToStaticMarkup(
+      createElement(ServiceDetailBody, {
+        intro,
+        sections,
+        bands: interiorBands,
+        devNote: "Dev only note",
+      }),
+    );
+    expect(withNote).toContain("Dev only note");
+    expect(withNote.indexOf("Intro text")).toBeLessThan(
+      withNote.indexOf("Dev only note"),
+    );
+    expect(renderInterior()).not.toContain("service-detail__dev-note");
+  });
+});

@@ -197,6 +197,10 @@ function buildServiceDetailBase(
     sections.length,
     resolveReveal,
   );
+  const devNote = record["devNote"];
+  if (devNote !== undefined) {
+    assertNonEmptyString(devNote, `${label}.devNote`);
+  }
   return {
     slug,
     chrome: { eyebrow: chrome["eyebrow"], title: chrome["title"] },
@@ -207,6 +211,7 @@ function buildServiceDetailBase(
     sections,
     cta: parseCta(record["cta"], `${label}.cta`),
     bands,
+    ...(devNote === undefined ? {} : { devNote }),
   };
 }
 

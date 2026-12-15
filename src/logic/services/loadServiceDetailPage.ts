@@ -33,8 +33,17 @@ export function loadServiceDetailPage(
     throw new Error(`unknown service detail slug: ${slug}`);
   }
   const raw = readContentJson(`content/services/${slug}.json`);
+  const { devNote, ...data } = parseServiceDetailData(
+    raw,
+    slug,
+    resolveRevealRef,
+  );
   return {
-    ...parseServiceDetailData(raw, slug, resolveRevealRef),
+    ...data,
+    // The note is for the owner while building; no other mode may carry it.
+    ...(devNote !== undefined && process.env.NODE_ENV === "development"
+      ? { devNote }
+      : {}),
     actions: loadServiceActions(),
   };
 }
