@@ -4,7 +4,7 @@ id: gates
 title: "Gates, linters and tests"
 status: active
 created: 2026-12-07
-updated: 2026-12-11
+updated: 2026-12-16
 owner: human
 ---
 
@@ -142,6 +142,7 @@ Claude Code runs these (`.claude/settings.json`, ADR-0028):
 | Hook                  | When                                       | What it does                                                                                                                                                                                     |
 | --------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `guard.mjs`           | before every shell, file-edit and MCP call | Blocks forbidden git and shell commands, PR merges and deletes through GitHub MCP, writes to `main`; blocks a call it cannot read                                                                |
+| `format-edited.mjs`   | after a file edit                          | Runs Prettier on the edited file and Stylelint on CSS under `src/` (ADR-0040)                                                                                                                    |
 | `stop-check.mjs`      | end of a lead turn with changed files      | Runs `check:stop`; on failure the turn goes on with the first 30 lines of output                                                                                                                 |
 | `scout-read-only.mjs` | before a `repo-scout` shell call           | Allows one read-only command (`ls`, `tree`, `find`, `rg`, `grep`, `head`, `tail`, `wc`, `du`, `stat`, `file`, `jq`, read-only `git`), no pipes, no options that write or run programs (ADR-0029) |
 

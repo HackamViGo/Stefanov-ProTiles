@@ -4,7 +4,7 @@ id: architecture
 title: "Architecture — Stefanov ProTiles"
 status: active
 created: 2026-11-04
-updated: 2026-12-15
+updated: 2026-12-16
 owner: human
 related:
   - DESIGN-SYSTEM.md
@@ -179,10 +179,9 @@ and the reveal manifests a band names by `revealRef` (`stairs-reveal.json`,
 **Price catalog (sole source):** `content/site/list-of-prices.json` —
 `<price-list>`, every `<calculator>` branch, and every `SummaryBoard` line.
 
-**Calculator Data:** `content/calculator/calculator-page.json` and
-`bathroom.json` **exist**. `interior`, `exterior` and `staircase` JSON are
-built in SPEC §12 step 5 (in progress); until then the hub marks them
-`"available": false`.
+**Calculator Data:** `content/calculator/calculator-page.json` (the hub) and
+one `<branch>.json` each for `bathroom`, `interior`, `exterior` and
+`staircase`. A hub category marked `"available": false` has no branch page.
 
 **`content/site/site-meta.json`:** required non-empty `siteName`, `description`,
 and every `documentTitles` key in `SiteDocumentTitleKey` (`parseSiteMeta`). Do

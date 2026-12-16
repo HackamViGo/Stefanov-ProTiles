@@ -4,7 +4,7 @@ id: setup
 title: "Local development setup"
 status: active
 created: 2026-11-07
-updated: 2026-12-11
+updated: 2026-12-16
 owner: human
 applies_to: ["**"]
 related:
@@ -129,7 +129,8 @@ runs `pnpm run check:commit` on commit and `pnpm run check:push` on push.
 
 Workflow
 [`.github/workflows/quality-gate.yml`](../../.github/workflows/quality-gate.yml)
-runs `pnpm run check:ci` on push/PR to `main`/`master`. No CI secrets required.
+runs `pnpm run check:ci` on every push (all branches) and pull request. No CI
+secrets required.
 Optional: require the **Quality gate** check in branch protection.
 
 ## Common follow-ups
