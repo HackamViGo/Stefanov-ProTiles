@@ -387,6 +387,59 @@ test.describe("contacts call button", () => {
   });
 });
 
+type Box = { x: number; y: number; width: number; height: number };
+
+/** K2-6: pills under the submit button below 1024 px, beside it from there. */
+async function expectPillPlacement(
+  page: Page,
+  input: { width: number; submit: Box; call: Box; quick: Box },
+): Promise<void> {
+  const { width, submit: submitBox, call: callBox, quick: quickBox } = input;
+  const pillsRight = quickBox.x + quickBox.width;
+  if (width < 1024) {
+    expect(callBox.y).toBeGreaterThan(submitBox.y + submitBox.height - 1);
+    expect(
+      Math.abs(
+        (callBox.x + pillsRight) / 2 - (submitBox.x + submitBox.width / 2),
+      ),
+    ).toBeLessThan(2);
+  } else {
+    const rowBox = await page
+      .locator(".contact-form__submit-row")
+      .boundingBox();
+    if (rowBox === null) throw new Error("no submit row box on /contacts");
+    expect(callBox.y).toBeLessThan(submitBox.y + submitBox.height);
+    expect(callBox.x).toBeGreaterThan(submitBox.x + submitBox.width);
+    expect(
+      Math.abs((submitBox.x + pillsRight) / 2 - (rowBox.x + rowBox.width / 2)),
+    ).toBeLessThan(2);
+  }
+}
+
+/** K2-6: the number bubble sits under the call pill, clear of the quick pill. */
+async function expectBubbleClearOfQuickPill(
+  page: Page,
+  call: Locator,
+  boxes: { call: Box; quick: Box },
+): Promise<void> {
+  const { call: callBox, quick: quickBox } = boxes;
+  await call.click();
+  const bubbleBox = await page.locator(".contact-button__bubble").boundingBox();
+  if (bubbleBox === null) {
+    throw new Error("bubble has no box after the call pill click");
+  }
+  const overlapsQuick =
+    bubbleBox.x < quickBox.x + quickBox.width &&
+    bubbleBox.x + bubbleBox.width > quickBox.x &&
+    bubbleBox.y < quickBox.y + quickBox.height &&
+    bubbleBox.y + bubbleBox.height > quickBox.y;
+  expect(overlapsQuick).toBe(false);
+  const callCenter = callBox.x + callBox.width / 2;
+  expect(Math.abs(bubbleBox.x + bubbleBox.width / 2 - callCenter)).toBeLessThan(
+    2,
+  );
+}
+
 test.describe("contacts form pill row", () => {
   // WHY: same as the call button block, the pill needs the phone env (ADR-0019).
   test.skip(
@@ -396,7 +449,7 @@ test.describe("contacts form pill row", () => {
 
   // spec: K2-6
   for (const width of [390, 1280]) {
-    test(`pills share a row, the call pill collapses when narrow, the row is centered under submit and the bubble does not cover the quick pill at ${String(width)}px`, async ({
+    test(`pills share a row, the call pill collapses when narrow, the row is placed by width and the bubble does not cover the quick pill at ${String(width)}px`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height: 844 });
@@ -422,29 +475,16 @@ test.describe("contacts form pill row", () => {
         .locator(".contact-form__submit")
         .boundingBox();
       if (submitBox === null) throw new Error("no submit box on /contacts");
-      expect(
-        Math.abs(
-          (callBox.x + quickBox.x + quickBox.width) / 2 -
-            (submitBox.x + submitBox.width / 2),
-        ),
-      ).toBeLessThan(2);
-      await call.click();
-      const bubbleBox = await page
-        .locator(".contact-button__bubble")
-        .boundingBox();
-      if (bubbleBox === null) {
-        throw new Error("bubble has no box after the call pill click");
-      }
-      const overlapsQuick =
-        bubbleBox.x < quickBox.x + quickBox.width &&
-        bubbleBox.x + bubbleBox.width > quickBox.x &&
-        bubbleBox.y < quickBox.y + quickBox.height &&
-        bubbleBox.y + bubbleBox.height > quickBox.y;
-      expect(overlapsQuick).toBe(false);
-      const callCenter = callBox.x + callBox.width / 2;
-      expect(
-        Math.abs(bubbleBox.x + bubbleBox.width / 2 - callCenter),
-      ).toBeLessThan(2);
+      await expectPillPlacement(page, {
+        width,
+        submit: submitBox,
+        call: callBox,
+        quick: quickBox,
+      });
+      await expectBubbleClearOfQuickPill(page, call, {
+        call: callBox,
+        quick: quickBox,
+      });
     });
   }
 });

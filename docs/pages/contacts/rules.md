@@ -4,7 +4,7 @@ id: contacts-spec
 title: "Contacts page specification"
 status: active
 created: 2026-12-07
-updated: 2026-12-11
+updated: 2026-12-16
 owner: human
 ---
 
@@ -52,10 +52,12 @@ defined in `SPEC.md` (`C9.2-3`).
   label, „Обадете се, <masked number>“ as the accessible name, the shared
   `contact-button--pill` class. The full number shows on tap or click.
   Submit comes first.
-  On the next row, in one line, sit the call pill and the quick-calc pill
+  In one line sit the call pill and the quick-calc pill
   („Бърза калкулация“ → `/calculator`, the same outlined pill look, no icon,
-  the text never wraps), on phone and on desktop. The row is centered under
-  the submit button with equal free space left and right. When the row is
+  the text never wraps), on phone and on desktop. Below 1024 px the pills are
+  on the row after the submit button, centered under it with equal free space
+  left and right. From 1024 px up the submit button and both pills share one
+  row, centered as a group (owner, 2026-12-16). Below 1024 px, when the row is
   narrower than 384 px (a container query on the row) both full pills do not
   fit: the call pill collapses to the round 48 px handset, same bubble and
   same `K2-4` behaviour, its accessible name unchanged; from 384 px up the full
