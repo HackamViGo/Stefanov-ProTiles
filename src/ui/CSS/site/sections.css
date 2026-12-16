@@ -16,6 +16,20 @@
   margin: 0.5rem 0 0.45rem;
 }
 
+.section-heading__brand {
+  display: block;
+  text-align: center;
+  font-size: 1.3em;
+  line-height: 1.2;
+  margin-bottom: 0.15em;
+}
+
+/* Italic "ProTiles": a little tracking and no ligatures keep the T and the i apart. */
+.section-heading__brand em {
+  letter-spacing: 0.03em;
+  font-variant-ligatures: none;
+}
+
 .page-hero .section-heading > p {
   color: var(--color-text-muted);
   font-size: 0.9375rem;
@@ -47,15 +61,18 @@
   scroll-margin-top: var(--header-height);
 }
 
+/* C14-4: a column is as wide as its longest line, so every line stays one
+   line; the free width is shared out, so a long middle point pushes its
+   neighbours aside instead of wrapping. */
 .trust-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, auto);
 }
 
 .trust-point {
   display: flex;
   gap: 1rem;
-  padding: 2rem 1.25rem;
+  padding: 2rem 1rem;
   border-right: 1px solid var(--color-border);
 }
 
@@ -64,6 +81,7 @@
 }
 
 .trust-point:last-child {
+  padding-right: 0;
   border-right: 0;
 }
 
@@ -75,6 +93,15 @@
 
 .trust-point strong {
   font-size: 0.9rem;
+}
+
+.trust-point__line {
+  display: block;
+}
+
+.trust-point strong,
+.trust-point__line {
+  white-space: nowrap;
 }
 
 .trust-point p {
@@ -208,13 +235,8 @@
   max-width: 36rem;
 }
 
-.about-us-story__layout--text-only .about-us-story__copy {
-  max-width: none;
-}
-
 @media (min-width: 900px) {
-  .about-us-story__layout,
-  .service-detail__band--text-image {
+  .about-us-story__layout {
     grid-template-columns: minmax(0, 1fr) clamp(18rem, 34vw, 32rem);
     gap: clamp(2rem, 4vw, 3.5rem);
   }
@@ -228,10 +250,12 @@
   }
 }
 
-.about-us-story__block h2 {
+/* Also the service detail section heading (`ServiceSection`). */
+.about-us-story__block h2,
+.service-detail__block h2 {
   margin: 0 0 1rem;
   font-family: var(--font-serif);
-  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  font-size: clamp(1.3125rem, 2.2vw, 1.45rem);
   font-weight: 600;
   line-height: 1.25;
   color: var(--color-accent-text);
@@ -281,16 +305,9 @@
   color: var(--color-accent-text);
 }
 
-.about-us-standard-icon__svg {
+.about-us-standard-icon {
   width: 2.35rem;
   height: 2.35rem;
-}
-
-.about-us-standard-icon__img {
-  width: 2.35rem;
-  height: 2.35rem;
-  object-fit: contain;
-  filter: brightness(1.05) contrast(1.05);
 }
 
 .about-us-story__standard-title {
@@ -321,10 +338,6 @@
   box-shadow: 0 18px 40px color-mix(in srgb, var(--color-bg) 45%, transparent);
   aspect-ratio: 4 / 3;
   max-height: min(70vh, 28rem);
-}
-
-.about-us-story__figure--compare {
-  position: relative;
 }
 
 .before-after-slide {
@@ -393,26 +406,6 @@
   object-position: center 35%;
 }
 
-.about-us-story__figure--stacked {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.65rem, 1.5vw, 0.85rem);
-  aspect-ratio: auto;
-  max-height: none;
-  overflow: visible;
-}
-
-.about-us-story__figure--stacked .about-us-story__photo {
-  position: relative;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 4;
-}
-
-.about-us-story__figure--stacked .about-us-story__photo--stacked {
-  object-position: center 42%;
-}
-
 @media (min-width: 900px) {
   .about-us-story__figure {
     position: sticky;
@@ -420,10 +413,6 @@
     aspect-ratio: 3 / 4;
     max-height: none;
     width: 100%;
-  }
-
-  .about-us-story__figure--stacked {
-    top: calc(var(--header-height) + 1.25rem);
   }
 }
 
@@ -434,8 +423,7 @@
   text-align: center;
 }
 
-.about-us-story__quote p,
-.service-detail__mid-prompt {
+.about-us-story__quote p {
   font-family: var(--font-serif);
   font-size: clamp(1.45rem, 3.2vw, 1.9rem);
   font-style: italic;
@@ -446,145 +434,6 @@
 
 .about-us-story__quote p {
   margin: 0;
-}
-
-.service-detail__bullets {
-  margin: 0.75rem 0 0;
-  padding-left: 1.25rem;
-  display: grid;
-  gap: 0.5rem;
-}
-
-.service-detail__subsection {
-  margin-top: 1.25rem;
-}
-
-.service-detail__subsection h3 {
-  margin: 0 0 0.5rem;
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-
-.service-detail--zigzag .about-us-story__figure {
-  position: static;
-  top: auto;
-}
-
-.service-detail__band {
-  display: grid;
-  gap: clamp(1.75rem, 3.5vw, 2.5rem);
-  align-items: start;
-}
-
-.service-detail__band + .service-detail__band {
-  margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
-}
-
-.service-detail__mid-prompt {
-  margin: clamp(2.5rem, 5vw, 3.75rem) auto;
-  max-width: 22rem;
-  text-align: center;
-}
-
-@media (min-width: 900px) {
-  .service-detail__band--text-image {
-    gap: clamp(2rem, 4vw, 3.5rem);
-  }
-
-  .service-detail__band--text-image:has(.about-us-story__figure--stacked) {
-    align-items: stretch;
-  }
-
-  .service-detail__band--text-image .about-us-story__figure--stacked {
-    align-self: stretch;
-    height: 100%;
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .service-detail__band--text-image
-    .about-us-story__figure--stacked
-    .about-us-story__photo {
-    flex: 1 1 0;
-    min-height: 0;
-    aspect-ratio: unset;
-    height: auto;
-  }
-
-  .service-detail__band--image-text {
-    grid-template-columns: clamp(18rem, 34vw, 32rem) minmax(0, 1fr);
-    gap: clamp(2rem, 4vw, 3.5rem);
-  }
-
-  .service-detail__band--image-dominant {
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.75fr);
-    gap: clamp(1.5rem, 3vw, 2.25rem);
-  }
-
-  .service-detail__band--image-dominant .about-us-story__figure {
-    aspect-ratio: 3 / 2;
-  }
-
-  .service-detail__band--image-dominant .about-us-story__copy {
-    max-width: min(22rem, 100%);
-    justify-self: start;
-  }
-
-  .service-detail--zigzag .about-us-story__copy {
-    max-width: none;
-  }
-
-  .service-detail--zigzag
-    .service-detail__band--image-dominant
-    .about-us-story__copy {
-    max-width: min(22rem, 100%);
-  }
-}
-
-.service-detail__cta-band {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  padding-top: clamp(1.75rem, 3vw, 2.5rem);
-  border-top: 1px solid var(--color-border);
-}
-
-.service-detail__cta-band .service-detail__cta {
-  margin: 0 auto;
-  max-width: 40rem;
-  text-align: center;
-  padding-top: 0;
-  border-top: none;
-}
-
-.service-detail__cta-band .service-detail__cta-actions {
-  justify-content: center;
-}
-
-.service-detail__cta-band .service-detail__cta-actions + p {
-  margin-top: 1rem;
-  margin-bottom: 0;
-}
-
-.service-detail__cta {
-  margin-top: clamp(1.5rem, 3vw, 2rem);
-  padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
-  border-top: 1px solid var(--color-border);
-}
-
-.service-detail__cta h2 {
-  margin: 0 0 0.75rem;
-  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-}
-
-.service-detail__cta p {
-  margin: 0 0 1rem;
-  color: var(--color-text-muted);
-  line-height: 1.7;
-}
-
-.service-detail__cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
 }
 
 .section-heading {
@@ -745,30 +594,66 @@
   object-fit: cover;
 }
 
+.steps-wrap {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.steps__path {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1rem;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2px;
+  stroke-dasharray: 6 8;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.steps__path path {
+  vector-effect: non-scaling-stroke;
+}
+
 .steps {
+  position: relative;
   padding: 0;
   margin: 0;
   list-style: none;
-  counter-reset: steps;
 }
 
 .steps li {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.2rem 1rem;
+  padding: 1.15rem 0 1.25rem;
   border-bottom: 1px solid
     color-mix(in srgb, var(--color-text-on-inverse) 18%, transparent);
-  counter-increment: steps;
-  display: grid;
-  gap: 0.45rem;
-  padding: 1.15rem 0 1.25rem 3.25rem;
-  position: relative;
 }
 
-.steps li::before {
-  content: "0" counter(steps);
-  position: absolute;
-  left: 0;
-  color: var(--color-accent);
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
+.steps__icon {
+  grid-row: 1 / span 3;
+  align-self: start;
+  width: 3rem;
+  height: 3rem;
+  color: var(--color-accent-on-inverse);
+}
+
+.steps__label {
+  grid-column: 2;
+  color: var(--color-accent-on-inverse);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.steps strong,
+.steps li > span:last-child {
+  grid-column: 2;
 }
 
 .steps strong {
@@ -776,18 +661,21 @@
   line-height: 1.35;
 }
 
-.steps span {
+.steps li > span:last-child {
   color: color-mix(in srgb, var(--color-text-on-inverse) 70%, transparent);
   font-size: 0.9375rem;
   line-height: 1.55;
 }
 
+/* The heading sits above the buttons at every width (approved mockup); a row
+   squeezed the heading and pushed the buttons off screen from 751 px. */
 .cta-panel {
   padding: clamp(1.75rem, 4vw, 3.5rem);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
+  text-align: center;
+  gap: 1.75rem;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
@@ -795,8 +683,18 @@
 }
 
 .cta-panel h2 {
+  max-width: 22em;
+  margin-inline: auto;
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   margin-bottom: 0.5rem;
+  text-wrap: balance;
+}
+
+.cta-panel h2 em {
+  font-style: italic;
+  color: var(--color-accent);
+  background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% /
+    100% 0.08em no-repeat;
 }
 
 .cta-panel p {
@@ -805,9 +703,10 @@
 }
 
 .cta-panel__actions {
-  display: flex;
-  flex-shrink: 0;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: 100%;
+  max-width: 35rem;
   align-items: stretch;
   gap: 0.75rem 1rem;
 }
@@ -816,9 +715,15 @@
   text-align: center;
   white-space: normal;
   line-height: 1.35;
-  min-height: 3rem;
+  min-height: 3.5rem;
   height: auto;
   padding-block: 0.75rem;
+}
+
+@media (max-width: 750px) {
+  .cta-panel__actions {
+    grid-template-columns: 1fr;
+  }
 }
 
 .muted-note {
@@ -837,17 +742,33 @@
   }
 }
 
+/* WHY 860 px: with the number beside the text the three points need about
+   790 px on one row without a wrapped line (C14-4). Narrower, the number
+   moves above the title, which saves about 120 px; that row fits down to
+   about 730 px. At 750 px and below the points stack, as on a phone. */
+@media (max-width: 860px) {
+  .trust-point {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
+
 @media (max-width: 750px) {
   .trust-grid {
     grid-template-columns: 1fr;
   }
 
-  .trust-point {
+  .trust-point,
+  .trust-point:last-child {
+    flex-direction: row;
+    gap: 1rem;
     padding: 1.1rem 0;
     border-right: 0;
     border-bottom: 1px solid var(--color-border);
   }
+}
 
+@media (max-width: 750px) {
   .services-grid {
     grid-template-columns: 1fr;
   }
@@ -870,4 +791,48 @@
 
 .muted-note + .button {
   margin-top: 1.5rem;
+}
+
+/* —— Home animations (C14-13): heading slide-up and gold underline —— */
+
+/* Home-only: .section--dark is used by the process section only, .cta-panel by
+   the final call to action only, and the :has() selectors match the home
+   services section and (in projects-reviews.css) the projects section. The
+   scroll-driven rules are guarded; other browsers show the final state. */
+@keyframes heading-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes underline-draw {
+  from {
+    background-size: 0% 0.08em;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .section:has(.services-grid) .section-heading h2,
+  .section--dark h2,
+  .cta-panel h2 {
+    animation: heading-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+
+  .cta-panel h2 em {
+    animation: underline-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 20% entry 80%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section:has(.services-grid) .section-heading h2,
+  .section--dark h2,
+  .cta-panel h2,
+  .cta-panel h2 em {
+    animation: none;
+  }
 }

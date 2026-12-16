@@ -1,0 +1,56 @@
+/* Site icon set (C14-11). Every place is an SVG mask filled with
+   currentcolor, so the icon takes the colour of the surface it sits on. */
+.site-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  background-color: currentcolor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.site-icon--step-inspection {
+  mask-image: url("/media/icons/step-inspection.svg");
+}
+
+.site-icon--step-planning {
+  mask-image: url("/media/icons/step-planning.svg");
+}
+
+.site-icon--step-execution {
+  mask-image: url("/media/icons/step-execution.svg");
+}
+
+.site-icon--step-final {
+  mask-image: url("/media/icons/step-final.svg");
+}
+
+.site-icon--calc-bathroom {
+  mask-image: url("/media/icons/calc-bathroom.svg");
+}
+
+.site-icon--calc-interior {
+  mask-image: url("/media/icons/calc-interior.svg");
+}
+
+.site-icon--calc-exterior {
+  mask-image: url("/media/icons/calc-exterior.svg");
+}
+
+.site-icon--calc-stairs {
+  mask-image: url("/media/icons/calc-stairs.svg");
+}
+
+.site-icon--about-schedule {
+  mask-image: url("/media/icons/about-schedule.svg");
+}
+
+.site-icon--about-substrate {
+  mask-image: url("/media/icons/about-substrate.svg");
+}
+
+.site-icon--about-silicone {
+  mask-image: url("/media/icons/about-silicone.svg");
+}

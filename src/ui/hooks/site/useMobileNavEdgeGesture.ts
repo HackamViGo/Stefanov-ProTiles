@@ -7,7 +7,6 @@ import { useEffect, type RefObject } from "react";
 
 const OPEN_DRAG_PX = 44;
 const CLOSE_DRAG_PX = 52;
-const TAP_MOVE_TOLERANCE_PX = 12;
 
 function isDrawerInteractiveTarget(target: EventTarget | null): boolean {
   if (!(target instanceof Element)) return false;
@@ -48,12 +47,11 @@ function bindEdgeOpenGesture(
     }
   };
 
+  // WHY: a tap opens through the strip's own click (MobileNavDrawer); opening
+  // on pointerup would put the backdrop under the finger and the click would
+  // land on it and close the drawer again (C13-5).
   const onPointerUp = (event: PointerEvent): void => {
-    if (!tracking) return;
-    if (!open && Math.abs(event.clientX - startX) < TAP_MOVE_TOLERANCE_PX) {
-      onOpen();
-    }
-    release(event.pointerId);
+    if (tracking) release(event.pointerId);
   };
 
   edge.addEventListener("pointerdown", onPointerDown);

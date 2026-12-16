@@ -6,8 +6,7 @@ import type { ReactElement } from "react";
 import type { HomePageViewModel } from "@/contracts/home/homePage";
 import { Hero } from "../../organisms/home/Hero";
 import { ProcessSection } from "../../organisms/home/ProcessSection";
-import { ProjectGallery } from "../../organisms/home/ProjectGallery";
-import { Testimonials } from "../../organisms/home/Testimonials";
+import { ProjectsReviews } from "../../organisms/home/ProjectsReviews";
 import { TrustStrip } from "../../organisms/home/TrustStrip";
 import { ServicesGrid } from "../../organisms/services/ServicesGrid";
 import { CtaBanner } from "../../organisms/home/CtaBanner";
@@ -25,8 +24,7 @@ export function HomePageTemplate(props: HomePageViewModel): ReactElement {
       <ServicesGrid variant="home" {...props.services} />
       <ProcessSection {...props.process} />
       <CtaBanner variant="section" {...props.finalCta} />
-      <ProjectGallery {...props.projects} />
-      <Testimonials {...props.testimonials} />
+      <ProjectsReviews projects={props.projects} reviews={props.reviews} />
     </>
   );
 }

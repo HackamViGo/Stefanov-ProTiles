@@ -4,7 +4,7 @@
 
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ContactButton } from "@/ui/components/molecules/ContactButton";
 
 describe("ContactButton", () => {
@@ -49,19 +49,22 @@ describe("ContactButton", () => {
 });
 
 describe("ContactButton header variants", () => {
-  // spec: C13-3
-  it("renders the icon-only call as a labelled tel link", () => {
+  // spec: K2-4
+  it("renders the icon-only call as a labelled button on a fine pointer", () => {
     const html = renderToStaticMarkup(
       createElement(ContactButton, {
         kind: "call",
         label: "Обадете се",
         phone: "0894235435",
         iconOnly: true,
+        className: "header-call",
       }),
     );
-    expect(html).toContain('href="tel:+359894235435"');
+    expect(html).not.toContain("href=");
+    expect(html).toContain("<button");
     expect(html).toContain('aria-label="Обадете се"');
     expect(html).toContain("contact-button--icon");
+    expect(html).toContain('aria-expanded="false"');
     expect(html.replace('aria-label="Обадете се"', "")).not.toContain(
       "Обадете се",
     );
@@ -96,5 +99,29 @@ describe("ContactButton header variants", () => {
     expect(html).toContain(
       '<span class="contact-button__label">+359 89X XXX XXX</span>',
     );
+  });
+});
+
+describe("ContactButton on a coarse pointer", () => {
+  // spec: K2-4
+  it("renders the icon-only call as a tel link", async () => {
+    vi.resetModules();
+    vi.doMock("@/ui/hooks/shared/useCoarsePointer", () => ({
+      useCoarsePointer: () => true,
+    }));
+    const { ContactButton: Coarse } =
+      await import("@/ui/components/molecules/ContactButton");
+    const html = renderToStaticMarkup(
+      createElement(Coarse, {
+        kind: "call",
+        label: "Обадете се",
+        phone: "0894235435",
+        iconOnly: true,
+      }),
+    );
+    vi.doUnmock("@/ui/hooks/shared/useCoarsePointer");
+    expect(html).toContain('href="tel:+359894235435"');
+    expect(html).toContain('aria-label="Обадете се"');
+    expect(html).toContain("contact-button--icon");
   });
 });

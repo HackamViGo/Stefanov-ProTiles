@@ -4,7 +4,7 @@ id: plan
 title: "Plan: what is left"
 status: active
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-15
 owner: human
 ---
 
@@ -18,13 +18,17 @@ milestone, one line of 2-3 words per open item. A line leaves when its work
 lands on `dev`. Work is tracked here and in `docs/superpowers/` plans, not in
 GitHub issues (#119–#122 were the last); decisions go into ADRs.
 
-Until the domain is bought, the site uses a temporary Gmail address that the
-owner gives. The address stays out of the repo until then.
+The domain protiles.bg is bought (2026-12-13) and shows a "coming soon" page
+on a separate Netlify project. Until mail on the domain works, the site uses a
+temporary Gmail address that the owner gives; it stays out of the repo. The
+site stays on Vercel until the launch version moves to Netlify.
 
 Every item is built mobile first: the phone layout is done and checked
 before the desktop one.
 
 ## 1. Calculator
+
+Status (owner, 2026-12-14): ready enough to launch.
 
 - mobile first
 - visible audit findings
@@ -32,31 +36,41 @@ before the desktop one.
 
 ## 2. Home
 
+Status (owner, 2026-12-14): done.
+
 - mobile first
-- testimonials section
-- CTA buttons
-- projects section
 - other gaps (audit)
-- site header: done 2026-12-11 (`SPEC.md` section 13)
+- real reviews (owner)
+- process photo (owner)
+- site header: done 2026-12-11 (`docs/pages/header/`)
+- home redesign: done 2026-12-13 (`docs/pages/home/`)
 
 ## 3. Services
 
+Status (2026-12-15): built, awaiting the owner's review.
+
 - mobile first
-- mobile version
-- desktop small fixes
+- service pages: built 2026-12-15, awaiting the owner's review (`docs/superpowers/specs/2026-12-14-service-pages-design.md`)
 
 ## 4. Projects
+
+Status (owner, 2026-12-14): a short Sonnet spec session first.
 
 - mobile first
 - review and settings
 - owner's photos (AVIF undecided)
+- molecule import exceptions (C2-1)
 
 ## 5. About-us
+
+Status (owner, 2026-12-14): a Sonnet spec session first.
 
 - mobile first
 - build the page
 
 ## 6. Contacts
+
+Status (owner, 2026-12-14): ready enough to launch.
 
 - mobile first
 - form to temporary Gmail
@@ -74,7 +88,6 @@ before the desktop one.
 
 ## 8. Domain and email
 
-- pick and buy domain
 - mail on the domain
 - form to new mail
 - site stays `noindex`
@@ -84,7 +97,7 @@ before the desktop one.
 - copy of every page
 - mobile check, every page
 - merge to main
-- domain to Vercel
+- deploy to Netlify, move the domain
 - remove `noindex`
 - Search Console, Business Profile
 
@@ -92,3 +105,16 @@ before the desktop one.
 
 - replace images
 - typography and fonts
+
+## Later (parked)
+
+Each gets a spec and a plan of its own before work starts.
+
+- Interactive price catalog: pages or filters by category.
+- `PageHero`, header and footer as separate components.
+- `DESIGN-SYSTEM.md` improvements and a plan for site-wide visual changes.
+- Whether the price list shows the tariff date and the VAT status.
+- Renaming catalog titles after the owner has tested the calculator.
+- A line in the privacy policy about the data the calculator keeps in the
+  browser for 7 days.
+- Copilot or Bugbot as an extra pull request reviewer (optional, not a gate).

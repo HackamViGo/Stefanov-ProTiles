@@ -55,7 +55,7 @@ export function SiteHeader(props: SiteChromeViewModel["header"]): ReactElement {
           aria-label={props.brandOpenMenu}
           aria-expanded={mobileOpen}
           aria-controls={mobileMenuId}
-          onClick={openMobile}
+          onClick={mobileOpen ? closeMobile : openMobile}
         >
           <MenuIcon />
         </button>
@@ -82,7 +82,7 @@ export function SiteHeader(props: SiteChromeViewModel["header"]): ReactElement {
                 phone={props.call.phone}
                 label={props.call.maskedLabel}
                 accessibleLabel={`${props.call.label}, ${props.call.maskedLabel}`}
-                className="header-call header-call--pill"
+                className="contact-button--pill header-call header-call--pill"
               />
               <ContactButton
                 kind="call"

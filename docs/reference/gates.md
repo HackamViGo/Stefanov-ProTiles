@@ -4,7 +4,7 @@ id: gates
 title: "Gates, linters and tests"
 status: active
 created: 2026-12-07
-updated: 2026-12-11
+updated: 2026-12-16
 owner: human
 ---
 
@@ -106,10 +106,9 @@ passes the three tests in section 1.
 
 ## 5. Protected gate files
 
-Agents do not edit these files. Hooks block the editing tools (shell writes are
-not checked, ADR-0033), and CI fails a change to them without an ADR
-(`gate-adr`). The owner or an owner-attended session (`ALLOW_GATE_EDIT=1`)
-changes them.
+An agent changes these files only when the owner asks. CI fails a change to them
+without an ADR (`gate-adr`). No local hook blocks them; `.claude/settings.json`
+and `.claude/hooks/` are read-only for agents at OS level (ADR-0035).
 
 ```text
 eslint.config.mjs   .dependency-cruiser.cjs   vitest.config.ts
@@ -130,7 +129,7 @@ Only the owner and the lead (Claude) change these. `gate-adr` does not cover
 them.
 
 ```text
-SPEC.md   AGENTS.md   CLAUDE.md   docs/reference/*-spec.md
+SPEC.md   AGENTS.md   CLAUDE.md   docs/pages/**
 docs/reference/gates.md   docs/adrs/**
 ```
 
@@ -142,7 +141,8 @@ Claude Code runs these (`.claude/settings.json`, ADR-0028):
 
 | Hook                  | When                                       | What it does                                                                                                                                                                                     |
 | --------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `guard.mjs`           | before every shell, file-edit and MCP call | Blocks forbidden git and shell commands, file-tool edits of gate files without `ALLOW_GATE_EDIT=1`, PR merges and deletes through GitHub MCP, writes to `main`; blocks a call it cannot read     |
+| `guard.mjs`           | before every shell, file-edit and MCP call | Blocks forbidden git and shell commands, PR merges and deletes through GitHub MCP, writes to `main`; blocks a call it cannot read                                                                |
+| `format-edited.mjs`   | after a file edit                          | Runs Prettier on the edited file and Stylelint on CSS under `src/` (ADR-0040)                                                                                                                    |
 | `stop-check.mjs`      | end of a lead turn with changed files      | Runs `check:stop`; on failure the turn goes on with the first 30 lines of output                                                                                                                 |
 | `scout-read-only.mjs` | before a `repo-scout` shell call           | Allows one read-only command (`ls`, `tree`, `find`, `rg`, `grep`, `head`, `tail`, `wc`, `du`, `stat`, `file`, `jq`, read-only `git`), no pipes, no options that write or run programs (ADR-0029) |
 

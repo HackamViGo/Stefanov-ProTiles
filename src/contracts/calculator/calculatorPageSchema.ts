@@ -21,7 +21,6 @@ const calculatorPageSchema = z
     heroTitleBg: z.string().min(1),
     heroLeadBg: z.string().min(1),
     pickerLabelBg: z.string().min(1),
-    pickerDurationBg: z.string().min(1),
     soonBadgeBg: z.string().min(1),
     resumeBadgeBg: z.string().min(1),
     resumeTitleBg: z.string().min(1),

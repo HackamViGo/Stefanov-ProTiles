@@ -32,6 +32,7 @@ Copy [`.env.example`](../../.env.example) to **`.env.local`** for development
 | Variable                    | Classification         | Treat as secret?      | In client bundle? |
 | --------------------------- | ---------------------- | --------------------- | ----------------- |
 | `NEXT_PUBLIC_CONTACT_PHONE` | Public contact display | No (business contact) | Yes               |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Public contact display | No (business contact) | Yes               |
 
 **Missing values:** empty public contact vars hide the corresponding channel on
 `/contacts`. The Hook form in step 3 does not read webhook env vars.

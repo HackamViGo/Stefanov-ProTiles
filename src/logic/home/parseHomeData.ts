@@ -2,27 +2,32 @@
  * @file validates home-related Data JSON before mapping.
  */
 
-import type { HomePageViewModel } from "../../contracts/home/homePage";
+import {
+  PROCESS_STEP_ICONS,
+  type HomePageViewModel,
+  type ProcessStepIcon,
+} from "../../contracts/home/homePage";
 import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
 import { parseCatalogItem } from "../shared/parseCatalogItem";
 import { readRequiredStrings } from "../site/assertContentStrings";
 
 type TrustData = {
   sectionLabel: string;
-  points: { title: string; text: string }[];
+  points: { title: string; lines: [string, string] }[];
 };
 
 type ProjectsData = {
   sectionLabel: string;
   title: string;
   emptyMessage: string;
+  previousLabel: string;
+  nextLabel: string;
   items: ReturnType<typeof parseCatalogItem>[];
 };
 
 type TestimonialsData = {
   sectionLabel: string;
-  title: string;
-  items: { quote: string; source: string }[];
+  items: { quote: string; source: string; sample: boolean }[];
 };
 
 type HomeData = {
@@ -33,7 +38,8 @@ type HomeData = {
   > & {
     moreHref: string;
     moreLabel: string;
-    steps: { title: string; text: string }[];
+    stepLabel: string;
+    steps: { title: string; text: string; icon: ProcessStepIcon }[];
   };
   finalCta: Omit<HomePageViewModel["finalCta"], "id">;
 };
@@ -41,7 +47,7 @@ type HomeData = {
 const CTA_FIELDS = [
   "label",
   "title",
-  "text",
+  "titleItalic",
   "primaryLabel",
   "primaryHref",
   "secondaryLabel",
@@ -51,6 +57,7 @@ const CTA_FIELDS = [
 const HERO_FIELDS = [
   "label",
   "titleLead",
+  "titleSecond",
   "titleItalic",
   "text",
   "primaryLabel",
@@ -70,6 +77,7 @@ const PROCESS_FIELDS = [
   "photoAlt",
   "moreHref",
   "moreLabel",
+  "stepLabel",
 ] as const;
 
 function parseTitleTextPoint(
@@ -82,14 +90,52 @@ function parseTitleTextPoint(
   ] as const);
 }
 
-function parseQuoteSource(
+function parseProcessStep(
   raw: unknown,
   path: string,
-): { quote: string; source: string } {
-  return readRequiredStrings(assertJsonRecord(raw, path), path, [
+): { title: string; text: string; icon: ProcessStepIcon } {
+  const point = parseTitleTextPoint(raw, path);
+  const icon = assertJsonRecord(raw, path)["icon"];
+  const allowed: readonly unknown[] = PROCESS_STEP_ICONS;
+  if (!allowed.includes(icon)) {
+    throw new Error(
+      `${path}.icon must be one of ${PROCESS_STEP_ICONS.join(", ")}, found ${JSON.stringify(icon)}`,
+    );
+  }
+  return { ...point, icon: icon as ProcessStepIcon };
+}
+
+function parseTrustPoint(
+  raw: unknown,
+  path: string,
+): { title: string; lines: [string, string] } {
+  const record = assertJsonRecord(raw, path);
+  const { title } = readRequiredStrings(record, path, ["title"] as const);
+  const lines = record["lines"];
+  if (
+    !Array.isArray(lines) ||
+    lines.length !== 2 ||
+    !lines.every((line) => typeof line === "string" && line.trim() !== "")
+  ) {
+    throw new Error(`${path}.lines must be exactly 2 non-empty strings`);
+  }
+  return { title, lines: [String(lines[0]), String(lines[1])] };
+}
+
+function parseReview(
+  raw: unknown,
+  path: string,
+): { quote: string; source: string; sample: boolean } {
+  const record = assertJsonRecord(raw, path);
+  const strings = readRequiredStrings(record, path, [
     "quote",
     "source",
   ] as const);
+  const sample = record["sample"];
+  if (typeof sample !== "boolean") {
+    throw new Error(`${path}.sample must be a boolean`);
+  }
+  return { ...strings, sample };
 }
 
 /**
@@ -108,7 +154,7 @@ export function parseTrustData(raw: unknown): TrustData {
     throw new Error("trust-points.json points must be an array");
   }
   const points = record["points"].map((entry, index) =>
-    parseTitleTextPoint(entry, `trust-points.json points[${String(index)}]`),
+    parseTrustPoint(entry, `trust-points.json points[${String(index)}]`),
   );
   return { sectionLabel, points };
 }
@@ -126,6 +172,8 @@ export function parseProjectsData(raw: unknown): ProjectsData {
     "sectionLabel",
     "title",
     "emptyMessage",
+    "previousLabel",
+    "nextLabel",
   ] as const);
   if (!Array.isArray(record["items"])) {
     throw new Error("projects.json items must be an array");
@@ -147,13 +195,12 @@ export function parseTestimonialsData(raw: unknown): TestimonialsData {
   const record = assertJsonRecord(raw, "testimonials.json");
   const strings = readRequiredStrings(record, "testimonials.json", [
     "sectionLabel",
-    "title",
   ] as const);
   if (!Array.isArray(record["items"])) {
     throw new Error("testimonials.json items must be an array");
   }
   const items = record["items"].map((entry, index) =>
-    parseQuoteSource(entry, `testimonials.json items[${String(index)}]`),
+    parseReview(entry, `testimonials.json items[${String(index)}]`),
   );
   return { ...strings, items };
 }
@@ -173,7 +220,7 @@ function parseProcess(raw: unknown, path: string): HomeData["process"] {
     throw new Error(`${path}.steps must be an array`);
   }
   const steps = record["steps"].map((entry, index) =>
-    parseTitleTextPoint(entry, `${path}.steps[${String(index)}]`),
+    parseProcessStep(entry, `${path}.steps[${String(index)}]`),
   );
   return { ...strings, steps };
 }

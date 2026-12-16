@@ -3,11 +3,15 @@
  */
 "use client";
 
-import type { ReactElement } from "react";
+import { useRef, type ReactElement } from "react";
 import { Button } from "../../atoms/Button";
+import { DecisionDialog } from "../../molecules/DecisionDialog";
 import { ContactButton } from "../../molecules/ContactButton";
+import { formatMaskedPhone } from "@/contracts/contacts/contactChannels";
 import type { ContactFormLabels } from "@/contracts/contacts/contactFormLabels";
+import type { ContactsMailDialogCopy } from "@/contracts/contacts/contactsMailDialogCopy";
 import { useContactForm } from "@/ui/hooks/contacts/useContactForm";
+import { useContactProfileMemory } from "@/ui/hooks/contacts/useContactProfileMemory";
 import { useContactFormHandoffPrefill } from "@/ui/hooks/contacts/useContactFormHandoffPrefill";
 import type { ContactsHandoffPrefill } from "@/ui/hooks/contacts/useContactsHandoffView";
 
@@ -137,53 +141,97 @@ export function ContactForm(props: {
   serviceHintBg?: string;
   handoffPrefill?: ContactsHandoffPrefill;
   callChannel?: { phone: string; label: string } | null;
+  quickEstimate?: { href: string; label: string };
+  mail: { email: string | null; copy: ContactsMailDialogCopy };
 }): ReactElement {
-  const { unavailableMessage, fieldErrors, handleSubmit } = useContactForm(
-    props.labels,
-  );
+  const {
+    unavailableMessage,
+    fieldErrors,
+    handleSubmit,
+    mailDialogOpen,
+    confirmMail,
+    cancelMail,
+  } = useContactForm(props.labels, {
+    email: props.mail.email,
+    subjectBg: props.mail.copy.subjectBg,
+    serviceCategories: props.serviceCategories,
+  });
+  const formRef = useRef<HTMLFormElement>(null);
+  useContactProfileMemory(formRef);
   const prefillBinding = useContactFormHandoffPrefill(props.handoffPrefill);
   const showServiceHint =
     props.serviceHintBg !== undefined && props.handoffPrefill !== undefined;
 
   return (
-    <form
-      className="contact-form"
-      name="contactForm"
-      onSubmit={handleSubmit}
-      noValidate
-    >
-      <ContactFormFields
-        serviceCategories={props.serviceCategories}
-        labels={props.labels}
-        fieldErrors={fieldErrors}
-        message={prefillBinding.message}
-        service={prefillBinding.service}
-        onMessageChange={prefillBinding.onMessageChange}
-        onServiceChange={prefillBinding.onServiceChange}
-        {...(showServiceHint ? { serviceHintBg: props.serviceHintBg } : {})}
-      />
-      {unavailableMessage ? (
-        <p className="contact-form__notice" role="status">
-          {unavailableMessage}
-        </p>
-      ) : null}
-      <div className="contact-form__submit-row">
-        <Button
-          type="submit"
-          className="contact-form__submit"
-          variant="primary"
-          isCta={true}
-        >
-          {props.labels.submitLabel}
-        </Button>
-        {props.callChannel !== null && props.callChannel !== undefined ? (
-          <ContactButton
-            kind="call"
-            label={props.callChannel.label}
-            phone={props.callChannel.phone}
-          />
+    <>
+      <form
+        ref={formRef}
+        className="contact-form"
+        name="contactForm"
+        onSubmit={handleSubmit}
+        noValidate
+      >
+        <ContactFormFields
+          serviceCategories={props.serviceCategories}
+          labels={props.labels}
+          fieldErrors={fieldErrors}
+          message={prefillBinding.message}
+          service={prefillBinding.service}
+          onMessageChange={prefillBinding.onMessageChange}
+          onServiceChange={prefillBinding.onServiceChange}
+          {...(showServiceHint ? { serviceHintBg: props.serviceHintBg } : {})}
+        />
+        {unavailableMessage ? (
+          <p className="contact-form__notice" role="status">
+            {unavailableMessage}
+          </p>
         ) : null}
-      </div>
-    </form>
+        <div className="contact-form__submit-row">
+          <Button
+            type="submit"
+            className="contact-form__submit"
+            variant="primary"
+            isCta={true}
+          >
+            {props.labels.submitLabel}
+          </Button>
+          <div className="contact-form__alt-row">
+            {props.callChannel !== null && props.callChannel !== undefined ? (
+              <ContactButton
+                kind="call"
+                label={formatMaskedPhone(props.callChannel.phone)}
+                accessibleLabel={`${props.callChannel.label}, ${formatMaskedPhone(props.callChannel.phone)}`}
+                phone={props.callChannel.phone}
+                className="contact-button--pill"
+              />
+            ) : null}
+            {props.quickEstimate !== undefined ? (
+              <Button
+                href={props.quickEstimate.href}
+                variant="secondary"
+                className="contact-button--pill contact-form__quick-estimate"
+              >
+                {props.quickEstimate.label}
+              </Button>
+            ) : null}
+          </div>
+        </div>
+      </form>
+      <DecisionDialog
+        open={mailDialogOpen}
+        title={props.mail.copy.titleBg}
+        body={props.mail.copy.bodyBg}
+        confirmLabel={props.mail.copy.confirmLabelBg}
+        cancelLabel={props.mail.copy.cancelLabelBg}
+        onConfirm={confirmMail}
+        onCancel={cancelMail}
+        onDismiss={cancelMail}
+        footer={
+          <p className="calculator-prompt__note">
+            <strong>{props.mail.copy.strongNoteBg}</strong>
+          </p>
+        }
+      />
+    </>
   );
 }

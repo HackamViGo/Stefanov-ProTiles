@@ -4,6 +4,7 @@
 
 import Image from "next/image";
 import type { ReactElement } from "react";
+import type { ProcessStepIcon } from "@/contracts/home/homePage";
 import { Button } from "../../atoms/Button";
 import { Container } from "../../atoms/Container";
 
@@ -20,7 +21,13 @@ export function ProcessSection(props: {
   text: string;
   photoSrc: string;
   photoAlt: string;
-  steps: { number: string; title: string; text: string }[];
+  steps: {
+    number: string;
+    label: string;
+    icon: ProcessStepIcon;
+    title: string;
+    text: string;
+  }[];
   moreHref?: string;
   moreLabel?: string;
 }): ReactElement {
@@ -44,14 +51,30 @@ export function ProcessSection(props: {
             />
           </div>
         </div>
-        <ol className="steps">
-          {props.steps.map((step) => (
-            <li key={step.number}>
-              <strong>{step.title}</strong>
-              <span>{step.text}</span>
-            </li>
-          ))}
-        </ol>
+        <div className="steps-wrap">
+          <svg
+            className="steps__path"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M 50 2 C 90 20, 10 34, 50 50 S 90 80, 50 98" />
+          </svg>
+          <ol className="steps">
+            {props.steps.map((step) => (
+              <li key={step.number}>
+                <span
+                  className={`site-icon site-icon--${step.icon} steps__icon`}
+                  aria-hidden="true"
+                />
+                <span className="steps__label">{step.label}</span>
+                <strong>{step.title}</strong>
+                <span>{step.text}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </Container>
     </section>
   );

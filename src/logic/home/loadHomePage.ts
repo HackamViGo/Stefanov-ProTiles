@@ -12,6 +12,7 @@ import {
   parseTestimonialsData,
   parseTrustData,
 } from "./parseHomeData";
+import { readDeployment } from "./selectVisibleReviews";
 
 /**
  * Builds the home page view model from Data files.
@@ -35,5 +36,5 @@ export function loadHomePage(): HomePageViewModel {
     ),
     home: parseHomeData(readContentJson("content/home/home-hero.json")),
   };
-  return assembleHomePageViewModel(content);
+  return assembleHomePageViewModel(content, readDeployment(process.env));
 }

@@ -41,7 +41,7 @@ export const OWNER_DOCS = [
   /^SPEC\.md$/,
   /^AGENTS\.md$/,
   /^CLAUDE\.md$/,
-  /^docs\/reference\/[^/]+-spec\.md$/,
+  /^docs\/pages\//,
   /^docs\/reference\/gates\.md$/,
   /^docs\/adrs\//,
 ];
@@ -75,8 +75,6 @@ const matches = (list, path) => {
 
 export const isProtected = (path) => matches(PROTECTED, path);
 export const isOwnerDoc = (path) => matches(OWNER_DOCS, path);
-
-export const gateEditAllowed = () => process.env.ALLOW_GATE_EDIT === "1";
 
 // Shell commands nobody may run (agents and orchestrator alike).
 export const FORBIDDEN_SHELL = [
@@ -117,7 +115,7 @@ const SHELL_WRITE =
 
 /**
  * Blocks shell commands that write to owner documents (always) or to gate
- * files (unless ALLOW_GATE_EDIT=1). A heuristic: it looks for a write verb and
+ * files. A heuristic: it looks for a write verb and
  * a protected path in the same command.
  * @param {string} cmd
  * @param {{ ownerDocs: boolean, gateFiles: boolean }} block
@@ -129,7 +127,7 @@ export function checkShellWrite(cmd, block) {
     if (block.ownerDocs && isOwnerDoc(t))
       return `${t} is an owner document; only the owner or the orchestrator edits it`;
     if (block.gateFiles && isProtected(t))
-      return `${t} is a protected gate file (ALLOW_GATE_EDIT=1 is owner-only)`;
+      return `${t} is a protected gate file`;
   }
   return null;
 }

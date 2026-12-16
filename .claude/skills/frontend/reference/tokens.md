@@ -4,8 +4,8 @@ Hand-written CSS custom properties in `src/ui/CSS/tokens/`. Primitives, semantic
 and scale (see table) are the system. A per-component custom property is allowed
 only when one component truly diverges (see below).
 Consumers read semantics. Palette meaning and the component inventory stay in
-[DESIGN-SYSTEM.md](../../../../DESIGN-SYSTEM.md). The token catalogue stays in
-`src/ui/CSS/tokens/README.md`.
+[DESIGN-SYSTEM.md](../../../../DESIGN-SYSTEM.md). Token values live in
+`src/ui/CSS/tokens/`.
 
 ## Tiers
 

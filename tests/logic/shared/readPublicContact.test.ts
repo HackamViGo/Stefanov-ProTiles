@@ -23,4 +23,18 @@ describe("readPublicContactInfo", () => {
     });
     expect(info.phone).toBeNull();
   });
+
+  // spec: K3-1
+  it("trims the email and reports none when env is blank", () => {
+    expect(
+      readPublicContactInfo({
+        ...process.env,
+        NEXT_PUBLIC_CONTACT_EMAIL: " office@example.com ",
+      }).email,
+    ).toBe("office@example.com");
+    expect(
+      readPublicContactInfo({ ...process.env, NEXT_PUBLIC_CONTACT_EMAIL: " " })
+        .email,
+    ).toBeNull();
+  });
 });

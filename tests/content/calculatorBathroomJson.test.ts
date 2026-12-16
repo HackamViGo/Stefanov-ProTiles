@@ -99,7 +99,7 @@ function expectC10_8StepCopy(branch: BranchDocument): void {
     "По избор. Добавете само това, което ви трябва.",
   );
   expect(branch.finalBg.inquiryCtaBg).toBe(
-    "Изпрати запитване с тази калкулация",
+    "Изпратете запитване с тази калкулация",
   );
   expectDebrisPromptCopy(branch);
 }
@@ -109,7 +109,7 @@ describe("bathroom.json chrome", () => {
   it("carries every branch navigation and summary chrome key", () => {
     const branch = loadBathroomBranch();
     expect(branch.backLabelBg).toBe("Назад");
-    expect(branch.nextLabelBg).toBe("Продължи");
+    expect(branch.nextLabelBg).toBe("Продължете");
     expect(branch.chooseToContinueBg).toBe(
       "Изберете вариант, за да продължите.",
     );

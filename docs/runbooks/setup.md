@@ -4,11 +4,10 @@ id: setup
 title: "Local development setup"
 status: active
 created: 2026-11-07
-updated: 2026-12-11
+updated: 2026-12-16
 owner: human
 applies_to: ["**"]
 related:
-  - ../standards/tech-stack.md
   - ../standards/secrets.md
   - ../standards/contributing.md
   - deployment.md
@@ -45,9 +44,10 @@ pnpm install
 2. Set values as described below and in
    [standards/secrets.md](../standards/secrets.md).
 
-| Variable                    | Required?                           | Where it is read          |
-| --------------------------- | ----------------------------------- | ------------------------- |
-| `NEXT_PUBLIC_CONTACT_PHONE` | No (the call button hides if empty) | `readPublicContactInfo()` |
+| Variable                    | Required?                                               | Where it is read          |
+| --------------------------- | ------------------------------------------------------- | ------------------------- |
+| `NEXT_PUBLIC_CONTACT_PHONE` | No (the call button hides if empty)                     | `readPublicContactInfo()` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | No (the form shows the "not available" notice if empty) | `readPublicContactInfo()` |
 
 Never commit real secrets. Types for these keys:
 [`src/env.d.ts`](../../src/env.d.ts). Tooling-only keys (test registry approval)
@@ -129,7 +129,8 @@ runs `pnpm run check:commit` on commit and `pnpm run check:push` on push.
 
 Workflow
 [`.github/workflows/quality-gate.yml`](../../.github/workflows/quality-gate.yml)
-runs `pnpm run check:ci` on push/PR to `main`/`master`. No CI secrets required.
+runs `pnpm run check:ci` on every push (all branches) and pull request. No CI
+secrets required.
 Optional: require the **Quality gate** check in branch protection.
 
 ## Common follow-ups

@@ -16,7 +16,11 @@ export function AboutUsPageTemplate(props: AboutUsPageViewModel): ReactElement {
   const { hero, ...story } = props;
   return (
     <>
-      <PageHero eyebrow={hero.eyebrow} title={hero.title} />
+      <PageHero
+        eyebrow={hero.eyebrow}
+        title={hero.title}
+        {...(hero.brand === undefined ? {} : { brand: hero.brand })}
+      />
       <AboutUsStory {...story} />
     </>
   );

@@ -137,4 +137,4 @@ discovery, motion `layoutId`.
 
 **Not shipped (do not assume in content work):** lightbox slideshow/timer,
 fullscreen API, home teaser deep links to manifest slugs, masonry chunking for
-30+ images per collection, depth-hint plates (removed). Track in GitHub Issues.
+30+ images per collection, depth-hint plates (removed). None of these is planned.

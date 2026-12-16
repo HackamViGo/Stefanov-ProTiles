@@ -6,9 +6,13 @@ import type {
   ContactsChannelsViewModel,
   ContactsPageViewModel,
 } from "../../contracts/contacts/contactsPage";
+import type { ContactsHandoffAskCopy } from "../../contracts/contacts/contactsHandoffAskCopy";
 import type { ContactsHandoffCopy } from "../../contracts/contacts/contactsHandoffCopy";
 import { assertNonEmptyString } from "../site/assertContentStrings";
 import { assertIsJsonRecord } from "../../contracts/shared/assertJsonRecord";
+import type { ContactsMailDialogCopy } from "../../contracts/contacts/contactsMailDialogCopy";
+import { parseContactsMailDialogCopy } from "./parseContactsMailDialogCopy";
+import { parseContactsHandoffAskCopy } from "./parseContactsHandoffAskCopy";
 import { parseContactsHandoffCopy } from "./parseContactsHandoffCopy";
 
 function parseServiceCategory(
@@ -72,6 +76,8 @@ export function parseContactsJson(raw: unknown): {
   serviceCategories: ContactsPageViewModel["serviceCategories"];
   form: ContactsPageViewModel["form"];
   handoffCopy: ContactsHandoffCopy;
+  handoffAsk: ContactsHandoffAskCopy;
+  mailDialog: ContactsMailDialogCopy;
 } {
   assertIsJsonRecord(raw, "contacts.json");
   const root = raw;
@@ -92,5 +98,7 @@ export function parseContactsJson(raw: unknown): {
     serviceCategories,
     form: parseFormCopy(root["form"]),
     handoffCopy: parseContactsHandoffCopy(root["handoff"]),
+    handoffAsk: parseContactsHandoffAskCopy(root["handoffAsk"]),
+    mailDialog: parseContactsMailDialogCopy(root["mailDialog"]),
   };
 }

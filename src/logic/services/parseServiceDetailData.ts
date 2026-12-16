@@ -4,16 +4,31 @@
 
 import type {
   ServiceDetailCta,
-  ServiceDetailPageViewModel,
+  ServiceDetailPageData,
   ServiceDetailSection,
   ServiceDetailSlug,
-  ServiceDetailStoryCompare,
   ServiceDetailSubsection,
 } from "../../contracts/services/serviceDetailPage";
 import { assertJsonRecord } from "../../contracts/shared/assertJsonRecord";
 import { assertNonEmptyString } from "../site/assertContentStrings";
-import { attachServiceDetailStoryLayouts } from "./parseServiceDetailLayouts";
-import { parseOptionalStairsReveal } from "./parseServiceDetailStairsReveal";
+import type { ServiceDetailReveal } from "../../contracts/services/serviceDetailBands";
+import { parseServiceDetailBands } from "./parseServiceDetailBands";
+
+function parseIntroStatement(
+  intro: Record<string, unknown>,
+  label: string,
+): boolean {
+  for (const key of Object.keys(intro)) {
+    if (key !== "paragraphs" && key !== "statement") {
+      throw new Error(`${label}.intro.${key} is not a known intro field`);
+    }
+  }
+  const statement = intro["statement"];
+  if (statement !== undefined && statement !== true) {
+    throw new Error(`${label}.intro.statement must be true when present`);
+  }
+  return statement === true;
+}
 
 function parseStringArray(raw: unknown, path: string): string[] {
   if (!Array.isArray(raw)) {
@@ -75,6 +90,7 @@ function parseSection(raw: unknown, path: string): ServiceDetailSection {
   if (paragraphs !== undefined) section.paragraphs = paragraphs;
   const bullets = optionalStringArray(record["bullets"], `${path}.bullets`);
   if (bullets !== undefined) section.bullets = bullets;
+  if (record["boldLabels"] === true) section.boldLabels = true;
   const subsections = parseSubsections(
     record["subsections"],
     `${path}.subsections`,
@@ -86,89 +102,44 @@ function parseSection(raw: unknown, path: string): ServiceDetailSection {
   return section;
 }
 
+const CTA_KEYS = ["heading", "body", "calculatorHref"];
+
 function parseCta(raw: unknown, path: string): ServiceDetailCta {
   const record = assertJsonRecord(raw, path);
+  for (const key of Object.keys(record)) {
+    if (!CTA_KEYS.includes(key)) {
+      throw new Error(`${path}.${key} is not rendered; remove it`);
+    }
+  }
   assertNonEmptyString(record["heading"], `${path}.heading`);
   assertNonEmptyString(record["body"], `${path}.body`);
   assertNonEmptyString(record["calculatorHref"], `${path}.calculatorHref`);
-  assertNonEmptyString(record["calculatorLabel"], `${path}.calculatorLabel`);
-  const cta: ServiceDetailCta = {
+  return {
     heading: record["heading"],
     body: record["body"],
     calculatorHref: record["calculatorHref"],
-    calculatorLabel: record["calculatorLabel"],
-  };
-  if (record["contactsHref"] !== undefined) {
-    assertNonEmptyString(record["contactsHref"], `${path}.contactsHref`);
-    assertNonEmptyString(record["contactsLabel"], `${path}.contactsLabel`);
-    cta.contactsHref = record["contactsHref"];
-    cta.contactsLabel = record["contactsLabel"];
-  }
-  if (record["projectsHref"] !== undefined) {
-    assertNonEmptyString(record["projectsHref"], `${path}.projectsHref`);
-    assertNonEmptyString(record["projectsLabel"], `${path}.projectsLabel`);
-    cta.projectsHref = record["projectsHref"];
-    cta.projectsLabel = record["projectsLabel"];
-  }
-  return cta;
-}
-
-type StoryVisualFields = Pick<
-  ServiceDetailPageViewModel,
-  "storyImageSrc" | "storyImageAlt" | "storyCompare"
->;
-
-function parseOptionalStoryCompare(
-  raw: unknown,
-  path: string,
-): ServiceDetailStoryCompare | undefined {
-  if (raw === undefined) return undefined;
-  const record = assertJsonRecord(raw, path);
-  assertNonEmptyString(record["beforeSrc"], `${path}.beforeSrc`);
-  assertNonEmptyString(record["beforeAlt"], `${path}.beforeAlt`);
-  assertNonEmptyString(record["afterSrc"], `${path}.afterSrc`);
-  assertNonEmptyString(record["afterAlt"], `${path}.afterAlt`);
-  assertNonEmptyString(record["sliderLabel"], `${path}.sliderLabel`);
-  return {
-    beforeSrc: record["beforeSrc"],
-    beforeAlt: record["beforeAlt"],
-    afterSrc: record["afterSrc"],
-    afterAlt: record["afterAlt"],
-    sliderLabel: record["sliderLabel"],
   };
 }
 
-function parseOptionalStoryImages(
+const REMOVED_KEYS = [
+  "storyImageSrc",
+  "storyImageAlt",
+  "storyCompare",
+  "zigzag",
+  "stairsReveal",
+];
+
+function assertNoRemovedKeys(
   record: Record<string, unknown>,
   label: string,
-): StoryVisualFields {
-  const storyImageSrc = record["storyImageSrc"];
-  const storyImageAlt = record["storyImageAlt"];
-  const hasSrc = storyImageSrc !== undefined;
-  const hasAlt = storyImageAlt !== undefined;
-  if (hasSrc !== hasAlt) {
-    throw new Error(
-      `${label} must set both storyImageSrc and storyImageAlt, or omit both`,
-    );
+): void {
+  for (const key of REMOVED_KEYS) {
+    if (key in record) {
+      throw new Error(
+        `${label}.${key} is no longer read; describe it in bands`,
+      );
+    }
   }
-  const storyCompare = parseOptionalStoryCompare(
-    record["storyCompare"],
-    `${label}.storyCompare`,
-  );
-  if (hasSrc && storyCompare !== undefined) {
-    throw new Error(
-      `${label} must not set both storyImageSrc/storyImageAlt and storyCompare`,
-    );
-  }
-  if (storyCompare !== undefined) {
-    return { storyCompare };
-  }
-  if (!hasSrc) {
-    return {};
-  }
-  assertNonEmptyString(storyImageSrc, `${label}.storyImageSrc`);
-  assertNonEmptyString(storyImageAlt, `${label}.storyImageAlt`);
-  return { storyImageSrc, storyImageAlt };
 }
 
 function assertSlugMatches(
@@ -203,7 +174,8 @@ function buildServiceDetailBase(
   record: Record<string, unknown>,
   slug: ServiceDetailSlug,
   label: string,
-): ServiceDetailPageViewModel {
+  resolveReveal: (ref: string) => ServiceDetailReveal,
+): ServiceDetailPageData {
   assertSlugMatches(record, slug, label);
   const chrome = assertJsonRecord(record["chrome"], `${label}.chrome`);
   assertNonEmptyString(chrome["eyebrow"], `${label}.chrome.eyebrow`);
@@ -216,26 +188,30 @@ function buildServiceDetailBase(
   if (introParagraphs.length === 0) {
     throw new Error(`${label}.intro.paragraphs must not be empty`);
   }
+  const statement = parseIntroStatement(introRaw, label);
   const sections = parseServiceDetailSections(record, label);
-  const storyImages = parseOptionalStoryImages(record, label);
-  const stairsReveal = parseOptionalStairsReveal(
-    record["stairsReveal"],
-    `${label}.stairsReveal`,
-    slug,
+  assertNoRemovedKeys(record, label);
+  const bands = parseServiceDetailBands(
+    record["bands"],
+    `${label}.bands`,
+    sections.length,
+    resolveReveal,
   );
-  if (stairsReveal !== undefined && record["zigzag"] !== undefined) {
-    throw new Error(
-      `${label} must not set both stairsReveal and zigzag layout fields`,
-    );
+  const devNote = record["devNote"];
+  if (devNote !== undefined) {
+    assertNonEmptyString(devNote, `${label}.devNote`);
   }
   return {
     slug,
     chrome: { eyebrow: chrome["eyebrow"], title: chrome["title"] },
-    intro: { paragraphs: introParagraphs },
+    intro: {
+      paragraphs: introParagraphs,
+      ...(statement ? { statement } : {}),
+    },
     sections,
     cta: parseCta(record["cta"], `${label}.cta`),
-    ...storyImages,
-    ...(stairsReveal !== undefined ? { stairsReveal } : {}),
+    bands,
+    ...(devNote === undefined ? {} : { devNote }),
   };
 }
 
@@ -244,15 +220,16 @@ function buildServiceDetailBase(
  *
  * @param raw - Parsed JSON from `content/services/<slug>.json`.
  * @param slug - Route slug (must match file).
+ * @param resolveReveal - Turns a band's `revealRef` into a parsed reveal.
  * @returns Parsed service detail view model.
  * @throws {Error} When JSON shape or slug do not match expectations.
  */
 export function parseServiceDetailData(
   raw: unknown,
   slug: ServiceDetailSlug,
-): ServiceDetailPageViewModel {
+  resolveReveal: (ref: string) => ServiceDetailReveal,
+): ServiceDetailPageData {
   const label = `services/${slug}.json`;
   const record = assertJsonRecord(raw, label);
-  const base = buildServiceDetailBase(record, slug, label);
-  return attachServiceDetailStoryLayouts(record, label, base);
+  return buildServiceDetailBase(record, slug, label, resolveReveal);
 }

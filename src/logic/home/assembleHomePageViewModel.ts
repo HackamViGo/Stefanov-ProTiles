@@ -12,6 +12,7 @@ import type {
   parseTestimonialsData,
   parseTrustData,
 } from "./parseHomeData";
+import { selectVisibleReviews, type Deployment } from "./selectVisibleReviews";
 
 type HomeContentBundle = {
   trust: ReturnType<typeof parseTrustData>;
@@ -26,10 +27,12 @@ type HomeContentBundle = {
  * {@link formatStepNumber} {@link mapServiceItems} {@link mapProjectItems}
  *
  * @param content - Parsed home-related Data files.
+ * @param deployment - Where the page renders; decides which reviews show.
  * @returns View model for the home template body.
  */
 export function assembleHomePageViewModel(
   content: HomeContentBundle,
+  deployment: Deployment,
 ): HomePageViewModel {
   return {
     hero: { ...content.home.hero, id: "home" },
@@ -38,7 +41,7 @@ export function assembleHomePageViewModel(
       points: content.trust.points.map((point, index) => ({
         number: formatStepNumber(index),
         title: point.title,
-        text: point.text,
+        lines: point.lines,
       })),
     },
     services: {
@@ -59,6 +62,8 @@ export function assembleHomePageViewModel(
       moreLabel: content.home.process.moreLabel,
       steps: content.home.process.steps.map((step, index) => ({
         number: formatStepNumber(index),
+        label: `${content.home.process.stepLabel} ${String(index + 1)}`,
+        icon: step.icon,
         title: step.title,
         text: step.text,
       })),
@@ -68,12 +73,15 @@ export function assembleHomePageViewModel(
       label: content.projects.sectionLabel,
       title: content.projects.title,
       empty: content.projects.emptyMessage,
+      previousLabel: content.projects.previousLabel,
+      nextLabel: content.projects.nextLabel,
       items: mapProjectItems(content.projects.items),
     },
-    testimonials: {
+    reviews: {
       label: content.testimonials.sectionLabel,
-      title: content.testimonials.title,
-      items: content.testimonials.items,
+      items: selectVisibleReviews(content.testimonials.items, deployment).map(
+        (item) => ({ quote: item.quote, source: item.source }),
+      ),
     },
   };
 }

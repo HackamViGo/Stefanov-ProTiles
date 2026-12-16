@@ -25,8 +25,8 @@ export const CALC_HANDOFF_STORAGE_KEY = "calc:handoff";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-/** Progress and hand-off TTL: seven days from last write (SPEC C4.3-2). */
-const CALC_STORAGE_TTL_MS = 7 * DAY_MS;
+/** Progress and hand-off TTL: 30 days from last write (SPEC C4.3-2). */
+const CALC_STORAGE_TTL_MS = 30 * DAY_MS;
 
 const handoffBadgeSchema = z
   .object({
@@ -91,7 +91,7 @@ export type HandoffPayload = z.infer<typeof handoffPayloadSchema>;
 export type HandoffLine = HandoffPayload["lines"][number];
 
 /**
- * Whether a saved timestamp is still inside the seven-day window.
+ * Whether a saved timestamp is still inside the 30-day window.
  *
  * @param savedAt - Epoch milliseconds at last write.
  * @param nowMs - Current epoch milliseconds.

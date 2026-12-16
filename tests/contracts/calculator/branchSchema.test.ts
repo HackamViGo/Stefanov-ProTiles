@@ -25,7 +25,6 @@ const validHubPageInput = {
   heroTitleBg: "T",
   heroLeadBg: "L",
   pickerLabelBg: "P",
-  pickerDurationBg: "D",
   soonBadgeBg: "soon",
   resumeBadgeBg: "rb",
   resumeTitleBg: "rt",

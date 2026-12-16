@@ -4,7 +4,7 @@ id: content-guide
 title: "Content editing guide"
 status: active
 created: 2026-11-07
-updated: 2026-11-15
+updated: 2026-12-15
 owner: human
 applies_to: ["content/**"]
 related:
@@ -45,7 +45,7 @@ Layout: **nine folders** (`site/` + eight main routes) per
    until delivery is wired (step 3). Public phone and email still come from env
    ([setup.md](../runbooks/setup.md)).
 
-Technical registry for developers: [content/README.md](../../content/README.md).
+Developer rules for `content/`: `.claude/rules/content.md`.
 
 ## Site-wide (every page)
 
@@ -79,15 +79,15 @@ in `calculator/calculator-page.json`, not here.
 
 ## Other routes (summary)
 
-| Route             | Main content files                                                                                                                                                                                                                                                            |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/services`       | `site/page-hero.json` → `services`, plus `services/services.json` for cards. Detail pages `/services/<slug>` use `services/<slug>.json` (`bathroom`, `interior`, `exterior`, `stairs`) — edit copy only; do not rename slugs without a developer.                             |
-| `/projects`       | `site/page-hero.json` → `projects`: **`emptyMessage` only** (no `PageHero`); gallery via `projects/manifest.json` + `public/media/projects/<slug>/*.avif` — see [projects-gallery-media.md](../runbooks/projects-gallery-media.md); home teasers via `projects/projects.json` |
-| `/price-list`     | `site/page-hero.json`, `price-list/pricing-page.json`, `site/list-of-prices.json` (tariff rows), `site/pricing-display-labels.json` (unit/price wording)                                                                                                                      |
-| `/calculator`     | `calculator/calculator-page.json` (page + channel copy / hero), branch flows `bathroom.json`, `interior.json`, `exterior.json`, `staircase.json`, hand-off `inquiry-calculator-append.json`; shared tariff from `site/list-of-prices.json`                                    |
-| `/about-us`       | `site/page-hero.json`, `about-us/about-us.json` (sections with titles and paragraphs)                                                                                                                                                                                         |
-| `/privacy-policy` | `site/page-hero.json`, `privacy-policy/privacy-policy.json` — edit the `paragraphs` array                                                                                                                                                                                     |
-| `/contacts`       | `site/page-hero.json`, `contacts/contacts.json` (labels, service categories, form copy including not-configured message)                                                                                                                                                      |
+| Route             | Main content files                                                                                                                                                                                                                                                                                                   |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/services`       | `site/page-hero.json` → `services`, plus `services/services.json` for cards. Detail pages `/services/<slug>` use `services/<slug>.json` (`bathroom`, `interior`, `exterior`, `stairs`) — edit copy only; do not rename slugs without a developer. The calculator button label is in `services/service-actions.json`. |
+| `/projects`       | `site/page-hero.json` → `projects`: **`emptyMessage` only** (no `PageHero`); gallery via `projects/manifest.json` + `public/media/projects/<slug>/*.avif` — see [projects-gallery-media.md](../runbooks/projects-gallery-media.md); home teasers via `projects/projects.json`                                        |
+| `/price-list`     | `site/page-hero.json`, `price-list/pricing-page.json`, `site/list-of-prices.json` (tariff rows), `site/pricing-display-labels.json` (unit/price wording)                                                                                                                                                             |
+| `/calculator`     | `calculator/calculator-page.json` (page + channel copy / hero), branch flows `bathroom.json`, `interior.json`, `exterior.json`, `staircase.json`, hand-off `inquiry-calculator-append.json`; shared tariff from `site/list-of-prices.json`                                                                           |
+| `/about-us`       | `site/page-hero.json`, `about-us/about-us.json` (sections with titles and paragraphs)                                                                                                                                                                                                                                |
+| `/privacy-policy` | `site/page-hero.json`, `privacy-policy/privacy-policy.json` — edit the `paragraphs` array                                                                                                                                                                                                                            |
+| `/contacts`       | `site/page-hero.json`, `contacts/contacts.json` (labels, service categories, form copy including not-configured message)                                                                                                                                                                                             |
 
 ## Price list specifics
 

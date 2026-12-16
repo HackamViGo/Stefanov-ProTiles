@@ -22,7 +22,7 @@ async function openHubBranch(
 }
 
 async function continueSteps(page: Page, count: number): Promise<void> {
-  const button = page.getByRole("button", { name: "Продължи" });
+  const button = page.getByRole("button", { name: "Продължете" });
   for (let step = 0; step < count; step += 1) {
     await button.click();
   }

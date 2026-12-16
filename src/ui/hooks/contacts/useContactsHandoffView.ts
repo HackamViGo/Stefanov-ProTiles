@@ -25,13 +25,17 @@ export type ContactsHandoffPrefill = {
  * @returns Prefill values and embedded SummaryBoard props when storage is valid.
  */
 export function useContactsHandoffView(handoffCopy: ContactsHandoffCopy) {
-  const { payload, handoffHydration } = useContactsHandoff();
+  const { payload, state, handoffHydration, showSaved, skipSaved } =
+    useContactsHandoff();
   const mobileHandoff = useContactsHandoffMobileLayout();
 
   return useMemo(() => {
     if (payload === null) {
       return {
         payload: null as HandoffPayload | null,
+        state,
+        showSaved,
+        skipSaved,
         handoffHydration,
         hero: undefined,
         prefill: undefined,
@@ -43,6 +47,9 @@ export function useContactsHandoffView(handoffCopy: ContactsHandoffCopy) {
       : undefined;
     return {
       payload,
+      state,
+      showSaved,
+      skipSaved,
       handoffHydration,
       hero: handoffCopy.hero,
       prefill: {
@@ -55,5 +62,13 @@ export function useContactsHandoffView(handoffCopy: ContactsHandoffCopy) {
         ...(mobileCollapse !== undefined ? { mobileCollapse } : {}),
       },
     };
-  }, [handoffCopy, handoffHydration, mobileHandoff, payload]);
+  }, [
+    handoffCopy,
+    handoffHydration,
+    mobileHandoff,
+    payload,
+    showSaved,
+    skipSaved,
+    state,
+  ]);
 }

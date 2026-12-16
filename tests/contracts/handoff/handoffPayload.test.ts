@@ -12,7 +12,8 @@ import {
   validateHandoffPayload,
 } from "@/contracts/handoff/handoffPayload";
 
-const SEVEN_DAY_MS = 7 * 24 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const THIRTY_DAY_MS = 30 * DAY_MS;
 
 const samplePayload = {
   version: 1 as const,
@@ -80,10 +81,13 @@ describe("handoffPayload — validateHandoffPayload", () => {
 
 describe("handoffPayload — TTL", () => {
   // spec: C4.3-2
-  it("isWithinCalcStorageTtl treats entries older than seven days as absent", () => {
+  it("isWithinCalcStorageTtl treats entries older than 30 days as absent", () => {
     const savedAt = 1_000_000;
-    expect(isWithinCalcStorageTtl(savedAt, savedAt + SEVEN_DAY_MS)).toBe(true);
-    expect(isWithinCalcStorageTtl(savedAt, savedAt + SEVEN_DAY_MS + 1)).toBe(
+    expect(isWithinCalcStorageTtl(savedAt, savedAt + 8 * DAY_MS)).toBe(true);
+    expect(isWithinCalcStorageTtl(savedAt, savedAt + 29 * DAY_MS)).toBe(true);
+    expect(isWithinCalcStorageTtl(savedAt, savedAt + 31 * DAY_MS)).toBe(false);
+    expect(isWithinCalcStorageTtl(savedAt, savedAt + THIRTY_DAY_MS)).toBe(true);
+    expect(isWithinCalcStorageTtl(savedAt, savedAt + THIRTY_DAY_MS + 1)).toBe(
       false,
     );
   });
@@ -94,8 +98,11 @@ describe("handoffPayload — TTL", () => {
     if (payload === undefined) {
       throw new Error("invalid sample");
     }
-    expect(isHandoffFresh(payload, payload.savedAt + SEVEN_DAY_MS)).toBe(true);
-    expect(isHandoffFresh(payload, payload.savedAt + SEVEN_DAY_MS + 1)).toBe(
+    expect(isHandoffFresh(payload, payload.savedAt + 8 * DAY_MS)).toBe(true);
+    expect(isHandoffFresh(payload, payload.savedAt + 29 * DAY_MS)).toBe(true);
+    expect(isHandoffFresh(payload, payload.savedAt + 31 * DAY_MS)).toBe(false);
+    expect(isHandoffFresh(payload, payload.savedAt + THIRTY_DAY_MS)).toBe(true);
+    expect(isHandoffFresh(payload, payload.savedAt + THIRTY_DAY_MS + 1)).toBe(
       false,
     );
     expect(isHandoffFresh(payload, payload.savedAt - 1)).toBe(false);
@@ -119,7 +126,7 @@ describe("handoffPayload — storage helpers", () => {
     expect(
       readHandoffPayloadFromStorage(JSON.stringify({}), now),
     ).toBeUndefined();
-    const staleAt = samplePayload.savedAt + SEVEN_DAY_MS + 1;
+    const staleAt = samplePayload.savedAt + THIRTY_DAY_MS + 1;
     expect(
       readHandoffPayloadFromStorage(JSON.stringify(samplePayload), staleAt),
     ).toBeUndefined();

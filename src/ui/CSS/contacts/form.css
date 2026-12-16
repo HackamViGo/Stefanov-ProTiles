@@ -61,16 +61,10 @@
 
 .contact-form__submit-row {
   display: flex;
-  flex-flow: column wrap;
+  flex-direction: column;
+  align-items: center;
   gap: 0.75rem;
   width: 100%;
-}
-
-@media (width >= 480px) {
-  .contact-form__submit-row {
-    flex-direction: row;
-    align-items: center;
-  }
 }
 
 .contact-form__submit {
@@ -84,6 +78,50 @@
   }
 }
 
+/* Desktop: the submit button and both pills share one row. */
+@media (width >= 1024px) {
+  .contact-form__submit-row {
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: flex-start;
+  }
+}
+
+/* Call pill and quick-calc pill: one row, centered under the submit button
+   with equal free space on both sides. When the row is too narrow for both
+   at full size the call pill collapses to the round handset (K2-6). */
+.contact-form__alt-row {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  container-type: inline-size;
+}
+
+/* On desktop the pills sit beside the submit button and always have room, so
+   the row sizes to its content and needs no container query. */
+@media (width >= 1024px) {
+  .contact-form__alt-row {
+    width: auto;
+    container-type: normal;
+  }
+}
+
+/* The number bubble sits in the flow under the call pill, so it never covers
+   the quick-calc pill when the two stack. */
+.contact-form__alt-row .contact-button-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.contact-form__alt-row .contact-button__bubble {
+  position: static;
+}
+
 .contact-form__field-row {
   display: grid;
   gap: 1rem;
@@ -95,6 +133,33 @@
   }
 }
 
-.contact-form__quick-estimate {
-  margin: var(--space-4) 0 0;
+/* The quick-calc label stays on one line (K2-6). */
+.contact-form__alt-row .contact-form__quick-estimate.button {
+  flex: 0 0 auto;
+  padding: 0.5rem 20px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Both pills need about 372 px. Narrower than 384 px the call pill collapses to
+   the round handset with the same bubble; the number stays its accessible
+   name (K2-6). */
+@container (width < 24rem) {
+  .contact-form__alt-row
+    .contact-button--pill.button:not(.contact-form__quick-estimate),
+  .contact-form__alt-row .contact-button--pill .button {
+    width: 48px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .contact-form__alt-row .contact-button--pill .contact-button__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }

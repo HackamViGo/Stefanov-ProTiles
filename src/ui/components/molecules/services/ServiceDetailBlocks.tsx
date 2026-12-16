@@ -2,9 +2,20 @@
  * @file shared blocks for service detail story copy.
  */
 
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 import type { ServiceDetailPageViewModel } from "@/contracts/services/serviceDetailPage";
-import { Button } from "../../atoms/Button";
+
+/** Bolds the text before the first colon; a bullet without one stays plain. */
+function labelledBullet(item: string): ReactNode {
+  const colon = item.indexOf(":");
+  if (colon === -1) return item;
+  return (
+    <>
+      <strong>{item.slice(0, colon)}</strong>
+      {item.slice(colon)}
+    </>
+  );
+}
 
 /**
  * One editorial section (paragraphs, bullets, subsections).
@@ -15,7 +26,7 @@ export function ServiceSection(
   props: ServiceDetailPageViewModel["sections"][number],
 ): ReactElement {
   return (
-    <div className="about-us-story__block">
+    <div className="service-detail__block">
       <h2>{props.title}</h2>
       {props.paragraphs?.map((paragraph) => (
         <p key={paragraph.slice(0, 32)}>{paragraph}</p>
@@ -23,7 +34,9 @@ export function ServiceSection(
       {props.bullets !== undefined && props.bullets.length > 0 ? (
         <ul className="service-detail__bullets">
           {props.bullets.map((item) => (
-            <li key={item.slice(0, 32)}>{item}</li>
+            <li key={item.slice(0, 32)}>
+              {props.boldLabels === true ? labelledBullet(item) : item}
+            </li>
           ))}
         </ul>
       ) : null}
@@ -46,73 +59,19 @@ export function ServiceSection(
  */
 export function ServiceDetailIntro(props: {
   paragraphs: string[];
+  statement?: boolean;
 }): ReactElement {
   return (
-    <div className="about-us-story__block about-us-story__block--intro">
+    <div
+      className={[
+        "service-detail__block",
+        "service-detail__block--intro",
+        ...(props.statement ? ["service-detail__block--statement"] : []),
+      ].join(" ")}
+    >
       {props.paragraphs.map((paragraph) => (
         <p key={paragraph.slice(0, 32)}>{paragraph}</p>
       ))}
-    </div>
-  );
-}
-
-/**
- * Centred mid-page CTA prompt between story bands and actions.
- *
- * @param props - CTA heading copy.
- */
-export function ServiceDetailCtaHeading(props: {
-  heading: string;
-}): ReactElement {
-  return (
-    <p className="service-detail__mid-prompt" role="doc-subtitle">
-      {props.heading}
-    </p>
-  );
-}
-
-/**
- * Calculator and optional secondary links at the end of the story.
- *
- * @param props - CTA block and optional heading visibility.
- */
-export function ServiceDetailCta(
-  props: ServiceDetailPageViewModel["cta"] & { showHeading?: boolean },
-): ReactElement {
-  const showHeading = props.showHeading ?? true;
-  const actions = (
-    <div className="service-detail__cta-actions">
-      <Button href={props.calculatorHref} isCta>
-        {props.calculatorLabel}
-      </Button>
-      {props.contactsHref !== undefined && props.contactsLabel !== undefined ? (
-        <Button href={props.contactsHref} variant="secondary">
-          {props.contactsLabel}
-        </Button>
-      ) : null}
-      {props.projectsHref !== undefined && props.projectsLabel !== undefined ? (
-        <Button href={props.projectsHref} variant="text">
-          {props.projectsLabel}
-        </Button>
-      ) : null}
-    </div>
-  );
-  const body = <p>{props.body}</p>;
-
-  return (
-    <div className="service-detail__cta">
-      {showHeading ? <h2>{props.heading}</h2> : null}
-      {showHeading ? (
-        <>
-          {body}
-          {actions}
-        </>
-      ) : (
-        <>
-          {actions}
-          {body}
-        </>
-      )}
     </div>
   );
 }

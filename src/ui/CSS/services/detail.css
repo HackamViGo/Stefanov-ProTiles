@@ -1,0 +1,264 @@
+/* Service page body: intro, then sections and visuals on one band grid. Phone: a
+   flex column in DOM order. From 900px: two columns, each child placed inline. */
+.service-detail {
+  padding-block: clamp(1.5rem, 3vw, 2.25rem)
+    clamp(2.75rem, 5vw, var(--section-padding-y));
+}
+
+.service-detail__block p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.78;
+  color: var(--color-text);
+}
+
+.service-detail__block p + p {
+  margin-top: 1rem;
+}
+
+.service-detail__block:not(.service-detail__block--intro) > p {
+  font-style: italic;
+}
+
+.service-detail__block--intro {
+  max-width: 46rem;
+  margin-bottom: clamp(2rem, 4vw, 2.75rem);
+}
+
+/* Temporary owner note; rendered only under `next dev`. */
+.service-detail__dev-note {
+  max-width: 46rem;
+  margin: 0 0 clamp(2rem, 4vw, 2.75rem);
+  padding: var(--space-3) var(--space-4);
+  border: 2px dashed var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-field);
+  color: var(--color-text);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.service-detail__bullets {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.service-detail__subsection {
+  margin-top: 1.25rem;
+}
+
+.service-detail__subsection h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-accent-text);
+}
+
+.service-detail__bands {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.service-detail__bands > * {
+  min-width: 0;
+}
+
+@media (width >= 900px) {
+  .service-detail__bands {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+}
+
+/* Phone, a visual that leads the page: the bands give up their box, so their
+   first child can go above the intro. The reading order keeps the intro first. */
+@media (width < 900px) {
+  .service-detail__lead {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  .service-detail__lead > .service-detail__block--intro {
+    margin-bottom: 0;
+  }
+
+  .service-detail__lead > .service-detail__bands {
+    display: contents;
+  }
+
+  .service-detail__lead > .service-detail__bands > :first-child {
+    order: -1;
+  }
+}
+
+.service-detail__figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--color-bg) 45%, transparent);
+}
+
+/* A photo beside text is centred on it vertically. */
+.service-detail__figure[data-kind="image"] {
+  align-self: center;
+}
+
+/* The whole photo at its own proportions, never cropped (unless the visual sets focusX). */
+.service-detail__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.service-detail__figure[data-kind="compare"] {
+  position: relative;
+  aspect-ratio: 512 / 683;
+}
+
+.service-detail__figure[data-shape="landscape"] {
+  justify-self: center;
+  width: 100%;
+  max-width: 60rem;
+}
+
+/* Service page end block: the gold question, three buttons, one line under them. */
+.service-detail__ending {
+  padding-block: 0 clamp(2.75rem, 5vw, var(--section-padding-y));
+  text-align: center;
+}
+
+/* The lead is as wide as the question; the buttons fill exactly that width. */
+.service-detail__ending-lead {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.service-detail__ending-prompt {
+  margin: 0 0 clamp(1.25rem, 2.5vw, 1.75rem);
+  font-family: var(--font-serif);
+  font-size: clamp(0.9rem, 4.3vw, 1.9rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: nowrap;
+  color: var(--color-accent-text);
+}
+
+/* Phone: the calculator on its own row, inspection and call share the next. */
+.service-detail__ending-actions {
+  /* Zero intrinsic width: only the question sets the lead's width. */
+  width: 0;
+  min-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.service-detail__ending-actions > * {
+  min-width: 0;
+}
+
+.service-detail__ending-actions > :first-child {
+  grid-column: 1 / -1;
+}
+
+.service-detail__ending-actions .button,
+.service-detail__ending-actions .contact-button-wrap {
+  display: flex;
+  width: 100%;
+}
+
+/* A third of a short question is narrow: less padding keeps a label on one line. */
+.service-detail__ending-actions .button {
+  padding-inline: 0.5rem;
+}
+
+/* Like the header: the number pill from 900px up, the handset alone below it.
+   One of the two is display: none at any width. */
+.service-detail__ending-actions .service-detail__ending-call--pill {
+  display: none;
+}
+
+/* Phone, no phone configured: inspection has no neighbour and takes the row. */
+@media (width < 900px) {
+  .service-detail__ending-actions:not(:has(.service-detail__ending-call)) > * {
+    grid-column: 1 / -1;
+  }
+}
+
+.service-detail__ending-body {
+  max-width: 40rem;
+  margin: 1.25rem auto 0;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+/* Desktop: three equal buttons in one row. */
+@media (width >= 900px) {
+  .service-detail__ending-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .service-detail__ending-actions > :first-child {
+    grid-column: auto;
+  }
+
+  .service-detail__ending-actions .service-detail__ending-call--pill {
+    display: flex;
+  }
+
+  /* A short question must not squeeze the thirds below the number. */
+  .service-detail__ending-lead {
+    min-width: min(100%, 35rem);
+  }
+
+  .service-detail__ending-call--pill .button {
+    gap: 0.25rem;
+    padding-inline: 0.4rem;
+  }
+
+  .service-detail__ending-call--pill .contact-button__label {
+    white-space: nowrap;
+  }
+
+  /* No phone configured: the two buttons fill the row. */
+  .service-detail__ending-actions:not(:has(.service-detail__ending-call)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-detail__ending-actions .service-detail__ending-call--icon {
+    display: none;
+  }
+}
+
+/* Gold handset, as in the header. */
+.service-detail__ending-call svg {
+  color: var(--color-accent);
+}
+
+/* A statement intro: large italic lead. Its "\n" breaks show as lines from 900px
+   and collapse to a space on a phone. The clamp keeps the longest line (43 characters)
+   inside the container at 900px. */
+@media (width >= 900px) {
+  .service-detail__block--statement {
+    max-width: none;
+    white-space: pre-line;
+  }
+
+  .service-detail__block--statement > p {
+    font-family: var(--font-serif);
+    font-size: clamp(var(--text-xl), 3vw, 2.25rem);
+    font-style: italic;
+    line-height: 1.4;
+  }
+}

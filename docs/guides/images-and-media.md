@@ -4,7 +4,7 @@ id: images-and-media
 title: "Images and media"
 status: active
 created: 2026-11-07
-updated: 2026-11-26
+updated: 2026-12-15
 owner: human
 applies_to: ["public/**", "content/**"]
 related:
@@ -12,7 +12,6 @@ related:
   - ../runbooks/troubleshooting.md
   - content-guide.md
   - ../standards/naming.md
-  - agent-reference-ui-architecture.md
 ---
 
 ## Images and media
@@ -92,18 +91,18 @@ kebab-case**:
 - No PascalCase, spaces, underscores, Cyrillic, UUID dumps, or camera dump
   names (`IMG_1234`, `20250925_131717`).
 - Prefer a short meaningful slug + **`.avif`** for new product photos, e.g.
-  `service-waterproofing-detail.avif`, `exterior/decking.avif`.
+  `service-waterproofing-detail.avif`, `exterior/terrace-stone.avif`.
 - Do not add new `.jpg` / `.png` / `.webp` product photos.
 
 Examples:
 
-| Bad                        | Good                          |
-| -------------------------- | ----------------------------- |
-| `Interior.avif`            | `interior.avif`               |
-| `services/Exterior/`       | `services/exterior/`          |
-| `Декинг.avif`              | `decking.avif`                |
-| `20250925_131717.avif`     | `exterior-terrace-stone.avif` |
-| `1fbd3525-….jpeg` (opaque) | `project-detail-edge.jpeg`    |
+| Bad                        | Good                       |
+| -------------------------- | -------------------------- |
+| `Interior.avif`            | `interior.avif`            |
+| `services/Exterior/`       | `services/exterior/`       |
+| `Декинг.avif`              | `decking.avif`             |
+| `20250925_131652.avif`     | `terrace-stone.avif`       |
+| `1fbd3525-….jpeg` (opaque) | `project-detail-edge.jpeg` |
 
 After adding or renaming a file, update every matching `photoSrc` (or
 equivalent) in `content/*.json` (and tests if they assert the path). Verify in

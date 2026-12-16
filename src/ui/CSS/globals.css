@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./icons/icons.css";
 @import "./site/base.css";
 @import "./site/brand.css";
 @import "./site/header.css";
@@ -7,7 +8,9 @@
 @import "./site/buttons.css";
 @import "./site/hero.css";
 @import "./site/sections.css";
-@import "./site/stairs-reveal.css";
+@import "./services/detail.css";
+@import "./home/projects-reviews.css";
+@import "./services/reveal.css";
 @import "./site/footer.css";
 @import "./atoms/status-badge.css";
 @import "./price-list/catalog.css";

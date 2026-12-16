@@ -2,13 +2,22 @@
  * @file service detail route view model.
  */
 
+import type { ServiceDetailReveal } from "../../contracts/services/serviceDetailBands";
 import type { ServiceDetailPageViewModel } from "../../contracts/services/serviceDetailPage";
 import { readContentJson } from "../shared/readContentJson";
 import {
   isServiceDetailSlug,
   SERVICE_DETAIL_SLUGS,
 } from "./serviceDetailSlugs";
+import { loadServiceActions } from "./loadServiceActions";
 import { parseServiceDetailData } from "./parseServiceDetailData";
+import { parseServiceDetailReveal } from "./parseServiceDetailReveal";
+
+/** Reads `content/services/<ref>.json` as a scroll-reveal manifest. */
+function resolveRevealRef(ref: string): ServiceDetailReveal {
+  const path = `services/${ref}.json`;
+  return parseServiceDetailReveal(readContentJson(`content/${path}`), path);
+}
 
 /**
  * Builds the view model for `/services/<slug>`.
@@ -24,7 +33,19 @@ export function loadServiceDetailPage(
     throw new Error(`unknown service detail slug: ${slug}`);
   }
   const raw = readContentJson(`content/services/${slug}.json`);
-  return parseServiceDetailData(raw, slug);
+  const { devNote, ...data } = parseServiceDetailData(
+    raw,
+    slug,
+    resolveRevealRef,
+  );
+  return {
+    ...data,
+    // The note is for the owner while building; no other mode may carry it.
+    ...(devNote !== undefined && process.env.NODE_ENV === "development"
+      ? { devNote }
+      : {}),
+    actions: loadServiceActions(),
+  };
 }
 
 /**

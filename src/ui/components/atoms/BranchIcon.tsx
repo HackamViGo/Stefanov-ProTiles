@@ -2,42 +2,22 @@
  * @file category icon for calculator v2 hub tiles.
  */
 
-import Image from "next/image";
 import type { ReactElement } from "react";
 
-/** CSS fallback key when the raster icon is not shown. */
-export type BranchIconFallbackVariant =
-  "bathroom" | "interior" | "exterior" | "staircase";
+/** Site icon places used by the hub tiles (C3-13). */
+export type BranchIconPlace =
+  "calc-bathroom" | "calc-interior" | "calc-exterior" | "calc-stairs";
 
 /**
- * Renders a hub category icon via next/image or a CSS-only fallback span.
+ * Renders a hub category icon from the site icon set.
  *
- * @param props - Image source, fallback key, and optional raster size.
+ * @param props - Which icon place to show.
  */
-export function BranchIcon(props: {
-  src: string;
-  fallbackVariant: BranchIconFallbackVariant;
-  useFallback?: boolean;
-  width?: number;
-  height?: number;
-}): ReactElement {
-  if (props.useFallback === true) {
-    return (
-      <span
-        className={`calculator-category__icon calculator-category__icon--${props.fallbackVariant}`}
-        aria-hidden
-      />
-    );
-  }
-  const width = props.width ?? 48;
-  const height = props.height ?? 48;
+export function BranchIcon(props: { icon: BranchIconPlace }): ReactElement {
   return (
-    <Image
-      className="calculator-category__icon calculator-category__icon--asset"
-      src={props.src}
-      alt=""
-      width={width}
-      height={height}
+    <span
+      className={`site-icon site-icon--${props.icon} calculator-category__icon`}
+      aria-hidden="true"
     />
   );
 }

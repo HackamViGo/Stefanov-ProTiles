@@ -11,11 +11,11 @@ const contactsHandoffFixture = {
   },
   badgeBg: "Калкулацията е прикачена",
   totalLabelBg: "Ориентировъчна цена",
-  detailsToggleBg: "Виж детайлите ({count})",
-  mobileDetailsToggleBg: "Виж детайлите",
+  detailsToggleBg: "Вижте детайлите ({count})",
+  mobileDetailsToggleBg: "Вижте детайлите",
   changeLabelBg: "Промени калкулацията",
   serviceHintBg: "Избрано от калкулатора",
-  quickEstimateLabelBg: "Направи бърза калкулация",
+  quickEstimateLabelBg: "Бърза калкулация",
   steps: [
     { id: "calculator", labelBg: "Калкулатор" },
     { id: "details", labelBg: "Вашите данни" },
@@ -45,11 +45,28 @@ export const contactsJsonFixture = {
     messageLabel: "Описание на обекта (по желание)",
     consentLabel:
       "Съгласен/на съм личните ми данни да се използват само за отговор на запитването.",
-    submitLabel: "Изпрати запитване",
+    submitLabel: "Изпратете запитване",
     servicePlaceholder: "—",
     submitUnavailableBg: submitUnavailableBgFixture,
     requiredError: "Попълнете задължителните полета.",
     consentError: "Моля, потвърдете съгласието за обработка на данни.",
+  },
+  handoffAsk: {
+    bodyBg: "Желаете ли да довършите калкулацията, която направихте по-рано?",
+    showLabelBg: "Покажете я",
+    skipLabelBg: "Без нея",
+    noteBg:
+      "За Ваше удобство запазваме последната Ви калкулация за срок от 30 дни. Тя се съхранява единствено във Вашия браузър, а не на наши сървъри. Информацията достига до нас само ако изпратите запитване по имейл или ни се обадите по телефона.",
+  },
+  mailDialog: {
+    titleBg: "Да отворим пощата Ви?",
+    bodyBg:
+      "Ще отворим пощата Ви само за да попълним автоматично цялото съобщение, така че да е готово за изпращане с едно натискане. Нищо не се изпраща без Вашето натискане.",
+    confirmLabelBg: "Отворете пощата",
+    cancelLabelBg: "Отказ",
+    strongNoteBg:
+      "Сайтът не съхранява имейл адреси и не възнамерява да го прави.",
+    subjectBg: "Запитване от сайта",
   },
   handoff: contactsHandoffFixture,
 };

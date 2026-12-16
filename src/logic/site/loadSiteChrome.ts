@@ -2,10 +2,10 @@
  * @file header and footer props for the app shell.
  */
 
-import { formatMaskedPhone } from "../../contracts/contacts/contactChannels";
-import type {
-  SiteChromeViewModel,
-  SiteThemeMenuCopy,
+import {
+  buildCallAction,
+  type SiteChromeViewModel,
+  type SiteThemeMenuCopy,
 } from "../../contracts/site/siteChrome";
 import { formatFooterYear } from "./mapCatalogItems";
 import { readContentJson } from "../shared/readContentJson";
@@ -18,7 +18,7 @@ import { parseSiteMeta } from "./parseSiteMeta";
  * Loads navigation, footer, and chrome UI labels for every route.
  * {@link readContentJson} {@link parseNavigationData} {@link parseFooterData}
  * {@link formatFooterYear} {@link readPublicContactInfo}
- * {@link formatMaskedPhone}
+ * {@link buildCallAction}
  *
  * @returns Header and footer props for the site shell.
  */
@@ -52,14 +52,7 @@ export function loadSiteChrome(): SiteChromeViewModel {
       mobileNavLabel: ui.mobileNavLabel,
       brandOpenMenu: ui.brandOpenMenu,
       brandCloseMenu: ui.brandCloseMenu,
-      call:
-        phone === null
-          ? null
-          : {
-              phone,
-              maskedLabel: formatMaskedPhone(phone),
-              label: navigation.callLabel,
-            },
+      call: buildCallAction(phone, navigation.callLabel),
       theme,
     },
     footer: {

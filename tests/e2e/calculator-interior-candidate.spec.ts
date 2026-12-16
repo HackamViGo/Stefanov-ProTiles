@@ -10,7 +10,7 @@ const T04 = /Гранитогрес 60×120 см/;
 async function openFormatStepWithT03Filled(page: Page): Promise<void> {
   await page.goto("/calculator/interior");
   await page.getByRole("radio", { name: /Кухня/ }).click();
-  await page.getByRole("button", { name: "Продължи" }).click();
+  await page.getByRole("button", { name: "Продължете" }).click();
   await page.getByRole("radio", { name: T03 }).click();
   await page.locator(".calculator-option--selected input").fill("12");
   await page.locator(".calculator-step__question").first().click();
@@ -114,18 +114,18 @@ test.describe("calculator interior substrate — prefill follows the area", () =
   }) => {
     await openFormatStepWithT03Filled(page);
     await page.getByRole("radio", { name: "Право полагане" }).click();
-    await page.getByRole("button", { name: "Продължи" }).click();
+    await page.getByRole("button", { name: "Продължете" }).click();
     await page.getByRole("button", { name: /Грундиране, еднократно/ }).click();
     await expect(
       page.locator(".calculator-option--selected input"),
     ).toHaveValue("12");
 
-    await page.getByRole("button", { name: "Продължи" }).click();
+    await page.getByRole("button", { name: "Продължете" }).click();
     await page.getByRole("button", { name: "Назад" }).click();
     await page.getByRole("button", { name: "Назад" }).click();
     await page.locator(".calculator-option--selected input").fill("15");
     await page.locator(".calculator-step__question").first().click();
-    await page.getByRole("button", { name: "Продължи" }).click();
+    await page.getByRole("button", { name: "Продължете" }).click();
     await expect(
       page.getByRole("button", { name: /Грундиране, еднократно/ }),
     ).toBeVisible();

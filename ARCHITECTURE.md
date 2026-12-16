@@ -4,7 +4,7 @@ id: architecture
 title: "Architecture — Stefanov ProTiles"
 status: active
 created: 2026-11-04
-updated: 2026-12-08
+updated: 2026-12-16
 owner: human
 related:
   - DESIGN-SYSTEM.md
@@ -12,7 +12,6 @@ related:
   - GLOSSARY-MAP.md
   - project.config.json
   - .dependency-cruiser.cjs
-  - docs/guides/agent-reference-ui-architecture.md
   - docs/standards/contributing.md
   - docs/standards/error-handling.md
   - docs/standards/naming.md
@@ -25,7 +24,7 @@ related:
 ## Architecture
 
 Layers, folder placement, and import boundaries for this repo. A page spec
-([SPEC.md](SPEC.md) and `docs/reference/*-spec.md`) says what a page does; this
+(`docs/pages/<page>/rules.md`) says what a page does; this
 file says where its code lives. On conflict, this file wins (see
 [AGENTS.md](AGENTS.md), Sources of truth). Product terms:
 [GLOSSARY.md](GLOSSARY.md) (`QuestionBoard`, `SummaryBoard`, `The Hook`). Code
@@ -95,7 +94,7 @@ as current).
 | `src/ui/`                   | Components, hooks, CSS                      | DESIGN-SYSTEM.md                  |
 | `src/ui/hooks/`             | Client behavior only (`C2-3`)               | this file                         |
 | `public/`                   | Product static assets                       | images guide                      |
-| `scripts/`                  | Repo maintenance and gates                  | scripts/README.md                 |
+| `scripts/`                  | Repo maintenance and gates                  | .claude/rules/scripts.md          |
 | `docs/`                     | Documentation index                         | docs/INDEX.md                     |
 
 Scratch images: only under `.tmp/`; delete when done; never commit. Details:
@@ -171,13 +170,18 @@ Nine top-level folders under `content/` today: `site/`, `home/`, `services/`,
 `projects/`, `price-list/`, `about-us/`, `contacts/`, `privacy-policy/`,
 `calculator/`. Page-owned JSON under `content/<slug>/`.
 
+**`content/services/`:** `services.json` (the cards), one `<slug>.json` per
+detail page (copy, `cta`, `bands`), `service-actions.json` (the calculator
+button label; the other two end buttons reuse `content/site/navigation.json`)
+and the reveal manifests a band names by `revealRef` (`stairs-reveal.json`,
+`exterior-deck.json`).
+
 **Price catalog (sole source):** `content/site/list-of-prices.json` —
 `<price-list>`, every `<calculator>` branch, and every `SummaryBoard` line.
 
-**Calculator Data:** `content/calculator/calculator-page.json` and
-`bathroom.json` **exist**. `interior`, `exterior` and `staircase` JSON are
-built in SPEC §12 step 5 (in progress); until then the hub marks them
-`"available": false`.
+**Calculator Data:** `content/calculator/calculator-page.json` (the hub) and
+one `<branch>.json` each for `bathroom`, `interior`, `exterior` and
+`staircase`. A hub category marked `"available": false` has no branch page.
 
 **`content/site/site-meta.json`:** required non-empty `siteName`, `description`,
 and every `documentTitles` key in `SiteDocumentTitleKey` (`parseSiteMeta`). Do

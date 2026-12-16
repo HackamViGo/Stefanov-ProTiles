@@ -92,7 +92,7 @@ export function parseSnapshot(
  *
  * @param raw - Raw JSON string from storage, or null when absent.
  * @param catalogTariffVersion - Current catalog tariff id.
- * @param nowMs - Current epoch milliseconds for the seven-day TTL window.
+ * @param nowMs - Current epoch milliseconds for the 30-day TTL window.
  * @returns Parsed snapshot, or undefined when absent, invalid, expired or mismatched.
  */
 export function parseStoredProgress(
@@ -120,7 +120,7 @@ export function parseStoredProgress(
 }
 
 /**
- * Whether a snapshot timestamp is inside the shared seven-day window (SPEC C4.3-2).
+ * Whether a snapshot timestamp is inside the shared 30-day window (SPEC C4.3-2).
  *
  * @param snapshot - Parsed progress snapshot.
  * @param nowMs - Current epoch milliseconds.

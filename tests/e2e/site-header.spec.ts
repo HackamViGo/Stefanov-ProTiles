@@ -79,6 +79,7 @@ test.describe("site header call control on touch and mobile", () => {
   test("mobile header shows the handset link and hides the pill", async ({
     page,
   }) => {
+    await stubCoarsePointer(page);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     const handset = page
@@ -89,6 +90,22 @@ test.describe("site header call control on touch and mobile", () => {
     await expect(
       page.locator(".site-header").getByText("+359 89X XXX XXX"),
     ).not.toBeVisible();
+  });
+
+  // spec: K2-4
+  test("mobile header handset on a fine pointer shows the number, no navigation", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const handset = page
+      .locator(".site-header")
+      .getByRole("button", { name: "Обадете се" });
+    await handset.click();
+    await expect(
+      page.locator(".site-header").getByRole("status"),
+    ).toContainText("0894 235 435");
+    await expect(page).toHaveURL(/\/$/);
   });
 });
 
@@ -301,5 +318,46 @@ test.describe("footer theme menu on a small phone", () => {
       () => document.documentElement.scrollWidth - window.innerWidth,
     );
     expect(overflow).toBeLessThanOrEqual(0);
+  });
+});
+
+test.describe("site header drawer position", () => {
+  test.skip(
+    !process.env["NEXT_PUBLIC_CONTACT_PHONE"],
+    "needs NEXT_PUBLIC_CONTACT_PHONE in the next start shell (ADR-0019)",
+  );
+
+  // spec: C13-7
+  test("the open drawer sits below the header and ☰ closes it", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const toggle = page.locator(".header-menu-toggle");
+    await toggle.click();
+    const drawer = page.locator(".mobile-nav-drawer--open");
+    await expect(drawer).toBeVisible();
+    await page.waitForTimeout(600);
+    const header = await page.locator(".site-header").boundingBox();
+    const box = await drawer.boundingBox();
+    if (header === null || box === null)
+      throw new Error("no header or drawer box");
+    expect(box.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
+    const backdrop = await page.locator(".mobile-nav-backdrop").boundingBox();
+    if (backdrop === null) throw new Error("no backdrop box");
+    expect(backdrop.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
+    const toggleBox = await toggle.boundingBox();
+    if (toggleBox === null) throw new Error("no toggle box");
+    const topEl = await page.evaluate(
+      ([x, y]) =>
+        document
+          .elementFromPoint(x ?? 0, y ?? 0)
+          ?.closest("button")
+          ?.getAttribute("aria-expanded") ?? null,
+      [toggleBox.x + toggleBox.width / 2, toggleBox.y + toggleBox.height / 2],
+    );
+    expect(topEl).toBe("true");
+    await toggle.click();
+    await expect(page.locator(".mobile-nav-drawer--open")).toHaveCount(0);
   });
 });

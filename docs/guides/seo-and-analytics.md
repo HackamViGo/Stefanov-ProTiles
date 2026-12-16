@@ -53,13 +53,13 @@ labels). Keys must match
 
 ## Not implemented in this repository
 
-| Feature                            | Status                                                              |
-| ---------------------------------- | ------------------------------------------------------------------- |
-| **`sitemap.xml`**                  | No sitemap route in this repository                                 |
-| **`robots.txt`**                   | No robots route or static robots file in this repository            |
-| **Open Graph / Twitter cards**     | No `openGraph` or `twitter` fields in layout or page metadata       |
-| **JSON-LD / LocalBusiness schema** | Not present                                                         |
-| **Analytics**                      | No analytics script; track in GitHub Issues (cookie-less analytics) |
+| Feature                            | Status                                                        |
+| ---------------------------------- | ------------------------------------------------------------- |
+| **`sitemap.xml`**                  | No sitemap route in this repository                           |
+| **`robots.txt`**                   | No robots route or static robots file in this repository      |
+| **Open Graph / Twitter cards**     | No `openGraph` or `twitter` fields in layout or page metadata |
+| **JSON-LD / LocalBusiness schema** | Not present                                                   |
+| **Analytics**                      | No analytics script (cookie-less analytics, not planned yet)  |
 
 Add these when you target Google indexing and social previews. After
 implementation, extend this doc with the chosen URLs and env vars.
@@ -75,6 +75,7 @@ implementation, extend this doc with the chosen URLs and env vars.
 
 ## Domain and Search Console
 
-Production **domain** (**D2**, GitHub Issues) is still open. Google Search
+The production **domain** (**D2**) is `protiles.bg`, not yet connected (see
+`PLAN.md`). Google Search
 Console and host-level HTTPS redirects are **out of scope** until domain and
 deployment are documented in [deployment.md](../runbooks/deployment.md).

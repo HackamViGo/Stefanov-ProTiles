@@ -10,6 +10,9 @@ const DOCS_PLAN_ARCHIVE = "docs/plan/archive/";
 /** Superpowers specs and plans: working documents written by the skills. */
 const DOCS_SUPERPOWERS = "docs/superpowers/";
 
+/** Page rules, designs and plans (ADR-0038). */
+const DOCS_PAGES = "docs/pages/";
+
 /**
  * Returns true when a repo-relative `.md` path is exempt from frontmatter checks.
  *
@@ -22,6 +25,7 @@ export function isFrontmatterExempt(rel: string): boolean {
   // Claude Code skills and subagents need their own frontmatter format.
   if (rel === ".claude" || rel.startsWith(".claude/")) return true;
   if (rel === ".artefacts" || rel.startsWith(".artefacts/")) return true;
+  if (rel.startsWith(DOCS_PAGES)) return true;
   if (
     rel === DOCS_SUPERPOWERS.slice(0, -1) ||
     rel.startsWith(DOCS_SUPERPOWERS)

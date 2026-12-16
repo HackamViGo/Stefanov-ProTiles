@@ -3,12 +3,11 @@
   "heroTitleBg": "Калкулатор за труд",
   "heroLeadBg": "Разберете колко ще струва вашият ремонт за по-малко от минута — отговорете с няколко клика.",
   "pickerLabelBg": "Изберете категория",
-  "pickerDurationBg": "~2 мин",
   "soonBadgeBg": "Скоро",
   "resumeBadgeBg": "Започната",
   "resumeTitleBg": "Да продължим ли оттам, докъдето стигнахте?",
-  "resumeBodyBg": "Имате започната калкулация в тази категория. Пазим я 7 дни.",
-  "resumeContinueBg": "Продължи",
+  "resumeBodyBg": "Имате започната калкулация в тази категория. Пазим я 30 дни.",
+  "resumeContinueBg": "Продължете",
   "resumeRestartBg": "От начало",
   "categories": [
     {

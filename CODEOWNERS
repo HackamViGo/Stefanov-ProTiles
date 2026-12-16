@@ -42,6 +42,6 @@
 /CLAUDE.md                         @HackamViGo
 /OWNERS.md                         @HackamViGo
 /SECURITY.md                       @HackamViGo
-/docs/reference/*-spec.md          @HackamViGo
+/docs/pages/                       @HackamViGo
 /docs/reference/gates.md           @HackamViGo
 /docs/adrs/                        @HackamViGo

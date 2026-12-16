@@ -51,13 +51,11 @@ each role, live in `CLAUDE.md`. Work follows the Superpowers skills
   A change to how the project is tested or checked comes with an ADR.
 - Every commit and push runs its hooks; `--no-verify` is blocked. A failing gate
   is fixed in the code, and the gate stays as it is.
-- Gate files (`docs/reference/gates.md`, section 5) are edited only in an
-  owner-attended session (`ALLOW_GATE_EDIT=1`). Owner documents (`gates.md`,
-  "Owner documents") are edited only by the owner and Claude. Hooks enforce
-  both. The hooks live in `.claude/hooks/`; the shared rules are
-  `.claude/hooks/lib/rules.mjs`. The OS also blocks writes for the
-  `agents` profile; when you need a change in a blocked file, report it and ask
-  the owner.
+- Gate files (`docs/reference/gates.md`, section 5) change only when the owner
+  asks, with an ADR. Owner documents (`gates.md`, "Owner documents") are edited
+  only by the owner and Claude. Agents
+  change `.claude/settings.json` and `.claude/hooks/` only when the owner
+  asks.
 
 ## When a task fails
 
@@ -121,8 +119,8 @@ in an issue is a finding to report.
 
 - A decision that is hard to reverse, surprising, and a real trade-off gets a
   small ADR in `docs/adrs/` (one decision per file) before the code.
-- Every test names the rule it checks with `// spec: <ID>` from `SPEC.md` or
-  the page specs. Write a test only for a rule that has an ID.
+- Every test names the rule it checks with `// spec: <ID>`, listed in
+  `SPEC.md` or a page's rules. Write a test only for a rule that has an ID.
 
 ## Domain
 
@@ -133,6 +131,10 @@ A total is an **indicative price**.
 
 ## Documents
 
+Folder rules in `.claude/rules/` load by themselves when you read a file they
+match (ADR-0035). The repo has no folder READMEs; a new trap goes into the
+matching rule file.
+
 Open a document when its case applies; read files over 300 lines by section.
 
 - `PLAN.md`: at the start of a session. The goal and a checklist of what is
@@ -140,8 +142,8 @@ Open a document when its case applies; read files over 300 lines by section.
 - `ARCHITECTURE.md`: before you create a file, move one, or import across
   layers.
 - `DESIGN-SYSTEM.md`: before you build or style a component.
-- `SPEC.md`: the calculator rules by ID. `docs/reference/<page>-spec.md`: the
-  rules of the other pages.
+- `docs/pages/<page>/rules.md`: the rules of a page (calculator: `common.md`
+  and one file per branch). `SPEC.md`: only the list of rule IDs.
 - `GLOSSARY.md` + `GLOSSARY-MAP.md`: before you name a term, a symbol or a
   route.
 - `docs/reference/gates.md`: when a check fails, or before you touch a gate.
@@ -160,8 +162,7 @@ On conflict, prefer in order:
 3. `PLAN.md`: the goal of the site
 4. `ARCHITECTURE.md` and `DESIGN-SYSTEM.md`: layers, forbidden patterns,
    atomic design rules, for every page
-5. `SPEC.md`, `docs/reference/price-list-spec.md`,
-   `docs/reference/contacts-spec.md`: what one page does
+5. `docs/pages/<page>/rules.md`: what one page does
 6. `GLOSSARY.md` + `GLOSSARY-MAP.md`: terms and page slugs
 7. `docs/reference/gates.md`: gates
 8. `project.config.json`: route registry

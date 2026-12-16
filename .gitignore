@@ -44,6 +44,9 @@ skills-lock.json
 # Everything temporary 
 .tmp/
 
+# Superpowers workspace (ledgers, task briefs)
+.superpowers/
+
 # Owner`s planning folder
 .artefacts/
 
@@ -69,3 +72,6 @@ Thumbs.db
 
 # ESLint cache
 .eslintcache
+
+# Desktop app preview config, written per machine by the Claude app.
+.claude/launch.json

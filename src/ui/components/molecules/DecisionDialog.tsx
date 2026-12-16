@@ -5,8 +5,10 @@
 
 import {
   useLayoutEffect,
+  useId,
   useRef,
   type ReactElement,
+  type ReactNode,
   type SyntheticEvent,
 } from "react";
 import { Button } from "../atoms/Button";
@@ -18,15 +20,19 @@ import { Button } from "../atoms/Button";
  */
 export function DecisionDialog(props: {
   open: boolean;
-  title: string;
+  /** Optional heading; without it the body is the dialog label. */
+  title?: string;
   body: string;
   confirmLabel: string;
   cancelLabel: string;
   onConfirm: () => void;
   onCancel: () => void;
   onDismiss?: () => void;
+  footer?: ReactNode;
 }): ReactElement {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const labelId = useId();
+  const hasTitle = props.title !== undefined;
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
@@ -58,12 +64,26 @@ export function DecisionDialog(props: {
     <dialog
       ref={dialogRef}
       className="calculator-prompt"
+      aria-labelledby={labelId}
       onCancel={handleDialogCancel}
     >
       <div className="calculator-prompt__panel">
-        <h2 className="calculator-prompt__title">{props.title}</h2>
-        <p className="calculator-prompt__body">{props.body}</p>
-        <div className="calculator-prompt__actions">
+        {hasTitle ? (
+          <h2 id={labelId} className="calculator-prompt__title">
+            {props.title}
+          </h2>
+        ) : null}
+        <p
+          id={hasTitle ? undefined : labelId}
+          className={
+            hasTitle
+              ? "calculator-prompt__body"
+              : "calculator-prompt__body calculator-prompt__body--lead"
+          }
+        >
+          {props.body}
+        </p>
+        <div className="calculator-prompt__actions button-row">
           <Button variant="primary" type="button" onClick={props.onConfirm}>
             {props.confirmLabel}
           </Button>
@@ -71,6 +91,7 @@ export function DecisionDialog(props: {
             {props.cancelLabel}
           </Button>
         </div>
+        {props.footer}
       </div>
     </dialog>
   );

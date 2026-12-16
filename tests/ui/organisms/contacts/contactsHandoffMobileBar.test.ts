@@ -12,7 +12,7 @@ import { SummaryBoard } from "@/ui/components/organisms/calculator/SummaryBoard"
 import { goldenHandoffPayloadFixture } from "../../../helpers/handoffRoundTripFixture";
 
 /** K5-1 — constant label from contacts.json `handoff` copy. */
-const CONTACTS_HANDOFF_MOBILE_DETAILS_LABEL = "Виж детайлите";
+const CONTACTS_HANDOFF_MOBILE_DETAILS_LABEL = "Вижте детайлите";
 
 function buildMobileCollapsedHandoffProps(): SummaryBoardEmbeddedProps {
   const { payload } = goldenHandoffPayloadFixture();
@@ -31,7 +31,7 @@ function renderMobileHandoffBoardHtml(): string {
 
 describe("contacts hand-off mobile summary bar", () => {
   // spec: K4-4
-  it("starts collapsed: toggle shows Виж детайлите with aria-expanded false and hides the board panel", () => {
+  it("starts collapsed: toggle shows Вижте детайлите with aria-expanded false and hides the board panel", () => {
     const html = renderMobileHandoffBoardHtml();
     expect(html).toMatch(
       new RegExp(

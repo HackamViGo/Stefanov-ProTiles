@@ -4,11 +4,10 @@ id: design-system
 title: "Design system — Stefanov ProTiles"
 status: active
 created: 2026-11-03
-updated: 2026-12-08
+updated: 2026-12-15
 owner: human
 related:
   - ARCHITECTURE.md
-  - docs/guides/agent-reference-ui-architecture.md
   - docs/standards/naming.md
   - project.config.json
   - stylelint.config.mjs
@@ -38,8 +37,7 @@ components and templates stay in English and receive props from Logic at the
 page seam.
 
 **Token values and CSS ownership:** `src/ui/CSS/tokens/` (primitives, scale,
-themes) and the mapping tables in
-[`src/ui/CSS/tokens/README.md`](src/ui/CSS/tokens/README.md). **Site
+themes). **Site
 presentation CSS:** `src/ui/CSS/site/*.css` and route sheets under
 `src/ui/CSS/projects/`, imported from
 [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css) (pulled in by
@@ -114,7 +112,7 @@ theme menu copy: [`content/site/chrome-ui.json`](content/site/chrome-ui.json)
 via `parseChromeUi` / chrome loaders. Header right side: the call pill (round
 handset from 1024 to 1199 px) and „Заявете оглед“; below 1024 px the row is ☰,
 logo, handset, CTA. The theme menu lives in the footer and in the mobile drawer
-(`SPEC.md` section 13).
+(`docs/pages/header/rules.md`).
 
 Public routes: see `project.config.json` → `ui.routes` (registry refresh is
 issue #68).
@@ -125,23 +123,27 @@ Import order in [`src/ui/CSS/globals.css`](src/ui/CSS/globals.css) (today):
 
 1. `@import "tailwindcss"`
 2. `./tokens.css`
-3. `./site/base.css`
-4. `./site/brand.css`
-5. `./site/header.css`
-6. `./site/theme-menu.css`
-7. `./site/buttons.css`
-8. `./site/hero.css`
-9. `./site/sections.css`
-10. `./site/stairs-reveal.css`
-11. `./site/footer.css`
-12. `./atoms/status-badge.css`
-13. `./price-list/catalog.css`
-14. `./calculator/controls.css`
-15. `./calculator/layout.css`
-16. `./contacts/layout.css`
-17. `./contacts/form.css`
-18. `./contacts/contact-button.css`
-19. `./projects/gallery.css`
+3. `./icons/icons.css`
+4. `./site/base.css`
+5. `./site/brand.css`
+6. `./site/header.css`
+7. `./site/theme-menu.css`
+8. `./site/buttons.css`
+9. `./site/hero.css`
+10. `./site/sections.css`
+11. `./services/detail.css`
+12. `./home/projects-reviews.css`
+13. `./services/reveal.css`
+14. `./site/footer.css`
+15. `./atoms/status-badge.css`
+16. `./price-list/catalog.css`
+17. `./calculator/controls.css`
+18. `./calculator/layout.css`
+19. `./contacts/layout.css`
+20. `./contacts/form.css`
+21. `./contacts/handoff.css`
+22. `./contacts/contact-button.css`
+23. `./projects/gallery.css`
 
 `./site/pricing.css` and `./site/calculator.css` were removed in issues before
 `<price-list>`; catalog styling lives under `./price-list/`.
@@ -195,7 +197,7 @@ From [`src/ui/CSS/site/base.css`](src/ui/CSS/site/base.css) and section sheets:
   `buttons.css` / `sections.css`.
 
 Detailed type scale and per-component sizes live in `sections.css`, `hero.css`,
-`header.css`, etc.; see token README consumer tables when touching a sheet.
+`header.css`, etc.; find a token's users with `rg "var\(--<token>\)" src/ui/CSS`.
 
 ### Breakpoints (in site CSS)
 
@@ -204,6 +206,7 @@ Detailed type scale and per-component sizes live in `sections.css`, `hero.css`,
 | **≤750px**             | Single-column site grids, footer stack, hero side note hidden                         |
 | **≤1023px**            | Mobile header row (☰, logo, handset, CTA) with fluid sizes; theme menu in the drawer |
 | **≥1024px**            | Desktop inline nav                                                                    |
+| **≥900px**             | Service pages: two-column band grid, end buttons in one row, reveal tied to the text  |
 | **≤1100px**            | Services grid drops to 2 columns (from 4)                                             |
 | **≥960px / 768px / …** | Contacts layout (`contacts/layout.css`)                                               |
 
@@ -233,6 +236,13 @@ Site atoms (**exists** unless noted). SPEC §6 calculator atoms marked.
 | **StepTitle**           | `atoms/StepTitle.tsx`           | exists; SPEC §6 step heading                             |
 | **GroupTitle**          | `atoms/GroupTitle.tsx`          | exists; SPEC §6 group title                              |
 
+**Button row (every page, `C14-14`).** Two or more pill buttons side by side
+always have the same size: wrap them in `.button-row` (`site/buttons.css`).
+Each takes the width of the widest label; at 750 px and below they stack at
+full width. A `text` button is a link, not a pill: keep it outside the row.
+Owner's reason: on a phone the buttons stand one above the other, and a
+different width shows much more there.
+
 ## Molecules
 
 | Component            | File                             | Notes                                                                                                                                                            |
@@ -252,8 +262,18 @@ Site atoms (**exists** unless noted). SPEC §6 calculator atoms marked.
 | **SummaryBar**       | `molecules/SummaryBar.tsx`       | exists; SPEC §6 mobile summary bar                                                                                                                               |
 | **ContactButton**    | `molecules/ContactButton.tsx`    | exists; kind `call` / `mail`, icon + label (uses `Button`, hooks in `hooks/shared`); desktop bubble or Gmail compose, mobile `tel:` / `mailto:` (`K2-4`, `K2-5`) |
 
-Subfolders **`about-us/`**, **`projects/`**, **`services/`** hold route-specific
-molecules (all **exists**); see organism tables for hosts.
+Subfolders **`about-us/`**, **`home/`**, **`projects/`**, **`services/`** hold
+route-specific molecules (all **exists**); see organism tables for hosts.
+`home/ProjectCovers` (cover track, arrows, dots; `C14-10`) and
+`home/ReviewStack` (scrollable review box, one-time reveal; `C14-9`) live in
+`ProjectsReviews`.
+
+**Icons (`C14-11`):** one set in `public/media/icons/`, drawn by CSS only
+(`src/ui/CSS/icons/icons.css`). Markup is
+`<span class="site-icon site-icon--<place>" aria-hidden="true">`. A line
+icon is an SVG mask filled with `currentcolor`, so it follows the surface. Every
+icon is one of these; there are no picture icons and no theme overrides. Used
+by the home process steps, `BranchIcon` and `AboutUsStandardIcon`.
 
 ## Organisms
 
@@ -268,23 +288,34 @@ Grouped by folder under `src/ui/components/organisms/`.
 
 ### `home/` (route `/` only)
 
-| Component          | Role                         |
-| ------------------ | ---------------------------- |
-| **Hero**           | exists; full-bleed home hero |
-| **TrustStrip**     | exists; three trust points   |
-| **ProcessSection** | exists; process steps grid   |
-| **ProjectGallery** | exists; project thumbnails   |
-| **Testimonials**   | exists; testimonial cards    |
-| **CtaBanner**      | exists; home final CTA band  |
+| Component           | Role                                                                       |
+| ------------------- | -------------------------------------------------------------------------- |
+| **Hero**            | exists; full-bleed home hero                                               |
+| **TrustStrip**      | exists; three trust points                                                 |
+| **ProcessSection**  | exists; process steps grid                                                 |
+| **CtaBanner**       | exists; home final CTA band                                                |
+| **ProjectsReviews** | exists; one section: `ProjectCovers` then `ReviewStack` (`C14-1`, `C14-8`) |
 
 ### `services/`
 
-| Component                    | Role                                |
-| ---------------------------- | ----------------------------------- |
-| **ServicesGrid**             | exists; grid of `ServiceCard` tiles |
-| **ServiceDetailClassicBody** | exists; classic service detail body |
-| **ServiceDetailZigzagBody**  | exists; zigzag service detail body  |
-| **StairsScrollReveal**       | exists; stairs scroll effect        |
+| Component                  | Role                                                                                |
+| -------------------------- | ----------------------------------------------------------------------------------- |
+| **ServicesGrid**           | exists; grid of `ServiceCard` tiles                                                 |
+| **ServiceDetailBody**      | exists; intro, then sections and visuals on the band grid, one body for every page  |
+| **ServiceDetailEnding**    | exists; gold question, calculator, inspection and call buttons, one line under them |
+| **ServiceRevealAnimation** | exists; layer-by-layer reveal (stairs, decking), by scroll or as a timed run        |
+
+A page is a list of **bands** in `content/services/<slug>.json`: a run of
+sections and at most one visual (image, before/after compare or reveal). An
+image is `landscape` or `portrait`. `visualSide` picks the column from 900px;
+`phoneAfterSectionIndex` places the visual on a phone (`-1` after the intro,
+`-2` above it). Model and grid placement:
+`src/contracts/services/serviceDetailBands.ts`. Styles:
+`services/detail.css` and `services/reveal.css`.
+
+A reveal manifest may set `cropHeight` (frame pixels shown, from the top),
+`wideRun` (desktop scroll timing) and `phoneAutoplaySeconds` (the phone run
+starts by itself). With reduced motion only the final photo shows.
 
 ### `about-us/`
 
@@ -345,7 +376,7 @@ template. Function limits: `eslint.config.mjs` (no per-file cap).
 | **SiteShellTemplate**         | layout             | exists; header, main, footer         |
 | **HomePageTemplate**          | `/`                | exists; home organisms               |
 | **ServicesPageTemplate**      | `/services`        | exists; PageHero, ServicesGrid       |
-| **ServiceDetailPageTemplate** | `/services/[slug]` | exists; detail bodies                |
+| **ServiceDetailPageTemplate** | `/services/[slug]` | exists; PageHero, body, end block    |
 | **ProjectsPageTemplate**      | `/projects`        | exists; gallery or empty             |
 | **AboutUsPageTemplate**       | `/about-us`        | exists; PageHero, AboutUsStory       |
 | **PrivacyPolicyPageTemplate** | `/privacy-policy`  | exists; PageHero, ProseSection       |
@@ -373,12 +404,15 @@ Hook rules: [ARCHITECTURE.md](ARCHITECTURE.md) (`C2-3`).
 | **useMobileNavDismiss**           | `src/ui/hooks/site/useMobileNavDismiss.ts`               |
 | **useMobileNavEdgeGesture**       | `src/ui/hooks/site/useMobileNavEdgeGesture.ts`           |
 | **useMobileNavPeekHint**          | `src/ui/hooks/site/useMobileNavPeekHint.ts`              |
-| **useStairsScrollReveal**         | `src/ui/hooks/services/useStairsScrollReveal.ts`         |
+| **useScrollReveal**               | `src/ui/hooks/services/useScrollReveal.ts`               |
+| **useWideRun**                    | `src/ui/hooks/services/useWideRun.ts`                    |
 | **useBeforeAfterSlider**          | `src/ui/hooks/shared/useBeforeAfterSlider.ts`            |
 | **useProjectGalleryRoute**        | `src/ui/hooks/projects/useProjectGalleryRoute.ts`        |
 | **useProjectGalleryAccordion**    | `src/ui/hooks/projects/useProjectGalleryAccordion.ts`    |
 | **useProjectGalleryImagePreload** | `src/ui/hooks/projects/useProjectGalleryImagePreload.ts` |
 | **useProjectPhotoLightbox**       | `src/ui/hooks/projects/useProjectPhotoLightbox.ts`       |
+| **useProjectCovers**              | `src/ui/hooks/home/useProjectCovers.ts`                  |
+| **useRevealOnce**                 | `src/ui/hooks/home/useRevealOnce.ts`                     |
 
 ### Calculator hooks (**exists**)
 

@@ -46,7 +46,7 @@ Write commit messages in **English**. User-facing site copy stays in
 - CI (`.github/workflows/quality-gate.yml`): install → Playwright Chromium →
   `pnpm run check:ci`.
 - Vercel runs `pnpm build` only. There is no staging — use Preview deployments.
-- Issues via `gh`, for bugs and ideas only; work is planned in
+- GitHub issues are not used. Work is tracked in `PLAN.md` and planned in
   `docs/superpowers/` (ADR-0026). There are no PR or issue templates.
 
 ## Before you merge
@@ -62,7 +62,7 @@ listed in [setup.md](../runbooks/setup.md).
 ## Dependency updates
 
 Exact pins in `package.json`; after bump: `pnpm install`, `pnpm audit --prod`,
-`pnpm run check:push` — [tech-stack.md](./tech-stack.md). Ask the owner before new
+`pnpm run check:push` — versions are frozen. Ask the owner before new
 dependencies or major version bumps.
 
 ## Code structure (developers)

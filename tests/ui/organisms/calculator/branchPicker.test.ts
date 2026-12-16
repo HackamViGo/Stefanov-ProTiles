@@ -36,10 +36,12 @@ describe("BranchPicker hub tiles", () => {
   });
 
   // spec: C3-13
-  it("renders PNG category icons on hub tiles", () => {
+  it("renders site icons on hub tiles", () => {
     const html = renderPicker();
-    expect(html).toContain("bathtub.png");
-    expect(html).toContain("calculator-category__icon--asset");
+    expect(html).toContain("site-icon--calc-bathroom");
+    expect(html).toContain("site-icon--calc-interior");
+    expect(html).toContain("site-icon--calc-exterior");
+    expect(html).toContain("site-icon--calc-stairs");
   });
 
   // spec: C3-14

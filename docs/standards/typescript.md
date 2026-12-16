@@ -6,8 +6,6 @@ status: active
 created: 2026-11-12
 updated: 2026-11-15
 owner: agent
-related:
-  - ./tech-stack.md
 ---
 
 ## TypeScript strictness

@@ -33,10 +33,12 @@ public
 # WHY: specs and plans written by the Superpowers skills (ADR-0026).
 docs/superpowers
 
-# WHY: vendored Superpowers skills 7.0.2, identical to upstream but one line (ADR-0026, ADR-0030).
-.claude/skills/*
-# The project's own frontend skill is formatted like the rest of the repo.
-!.claude/skills/frontend
+# WHY: page rules, designs and plans are working documents (ADR-0038).
+docs/pages
+
+# WHY: agent settings, skills and audit notes are not product code (ADR-0037).
+.claude
+.claude-audit
 # WHY: Superpowers plan workspaces (ledgers, briefs); git-ignored by their own
 # nested .gitignore, which Prettier does not read.
 .superpowers

@@ -71,11 +71,11 @@ async function openInteriorPreparationDemolitionGrid(
   await openHub(page);
   await page.getByRole("button", { name: /^Интериор/ }).click();
   await page.getByRole("radio", { name: /Кухня/ }).click();
-  await page.getByRole("button", { name: "Продължи" }).click();
+  await page.getByRole("button", { name: "Продължете" }).click();
   await page.getByRole("radio", { name: /Гранитогрес до 60×60 см/ }).click();
   await page.locator(".calculator-option--selected input").fill("20");
   await page.getByRole("radio", { name: /Право полагане/ }).click();
-  await page.getByRole("button", { name: "Продължи" }).click();
+  await page.getByRole("button", { name: "Продължете" }).click();
   await expect(page.locator(".calculator-step__question")).toContainText(
     "Подготовка и къртене",
   );
@@ -90,11 +90,11 @@ async function openExteriorTilesPrepGrid(page: Page): Promise<Locator> {
   await page.getByRole("button", { name: /^Екстериор/ }).click();
   await page.getByRole("radio", { name: /Плочки/ }).click();
   await page.getByRole("radio", { name: /Открита тераса/ }).click();
-  await page.getByRole("button", { name: "Продължи" }).click();
+  await page.getByRole("button", { name: "Продължете" }).click();
   await page.getByRole("radio", { name: /до 60×60/ }).click();
   await page.getByRole("radio", { name: /^Площ$/ }).click();
   await page.locator(".calculator-option--selected input").fill("25");
-  await page.getByRole("button", { name: "Продължи" }).click();
+  await page.getByRole("button", { name: "Продължете" }).click();
   await expect(page.locator(".calculator-step__question")).toContainText(
     "Подготовка и довършителни",
   );
@@ -117,8 +117,8 @@ async function openStaircasePlinthGrid(page: Page): Promise<Locator> {
   await page.getByRole("button", { name: /Ширина на стъпало/ }).click();
   await page.locator(".calculator-option--selected input").last().fill("100");
   await page.getByRole("radio", { name: /Права \(\+0 %\)/ }).click();
-  await page.getByRole("button", { name: "Продължи" }).click();
-  await page.getByRole("button", { name: "Продължи" }).click();
+  await page.getByRole("button", { name: "Продължете" }).click();
+  await page.getByRole("button", { name: "Продължете" }).click();
   await expect(page.locator(".calculator-step__question")).toContainText(
     "Цокъл и обработка",
   );

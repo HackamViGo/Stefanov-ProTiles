@@ -15,19 +15,17 @@ import { SummaryRow } from "@/ui/components/molecules/SummaryRow";
 
 describe("calculator v2 molecules — BranchPick", () => {
   // spec: C3-13
-  it("BranchPick renders BranchIcon asset inside the hub tile", () => {
+  it("BranchPick renders the BranchIcon span inside the hub tile", () => {
     const html = renderToStaticMarkup(
       createElement(BranchPick, {
         title: "Bathroom",
         description: "Scope",
-        iconSrc: "/media/categories/bathtub.png",
-        iconFallbackVariant: "bathroom",
+        icon: "calc-bathroom",
         onClick: () => {},
       }),
     );
     expect(html).toContain("calculator-category");
-    expect(html).toContain("calculator-category__icon--asset");
-    expect(html).toContain('alt=""');
+    expect(html).toContain("site-icon--calc-bathroom");
     expect(html).toContain("calculator-category__title");
     expect(html).toContain("Bathroom");
   });
@@ -38,8 +36,7 @@ describe("calculator v2 molecules — BranchPick", () => {
       createElement(BranchPick, {
         title: "Bathroom",
         description: "Scope",
-        iconSrc: "/media/categories/bathtub.png",
-        iconFallbackVariant: "bathroom",
+        icon: "calc-bathroom",
         badge: { variant: "muted", label: "Resume" },
         onClick: () => {},
       }),
@@ -55,14 +52,14 @@ describe("calculator v2 molecules — BranchPick", () => {
       createElement(BranchPick, {
         title: "Stairs",
         description: "Later",
-        iconSrc: "/media/categories/stairs.png",
-        iconFallbackVariant: "staircase",
+        icon: "calc-stairs",
         disabled: true,
         badge: { variant: "inspection", label: "Soon" },
         onClick: () => {},
       }),
     );
     expect(html).toContain("calculator-category--disabled");
+    expect(html).toContain("site-icon--calc-stairs");
     expect(html).toContain("disabled=");
     expect(html).toContain("status-badge");
     expect(html).toContain("Soon");

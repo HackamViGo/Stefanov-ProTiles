@@ -34,8 +34,7 @@ line is re-added after every Superpowers update.
 
 ## Consequences
 
-One flow with the owner instead of two, and a lean main session: the lead
-reads one profile file, not the whole profile. The `translator/` branch and
-its worktree are gone. Items 2 and 4 of
-`docs/superpowers/specs/2026-12-11-system-fixes-design.md` are replaced by
-this decision.
+One flow with the owner instead of two, and a lean main session: the lead reads
+one profile file, not the whole profile. The `translator/` branch and its
+worktree are gone. It replaces items 2 and 4 of the 2026-12-11 system fixes
+design.

@@ -51,5 +51,5 @@ agreed private channel.
 
 Run `pnpm install --frozen-lockfile` in CI. Commit `pnpm-lock.yaml` with pin
 changes. Before merge: `pnpm audit --prod` and review `pnpm audit` for dev
-tooling — see [tech-stack.md](docs/standards/tech-stack.md). Add
+tooling — versions are in `package.json`. Add
 `.github/dependabot.yml` (weekly npm) per axis report.

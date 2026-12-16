@@ -13,6 +13,7 @@ import type { ReactElement, ReactNode } from "react";
 export function SectionHeading(props: {
   eyebrow?: string;
   title: string;
+  brand?: string;
   titleId?: string;
   children?: ReactNode;
   level?: 1 | 2;
@@ -24,7 +25,14 @@ export function SectionHeading(props: {
         <span className="eyebrow">{props.eyebrow}</span>
       ) : null}
       {level === 1 ? (
-        <h1 id={props.titleId}>{props.title}</h1>
+        <h1 id={props.titleId}>
+          {props.brand !== undefined ? (
+            <span className="section-heading__brand">
+              <em>{props.brand}</em>
+            </span>
+          ) : null}
+          {props.title}
+        </h1>
       ) : (
         <h2 id={props.titleId}>{props.title}</h2>
       )}

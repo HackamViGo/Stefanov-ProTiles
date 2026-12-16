@@ -19,6 +19,39 @@ describe("parseContactsJson", () => {
     expect(parsed.handoffCopy.steps.length).toBeGreaterThan(0);
   });
 
+  // spec: K4-1
+  it("parses the handoffAsk dialog copy", () => {
+    const parsed = parseContactsJson(loadContactsJson());
+    expect(parsed.handoffAsk.showLabelBg).toBe("Покажете я");
+    expect(parsed.handoffAsk.skipLabelBg).toBe("Без нея");
+    expect(parsed.handoffAsk.noteBg).toBe(
+      "За Ваше удобство запазваме последната Ви калкулация за срок от 30 дни. Тя се съхранява единствено във Вашия браузър, а не на наши сървъри. Информацията достига до нас само ако изпратите запитване по имейл или ни се обадите по телефона.",
+    );
+  });
+
+  // spec: K4-1
+  it("throws when the handoffAsk note is missing", () => {
+    const raw = structuredClone(loadContactsJson()) as {
+      handoffAsk: Record<string, unknown>;
+    };
+    delete raw.handoffAsk["noteBg"];
+    expect(() => parseContactsJson(raw)).toThrow(/handoffAsk\.noteBg/);
+  });
+
+  // spec: K3-1
+  it("parses the mailDialog copy and throws when a field is missing", () => {
+    const parsed = parseContactsJson(loadContactsJson());
+    expect(parsed.mailDialog.confirmLabelBg).toBe("Отворете пощата");
+    expect(parsed.mailDialog.strongNoteBg).toBe(
+      "Сайтът не съхранява имейл адреси и не възнамерява да го прави.",
+    );
+    const raw = structuredClone(loadContactsJson()) as {
+      mailDialog: Record<string, unknown>;
+    };
+    delete raw.mailDialog["subjectBg"];
+    expect(() => parseContactsJson(raw)).toThrow(/mailDialog\.subjectBg/);
+  });
+
   // spec: K5-3
   it("keeps approved handoff hero lead and total label from contacts.json", () => {
     const parsed = parseContactsJson(loadContactsJson());

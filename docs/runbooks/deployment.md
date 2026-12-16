@@ -21,7 +21,8 @@ related:
   (see [contributing.md](../standards/contributing.md) and Husky in
   [setup.md](setup.md)).
 - **Planned hosting:** Decision **D1 — Vercel** (see archived checklist). Domain
-  (**D2**) and dev/preview/prod layout (**D4**) — GitHub Issues.
+  (**D2**) is `protiles.bg`; the launch version moves to Netlify (see
+  [PLAN.md](../../PLAN.md)). The dev/preview/prod layout (**D4**) is open.
 
 **CI:** GitHub Actions workflow `.github/workflows/quality-gate.yml` runs
 `pnpm run check:ci` on push/PR (no secrets required, see [setup.md](setup.md)).

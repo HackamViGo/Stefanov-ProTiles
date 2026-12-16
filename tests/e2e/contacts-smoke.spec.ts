@@ -3,7 +3,7 @@
 // /contacts uses force-dynamic so NEXT_PUBLIC_* are read at request time; export
 // NEXT_PUBLIC_CONTACT_PHONE for next start when exercising call actions (issue #92).
 
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { attachConsoleErrorCollector } from "./attachConsoleErrorCollector";
 import {
@@ -17,7 +17,7 @@ async function submitValidContactForm(page: Page): Promise<void> {
   await page.locator("#contact-name").fill("Тест");
   await page.locator("#contact-phone").fill("0894235435");
   await page.locator("#contact-consent").check();
-  await page.getByRole("button", { name: "Изпрати запитване" }).click();
+  await page.getByRole("button", { name: "Изпратете запитване" }).click();
 }
 
 const UNAVAILABLE_COPY =
@@ -42,6 +42,43 @@ async function seedHandoff(page: Page): Promise<void> {
   );
 }
 
+async function expectSummaryBarLayout(
+  bar: Locator,
+  toggle: Locator,
+): Promise<void> {
+  const label = bar.locator(".calculator-summary-bar__total-label");
+  const price = bar.locator(".calculator-summary-bar__total");
+  const [barBox, labelBox, priceBox, toggleBox] = await Promise.all([
+    bar.boundingBox(),
+    label.boundingBox(),
+    price.boundingBox(),
+    toggle.boundingBox(),
+  ]);
+  if (
+    barBox === null ||
+    labelBox === null ||
+    priceBox === null ||
+    toggleBox === null
+  ) {
+    throw new Error("summary bar parts have no box at 375px on /contacts");
+  }
+  // the label is one line; the price is big and centered under the label text
+  expect(labelBox.height).toBeLessThan(26);
+  expect(
+    await price.evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
+  ).toBeGreaterThanOrEqual(28);
+  expect(
+    Math.abs(
+      priceBox.x + priceBox.width / 2 - (labelBox.x + labelBox.width / 2),
+    ),
+  ).toBeLessThan(2);
+  // the button stays inside the bar and is small
+  expect(toggleBox.x + toggleBox.width).toBeLessThanOrEqual(
+    barBox.x + barBox.width,
+  );
+  expect(toggleBox.height).toBeLessThan(44);
+}
+
 function isIgnoredSubmitSideEffectRequest(
   url: string,
   headers: Record<string, string>,
@@ -56,6 +93,13 @@ function isIgnoredSubmitSideEffectRequest(
 }
 
 test.describe("contacts page", () => {
+  // WHY: with an inquiry email the submit opens the mail dialog instead (K3-1);
+  // CI leaves the variable unset (ADR-0039), so this path runs there.
+  test.skip(
+    Boolean(process.env["NEXT_PUBLIC_CONTACT_EMAIL"]),
+    "valid submit opens the mail dialog when NEXT_PUBLIC_CONTACT_EMAIL is set",
+  );
+
   // spec: K3-2
   test("valid submit shows the unavailable notice without console errors", async ({
     page,
@@ -75,7 +119,7 @@ test.describe("contacts page", () => {
     page,
   }) => {
     await page.goto("/contacts");
-    await page.getByRole("button", { name: "Изпрати запитване" }).click();
+    await page.getByRole("button", { name: "Изпратете запитване" }).click();
     await expect(
       page
         .getByText("Попълнете задължителните полета.", { exact: true })
@@ -103,7 +147,7 @@ test.describe("contacts page", () => {
     await page.locator("#contact-phone").fill("0894235435");
     await page.locator("#contact-consent").check();
     recordFromSubmit = true;
-    await page.getByRole("button", { name: "Изпрати запитване" }).click();
+    await page.getByRole("button", { name: "Изпратете запитване" }).click();
     await expect(page.getByText(UNAVAILABLE_COPY)).toBeVisible();
     expect(sentRequests).toEqual([]);
   });
@@ -134,7 +178,7 @@ test.describe("contacts calculator hand-off seeded", () => {
   }) => {
     await seedHandoff(page);
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto("/contacts");
+    await page.goto("/contacts?from=calculator");
     await expect(
       page.getByRole("heading", {
         level: 1,
@@ -164,11 +208,11 @@ test.describe("contacts calculator hand-off seeded", () => {
   }) => {
     await seedHandoff(page);
     await page.setViewportSize({ width: 375, height: 667 });
-    await page.goto("/contacts");
+    await page.goto("/contacts?from=calculator");
     const bar = page.locator(".calculator-summary-bar");
     const embedded = page.locator(".calculator-summary--embedded");
     const toggle = page.getByRole("button", {
-      name: "Виж детайлите",
+      name: "Вижте детайлите",
       exact: true,
     });
     const boardLine = embedded.getByText("Баня до 15 м²", { exact: true });
@@ -179,9 +223,10 @@ test.describe("contacts calculator hand-off seeded", () => {
       bar.getByText("Ориентировъчна цена", { exact: true }),
     ).toBeVisible();
     await expect(boardLine).not.toBeVisible();
+    await expectSummaryBarLayout(bar, toggle);
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    await expect(toggle).toHaveText("Виж детайлите");
+    await expect(toggle).toHaveText("Вижте детайлите");
     await expect(boardLine).toBeVisible();
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -196,7 +241,7 @@ test.describe("contacts desktop hand-off layout", () => {
   }) => {
     await seedHandoff(page);
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto("/contacts");
+    await page.goto("/contacts?from=calculator");
     const form = await page.locator(".contact-layout__form").boundingBox();
     const board = await page.locator(".contact-layout__board").boundingBox();
     if (form === null || board === null) {
@@ -220,14 +265,69 @@ test.describe("contacts calculator hand-off full flow", () => {
       .first()
       .innerText();
     await page
-      .getByRole("button", { name: "Изпрати запитване с тази калкулация" })
+      .getByRole("button", { name: "Изпратете запитване с тази калкулация" })
       .click();
-    await expect(page).toHaveURL(/\/contacts$/);
+    await expect(page).toHaveURL(/\/contacts\?from=calculator$/);
     await expect(page.locator('[data-handoff-state="loaded"]')).toBeVisible();
     const board = page.locator(".calculator-summary--embedded");
     await expect(board.locator(".calculator-summary__total-value")).toHaveText(
       finalTotal.trim(),
     );
+  });
+});
+
+test.describe("contacts hand-off dialog", () => {
+  // spec: K4-1
+  test("direct visit with a saved calculation asks; Show opens the board", async ({
+    page,
+  }) => {
+    await seedHandoff(page);
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto("/contacts");
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toHaveAccessibleName(
+      "Желаете ли да довършите калкулацията, която направихте по-рано?",
+    );
+    await expect(
+      dialog.getByText(
+        "Желаете ли да довършите калкулацията, която направихте по-рано?",
+      ),
+    ).toBeVisible();
+    await dialog.getByRole("button", { name: "Покажете я" }).click();
+    await expect(page.locator(".calculator-summary--embedded")).toBeVisible();
+    await expect(page.locator("#contact-message")).toHaveValue(/от 1250 €/);
+  });
+
+  // spec: K4-1
+  test("Skip shows the plain page, keeps the payload and asks again on reload", async ({
+    page,
+  }) => {
+    await seedHandoff(page);
+    await page.goto("/contacts");
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: "Без нея" })
+      .click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.locator(".calculator-summary--embedded")).toHaveCount(0);
+    await expect(page.locator("#contact-message")).toHaveValue("");
+    expect(
+      await page.evaluate(() => window.localStorage.getItem("calc:handoff")),
+    ).not.toBeNull();
+    await page.reload();
+    await expect(
+      page.getByText(
+        "Желаете ли да довършите калкулацията, която направихте по-рано?",
+      ),
+    ).toBeVisible();
+  });
+
+  // spec: K4-1
+  test("the mark shows the board with no dialog", async ({ page }) => {
+    await seedHandoff(page);
+    await page.goto("/contacts?from=calculator");
+    await expect(page.locator(".calculator-summary--embedded")).toBeVisible();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 });
 
@@ -260,7 +360,21 @@ test.describe("contacts call button", () => {
     await expect(bubble).not.toBeVisible();
   });
 
-  // spec: K2-4
+  // spec: K2-6
+  test("form call button is the masked pill and opens the full number", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto("/contacts");
+    const pill = page.locator(".contact-form__submit-row .contact-button");
+    await expect(pill).toContainText("+359 89X XXX XXX");
+    await pill.click();
+    await expect(page.locator("main").getByRole("status")).toContainText(
+      "0894 235 435",
+    );
+  });
+
+  // spec: K2-4, K2-7
   test("coarse pointer renders a tel link", async ({ page }) => {
     await stubCoarsePointer(page);
     await page.setViewportSize({ width: 390, height: 844 });
@@ -270,5 +384,190 @@ test.describe("contacts call button", () => {
       .getByRole("link", { name: "Обадете се" })
       .first();
     await expect(link).toHaveAttribute("href", "tel:+359894235435");
+  });
+});
+
+type Box = { x: number; y: number; width: number; height: number };
+
+/** K2-6: pills under the submit button below 1024 px, beside it from there. */
+async function expectPillPlacement(
+  page: Page,
+  input: { width: number; submit: Box; call: Box; quick: Box },
+): Promise<void> {
+  const { width, submit: submitBox, call: callBox, quick: quickBox } = input;
+  const pillsRight = quickBox.x + quickBox.width;
+  if (width < 1024) {
+    expect(callBox.y).toBeGreaterThan(submitBox.y + submitBox.height - 1);
+    expect(
+      Math.abs(
+        (callBox.x + pillsRight) / 2 - (submitBox.x + submitBox.width / 2),
+      ),
+    ).toBeLessThan(2);
+  } else {
+    const rowBox = await page
+      .locator(".contact-form__submit-row")
+      .boundingBox();
+    if (rowBox === null) throw new Error("no submit row box on /contacts");
+    expect(callBox.y).toBeLessThan(submitBox.y + submitBox.height);
+    expect(callBox.x).toBeGreaterThan(submitBox.x + submitBox.width);
+    expect(
+      Math.abs((submitBox.x + pillsRight) / 2 - (rowBox.x + rowBox.width / 2)),
+    ).toBeLessThan(2);
+  }
+}
+
+/** K2-6: the number bubble sits under the call pill, clear of the quick pill. */
+async function expectBubbleClearOfQuickPill(
+  page: Page,
+  call: Locator,
+  boxes: { call: Box; quick: Box },
+): Promise<void> {
+  const { call: callBox, quick: quickBox } = boxes;
+  await call.click();
+  const bubbleBox = await page.locator(".contact-button__bubble").boundingBox();
+  if (bubbleBox === null) {
+    throw new Error("bubble has no box after the call pill click");
+  }
+  const overlapsQuick =
+    bubbleBox.x < quickBox.x + quickBox.width &&
+    bubbleBox.x + bubbleBox.width > quickBox.x &&
+    bubbleBox.y < quickBox.y + quickBox.height &&
+    bubbleBox.y + bubbleBox.height > quickBox.y;
+  expect(overlapsQuick).toBe(false);
+  const callCenter = callBox.x + callBox.width / 2;
+  expect(Math.abs(bubbleBox.x + bubbleBox.width / 2 - callCenter)).toBeLessThan(
+    2,
+  );
+}
+
+test.describe("contacts form pill row", () => {
+  // WHY: same as the call button block, the pill needs the phone env (ADR-0019).
+  test.skip(
+    !process.env["NEXT_PUBLIC_CONTACT_PHONE"],
+    "needs NEXT_PUBLIC_CONTACT_PHONE in the next start shell (ADR-0019)",
+  );
+
+  // spec: K2-6
+  for (const width of [390, 1280]) {
+    test(`pills share a row, the call pill collapses when narrow, the row is placed by width and the bubble does not cover the quick pill at ${String(width)}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("/contacts");
+      const call = page.locator(".contact-form__alt-row .contact-button");
+      const quick = page.getByRole("link", {
+        name: "Бърза калкулация",
+      });
+      const callBox = await call.boundingBox();
+      const quickBox = await quick.boundingBox();
+      if (callBox === null || quickBox === null) {
+        throw new Error(`pills have no box at ${String(width)}px on /contacts`);
+      }
+      expect(Math.abs(callBox.y - quickBox.y)).toBeLessThan(2);
+      if (width < 400) {
+        expect(callBox.width).toBeCloseTo(48, 0);
+      } else {
+        expect(callBox.width).toBeGreaterThan(150);
+      }
+      expect(quickBox.width).toBeGreaterThan(120);
+      expect(quickBox.height).toBeLessThan(60);
+      const submitBox = await page
+        .locator(".contact-form__submit")
+        .boundingBox();
+      if (submitBox === null) throw new Error("no submit box on /contacts");
+      await expectPillPlacement(page, {
+        width,
+        submit: submitBox,
+        call: callBox,
+        quick: quickBox,
+      });
+      await expectBubbleClearOfQuickPill(page, call, {
+        call: callBox,
+        quick: quickBox,
+      });
+    });
+  }
+});
+
+test.describe("contacts mail dialog", () => {
+  // WHY: the mail flow needs the inquiry email in the next start shell (ADR-0039).
+  test.skip(
+    !process.env["NEXT_PUBLIC_CONTACT_EMAIL"],
+    "needs NEXT_PUBLIC_CONTACT_EMAIL in the next start shell (ADR-0039)",
+  );
+
+  // spec: K3-1
+  test("valid submit asks first; Cancel closes it, Open fills Gmail compose in a new tab", async ({
+    page,
+    context,
+  }) => {
+    await context.route("https://mail.google.com/**", (route) =>
+      route.fulfill({ body: "gmail stub" }),
+    );
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/contacts");
+    await page.locator("#contact-name").fill("Иван");
+    await page.locator("#contact-phone").fill("0888123456");
+    await page.locator("#contact-message").fill("Нова баня");
+    await page.locator("#contact-consent").check();
+    await page.getByRole("button", { name: "Изпратете запитване" }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByText("Да отворим пощата Ви?")).toBeVisible();
+    await expect(
+      dialog.locator("strong", {
+        hasText:
+          "Сайтът не съхранява имейл адреси и не възнамерява да го прави.",
+      }),
+    ).toBeVisible();
+    await dialog.getByRole("button", { name: "Отказ" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.locator("#contact-name")).toHaveValue("Иван");
+    await page.getByRole("button", { name: "Изпратете запитване" }).click();
+    const popupPromise = page.waitForEvent("popup", { timeout: 10_000 });
+    await dialog.getByRole("button", { name: "Отворете пощата" }).click();
+    const popup = await popupPromise;
+    const url = new URL(popup.url());
+    expect(url.hostname).toBe("mail.google.com");
+    expect(url.searchParams.get("to")).toBe(
+      process.env["NEXT_PUBLIC_CONTACT_EMAIL"],
+    );
+    expect(url.searchParams.get("su")).toBe("Запитване от сайта");
+    expect(url.searchParams.get("body")).toBe(
+      "Име: Иван\nТелефон: 0888123456\n\nНова баня",
+    );
+  });
+});
+
+test.describe("contacts remembered name and phone", () => {
+  // spec: K6-3
+  test("name and phone come back after a reload, nothing else is stored", async ({
+    page,
+  }) => {
+    await page.goto("/contacts");
+    await page.locator("#contact-name").fill("Иван Петров");
+    await page.locator("#contact-phone").fill("0888123456");
+    await page.locator("#contact-email").fill("ivan@example.com");
+    await page.reload();
+    await expect(page.locator("#contact-name")).toHaveValue("Иван Петров");
+    await expect(page.locator("#contact-phone")).toHaveValue("0888123456");
+    await expect(page.locator("#contact-email")).toHaveValue("");
+    const stored = await page.evaluate(() =>
+      window.localStorage.getItem("contact:profile"),
+    );
+    expect(stored).not.toContain("ivan@example.com");
+  });
+
+  // spec: K6-3
+  test("a malformed entry is ignored and removed without a crash", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem("contact:profile", "{broken");
+    });
+    await page.goto("/contacts");
+    await expect(page.locator("#contact-name")).toHaveValue("");
+    expect(
+      await page.evaluate(() => window.localStorage.getItem("contact:profile")),
+    ).toBeNull();
   });
 });

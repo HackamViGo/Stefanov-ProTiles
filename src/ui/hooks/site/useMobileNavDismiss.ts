@@ -30,7 +30,8 @@ export function useMobileNavDismiss(
       const panel = document.getElementById(menuId);
       if (
         panel?.contains(target) ||
-        target.closest(".mobile-nav-edge") !== null
+        // WHY: the toggle closes the menu itself; closing here too would let its click reopen it.
+        target.closest(".header-menu-toggle") !== null
       ) {
         return;
       }

@@ -2,6 +2,17 @@
  * @file service detail route view model (`/services/<slug>`).
  */
 
+import type { SiteCallAction } from "../site/siteChrome";
+import type { ServiceDetailBand } from "./serviceDetailBands";
+
+/** Lead paragraphs of a service page. */
+export type ServiceDetailIntroData = {
+  /** Lead paragraphs before sections; "\n" is a line break on desktop. */
+  paragraphs: string[];
+  /** Show the lead as a large statement. */
+  statement?: boolean;
+};
+
 /** Eyebrow + title band (no lead). */
 type ServiceDetailChrome = {
   /** Short label above the H1. */
@@ -26,94 +37,32 @@ export type ServiceDetailSection = {
   paragraphs?: string[];
   /** Bullet list when present. */
   bullets?: string[];
+  /** Bold the part of each bullet before its first colon. */
+  boldLabels?: boolean;
   /** Nested subsections when present. */
   subsections?: ServiceDetailSubsection[];
 };
 
-/** Two-row story layout: text|image then image|text. */
-export type ServiceDetailZigzagLayout = {
-  /** Last section index on the first (text-left) band (inclusive). */
-  splitAfterSectionIndex: number;
-  /** Image for the second band (left column on desktop). */
-  secondStoryImageSrc: string;
-  /** Alt text for the second band image. */
-  secondStoryImageAlt: string;
-  /** Widen the second-band photo column (exterior wide AVIF only). */
-  wideSecondBandImage?: boolean;
-  /** Optional image stacked under the first-band story photo. */
-  firstBandStackedImageSrc?: string;
-  /** Alt text for the stacked first-band photo. */
-  firstBandStackedImageAlt?: string;
-};
-
-/** Closing CTA block with calculator and optional links. */
+/** Closing question and the line under the buttons; the buttons come from {@link ServiceDetailActions}. */
 export type ServiceDetailCta = {
-  /** CTA heading. */
+  /** The gold question above the buttons. */
   heading: string;
-  /** Supporting copy under the heading. */
+  /** Supporting line under the buttons. */
   body: string;
   /** Calculator deep link for this branch. */
   calculatorHref: string;
-  /** Primary button label. */
+};
+
+/** The three end-of-page actions, shared by every service page. */
+export type ServiceDetailActions = {
+  /** Calculator button label. */
   calculatorLabel: string;
-  /** Optional contacts route. */
-  contactsHref?: string;
-  /** Contacts button label when href is set. */
-  contactsLabel?: string;
-  /** Optional projects route. */
-  projectsHref?: string;
-  /** Projects button label when href is set. */
-  projectsLabel?: string;
-};
-
-/** Before/after story column (slider) for a service detail page. */
-export type ServiceDetailStoryCompare = {
-  /** Before image path under `/media/…`. */
-  beforeSrc: string;
-  /** Alt text for the before image. */
-  beforeAlt: string;
-  /** After image path under `/media/…`. */
-  afterSrc: string;
-  /** Alt text for the after image. */
-  afterAlt: string;
-  /** Accessible name for the slider control. */
-  sliderLabel: string;
-};
-
-/** One composited step layer in the stairs scroll-reveal block. */
-export type ServiceDetailStairsRevealStep = {
-  /** AVIF path under `/media/…`. */
-  src: string;
-  /** Alt text (empty when decorative). */
-  alt: string;
-  /** Left offset in frame pixels. */
-  x: number;
-  /** Top offset in frame pixels. */
-  y: number;
-  /** Layer width in frame pixels. */
-  width: number;
-  /** Layer height in frame pixels. */
-  height: number;
-};
-
-/** Scroll-driven tile reveal above the stairs story photo. */
-export type ServiceDetailStairsReveal = {
-  /** Compositing frame width (px). */
-  frameWidth: number;
-  /** Compositing frame height (px). */
-  frameHeight: number;
-  /** Scroll track length as a multiple of viewport height. */
-  scrollScreens: number;
-  /** Base photo before tiling. */
-  baseSrc: string;
-  /** Alt text for the base (untiled) photo. */
-  baseAlt: string;
-  /** Finished photo crossfade target. */
-  finalSrc: string;
-  /** Alt text for the finished stair photo. */
-  finalAlt: string;
-  /** Bottom-to-top step layers (seven tiles). */
-  steps: ServiceDetailStairsRevealStep[];
+  /** Inspection request route (the contacts page). */
+  inspectionHref: string;
+  /** Inspection button label. */
+  inspectionLabel: string;
+  /** Call button data, or null when no public phone is configured. */
+  call: SiteCallAction | null;
 };
 
 /** Props for the service detail template. */
@@ -123,22 +72,21 @@ export type ServiceDetailPageViewModel = {
   /** Thin page hero copy. */
   chrome: ServiceDetailChrome;
   /** Lead paragraphs before sections. */
-  intro: { paragraphs: string[] };
+  intro: ServiceDetailIntroData;
   /** Main editorial sections. */
   sections: ServiceDetailSection[];
   /** Footer CTA block. */
   cta: ServiceDetailCta;
-  /** Story column image URL when a photo is used. */
-  storyImageSrc?: string;
-  /** Story image alt text when a photo is used. */
-  storyImageAlt?: string;
-  /** Before/after slider story column (mutually exclusive with storyImage*). */
-  storyCompare?: ServiceDetailStoryCompare;
-  /** Optional zigzag story bands; omit for single-column layout. */
-  zigzag?: ServiceDetailZigzagLayout;
-  /** Optional stairs-only scroll reveal (mutually exclusive with zigzag). */
-  stairsReveal?: ServiceDetailStairsReveal;
+  /** The three end-of-page buttons. */
+  actions: ServiceDetailActions;
+  /** Section runs laid out beside (or without) one visual each. */
+  bands: ServiceDetailBand[];
+  /** Temporary owner note, shown only under `next dev`. */
+  devNote?: string;
 };
+
+/** What one `content/services/<slug>.json` file holds, before the shared actions are added. */
+export type ServiceDetailPageData = Omit<ServiceDetailPageViewModel, "actions">;
 
 /** Known service detail slugs (URLs + JSON filenames). */
 export type ServiceDetailSlug = "bathroom" | "interior" | "exterior" | "stairs";

@@ -72,15 +72,14 @@ official ESLint 10 support (see comment in `pnpm-workspace.yaml`).
 
 **Expected:** Step 3 keeps The Hook client-only: valid submit shows
 `submitUnavailableBg` from `content/contacts/contacts.json` with no network
-request. Real delivery is a later task ([contacts-spec.md](../reference/contacts-spec.md)
+request. Real delivery is a later task ([contacts rules](../pages/contacts/rules.md)
 `K3-3`).
 
 ## Loader throws on JSON edit
 
 **Cause:** A content parser rejected a missing or empty field.
 
-**Fix:** Compare your JSON to a sibling route file and
-[content/README.md](../../content/README.md). Run `pnpm dev` to see the stack
+**Fix:** Compare your JSON to a sibling route file. Run `pnpm dev` to see the stack
 trace.
 
 ## Pre-commit hook is slow

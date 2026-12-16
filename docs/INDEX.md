@@ -4,7 +4,7 @@ id: docs-index
 title: "Documentation index"
 status: active
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-15
 owner: human
 related:
   - ../ARCHITECTURE.md
@@ -42,24 +42,20 @@ checklist of what is left, by page.
   `public/media/` and JSON URLs.
 - [seo-and-analytics.md](guides/seo-and-analytics.md) — SEO metadata and
   analytics hooks.
-- [agent-reference-ui-architecture.md](guides/agent-reference-ui-architecture.md)
   — UX, cache, and stack. Layers, folders, and tokens are linked, not repeated.
 - [mobile-experience-plain-language.md](guides/mobile-experience-plain-language.md)
   — Mobile rules in plain language (non-technical).
 
 ## reference/
 
-- [price-list-spec.md](reference/price-list-spec.md)
-- [contacts-spec.md](reference/contacts-spec.md)
+- [price-list rules](pages/price-list/rules.md)
+- [contacts rules](pages/contacts/rules.md)
 - [gates.md](reference/gates.md)
-- [backlog.md](reference/backlog.md)
-- [mobile-experience-technical.md](reference/mobile-experience-technical.md)
   — Mobile rules mapped to WCAG, heuristics, Motion, Next.js.
 
 ## adrs/
 
-Active ADRs live under [adrs/](adrs/). Archived ADRs under
-[adrs/archive/](adrs/archive/).
+Active ADRs live under [adrs/](adrs/).
 
 ## runbooks/
 
@@ -67,4 +63,6 @@ Active ADRs live under [adrs/](adrs/). Archived ADRs under
 - [deployment.md](runbooks/deployment.md)
 - [troubleshooting.md](runbooks/troubleshooting.md)
 - [projects-gallery-media.md](runbooks/projects-gallery-media.md)
+- [exterior-deck-media.md](runbooks/exterior-deck-media.md) — rebuild the
+  decking animation of the exterior service.
 - [add-page-slug.md](runbooks/add-page-slug.md) — add a public page slug.

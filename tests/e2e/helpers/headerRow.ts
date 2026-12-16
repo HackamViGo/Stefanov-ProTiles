@@ -22,7 +22,7 @@ export type HeaderRow = {
   mark: Box;
   /** The brand name, or null when it is hidden below 360 px. */
   name: Box | null;
-  /** The round handset link. */
+  /** The round handset (a link on a coarse pointer, a button on a fine one). */
   handset: Box;
   /** The „Заявете оглед“ button. */
   cta: Box;
@@ -53,7 +53,7 @@ export async function readHeaderRow(
   );
   const mark = await boxOf(header.locator(".brand__mark"), "brand mark");
   const handset = await boxOf(
-    header.getByRole("link", { name: "Обадете се" }),
+    header.getByLabel("Обадете се", { exact: true }),
     "handset",
   );
   const cta = await boxOf(

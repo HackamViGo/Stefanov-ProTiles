@@ -13,7 +13,7 @@ import { Container } from "../../atoms/Container";
  */
 export function TrustStrip(props: {
   label: string;
-  points: { number: string; title: string; text: string }[];
+  points: { number: string; title: string; lines: [string, string] }[];
 }): ReactElement {
   return (
     <section className="trust-strip" aria-label={props.label}>
@@ -23,7 +23,13 @@ export function TrustStrip(props: {
             <span>0{index + 1}</span>
             <div>
               <strong>{point.title}</strong>
-              <p>{point.text}</p>
+              <p>
+                {point.lines.map((line) => (
+                  <span className="trust-point__line" key={line}>
+                    {line}
+                  </span>
+                ))}
+              </p>
             </div>
           </div>
         ))}
