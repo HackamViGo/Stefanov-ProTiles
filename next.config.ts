@@ -26,6 +26,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   agentRules: false,
   poweredByHeader: false,
+  // WHY: the default list is WebP only; AVIF is smaller for the hero and the
+  // other JPEG photos that `next/image` re-encodes on request.
+  images: { formats: ["image/avif", "image/webp"] },
   // WHY: the owner opens the dev server from his phone on the home Wi-Fi
   // (http://192.168.68.x:3000); dev only, production ignores it.
   allowedDevOrigins: ["192.168.68.*"],
