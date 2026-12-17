@@ -1,5 +1,5 @@
 /**
- * @file `/services/<slug>` layout.
+ * @file `/uslugi/<slug>` layout.
  */
 
 import type { ReactElement } from "react";

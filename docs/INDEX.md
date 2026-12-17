@@ -6,9 +6,13 @@ status: active
 created: 2026-11-26
 updated: 2026-12-17
 owner: human
+related:
+  - ../ARCHITECTURE.md
+  - ../GLOSSARY.md
+  - ../GLOSSARY-MAP.md
 ---
 
-# Docs index
+## Docs index
 
 Start with `docs/agent/start-here.md`. It links to the rest.
 

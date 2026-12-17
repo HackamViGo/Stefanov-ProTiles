@@ -26,6 +26,8 @@ Component inventory: [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md).
 
 **Write public routes as `<slug>`** (one of the eight page slugs). Example:
 `<contacts>`, `<calculator>`. Avoid bare path prose when you mean the page id.
+The real URLs are Bulgarian (`/kontakti`, `/kalkulator`); the table is
+`src/contracts/site/siteRoutes.ts` (`ADR-0041`).
 
 **Use:** `QuestionBoard`, `SummaryBoard`, `The Hook`. **Avoid in product
 language:** `Estimate`, `Inquiry` (retired implementation names).

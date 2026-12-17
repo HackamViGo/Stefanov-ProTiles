@@ -25,9 +25,9 @@ describe("home copy: hero, trust, process, final CTA", () => {
       "Баня, под, тераса или стълбище – от керамика до естествен камък, във Варна и региона. Ние мислим за основата, Вие – за цвета на фугите.",
     );
     expect(hero.primaryLabel).toBe("Вижте услугите");
-    expect(hero.primaryHref).toBe("/services");
+    expect(hero.primaryHref).toBe("/uslugi");
     expect(hero.secondaryLabel).toBe("Вижте проектите ни");
-    expect(hero.secondaryHref).toBe("/projects");
+    expect(hero.secondaryHref).toBe("/proekti");
   });
 
   // spec: C14-12
@@ -79,9 +79,9 @@ describe("home copy: final CTA and trust", () => {
     );
     expect(finalCta.titleItalic).toBe("колко ще струва?");
     expect(finalCta.primaryLabel).toBe("Изчислете сега");
-    expect(finalCta.primaryHref).toBe("/calculator");
+    expect(finalCta.primaryHref).toBe("/kalkulator");
     expect(finalCta.secondaryLabel).toBe("Свържете се с нас");
-    expect(finalCta.secondaryHref).toBe("/contacts");
+    expect(finalCta.secondaryHref).toBe("/kontakti");
     expect(Object.keys(finalCta)).not.toContain("text");
   });
 

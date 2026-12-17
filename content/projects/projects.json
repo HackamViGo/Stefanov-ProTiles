@@ -7,7 +7,7 @@
   "items": [
     {
       "id": "bathroom",
-      "href": "/projects",
+      "href": "/proekti",
       "title": "Баня",
       "summary": "Душ зона в топъл бежов камък.",
       "photoSrc": "/media/banya.jpeg",
@@ -15,7 +15,7 @@
     },
     {
       "id": "interior",
-      "href": "/projects",
+      "href": "/proekti",
       "title": "Интериор",
       "summary": "Светъл под с мраморен ефект в целия хол.",
       "photoSrc": "/media/interior.avif",
@@ -23,7 +23,7 @@
     },
     {
       "id": "exterior",
-      "href": "/projects",
+      "href": "/proekti",
       "title": "Екстериор",
       "summary": "Тераса и стена от естествен камък.",
       "photoSrc": "/media/exterior.jpeg",
@@ -31,7 +31,7 @@
     },
     {
       "id": "living-room",
-      "href": "/projects",
+      "href": "/proekti",
       "title": "Хол",
       "summary": "Топли тонове и светъл под.",
       "photoSrc": "/media/project-detail-edge.jpeg",

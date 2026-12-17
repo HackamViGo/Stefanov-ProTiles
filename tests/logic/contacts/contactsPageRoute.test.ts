@@ -10,10 +10,10 @@ describe("contacts route", () => {
   // spec: K1-1
   it("does not import calculator contracts", () => {
     const source = readFileSync(
-      join(process.cwd(), "src/app/contacts/page.tsx"),
+      join(process.cwd(), "src/app/kontakti/page.tsx"),
       "utf8",
     );
-    expect(source).not.toMatch(/@\/contracts\/calculator\//);
+    expect(source).not.toMatch(/@\/contracts\/kalkulator\//);
     expect(source).toContain("loadContactsPage");
   });
 });

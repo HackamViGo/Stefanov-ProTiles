@@ -1,4 +1,4 @@
-/** @file service detail routes (`/services/bathroom`, …). */
+/** @file service detail routes (`/uslugi/banya`, …). */
 import type { ReactElement } from "react";
 import { notFound } from "next/navigation";
 import { ServiceDetailPageTemplate } from "@/ui/components/templates/services/ServiceDetailPageTemplate";
@@ -7,7 +7,7 @@ import {
   loadServiceDetailMetadataFromRoute,
   loadServiceDetailPage,
 } from "@/logic/services/loadServiceDetailPage";
-import { isServiceDetailSlug } from "@/logic/services/serviceDetailSlugs";
+import { serviceSlugFromSegment } from "@/contracts/site/siteRoutes";
 export const dynamicParams = false;
 export const generateStaticParams = listServiceDetailStaticParams;
 export const generateMetadata = loadServiceDetailMetadataFromRoute;
@@ -19,7 +19,8 @@ export const generateMetadata = loadServiceDetailMetadataFromRoute;
 export default async function ServiceDetailPage(props: {
   params: Promise<{ slug: string }>;
 }): Promise<ReactElement> {
-  const { slug } = await props.params;
-  if (!isServiceDetailSlug(slug)) notFound();
+  const { slug: segment } = await props.params;
+  const slug = serviceSlugFromSegment(segment);
+  if (slug === undefined) notFound();
   return <ServiceDetailPageTemplate {...loadServiceDetailPage(slug)} />;
 }

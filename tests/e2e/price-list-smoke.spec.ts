@@ -12,7 +12,7 @@ test.describe("price list page", () => {
     page,
   }) => {
     const consoleErrors = attachConsoleErrorCollector(page);
-    await page.goto("/price-list");
+    await page.goto("/ceni");
 
     const headings = page.getByRole("heading", { level: 2 });
     await expect(headings.first()).toBeVisible();
@@ -24,7 +24,7 @@ test.describe("price list page", () => {
 
   // spec: P3-2
   test("shows from_price rows with an от prefix", async ({ page }) => {
-    await page.goto("/price-list");
+    await page.goto("/ceni");
     await expect(
       page.getByText(/от \d/, { exact: false }).first(),
     ).toBeVisible();
@@ -34,7 +34,7 @@ test.describe("price list page", () => {
   test("shows badge copy instead of amounts for non-priced rows", async ({
     page,
   }) => {
-    await page.goto("/price-list");
+    await page.goto("/ceni");
     await expect(
       page.getByText("след оглед", { exact: true }).first(),
     ).toBeVisible();

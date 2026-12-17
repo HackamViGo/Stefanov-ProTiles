@@ -79,14 +79,14 @@ test.describe("mobile nav hydration", () => {
     await expect(page.locator(".mobile-nav-drawer--peek")).toHaveCount(0);
     const linkX = await page.evaluate(() => {
       const link = document.querySelector(
-        ".site-nav--mobile a[href='/services']",
+        ".site-nav--mobile a[href='/uslugi']",
       );
       return link?.getBoundingClientRect().x ?? -999;
     });
     expect(linkX).toBeGreaterThan(0);
     await page
-      .locator(".site-nav--mobile a[href='/services']")
+      .locator(".site-nav--mobile a[href='/uslugi']")
       .click({ force: true });
-    await expect(page).toHaveURL(/\/services/);
+    await expect(page).toHaveURL(/\/uslugi/);
   });
 });

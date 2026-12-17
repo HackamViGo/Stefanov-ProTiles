@@ -53,7 +53,7 @@ defined in `SPEC.md` (`C9.2-3`).
   `contact-button--pill` class. The full number shows on tap or click.
   Submit comes first.
   In one line sit the call pill and the quick-calc pill
-  („Бърза калкулация“ → `/calculator`, the same outlined pill look, no icon,
+  („Бърза калкулация“ → `/kalkulator`, the same outlined pill look, no icon,
   the text never wraps), on phone and on desktop. Below 1024 px the pills are
   on the row after the submit button, centered under it with equal free space
   left and right. From 1024 px up the submit button and both pills share one

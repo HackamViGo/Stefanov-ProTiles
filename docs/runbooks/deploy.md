@@ -8,7 +8,7 @@ updated: 2026-12-17
 owner: human
 ---
 
-# Deploy
+## Deploy
 
 Verified against code on 2026-12-17.
 

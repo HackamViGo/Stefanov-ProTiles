@@ -4,6 +4,12 @@
 
 import type { ServiceDetailReveal } from "../../contracts/services/serviceDetailBands";
 import type { ServiceDetailPageViewModel } from "../../contracts/services/serviceDetailPage";
+import {
+  SERVICE_URL_SEGMENTS,
+  serviceSlugFromSegment,
+} from "../../contracts/site/siteRoutes";
+import type { Metadata } from "next";
+import { buildServiceDetailMetadata } from "../site/buildRouteMetadata";
 import { readContentJson } from "../shared/readContentJson";
 import {
   isServiceDetailSlug,
@@ -20,7 +26,7 @@ function resolveRevealRef(ref: string): ServiceDetailReveal {
 }
 
 /**
- * Builds the view model for `/services/<slug>`.
+ * Builds the view model for `/uslugi/<slug>`.
  *
  * @param slug - Route segment.
  * @returns Parsed detail content.
@@ -49,32 +55,14 @@ export function loadServiceDetailPage(
 }
 
 /**
- * Lists static path segments for service detail routes.
+ * Lists static URL segments for service detail routes.
  *
- * @returns One `{ slug }` entry per detail JSON file.
+ * @returns One `{ slug }` entry per detail JSON file, holding its URL segment.
  */
 export function listServiceDetailStaticParams(): { slug: string }[] {
-  return (SERVICE_DETAIL_SLUGS as readonly string[]).map((slug) => ({ slug }));
-}
-
-function loadServiceDetailDocumentTitle(slug: string): string | undefined {
-  if (!isServiceDetailSlug(slug)) {
-    return undefined;
-  }
-  return loadServiceDetailPage(slug).chrome.title;
-}
-
-/**
- * Builds route metadata for a service detail slug.
- *
- * @param slug - Route segment.
- * @returns Metadata object with title or empty when unknown.
- */
-function loadServiceDetailMetadata(
-  slug: string,
-): { title: string } | Record<string, never> {
-  const title = loadServiceDetailDocumentTitle(slug);
-  return title === undefined ? {} : { title };
+  return SERVICE_DETAIL_SLUGS.map((slug) => ({
+    slug: SERVICE_URL_SEGMENTS[slug],
+  }));
 }
 
 type ServiceDetailRouteParams = { params: Promise<{ slug: string }> };
@@ -83,10 +71,12 @@ type ServiceDetailRouteParams = { params: Promise<{ slug: string }> };
  * Builds metadata for a service detail route.
  *
  * @param props - Dynamic route params promise.
- * @returns Title metadata or empty when the slug is unknown.
+ * @returns Route metadata, or empty when the URL segment is unknown.
  */
 export async function loadServiceDetailMetadataFromRoute(
   props: ServiceDetailRouteParams,
-): Promise<{ title: string } | Record<string, never>> {
-  return loadServiceDetailMetadata((await props.params).slug);
+): Promise<Metadata> {
+  const { slug: segment } = await props.params;
+  const slug = serviceSlugFromSegment(segment);
+  return slug === undefined ? {} : buildServiceDetailMetadata(slug);
 }

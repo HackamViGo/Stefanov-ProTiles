@@ -69,7 +69,7 @@ describe("ContactForm submit row", () => {
     const html = renderContactFormMarkup({
       callChannel: { phone: "0894235435", label: "Обадете се" },
       quickEstimate: {
-        href: "/calculator",
+        href: "/kalkulator",
         label: "Бърза калкулация",
       },
     });
@@ -79,7 +79,7 @@ describe("ContactForm submit row", () => {
     expect(rowIndex).toBeLessThan(callIndex);
     expect(callIndex).toBeLessThan(quickIndex);
     expect(html).toMatch(
-      /<a [^>]*href="\/calculator"[^>]*button--secondary[^>]*contact-button--pill|<a [^>]*contact-button--pill[^>]*href="\/calculator"/,
+      /<a [^>]*href="\/kalkulator"[^>]*button--secondary[^>]*contact-button--pill|<a [^>]*contact-button--pill[^>]*href="\/kalkulator"/,
     );
     expect(html).not.toContain("button--text");
   });
@@ -89,7 +89,7 @@ describe("ContactForm submit row", () => {
     const html = renderContactFormMarkup({
       callChannel: null,
       quickEstimate: {
-        href: "/calculator",
+        href: "/kalkulator",
         label: "Бърза калкулация",
       },
     });

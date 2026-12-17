@@ -16,7 +16,7 @@ const FORBIDDEN_PREFIXES = [
 
 const ENTRY_FILES = [
   join(SRC_ROOT, "ui/components/templates/contacts/ContactsPageTemplate.tsx"),
-  join(SRC_ROOT, "app/contacts/page.tsx"),
+  join(SRC_ROOT, "app/kontakti/page.tsx"),
 ];
 
 const IMPORT_RE =

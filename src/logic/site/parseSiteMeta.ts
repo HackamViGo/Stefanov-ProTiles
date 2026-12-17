@@ -2,8 +2,11 @@
  * @file validates content/site/site-meta.json before layout metadata uses it.
  */
 
+import { SERVICE_DETAIL_SLUGS } from "../services/serviceDetailSlugs";
+import type { ServiceDetailSlug } from "../../contracts/services/serviceDetailPage";
 import type {
   SiteBrandLockup,
+  SiteServiceDetailMeta,
   SiteDocumentTitleKey,
   SiteMetaViewModel,
 } from "../../contracts/site/siteMeta";
@@ -26,6 +29,43 @@ function assertNonEmptyString(
   if (typeof value !== "string" || value.trim() === "") {
     throw new Error(`site-meta.json ${field} must be a non-empty string`);
   }
+}
+
+function requireObject(value: unknown, field: string): Record<string, unknown> {
+  if (typeof value !== "object" || value === null) {
+    throw new Error(`site-meta.json ${field} must be a JSON object`);
+  }
+  return value as Record<string, unknown>;
+}
+
+function parseDocumentDescriptions(
+  raw: unknown,
+): Record<SiteDocumentTitleKey, string> {
+  const descriptions = requireObject(raw, "documentDescriptions");
+  for (const key of DOCUMENT_TITLE_KEYS) {
+    assertNonEmptyString(descriptions[key], `documentDescriptions.${key}`);
+  }
+  return descriptions as Record<SiteDocumentTitleKey, string>;
+}
+
+function parseServiceDetails(
+  raw: unknown,
+): Record<ServiceDetailSlug, SiteServiceDetailMeta> {
+  const detailsRaw = requireObject(raw, "serviceDetails");
+  const serviceDetails = {} as Record<string, SiteServiceDetailMeta>;
+  for (const slug of SERVICE_DETAIL_SLUGS) {
+    const entry = requireObject(detailsRaw[slug], `serviceDetails.${slug}`);
+    assertNonEmptyString(entry["title"], `serviceDetails.${slug}.title`);
+    assertNonEmptyString(
+      entry["description"],
+      `serviceDetails.${slug}.description`,
+    );
+    serviceDetails[slug] = {
+      title: entry["title"],
+      description: entry["description"],
+    };
+  }
+  return serviceDetails;
 }
 
 /**
@@ -59,6 +99,18 @@ export function parseSiteMeta(raw: unknown): SiteMetaViewModel {
   }
 
   assertNonEmptyString(record["titleSeparator"], "titleSeparator");
+  assertNonEmptyString(record["siteUrl"], "siteUrl");
+  const siteUrl = record["siteUrl"];
+  if (!/^https?:\/\/[^/]+$/.test(siteUrl)) {
+    throw new Error(
+      `site-meta.json siteUrl must be an origin without a path or trailing slash, got "${siteUrl}"`,
+    );
+  }
+
+  const documentDescriptions = parseDocumentDescriptions(
+    record["documentDescriptions"],
+  );
+  const serviceDetails = parseServiceDetails(record["serviceDetails"]);
 
   if (
     typeof record["brandLockup"] !== "object" ||
@@ -78,6 +130,7 @@ export function parseSiteMeta(raw: unknown): SiteMetaViewModel {
 
   return {
     siteName,
+    siteUrl,
     description,
     titleSeparator: record["titleSeparator"],
     brandLockup,
@@ -85,5 +138,7 @@ export function parseSiteMeta(raw: unknown): SiteMetaViewModel {
       SiteDocumentTitleKey,
       string
     >,
+    documentDescriptions,
+    serviceDetails,
   };
 }

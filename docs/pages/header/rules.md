@@ -5,7 +5,7 @@ spec-ids check reads a site-shell spec of its own (`ADR-0031`). Design:
 `docs/superpowers/pages/header/design.md`.
 
 - `C13-1` Desktop header (from 1024 px), right side: the call pill, then
-  „Заявете оглед“ → `/contacts`, on every page. The call pill is an outlined
+  „Заявете оглед“ → `/kontakti`, on every page. The call pill is an outlined
   pill with a gold handset icon and the masked phone `+359 89X XXX XXX`. From
   1024 to 1199 px it is a round handset button with the same bubble, so
   „Заявете оглед“ stays on screen; its accessible name is „Обадете се, +359 89X

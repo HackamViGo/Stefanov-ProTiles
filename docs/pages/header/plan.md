@@ -166,7 +166,7 @@ E2E in `tests/e2e/site-header.spec.ts` (skip without the phone env):
 ```ts
 // spec: C13-1 — at 1280×720 on "/": `.site-header .theme-menu` count 0;
 //   in `.header-actions` the pill (button named "+359 89X XXX XXX") comes
-//   before the link "Заявете оглед" whose href is "/contacts".
+//   before the link "Заявете оглед" whose href is "/kontakti".
 // spec: C13-2 — pill click → role "status" in `.site-header` has
 //   "0894 235 435"; Esc hides it; click again, click body at (8, 400) hides it.
 // spec: C13-2 — coarse pointer (matchMedia stub as in contacts-smoke) at
@@ -313,7 +313,7 @@ E2E in `tests/e2e/site-header.spec.ts` (skip without the phone env):
 //   `drawer.getAnimations()`, `pause()`, set `currentTime = 800`, read
 //   `new DOMMatrix(getComputedStyle(drawer).transform).m41` and the drawer
 //   width w: visible part (w + m41) is between 0.06·390 and 0.07·390.
-// spec: C13-6 — after the peek, navigate with a drawer link to "/services",
+// spec: C13-6 — after the peek, navigate with a drawer link to "/uslugi",
 //   run the clock 10 s: no peek class.
 // spec: C13-6 — page.emulateMedia({ reducedMotion: "reduce" }): 10 s, no peek.
 // spec: C13-6 — open with ☰ at 2 s, close with the backdrop at 3 s, run to

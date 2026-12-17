@@ -13,7 +13,7 @@ import { listProjectManifestSlugs } from "./projectsManifestSlugs";
  * Builds the projects page view model.
  * {@link readContentJson} {@link parsePagesData} {@link parseProjectsManifest}
  *
- * @param initialOpenSlug - Optional collection slug from `/projects/[slug]`.
+ * @param initialOpenSlug - Optional collection slug from `/proekti/[slug]`.
  * @returns Empty copy and gallery data (`page-hero` eyebrow/title/lead not rendered).
  */
 export function loadProjectsPage(
@@ -31,7 +31,7 @@ export function loadProjectsPage(
 }
 
 /**
- * Loads the projects view model for `/projects/<slug>` when the slug is valid.
+ * Loads the projects view model for `/proekti/<slug>` when the slug is valid.
  *
  * @param slug - Deep-linked collection slug.
  * @returns View model when the slug is published and known, otherwise undefined.

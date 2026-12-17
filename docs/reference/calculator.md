@@ -8,7 +8,7 @@ updated: 2026-12-17
 owner: human
 ---
 
-# Calculator (reference)
+## Calculator (reference)
 
 Verified against code on 2026-12-17. Source: `src/contracts/calculator/`,
 `src/ui/hooks/calculator/`, `content/calculator/*.json`.
@@ -42,7 +42,8 @@ Verified against code on 2026-12-17. Source: `src/contracts/calculator/`,
 
 - `buildHandoffPayload` is at `persistence.ts:183`. The service map is at
   `persistence.ts:136`.
-- The contact form then opens the visitor's own mail client (ADR-0039). Nothing is
+- The contact form then opens the visitor's own mail client (ADR-0039). Nothing
+  is
   sent by the site.
 
 ## Known issues

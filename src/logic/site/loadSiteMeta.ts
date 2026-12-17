@@ -30,18 +30,9 @@ export function loadDocumentTitle(key: SiteDocumentTitleKey): string {
 }
 
 /**
- * Document title metadata for `/projects/<slug>` routes.
- *
- * @returns Projects document title for site chrome.
- */
-export function buildProjectSlugDocumentMetadata(): Metadata {
-  return { title: loadDocumentTitle("projects") };
-}
-
-/**
  * Builds the root layout metadata export for `src/app/layout.tsx`.
  *
- * @returns Default title template and site description.
+ * @returns Default title template, site description and metadataBase.
  */
 export function buildRootLayoutMetadata(): Metadata {
   const meta = loadSiteMeta();
@@ -51,5 +42,6 @@ export function buildRootLayoutMetadata(): Metadata {
       template: `%s${meta.titleSeparator}${meta.siteName}`,
     },
     description: meta.description,
+    metadataBase: new URL(meta.siteUrl),
   };
 }

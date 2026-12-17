@@ -6,9 +6,9 @@
     "titleItalic": "завинаги.",
     "text": "Баня, под, тераса или стълбище – от керамика до естествен камък, във Варна и региона. Ние мислим за основата, Вие – за цвета на фугите.",
     "primaryLabel": "Вижте услугите",
-    "primaryHref": "/services",
+    "primaryHref": "/uslugi",
     "secondaryLabel": "Вижте проектите ни",
-    "secondaryHref": "/projects",
+    "secondaryHref": "/proekti",
     "chip": "ОБЛИЦОВКИ · ДЕТАЙЛИ · ДЪЛГОТРАЙНОСТ",
     "photoSrc": "/media/hero-luxury-bathroom-tiles.jpg",
     "photoAlt": "Баня със светли плочки, стъклена душ кабина и тъмен шкаф."
@@ -19,7 +19,7 @@
     "text": "Всеки обект е различен, затова започваме с разбирането на основата, какви материали ще са подходящи и какво позволява мястото.",
     "photoSrc": "/media/process-precision-finishing.jpg",
     "photoAlt": "Ръка довършва фугата на плочка.",
-    "moreHref": "/about-us",
+    "moreHref": "/za-nas",
     "moreLabel": "Повече за нас ↗",
     "stepLabel": "Стъпка",
     "steps": [
@@ -50,8 +50,8 @@
     "title": "Имате идея и желание, но не знаете дали е моментът и",
     "titleItalic": "колко ще струва?",
     "primaryLabel": "Изчислете сега",
-    "primaryHref": "/calculator",
+    "primaryHref": "/kalkulator",
     "secondaryLabel": "Свържете се с нас",
-    "secondaryHref": "/contacts"
+    "secondaryHref": "/kontakti"
   }
 }

@@ -1,5 +1,5 @@
 /**
- * @file client URL sync for `/projects` and `/projects/<slug>`.
+ * @file client URL sync for `/proekti` and `/proekti/<slug>`.
  */
 
 "use client";

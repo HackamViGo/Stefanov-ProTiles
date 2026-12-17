@@ -4,13 +4,13 @@
 
 import { describe, expect, it } from "vitest";
 import {
-  buildProjectSlugDocumentMetadata,
   buildRootLayoutMetadata,
   loadDocumentTitle,
   loadSiteMeta,
 } from "../../../src/logic/site/loadSiteMeta";
 
 describe("loadSiteMeta", () => {
+  // spec: C15-3
   it("loadDocumentTitle returns a title for calculator slug", () => {
     expect(loadDocumentTitle("calculator")).toBe(
       loadSiteMeta().documentTitles.calculator,
@@ -18,16 +18,12 @@ describe("loadSiteMeta", () => {
     expect(loadDocumentTitle("calculator").trim().length).toBeGreaterThan(0);
   });
 
-  it("buildProjectSlugDocumentMetadata uses projects title", () => {
-    expect(buildProjectSlugDocumentMetadata()).toEqual({
-      title: loadDocumentTitle("projects"),
-    });
-  });
-
+  // spec: C15-9
   it("buildRootLayoutMetadata sets default title template and description", () => {
     const meta = loadSiteMeta();
     const root = buildRootLayoutMetadata();
     expect(root.description).toBe(meta.description);
+    expect(root.metadataBase).toEqual(new URL(meta.siteUrl));
     expect(root.title).toEqual({
       default: meta.siteName,
       template: `%s${meta.titleSeparator}${meta.siteName}`,

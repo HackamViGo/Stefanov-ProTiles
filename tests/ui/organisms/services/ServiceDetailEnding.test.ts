@@ -14,12 +14,12 @@ import { ServiceDetailEnding } from "@/ui/components/organisms/services/ServiceD
 const cta: ServiceDetailCta = {
   heading: "Колко би струвала Вашата баня?",
   body: "Безплатен оглед и нула ангажимент.",
-  calculatorHref: "/calculator?category=bathroom",
+  calculatorHref: "/kalkulator/banya",
 };
 
 const actions: ServiceDetailActions = {
   calculatorLabel: "Към Калкулатора",
-  inspectionHref: "/contacts",
+  inspectionHref: "/kontakti",
   inspectionLabel: "Заявете оглед",
   call: null,
 };
@@ -46,7 +46,7 @@ describe("ServiceDetailEnding", () => {
   // design: service-pages — End of every page
   it("renders two buttons and no call button when no phone is configured", () => {
     const html = render(actions);
-    expect(hrefs(html)).toEqual([cta.calculatorHref, "/contacts"]);
+    expect(hrefs(html)).toEqual([cta.calculatorHref, "/kontakti"]);
     expect(html).toContain("Към Калкулатора");
     expect(html).toContain("Заявете оглед");
     expect(html).not.toContain("tel:");
@@ -64,7 +64,7 @@ describe("ServiceDetailEnding", () => {
     expect(html).toContain('aria-label="Обадете се, +359 88X XXX XXX"');
     expect(html).toContain('aria-label="Обадете се"');
     // Both call controls are buttons here (no touch screen): only two links.
-    expect(hrefs(html)).toEqual([cta.calculatorHref, "/contacts"]);
+    expect(hrefs(html)).toEqual([cta.calculatorHref, "/kontakti"]);
     expect(html).not.toContain(">Обадете се<");
   });
 

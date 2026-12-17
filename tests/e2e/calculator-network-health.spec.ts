@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 
 import { attachConsoleErrorCollector } from "./attachConsoleErrorCollector";
 
-const ROUTES = ["/", "/calculator", "/calculator/bathroom"] as const;
+const ROUTES = ["/", "/kalkulator", "/kalkulator/banya"] as const;
 
 test.describe("calculator network health", () => {
   for (const route of ROUTES) {

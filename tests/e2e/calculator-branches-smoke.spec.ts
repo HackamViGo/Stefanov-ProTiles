@@ -2,6 +2,7 @@
 
 import { expect, test, type Page } from "@playwright/test";
 
+import { calculatorPath } from "../../src/contracts/site/siteRoutes";
 import { attachConsoleErrorCollector } from "./attachConsoleErrorCollector";
 
 async function clearCalculatorStorage(page: Page): Promise<void> {
@@ -14,11 +15,11 @@ async function clearCalculatorStorage(page: Page): Promise<void> {
 async function openHubBranch(
   page: Page,
   label: RegExp,
-  slug: string,
+  id: string,
 ): Promise<void> {
-  await page.goto("/calculator");
+  await page.goto(calculatorPath());
   await page.getByRole("button", { name: label }).click();
-  await expect(page).toHaveURL(new RegExp(`/calculator/${slug}$`));
+  await expect(page).toHaveURL(new RegExp(`${calculatorPath(id)}$`));
 }
 
 async function continueSteps(page: Page, count: number): Promise<void> {
@@ -84,20 +85,20 @@ test.describe("calculator branch redirects", () => {
 
   // spec: C10-9
   test("query category=interior redirects", async ({ page }) => {
-    await page.goto("/calculator?category=interior");
-    await expect(page).toHaveURL(/\/calculator\/interior/);
+    await page.goto("/kalkulator?category=interior");
+    await expect(page).toHaveURL(/\/kalkulator\/vatreshni/);
   });
 
   // spec: C10-9
   test("query category=exterior redirects", async ({ page }) => {
-    await page.goto("/calculator?category=exterior");
-    await expect(page).toHaveURL(/\/calculator\/exterior/);
+    await page.goto("/kalkulator?category=exterior");
+    await expect(page).toHaveURL(/\/kalkulator\/vanshni/);
   });
 
   // spec: C10-9
   test("query category=staircase redirects", async ({ page }) => {
-    await page.goto("/calculator?category=staircase");
-    await expect(page).toHaveURL(/\/calculator\/staircase/);
+    await page.goto("/kalkulator?category=staircase");
+    await expect(page).toHaveURL(/\/kalkulator\/stalbishta/);
   });
 });
 

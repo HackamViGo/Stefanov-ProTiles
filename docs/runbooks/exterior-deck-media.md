@@ -68,4 +68,4 @@ back.
 ## Verification
 
 Look at a 2× crop of each box in `base.webp`: it must read as floor, with grain
-and no smooth blob. Then open `/services/exterior` and watch the whole animation.
+and no smooth blob. Then open `/uslugi/vanshni` and watch the whole animation.

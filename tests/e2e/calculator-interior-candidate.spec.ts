@@ -8,7 +8,7 @@ const T03 = /Гранитогрес до 60×60 см/;
 const T04 = /Гранитогрес 60×120 см/;
 
 async function openFormatStepWithT03Filled(page: Page): Promise<void> {
-  await page.goto("/calculator/interior");
+  await page.goto("/kalkulator/vatreshni");
   await page.getByRole("radio", { name: /Кухня/ }).click();
   await page.getByRole("button", { name: "Продължете" }).click();
   await page.getByRole("radio", { name: T03 }).click();

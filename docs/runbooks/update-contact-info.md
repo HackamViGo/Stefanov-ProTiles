@@ -8,7 +8,7 @@ updated: 2026-12-17
 owner: human
 ---
 
-# Update the contact info
+## Update the contact info
 
 The phone and email are env vars. They are read on the server per request
 (`src/logic/shared/readPublicContact.ts`). No rebuild of content is needed for

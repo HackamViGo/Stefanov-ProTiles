@@ -4,6 +4,7 @@
 
 import type { ReactElement } from "react";
 import type { HomePageViewModel } from "@/contracts/home/homePage";
+import { JsonLdScript } from "../../atoms/JsonLdScript";
 import { Hero } from "../../organisms/home/Hero";
 import { ProcessSection } from "../../organisms/home/ProcessSection";
 import { ProjectsReviews } from "../../organisms/home/ProjectsReviews";
@@ -14,11 +15,14 @@ import { CtaBanner } from "../../organisms/home/CtaBanner";
 /**
  * Arranges the home page sections (shell is in the layout).
  *
- * @param props - Home page view model from Logic.
+ * @param props - Home page view model from Logic, plus the JSON-LD data.
  */
-export function HomePageTemplate(props: HomePageViewModel): ReactElement {
+export function HomePageTemplate(
+  props: HomePageViewModel & { jsonLd: Record<string, unknown> },
+): ReactElement {
   return (
     <>
+      <JsonLdScript data={props.jsonLd} />
       <Hero {...props.hero} />
       <TrustStrip {...props.trust} />
       <ServicesGrid variant="home" {...props.services} />

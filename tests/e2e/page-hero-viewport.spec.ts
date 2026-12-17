@@ -31,7 +31,7 @@ test.describe("PageHero viewport eyebrow", () => {
     page,
   }) => {
     await page.setViewportSize(MOBILE_VIEWPORT);
-    await page.goto("/contacts");
+    await page.goto("/kontakti");
     await expect(
       page.getByRole("heading", { level: 1, name: "Заявете оглед" }),
     ).toBeVisible();

@@ -16,7 +16,7 @@ page, so these items moved out of
 3. Viewport: both, mobile first (`PLAN.md`).
 4. Type: behaviour change, layout.
 5. Now: header right side holds the `ThemeMenu` icon and „Заявете оглед“ →
-   `/contacts`.
+   `/kontakti`.
 6. Target: the sections below.
 7. Reference: owner marks on the dev server, 2026-12-11; decisions of
    2026-12-08 and 2026-12-09.
@@ -52,7 +52,7 @@ page, so these items moved out of
 
 | #   | Place                   | Now                           | Target                                                                                                                                                                                                         | Link        |
 | --- | ----------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 1   | Header, primary button  | „Заявете оглед“ → `/contacts` | unchanged                                                                                                                                                                                                      | `/contacts` |
+| 1   | Header, primary button  | „Заявете оглед“ → `/kontakti` | unchanged                                                                                                                                                                                                      | `/kontakti` |
 | 2   | Header, theme icon spot | `ThemeMenu` icon              | the masked phone `+359 89X XXX XXX`; a click does what the call `ContactButton` does on `<contacts>` (`K2-4`: `tel:` on mobile, number bubble on desktop). The `ThemeMenu` moves to the footer (decided below) | call        |
 
 ### Decided 2026-12-11 (mockup `.scratch/mockups/header-theme.html`, option A)
@@ -123,7 +123,7 @@ Owner: "Надникването го върни, веднъж някъде ок
 
 | Place  | 2026-12-08                                                                        | 2026-12-11 (holds)                                   |
 | ------ | --------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Header | „Изчисли цена“ → `/calculator` (on calculator pages „Виж цените“ → `/price-list`) | „Заявете оглед“ → `/contacts`, plus the masked phone |
+| Header | „Изчисли цена“ → `/kalkulator` (on calculator pages „Виж цените“ → `/ceni`) | „Заявете оглед“ → `/kontakti`, plus the masked phone |
 
 ## Earlier decisions still standing (2026-12-08 / 2026-12-09)
 

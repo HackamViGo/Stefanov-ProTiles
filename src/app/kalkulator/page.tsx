@@ -4,13 +4,14 @@
 
 import type { ReactElement } from "react";
 import type { Metadata } from "next";
-import { loadDocumentTitle } from "@/logic/site/loadSiteMeta";
+import { SITE_PATHS } from "@/contracts/site/siteRoutes";
+import { buildCalculatorMetadata } from "@/logic/site/buildRouteMetadata";
 import { loadCalculatorHubPage } from "@/logic/calculator/loadCalculatorHubPage";
 import { PickerTemplate } from "@/ui/components/templates/calculator/PickerTemplate";
 
 /** Document title for the calculator hub. */
 export function generateMetadata(): Metadata {
-  return { title: loadDocumentTitle("calculator") };
+  return buildCalculatorMetadata(SITE_PATHS.calculator);
 }
 
 /**

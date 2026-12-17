@@ -5,7 +5,7 @@
   "items": [
     {
       "id": "bathroom",
-      "href": "/services/bathroom",
+      "href": "/uslugi/banya",
       "title": "Ремонт на бани",
       "summary": "Плочките са последното, което ще видите. Първо идва…",
       "photoSrc": "/media/services/cards/bathroom-card.avif",
@@ -13,7 +13,7 @@
     },
     {
       "id": "interior",
-      "href": "/services/interior",
+      "href": "/uslugi/vatreshni",
       "title": "Интериор",
       "summary": "Бързо, без изненади и без компромис. Дори когато…",
       "photoSrc": "/media/services/cards/interior-card.avif",
@@ -21,7 +21,7 @@
     },
     {
       "id": "exterior",
-      "href": "/services/exterior",
+      "href": "/uslugi/vanshni",
       "title": "Екстериор",
       "summary": "Студът разлепва плочките на терасата. Освен ако…",
       "photoSrc": "/media/services/cards/exterior-card.avif",
@@ -29,7 +29,7 @@
     },
     {
       "id": "stairs",
-      "href": "/services/stairs",
+      "href": "/uslugi/stalbishta",
       "title": "Стълбища",
       "summary": "По стълбите се познава майсторът, защото…",
       "photoSrc": "/media/services/cards/stairs-card.avif",

@@ -146,7 +146,8 @@ before `git commit`, as the earlier commits did.
 
 **Symptoms:** Call-button tests are skipped, or the header has no phone.
 
-**Cause:** `NEXT_PUBLIC_CONTACT_PHONE` is read on the server per request (`src/logic/shared/readPublicContact.ts`) and by the tests.
+**Cause:** `NEXT_PUBLIC_CONTACT_PHONE` is read on the server per request
+(`src/logic/shared/readPublicContact.ts`) and by the tests.
 
 **Fix:** Set it for both steps (CI does, ADR-0019):
 `NEXT_PUBLIC_CONTACT_PHONE=0894235435 pnpm run build`, then

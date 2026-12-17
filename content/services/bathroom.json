@@ -82,6 +82,6 @@
   "cta": {
     "heading": "Колко би струвала Вашата баня?",
     "body": "Безплатен оглед, ориентировъчна цена от калкулатора и нула ангажимент. Просто виждате числата.",
-    "calculatorHref": "/calculator?category=bathroom"
+    "calculatorHref": "/kalkulator/banya"
   }
 }

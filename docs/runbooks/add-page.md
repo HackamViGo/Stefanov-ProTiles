@@ -8,7 +8,7 @@ updated: 2026-12-17
 owner: human
 ---
 
-# Add a page
+## Add a page
 
 Replaces `docs/runbooks/add-page-slug.md` (removed). Check each step against the
 repo before you rely on it: the route registry and the page list are the source.
@@ -16,14 +16,17 @@ repo before you rely on it: the route registry and the page list are the source.
 ## Steps
 
 1. Register the route in `project.config.json` under `ui.routes`, for example
-   `"/about-us": "src/app/about-us/page.tsx"` (line 20 shows the pattern).
+   `"/za-nas": "src/app/za-nas/page.tsx"` (line 20 shows the pattern).
 2. Create the route file at the path it names, under `src/app/<slug>/page.tsx`.
 3. Add the page content as JSON. The content path follows the pattern
    `content/<slug>/<slug>.json` (the old runbook said `content/<slug>/`, which is
    wrong). Check the nearest existing page for the exact shape.
-4. Add the page's rules: `docs/pages/<slug>/rules.md`. Give each rule an ID and
+4. Add the path to `src/contracts/site/siteRoutes.ts`, a key and a description to
+   `content/site/site-meta.json`, a builder call in `generateMetadata`, and the
+   sitemap list (see `docs/guides/seo-and-analytics.md`).
+5. Add the page's rules: `docs/pages/<slug>/rules.md`. Give each rule an ID and
    cite it in tests as `// spec: <ID>`.
-5. Run `pnpm exec vitest run <test file>` for the new tests, then `pnpm run check:stop`.
+6. Run `pnpm exec vitest run <test file>` for the new tests, then `pnpm run check:stop`.
 
 ## Gates that check this
 

@@ -6,13 +6,13 @@ status: active
 created: 2026-11-12
 updated: 2026-11-15
 owner: human
-related:
+related: []
 ---
 
 ## Projects gallery — copy and media
 
 Use this runbook when you **change project gallery images**, **add a gallery
-collection**, or **edit gallery copy** on `/projects`. You do **not** need to
+collection**, or **edit gallery copy** on `/proekti`. You do **not** need to
 read the React tree for routine editorial work.
 
 **Code map (only when behavior changes):** loader `loadProjectsPage` →
@@ -31,7 +31,7 @@ read the React tree for routine editorial work.
 | **Home teasers**     | `content/projects/projects.json`      | Cards on `/` only. Independent from the immersive gallery until product unifies slugs.                                               |
 
 Manifest rows without at least one `.avif` on disk **do not appear** on
-`/projects` (collection is dropped at build time). `generateStaticParams`
+`/proekti` (collection is dropped at build time). `generateStaticParams`
 enumerates **published** slugs (manifest row **and** non-empty AVIF folder via
 `listPublishedProjectGallerySlugs`) so Next knows the path set. HTML for those
 routes is still **dynamically rendered** per request because of CSP nonces
@@ -58,7 +58,7 @@ edge-cached static HTML.
    **first file in locale-sorted filename order** is the cover.
 6. **Other frames:** any `*.avif` names; sorted by filename for masonry order.
    Non-AVIF files in the folder are ignored.
-7. **Verify:** `pnpm dev` → `/projects` and `/projects/<slug>`; `pnpm run check:push`
+7. **Verify:** `pnpm dev` → `/proekti` and `/proekti/<slug>`; `pnpm run check:push`
    before merge.
 
 Do **not** add a new top-level marketing route for a collection — only
@@ -89,7 +89,7 @@ per-frame alt in JSON is not supported yet.
 
 1. Remove the row from `manifest.json`.
 2. Delete `public/media/projects/<slug>/` when the files should leave the site.
-3. `/projects/<slug>` will 404 after rebuild if the slug is no longer published.
+3. `/proekti/<slug>` will 404 after rebuild if the slug is no longer published.
 
 ---
 
@@ -101,11 +101,12 @@ under `public/media/` at the path after `/media/`. See
 the media rules in docs/agent/start-here.md.
 
 **Rules:** do not delete `public/` assets without explicit approval; new product
-photos should be AVIF per the media rules in docs/agent/start-here.md; scratch/QA files only under `.tmp/`.
+photos should be AVIF per the media rules in docs/agent/start-here.md;
+scratch/QA files only under `.tmp/`.
 
 ---
 
-## Empty `/projects` state
+## Empty `/proekti` state
 
 When no manifest slug has AVIF on disk, the gallery shows the empty section copy
 from `content/site/page-hero.json` → `projects.emptyMessage` (no `PageHero` on
@@ -118,18 +119,18 @@ folders exist.
 
 ## Verification checklist
 
-| Step       | Command / action                                                                     |
-| ---------- | ------------------------------------------------------------------------------------ |
-| JSON shape | `pnpm exec vitest run tests/logic/parseProjectsManifest.test.ts`                     |
-| Loader     | `pnpm exec vitest run tests/logic/loadProjectsPageGallery.test.ts`                   |
-| Full gate  | `pnpm run check:push`                                                                |
-| Manual     | Desktop hover strip, touch two-tap, `/projects/<slug>` back/forward, lightbox Escape |
+| Step       | Command / action                                                                    |
+| ---------- | ----------------------------------------------------------------------------------- |
+| JSON shape | `pnpm exec vitest run tests/logic/parseProjectsManifest.test.ts`                    |
+| Loader     | `pnpm exec vitest run tests/logic/loadProjectsPageGallery.test.ts`                  |
+| Full gate  | `pnpm run check:push`                                                               |
+| Manual     | Desktop hover strip, touch two-tap, `/proekti/<slug>` back/forward, lightbox Escape |
 
 ---
 
 ## Implemented vs backlog (gallery product)
 
-**Shipped:** L1 accordion, L2 masonry, L3 lightbox, `/projects/<slug>`,
+**Shipped:** L1 accordion, L2 masonry, L3 lightbox, `/proekti/<slug>`,
 published-slug path enumeration (`generateStaticParams`), manifest + disk
 discovery, motion `layoutId`.
 

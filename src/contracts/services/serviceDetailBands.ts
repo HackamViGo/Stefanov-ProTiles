@@ -1,5 +1,5 @@
 /**
- * @file band model and grid placement for the `/services/<slug>` pages.
+ * @file band model and grid placement for the `/uslugi/<slug>` pages.
  */
 
 /** One composited layer in a scroll-reveal visual. */

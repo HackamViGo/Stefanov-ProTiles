@@ -55,7 +55,7 @@ not used.
 | What             | Form                                                       | Example                                                                  |
 | ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ |
 | Component        | PascalCase, one name per file, matches the export          | `src/ui/components/atoms/Button.tsx`                                     |
-| Page and route   | kebab-case folder, fixed file name                         | `src/app/price-list/page.tsx`, `src/app/services/page.tsx`            |
+| Page and route   | kebab-case folder, fixed file name                         | `src/app/ceni/page.tsx`, `src/app/uslugi/page.tsx`                       |
 | Logic and script | kebab-case                                                 | `src/logic/price-list/loadPriceListPage.ts`, `scripts/check-tsdoc.ts`    |
 | Data             | one English name, as in the tree                           | `content/site/list-of-prices.json`, `content/price-list/…`               |
 | Style and config | as in the tree                                             | `src/ui/CSS/tokens.css`                                                  |

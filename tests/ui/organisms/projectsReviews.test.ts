@@ -16,7 +16,7 @@ const projects = {
   nextLabel: "Следващ проект",
   items: [
     {
-      href: "/projects",
+      href: "/proekti",
       number: "01",
       title: "Баня",
       text: "t1",
@@ -24,7 +24,7 @@ const projects = {
       photoAlt: "a1",
     },
     {
-      href: "/projects",
+      href: "/proekti",
       number: "02",
       title: "Хол",
       text: "t2",

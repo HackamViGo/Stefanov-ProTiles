@@ -13,7 +13,7 @@ page. To see who reads a file: `rg "<file>.json" src/logic`.
 - Parsers throw on a missing or empty required field: keep the key shape.
 - Registry: `project.config.json` → `data`. Cross-page reads must be listed in
   `cross-page-whitelist.yaml`.
-- `/projects` gallery: `projects/manifest.json` (media in
+- `/proekti` gallery: `projects/manifest.json` (media in
   `public/media/projects/<slug>/*.avif`, `docs/runbooks/projects-gallery-media.md`).
   `projects/projects.json` is the Home cover slides.
 

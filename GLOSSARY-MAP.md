@@ -25,21 +25,22 @@ keys, and The Hook flow: [ARCHITECTURE.md](./ARCHITECTURE.md). Component
 inventory (exists / planned): [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md).
 
 Canonical route registry: `project.config.json` → `ui.routes` (stale entries
-until issue #68).
+until issue #68). Public URLs and URL-segment to id maps:
+`src/contracts/site/siteRoutes.ts` (`ADR-0041`).
 
 ## Page slugs (`<slug>`)
 
 - `<home>` — `/` → `src/app/page.tsx`
-- `<services>` — `/services` → `src/app/services/`
-- `<projects>` — `/projects` → `src/app/projects/`
-- `<price-list>` — `/price-list` → `src/app/price-list/` — **planned**
+- `<services>` — `/uslugi` → `src/app/uslugi/`
+- `<projects>` — `/proekti` → `src/app/proekti/`
+- `<price-list>` — `/ceni` → `src/app/ceni/` — **planned**
   (`C1-1` order)
-- `<calculator>` — `/calculator` hub + branch segments — **planned**
+- `<calculator>` — `/kalkulator` hub + branch segments — **planned**
   (`C1-1` order)
-- `<about-us>` — `/about-us` → `src/app/about-us/`
-- `<contacts>` — `/contacts` → `src/app/contacts/` — **planned**
+- `<about-us>` — `/za-nas` → `src/app/za-nas/`
+- `<contacts>` — `/kontakti` → `src/app/kontakti/` — **planned**
   (`C1-1` order)
-- `<privacy-policy>` — `/privacy-policy` → `src/app/privacy-policy/`
+- `<privacy-policy>` — `/poveritelnost` → `src/app/poveritelnost/`
 
 All calculator UI pieces (organisms and below):
 [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md).

@@ -50,6 +50,10 @@ there and its ID is added here.
 `C14-1`, `C14-2`, `C14-3`, `C14-4`, `C14-5`, `C14-6`, `C14-7`, `C14-8`, `C14-9`,
 `C14-10`, `C14-12`, `C14-13`, `C14-14`.
 
+## [seo/rules](docs/pages/seo/rules.md)
+
+`C15-1`, `C15-2`, `C15-3`, `C15-4`, `C15-5`, `C15-6`, `C15-7`, `C15-8`, `C15-9`.
+
 ## 16. Enforcement map
 
 A rule is checked by a test that cites its ID, unless it is listed here. The

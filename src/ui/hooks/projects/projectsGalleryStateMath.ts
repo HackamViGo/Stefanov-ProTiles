@@ -2,6 +2,8 @@
  * @file pure accordion, lightbox, and path helpers for the projects gallery.
  */
 
+import { SITE_PATHS } from "@/contracts/site/siteRoutes";
+
 /** Accordion click outcome: preview strip and optional L2 selection. */
 export type AccordionTransitionResult = {
   /** Strip id shown in preview, or null. */
@@ -86,23 +88,24 @@ export function resolveEscapeAction(params: {
  * Canonical projects hub or detail path for history sync.
  *
  * @param slug - Project slug or null for hub.
- * @returns `/projects` or `/projects/<slug>`.
+ * @returns `/proekti` or `/proekti/<slug>`.
  */
 export function buildProjectGalleryPath(slug: string | null): string {
-  if (!slug) return "/projects";
-  return `/projects/${encodeURIComponent(slug)}`;
+  if (!slug) return SITE_PATHS.projects;
+  return `${SITE_PATHS.projects}/${encodeURIComponent(slug)}`;
 }
 
 /**
- * Parse slug from `/projects/<slug>` pathname.
+ * Parse slug from `/proekti/<slug>` pathname.
  *
  * @param pathname - Browser pathname.
  * @returns Decoded slug or null when not a project detail path.
  */
 export function parseProjectSlugFromPathname(pathname: string): string | null {
-  const match = /^\/projects\/([^/]+)\/?$/.exec(pathname);
-  const slugSegment = match?.[1];
-  if (!slugSegment) return null;
+  const prefix = `${SITE_PATHS.projects}/`;
+  if (!pathname.startsWith(prefix)) return null;
+  const slugSegment = pathname.slice(prefix.length).replace(/\/$/, "");
+  if (!slugSegment || slugSegment.includes("/")) return null;
   try {
     return decodeURIComponent(slugSegment);
   } catch {

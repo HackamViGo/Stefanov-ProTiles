@@ -32,7 +32,7 @@ test.describe("site header call control", () => {
       .locator(".site-header .header-actions")
       .getByRole("link", { name: "Заявете оглед" });
     await expect(pill).toBeVisible();
-    await expect(cta).toHaveAttribute("href", "/contacts");
+    await expect(cta).toHaveAttribute("href", "/kontakti");
     const pillBox = await pill.boundingBox();
     const ctaBox = await cta.boundingBox();
     if (pillBox === null || ctaBox === null) {
@@ -272,7 +272,7 @@ test.describe("site header drawer peek", () => {
     await expect(page.locator(PEEK)).toHaveCount(0);
     // WHY: a full page load, without opening the drawer, so only the
     // once-per-visit memory written by the peek can stop a second peek.
-    await page.goto("/services");
+    await page.goto("/uslugi");
     await expect(
       page.getByRole("button", { name: "Отвори меню" }),
     ).toBeVisible();

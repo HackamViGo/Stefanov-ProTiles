@@ -32,7 +32,7 @@ agreed private channel.
 
 ## Application surface
 
-- **The Hook** on `/contacts` (step 3) validates in the browser and shows copy
+- **The Hook** on `/kontakti` (step 3) validates in the browser and shows copy
   from `content/contacts/contacts.json`; it does not send submissions over the
   network until a later delivery task.
 - **CSP (nonce):** [`src/proxy.ts`](src/proxy.ts) sets a per-request

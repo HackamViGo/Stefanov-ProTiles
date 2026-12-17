@@ -8,7 +8,7 @@ entries:
     also_loaded_by:
       - home
     reason: |
-      The home page services grid and `/services` share one catalog file.
+      The home page services grid and `/uslugi` share one catalog file.
       Data lives under the owning route folder `services/`, not `site/`.
 
   - path: projects/projects.json
@@ -17,4 +17,4 @@ entries:
       - home
     reason: |
       Project gallery cards on `/` reuse `projects.json`.
-      `/projects` uses `site/page-hero.json` for the empty state, not this file.
+      `/proekti` uses `site/page-hero.json` for the empty state, not this file.

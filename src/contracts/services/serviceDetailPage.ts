@@ -1,5 +1,5 @@
 /**
- * @file service detail route view model (`/services/<slug>`).
+ * @file service detail route view model (`/uslugi/<slug>`).
  */
 
 import type { SiteCallAction } from "../site/siteChrome";

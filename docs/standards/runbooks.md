@@ -28,7 +28,7 @@ allowed; do not mass-rekind them without an owner decision.
 | File                                                               | Kind     | Role                                    |
 | ------------------------------------------------------------------ | -------- | --------------------------------------- |
 | [setup.md](../runbooks/setup.md)                                   | standard | Local Node/pnpm, env, Husky, editor     |
-| [deploy.md](../runbooks/deploy.md)                             | standard | Build artifact and hosting notes        |
+| [deploy.md](../runbooks/deploy.md)                                 | standard | Build artifact and hosting notes        |
 | [troubleshooting.md](../runbooks/troubleshooting.md)               | standard | Common local and CI failures            |
-| [add-page.md](../runbooks/add-page.md)                   | runbook  | New page slug + JSON + loader checklist |
-| [projects-gallery-media.md](../runbooks/projects-gallery-media.md) | runbook  | `/projects` manifest + AVIF folders     |
+| [add-page.md](../runbooks/add-page.md)                             | runbook  | New page slug + JSON + loader checklist |
+| [projects-gallery-media.md](../runbooks/projects-gallery-media.md) | runbook  | `/proekti` manifest + AVIF folders      |

@@ -194,15 +194,16 @@ file) applies to the calculator; site-wide JSON such as `page-hero.json` stays.
 
 ## Calculator
 
-**Target site routes** (write page ids as `<slug>`):
+**Target site routes** (write page ids as `<slug>`; the real public URLs are
+Bulgarian, see `src/contracts/site/siteRoutes.ts` and `ADR-0041`):
 
-| URL                      | Role                        |
-| ------------------------ | --------------------------- |
-| `<calculator>`           | Hub: picker only (`C3-1`)   |
-| `<calculator>/bathroom`  | Branch `bathroom`           |
-| `<calculator>/interior`  | Branch `interior`           |
-| `<calculator>/exterior`  | Branch `exterior`           |
-| `<calculator>/staircase` | Branch `staircase` (`C3-2`) |
+| URL                       | Role                        |
+| ------------------------- | --------------------------- |
+| `<calculator>`            | Hub: picker only (`C3-1`)   |
+| `<calculator>/banya`      | Branch `bathroom`           |
+| `<calculator>/vatreshni`  | Branch `interior`           |
+| `<calculator>/vanshni`    | Branch `exterior`           |
+| `<calculator>/stalbishta` | Branch `staircase` (`C3-2`) |
 
 Not a single-URL wizard. The four branch pages reuse the same atoms, molecules,
 organisms, templates, and hooks. Branches differ **only** by JSON — no

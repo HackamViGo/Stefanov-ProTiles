@@ -20,7 +20,7 @@ export async function clearCalculatorStorage(page: Page): Promise<void> {
  * @param page - Playwright page handle.
  */
 export async function openHub(page: Page): Promise<void> {
-  await page.goto("/calculator");
+  await page.goto("/kalkulator");
   await expect(
     page.getByRole("heading", { level: 1, name: "Калкулатор за труд" }),
   ).toBeVisible();
@@ -34,7 +34,7 @@ export async function openHub(page: Page): Promise<void> {
 export async function openBathroom(page: Page): Promise<void> {
   await openHub(page);
   await page.getByRole("button", { name: /^Баня/ }).click();
-  await expect(page).toHaveURL(/\/calculator\/bathroom$/);
+  await expect(page).toHaveURL(/\/kalkulator\/banya$/);
   await expect(
     page.locator(".calculator-step__question").first(),
   ).toBeVisible();

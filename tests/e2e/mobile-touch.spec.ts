@@ -42,11 +42,11 @@ test.describe("mobile touch", () => {
   test("a tap ticks the consent checkbox on the contact form", async ({
     page,
   }) => {
-    await page.goto("/contacts");
+    await page.goto("/kontakti");
     const consent = page.locator("#contact-consent");
     await consent.scrollIntoViewIfNeeded();
     const box = await consent.boundingBox();
-    if (box === null) throw new Error("no consent checkbox box on /contacts");
+    if (box === null) throw new Error("no consent checkbox box on /kontakti");
     await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
     await expect(consent).toBeChecked();
   });
@@ -61,7 +61,7 @@ test.describe("mobile touch", () => {
 
   // spec: C13-5
   test("no page content sits under the edge strip", async ({ page }) => {
-    for (const path of ["/", "/contacts"]) {
+    for (const path of ["/", "/kontakti"]) {
       await page.goto(path);
       const edge = await page.locator(".mobile-nav-edge").boundingBox();
       if (edge === null) throw new Error(`no edge strip box on ${path}`);

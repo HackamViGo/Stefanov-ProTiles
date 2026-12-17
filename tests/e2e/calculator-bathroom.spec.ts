@@ -35,8 +35,8 @@ test.describe("calculator routes", () => {
   test("query category=bathroom redirects to the bathroom branch", async ({
     page,
   }) => {
-    await page.goto("/calculator?category=bathroom");
-    await expect(page).toHaveURL(/\/calculator\/bathroom/);
+    await page.goto("/kalkulator?category=bathroom");
+    await expect(page).toHaveURL(/\/kalkulator\/banya/);
     await expect(
       page.locator(".calculator-step__question").first(),
     ).toBeVisible();
@@ -48,7 +48,7 @@ test.describe("calculator routes", () => {
     const calculatorLink = page
       .getByRole("navigation", { name: "Главна навигация" })
       .getByRole("link", { name: "Калкулатор" });
-    await expect(calculatorLink).toHaveAttribute("href", "/calculator");
+    await expect(calculatorLink).toHaveAttribute("href", "/kalkulator");
   });
 });
 
@@ -61,7 +61,7 @@ test.describe("calculator bathroom navigation", () => {
   test("back on step one returns to the hub", async ({ page }) => {
     await openBathroom(page);
     await page.getByRole("button", { name: "Назад" }).click();
-    await expect(page).toHaveURL(/\/calculator$/);
+    await expect(page).toHaveURL(/\/kalkulator$/);
     await expect(
       page.getByRole("heading", { level: 1, name: "Калкулатор за труд" }),
     ).toBeVisible();
@@ -70,7 +70,7 @@ test.describe("calculator bathroom navigation", () => {
   // spec: C4.4-3
   test("hub opens the bathroom branch without resume", async ({ page }) => {
     await openBathroom(page);
-    await expect(page).toHaveURL(/\/calculator\/bathroom$/);
+    await expect(page).toHaveURL(/\/kalkulator\/banya$/);
   });
 });
 
@@ -82,7 +82,7 @@ test.describe("calculator bathroom flow", () => {
   // spec: C3-3
   test("final screen stays on the bathroom branch URL", async ({ page }) => {
     await finishBathroomGoldenS1(page);
-    await expect(page).toHaveURL(/\/calculator\/bathroom$/);
+    await expect(page).toHaveURL(/\/kalkulator\/banya$/);
   });
 
   // spec: C4.2-8
@@ -217,7 +217,7 @@ test.describe("calculator bathroom resume", () => {
     expect(storedProgress).not.toBeNull();
     expect(storedProgress).not.toBe("{}");
     const resumedPage = await context.newPage();
-    await resumedPage.goto("/calculator/bathroom");
+    await resumedPage.goto("/kalkulator/banya");
     await expect(
       resumedPage.locator(".calculator-step__question"),
     ).toContainText("къртене");
@@ -239,7 +239,7 @@ test.describe("calculator bathroom progress clear", () => {
   test("Нова калкулация clears progress on the hub", async ({ page }) => {
     await finishBathroomGoldenS1(page);
     await page.getByRole("button", { name: "Нова калкулация" }).click();
-    await expect(page).toHaveURL(/\/calculator$/);
+    await expect(page).toHaveURL(/\/kalkulator$/);
     await page.getByRole("button", { name: /Баня/ }).click();
     await expect(
       page.locator(".calculator-step__question").first(),
@@ -260,7 +260,7 @@ test.describe("calculator bathroom hand-off", () => {
     await page
       .getByRole("button", { name: "Изпратете запитване с тази калкулация" })
       .click();
-    await expect(page).toHaveURL(/\/contacts\?from=calculator$/);
+    await expect(page).toHaveURL(/\/kontakti\?from=calculator$/);
     expect(await readHandoffKey(page)).not.toBeNull();
   });
 
@@ -270,11 +270,11 @@ test.describe("calculator bathroom hand-off", () => {
     await page
       .getByRole("button", { name: "Изпратете запитване с тази калкулация" })
       .click();
-    await expect(page).toHaveURL(/\/contacts\?from=calculator$/);
+    await expect(page).toHaveURL(/\/kontakti\?from=calculator$/);
     expect(await readHandoffKey(page)).not.toBeNull();
     await page.goBack();
     await page.getByRole("button", { name: "Нова калкулация" }).click();
-    await expect(page).toHaveURL(/\/calculator$/);
+    await expect(page).toHaveURL(/\/kalkulator$/);
     expect(await readHandoffKey(page)).toBeNull();
   });
 
@@ -284,7 +284,7 @@ test.describe("calculator bathroom hand-off", () => {
     await page
       .getByRole("button", { name: "Изпратете запитване с тази калкулация" })
       .click();
-    await expect(page).toHaveURL(/\/contacts\?from=calculator$/);
+    await expect(page).toHaveURL(/\/kontakti\?from=calculator$/);
   });
 });
 

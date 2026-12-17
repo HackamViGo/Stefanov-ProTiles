@@ -20,7 +20,7 @@ describe("loadContactsPage", () => {
       join(process.cwd(), "src/logic/contacts/loadContactsPage.ts"),
       "utf8",
     );
-    expect(source).not.toMatch(/@\/contracts\/calculator\//);
+    expect(source).not.toMatch(/@\/contracts\/kalkulator\//);
     expect(source).not.toContain("loadContactsHandoff");
     expect(source).not.toContain("calc:handoff");
     const page = loadContactsPage();

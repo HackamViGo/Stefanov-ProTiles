@@ -227,6 +227,7 @@ Site atoms (**exists** unless noted). SPEC §6 calculator atoms marked.
 | **AboutUsStandardIcon** | `atoms/AboutUsStandardIcon.tsx` | exists; about-us list icons                              |
 | **ProjectGalleryIcon**  | `atoms/ProjectGalleryIcon.tsx`  | exists; project gallery chrome                           |
 | **BranchButton**        | `atoms/BranchButton.tsx`        | exists; SPEC §6 hub tile control                         |
+| **JsonLdScript**        | `atoms/JsonLdScript.tsx`        | exists; renders a JSON-LD `<script>` (Home, Contacts)    |
 | **BranchIcon**          | `atoms/BranchIcon.tsx`          | exists; SPEC §6 hub category icon                        |
 | **SelectionBox**        | `atoms/SelectionBox.tsx`        | exists; SPEC §6 choice shell                             |
 | **StatusBadge**         | `atoms/StatusBadge.tsx`         | exists; muted variant lights up on parent hover (`C6-3`) |
@@ -371,20 +372,20 @@ add **no** other component name. Without a phone in env the block is hidden
 Each public route’s `page.tsx` calls one Logic loader and passes props to one
 template. Function limits: `eslint.config.mjs` (no per-file cap).
 
-| Template                      | Route              | Notes                                |
-| ----------------------------- | ------------------ | ------------------------------------ |
-| **SiteShellTemplate**         | layout             | exists; header, main, footer         |
-| **HomePageTemplate**          | `/`                | exists; home organisms               |
-| **ServicesPageTemplate**      | `/services`        | exists; PageHero, ServicesGrid       |
-| **ServiceDetailPageTemplate** | `/services/[slug]` | exists; PageHero, body, end block    |
-| **ProjectsPageTemplate**      | `/projects`        | exists; gallery or empty             |
-| **AboutUsPageTemplate**       | `/about-us`        | exists; PageHero, AboutUsStory       |
-| **PrivacyPolicyPageTemplate** | `/privacy-policy`  | exists; PageHero, ProseSection       |
-| **NotFoundTemplate**          | 404                | exists; not-found copy               |
-| **PriceListPageTemplate**     | `<price-list>`     | exists; PageHero, PriceListCatalog   |
-| **ContactsPageTemplate**      | `<contacts>`       | exists; PageHero, contacts organisms |
-| **PickerTemplate**            | `<calculator>`     | exists; PageHero + BranchPicker      |
-| **BranchTemplate**            | branch routes      | exists; PageHero + boards            |
+| Template                      | Route            | Notes                                |
+| ----------------------------- | ---------------- | ------------------------------------ |
+| **SiteShellTemplate**         | layout           | exists; header, main, footer         |
+| **HomePageTemplate**          | `/`              | exists; home organisms               |
+| **ServicesPageTemplate**      | `/uslugi`        | exists; PageHero, ServicesGrid       |
+| **ServiceDetailPageTemplate** | `/uslugi/[slug]` | exists; PageHero, body, end block    |
+| **ProjectsPageTemplate**      | `/proekti`       | exists; gallery or empty             |
+| **AboutUsPageTemplate**       | `/za-nas`        | exists; PageHero, AboutUsStory       |
+| **PrivacyPolicyPageTemplate** | `/poveritelnost` | exists; PageHero, ProseSection       |
+| **NotFoundTemplate**          | 404              | exists; not-found copy               |
+| **PriceListPageTemplate**     | `<price-list>`   | exists; PageHero, PriceListCatalog   |
+| **ContactsPageTemplate**      | `<contacts>`     | exists; PageHero, contacts organisms |
+| **PickerTemplate**            | `<calculator>`   | exists; PageHero + BranchPicker      |
+| **BranchTemplate**            | branch routes    | exists; PageHero + boards            |
 
 ```text
 hub:      PickerTemplate = PageHero + BranchPicker (4 × BranchPick)

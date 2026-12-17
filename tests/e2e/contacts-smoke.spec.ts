@@ -1,6 +1,6 @@
 /** @file contacts page smoke in CI. */
 
-// /contacts uses force-dynamic so NEXT_PUBLIC_* are read at request time; export
+// /kontakti uses force-dynamic so NEXT_PUBLIC_* are read at request time; export
 // NEXT_PUBLIC_CONTACT_PHONE for next start when exercising call actions (issue #92).
 
 import { expect, test, type Locator, type Page } from "@playwright/test";
@@ -60,7 +60,7 @@ async function expectSummaryBarLayout(
     priceBox === null ||
     toggleBox === null
   ) {
-    throw new Error("summary bar parts have no box at 375px on /contacts");
+    throw new Error("summary bar parts have no box at 375px on /kontakti");
   }
   // the label is one line; the price is big and centered under the label text
   expect(labelBox.height).toBeLessThan(26);
@@ -105,7 +105,7 @@ test.describe("contacts page", () => {
     page,
   }) => {
     const consoleErrors = attachConsoleErrorCollector(page);
-    await page.goto("/contacts");
+    await page.goto("/kontakti");
     await expect(
       page.getByRole("heading", { level: 1, name: "Заявете оглед" }),
     ).toBeVisible();
@@ -118,7 +118,7 @@ test.describe("contacts page", () => {
   test("required fields show validation errors before submit notice", async ({
     page,
   }) => {
-    await page.goto("/contacts");
+    await page.goto("/kontakti");
     await page.getByRole("button", { name: "Изпратете запитване" }).click();
     await expect(
       page
@@ -142,7 +142,7 @@ test.describe("contacts page", () => {
       }
       sentRequests.push(`${request.method()} ${request.url()}`);
     });
-    await page.goto("/contacts");
+    await page.goto("/kontakti");
     await page.locator("#contact-name").fill("Тест");
     await page.locator("#contact-phone").fill("0894235435");
     await page.locator("#contact-consent").check();
@@ -158,7 +158,7 @@ test.describe("contacts calculator hand-off plain", () => {
   test("renders the plain page when storage has no payload", async ({
     page,
   }) => {
-    await page.goto("/contacts");
+    await page.goto("/kontakti");
     await expect(
       page.getByRole("heading", { level: 1, name: "Заявете оглед" }),
     ).toBeVisible();
@@ -178,7 +178,7 @@ test.describe("contacts calculator hand-off seeded", () => {
   }) => {
     await seedHandoff(page);
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto("/contacts?from=calculator");
+    await page.goto("/kontakti?from=calculator");
     await expect(
       page.getByRole("heading", {
         level: 1,
@@ -208,7 +208,7 @@ test.describe("contacts calculator hand-off seeded", () => {
   }) => {
     await seedHandoff(page);
     await page.setViewportSize({ width: 375, height: 667 });
-    await page.goto("/contacts?from=calculator");
+    await page.goto("/kontakti?from=calculator");
     const bar = page.locator(".calculator-summary-bar");
     const embedded = page.locator(".calculator-summary--embedded");
     const toggle = page.getByRole("button", {
@@ -241,11 +241,11 @@ test.describe("contacts desktop hand-off layout", () => {
   }) => {
     await seedHandoff(page);
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto("/contacts?from=calculator");
+    await page.goto("/kontakti?from=calculator");
     const form = await page.locator(".contact-layout__form").boundingBox();
     const board = await page.locator(".contact-layout__board").boundingBox();
     if (form === null || board === null) {
-      throw new Error("form or board has no box at 1280px on /contacts");
+      throw new Error("form or board has no box at 1280px on /kontakti");
     }
     expect(form.x + form.width).toBeLessThanOrEqual(board.x);
     await expect(page.locator(".contact-details")).toHaveCount(0);
@@ -267,7 +267,7 @@ test.describe("contacts calculator hand-off full flow", () => {
     await page
       .getByRole("button", { name: "Изпратете запитване с тази калкулация" })
       .click();
-    await expect(page).toHaveURL(/\/contacts\?from=calculator$/);
+    await expect(page).toHaveURL(/\/kontakti\?from=calculator$/);
     await expect(page.locator('[data-handoff-state="loaded"]')).toBeVisible();
     const board = page.locator(".calculator-summary--embedded");
     await expect(board.locator(".calculator-summary__total-value")).toHaveText(
@@ -283,7 +283,7 @@ test.describe("contacts hand-off dialog", () => {
   }) => {
     await seedHandoff(page);
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto("/contacts");
+    await page.goto("/kontakti");
     const dialog = page.getByRole("dialog");
     await expect(dialog).toHaveAccessibleName(
       "Желаете ли да довършите калкулацията, която направихте по-рано?",
@@ -303,7 +303,7 @@ test.describe("contacts hand-off dialog", () => {
     page,
   }) => {
     await seedHandoff(page);
-    await page.goto("/contacts");
+    await page.goto("/kontakti");
     await page
       .getByRole("dialog")
       .getByRole("button", { name: "Без нея" })
@@ -325,7 +325,7 @@ test.describe("contacts hand-off dialog", () => {
   // spec: K4-1
   test("the mark shows the board with no dialog", async ({ page }) => {
     await seedHandoff(page);
-    await page.goto("/contacts?from=calculator");
+    await page.goto("/kontakti?from=calculator");
     await expect(page.locator(".calculator-summary--embedded")).toBeVisible();
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
@@ -344,7 +344,7 @@ test.describe("contacts call button", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto("/contacts");
+    await page.goto("/kontakti");
     const callButton = page
       .locator("main")
       .getByRole("button", { name: "Обадете се" })
@@ -365,7 +365,7 @@ test.describe("contacts call button", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto("/contacts");
+    await page.goto("/kontakti");
     const pill = page.locator(".contact-form__submit-row .contact-button");
     await expect(pill).toContainText("+359 89X XXX XXX");
     await pill.click();
@@ -378,7 +378,7 @@ test.describe("contacts call button", () => {
   test("coarse pointer renders a tel link", async ({ page }) => {
     await stubCoarsePointer(page);
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/contacts");
+    await page.goto("/kontakti");
     const link = page
       .locator("main")
       .getByRole("link", { name: "Обадете се" })
@@ -407,7 +407,7 @@ async function expectPillPlacement(
     const rowBox = await page
       .locator(".contact-form__submit-row")
       .boundingBox();
-    if (rowBox === null) throw new Error("no submit row box on /contacts");
+    if (rowBox === null) throw new Error("no submit row box on /kontakti");
     expect(callBox.y).toBeLessThan(submitBox.y + submitBox.height);
     expect(callBox.x).toBeGreaterThan(submitBox.x + submitBox.width);
     expect(
@@ -453,7 +453,7 @@ test.describe("contacts form pill row", () => {
       page,
     }) => {
       await page.setViewportSize({ width, height: 844 });
-      await page.goto("/contacts");
+      await page.goto("/kontakti");
       const call = page.locator(".contact-form__alt-row .contact-button");
       const quick = page.getByRole("link", {
         name: "Бърза калкулация",
@@ -461,7 +461,7 @@ test.describe("contacts form pill row", () => {
       const callBox = await call.boundingBox();
       const quickBox = await quick.boundingBox();
       if (callBox === null || quickBox === null) {
-        throw new Error(`pills have no box at ${String(width)}px on /contacts`);
+        throw new Error(`pills have no box at ${String(width)}px on /kontakti`);
       }
       expect(Math.abs(callBox.y - quickBox.y)).toBeLessThan(2);
       if (width < 400) {
@@ -474,7 +474,7 @@ test.describe("contacts form pill row", () => {
       const submitBox = await page
         .locator(".contact-form__submit")
         .boundingBox();
-      if (submitBox === null) throw new Error("no submit box on /contacts");
+      if (submitBox === null) throw new Error("no submit box on /kontakti");
       await expectPillPlacement(page, {
         width,
         submit: submitBox,
@@ -505,7 +505,7 @@ test.describe("contacts mail dialog", () => {
       route.fulfill({ body: "gmail stub" }),
     );
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto("/contacts");
+    await page.goto("/kontakti");
     await page.locator("#contact-name").fill("Иван");
     await page.locator("#contact-phone").fill("0888123456");
     await page.locator("#contact-message").fill("Нова баня");
@@ -543,7 +543,7 @@ test.describe("contacts remembered name and phone", () => {
   test("name and phone come back after a reload, nothing else is stored", async ({
     page,
   }) => {
-    await page.goto("/contacts");
+    await page.goto("/kontakti");
     await page.locator("#contact-name").fill("Иван Петров");
     await page.locator("#contact-phone").fill("0888123456");
     await page.locator("#contact-email").fill("ivan@example.com");
@@ -564,7 +564,7 @@ test.describe("contacts remembered name and phone", () => {
     await page.addInitScript(() => {
       window.localStorage.setItem("contact:profile", "{broken");
     });
-    await page.goto("/contacts");
+    await page.goto("/kontakti");
     await expect(page.locator("#contact-name")).toHaveValue("");
     expect(
       await page.evaluate(() => window.localStorage.getItem("contact:profile")),

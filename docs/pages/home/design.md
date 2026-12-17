@@ -28,7 +28,7 @@ result. Owner, 2026-12-11: "Изображенията които съм дав�
    page never scrolls sideways on a phone; the checks pass.
 9. Out of scope: header and mobile menu ([their own
    spec](../header/design.md)); footer; the process photo; the
-   `/projects` galleries and covers; real reviews; rewriting the old
+   `/proekti` galleries and covers; real reviews; rewriting the old
    `<services>` texts.
 10. Priority: `PLAN.md`, "2. Home".
 11. Copy: final, as written here. The site voice is in `content/README.md`
@@ -55,20 +55,20 @@ Marks 1–2 (header) moved to the site header draft.
 
 | #   | Place                | Now                                 | Target                                                                                                                                                                    | Link          |
 | --- | -------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| 3   | Hero, primary        | „Заяви оглед ↗“ → `/contacts`       | „Вижте услугите“ (voice: „Вие“ form, not „Виж“)                                                                                                                           | `/services`   |
-| 4   | Hero, secondary      | „Виж услугите“ → `/services`        | „Вижте проектите ни“ (voice: „Вие“ form)                                                                                                                                  | `/projects`   |
-| 5   | Process section      | „Повече за нас ↗“                   | unchanged                                                                                                                                                                 | `/about-us`   |
-| 6   | Final CTA, primary   | „Виж цените“ → `/price-list`        | „Изчислете сега“ (owner, later the same day; replaces „Изчисли“, which was the informal „ти“ form)                                                                        | `/calculator` |
-| 7   | Final CTA, secondary | „Свържете се с нас ↗“ → `/contacts` | „Свържете се с нас“ (owner, later the same day; REOPENS the earlier mark „Виж цените“, so `/price-list` is no longer linked from the home body, only from the navigation) | `/contacts`   |
+| 3   | Hero, primary        | „Заяви оглед ↗“ → `/kontakti`       | „Вижте услугите“ (voice: „Вие“ form, not „Виж“)                                                                                                                           | `/uslugi`   |
+| 4   | Hero, secondary      | „Виж услугите“ → `/uslugi`        | „Вижте проектите ни“ (voice: „Вие“ form)                                                                                                                                  | `/proekti`   |
+| 5   | Process section      | „Повече за нас ↗“                   | unchanged                                                                                                                                                                 | `/za-nas`   |
+| 6   | Final CTA, primary   | „Виж цените“ → `/ceni`        | „Изчислете сега“ (owner, later the same day; replaces „Изчисли“, which was the informal „ти“ form)                                                                        | `/kalkulator` |
+| 7   | Final CTA, secondary | „Свържете се с нас ↗“ → `/kontakti` | „Свържете се с нас“ (owner, later the same day; REOPENS the earlier mark „Виж цените“, so `/ceni` is no longer linked from the home body, only from the navigation) | `/kontakti`   |
 
 ### Replaces (decision of 2026-12-08)
 
 | Place                | 2026-12-08                            | 2026-12-11 (holds)                 |
 | -------------------- | ------------------------------------- | ---------------------------------- |
-| Hero, primary        | „Заяви оглед“ → `/contacts`           | „Вижте услугите“ → `/services`     |
-| Hero, secondary      | „Виж проектите“ → `/projects`         | „Вижте проектите ни“ → `/projects` |
-| Final CTA, primary   | „Виж колко ще струва“ → `/calculator` | „Изчислете сега“ → `/calculator`   |
-| Final CTA, secondary | „Виж цените“ → `/price-list`          | „Свържете се с нас“ → `/contacts`  |
+| Hero, primary        | „Заяви оглед“ → `/kontakti`           | „Вижте услугите“ → `/uslugi`     |
+| Hero, secondary      | „Виж проектите“ → `/proekti`         | „Вижте проектите ни“ → `/proekti` |
+| Final CTA, primary   | „Виж колко ще струва“ → `/kalkulator` | „Изчислете сега“ → `/kalkulator`   |
+| Final CTA, secondary | „Виж цените“ → `/ceni`          | „Свържете се с нас“ → `/kontakti`  |
 
 The order at the bottom stays final CTA → projects → reviews (confirmed
 2026-12-13).
@@ -97,8 +97,8 @@ answers that.
 - Heading: „Имате идея и желание, но не знаете дали е моментът и колко ще
   струва?“ Only „колко ще струва?“ is italic and gold.
 - No line under the heading.
-- Buttons: „Изчислете сега“ → `/calculator` and „Свържете се с нас“ →
-  `/contacts`. Both the same size, larger than today; on mobile one above the
+- Buttons: „Изчислете сега“ → `/kalkulator` and „Свържете се с нас“ →
+  `/kontakti`. Both the same size, larger than today; on mobile one above the
   other.
 
 ## Projects and reviews, one section (owner, 2026-12-13, confirmed)
@@ -108,7 +108,7 @@ section (two images and a text).
 
 - Reference mockup: `/home/agents/audit-clone/.scratch/mockups/home-projects-reviews.html`
   (local only). He accepted the animation: „Точно така трябва да стане.“
-- Desktop, left: the `/projects` cover images slide left and right, with arrows
+- Desktop, left: the `/proekti` cover images slide left and right, with arrows
   on the cover. Right: reviews stacked one under another.
 - Three reviews slide up from below, once. Nothing scrolls by itself after
   that; the visitor scrolls the rest inside the box.
@@ -117,7 +117,7 @@ section (two images and a text).
   may never reach a CTA placed at the bottom.
 - Reviews are mock text for now, marked as sample and never in production; he
   replaces them with real ones (at least 4).
-- `/projects` has no covers yet: `public/media/projects/` does not exist and
+- `/proekti` has no covers yet: `public/media/projects/` does not exist and
   `content/projects/manifest.json` lists template sample collections.
 
 ## Icons (owner, 2026-12-13)
@@ -203,7 +203,7 @@ differently per section; light and cheap. With reduced motion nothing moves.
 
 ## Calls by the lead
 
-- **Covers until `/projects` has photos:** the projects block shows the photos
+- **Covers until `/proekti` has photos:** the projects block shows the photos
   already in `content/projects/projects.json`. Each title and alt text must
   describe its own photo (today „Баня“ and „Интериор“ are swapped and
   „Детайл“ shows a living room).

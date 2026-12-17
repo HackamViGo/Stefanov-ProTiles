@@ -13,6 +13,7 @@ import {
   formatDisplayPhone,
   formatMaskedPhone,
 } from "../../src/contracts/contacts/contactChannels";
+import { servicePath } from "../../src/contracts/site/siteRoutes";
 import { attachConsoleErrorCollector } from "./attachConsoleErrorCollector";
 
 const PHONE_SIZE = { width: 390, height: 844 };
@@ -99,12 +100,13 @@ function parts(page: Page, slug: (typeof SLUGS)[number]) {
 
 async function open(
   page: Page,
-  slug: string,
+  slug: (typeof SLUGS)[number],
   size: { width: number; height: number },
 ): Promise<void> {
   await page.setViewportSize(size);
-  const response = await page.goto(`/services/${slug}`);
-  expect(response?.status(), `/services/${slug}`).toBe(200);
+  const path = servicePath(slug);
+  const response = await page.goto(path);
+  expect(response?.status(), path).toBe(200);
   await page.evaluate(() => document.fonts.ready);
 }
 
@@ -160,7 +162,7 @@ for (const slug of SLUGS) {
         "href",
         p.copy.cta.calculatorHref,
       );
-      await expect(p.inspection).toHaveAttribute("href", "/contacts");
+      await expect(p.inspection).toHaveAttribute("href", "/kontakti");
       await expectStacked([p.question, p.actions, p.body]);
       await expectStacked([p.question, p.calculator, p.body]);
 
@@ -217,8 +219,8 @@ for (const slug of SLUGS) {
     await open(page, slug, DESKTOP_SIZE);
     const main = page.locator("main");
     await expect(main.getByText("Бутони за:")).toHaveCount(0);
-    await expect(main.locator('a[href="/projects"]')).toHaveCount(0);
-    await expect(main.locator('a[href="/contacts"]')).toHaveCount(1);
+    await expect(main.locator('a[href="/proekti"]')).toHaveCount(0);
+    await expect(main.locator('a[href="/kontakti"]')).toHaveCount(1);
   });
 
   test(`${slug} ends its columns above the gold question`, async ({ page }) => {
@@ -244,7 +246,7 @@ test("the call button opens the dialer on a touch phone", async ({
     isMobile: true,
   });
   const page = await context.newPage();
-  await page.goto("/services/bathroom");
+  await page.goto(servicePath("bathroom"));
   await expect(parts(page, "bathroom").call).toHaveAttribute(
     "href",
     buildTelHrefFromPhone(phone),
@@ -524,4 +526,33 @@ test("stairs desktop: bare on load, laid before the gold question", async ({
     "opacity",
     "1",
   );
+});
+
+// spec: C15-1
+test("the Bulgarian service path answers 200", async ({ page }) => {
+  const response = await page.goto("/uslugi/banya");
+  expect(response?.status()).toBe(200);
+});
+
+// spec: C15-1
+// spec: C15-2
+for (const oldPath of [
+  "/services/bathroom",
+  "/uslugi/bathroom",
+  "/kalkulator/staircase",
+  "/contacts",
+]) {
+  test(`${oldPath} answers 404`, async ({ page }) => {
+    const response = await page.goto(oldPath);
+    expect(response?.status(), oldPath).toBe(404);
+  });
+}
+
+// spec: C15-1
+test("the category query redirects to the Bulgarian branch path", async ({
+  page,
+}) => {
+  await page.goto("/kalkulator?category=bathroom");
+  // The redirect keeps the query, so compare the path only.
+  expect(new URL(page.url()).pathname).toBe("/kalkulator/banya");
 });

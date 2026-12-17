@@ -8,7 +8,7 @@ updated: 2026-12-17
 owner: human
 ---
 
-# Storage and security (reference)
+## Storage and security (reference)
 
 Verified against code on 2026-12-17.
 

@@ -12,6 +12,7 @@ import type {
 import type { CatalogIndex } from "@/contracts/calculator/catalog";
 import type { BranchDocument } from "@/contracts/calculator/types";
 import type { PricingDisplayLabels } from "@/contracts/pricing/displayLabelsSchema";
+import { SITE_PATHS, calculatorPath } from "@/contracts/site/siteRoutes";
 import type { StairsPricingRules } from "@/contracts/pricing/catalogSchema";
 import { useQuestionBoard } from "@/ui/hooks/calculator/useQuestionBoard";
 import { useSummaryBoard } from "@/ui/hooks/calculator/useSummaryBoard";
@@ -51,10 +52,10 @@ export function BranchTemplate(props: BranchPageModel): ReactElement {
     labels: props.labels,
     tariffVersion: props.tariffVersion,
     navigateToHub: () => {
-      router.push("/calculator");
+      router.push(calculatorPath());
     },
     navigateToContacts: () => {
-      router.push("/contacts?from=calculator");
+      router.push(`${SITE_PATHS.contacts}?from=calculator`);
     },
   });
   const onStep = screen === "step";

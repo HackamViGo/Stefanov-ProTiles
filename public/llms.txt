@@ -1,0 +1,23 @@
+# Stefanov ProTiles
+
+> Tile and cladding contractor in Varna, Bulgaria. Bathroom renovation, interior floors and walls, exterior terraces and stone cladding, stairs. Site copy is in Bulgarian.
+
+## Services
+
+- [Услуги (all services)](https://protiles.bg/uslugi)
+- [Ремонт на бани (bathroom renovation)](https://protiles.bg/uslugi/banya): tiles and cladding in bathrooms.
+- [Интериор (interior floors and walls)](https://protiles.bg/uslugi/vatreshni)
+- [Екстериор (exterior, terraces, stone)](https://protiles.bg/uslugi/vanshni)
+- [Стълбища (stairs)](https://protiles.bg/uslugi/stalbishta)
+
+## Prices and contact
+
+- [Цени (price list, indicative prices)](https://protiles.bg/ceni): the final price is agreed at a site visit.
+- [Контакти (contacts and enquiry)](https://protiles.bg/kontakti)
+
+## Optional
+
+- [Начало (home)](https://protiles.bg/)
+- [Проекти (projects)](https://protiles.bg/proekti)
+- [За нас (about us)](https://protiles.bg/za-nas)
+- [Политика за поверителност (privacy policy)](https://protiles.bg/poveritelnost)

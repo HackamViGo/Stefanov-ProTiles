@@ -63,12 +63,12 @@ describe("resolveEscapeAction", () => {
 });
 
 describe("project gallery paths", () => {
-  it("builds and parses /projects/<slug>", () => {
-    expect(buildProjectGalleryPath(null)).toBe("/projects");
-    expect(buildProjectGalleryPath("mvp")).toBe("/projects/mvp");
-    expect(parseProjectSlugFromPathname("/projects")).toBeNull();
-    expect(parseProjectSlugFromPathname("/projects/mvp")).toBe("mvp");
-    expect(parseProjectSlugFromPathname("/projects/mvp/")).toBe("mvp");
+  it("builds and parses /proekti/<slug>", () => {
+    expect(buildProjectGalleryPath(null)).toBe("/proekti");
+    expect(buildProjectGalleryPath("mvp")).toBe("/proekti/mvp");
+    expect(parseProjectSlugFromPathname("/proekti")).toBeNull();
+    expect(parseProjectSlugFromPathname("/proekti/mvp")).toBe("mvp");
+    expect(parseProjectSlugFromPathname("/proekti/mvp/")).toBe("mvp");
     expect(parseProjectSlugFromPathname("/other")).toBeNull();
   });
 });

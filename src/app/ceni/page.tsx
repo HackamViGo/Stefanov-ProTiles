@@ -5,12 +5,13 @@
 import type { ReactElement } from "react";
 import type { Metadata } from "next";
 import { PriceListPageTemplate } from "@/ui/components/templates/price-list/PriceListPageTemplate";
-import { loadDocumentTitle } from "@/logic/site/loadSiteMeta";
+import { SITE_PATHS } from "@/contracts/site/siteRoutes";
+import { buildRouteMetadata } from "@/logic/site/buildRouteMetadata";
 import { loadPriceListPage } from "@/logic/price-list/loadPriceListPage";
 
 /** Supplies the document title for the price list page. */
 export function generateMetadata(): Metadata {
-  return { title: loadDocumentTitle("price-list") };
+  return buildRouteMetadata("price-list", SITE_PATHS.priceList);
 }
 
 /**

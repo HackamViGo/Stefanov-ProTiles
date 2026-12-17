@@ -8,7 +8,7 @@ updated: 2026-12-17
 owner: human
 ---
 
-# Start here (for agents)
+## Start here (for agents)
 
 Short facts for an agent working in this repo. Verified against code on
 2026-12-17. Read the linked file for detail; do not guess.
@@ -71,7 +71,7 @@ content (JSON) → logic → contracts → UI. Only `readContentJson.ts` and
 - The cross-page content whitelist is not enforced.
 - The privacy policy is not linked from the site and does not mention
   localStorage.
-- `/projects` is empty by design: `public/media/projects` does not exist yet.
+- `/proekti` is empty by design: `public/media/projects` does not exist yet.
 
 ## Do not trust
 

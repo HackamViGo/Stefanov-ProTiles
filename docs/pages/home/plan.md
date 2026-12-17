@@ -98,8 +98,8 @@ is a background that swaps on `[data-theme="dark"]`.
 | hero.titleSecond               | `Лепим веднъж –`                                                                                                                          |
 | hero.titleItalic               | `завинаги.`                                                                                                                               |
 | hero.text                      | `Баня, под, тераса или стълбище – от керамика до естествен камък, във Варна и региона. Ние мислим за основата, Вие – за цвета на фугите.` |
-| hero.primaryLabel / Href       | `Вижте услугите` / `/services`                                                                                                            |
-| hero.secondaryLabel / Href     | `Вижте проектите ни` / `/projects`                                                                                                        |
+| hero.primaryLabel / Href       | `Вижте услугите` / `/uslugi`                                                                                                            |
+| hero.secondaryLabel / Href     | `Вижте проектите ни` / `/proekti`                                                                                                        |
 | process.text                   | `Всеки обект е различен, затова започваме с разбиране: каква е основата, какви материали трябват и какво позволява мястото.`              |
 | process.steps[0]               | `Оглед и консултация` / `Идваме на място, мерим и оглеждаме. Вие разказвате какво си представяте.`                                        |
 | process.steps[1]               | `Подготовка и планиране` / `Предлагаме Ви какви материали да вземете и в какъв ред да вървят нужните стъпки.`                             |
@@ -107,8 +107,8 @@ is a background that swaps on `[data-theme="dark"]`.
 | process.steps[3]               | `Финален контрол` / `Оглеждаме всичко заедно. Ако сте доволни, ние си тръгваме, а Вие – ако решите – оставяте отзив.`                     |
 | finalCta.title                 | `Имате идея и желание, но не знаете дали е моментът и`                                                                                    |
 | finalCta.titleItalic           | `колко ще струва?`                                                                                                                        |
-| finalCta.primaryLabel / Href   | `Изчислете сега` / `/calculator`                                                                                                          |
-| finalCta.secondaryLabel / Href | `Свържете се с нас` / `/contacts`                                                                                                         |
+| finalCta.primaryLabel / Href   | `Изчислете сега` / `/kalkulator`                                                                                                          |
+| finalCta.secondaryLabel / Href | `Свържете се с нас` / `/kontakti`                                                                                                         |
 | finalCta (remove)              | `text`                                                                                                                                    |
 | trust points[0]                | title `10+ години опит`; lines `Под всяка плочка има история.`, `Ние сме прочели повечето.`                                               |
 | trust points[1]                | title `Опит и практика в Германия`; lines `Казват, че лошите навици остават.`, `Нашият – вече не можем на око.`                           |
@@ -260,7 +260,7 @@ items (remove every `tall`):
 | exterior    | `/media/exterior.jpeg`            | `Екстериор` | `Тераса и стена от естествен камък.`       | `Тераса с настилка и стена от естествен камък и каменна пътека през градината.` |
 | living-room | `/media/project-detail-edge.jpeg` | `Хол`       | `Топли тонове и светъл под.`               | `Хол в топли тонове с бежов диван, осветени рафтове и светъл под.`              |
 
-All `href` stay `/projects`.
+All `href` stay `/proekti`.
 
 **CSS** (`projects-reviews.css`, tokens only): desktop grid
 `minmax(0,1.5fr) minmax(0,1fr)`, gap 1.5rem, covers and reviews box the same

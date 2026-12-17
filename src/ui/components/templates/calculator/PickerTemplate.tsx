@@ -7,6 +7,7 @@ import type { ReactElement } from "react";
 import { useRouter } from "next/navigation";
 import type { parseCalculatorPage } from "@/contracts/calculator/calculatorPageSchema";
 import type { BranchDocument } from "@/contracts/calculator/types";
+import { calculatorPath } from "@/contracts/site/siteRoutes";
 import { BranchPicker } from "../../organisms/calculator/BranchPicker";
 import { PageHero } from "../../organisms/shared/PageHero";
 
@@ -35,7 +36,7 @@ export function PickerTemplate(props: {
           page={props.page}
           tariffVersion={props.tariffVersion}
           onOpenBranch={(branchId: BranchDocument["id"]) => {
-            router.push(`/calculator/${branchId}`);
+            router.push(calculatorPath(branchId));
           }}
         />
       </div>

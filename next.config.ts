@@ -1,4 +1,8 @@
 import type { NextConfig } from "next";
+import {
+  CALCULATOR_URL_SEGMENTS,
+  calculatorPath,
+} from "./src/contracts/site/siteRoutes";
 
 const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
@@ -10,6 +14,14 @@ const securityHeaders = [
   },
 ];
 
+/** `/kalkulator?category=<id>` lands on the branch page of that id. */
+const categoryRedirects = Object.keys(CALCULATOR_URL_SEGMENTS).map((id) => ({
+  source: calculatorPath(),
+  has: [{ type: "query" as const, key: "category", value: id }],
+  destination: calculatorPath(id),
+  permanent: false,
+}));
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   agentRules: false,
@@ -20,30 +32,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return await Promise.resolve([
       { source: "/home", destination: "/", permanent: true },
-      {
-        source: "/calculator",
-        has: [{ type: "query", key: "category", value: "bathroom" }],
-        destination: "/calculator/bathroom",
-        permanent: false,
-      },
-      {
-        source: "/calculator",
-        has: [{ type: "query", key: "category", value: "interior" }],
-        destination: "/calculator/interior",
-        permanent: false,
-      },
-      {
-        source: "/calculator",
-        has: [{ type: "query", key: "category", value: "exterior" }],
-        destination: "/calculator/exterior",
-        permanent: false,
-      },
-      {
-        source: "/calculator",
-        has: [{ type: "query", key: "category", value: "staircase" }],
-        destination: "/calculator/staircase",
-        permanent: false,
-      },
+      ...categoryRedirects,
     ]);
   },
   async headers() {
