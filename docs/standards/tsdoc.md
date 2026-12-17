@@ -9,7 +9,6 @@ owner: human
 applies_to: ["src/**", "scripts/**", "tests/**"]
 related:
   - "../schemas/tsdoc-tags.yaml"
-  - "error-handling.md"
   - "../../ARCHITECTURE.md"
   - "../../DESIGN-SYSTEM.md"
 ---
@@ -103,7 +102,7 @@ export async function loadPriceListPage(): Promise<PriceListPageViewModel> { ...
  *
  * @example
  * ```ts
- * const result = await processInquiry(payload);
+ * const result = await loadPricingCatalog();
  * if (!result.ok) return Response.json({ fieldErrors: result.fieldErrors }, { status: 400 });
  * ```
  */
@@ -138,4 +137,3 @@ failure; no warning mode.
 
 - `tsdoc-tags.yaml` — machine-readable tag registry (source of truth
   for the tag allow-list).
-- `error-handling.md` — error taxonomy that `@throws` entries document.

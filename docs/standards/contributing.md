@@ -8,7 +8,6 @@ updated: 2026-11-26
 owner: human
 related:
   - ../runbooks/setup.md
-  - ../runbooks/deployment.md
   - ../runbooks/troubleshooting.md
   - ../../ARCHITECTURE.md
 ---
@@ -45,7 +44,7 @@ Write commit messages in **English**. User-facing site copy stays in
 
 - CI (`.github/workflows/quality-gate.yml`): install → Playwright Chromium →
   `pnpm run check:ci`.
-- Vercel runs `pnpm build` only. There is no staging — use Preview deployments.
+- Vercel runs `pnpm build` only. There is no staging, and previews are not used (see `docs/runbooks/deploy.md`).
 - GitHub issues are not used. Work is tracked in `PLAN.md` and planned in
   `docs/superpowers/` (ADR-0026). There are no PR or issue templates.
 
@@ -68,7 +67,7 @@ dependencies or major version bumps.
 ## Code structure (developers)
 
 - **New page slug:**
-  [add-page-slug.md](../runbooks/add-page-slug.md).
+  [add-page.md](../runbooks/add-page.md).
 - **Layers and imports:** [ARCHITECTURE.md](../../ARCHITECTURE.md),
   `.claude/skills/frontend/SKILL.md`, `.dependency-cruiser.cjs`.
 - **Copy:** never hardcode Bulgarian in `.tsx`; use `content/`.

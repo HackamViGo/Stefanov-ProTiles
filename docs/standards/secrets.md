@@ -22,7 +22,7 @@ live in Logic (`src/logic/contacts/`). UI does not read them.
 
 The inquiry form on `/contacts` requires a consent checkbox; link copy to
 `/privacy-policy` is still an owner copy task. PII is processed only in Logic
-(`processInquiry`, webhook delivery); UI does not read env secrets.
+(the site has no server-side secrets: the two contact env vars are public); UI does not read env secrets.
 
 ## Environment variables (application)
 

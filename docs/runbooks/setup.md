@@ -10,7 +10,6 @@ applies_to: ["**"]
 related:
   - ../standards/secrets.md
   - ../standards/contributing.md
-  - deployment.md
   - troubleshooting.md
   - ../../SECURITY.md
 ---
@@ -135,6 +134,6 @@ Optional: require the **Quality gate** check in branch protection.
 
 ## Common follow-ups
 
-- Content/copy workflow: [content-guide.md](../guides/content-guide.md)
+- Content/copy workflow: pending rewrite (see docs/agent/start-here.md)
 - Architecture: [ARCHITECTURE.md](../../ARCHITECTURE.md)
 - Troubleshooting: [troubleshooting.md](troubleshooting.md)

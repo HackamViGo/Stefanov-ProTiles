@@ -7,8 +7,6 @@ created: 2026-11-12
 updated: 2026-11-15
 owner: human
 related:
-  - ../guides/images-and-media.md
-  - ../guides/content-guide.md
 ---
 
 ## Projects gallery — copy and media
@@ -53,7 +51,7 @@ edge-cached static HTML.
    - `coverAlt` — Bulgarian alt for the cover frame (see below).
 3. **Create the media folder:** `public/media/projects/<slug>/`.
 4. **Add AVIF files** (see
-   [images-and-media.md](../guides/images-and-media.md)). Prepare
+   the media rules in docs/agent/start-here.md). Prepare
    masters off-repo, then import.
 5. **Optional cover file:** name one file `cover.avif`. If present, it is the
    strip/hero cover and is **excluded** from the masonry grid. If absent, the
@@ -65,7 +63,7 @@ edge-cached static HTML.
 
 Do **not** add a new top-level marketing route for a collection — only
 manifest + media. A new **page slug** (eighth universal route) is a different
-runbook: [add-page-slug.md](add-page-slug.md).
+runbook: [add-page.md](add-page.md).
 
 ---
 
@@ -100,10 +98,10 @@ per-frame alt in JSON is not supported yet.
 Hero, services, about, home cards, etc. use paths in various `content/**/*.json`
 fields (e.g. `photoSrc: "/media/hero-luxury-bathroom-tiles.jpg"`). Files live
 under `public/media/` at the path after `/media/`. See
-[images-and-media.md](../guides/images-and-media.md).
+the media rules in docs/agent/start-here.md.
 
 **Rules:** do not delete `public/` assets without explicit approval; new product
-photos should be AVIF per images-and-media.md; scratch/QA files only under `.tmp/`.
+photos should be AVIF per the media rules in docs/agent/start-here.md; scratch/QA files only under `.tmp/`.
 
 ---
 

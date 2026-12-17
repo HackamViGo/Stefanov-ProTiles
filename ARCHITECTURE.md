@@ -13,12 +13,10 @@ related:
   - project.config.json
   - .dependency-cruiser.cjs
   - docs/standards/contributing.md
-  - docs/standards/error-handling.md
   - docs/standards/naming.md
   - docs/standards/secrets.md
   - docs/standards/tsdoc.md
   - docs/INDEX.md
-  - docs/runbooks/add-page-slug.md
 ---
 
 ## Architecture
@@ -98,13 +96,13 @@ as current).
 | `docs/`                     | Documentation index                         | docs/INDEX.md                     |
 
 Scratch images: only under `.tmp/`; delete when done; never commit. Details:
-`docs/guides/images-and-media.md`.
+the media rules in docs/agent/start-here.md.
 
 ### Calculator hooks (exists)
 
 Two **public** hooks only (`C3-11`, ADR-0012):
 `src/ui/hooks/calculator/useQuestionBoard.ts` and `useSummaryBoard.ts`.
-Internals live in the folders `questionBoard/` (15 files) and `summaryBoard/`
+Internals live in the folders `questionBoard/` (17 files) and `summaryBoard/`
 (3 files); `createCalculatorStorage.ts` wires the storage adapter. No third
 public hook.
 

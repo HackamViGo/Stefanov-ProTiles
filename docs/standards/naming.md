@@ -12,7 +12,6 @@ related:
   - ../../DESIGN-SYSTEM.md
   - decisions.md
   - testing.md
-  - ../guides/images-and-media.md
 ---
 
 ## Names
@@ -56,7 +55,7 @@ not used.
 | What             | Form                                                       | Example                                                                  |
 | ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ |
 | Component        | PascalCase, one name per file, matches the export          | `src/ui/components/atoms/Button.tsx`                                     |
-| Page and route   | kebab-case folder, fixed file name                         | `src/app/price-list/page.tsx`, `src/app/api/inquiry/route.ts`            |
+| Page and route   | kebab-case folder, fixed file name                         | `src/app/price-list/page.tsx`, `src/app/services/page.tsx`            |
 | Logic and script | kebab-case                                                 | `src/logic/price-list/loadPriceListPage.ts`, `scripts/check-tsdoc.ts`    |
 | Data             | one English name, as in the tree                           | `content/site/list-of-prices.json`, `content/price-list/…`               |
 | Style and config | as in the tree                                             | `src/ui/CSS/tokens.css`                                                  |
@@ -68,7 +67,7 @@ not used.
 
 **Media** (`public/media/` folders and file stems): lowercase kebab-case only.
 Details and agent rename duty:
-[images-and-media.md](../guides/images-and-media.md).
+the media rules in docs/agent/start-here.md.
 
 Every repo `.md` file (except exemptions in `document.schema.yaml`) carries YAML
 frontmatter that satisfies `docs/schemas/document.schema.yaml`.

@@ -4,65 +4,57 @@ id: docs-index
 title: "Documentation index"
 status: active
 created: 2026-11-26
-updated: 2026-12-15
+updated: 2026-12-17
 owner: human
-related:
-  - ../ARCHITECTURE.md
-  - ../GLOSSARY.md
-  - ../GLOSSARY-MAP.md
-  - runbooks/add-page-slug.md
 ---
 
-## Documentation index
+# Docs index
 
-| Folder                   | Purpose                                          |
-| ------------------------ | ------------------------------------------------ |
-| [guides/](guides/)       | Copy, media, and SEO for editors.                |
-| [reference/](reference/) | Stable technical references (no procedures).     |
-| [runbooks/](runbooks/)   | Setup, deploy, troubleshoot, add routes.         |
-| [schemas/](schemas/)     | YAML schemas for doc frontmatter and TSDoc tags. |
-| [standards/](standards/) | Engineering rules (naming, tests, contributing). |
-| [templates/](templates/) | Frontmatter templates for new docs.              |
+Start with `docs/agent/start-here.md`. It links to the rest.
 
-**Reports:** repo-root `reports/` holds remediation / gate notes.
+## Agent entry
 
-**Plan:** [`PLAN.md`](../PLAN.md) at the repo root holds the goal and a
-checklist of what is left, by page.
+- `docs/agent/start-here.md`: what the site is, rules, commands, known gaps.
 
-## superpowers/
+## Reference (facts from the code)
 
-- `specs/` and `plans/`: design documents and implementation plans written
-  by the Superpowers skills (ADR-0026).
+- `docs/reference/calculator.md`: calculator flow, pricing, storage, handoff.
+- `docs/reference/storage-and-security.md`: localStorage keys, contact env vars,
+  CSP, redirects.
+- `docs/reference/gates.md` (owner document): what each gate checks.
+- `ARCHITECTURE.md` (root): layers and folder rules.
+- `DESIGN-SYSTEM.md` (root, owner document): tokens and components.
 
-## guides/
+## Runbooks (how to do a task)
 
-- [content-guide.md](guides/content-guide.md) — Edit Bulgarian
-  copy in `content/*.json` only.
-- [images-and-media.md](guides/images-and-media.md) — Paths under
-  `public/media/` and JSON URLs.
-- [seo-and-analytics.md](guides/seo-and-analytics.md) — SEO metadata and
-  analytics hooks.
-  — UX, cache, and stack. Layers, folders, and tokens are linked, not repeated.
-- [mobile-experience-plain-language.md](guides/mobile-experience-plain-language.md)
-  — Mobile rules in plain language (non-technical).
+- `docs/runbooks/setup.md`: local setup.
+- `docs/runbooks/deploy.md`: deploy path, approvals, rollback.
+- `docs/runbooks/add-page.md`: add a page.
+- `docs/runbooks/update-contact-info.md`: change the phone and email.
+- `docs/runbooks/troubleshooting.md`: common failures and fixes.
+- `docs/runbooks/exterior-deck-media.md`, `docs/runbooks/projects-gallery-media.md`:
+  media for the exterior and the projects gallery.
 
-## reference/
+## Standards
 
-- [price-list rules](pages/price-list/rules.md)
-- [contacts rules](pages/contacts/rules.md)
-- [gates.md](reference/gates.md)
-  — Mobile rules mapped to WCAG, heuristics, Motion, Next.js.
+- `docs/standards/`: contributing, decisions, naming, typescript, tsdoc, testing,
+  secrets, runbooks.
+- `docs/standards/decisions.md`: index of all 22 ADRs.
 
-## adrs/
+## Guides
 
-Active ADRs live under [adrs/](adrs/).
+- `docs/guides/mobile-experience-plain-language.md`: mobile rules in plain words.
+- `docs/guides/seo-and-analytics.md`: SEO state (not re-verified; see
+  `docs/agent/start-here.md` for the known gaps).
 
-## runbooks/
+## Owner documents (edited only by the owner and Claude)
 
-- [setup.md](runbooks/setup.md)
-- [deployment.md](runbooks/deployment.md)
-- [troubleshooting.md](runbooks/troubleshooting.md)
-- [projects-gallery-media.md](runbooks/projects-gallery-media.md)
-- [exterior-deck-media.md](runbooks/exterior-deck-media.md) — rebuild the
-  decking animation of the exterior service.
-- [add-page-slug.md](runbooks/add-page-slug.md) — add a public page slug.
+- `SPEC.md`: rule IDs. `AGENTS.md`, `CLAUDE.md`: agent rules.
+- `docs/pages/**`: page rules, design, plans per page.
+- `docs/adrs/**`: decisions. `PLAN.md`: what is left.
+- `SECURITY.md`, `OWNERS.md`, `GLOSSARY.md`, `GLOSSARY-MAP.md`.
+
+## Working areas
+
+- `docs/superpowers/`: specs and plans written by the Superpowers skills.
+- `docs/templates/`, `docs/schemas/`: templates for ADRs and runbooks.

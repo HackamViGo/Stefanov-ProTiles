@@ -9,7 +9,6 @@ owner: human
 related:
   - setup.md
   - ../standards/contributing.md
-  - ../guides/images-and-media.md
 ---
 
 ## Troubleshooting
@@ -105,7 +104,7 @@ unless `images.remotePatterns` is added in `next.config.ts` — **not configured
 today**.
 
 **Fix:** Put files in `public/media/` and reference `/media/filename` in JSON
-([images-and-media.md](../guides/images-and-media.md)).
+(the media rules in docs/agent/start-here.md).
 
 ## Dev server on a phone: page loads, buttons do nothing
 
@@ -147,7 +146,7 @@ before `git commit`, as the earlier commits did.
 
 **Symptoms:** Call-button tests are skipped, or the header has no phone.
 
-**Cause:** `NEXT_PUBLIC_CONTACT_PHONE` is read at build time and by the tests.
+**Cause:** `NEXT_PUBLIC_CONTACT_PHONE` is read on the server per request (`src/logic/shared/readPublicContact.ts`) and by the tests.
 
 **Fix:** Set it for both steps (CI does, ADR-0019):
 `NEXT_PUBLIC_CONTACT_PHONE=0894235435 pnpm run build`, then

@@ -9,7 +9,6 @@ owner: human
 related:
   - ../../content/site/site-meta.json
   - ../../src/app/layout.tsx
-  - content-guide.md
 ---
 
 ## SEO and analytics
@@ -18,7 +17,7 @@ What the codebase implements today versus what is still missing for full search
 and sharing visibility.
 
 Editors changing tab titles and the default description: start in
-[content-guide.md](content-guide.md) (`site/site-meta.json`).
+`site/site-meta.json` (content guide pending rewrite).
 
 ## Implemented
 
@@ -78,4 +77,4 @@ implementation, extend this doc with the chosen URLs and env vars.
 The production **domain** (**D2**) is `protiles.bg`, not yet connected (see
 `PLAN.md`). Google Search
 Console and host-level HTTPS redirects are **out of scope** until domain and
-deployment are documented in [deployment.md](../runbooks/deployment.md).
+deployment are documented in [deploy.md](../runbooks/deploy.md).

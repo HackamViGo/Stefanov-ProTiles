@@ -62,10 +62,10 @@ Full list: `package.json` → `scripts`. Tier breakdown:
 | [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)                             | Components and CSS               |
 | [AGENTS.md](AGENTS.md)                                           | Agent rules and clone caveats    |
 | [docs/runbooks/setup.md](docs/runbooks/setup.md)                 | Local environment                |
-| [docs/guides/content-guide.md](docs/guides/content-guide.md)     | Editing site text (no code)      |
+| [docs/agent/start-here.md](docs/agent/start-here.md)             | Agent entry: rules and commands  |
 | [docs/standards/contributing.md](docs/standards/contributing.md) | Commits, checks, new pages       |
 | [docs/INDEX.md](docs/INDEX.md)                                   | Doc index by folder              |
 
 Product images belong in `public/media/` (see
-[docs/guides/images-and-media.md](docs/guides/images-and-media.md)). Do not
+the media rules in docs/agent/start-here.md). Do not
 delete or move them without an explicit request.

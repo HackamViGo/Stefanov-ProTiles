@@ -9,7 +9,6 @@ owner: human
 related:
   - ../standards/runbooks.md
   - ../schemas/runbook.schema.yaml
-  - ../runbooks/add-page-slug.md
 ---
 
 ## Title
